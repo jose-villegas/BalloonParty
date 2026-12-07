@@ -7,13 +7,13 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spring
-    ///     line (<see cref="BalloonDrift" />). Play and Continue each have one. Alone, a balloon has the whole
-    ///     screen; while both show they share it one above the other (<see cref="BalloonReach" />), a gap between
-    ///     everything of the upper one and everything of the lower, so neither balloon nor its ribbon can cover the
-    ///     other's ribbon wherever the two drift and however their ribbons swing. Sits stretched over the launch
-    ///     canvas, centred on it, so its own space is the canvas's and the two balloons share it; the line, ribbon
-    ///     and writing sit at its centre. The balloon it moves is a child or a sibling: Play's is the Play button
-    ///     itself, where the launch canvas has it.
+    ///     line (<see cref="BalloonDrift" />). The big balloon (Play or Continue) and the small one (Start over) each
+    ///     have one. Alone, a balloon has the whole screen; while both show they share it one above the other
+    ///     (<see cref="BalloonReach" />), a gap between everything of the upper one and everything of the lower, so
+    ///     neither balloon nor its ribbon can cover the other's ribbon wherever the two drift and however their
+    ///     ribbons swing. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and
+    ///     the two balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child
+    ///     or a sibling: the big one's is the Play button itself, where the launch canvas has it.
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
     {
@@ -129,6 +129,19 @@ namespace BalloonParty.Game
             foreach (var lit in _lit)
             {
                 Destroy(lit.Material);
+            }
+        }
+
+        /// <summary>
+        ///     Writes <paramref name="line" /> on the ribbon. The ribbon's length follows its writing, so a balloon
+        ///     already drifting starts over with the new one.
+        /// </summary>
+        internal void Write(string line)
+        {
+            _writing.Write(line);
+            if (_drift != null)
+            {
+                Begin();
             }
         }
 

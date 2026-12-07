@@ -1,5 +1,6 @@
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
 using System.Collections.Generic;
+using BalloonParty.Game;
 using BalloonParty.UI;
 using UnityEngine;
 using UnityEngine.Events;
@@ -32,6 +33,32 @@ namespace BalloonParty.Cheats.Autoplay
         internal static bool CanTapButtonThatCalls<T>(string method) where T : Object
         {
             return FindButton<T>(method, press: false);
+        }
+
+        /// <summary>
+        ///     Taps the launch screen's balloon that starts a new run: Start over while a run is saved, else the big
+        ///     balloon, which is Play. A bot starts every run from the first level, so it never takes Continue.
+        /// </summary>
+        internal static bool LaunchNewRun()
+        {
+            var method = Shows<LaunchChoiceView>(nameof(LaunchChoiceView.StartOver))
+                ? nameof(LaunchChoiceView.StartOver)
+                : nameof(LaunchChoiceView.Main);
+            return ButtonThatCalls<LaunchChoiceView>(method);
+        }
+
+        // Whether a button that calls it shows, covered or not.
+        private static bool Shows<T>(string method) where T : Object
+        {
+            foreach (var button in Object.FindObjectsByType<ScaleDownButton>())
+            {
+                if (button.isActiveAndEnabled && Calls<T>(button.OnScaleComplete, method))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static bool FindButton<T>(string method, bool press) where T : Object

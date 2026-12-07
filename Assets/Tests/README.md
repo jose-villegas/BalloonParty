@@ -747,21 +747,43 @@ The view's side of a lance cutting caps (`Plans/PLAN-MeadowMushrooms.md`, *The l
 | The pieces part and turn, then the view switches itself off on a bare stem, still cut, with the pieces' work off; a hit on a cut mushroom does nothing; a cut mid lean starts the pieces where the cap stood and leaves the stem straight; a cut as the cap pops back hands the shader the size it had, and the next mushroom's pieces are full size again | 4 | An `Update` left running on every bare stem for eight seconds; a stem that wobbles with no cap; pieces that jump at the cut |
 | A regrow of another slot is ignored, and of its own pops the cap back past its size and ends whole and asleep; a regrow of a whole mushroom leaves it asleep; back in the pool mid fall the cap is whole, and the next spawn is whole and listens for a cut again | 3 | A pooled stem dealt as the next level's mushroom |
 
-### Launch balloons (`LaunchBalloonsTests`) — 10 cases
+### Launch balloons (`LaunchBalloonsTests`) — 15 cases
 
-The launch screen's Play and Continue balloons must never cover each other's ribbons. The fixture opens the
-shipped `Launcher.unity` in a preview scene, so the numbers are the scene's own (each balloon's size, line,
-ribbon, writing, shadow and drift), and shows Continue. It is kept quick on purpose: the fixtures that run after
+The launch screen's big balloon and its small Start over balloon must never cover each other's ribbons, and
+each press, and the banner's tap, must reach the choice it stands for. The fixture opens the shipped
+`Launcher.unity` in a preview scene, so the numbers and the wiring are the scene's own (each balloon's size,
+line, ribbon, writing, shadow and drift, and each press's calls), and sets the screen as a save does: Start over
+shows and the big ribbon says "continue", its longest. It is kept quick on purpose: the fixtures that run after
 it read the Editor's frame time (`LevelControllerTests`), and a test that holds one frame for seconds fails them.
 
 | Test | Guards |
 |---|---|
-| On every screen Play's room keeps all of it above all of Continue (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: with Play at the bottom of its room and Continue at the top of its own, the bottom of Play's ribbon is at least 14 canvas units over the top of Continue's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and Play's shadow stops at least 12 short of where Continue's line is tied on. Both have travel, and both stay on the screen |
-| Drifting, a ribbon hangs no lower than its room allows for | Six seconds of the scene's two balloons through `NewDrift` at 9:16: neither ribbon reaches more than 2 units below what the rooms count on, nothing of Continue's rises over its balloon, and the two stay 12 apart. Both ribbons must carry their writing, and Play must have drifted. Ten simulated minutes, done by hand when the layout was built, found a dip of under 1 |
+| The big balloon's press goes to the choice as Main | Its On Scale Complete calls `LaunchChoiceView.Main` (Play, or Continue with a save), not `StartOver`, and never `LaunchPlayTrigger` directly: the ascent waits for the choice |
+| Start over's press goes to the choice as Start over | It calls `LaunchChoiceView.StartOver`, never `Main`, and never `LaunchPlayTrigger` directly |
+| The banner is the big balloon's ribbon and presses the big balloon | The big ribbon is a raycast target with a `TapRelay` to the big balloon's `ScaleDownButton`, so it is Play or Continue as the balloon is; Start over's ribbon takes no tap |
+| The banner takes a tap on the ribbon and not beside it | `ClothRibbonGraphic.Covers` on the big balloon's drifting cloth: the middle of the ribbon takes it, a point 40 units above and the balloon's centre don't |
+| The choice has both balloons, and the scope hands it to the controller | `LaunchChoiceView`'s `_main` and `_startOver`, `LaunchLifetimeScope._choiceView`, and Start over ships hidden |
+| On every screen the big balloon's room keeps all of it above all of Start over's (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: with the big balloon at the bottom of its room and Start over at the top of its own, the bottom of the big ribbon is at least 14 canvas units over the top of Start over's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and the big balloon's shadow stops at least 12 short of where Start over's line is tied on. Both have travel, and both stay on the screen |
+| Drifting, a ribbon hangs no lower than its room allows for | Six seconds of the scene's two balloons through `NewDrift` at 9:16: neither ribbon reaches more than 2 units below what the rooms count on, nothing of Start over's rises over its balloon, and the two stay 12 apart. Both ribbons must carry their writing, and the big balloon must have drifted. Ten simulated minutes, done by hand when the layout was built, found a dip of under 1 |
 | The upper room and the lower room leave the gap | `BalloonReach.RoomAbove` / `RoomBelow`: the upper balloon at its lowest is exactly the gap over the lower at its highest, each keeps the edge's clearance, and the travel is split evenly |
 | The lower balloon's shadow stays the gap under the upper balloon | A shadow that reaches past the body counts in its place toward the gap, and the travel is still split evenly |
 | Alone, a balloon has the whole height | `RoomAlone` |
 | A screen too short for both | Neither room has travel |
+
+### Launch choice (`LaunchChoiceControllerTests`) — 7 tests
+
+What the launch balloons do, with and without a saved run, through fakes of the view and the ascent and a real
+`RunResumeRequest`. The banner passes its tap to the big balloon (wiring above), so the big balloon's press is
+the banner's too.
+
+| Test | Guards |
+|---|---|
+| With no save, the screen offers Play alone; with a save, Continue and Start over | `Offer` gets whether `IRunSave` holds a run |
+| With no save, the big balloon plays a new run | The ascent plays and nothing is handed to resume |
+| With a save, the big balloon continues the saved run | The resume is requested, then the ascent plays |
+| With a save, Start over plays a new run | The ascent plays and the saved run is not resumed |
+| Only the first press counts | Start over then the big balloon: one ascent, no resume |
+| After dispose a press does nothing | The subscriptions go with the controller |
 
 ### `PauseServiceTests` — 9 tests
 

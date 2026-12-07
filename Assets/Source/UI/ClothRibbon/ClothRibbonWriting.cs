@@ -31,6 +31,12 @@ namespace BalloonParty.UI.ClothRibbon
         private float _length;
         private float _height;
 
+        /// <summary>The line written on both faces; laid out again at the next <see cref="Layout" />.</summary>
+        internal void Write(string line)
+        {
+            _front.SetText(line);
+        }
+
         /// <summary>
         ///     Lays both copies of the line out flat on a ribbon <paramref name="height" /> tall and returns the length
         ///     the ribbon needs to carry it.

@@ -1222,9 +1222,9 @@ namespace BalloonParty.Editor.Staging
             };
         }
 
-        // The launch Play button's own actions (it hides itself, the launch screen animates out, the preloaded game
-        // scene takes over from the launcher's), all but LaunchPlayTrigger's, which waits out the cloud scroll
-        // before the switch to the game that Begin makes at once.
+        // The launch screen's big balloon's own actions (it hides itself, the launch screen animates out, the preloaded
+        // game scene takes over from the launcher's), all but its LaunchChoiceView call, whose ascent waits out the cloud
+        // scroll before the switch to the game that Begin makes at once, and whose Continue would resume a saved run.
         private static void PressLaunchPlay()
         {
             foreach (var button in Object.FindObjectsByType<ScaleDownButton>())
@@ -1237,7 +1237,8 @@ namespace BalloonParty.Editor.Staging
                 var states = new List<(int index, UnityEventCallState state)>();
                 for (var i = 0; i < onPress.GetPersistentEventCount(); i++)
                 {
-                    if (onPress.GetPersistentTarget(i) is LaunchPlayTrigger)
+                    if (onPress.GetPersistentTarget(i) is LaunchChoiceView
+                        && onPress.GetPersistentMethodName(i) == nameof(LaunchChoiceView.Main))
                     {
                         states.Add((i, onPress.GetPersistentListenerState(i)));
                         onPress.SetPersistentListenerState(i, UnityEventCallState.Off);

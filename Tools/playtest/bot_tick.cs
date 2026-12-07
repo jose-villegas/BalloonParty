@@ -316,9 +316,10 @@ if (nav != "GameOver")
 }
 if (nav == "Launch")
 {
-    // Play mode entered from the Launcher scene waits on its Play button. The bot taps it the way a finger
-    // does (AutoplayTap, as the device autoplay), so its press animation and the ascend play, after a
-    // moment on the screen, and taps again only if a tap plainly didn't take.
+    // Play mode entered from the Launcher scene waits on its balloons. The bot taps the one that starts a new
+    // run (Play, or Start over while a run is saved) the way a finger does (AutoplayTap, as the device
+    // autoplay), so its press animation and the ascend play, after a moment on the screen, and taps again only
+    // if a tap plainly didn't take.
     var now = (float)UnityEditor.EditorApplication.timeSinceStartup;
     var seenKey = LaunchSeenKey + botId;
     var seen = UnityEditor.SessionState.GetFloat(seenKey, -1f);
@@ -331,12 +332,11 @@ if (nav == "Launch")
     var tapKey = LaunchTapKey + botId;
     if (now - seen >= LaunchPressDelay && now - UnityEditor.SessionState.GetFloat(tapKey, -100f) >= LaunchRetapDelay)
     {
-        var tap = asm.GetType("BalloonParty.Cheats.Autoplay.AutoplayTap").GetMethod("ButtonThatCalls", staticFlags)
-            .MakeGenericMethod(typeof(BalloonParty.Game.LaunchPlayTrigger));
-        if ((bool)tap.Invoke(null, new object[] { "Play" }))
+        var tap = asm.GetType("BalloonParty.Cheats.Autoplay.AutoplayTap").GetMethod("LaunchNewRun", staticFlags);
+        if ((bool)tap.Invoke(null, null))
         {
             UnityEditor.SessionState.SetFloat(tapKey, now);
-            return time + " LAUNCH tapped Play";
+            return time + " LAUNCH tapped a new run";
         }
     }
 

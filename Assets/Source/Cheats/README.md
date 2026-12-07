@@ -48,8 +48,10 @@ ships.
   retry or Restart; a retry press that leaves the screen up (an ad that staged nothing) is followed 6 s later
   by the next answer down. `free` takes only the retries that cost no ad and ends the session at the first
   loss that would need one. Each answer is a marker line in the ticks, which the report counts.
-- `AutoplayTap` presses those buttons as a finger does. It finds the button that calls
-  `LaunchPlayTrigger.Play` (or `GameOverScreen.OnRestartPressed`, `OnRetryPressed`, `OnBonusRetryPressed`), from a Button's On Click or a
+- `AutoplayTap` presses those buttons as a finger does. On the launch screen it taps the balloon that starts a
+  new run (`LaunchNewRun`: the one calling `LaunchChoiceView.StartOver` while it shows, else the one calling
+  `LaunchChoiceView.Main`, which is then Play), so a bot never takes Continue; elsewhere it finds the button that
+  calls `GameOverScreen.OnRestartPressed`, `OnRetryPressed` or `OnBonusRetryPressed`, from a Button's On Click or a
   `ScaleDownButton`'s On Scale Complete, raycasts the event system at its centre, and sends pointer down, up
   and click to what that hits. So every listener runs (the press animation, the scene load, the title
   animation), a covered button isn't tapped through, and the bot goes through the same screens a player does

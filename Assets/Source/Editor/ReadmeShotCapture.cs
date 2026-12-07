@@ -204,7 +204,7 @@ namespace BalloonParty.Editor
         {
             Until(() => Navigation.Current.Value == NavigationState.Launch, LaunchTimeout);
             Wait(1.5f);
-            Until(() => AutoplayTap.ButtonThatCalls<LaunchPlayTrigger>("Play"), LaunchTimeout);
+            Until(() => AutoplayTap.LaunchNewRun(), LaunchTimeout);
             Until(() => Navigation.Current.Value == NavigationState.Game, LaunchTimeout);
             Do(Prepare);
 

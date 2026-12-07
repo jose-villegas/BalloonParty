@@ -6,13 +6,13 @@ using UnityEngine;
 namespace BalloonParty.Game
 {
     /// <summary>
-    ///     Play button for the launch screen: rolls the clouds (the ascend scroll) for
-    ///     <see cref="_ascendDuration" /> and only THEN transitions to Game — so the game doesn't appear
-    ///     until the initial scroll finishes. Wire this to the Play button's onClick in place of the plain
-    ///     <c>NavigationTrigger</c>. The cloud field (<c>BackgroundFieldService</c>) reflects the scroll from
+    ///     The launch screen's way out: rolls the clouds (the ascend scroll) for <see cref="_ascendDuration" /> and
+    ///     only THEN transitions to Game — so the game doesn't appear until the initial scroll finishes. No button
+    ///     calls it: <see cref="LaunchChoiceController" /> plays it once a balloon's press has decided between a new
+    ///     run and Continue. The cloud field (<c>BackgroundFieldService</c>) reflects the scroll from
     ///     <see cref="LaunchAscend" />; it's held afterwards, so the game continues at the same scroll.
     /// </summary>
-    public class LaunchPlayTrigger : MonoBehaviour
+    public class LaunchPlayTrigger : MonoBehaviour, ILaunchAscent
     {
         [Tooltip("World-space distance the clouds roll during the launch ascend.")]
         [SerializeField] private Vector2 _ascendScroll = new(0f, 3f);
@@ -22,9 +22,9 @@ namespace BalloonParty.Game
 
         private bool _triggered;
 
-        internal bool Triggered => _triggered;
+        bool ILaunchAscent.Triggered => _triggered;
 
-        public void Play()
+        void ILaunchAscent.Play()
         {
             if (_triggered)
             {

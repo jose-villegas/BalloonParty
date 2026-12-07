@@ -1,0 +1,21 @@
+using System;
+using UniRx;
+
+namespace BalloonParty.Game
+{
+    /// <summary>The launch screen's balloons as <see cref="LaunchChoiceController" /> sees them.</summary>
+    internal interface ILaunchChoiceView
+    {
+        /// <summary>The big balloon, or the banner, pressed.</summary>
+        IObservable<Unit> MainPressed { get; }
+
+        /// <summary>The small Start over balloon pressed.</summary>
+        IObservable<Unit> StartOverPressed { get; }
+
+        /// <summary>
+        ///     Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the
+        ///     big balloon says Play alone.
+        /// </summary>
+        void Offer(bool saved);
+    }
+}

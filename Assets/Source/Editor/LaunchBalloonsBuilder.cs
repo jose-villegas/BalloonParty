@@ -17,22 +17,25 @@ namespace BalloonParty.Editor
     /// <summary>
     ///     Builds the launch screen's two drifting balloons in the Launcher scene, replacing any built before.
     ///     <para>
-    ///         Play keeps its own balloon, the Play button where the launch canvas has it. Its label comes off the
-    ///         button's prefab, and a root stretched over the launch canvas, drawn over the button, holds its
-    ///         <see cref="LaunchBalloonView" />, spring line and cloth ribbon with "play" on both faces. A press
-    ///         hides that root along with the button.
+    ///         The big balloon is the Play button where the launch canvas has it. Its label comes off the button's
+    ///         prefab, and a root stretched over the launch canvas, drawn over the button, holds its
+    ///         <see cref="LaunchBalloonView" />, spring line, cloth ribbon with "play" on both faces, and the
+    ///         <see cref="LaunchChoiceView" />. The button's press calls <see cref="LaunchChoiceView.Main" /> in
+    ///         place of <c>LaunchPlayTrigger.Play</c> and hides that root along with the button. The ribbon is the
+    ///         banner: it takes a tap where it hangs and passes it on to the button (<see cref="TapRelay" />).
     ///     </para>
     ///     <para>
-    ///         Continue is a root of its own, drawn over Play: a <see cref="LaunchBalloonView" /> and
-    ///         <see cref="LaunchContinueView" />, the line, the ribbon saying "continue", and a small white copy of
-    ///         the Play balloon. The copy keeps Play's press actions (hide, title out, scene activation), with Play's
-    ///         <c>LaunchPlayTrigger.Play</c> swapped for <see cref="LaunchContinueView.Continue" />, which plays the
-    ///         ascent itself once the resume is requested; its hide hides the whole Continue, and its scene
-    ///         activation is Play's own. Starts inactive: the controller shows it only while a run is saved.
+    ///         Start over is a root of its own, drawn over the big balloon: a <see cref="LaunchBalloonView" />, the
+    ///         line, the ribbon saying "start over", and a small white copy of the big balloon. The copy keeps the
+    ///         big balloon's press actions (hide, title out, scene activation), with
+    ///         <see cref="LaunchChoiceView.Main" /> swapped for <see cref="LaunchChoiceView.StartOver" />; its hide
+    ///         hides the whole of Start over, and its scene activation is the big balloon's own. Starts inactive: it
+    ///         shows only while a run is saved, when the big balloon's ribbon says "continue".
     ///     </para>
-    ///     Each balloon is handed the other, to share the screen with while both show: Play its upper part,
-    ///     Continue its lower. A balloon's line and ribbon are drawn after the balloon, whose first child is its
+    ///     Each balloon is handed the other, to share the screen with while both show: the big one its upper part,
+    ///     Start over its lower. A balloon's line and ribbon are drawn after the balloon, whose first child is its
     ///     shadow: the shadow shifts with the light and must never darken the ribbon hanging under it.
+    ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
     {
@@ -40,19 +43,19 @@ namespace BalloonParty.Editor
         private const string RibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
-        private const float ContinueScale = 0.36f;
+        private const float StartOverScale = 0.36f;
 
-        // Play is the large balloon, so its ribbon is larger and its line shorter, and it drifts more slowly.
-        private const float PlayRibbonHeight = 18f;
-        private const float PlayLineLength = 20f;
-        private const float PlaySpeed = 10f;
-        private const float PlayAcceleration = 8f;
+        // The big balloon's ribbon is larger and its line shorter, and it drifts more slowly.
+        private const float MainRibbonHeight = 18f;
+        private const float MainLineLength = 20f;
+        private const float MainSpeed = 10f;
+        private const float MainAcceleration = 8f;
 
-        private static readonly Ribbon PlayRibbon = new("play", 14f);
-        private static readonly Ribbon ContinueRibbon = new("continue", 9.5f);
+        private static readonly Ribbon MainRibbon = new("play", 14f);
+        private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
 
         // A little above the middle of the room it drifts in: alone, the ribbon hangs about the middle of the screen.
-        private static readonly Vector2 PlayStart = new(0.5f, 0.57f);
+        private static readonly Vector2 MainStart = new(0.5f, 0.57f);
 
         private static readonly Color White = new(0.97f, 0.97f, 0.98f, 1f);
 
@@ -64,7 +67,7 @@ namespace BalloonParty.Editor
         private static readonly Color InkColor = new(0.2f, 0.2f, 0.2f, 1f);
 
         [MenuItem("Tools/BalloonParty/Launch/Build Balloons")]
-        private static void Build()
+        internal static void Build()
         {
             var scene = SceneManager.GetSceneByPath(ScenePath);
             var openedHere = !scene.isLoaded;
@@ -89,7 +92,7 @@ namespace BalloonParty.Editor
         {
             // Taking the label off the button's prefab can replace the button's objects in the scene, so it goes
             // first and everything is looked up after it.
-            RemoveLabel(FindPlayButton(scene, Find<LaunchPlayTrigger>(scene)));
+            RemoveLabel(FindMainButton(scene));
 
             var play = Find<LaunchPlayTrigger>(scene);
             var scope = Find<LaunchLifetimeScope>(scene);
@@ -99,44 +102,58 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            var playButton = FindPlayButton(scene, play);
-            if (playButton == null)
+            var mainButton = FindMainButton(scene);
+            if (mainButton == null)
             {
-                Debug.LogError("[LaunchBalloonsBuilder] No button in the Launcher scene calls LaunchPlayTrigger.Play.");
+                Debug.LogError("[LaunchBalloonsBuilder] No button in the Launcher scene calls LaunchPlayTrigger.Play " +
+                    "or LaunchChoiceView.Main.");
                 return false;
             }
 
-            RemoveBuilt(scene, playButton);
-            var source = playButton.gameObject;
-            var playView = BuildPlay(playButton);
-            var continueView = BuildContinue(source, play, scope);
-            SetOther(playView, continueView);
-            SetOther(continueView, playView);
+            RemoveBuilt(scene, mainButton, play);
+            var source = mainButton.gameObject;
+            var mainView = BuildMain(mainButton, out var choice);
+            var startOverView = BuildStartOver(source, choice);
+            SetOther(mainView, startOverView);
+            SetOther(startOverView, mainView);
 
-            Debug.Log("[LaunchBalloonsBuilder] Built the Play and Continue balloons; tune each on its LaunchBalloonView.");
+            var choiceObject = new SerializedObject(choice);
+            choiceObject.FindProperty("_main").objectReferenceValue = mainView;
+            choiceObject.FindProperty("_startOver").objectReferenceValue = startOverView;
+            choiceObject.ApplyModifiedPropertiesWithoutUndo();
+
+            var scopeObject = new SerializedObject(scope);
+            scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;
+            scopeObject.ApplyModifiedProperties();
+
+            Debug.Log("[LaunchBalloonsBuilder] Built the launch balloons; tune each on its LaunchBalloonView.");
             return true;
         }
 
-        private static LaunchBalloonView BuildPlay(ScaleDownButton button)
+        private static LaunchBalloonView BuildMain(ScaleDownButton button, out LaunchChoiceView choice)
         {
             var source = button.transform;
 
             // Right after the button among its siblings: the line and ribbon are drawn over the balloon, and so
             // over its shadow.
-            var root = NewRoot("PlayRibbon", source.parent, source.GetSiblingIndex() + 1);
-            var view = AddView(root, (RectTransform)source, PlayRibbon);
+            var root = NewRoot("MainRibbon", source.parent, source.GetSiblingIndex() + 1);
+            var view = AddView(root, (RectTransform)source, MainRibbon);
             var viewObject = new SerializedObject(view);
             viewObject.FindProperty("_above").boolValue = true;
-            viewObject.FindProperty("_start").vector2Value = PlayStart;
-            viewObject.FindProperty("_wander._speed").floatValue = PlaySpeed;
-            viewObject.FindProperty("_wander._acceleration").floatValue = PlayAcceleration;
-            viewObject.FindProperty("_cloth._height").floatValue = PlayRibbonHeight;
-            viewObject.FindProperty("_cloth._lineLength").floatValue = PlayLineLength;
+            viewObject.FindProperty("_start").vector2Value = MainStart;
+            viewObject.FindProperty("_wander._speed").floatValue = MainSpeed;
+            viewObject.FindProperty("_wander._acceleration").floatValue = MainAcceleration;
+            viewObject.FindProperty("_cloth._height").floatValue = MainRibbonHeight;
+            viewObject.FindProperty("_cloth._lineLength").floatValue = MainLineLength;
             viewObject.ApplyModifiedPropertiesWithoutUndo();
+
+            MakeBanner(view, button);
+            choice = root.AddComponent<LaunchChoiceView>();
 
             // The button hides itself on a press; its line and ribbon are not its children, so they are hidden too.
             if (button.OnScaleComplete is UnityEvent press)
             {
+                UnityEventTools.AddVoidPersistentListener(press, choice.Main);
                 UnityEventTools.AddBoolPersistentListener(press, root.SetActive, false);
                 EditorUtility.SetDirty(button);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(button);
@@ -145,24 +162,37 @@ namespace BalloonParty.Editor
             return view;
         }
 
-        private static LaunchBalloonView BuildContinue(GameObject source, LaunchPlayTrigger play, LaunchLifetimeScope scope)
+        // The big balloon's ribbon takes a tap wherever it hangs and presses the balloon. The raycaster tests a
+        // graphic's rect before its shape, so the ribbon's rect is stretched over the screen and its shape decides.
+        private static void MakeBanner(LaunchBalloonView view, ScaleDownButton button)
         {
-            var root = NewRoot("Continue", source.transform.parent, source.transform.GetSiblingIndex() + 2);
+            var ribbon = (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
+            ribbon.raycastTarget = true;
+            var rect = ribbon.rectTransform;
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+
+            var relay = ribbon.gameObject.AddComponent<TapRelay>();
+            var relayObject = new SerializedObject(relay);
+            relayObject.FindProperty("_button").objectReferenceValue = button;
+            relayObject.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static LaunchBalloonView BuildStartOver(GameObject source, LaunchChoiceView choice)
+        {
+            var root = NewRoot("StartOver", source.transform.parent, source.transform.GetSiblingIndex() + 2);
             var balloon = Object.Instantiate(source, root.transform);
             balloon.name = "Balloon";
             var balloonRect = (RectTransform)balloon.transform;
             balloonRect.anchorMin = balloonRect.anchorMax = new Vector2(0.5f, 0.5f);
             balloonRect.anchoredPosition = Vector2.zero;
-            balloonRect.localScale = new Vector3(ContinueScale, ContinueScale, 1f);
+            balloonRect.localScale = new Vector3(StartOverScale, StartOverScale, 1f);
             Recolor(balloon);
 
-            var view = AddView(root, balloonRect, ContinueRibbon);
-            var press = root.AddComponent<LaunchContinueView>();
-            RewirePress(balloon.GetComponent<ScaleDownButton>(), play, press, source.GetComponent<SceneTransition>());
-
-            var scopeObject = new SerializedObject(scope);
-            scopeObject.FindProperty("_continueView").objectReferenceValue = press;
-            scopeObject.ApplyModifiedProperties();
+            var view = AddView(root, balloonRect, StartOverRibbon);
+            RewirePress(balloon.GetComponent<ScaleDownButton>(), choice, root, source.GetComponent<SceneTransition>());
 
             root.SetActive(false);
             return view;
@@ -283,8 +313,9 @@ namespace BalloonParty.Editor
             return true;
         }
 
-        // The roots built before, and Play's press action hiding its one, which would be left pointing at nothing.
-        private static void RemoveBuilt(Scene scene, ScaleDownButton playButton)
+        // The roots built before, and the big balloon's press actions on them (hiding its root, calling Main), which
+        // would be left pointing at nothing, along with a call to LaunchPlayTrigger.Play from before the choice.
+        private static void RemoveBuilt(Scene scene, ScaleDownButton mainButton, LaunchPlayTrigger play)
         {
             var built = new HashSet<GameObject>();
             foreach (var root in scene.GetRootGameObjects())
@@ -294,26 +325,32 @@ namespace BalloonParty.Editor
                     built.Add(view.gameObject);
                 }
 
-                foreach (var view in root.GetComponentsInChildren<LaunchContinueView>(true))
+                foreach (var view in root.GetComponentsInChildren<LaunchChoiceView>(true))
                 {
                     built.Add(view.gameObject);
                 }
             }
 
-            if (playButton.OnScaleComplete is UnityEvent press)
+            if (mainButton.OnScaleComplete is UnityEvent press)
             {
                 for (var i = press.GetPersistentEventCount() - 1; i >= 0; i--)
                 {
                     var target = press.GetPersistentTarget(i);
+                    var onBuilt = target switch
+                    {
+                        GameObject hidden => built.Contains(hidden),
+                        Component component => built.Contains(component.gameObject),
+                        _ => false,
+                    };
                     var hides = press.GetPersistentMethodName(i) == nameof(GameObject.SetActive);
-                    if (hides && (target == null || (target is GameObject hidden && built.Contains(hidden))))
+                    if (onBuilt || (hides && target == null) || target == play)
                     {
                         UnityEventTools.RemovePersistentListener(press, i);
                     }
                 }
 
-                EditorUtility.SetDirty(playButton);
-                PrefabUtility.RecordPrefabInstancePropertyModifications(playButton);
+                EditorUtility.SetDirty(mainButton);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(mainButton);
             }
 
             foreach (var root in built)
@@ -339,12 +376,12 @@ namespace BalloonParty.Editor
             }
         }
 
-        // The view requests the resume and then plays the ascent, so Play's own calls come off the copy, along with
-        // Play's hiding of its own ribbon. The copy's hide is retargeted to the whole Continue, and its scene
-        // activation to Play's SceneTransition, the copied one removed: it would preload a second Game scene the
-        // moment the balloon first shows.
+        // The copy calls StartOver in place of the big balloon's Main, and the big balloon's hiding of its own
+        // ribbon comes off. The copy's hide is retargeted to the whole of Start over, and its scene activation to
+        // the big balloon's SceneTransition, the copied one removed: it would preload a second Game scene the moment
+        // the balloon first shows.
         private static void RewirePress(
-            ScaleDownButton button, LaunchPlayTrigger play, LaunchContinueView view, SceneTransition playTransition)
+            ScaleDownButton button, LaunchChoiceView choice, GameObject root, SceneTransition mainTransition)
         {
             if (button.OnScaleComplete is not UnityEvent press)
             {
@@ -356,22 +393,22 @@ namespace BalloonParty.Editor
             {
                 var target = press.GetPersistentTarget(i);
                 var hides = press.GetPersistentMethodName(i) == nameof(GameObject.SetActive);
-                if (target == play || (hides && target != button.gameObject))
+                if (target == choice || (hides && target != button.gameObject))
                 {
                     UnityEventTools.RemovePersistentListener(press, i);
                 }
                 else if (hides)
                 {
-                    UnityEventTools.RegisterBoolPersistentListener(press, i, view.gameObject.SetActive, false);
+                    UnityEventTools.RegisterBoolPersistentListener(press, i, root.SetActive, false);
                 }
-                else if (copiedTransition != null && target == copiedTransition && playTransition != null)
+                else if (copiedTransition != null && target == copiedTransition && mainTransition != null)
                 {
-                    UnityEventTools.RegisterVoidPersistentListener(press, i, playTransition.Load);
+                    UnityEventTools.RegisterVoidPersistentListener(press, i, mainTransition.Load);
                 }
             }
 
-            UnityEventTools.AddVoidPersistentListener(press, view.Continue);
-            if (copiedTransition != null && playTransition != null)
+            UnityEventTools.AddVoidPersistentListener(press, choice.StartOver);
+            if (copiedTransition != null && mainTransition != null)
             {
                 Object.DestroyImmediate(copiedTransition);
             }
@@ -379,29 +416,39 @@ namespace BalloonParty.Editor
             EditorUtility.SetDirty(button);
         }
 
-        private static ScaleDownButton FindPlayButton(Scene scene, LaunchPlayTrigger play)
+        // The big balloon: the button whose press leaves the launch screen, through the choice once it is built and
+        // straight to the ascent before.
+        private static ScaleDownButton FindMainButton(Scene scene)
         {
-            if (play == null)
-            {
-                return null;
-            }
-
             foreach (var root in scene.GetRootGameObjects())
             {
                 foreach (var button in root.GetComponentsInChildren<ScaleDownButton>(true))
                 {
-                    var press = button.OnScaleComplete;
-                    for (var i = 0; i < press.GetPersistentEventCount(); i++)
+                    var built = button.GetComponentInParent<LaunchBalloonView>(true) != null;
+                    if (!built && LeavesTheScreen(button.OnScaleComplete))
                     {
-                        if (press.GetPersistentTarget(i) == play && press.GetPersistentMethodName(i) == "Play")
-                        {
-                            return button;
-                        }
+                        return button;
                     }
                 }
             }
 
             return null;
+        }
+
+        private static bool LeavesTheScreen(UnityEventBase press)
+        {
+            for (var i = 0; i < press.GetPersistentEventCount(); i++)
+            {
+                var target = press.GetPersistentTarget(i);
+                var method = press.GetPersistentMethodName(i);
+                if ((target is LaunchPlayTrigger && method == "Play")
+                    || (target is LaunchChoiceView && method == nameof(LaunchChoiceView.Main)))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static T Find<T>(Scene scene) where T : Component

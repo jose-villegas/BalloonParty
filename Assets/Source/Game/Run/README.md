@@ -53,8 +53,8 @@ boundaries only: a resume replays the saved level from its start, so there's no 
 restore.
 
 ```
-launch → save exists → the Continue balloon drifts about beside Play
-       → LaunchContinueController: IRunResumeRequest.Request(), then the Play ascent
+launch → save exists → the big balloon says Continue, the small Start over balloon drifts below it
+       → big balloon or banner pressed → LaunchChoiceController: IRunResumeRequest.Request(), then the ascent
        → RunResumeController (still on Launch): IRunSave.TryLoad → RetryTracker.PrepareResume(snapshot)
                                                → RunController.ResumeRun()
        → ascent ends → Game, the first spawn lays out level N; on a meadow, water or page level the
@@ -78,7 +78,7 @@ cinematic. `RestoreLoss` publishes `GameOverMessage` with `Restored` set, withou
 recorded, sounded and scored when it happened, so the loss cinematic skips its beat (the screen shows bare,
 and a dismiss restarts at once), the game-over sting stays quiet, and telemetry writes nothing for it.
 
-A save is dropped when the player starts over (a fresh restart) or presses Play instead of Continue.
+A save is dropped when the player starts over (a fresh restart) or presses Start over on the launch screen instead of Continue.
 Playing the Game scene directly in the Editor leaves `Launch` without a resume too, so it clears the save. A loss arriving during a `BlocksLoss` cinematic or the `LevelUp` state is **deferred,
 never dropped** — `RunController` marks it pending and fires `EndRun()` the moment navigation
 returns to `Game`. Outside those gates, `EndRun()` only commits from `NavigationState.Game`

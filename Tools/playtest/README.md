@@ -89,7 +89,8 @@ press the autoplay gives the screen 6 s to leave before it presses the next answ
    cheat, which goes for a golden balloon first, then a heart balloon that counts, then score) and
    removes itself when Play mode ends, a newer session replaces it, or ticks stop coming
    for 10 s. If Play mode starts on the launch screen (the Editor has the Launcher scene open), a tick
-   taps its Play button the way a finger does, after 1.5 s on the screen (the device autoplay's
+   taps the balloon that starts a new run (Play, or Start over while a run is saved; never Continue)
+   the way a finger does, after 1.5 s on the screen (the device autoplay's
    `AutoplayTap`), so the press and the ascend play as they would for a player. What a game over gets is
    `--on-loss` (below); by default the session ends there, so each one is a single run: how long it lasted
    and what lost it.

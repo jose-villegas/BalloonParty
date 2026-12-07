@@ -185,7 +185,7 @@ namespace BalloonParty.Cheats.Autoplay
                 return;
             }
 
-            if (AutoplayTap.ButtonThatCalls<LaunchPlayTrigger>(nameof(LaunchPlayTrigger.Play)))
+            if (AutoplayTap.LaunchNewRun())
             {
                 if (_nextPlayTap > 0f)
                 {

@@ -17,12 +17,43 @@ namespace BalloonParty.UI.ClothRibbon
         [Tooltip("How strongly a fold's sideways lean shades it: the cloth's normal leans little for a deep fold.")]
         [SerializeField] [Min(0f)] private float _foldShading = 2.5f;
 
+        [Tooltip("As a raycast target, how far past its long edges the ribbon still takes a tap, in canvas units. " +
+                 "The rect must cover wherever the ribbon goes: the raycaster tests that first.")]
+        [SerializeField] [Min(0f)] private float _tapMargin = 4f;
+
         private RibbonCloth _cloth;
+
+        public override bool Raycast(Vector2 sp, Camera eventCamera)
+        {
+            return _cloth != null
+                && RectTransformUtility.ScreenPointToLocalPointInRectangle(rectTransform, sp, eventCamera, out var local)
+                && Covers(_cloth, local, _tapMargin)
+                && base.Raycast(sp, eventCamera);
+        }
 
         internal void Draw(RibbonCloth cloth)
         {
             _cloth = cloth;
             SetVerticesDirty();
+        }
+
+        /// <summary>
+        ///     Whether <paramref name="point" />, in the cloth's space, lies on the ribbon as it hangs now, or within
+        ///     <paramref name="margin" /> of its long edges.
+        /// </summary>
+        internal static bool Covers(RibbonCloth cloth, Vector2 point, float margin)
+        {
+            for (var column = 0; column < cloth.Columns - 1; column++)
+            {
+                Edges(cloth, column, margin, out var topA, out var bottomA);
+                Edges(cloth, column + 1, margin, out var topB, out var bottomB);
+                if (InTriangle(point, topA, topB, bottomB) || InTriangle(point, topA, bottomB, bottomA))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -46,6 +77,29 @@ namespace BalloonParty.UI.ClothRibbon
             // The shadow's copy first, so it draws under the ribbon; BalloonParty/Sprite/CelRibbon moves it.
             AddStrip(vh, true);
             AddStrip(vh, false);
+        }
+
+        // A column's two edge points, flat on the screen, each pushed out across the ribbon by the margin.
+        private static void Edges(RibbonCloth cloth, int column, float margin, out Vector2 top, out Vector2 bottom)
+        {
+            top = cloth.ClothPoint(column, 0);
+            bottom = cloth.ClothPoint(column, Rows - 1);
+            var across = (bottom - top).normalized * margin;
+            top -= across;
+            bottom += across;
+        }
+
+        private static bool InTriangle(Vector2 p, Vector2 a, Vector2 b, Vector2 c)
+        {
+            var ab = Cross(a, b, p);
+            var bc = Cross(b, c, p);
+            var ca = Cross(c, a, p);
+            return (ab >= 0f && bc >= 0f && ca >= 0f) || (ab <= 0f && bc <= 0f && ca <= 0f);
+        }
+
+        private static float Cross(Vector2 a, Vector2 b, Vector2 p)
+        {
+            return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
         }
 
         private void AddStrip(VertexHelper vh, bool shadow)
