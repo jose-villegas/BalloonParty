@@ -13,12 +13,12 @@ streaks of one colour for multipliers, and keep the board from filling up.
 - **Levels.** Each level brings new balloons and threats: puff clouds, bushes, armour. A level-up offers a
   pick of upgrades for the rest of the run.
 - **Runs.** A lost run can be retried from the level it reached, and one left midway is offered as Continue
-  at the next launch.
+  at the next launch. The launch screen's Settings balloon sets the effects and music volume.
 
 ## Scenarios
 
 The run moves through Sky, Meadow and Water under a day that turns to night, and now and then a level is a
-bonus, drawn on a page of paper. Top row: morning. Bottom row: night.
+bonus, drawn on a page of paper. Every run meets all four in its first ten levels. Top row: morning. Bottom row: night.
 
 | Sky | Meadow | Water | Bonus level |
 |---|---|---|---|
