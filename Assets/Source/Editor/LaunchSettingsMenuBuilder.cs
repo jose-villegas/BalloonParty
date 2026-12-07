@@ -85,6 +85,10 @@ namespace BalloonParty.Editor
             var node = Node(name, parent);
             Size(node.gameObject, -1f, SliderHeight);
 
+            // The well's column doesn't stretch its children, and a slider wants no width of its own: without
+            // this it would be laid out zero wide, its knob alone in the middle.
+            node.GetComponent<LayoutElement>().flexibleWidth = 1f;
+
             // The slider's own image only takes the drags; the layers draw it.
             var taps = node.gameObject.AddComponent<Image>();
             taps.color = Color.clear;

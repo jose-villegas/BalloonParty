@@ -249,6 +249,31 @@ namespace BalloonParty.Tests.Game
             Assert.That(card.GetComponent<TimeOfDayTint>(), Is.Not.Null, "the faces take the time-of-day light");
         }
 
+        // The well's column doesn't stretch its children, so a slider that asks for no width is laid out zero wide:
+        // no groove, its knob alone in the middle. A copy of the card is laid out, as the hidden menu can't be.
+        [Test]
+        public void TheMenusSliders_SpanTheWell()
+        {
+            var card = Object.Instantiate(_menu.transform.Find("Panel").gameObject);
+            try
+            {
+                var rect = (RectTransform)card.transform;
+                LayoutRebuilder.ForceRebuildLayoutImmediate(rect);
+                var well = (RectTransform)card.transform.Find("Volumes");
+                var inside = well.rect.width - well.GetComponent<VerticalLayoutGroup>().padding.horizontal;
+                Assert.That(inside, Is.GreaterThan(rect.rect.width * 0.5f), "the well spans the card");
+                foreach (var slider in card.GetComponentsInChildren<Slider>())
+                {
+                    Assert.That(((RectTransform)slider.transform).rect.width, Is.EqualTo(inside).Within(0.5f),
+                        $"{slider.name} spans the well");
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(card);
+            }
+        }
+
         // Width over height, portrait: tall phones, a 9:16 phone, a 10:16 tablet and a 3:4 tablet.
         [TestCase(9f / 21f)]
         [TestCase(9f / 20f)]
