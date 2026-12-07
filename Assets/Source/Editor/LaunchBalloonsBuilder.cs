@@ -36,8 +36,8 @@ namespace BalloonParty.Editor
     ///         Settings is another small white copy with its own root, drawn last, its ribbon saying "settings". Its
     ///         press does one thing, <see cref="LaunchChoiceView.Settings" />, and the balloon springs back after it,
     ///         as it stays on the screen. It always shows. The menu it opens (<see cref="LaunchSettingsView" />) is the
-    ///         launch canvas's last child, over everything: a backdrop that closes it, and a panel with a slider for
-    ///         the sound effects, one for the music and a Done button. It starts hidden.
+    ///         launch canvas's last child, over everything, built in the game-over screen's theme by
+    ///         <see cref="LaunchSettingsMenuBuilder" />. It starts hidden.
     ///     </para>
     ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
     ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show, Settings at the
@@ -51,9 +51,6 @@ namespace BalloonParty.Editor
         private const string RibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
-        private const string StandardSpritePath = "UI/Skin/UISprite.psd";
-        private const string BackgroundSpritePath = "UI/Skin/Background.psd";
-        private const string KnobSpritePath = "UI/Skin/Knob.psd";
         private const float StartOverScale = 0.36f;
 
         // Stacked top to bottom while they share the screen.
@@ -73,13 +70,6 @@ namespace BalloonParty.Editor
         private const float SettingsRibbonHeight = 12f;
         private const float SettingsLineLength = 10f;
 
-        // The menu's panel, in canvas units: the launch canvas is 225 wide at its reference, about 196 on the
-        // tallest phones.
-        private const float PanelWidth = 170f;
-        private const float PanelHeight = 168f;
-        private const float SliderWidth = 136f;
-        private const float SliderHeight = 18f;
-
         private static readonly Ribbon MainRibbon = new("play", 14f);
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
         private static readonly Ribbon SettingsRibbon = new("settings", 9f);
@@ -95,9 +85,6 @@ namespace BalloonParty.Editor
         private static readonly Color BodyColor = new(0.7f, 0.74f, 0.84f, 1f);
         private static readonly Color RibbonColor = new(0.98f, 0.965f, 0.925f, 1f);
         private static readonly Color InkColor = new(0.2f, 0.2f, 0.2f, 1f);
-        private static readonly Color BackdropColor = new(0f, 0f, 0f, 0.45f);
-        private static readonly Color TrackColor = new(0.82f, 0.8f, 0.76f, 1f);
-        private static readonly Color FillColor = new(0.36f, 0.6f, 0.9f, 1f);
 
         [MenuItem("Tools/BalloonParty/Launch/Build Balloons")]
         internal static void Build()
@@ -135,6 +122,14 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            var kit = UiTheme.Kit.Load();
+            if (kit == null)
+            {
+                Debug.LogError("[LaunchBalloonsBuilder] A sprite or font of the UI theme wasn't found; see UiTheme's " +
+                    "paths.");
+                return false;
+            }
+
             var mainButton = FindMainButton(scene);
             if (mainButton == null)
             {
@@ -151,7 +146,9 @@ namespace BalloonParty.Editor
             Stack(settingsView, SettingsRank, mainView, startOverView);
             Stack(mainView, MainRank, settingsView, startOverView);
             Stack(startOverView, StartOverRank, settingsView, mainView);
-            var menu = BuildMenu(mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform);
+            var menu = LaunchSettingsMenuBuilder.Build(
+                mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform, kit);
+            Undo.RegisterCreatedObjectUndo(menu.gameObject, UndoName);
 
             var choiceObject = new SerializedObject(choice);
             choiceObject.FindProperty("_main").objectReferenceValue = mainView;
@@ -281,109 +278,6 @@ namespace BalloonParty.Editor
             balloonRect.localScale = new Vector3(scale, scale, 1f);
             Recolor(balloon);
             return balloon;
-        }
-
-        // Over everything on the launch canvas. The backdrop takes every tap beside the panel, so no balloon can be
-        // pressed while the menu is open, and closes it.
-        private static LaunchSettingsView BuildMenu(Transform canvas)
-        {
-            var root = NewRoot("SettingsMenu", canvas, canvas.childCount);
-            var view = root.AddComponent<LaunchSettingsView>();
-            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
-            var standard = AssetDatabase.GetBuiltinExtraResource<Sprite>(StandardSpritePath);
-
-            var backdrop = NewChild("Backdrop", root.transform);
-            Stretch((RectTransform)backdrop.transform);
-            var backdropImage = backdrop.AddComponent<Image>();
-            backdropImage.color = BackdropColor;
-            AddClose(backdrop, backdropImage, view, Selectable.Transition.None);
-
-            var panel = NewChild("Panel", root.transform);
-            ((RectTransform)panel.transform).sizeDelta = new Vector2(PanelWidth, PanelHeight);
-            var panelImage = panel.AddComponent<Image>();
-            panelImage.sprite = standard;
-            panelImage.type = Image.Type.Sliced;
-            panelImage.color = RibbonColor;
-
-            NewLabel("Title", panel.transform, font, "settings", 20f, 62f);
-            NewLabel("EffectsLabel", panel.transform, font, "sound effects", 13f, 32f);
-            var effects = NewSlider("Effects", panel.transform, 12f);
-            NewLabel("MusicLabel", panel.transform, font, "music", 13f, -12f);
-            var music = NewSlider("Music", panel.transform, -32f);
-            UnityEventTools.AddPersistentListener(effects.onValueChanged, view.EffectsChanged);
-            UnityEventTools.AddPersistentListener(music.onValueChanged, view.MusicChanged);
-
-            var done = NewChild("Done", panel.transform);
-            var doneRect = (RectTransform)done.transform;
-            doneRect.sizeDelta = new Vector2(72f, 26f);
-            doneRect.anchoredPosition = new Vector2(0f, -64f);
-            var doneImage = done.AddComponent<Image>();
-            doneImage.sprite = standard;
-            doneImage.type = Image.Type.Sliced;
-            doneImage.color = BodyColor;
-            AddClose(done, doneImage, view, Selectable.Transition.ColorTint);
-            NewLabel("Label", done.transform, font, "done", 15f, 0f);
-
-            var viewObject = new SerializedObject(view);
-            viewObject.FindProperty("_effects").objectReferenceValue = effects;
-            viewObject.FindProperty("_music").objectReferenceValue = music;
-            viewObject.ApplyModifiedPropertiesWithoutUndo();
-
-            root.SetActive(false);
-            return view;
-        }
-
-        private static void AddClose(
-            GameObject target, Graphic graphic, LaunchSettingsView view, Selectable.Transition transition)
-        {
-            var button = target.AddComponent<Button>();
-            button.targetGraphic = graphic;
-            button.transition = transition;
-            UnityEventTools.AddPersistentListener(button.onClick, view.Close);
-        }
-
-        private static void NewLabel(string name, Transform parent, TMP_FontAsset font, string line, float size, float y)
-        {
-            var text = NewText(name, parent, font, new Ribbon(line, size));
-            var rect = text.rectTransform;
-            rect.sizeDelta = new Vector2(PanelWidth, size * 1.4f);
-            rect.anchoredPosition = new Vector2(0f, y);
-        }
-
-        // The UI's stock slider, from 0 to 1, a little taller than stock for a thumb.
-        private static Slider NewSlider(string name, Transform parent, float y)
-        {
-            var resources = new DefaultControls.Resources
-            {
-                standard = AssetDatabase.GetBuiltinExtraResource<Sprite>(StandardSpritePath),
-                background = AssetDatabase.GetBuiltinExtraResource<Sprite>(BackgroundSpritePath),
-                knob = AssetDatabase.GetBuiltinExtraResource<Sprite>(KnobSpritePath),
-            };
-            var slider = DefaultControls.CreateSlider(resources).GetComponent<Slider>();
-            slider.name = name;
-            var rect = (RectTransform)slider.transform;
-            rect.SetParent(parent, false);
-            rect.sizeDelta = new Vector2(SliderWidth, SliderHeight);
-            rect.anchoredPosition = new Vector2(0f, y);
-            foreach (var child in slider.GetComponentsInChildren<Transform>(true))
-            {
-                child.gameObject.layer = parent.gameObject.layer;
-            }
-
-            slider.minValue = 0f;
-            slider.maxValue = 1f;
-            slider.value = 1f;
-            slider.transform.Find("Background").GetComponent<Image>().color = TrackColor;
-            slider.fillRect.GetComponent<Image>().color = FillColor;
-            return slider;
-        }
-
-        private static void Stretch(RectTransform rect)
-        {
-            rect.anchorMin = Vector2.zero;
-            rect.anchorMax = Vector2.one;
-            rect.offsetMin = Vector2.zero;
-            rect.offsetMax = Vector2.zero;
         }
 
         // The view with its line, ribbon and the writing on both of the ribbon's faces, on a root already made.

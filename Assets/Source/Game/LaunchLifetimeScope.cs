@@ -1,4 +1,5 @@
 using BalloonParty.Shared.Diagnostics;
+using BalloonParty.UI;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -40,6 +41,22 @@ namespace BalloonParty.Game
 
             builder.RegisterComponent(_settingsView).As<ILaunchSettingsView>();
             builder.RegisterEntryPoint<LaunchSettingsController>();
+            builder.RegisterBuildCallback(InjectMenuLight);
+        }
+
+        // The menu's card takes the time-of-day light as the game-over card does. The game's scope injects the
+        // tints and speculars it finds showing, and the menu is hidden then, so its own are injected here.
+        private void InjectMenuLight(IObjectResolver resolver)
+        {
+            foreach (var tint in _settingsView.GetComponentsInChildren<TimeOfDayTint>(true))
+            {
+                resolver.Inject(tint);
+            }
+
+            foreach (var specular in _settingsView.GetComponentsInChildren<TimeOfDaySpecular>(true))
+            {
+                resolver.Inject(specular);
+            }
         }
     }
 }

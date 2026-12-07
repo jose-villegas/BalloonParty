@@ -26,7 +26,8 @@ restarts once that pull-back ends.
 - The panel's layout is built by **Tools > BalloonParty > Game Over > Rebuild Layout**
   (`Editor/GameOverLayoutBuilder`): a rounded card sized to its content by layout groups, so a longer label or
   a new tile grows the card instead of spilling out of it. Restyle through the builder, not by hand: running
-  it again replaces hand edits. The prefab is a variant of `Prefabs/UI/Popup/Popup.prefab`; the builder
+  it again replaces hand edits. The theme's pieces (card, plaque, well, button layers, palettes, sizes) are
+  `Editor/UiTheme`'s, shared with the launch screen's settings menu, so the two screens look alike. The prefab is a variant of `Prefabs/UI/Popup/Popup.prefab`; the builder
   removes the base popup's panel, re-creates its Restart button (which a variant can't move), turns the
   popup's glow into a dark dim and hides its rays.
 

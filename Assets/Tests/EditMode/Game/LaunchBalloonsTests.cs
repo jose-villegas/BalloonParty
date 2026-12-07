@@ -2,6 +2,7 @@ using BalloonParty.Game;
 using BalloonParty.Shared.GameState;
 using BalloonParty.UI;
 using BalloonParty.UI.ClothRibbon;
+using BalloonParty.UI.GameOver;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -32,6 +33,7 @@ namespace BalloonParty.Tests.Game
     public class LaunchBalloonsTests
     {
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
+        private const string GameOverPath = "Assets/Prefabs/GameOver/UI/GameOver.prefab";
         private const float Frame = 1f / 60f;
 
         // The room that must be left between two balloons wherever each is in its room, in canvas units. The scene
@@ -210,6 +212,41 @@ namespace BalloonParty.Tests.Game
             }
 
             Assert.That(closes, Is.EqualTo(2), "Done and a tap beside the panel close it");
+        }
+
+        // The menu is made of the game-over screen's pieces: the same card, its title on the same plaque in the same
+        // type, the same green for the one button, and the time-of-day light on its faces.
+        [Test]
+        public void TheMenu_IsInTheGameOverScreensTheme()
+        {
+            var gameOver = AssetDatabase.LoadAssetAtPath<GameObject>(GameOverPath);
+            Assert.That(gameOver, Is.Not.Null, GameOverPath);
+            var gameOverCard = gameOver.transform.Find("Panel");
+            var card = _menu.transform.Find("Panel");
+            Assert.That(card, Is.Not.Null, "the menu has a card");
+
+            foreach (var layer in new[] { "Body", "Smear", "Shadow" })
+            {
+                var image = card.Find(layer).GetComponent<Image>();
+                var theirs = gameOverCard.Find(layer).GetComponent<Image>();
+                Assert.That(image.sprite, Is.SameAs(theirs.sprite), $"the card's {layer}");
+                Assert.That(image.color, Is.EqualTo(theirs.color), $"the card's {layer}");
+            }
+
+            // The test assembly has no TextMesh Pro reference, so the titles are read through their serialized fields.
+            var title = new SerializedObject(card.Find("Plaque/Title").GetComponent<Graphic>());
+            var theirTitle = new SerializedObject(gameOverCard.Find("Plaque/Title").GetComponent<Graphic>());
+            Assert.That(title.FindProperty("m_text").stringValue, Is.EqualTo("Settings"));
+            Assert.That(title.FindProperty("m_sharedMaterial").objectReferenceValue,
+                Is.SameAs(theirTitle.FindProperty("m_sharedMaterial").objectReferenceValue), "the title's type");
+            Assert.That(card.Find("Plaque/Face").GetComponent<Image>().color,
+                Is.EqualTo(gameOverCard.Find("Plaque/Face").GetComponent<Image>().color), "the plaque's colour");
+
+            var done = card.Find("Done");
+            var retry = Reference<Button>(gameOver.GetComponent<GameOverScreen>(), "_retryButton").transform;
+            Assert.That(done.Find("Face").GetComponent<Image>().color,
+                Is.EqualTo(retry.Find("Face").GetComponent<Image>().color), "Done is green as Retry is");
+            Assert.That(card.GetComponent<TimeOfDayTint>(), Is.Not.Null, "the faces take the time-of-day light");
         }
 
         // Width over height, portrait: tall phones, a 9:16 phone, a 10:16 tablet and a 3:4 tablet.
