@@ -14,13 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Audio.Configuration.AudioMixerSettings
   _mixer: {fileID: 24100000, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
   _groups:
-  - {fileID: 24300002, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
-  - {fileID: 24300002, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
-  - {fileID: 24300002, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
-  - {fileID: 24300002, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
+  - {fileID: 24300008, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
+  - {fileID: 24300008, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
+  - {fileID: 24300008, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
+  - {fileID: 24300010, guid: aadd53a7ccce5413693c4dc468ff80b5, type: 2}
   _exposedVolumeParams:
   - 
   - 
   - 
   - 
   _duckVolumeDb: -12
+  _volumeParams:
+  - EffectsVolume
+  - MusicVolume

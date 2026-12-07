@@ -19,6 +19,12 @@ namespace BalloonParty.Audio.Configuration
         [EnumIndexed(typeof(SfxChannel))]
         [SerializeField] private string[] _exposedVolumeParams;
 
+        [Tooltip("Exposed mixer volume parameter per player volume (AudioVolume), set from the launch screen's " +
+                 "settings. Each is the volume of a group of its own, apart from the duck's, so the two never fight. " +
+                 "Empty slot → that volume does nothing.")]
+        [EnumIndexed(typeof(AudioVolume))]
+        [SerializeField] private string[] _volumeParams;
+
         [Tooltip("Volume (dB) a ducked channel drops to while ducked. 0 = unchanged, -80 = muted.")]
         [SerializeField] [Range(-80f, 0f)] private float _duckVolumeDb = -12f;
 
@@ -38,6 +44,12 @@ namespace BalloonParty.Audio.Configuration
             if (_exposedVolumeParams == null || _exposedVolumeParams.Length != count)
             {
                 Array.Resize(ref _exposedVolumeParams, count);
+            }
+
+            var volumes = Enum.GetValues(typeof(AudioVolume)).Length;
+            if (_volumeParams == null || _volumeParams.Length != volumes)
+            {
+                Array.Resize(ref _volumeParams, volumes);
             }
 #endif
         }
@@ -59,6 +71,17 @@ namespace BalloonParty.Audio.Configuration
             if (_exposedVolumeParams != null && index >= 0 && index < _exposedVolumeParams.Length)
             {
                 return _exposedVolumeParams[index];
+            }
+
+            return null;
+        }
+
+        public string VolumeParamFor(AudioVolume volume)
+        {
+            var index = (int)volume;
+            if (_volumeParams != null && index >= 0 && index < _volumeParams.Length)
+            {
+                return _volumeParams[index];
             }
 
             return null;

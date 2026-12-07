@@ -15,5 +15,9 @@ namespace BalloonParty.Audio
         public void SetChannelDucked(SfxChannel channel, bool ducked)
         {
         }
+
+        public void SetVolume(AudioVolume volume, float level)
+        {
+        }
     }
 }

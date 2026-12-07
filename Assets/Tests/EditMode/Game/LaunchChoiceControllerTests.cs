@@ -90,6 +90,17 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void TheSettingsBalloon_NeitherPlaysNorContinues()
+        {
+            Start(saved: true);
+
+            _view.Settings.OnNext(Unit.Default);
+
+            Assert.That(_ascent.Plays, Is.EqualTo(0), "the screen stays");
+            Assert.That(_request.Pending.Value, Is.False);
+        }
+
+        [Test]
         public void AfterDispose_APressDoesNothing()
         {
             var controller = Start(saved: true);
@@ -113,12 +124,15 @@ namespace BalloonParty.Tests.Game
         {
             internal readonly Subject<Unit> Main = new();
             internal readonly Subject<Unit> StartOver = new();
+            internal readonly Subject<Unit> Settings = new();
 
             internal bool? Offered { get; private set; }
 
             public IObservable<Unit> MainPressed => Main;
 
             public IObservable<Unit> StartOverPressed => StartOver;
+
+            public IObservable<Unit> SettingsPressed => Settings;
 
             public void Offer(bool saved)
             {

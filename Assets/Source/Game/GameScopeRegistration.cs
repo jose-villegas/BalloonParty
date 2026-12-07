@@ -516,6 +516,7 @@ namespace BalloonParty.Game
             builder.RegisterInstance(voicePrefab);
             builder.RegisterInstance<IAudioMixerSettings>(mixer);
             builder.Register<IAudioMixerRouter, AudioMixerRouter>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<AudioVolumeController>();
 
             builder.RegisterInstance(new VoiceLimiter(bank.GlobalVoiceCap));
             builder.RegisterInstance(new SfxThrottleGate(() => Time.unscaledTime, CoalesceWindowSeconds, MaxBurstPerWindow));

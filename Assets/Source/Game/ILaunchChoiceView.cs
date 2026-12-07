@@ -6,11 +6,14 @@ namespace BalloonParty.Game
     /// <summary>The launch screen's balloons as <see cref="LaunchChoiceController" /> sees them.</summary>
     internal interface ILaunchChoiceView
     {
-        /// <summary>The big balloon, or the banner, pressed.</summary>
+        /// <summary>The big balloon, or its banner, pressed.</summary>
         IObservable<Unit> MainPressed { get; }
 
-        /// <summary>The small Start over balloon pressed.</summary>
+        /// <summary>The small Start over balloon, or its banner, pressed.</summary>
         IObservable<Unit> StartOverPressed { get; }
+
+        /// <summary>The Settings balloon, or its banner, pressed.</summary>
+        IObservable<Unit> SettingsPressed { get; }
 
         /// <summary>
         ///     Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the

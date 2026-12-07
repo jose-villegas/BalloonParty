@@ -5,11 +5,13 @@ using UnityEngine;
 namespace BalloonParty.Game
 {
     /// <summary>
-    ///     The launch screen's two balloons and what their ribbons say. The big balloon always shows: it says Play,
-    ///     or Continue while a run is saved. The small one shows only while a run is saved and says Start over. Wire
-    ///     <see cref="Main" /> to the big balloon's <c>ScaleDownButton</c> On Scale Complete and
-    ///     <see cref="StartOver" /> to the small one's; the banner passes its tap on to the big balloon's button, so
-    ///     it presses that balloon. <see cref="LaunchChoiceController" /> decides what each press does.
+    ///     The launch screen's balloons and what their ribbons say. The big balloon always shows: it says Play, or
+    ///     Continue while a run is saved. The small one below it shows only while a run is saved and says Start over.
+    ///     The Settings balloon above them always shows. Wire <see cref="Main" /> to the big balloon's
+    ///     <c>ScaleDownButton</c> On Scale Complete, <see cref="StartOver" /> to the small one's and
+    ///     <see cref="Settings" /> to the Settings balloon's; each balloon's banner passes its tap on to its own
+    ///     balloon's button, so it presses that balloon. <see cref="LaunchChoiceController" /> decides what Main and
+    ///     Start over do, <see cref="LaunchSettingsController" /> what Settings does.
     /// </summary>
     public class LaunchChoiceView : MonoBehaviour, ILaunchChoiceView
     {
@@ -27,15 +29,19 @@ namespace BalloonParty.Game
 
         private readonly Subject<Unit> _mainPressed = new();
         private readonly Subject<Unit> _startOverPressed = new();
+        private readonly Subject<Unit> _settingsPressed = new();
 
         IObservable<Unit> ILaunchChoiceView.MainPressed => _mainPressed;
 
         IObservable<Unit> ILaunchChoiceView.StartOverPressed => _startOverPressed;
 
+        IObservable<Unit> ILaunchChoiceView.SettingsPressed => _settingsPressed;
+
         private void OnDestroy()
         {
             _mainPressed.Dispose();
             _startOverPressed.Dispose();
+            _settingsPressed.Dispose();
         }
 
         void ILaunchChoiceView.Offer(bool saved)
@@ -52,6 +58,11 @@ namespace BalloonParty.Game
         public void StartOver()
         {
             _startOverPressed.OnNext(Unit.Default);
+        }
+
+        public void Settings()
+        {
+            _settingsPressed.OnNext(Unit.Default);
         }
     }
 }

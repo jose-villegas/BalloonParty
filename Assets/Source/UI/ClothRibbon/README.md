@@ -1,7 +1,7 @@
 # Cloth Ribbon
 
-A ribbon of cloth with writing on it, hanging from a spring line: the launch screen's big and small
-balloons each carry one (`Game/LaunchBalloonView`). The line and ribbon are simulated together as points joined
+A ribbon of cloth with writing on it, hanging from a spring line: each of the launch screen's
+balloons carries one (`Game/LaunchBalloonView`). The line and ribbon are simulated together as points joined
 by springs, so they swing, stretch a little and flutter as whatever holds the line moves.
 
 ## How it moves
@@ -37,7 +37,7 @@ streams to +x. Drawing drops z.
 | Class | What it draws |
 |---|---|
 | `SpringLineGraphic` | The line, a thin strip through its points |
-| `ClothRibbonGraphic` | The ribbon's three rows as a notched strip, through `BalloonParty/Sprite/CelRibbon` (the card reveal's ribbon shader): each fold shaded by how its normal leans, as seen from the side facing the screen, plus the shader's drop-shadow copy. As a raycast target it takes a tap only on the cloth (`Covers`, with `_tapMargin` past its long edges): the launch screen's banner. The raycaster tests the rect first, so a ribbon that takes taps has its rect stretched over wherever it goes |
+| `ClothRibbonGraphic` | The ribbon's three rows as a notched strip, through `BalloonParty/Sprite/CelRibbon` (the card reveal's ribbon shader): each fold shaded by how its normal leans, as seen from the side facing the screen, plus the shader's drop-shadow copy. As a raycast target it takes a tap only on the cloth (`Covers`, with `_tapMargin` past its long edges): each launch balloon's banner. The raycaster tests the rect first, so a ribbon that takes taps has its rect stretched over wherever it goes |
 | `ClothRibbonWriting` | The line of writing, on both faces: two `TMP_Text`s laid out flat, then every glyph corner carried onto the cloth where it sits. The back's copy is laid along the ribbon the other way (mirrored), so seen from behind, once the ribbon has swung round, it reads the right way. Each glyph shows on the face turned toward the screen where it sits and fades as that part turns edge on |
 
 All three are simulated in their own local space, so they sit together at the same origin. `ClothRibbonWriting.Layout`

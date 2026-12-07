@@ -747,30 +747,35 @@ The view's side of a lance cutting caps (`Plans/PLAN-MeadowMushrooms.md`, *The l
 | The pieces part and turn, then the view switches itself off on a bare stem, still cut, with the pieces' work off; a hit on a cut mushroom does nothing; a cut mid lean starts the pieces where the cap stood and leaves the stem straight; a cut as the cap pops back hands the shader the size it had, and the next mushroom's pieces are full size again | 4 | An `Update` left running on every bare stem for eight seconds; a stem that wobbles with no cap; pieces that jump at the cut |
 | A regrow of another slot is ignored, and of its own pops the cap back past its size and ends whole and asleep; a regrow of a whole mushroom leaves it asleep; back in the pool mid fall the cap is whole, and the next spawn is whole and listens for a cut again | 3 | A pooled stem dealt as the next level's mushroom |
 
-### Launch balloons (`LaunchBalloonsTests`) — 15 cases
+### Launch balloons (`LaunchBalloonsTests`) — 21 cases
 
-The launch screen's big balloon and its small Start over balloon must never cover each other's ribbons, and
-each press, and the banner's tap, must reach the choice it stands for. The fixture opens the shipped
+The launch screen's balloons (Settings at the top, the big balloon, and the small Start over balloon) must
+never cover each other's ribbons, and each press, and each banner's tap, must reach what its balloon stands
+for; the settings menu must be wired to its sliders and its ways out. The fixture opens the shipped
 `Launcher.unity` in a preview scene, so the numbers and the wiring are the scene's own (each balloon's size,
 line, ribbon, writing, shadow and drift, and each press's calls), and sets the screen as a save does: Start over
-shows and the big ribbon says "continue", its longest. It is kept quick on purpose: the fixtures that run after
+shows and the big ribbon says "continue", its longest, so all three balloons share the screen. It is kept quick on purpose: the fixtures that run after
 it read the Editor's frame time (`LevelControllerTests`), and a test that holds one frame for seconds fails them.
 
 | Test | Guards |
 |---|---|
-| The big balloon's press goes to the choice as Main | Its On Scale Complete calls `LaunchChoiceView.Main` (Play, or Continue with a save), not `StartOver`, and never `LaunchPlayTrigger` directly: the ascent waits for the choice |
-| Start over's press goes to the choice as Start over | It calls `LaunchChoiceView.StartOver`, never `Main`, and never `LaunchPlayTrigger` directly |
-| The banner is the big balloon's ribbon and presses the big balloon | The big ribbon is a raycast target with a `TapRelay` to the big balloon's `ScaleDownButton`, so it is Play or Continue as the balloon is; Start over's ribbon takes no tap |
+| The big balloon's press goes to the choice as Main alone | Its On Scale Complete calls `LaunchChoiceView.Main` (Play, or Continue with a save; the fixture finds each balloon by the call), not `StartOver` or `Settings`, and never `LaunchPlayTrigger` directly: the ascent waits for the choice |
+| Start over's press goes to the choice as Start over alone | It calls `LaunchChoiceView.StartOver`, never `Main` or `Settings`, and never `LaunchPlayTrigger` directly |
+| Settings' press opens the menu alone, and the balloon stays | One call, `Settings`; its `ScaleDownButton` springs back; it has no `SceneTransition`; it ships showing |
+| Each banner is its balloon's ribbon and presses its own balloon | Every ribbon is a raycast target with a `TapRelay` to its own balloon's `ScaleDownButton`, so it does what the balloon does |
 | The banner takes a tap on the ribbon and not beside it | `ClothRibbonGraphic.Covers` on the big balloon's drifting cloth: the middle of the ribbon takes it, a point 40 units above and the balloon's centre don't |
-| The choice has both balloons, and the scope hands it to the controller | `LaunchChoiceView`'s `_main` and `_startOver`, `LaunchLifetimeScope._choiceView`, and Start over ships hidden |
-| On every screen the big balloon's room keeps all of it above all of Start over's (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: with the big balloon at the bottom of its room and Start over at the top of its own, the bottom of the big ribbon is at least 14 canvas units over the top of Start over's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and the big balloon's shadow stops at least 12 short of where Start over's line is tied on. Both have travel, and both stay on the screen |
-| Drifting, a ribbon hangs no lower than its room allows for | Six seconds of the scene's two balloons through `NewDrift` at 9:16: neither ribbon reaches more than 2 units below what the rooms count on, nothing of Start over's rises over its balloon, and the two stay 12 apart. Both ribbons must carry their writing, and the big balloon must have drifted. Ten simulated minutes, done by hand when the layout was built, found a dip of under 1 |
-| The upper room and the lower room leave the gap | `BalloonReach.RoomAbove` / `RoomBelow`: the upper balloon at its lowest is exactly the gap over the lower at its highest, each keeps the edge's clearance, and the travel is split evenly |
-| The lower balloon's shadow stays the gap under the upper balloon | A shadow that reaches past the body counts in its place toward the gap, and the travel is still split evenly |
+| The choice has its balloons, and the scope hands it and the menu to the controllers | `LaunchChoiceView`'s `_main` and `_startOver`, `LaunchLifetimeScope._choiceView` and `_settingsView`, and Start over ships hidden |
+| The menu ships hidden, over everything, with its sliders and ways out wired | The launch canvas's last child; the effects and music sliders run from 0 to 1 and report to `EffectsChanged` and `MusicChanged`; Done and the backdrop call `Close` |
+| On every screen each balloon's room keeps all of it above all of the one below (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: the bottom of Settings' ribbon is at least 14 canvas units over the top of the big balloon, and its shadow (Settings is drawn over the big balloon) at least 12; with the big balloon at the bottom of its room and Start over at the top of its own, the bottom of the big ribbon is at least 14 canvas units over the top of Start over's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and the big balloon's shadow stops at least 12 short of where Start over's line is tied on. Each has some travel, and the stack stays on the screen |
+| On a phone every balloon drifts up and down (9:21, 9:20, 9:16) | Each of the three has more than 15 units of travel (18.5 on 9:16, 34 and 38 on the taller two; tablets get 12 on 10:16 and next to none on 3:4) |
+| With no save, Settings and the big balloon share the screen | On a 3:4 tablet, with Start over hidden, the two keep the gap and the big balloon has more than 20 units of travel |
+| Drifting, a ribbon hangs no lower than its room allows for | Six seconds of the scene's three balloons through `NewDrift` at 9:16: no ribbon reaches more than 2 units below what the rooms count on, nothing of a balloon's line or ribbon rises over its balloon, and each ribbon stays 12 over the balloon below. Every ribbon must carry its writing, and the big balloon must have drifted. Ten simulated minutes, done by hand when the layout was built, found a dip of under 1 |
+| Sharing a screen, each room leaves the gap to the next balloon | `BalloonReach.RoomInStack` with three: each balloon at its lowest is exactly the gap over the next at its highest, the top and bottom keep the edge's clearance, and the travel is split evenly |
+| A balloon drawn over the one above keeps its shadow the gap under it | A shadow that reaches past the body counts in its place toward the gap, and the travel is still split evenly; drawn under, it takes no room |
 | Alone, a balloon has the whole height | `RoomAlone` |
-| A screen too short for both | Neither room has travel |
+| A screen too short for the stack | No room has travel, and the stack overflows the top and bottom alike |
 
-### Launch choice (`LaunchChoiceControllerTests`) — 7 tests
+### Launch choice (`LaunchChoiceControllerTests`) — 8 tests
 
 What the launch balloons do, with and without a saved run, through fakes of the view and the ascent and a real
 `RunResumeRequest`. The banner passes its tap to the big balloon (wiring above), so the big balloon's press is
@@ -783,7 +788,23 @@ the banner's too.
 | With a save, the big balloon continues the saved run | The resume is requested, then the ascent plays |
 | With a save, Start over plays a new run | The ascent plays and the saved run is not resumed |
 | Only the first press counts | Start over then the big balloon: one ascent, no resume |
+| The Settings balloon neither plays nor continues | Its press leaves the screen where it is |
 | After dispose a press does nothing | The subscriptions go with the controller |
+
+### Launch settings menu (`LaunchSettingsControllerTests`) — 6 tests
+
+What the settings menu does, through fakes of the balloons, the menu and the ascent, and real `AudioVolumes`
+over an in-memory store. The Settings balloon's banner passes its tap to the balloon (wiring above), so its
+press is the banner's too.
+
+| Test | Guards |
+|---|---|
+| The menu starts closed | The controller hides it on start |
+| The Settings balloon opens the menu with the player's volumes | The sliders show the stored levels |
+| On the way into the game, the Settings balloon opens nothing | No menu over the ascent |
+| A slider sets its volume at once | Each slider sets its own volume; nothing reaches the device yet |
+| Closing keeps the volumes and closes the menu | One flush to the device, the menu hidden |
+| Reopened, the menu shows the volumes as last set | The sliders follow the volumes, not the first open |
 
 ### `PauseServiceTests` — 9 tests
 
@@ -1122,6 +1143,21 @@ Tests the wall-clock cooldown and burst-coalescing window (deterministic via an 
 | Burst cap reached → overflow dropped | 1 | Unbounded burst spam past the configured max |
 | After window elapses → burst index resets | 1 | Stale burst count leaks into the next window |
 | `Reset` clears cooldown and burst state | 1 | A run restart inherits cooldown from the previous run |
+
+### `AudioVolumesTests` — 13 cases
+
+The player's volumes (`Audio/AudioVolumes`) over an in-memory store and over `PlayerPrefs` under test keys of
+their own (deleted after each test), the controller that lays them on the mixer, the decibels a level makes,
+and the shipped mixer settings.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Never set, every volume is full | 1 | A new player hears nothing |
+| `Set` changes that volume alone and writes it, without flushing; it keeps a level to 0..1; a stored level out of range is read kept to it | 3 | One slider moving the other's sound, or a level the mixer can't take |
+| `Save` flushes the store; a volume saved is what the next launch reads, a muted one included | 2 | The volumes lost between launches |
+| The controller sets each volume on the mixer at start and on every change, and nothing after `Dispose` | 1 | The saved volume ignored until the slider moves |
+| A level is the mixer's attenuation in decibels (1, 0.5, 0.1, 0, and past 1) | 5 | A slider whose middle is near silent, or a level past full that boosts |
+| The shipped mixer has a group and an exposed parameter for each volume, every channel routed to its volume's group | 1 | A slider that changes nothing |
 
 ### `AudioSourceVoiceTests` — 2 tests
 

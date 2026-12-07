@@ -121,6 +121,11 @@ namespace BalloonParty.Game
             builder.Register<Run.IRunSave, Run.PlayerPrefsRunSave>(Lifetime.Singleton);
             builder.Register<Run.IRunResumeRequest, Run.RunResumeRequest>(Lifetime.Singleton);
 
+            // The player's volumes: set on the launch screen, laid on the mixer by the audio core below, which
+            // registers without them when audio is off.
+            builder.RegisterInstance<Audio.IAudioVolumeStore>(new Audio.PlayerPrefsAudioVolumeStore());
+            builder.Register<Audio.AudioVolumes>(Lifetime.Singleton).As<Audio.IAudioVolumes>();
+
             // Session identity for telemetry (R22 of @ref plan_gameplay_telemetry). Here, not in the Game
             // scope: a restart rebuilds that scope, and a per-scene session id would shatter one play
             // session into several in the warehouse. The id is a per-launch Guid, never persisted.

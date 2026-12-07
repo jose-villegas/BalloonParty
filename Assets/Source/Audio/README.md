@@ -13,8 +13,12 @@ Unity audio only (`AudioSource` + `AudioMixer`), no middleware.
 | `SoundHandle` | Readonly struct returned by `Play()` for loops — the only way to `Stop()` a specific playing voice. See *The `SoundHandle` generation guard* below |
 | `ISoundPlayer` / `SfxService` | The orchestrator (Controller). `Play(id, position)` resolves the id to clips/tuning, throttles, caps voices, and plays; `Stop(handle)` ends a loop |
 | `IMelodicContext` | Narrow interface `SfxService` also implements — `SetStreak(int)` feeds the current combo streak into the melodic pop system |
-| `IAudioMixerRouter` / `AudioMixerRouter` | Seam between `SfxService` and the real `AudioMixer` — resolves a channel to an `AudioMixerGroup` and ducks a channel on pause. `AudioMixerRouter` is the registered implementation; `NullAudioMixerRouter` survives only as a test double |
-| `Configuration/AudioMixerSettings`, `IAudioMixerSettings` | The mixer's own config asset — `AudioMixer` reference, one `AudioMixerGroup` and one exposed volume-param name per `SfxChannel`, and the duck volume in dB |
+| `IAudioMixerRouter` / `AudioMixerRouter` | Seam between `SfxService` and the real `AudioMixer` — resolves a channel to an `AudioMixerGroup`, ducks a channel on pause, and lays a player volume on its group (`SetVolume`). `AudioMixerRouter` is the registered implementation; `NullAudioMixerRouter` survives only as a test double |
+| `Configuration/AudioMixerSettings`, `IAudioMixerSettings` | The mixer's own config asset — `AudioMixer` reference, one `AudioMixerGroup` and one exposed volume-param name per `SfxChannel`, the duck volume in dB, and one exposed volume-param name per `AudioVolume` |
+| `Configuration/AudioVolume` | Enum of the volumes the player sets: `Effects` (the `Gameplay`, `UI` and `Stinger` channels) and `Music`. Append-only: entries index the settings' arrays |
+| `IAudioVolumes` / `AudioVolumes` | The player's volumes (Model), 0 (silent) to 1 (as mixed), one `ReactiveProperty` each. Read from the store once, full if never set; `Set` keeps a level to 0..1 and writes it to the store, `Save` flushes the store to the device. Registered in `AppLifetimeScope`, so the launch screen's settings menu and the game share them |
+| `IAudioVolumeStore` / `PlayerPrefsAudioVolumeStore` | Where the volumes last between launches: one `PlayerPrefs` float per volume (`Volume.Effects`, `Volume.Music`) |
+| `AudioVolumeController` | Lays each volume on the mixer (`IAudioMixerRouter.SetVolume`) from the first frame and on every change |
 | `AudioChannelController` | Subscribes to `PausedMessage`/`ResumedMessage` (ducks the `Gameplay` channel) and `GameOverMessage` (stops all `Gameplay` voices) |
 | `VoiceLimiter` | Per-id and global concurrent-voice accounting; steals the oldest same-id voice or the lowest-priority voice when a cap is hit |
 | `SfxThrottleGate` | Wall-clock cooldown per id, plus burst coalescing (collapses a rapid-fire burst into a few voices instead of dozens) |
@@ -339,6 +343,22 @@ asset is authored and assigned, it degrades to exactly the old no-op behavior �
 channel resolves to the mixer's default output group and ducking does nothing — so nothing
 breaks while the asset is missing. See *Configuration* for what to author to turn ducking on.
 
+## The player's volumes
+
+The player sets two volumes on the launch screen's settings menu (`Game/LaunchSettingsController`): the sound
+effects and the music (`AudioVolume`). Each is one group under the mixer's Master: `Effects`, which the
+`Gameplay`, `UI` and `Stinger` channels play through, and `Music`, which the `Music` channel plays through.
+Each group's volume is exposed (`EffectsVolume`, `MusicVolume`), and `AudioVolumeController` sets it from
+`IAudioVolumes` as the player moves a slider: `AudioMixerRouter.DecibelsFor` turns a level of 0..1 into
+decibels (20·log10, so the slider's middle is -6 dB and 0 is the mixer's floor, -80 dB, silent). Being on
+the group, a volume scales every voice of its channels, playing or not, under any fade a voice runs itself.
+These parameters are the player's alone: ducking has its own per-channel parameters (`_exposedVolumeParams`,
+unset in the shipped asset), so a duck never fights a slider.
+
+A slider's every move writes `PlayerPrefs` (`PlayerPrefsAudioVolumeStore`); the write reaches the device's
+storage when the menu closes (`IAudioVolumes.Save`). The next launch reads the volumes back before the first
+sound.
+
 ## Voice limiting, throttling, and coalescing
 
 Three independent guards keep a burst of simultaneous pops from either sounding like a wall
@@ -388,8 +408,10 @@ None of this feature makes a sound until it is wired in the Unity Editor:
 - **`AudioMixerSettings` asset** (`Configuration/Audio Mixer Settings` menu) — the `AudioMixer`
   reference, one `AudioMixerGroup` per `SfxChannel` (`Gameplay`/`UI`/`Stinger`), the matching
   exposed volume param name per channel (must match the name exposed on the `AudioMixer`
-  itself), and `DuckVolumeDb` (default -12). `OnValidate` auto-resizes the per-channel arrays
-  when a new `SfxChannel` is appended.
+  itself), `DuckVolumeDb` (default -12), and the exposed volume param name per `AudioVolume`
+  (`_volumeParams`: `EffectsVolume`, `MusicVolume`). `OnValidate` auto-resizes the arrays when a
+  new `SfxChannel` or `AudioVolume` is appended. The shipped asset sends the `Gameplay`, `UI` and
+  `Stinger` channels to the `Effects` group and `Music` to the `Music` group.
 - **Scene wiring** — `GameLifetimeScope` needs the `SoundBankConfiguration` asset, the
   `SfxVoice` prefab, and the `AudioMixerSettings` asset dragged into its
   `_soundBank`/`_sfxVoicePrefab`/`_audioMixerSettings` fields. Any of the three left

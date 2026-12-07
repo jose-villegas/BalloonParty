@@ -1,15 +1,16 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace BalloonParty.Game
 {
     /// <summary>
     ///     The room a drifting launch balloon takes up around its body's centre, and from that where the centre may
-    ///     be on a screen. Alone it has the whole screen. Two balloons share it one above the other
-    ///     (<see cref="RoomAbove" />, <see cref="RoomBelow" />): everything of the upper one, down to the bottom of
-    ///     its ribbon, stays a gap above everything of the lower one wherever each is in its room. A ribbon streams
-    ///     further sideways than a phone is wide enough to keep two apart, but hangs no lower than at rest, so apart
-    ///     in height is the one arrangement in which neither can cover the other's. The lower balloon's shadow is
-    ///     kept under the gap too, so it never darkens the upper one's ribbon.
+    ///     be on a screen. Alone it has the whole screen. Several balloons share it stacked one above another
+    ///     (<see cref="RoomInStack" />): everything of each, down to the bottom of its ribbon, stays a gap above
+    ///     everything of the one below wherever each is in its room. A ribbon streams further sideways than a phone
+    ///     is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one
+    ///     arrangement in which neither can cover the other's. A balloon drawn over the one above it keeps its shadow
+    ///     under the gap too, so it never darkens that one's ribbon.
     /// </summary>
     internal readonly struct BalloonReach
     {
@@ -41,31 +42,49 @@ namespace BalloonParty.Game
                 area.xMin + side, area.yMin + Down + clearance, area.xMax - side, area.yMax - Up - clearance);
         }
 
-        /// <summary>Where the centre may be as the upper of two balloons, above <paramref name="lower" />.</summary>
-        internal Rect RoomAbove(in BalloonReach lower, Rect area, float clearance, float gap)
+        /// <summary>
+        ///     Where the centre of the balloon at <paramref name="index" /> may be, in a <paramref name="stack" />
+        ///     listed top to bottom. <paramref name="drawnOverAbove" /> says for each whether it is drawn over the one
+        ///     above it, whose ribbon its shadow would then darken: that shadow counts as part of it toward the gap.
+        ///     The height left once every balloon, the gaps and the edges have theirs is split evenly as each one's
+        ///     travel up and down; on a screen too short for the stack none is left, and the stack overflows the
+        ///     edges evenly.
+        /// </summary>
+        internal static Rect RoomInStack(
+            IReadOnlyList<BalloonReach> stack, IReadOnlyList<bool> drawnOverAbove, int index, Rect area,
+            float clearance, float gap)
         {
-            var room = RoomAlone(area, clearance);
-            room.yMin = room.yMax - Travel(this, lower, area, clearance, gap);
-            return room;
+            var taken = 2f * clearance + gap * (stack.Count - 1);
+            for (var i = 0; i < stack.Count; i++)
+            {
+                taken += TopOf(stack, drawnOverAbove, i) + stack[i].Down;
+            }
+
+            var spare = area.height - taken;
+            var travel = Mathf.Max(0f, spare) / stack.Count;
+            var top = area.yMax - clearance - Mathf.Min(0f, spare) * 0.5f;
+            for (var i = 0; ; i++)
+            {
+                var yMax = top - TopOf(stack, drawnOverAbove, i);
+                var yMin = yMax - travel;
+                if (i == index)
+                {
+                    var room = stack[i].RoomAlone(area, clearance);
+                    room.yMin = yMin;
+                    room.yMax = yMax;
+                    return room;
+                }
+
+                top = yMin - stack[i].Down - gap;
+            }
         }
 
-        /// <summary>Where the centre may be as the lower of two balloons, below <paramref name="upper" />.</summary>
-        internal Rect RoomBelow(in BalloonReach upper, Rect area, float clearance, float gap)
+        // How far a balloon in the stack reaches above its centre: up to the top of its body, or as far as its shadow
+        // if it is drawn over the balloon above. The top balloon has nothing above it to darken.
+        private static float TopOf(IReadOnlyList<BalloonReach> stack, IReadOnlyList<bool> drawnOverAbove, int index)
         {
-            var room = RoomAlone(area, clearance);
-            room.yMax = room.yMin + Travel(upper, this, area, clearance, gap);
-            return room;
-        }
-
-        // How far each balloon may travel up and down: the height left once both balloons, the gap between them and
-        // the room at the edges have theirs, split evenly. None on a screen too short for the two. The lower
-        // balloon's shadow counts as part of it toward the gap: it can rise past the body, and the upper balloon's
-        // ribbon is what it would fall on. The upper one's shadow has the lower one's whole body to cross before it
-        // reaches a ribbon, and is left to the launch screen's test.
-        private static float Travel(in BalloonReach upper, in BalloonReach lower, Rect area, float clearance, float gap)
-        {
-            var taken = upper.Up + upper.Down + Mathf.Max(lower.Up, lower.Shadow) + lower.Down + gap + 2f * clearance;
-            return Mathf.Max(0f, area.height - taken) * 0.5f;
+            var reach = stack[index];
+            return index > 0 && drawnOverAbove[index] ? Mathf.Max(reach.Up, reach.Shadow) : reach.Up;
         }
     }
 }

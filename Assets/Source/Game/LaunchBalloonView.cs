@@ -7,12 +7,12 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spring
-    ///     line (<see cref="BalloonDrift" />). The big balloon (Play or Continue) and the small one (Start over) each
-    ///     have one. Alone, a balloon has the whole screen; while both show they share it one above the other
-    ///     (<see cref="BalloonReach" />), a gap between everything of the upper one and everything of the lower, so
-    ///     neither balloon nor its ribbon can cover the other's ribbon wherever the two drift and however their
+    ///     line (<see cref="BalloonDrift" />). Settings at the top, the big balloon (Play or Continue) and the small
+    ///     one (Start over) each have one. Alone, a balloon has the whole screen; while others show they share it
+    ///     stacked by rank (<see cref="BalloonReach" />), a gap between everything of each and everything of the one
+    ///     below, so no balloon nor its ribbon can cover another's ribbon wherever they drift and however their
     ///     ribbons swing. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and
-    ///     the two balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child
+    ///     the balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child
     ///     or a sibling: the big one's is the Play button itself, where the launch canvas has it.
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
@@ -23,12 +23,12 @@ namespace BalloonParty.Game
         [Tooltip("The balloon this moves: a child, or a sibling under the same parent.")]
         [SerializeField] private RectTransform _balloon;
 
-        [Tooltip("The launch screen's other balloon, which this one shares the screen with while it shows. Optional.")]
-        [SerializeField] private LaunchBalloonView _other;
+        [Tooltip("The launch screen's other balloons, which this one shares the screen with while they show.")]
+        [SerializeField] private LaunchBalloonView[] _others = { };
 
-        [Tooltip("Sharing the screen, one balloon keeps to its upper part and the other to its lower: whether this " +
-                 "is the upper one. One of the two must be.")]
-        [SerializeField] private bool _above;
+        [Tooltip("Sharing the screen, the balloons that show are stacked one above another in the order of their " +
+                 "ranks: 0 at the top.")]
+        [SerializeField] [Min(0)] private int _rank;
 
         [SerializeField] private SpringLineGraphic _line;
         [SerializeField] private ClothRibbonGraphic _ribbon;
@@ -47,7 +47,7 @@ namespace BalloonParty.Game
         [SerializeField] [Min(0f)] private float _clearance = 4f;
 
         [Tooltip("Sharing the screen, the room kept between the bottom of the upper balloon's ribbon and the top " +
-                 "of the lower balloon, in canvas units, however far each has drifted. The larger of the two " +
+                 "of the lower balloon, in canvas units, however far each has drifted. The largest of the sharing " +
                  "balloons' gaps is the one kept.")]
         [SerializeField] [Min(0f)] private float _gap = 16f;
 
@@ -58,8 +58,8 @@ namespace BalloonParty.Game
         [SerializeField] [Min(0f)] private float _shadowShift = 24f;
 
         [Tooltip("How far from the body's centre the shadow art still darkens what is under it, before its shift, " +
-                 "in the balloon's own units. Sharing the screen, the lower balloon keeps its shadow off the upper " +
-                 "one's ribbon by this and the shift.")]
+                 "in the balloon's own units. Sharing the screen, a balloon drawn over the one above it keeps its " +
+                 "shadow off that one's ribbon by this and the shift.")]
         [SerializeField] [Min(0f)] private float _shadowRadius = 85f;
 
         [Tooltip("Where the balloon starts, as shares of the room it drifts in: x from the left edge, y from the " +
@@ -74,7 +74,7 @@ namespace BalloonParty.Game
         private BalloonDrift _drift;
         private Transform _canvas;
         private Rect _area;
-        private bool _sharing;
+        private int _sharing;
         private Vector2 _balloonAt;
         private float _shadowScale = -1f;
 
@@ -96,9 +96,6 @@ namespace BalloonParty.Game
         // lower than hanging still: the breeze and its wave lift it.
         private float Hang => (_bodyCentre.y - _knot.y) * Scale + _cloth.LineLength + _cloth.Height * 0.5f;
 
-        // Read from the objects, not from this component's own callbacks, so it holds before the other has begun.
-        private bool OtherShows => _other != null && _other.enabled && _other.gameObject.activeInHierarchy;
-
         private void Awake()
         {
             var canvas = GetComponentInParent<Canvas>(true);
@@ -114,9 +111,9 @@ namespace BalloonParty.Game
         private void Update()
         {
             // The room is the canvas's, which can take its size after this is enabled and change it later, less the
-            // other balloon's part once that shows: start over in the new room. A balloon that has given up part of
-            // the screen keeps to its own after the other goes.
-            if (((RectTransform)transform).rect != _area || (OtherShows && !_sharing))
+            // others' parts once more of them show: start over in the new room. A balloon that has given up part of
+            // the screen keeps to its own after another goes.
+            if (((RectTransform)transform).rect != _area || OthersShowing() > _sharing)
             {
                 Begin();
             }
@@ -146,8 +143,8 @@ namespace BalloonParty.Game
         }
 
         /// <summary>
-        ///     This balloon's drift on a screen of <paramref name="area" />, from its own settings and, if the other
-        ///     balloon shows, the part of the screen that leaves it. What <see cref="Begin" /> starts; tests run the
+        ///     This balloon's drift on a screen of <paramref name="area" />, from its own settings and, if other
+        ///     balloons show, the part of the screen that leaves it. What <see cref="Begin" /> starts; tests run the
         ///     launch screen's own numbers through it at any screen shape.
         /// </summary>
         internal BalloonDrift NewDrift(Rect area, int seed)
@@ -161,7 +158,7 @@ namespace BalloonParty.Game
         private void Begin()
         {
             _area = ((RectTransform)transform).rect;
-            _sharing = OtherShows;
+            _sharing = OthersShowing();
             _drift = NewDrift(_area, Random.Range(int.MinValue, int.MaxValue));
             PlaceBalloon();
             Draw();
@@ -181,21 +178,66 @@ namespace BalloonParty.Game
 
         /// <summary>
         ///     Where the body's centre may be on a screen of <paramref name="area" />: on screen with room below for
-        ///     what hangs from it, and in this balloon's part of the screen while the other shows.
+        ///     what hangs from it, and in this balloon's part of the screen while others show.
         /// </summary>
         internal Rect RoomOn(Rect area)
         {
-            var reach = Reach;
-            if (!OtherShows)
+            var stack = new List<LaunchBalloonView> { this };
+            foreach (var other in _others)
             {
-                return reach.RoomAlone(area, _clearance);
+                if (Shows(other))
+                {
+                    stack.Add(other);
+                }
             }
 
-            var clearance = Mathf.Max(_clearance, _other._clearance);
-            var gap = Mathf.Max(_gap, _other._gap);
-            return _above
-                ? reach.RoomAbove(_other.Reach, area, clearance, gap)
-                : reach.RoomBelow(_other.Reach, area, clearance, gap);
+            if (stack.Count == 1)
+            {
+                return Reach.RoomAlone(area, _clearance);
+            }
+
+            stack.Sort((a, b) => a._rank.CompareTo(b._rank));
+            var reaches = new BalloonReach[stack.Count];
+            var drawnOverAbove = new bool[stack.Count];
+            var clearance = 0f;
+            var gap = 0f;
+            for (var i = 0; i < stack.Count; i++)
+            {
+                reaches[i] = stack[i].Reach;
+                drawnOverAbove[i] = i > 0 && !DrawnBefore(stack[i], stack[i - 1]);
+                clearance = Mathf.Max(clearance, stack[i]._clearance);
+                gap = Mathf.Max(gap, stack[i]._gap);
+            }
+
+            return BalloonReach.RoomInStack(reaches, drawnOverAbove, stack.IndexOf(this), area, clearance, gap);
+        }
+
+        // Read from the objects, not from their own callbacks, so it holds before another balloon has begun.
+        private static bool Shows(LaunchBalloonView view)
+        {
+            return view != null && view.enabled && view.gameObject.activeInHierarchy;
+        }
+
+        // A canvas draws its children in order. Balloons under different parents count as drawn over each other,
+        // which keeps the shadow's room either way.
+        private static bool DrawnBefore(LaunchBalloonView view, LaunchBalloonView other)
+        {
+            return view.transform.parent == other.transform.parent
+                && view.transform.GetSiblingIndex() < other.transform.GetSiblingIndex();
+        }
+
+        private int OthersShowing()
+        {
+            var showing = 0;
+            foreach (var other in _others)
+            {
+                if (Shows(other))
+                {
+                    showing++;
+                }
+            }
+
+            return showing;
         }
 
         private Vector2 StartIn(Rect room)

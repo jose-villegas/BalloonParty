@@ -29,6 +29,11 @@ namespace BalloonParty.Tests.Audio
             {
                 return Param;
             }
+
+            public string VolumeParamFor(AudioVolume volume)
+            {
+                return Param;
+            }
         }
 
         [Test]

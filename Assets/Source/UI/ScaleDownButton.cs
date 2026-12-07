@@ -22,10 +22,15 @@ namespace BalloonParty.UI
         // Launch/menu screens can run at a ramped or zero timescale, so drive the press off unscaled time.
         [SerializeField] private bool _useUnscaledTime = true;
 
+        [Tooltip("Scale back to where it was once the actions have run: for a button that stays on screen after a " +
+                 "press.")]
+        [SerializeField] private bool _springBack;
+
         [SerializeField] private UnityEvent _onScaleComplete;
 
         private Tween _tween;
         private bool _playing;
+        private Vector3 _restScale;
 
         // Read by autoplay to find the button that does a thing, so it can tap that button as a player would.
         internal UnityEventBase OnScaleComplete => _onScaleComplete;
@@ -36,6 +41,8 @@ namespace BalloonParty.UI
             {
                 _target = transform;
             }
+
+            _restScale = _target.localScale;
         }
 
         private void OnDisable()
@@ -65,11 +72,20 @@ namespace BalloonParty.UI
                 .SetEase(_ease)
                 .SetUpdate(_useUnscaledTime)
                 .SetLink(gameObject)
-                .OnComplete(() =>
-                {
-                    _playing = false;
-                    _onScaleComplete?.Invoke();
-                });
+                .OnComplete(Pressed);
+        }
+
+        private void Pressed()
+        {
+            _playing = false;
+            _onScaleComplete?.Invoke();
+            if (_springBack)
+            {
+                _tween = _target.DOScale(_restScale, _duration)
+                    .SetEase(_ease)
+                    .SetUpdate(_useUnscaledTime)
+                    .SetLink(gameObject);
+            }
         }
     }
 }

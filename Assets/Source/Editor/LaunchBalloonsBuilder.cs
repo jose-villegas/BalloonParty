@@ -15,14 +15,14 @@ using UnityEngine.UI;
 namespace BalloonParty.Editor
 {
     /// <summary>
-    ///     Builds the launch screen's two drifting balloons in the Launcher scene, replacing any built before.
+    ///     Builds the launch screen's three drifting balloons and the settings menu in the Launcher scene, replacing
+    ///     any built before.
     ///     <para>
     ///         The big balloon is the Play button where the launch canvas has it. Its label comes off the button's
     ///         prefab, and a root stretched over the launch canvas, drawn over the button, holds its
     ///         <see cref="LaunchBalloonView" />, spring line, cloth ribbon with "play" on both faces, and the
     ///         <see cref="LaunchChoiceView" />. The button's press calls <see cref="LaunchChoiceView.Main" /> in
-    ///         place of <c>LaunchPlayTrigger.Play</c> and hides that root along with the button. The ribbon is the
-    ///         banner: it takes a tap where it hangs and passes it on to the button (<see cref="TapRelay" />).
+    ///         place of <c>LaunchPlayTrigger.Play</c> and hides that root along with the button.
     ///     </para>
     ///     <para>
     ///         Start over is a root of its own, drawn over the big balloon: a <see cref="LaunchBalloonView" />, the
@@ -32,10 +32,18 @@ namespace BalloonParty.Editor
     ///         hides the whole of Start over, and its scene activation is the big balloon's own. Starts inactive: it
     ///         shows only while a run is saved, when the big balloon's ribbon says "continue".
     ///     </para>
-    ///     Each balloon is handed the other, to share the screen with while both show: the big one its upper part,
-    ///     Start over its lower. A balloon's line and ribbon are drawn after the balloon, whose first child is its
-    ///     shadow: the shadow shifts with the light and must never darken the ribbon hanging under it.
-    ///     <see cref="Build" /> is the menu item's and automation's entry point.
+    ///     <para>
+    ///         Settings is another small white copy with its own root, drawn last, its ribbon saying "settings". Its
+    ///         press does one thing, <see cref="LaunchChoiceView.Settings" />, and the balloon springs back after it,
+    ///         as it stays on the screen. It always shows. The menu it opens (<see cref="LaunchSettingsView" />) is the
+    ///         launch canvas's last child, over everything: a backdrop that closes it, and a panel with a slider for
+    ///         the sound effects, one for the music and a Done button. It starts hidden.
+    ///     </para>
+    ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
+    ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show, Settings at the
+    ///     top, the big balloon under it and Start over at the bottom. A balloon's line and ribbon are drawn after
+    ///     the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the
+    ///     ribbon hanging under it. <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
     {
@@ -43,7 +51,15 @@ namespace BalloonParty.Editor
         private const string RibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
+        private const string StandardSpritePath = "UI/Skin/UISprite.psd";
+        private const string BackgroundSpritePath = "UI/Skin/Background.psd";
+        private const string KnobSpritePath = "UI/Skin/Knob.psd";
         private const float StartOverScale = 0.36f;
+
+        // Stacked top to bottom while they share the screen.
+        private const int SettingsRank = 0;
+        private const int MainRank = 1;
+        private const int StartOverRank = 2;
 
         // The big balloon's ribbon is larger and its line shorter, and it drifts more slowly.
         private const float MainRibbonHeight = 18f;
@@ -51,8 +67,22 @@ namespace BalloonParty.Editor
         private const float MainSpeed = 10f;
         private const float MainAcceleration = 8f;
 
+        // Settings is a little smaller than Start over, on a shorter line with a narrower ribbon: with a run saved
+        // three balloons share the screen, and a 3:4 tablet has little height to spare.
+        private const float SettingsScale = 0.34f;
+        private const float SettingsRibbonHeight = 12f;
+        private const float SettingsLineLength = 10f;
+
+        // The menu's panel, in canvas units: the launch canvas is 225 wide at its reference, about 196 on the
+        // tallest phones.
+        private const float PanelWidth = 170f;
+        private const float PanelHeight = 168f;
+        private const float SliderWidth = 136f;
+        private const float SliderHeight = 18f;
+
         private static readonly Ribbon MainRibbon = new("play", 14f);
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
+        private static readonly Ribbon SettingsRibbon = new("settings", 9f);
 
         // A little above the middle of the room it drifts in: alone, the ribbon hangs about the middle of the screen.
         private static readonly Vector2 MainStart = new(0.5f, 0.57f);
@@ -65,6 +95,9 @@ namespace BalloonParty.Editor
         private static readonly Color BodyColor = new(0.7f, 0.74f, 0.84f, 1f);
         private static readonly Color RibbonColor = new(0.98f, 0.965f, 0.925f, 1f);
         private static readonly Color InkColor = new(0.2f, 0.2f, 0.2f, 1f);
+        private static readonly Color BackdropColor = new(0f, 0f, 0f, 0.45f);
+        private static readonly Color TrackColor = new(0.82f, 0.8f, 0.76f, 1f);
+        private static readonly Color FillColor = new(0.36f, 0.6f, 0.9f, 1f);
 
         [MenuItem("Tools/BalloonParty/Launch/Build Balloons")]
         internal static void Build()
@@ -114,8 +147,11 @@ namespace BalloonParty.Editor
             var source = mainButton.gameObject;
             var mainView = BuildMain(mainButton, out var choice);
             var startOverView = BuildStartOver(source, choice);
-            SetOther(mainView, startOverView);
-            SetOther(startOverView, mainView);
+            var settingsView = BuildSettings(source, choice);
+            Stack(settingsView, SettingsRank, mainView, startOverView);
+            Stack(mainView, MainRank, settingsView, startOverView);
+            Stack(startOverView, StartOverRank, settingsView, mainView);
+            var menu = BuildMenu(mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform);
 
             var choiceObject = new SerializedObject(choice);
             choiceObject.FindProperty("_main").objectReferenceValue = mainView;
@@ -124,6 +160,7 @@ namespace BalloonParty.Editor
 
             var scopeObject = new SerializedObject(scope);
             scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;
+            scopeObject.FindProperty("_settingsView").objectReferenceValue = menu;
             scopeObject.ApplyModifiedProperties();
 
             Debug.Log("[LaunchBalloonsBuilder] Built the launch balloons; tune each on its LaunchBalloonView.");
@@ -139,7 +176,6 @@ namespace BalloonParty.Editor
             var root = NewRoot("MainRibbon", source.parent, source.GetSiblingIndex() + 1);
             var view = AddView(root, (RectTransform)source, MainRibbon);
             var viewObject = new SerializedObject(view);
-            viewObject.FindProperty("_above").boolValue = true;
             viewObject.FindProperty("_start").vector2Value = MainStart;
             viewObject.FindProperty("_wander._speed").floatValue = MainSpeed;
             viewObject.FindProperty("_wander._acceleration").floatValue = MainAcceleration;
@@ -162,8 +198,8 @@ namespace BalloonParty.Editor
             return view;
         }
 
-        // The big balloon's ribbon takes a tap wherever it hangs and presses the balloon. The raycaster tests a
-        // graphic's rect before its shape, so the ribbon's rect is stretched over the screen and its shape decides.
+        // A balloon's ribbon takes a tap wherever it hangs and presses the balloon. The raycaster tests a graphic's
+        // rect before its shape, so the ribbon's rect is stretched over the screen and its shape decides.
         private static void MakeBanner(LaunchBalloonView view, ScaleDownButton button)
         {
             var ribbon = (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
@@ -183,19 +219,171 @@ namespace BalloonParty.Editor
         private static LaunchBalloonView BuildStartOver(GameObject source, LaunchChoiceView choice)
         {
             var root = NewRoot("StartOver", source.transform.parent, source.transform.GetSiblingIndex() + 2);
+            var balloon = CopyBalloon(source, root, StartOverScale);
+            var view = AddView(root, (RectTransform)balloon.transform, StartOverRibbon);
+            var button = balloon.GetComponent<ScaleDownButton>();
+            RewirePress(button, choice, root, source.GetComponent<SceneTransition>());
+            MakeBanner(view, button);
+
+            root.SetActive(false);
+            return view;
+        }
+
+        // Its press only opens the menu, so the copy keeps none of the big balloon's press actions, nor its scene
+        // activation and navigation: the screen stays, and the balloon springs back to drift on.
+        private static LaunchBalloonView BuildSettings(GameObject source, LaunchChoiceView choice)
+        {
+            var root = NewRoot("Settings", source.transform.parent, source.transform.GetSiblingIndex() + 3);
+            var balloon = CopyBalloon(source, root, SettingsScale);
+            var view = AddView(root, (RectTransform)balloon.transform, SettingsRibbon);
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_cloth._height").floatValue = SettingsRibbonHeight;
+            viewObject.FindProperty("_cloth._lineLength").floatValue = SettingsLineLength;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
+
+            foreach (var copied in new Component[]
+                     {
+                         balloon.GetComponent<SceneTransition>(), balloon.GetComponent<NavigationTrigger>(),
+                     })
+            {
+                if (copied != null)
+                {
+                    Object.DestroyImmediate(copied);
+                }
+            }
+
+            var button = balloon.GetComponent<ScaleDownButton>();
+            if (button.OnScaleComplete is UnityEvent press)
+            {
+                for (var i = press.GetPersistentEventCount() - 1; i >= 0; i--)
+                {
+                    UnityEventTools.RemovePersistentListener(press, i);
+                }
+
+                UnityEventTools.AddVoidPersistentListener(press, choice.Settings);
+            }
+
+            var buttonObject = new SerializedObject(button);
+            buttonObject.FindProperty("_springBack").boolValue = true;
+            buttonObject.ApplyModifiedPropertiesWithoutUndo();
+            MakeBanner(view, button);
+            return view;
+        }
+
+        // A small white copy of the big balloon, centred on its root.
+        private static GameObject CopyBalloon(GameObject source, GameObject root, float scale)
+        {
             var balloon = Object.Instantiate(source, root.transform);
             balloon.name = "Balloon";
             var balloonRect = (RectTransform)balloon.transform;
             balloonRect.anchorMin = balloonRect.anchorMax = new Vector2(0.5f, 0.5f);
             balloonRect.anchoredPosition = Vector2.zero;
-            balloonRect.localScale = new Vector3(StartOverScale, StartOverScale, 1f);
+            balloonRect.localScale = new Vector3(scale, scale, 1f);
             Recolor(balloon);
+            return balloon;
+        }
 
-            var view = AddView(root, balloonRect, StartOverRibbon);
-            RewirePress(balloon.GetComponent<ScaleDownButton>(), choice, root, source.GetComponent<SceneTransition>());
+        // Over everything on the launch canvas. The backdrop takes every tap beside the panel, so no balloon can be
+        // pressed while the menu is open, and closes it.
+        private static LaunchSettingsView BuildMenu(Transform canvas)
+        {
+            var root = NewRoot("SettingsMenu", canvas, canvas.childCount);
+            var view = root.AddComponent<LaunchSettingsView>();
+            var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
+            var standard = AssetDatabase.GetBuiltinExtraResource<Sprite>(StandardSpritePath);
+
+            var backdrop = NewChild("Backdrop", root.transform);
+            Stretch((RectTransform)backdrop.transform);
+            var backdropImage = backdrop.AddComponent<Image>();
+            backdropImage.color = BackdropColor;
+            AddClose(backdrop, backdropImage, view, Selectable.Transition.None);
+
+            var panel = NewChild("Panel", root.transform);
+            ((RectTransform)panel.transform).sizeDelta = new Vector2(PanelWidth, PanelHeight);
+            var panelImage = panel.AddComponent<Image>();
+            panelImage.sprite = standard;
+            panelImage.type = Image.Type.Sliced;
+            panelImage.color = RibbonColor;
+
+            NewLabel("Title", panel.transform, font, "settings", 20f, 62f);
+            NewLabel("EffectsLabel", panel.transform, font, "sound effects", 13f, 32f);
+            var effects = NewSlider("Effects", panel.transform, 12f);
+            NewLabel("MusicLabel", panel.transform, font, "music", 13f, -12f);
+            var music = NewSlider("Music", panel.transform, -32f);
+            UnityEventTools.AddPersistentListener(effects.onValueChanged, view.EffectsChanged);
+            UnityEventTools.AddPersistentListener(music.onValueChanged, view.MusicChanged);
+
+            var done = NewChild("Done", panel.transform);
+            var doneRect = (RectTransform)done.transform;
+            doneRect.sizeDelta = new Vector2(72f, 26f);
+            doneRect.anchoredPosition = new Vector2(0f, -64f);
+            var doneImage = done.AddComponent<Image>();
+            doneImage.sprite = standard;
+            doneImage.type = Image.Type.Sliced;
+            doneImage.color = BodyColor;
+            AddClose(done, doneImage, view, Selectable.Transition.ColorTint);
+            NewLabel("Label", done.transform, font, "done", 15f, 0f);
+
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_effects").objectReferenceValue = effects;
+            viewObject.FindProperty("_music").objectReferenceValue = music;
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
 
             root.SetActive(false);
             return view;
+        }
+
+        private static void AddClose(
+            GameObject target, Graphic graphic, LaunchSettingsView view, Selectable.Transition transition)
+        {
+            var button = target.AddComponent<Button>();
+            button.targetGraphic = graphic;
+            button.transition = transition;
+            UnityEventTools.AddPersistentListener(button.onClick, view.Close);
+        }
+
+        private static void NewLabel(string name, Transform parent, TMP_FontAsset font, string line, float size, float y)
+        {
+            var text = NewText(name, parent, font, new Ribbon(line, size));
+            var rect = text.rectTransform;
+            rect.sizeDelta = new Vector2(PanelWidth, size * 1.4f);
+            rect.anchoredPosition = new Vector2(0f, y);
+        }
+
+        // The UI's stock slider, from 0 to 1, a little taller than stock for a thumb.
+        private static Slider NewSlider(string name, Transform parent, float y)
+        {
+            var resources = new DefaultControls.Resources
+            {
+                standard = AssetDatabase.GetBuiltinExtraResource<Sprite>(StandardSpritePath),
+                background = AssetDatabase.GetBuiltinExtraResource<Sprite>(BackgroundSpritePath),
+                knob = AssetDatabase.GetBuiltinExtraResource<Sprite>(KnobSpritePath),
+            };
+            var slider = DefaultControls.CreateSlider(resources).GetComponent<Slider>();
+            slider.name = name;
+            var rect = (RectTransform)slider.transform;
+            rect.SetParent(parent, false);
+            rect.sizeDelta = new Vector2(SliderWidth, SliderHeight);
+            rect.anchoredPosition = new Vector2(0f, y);
+            foreach (var child in slider.GetComponentsInChildren<Transform>(true))
+            {
+                child.gameObject.layer = parent.gameObject.layer;
+            }
+
+            slider.minValue = 0f;
+            slider.maxValue = 1f;
+            slider.value = 1f;
+            slider.transform.Find("Background").GetComponent<Image>().color = TrackColor;
+            slider.fillRect.GetComponent<Image>().color = FillColor;
+            return slider;
+        }
+
+        private static void Stretch(RectTransform rect)
+        {
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
         }
 
         // The view with its line, ribbon and the writing on both of the ribbon's faces, on a root already made.
@@ -226,10 +414,17 @@ namespace BalloonParty.Editor
             return view;
         }
 
-        private static void SetOther(LaunchBalloonView view, LaunchBalloonView other)
+        private static void Stack(LaunchBalloonView view, int rank, params LaunchBalloonView[] others)
         {
             var viewObject = new SerializedObject(view);
-            viewObject.FindProperty("_other").objectReferenceValue = other;
+            viewObject.FindProperty("_rank").intValue = rank;
+            var othersProperty = viewObject.FindProperty("_others");
+            othersProperty.arraySize = others.Length;
+            for (var i = 0; i < others.Length; i++)
+            {
+                othersProperty.GetArrayElementAtIndex(i).objectReferenceValue = others[i];
+            }
+
             viewObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -320,15 +515,9 @@ namespace BalloonParty.Editor
             var built = new HashSet<GameObject>();
             foreach (var root in scene.GetRootGameObjects())
             {
-                foreach (var view in root.GetComponentsInChildren<LaunchBalloonView>(true))
-                {
-                    built.Add(view.gameObject);
-                }
-
-                foreach (var view in root.GetComponentsInChildren<LaunchChoiceView>(true))
-                {
-                    built.Add(view.gameObject);
-                }
+                AddBuilt<LaunchBalloonView>(root, built);
+                AddBuilt<LaunchChoiceView>(root, built);
+                AddBuilt<LaunchSettingsView>(root, built);
             }
 
             if (mainButton.OnScaleComplete is UnityEvent press)
@@ -356,6 +545,14 @@ namespace BalloonParty.Editor
             foreach (var root in built)
             {
                 Undo.DestroyObjectImmediate(root);
+            }
+        }
+
+        private static void AddBuilt<T>(GameObject root, HashSet<GameObject> built) where T : Component
+        {
+            foreach (var view in root.GetComponentsInChildren<T>(true))
+            {
+                built.Add(view.gameObject);
             }
         }
 
