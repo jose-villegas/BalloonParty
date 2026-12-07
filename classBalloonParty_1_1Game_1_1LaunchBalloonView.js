@@ -43,6 +43,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "_writing", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a54d338f1e1aac5925f612d1cfb9edd1c", null ],
     [ "OrbitDistanceId", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ab60c0ea95a294ec5e5b458b9bde44600", null ],
     [ "RotationPivotId", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aeb324e2f31b3e219cc9fe08b9adf8a30", null ],
+    [ "Balloon", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a59d5c51fec02fd8f4e825ca57af83817", null ],
     [ "Hang", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a028d7b5b725b01dbb3d2961ee76b1c01", null ],
     [ "KnotFromCentre", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#abce06f9b47c5e804e19d874ede7e6fed", null ],
     [ "Radius", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aeb25c40e8e38c0984e8c19c22c8c5e5e", null ],

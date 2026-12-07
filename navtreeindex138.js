@@ -1,5 +1,13 @@
 var NAVTREEINDEX138 =
 {
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ab3fb6cd550a52ce3f69b60a4261937fa":[5,0,0,13,1,18,2],
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ac0062863e3e99f67607ad1ae9a4299a7":[5,0,0,13,1,18,7],
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762adc6e84a67852dd96c1ba57da273b26ac":[5,0,0,13,1,18,5],
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aff6e0f3ea4bd148ea37497a00a98bf98":[5,0,0,13,1,18,4],
+"namespaceBalloonParty_1_1Slots_1_1Grid.html":[5,0,0,13,2],
+"namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39":[5,0,0,13,2,13],
+"namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39a93f07b720ebf7d1246512569761a5804":[5,0,0,13,2,13,1],
+"namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39af429e45eaf722cbbb524b40a0313aa67":[5,0,0,13,2,13,0],
 "namespaceBalloonParty_1_1Slots_1_1Spawner.html":[5,0,0,13,3],
 "namespaceBalloonParty_1_1Slots_1_1Spawner.html#a59fd3232168b8edfa6b95ac465991a16":[5,0,0,13,3,2],
 "namespaceBalloonParty_1_1Slots_1_1Spawner.html#a59fd3232168b8edfa6b95ac465991a16a3135c713a4fafde404c140535df80cbd":[5,0,0,13,3,2,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX138 =
 "plan_future_ideas.html#autotoc_md575":[3,5,0,9,1],
 "plan_future_ideas.html#autotoc_md576":[3,5,0,9,1,0],
 "plan_future_ideas.html#autotoc_md577":[3,5,0,9,1,1],
-"plan_future_ideas.html#autotoc_md578":[3,5,0,9,1,2],
-"plan_future_ideas.html#autotoc_md579":[3,5,0,9,1,3],
-"plan_future_ideas.html#autotoc_md580":[3,5,0,9,1,4],
-"plan_future_ideas.html#autotoc_md581":[3,5,0,9,1,5],
-"plan_future_ideas.html#autotoc_md582":[3,5,0,9,1,6],
-"plan_future_ideas.html#autotoc_md583":[3,5,0,9,1,7],
-"plan_future_ideas.html#autotoc_md584":[3,5,0,9,2],
-"plan_future_ideas.html#autotoc_md585":[3,5,0,9,3],
-"plan_future_ideas.html#autotoc_md586":[3,5,0,9,4]
+"plan_future_ideas.html#autotoc_md578":[3,5,0,9,1,2]
 };

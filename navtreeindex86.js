@@ -1,5 +1,13 @@
 var NAVTREEINDEX86 =
 {
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a32b201e612ee6c3d8685ce510b0c96ab":[5,0,0,8,5,9],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a32b201e612ee6c3d8685ce510b0c96ab":[6,0,0,8,5,9],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a77962ae188fba6914baac89c5f733b60":[5,0,0,8,5,3],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a77962ae188fba6914baac89c5f733b60":[6,0,0,8,5,3],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a99ee0461a5c51db1c75247dfd91c3fbb":[5,0,0,8,5,8],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a99ee0461a5c51db1c75247dfd91c3fbb":[6,0,0,8,5,8],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a9cea76c016c2df8c7ba1e5d3fec11433":[5,0,0,8,5,0],
+"classBalloonParty_1_1Nudge_1_1NudgeService.html#a9cea76c016c2df8c7ba1e5d3fec11433":[6,0,0,8,5,0],
 "classBalloonParty_1_1Nudge_1_1NudgeService.html#aa33dafa03644bfd74df45d697cd313be":[5,0,0,8,5,5],
 "classBalloonParty_1_1Nudge_1_1NudgeService.html#aa33dafa03644bfd74df45d697cd313be":[6,0,0,8,5,5],
 "classBalloonParty_1_1Nudge_1_1NudgeService.html#ac7311489b7af30d76b843ae1d53fb778":[5,0,0,8,5,6],
@@ -241,13 +249,5 @@ var NAVTREEINDEX86 =
 "classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#acf8c0860dc169f5b66d14bfd2f22e1d8":[5,0,0,9,7,3],
 "classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#acf8c0860dc169f5b66d14bfd2f22e1d8":[6,0,0,9,7,3],
 "classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#afaea73053fd99bf0102725dd8e00fa24":[5,0,0,9,7,5],
-"classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#afaea73053fd99bf0102725dd8e00fa24":[6,0,0,9,7,5],
-"classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#afafce404e080f9cc990516fa34dc7b85":[5,0,0,9,7,4],
-"classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#afafce404e080f9cc990516fa34dc7b85":[6,0,0,9,7,4],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html":[5,0,0,10,0,1],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html":[6,0,0,10,0,1],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html#a0b33895fdbcc501bbf8238654a8885ac":[5,0,0,10,0,1,4],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html#a0b33895fdbcc501bbf8238654a8885ac":[6,0,0,10,0,1,4],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html#a42255d22223aee7583cdde6a71a7ba38":[5,0,0,10,0,1,5],
-"classBalloonParty_1_1Projectile_1_1Buffs_1_1PierceEndedEndCondition.html#a42255d22223aee7583cdde6a71a7ba38":[6,0,0,10,0,1,5]
+"classBalloonParty_1_1Prediction_1_1TraceHitMarker.html#afaea73053fd99bf0102725dd8e00fa24":[6,0,0,9,7,5]
 };

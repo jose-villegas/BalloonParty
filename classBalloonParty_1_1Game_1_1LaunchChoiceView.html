@@ -162,6 +162,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a92b6f9aacc93c2858c656fec754eb26d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41aa9d4d17699e350946a3f31736e15d" id="r_a41aa9d4d17699e350946a3f31736e15d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41aa9d4d17699e350946a3f31736e15d">OnDestroy</a> ()</td></tr>
 <tr class="separator:a41aa9d4d17699e350946a3f31736e15d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac31d6b1eacf0cc050c2546e99a97d3b8" id="r_ac31d6b1eacf0cc050c2546e99a97d3b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac31d6b1eacf0cc050c2546e99a97d3b8">TradeColours</a> ()</td></tr>
+<tr class="separator:ac31d6b1eacf0cc050c2546e99a97d3b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -179,10 +181,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ab41df87c33d9fa949ea5662ee1c0b305"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf919c2ff8c7538e363a8c155dfc5cd1" id="r_abf919c2ff8c7538e363a8c155dfc5cd1"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf919c2ff8c7538e363a8c155dfc5cd1">_startOverPressed</a> = new()</td></tr>
 <tr class="separator:abf919c2ff8c7538e363a8c155dfc5cd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a013499260915ba7126bd6bc79e4d3f64" id="r_a013499260915ba7126bd6bc79e4d3f64"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a013499260915ba7126bd6bc79e4d3f64">_traded</a></td></tr>
+<tr class="separator:a013499260915ba7126bd6bc79e4d3f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's balloons and what their ribbons say. </p>
-<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The Settings balloon above them always shows. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code>ScaleDownButton</code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's and <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does. </p>
+<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The colours go with the roles: the big balloon is built in Play's (the <code>GameStarter</code> balloon's) and the small one in Continue's, and while a run is saved the two trade them, Continue being the big balloon and a new run the small one. The Settings balloon above them always shows. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code>ScaleDownButton</code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's and <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae6fa7ab266f05de133bca2c1443d71a2" name="ae6fa7ab266f05de133bca2c1443d71a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6fa7ab266f05de133bca2c1443d71a2">&#9670;&#160;</a></span>Main()</h2>
@@ -285,6 +289,31 @@ Private Attributes</h2></td></tr>
           <td></td>
         </tr>
       </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac31d6b1eacf0cc050c2546e99a97d3b8" name="ac31d6b1eacf0cc050c2546e99a97d3b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac31d6b1eacf0cc050c2546e99a97d3b8">&#9670;&#160;</a></span>TradeColours()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.LaunchChoiceView.TradeColours </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
 </div>
@@ -433,6 +462,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly Subject&lt;Unit&gt; BalloonParty.Game.LaunchChoiceView._startOverPressed = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a013499260915ba7126bd6bc79e4d3f64" name="a013499260915ba7126bd6bc79e4d3f64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a013499260915ba7126bd6bc79e4d3f64">&#9670;&#160;</a></span>_traded</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Game.LaunchChoiceView._traded</td>
         </tr>
       </table>
   </td>

@@ -527,7 +527,7 @@ var searchData=
   ['drawworldrect_524',['DrawWorldRect',['../classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a36183ec74b58a1c8d1af194db51a59b2',1,'BalloonParty::Editor::SceneDrawingHelper']]],
   ['drawworldrectfromlimits_525',['DrawWorldRectFromLimits',['../classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a851404487fcda4d4af3a3f3436412131',1,'BalloonParty::Editor::SceneDrawingHelper']]],
   ['drawworldtriangle_526',['DrawWorldTriangle',['../classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a3bf7c932c87632e142740a0bd1110bb8',1,'BalloonParty::Editor::SceneDrawingHelper']]],
-  ['dress_527',['Dress',['../classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a7f45f372fdb091552af3a1286043126b',1,'BalloonParty::UI::CardReveal::CardRevealView']]],
+  ['dress_527',['Dress',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a9e0c55d1f3a028babcb300b9db2df011',1,'BalloonParty.Editor.LaunchBalloonsBuilder.Dress()'],['../classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a7f45f372fdb091552af3a1286043126b',1,'BalloonParty.UI.CardReveal.CardRevealView.Dress(RevealedCard reveal, int pop, Texture2D sheet)']]],
   ['dresspin_528',['DressPin',['../classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a610dfe0b49b898751f04a3f14f97b1a0',1,'BalloonParty::UI::CardReveal::CardRevealView']]],
   ['dressribbons_529',['DressRibbons',['../classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a4345d62ac3cc8bcbf7975ea7cb408faf',1,'BalloonParty::UI::CardReveal::CardRevealView']]],
   ['drew_530',['Drew',['../classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529cea4744ccf98ed9fcec2a3224ebb13333ed',1,'BalloonParty::Item::Preview::ItemRangePreviewController']]],
