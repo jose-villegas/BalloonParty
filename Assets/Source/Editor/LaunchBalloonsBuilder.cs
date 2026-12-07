@@ -30,11 +30,14 @@ namespace BalloonParty.Editor
     ///         big balloon's press actions (hide, title out, scene activation), with
     ///         <see cref="LaunchChoiceView.Main" /> swapped for <see cref="LaunchChoiceView.StartOver" />; its hide
     ///         hides the whole of Start over, and its scene activation is the big balloon's own. Starts inactive: it
-    ///         shows only while a run is saved, when the big balloon's ribbon says "continue".
+    ///         shows only while a run is saved, when the big balloon's ribbon says "continue". It is built white,
+    ///         Continue's colour, and the big balloon in Play's blue; while a run is saved the two trade colours
+    ///         (<see cref="LaunchChoiceView" />), so each colour stays with its role.
     ///     </para>
     ///     <para>
-    ///         Settings is another small white copy with its own root, drawn last, its ribbon saying "settings". Its
-    ///         press does one thing, <see cref="LaunchChoiceView.Settings" />, and the balloon springs back after it,
+    ///         Settings is another small copy with its own root, drawn last, its ribbon saying "settings", in the UI
+    ///         theme's vermilion (<see cref="UiTheme" />), the colour of the menu's title plaque: the balloon with
+    ///         cream glows, the ribbon written in white. Its press does one thing, <see cref="LaunchChoiceView.Settings" />, and the balloon springs back after it,
     ///         as it stays on the screen. It always shows. The menu it opens (<see cref="LaunchSettingsView" />) is the
     ///         launch canvas's last child, over everything, built in the game-over screen's theme by
     ///         <see cref="LaunchSettingsMenuBuilder" />. It starts hidden.
@@ -233,6 +236,11 @@ namespace BalloonParty.Editor
             var root = NewRoot("Settings", source.transform.parent, source.transform.GetSiblingIndex() + 3);
             var balloon = CopyBalloon(source, root, SettingsScale);
             var view = AddView(root, (RectTransform)balloon.transform, SettingsRibbon);
+
+            // In the UI theme's vermilion, the colour of the menu's own title plaque, with the cream glows a coloured
+            // balloon has (Play's on its blue); the ribbon is the theme's vermilion sash, written in white.
+            Paint(balloon, UiTheme.Vermilion.Face, UiTheme.Cream);
+            Dress(view, UiTheme.Vermilion.Face, Color.white);
             var viewObject = new SerializedObject(view);
             viewObject.FindProperty("_cloth._height").floatValue = SettingsRibbonHeight;
             viewObject.FindProperty("_cloth._lineLength").floatValue = SettingsLineLength;
@@ -276,7 +284,7 @@ namespace BalloonParty.Editor
             balloonRect.anchorMin = balloonRect.anchorMax = new Vector2(0.5f, 0.5f);
             balloonRect.anchoredPosition = Vector2.zero;
             balloonRect.localScale = new Vector3(scale, scale, 1f);
-            Recolor(balloon);
+            Paint(balloon, BodyColor, Color.white);
             return balloon;
         }
 
@@ -450,20 +458,32 @@ namespace BalloonParty.Editor
             }
         }
 
-        // The copy is white, shaded by its glows.
-        private static void Recolor(GameObject balloon)
+        // The copy is white, shaded by its glows (Continue's colour, as Play's is the big balloon's blue), unless it is
+        // painted again.
+        private static void Paint(GameObject balloon, Color body, Color glow)
         {
             DestroyLabel(balloon);
             foreach (var image in balloon.GetComponentsInChildren<Image>(true))
             {
                 if (image.name is "Icon" or "BakedShadow")
                 {
-                    image.color = BodyColor;
+                    image.color = body;
                 }
                 else if (image.name.StartsWith("Specular"))
                 {
-                    image.color = Color.white;
+                    image.color = glow;
                 }
+            }
+        }
+
+        // The ribbon's cloth and the writing on both its faces.
+        private static void Dress(LaunchBalloonView view, Color cloth, Color ink)
+        {
+            var ribbon = (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
+            ribbon.color = cloth;
+            foreach (var text in ribbon.GetComponentsInChildren<TMP_Text>(true))
+            {
+                text.color = ink;
             }
         }
 

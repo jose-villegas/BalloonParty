@@ -88,6 +88,9 @@ namespace BalloonParty.Game
         /// <summary>From the body's centre to where the line is tied on, in canvas units.</summary>
         internal Vector2 KnotFromCentre => (_knot - _bodyCentre) * Scale;
 
+        /// <summary>The balloon this view moves, its art and its button.</summary>
+        internal RectTransform Balloon => _balloon;
+
         private float Scale => _balloon.localScale.x;
 
         private float Radius => _bodyRadius * Scale;

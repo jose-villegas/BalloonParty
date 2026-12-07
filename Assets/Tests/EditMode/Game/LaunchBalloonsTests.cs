@@ -123,6 +123,48 @@ namespace BalloonParty.Tests.Game
             Assert.That(CallsA<LaunchPlayTrigger>(press), Is.False, "the ascent waits for the choice");
         }
 
+        // The colours go with the roles: with no save the big balloon is Play, in the GameStarter balloon's blue, and
+        // with one it is Continue, in the white Continue had; the small Start over, a new run, takes Play's blue.
+        [Test]
+        public void WithASave_TheBigAndSmallBalloonsTradeColours()
+        {
+            var choice = (ILaunchChoiceView)_choice;
+            try
+            {
+                choice.Offer(false);
+                var play = ColoursOf(_main);
+                var white = ColoursOf(_startOver);
+                Assert.That(white, Is.Not.EqualTo(play), "Play and Continue are told apart by colour");
+
+                choice.Offer(true);
+                Assert.That(ColoursOf(_main), Is.EqualTo(white), "Continue keeps its colour on the big balloon");
+                Assert.That(ColoursOf(_startOver), Is.EqualTo(play), "a new run keeps Play's on the small one");
+                choice.Offer(true);
+                Assert.That(ColoursOf(_main), Is.EqualTo(white), "offered again, the colours stay traded");
+
+                choice.Offer(false);
+                Assert.That(ColoursOf(_main), Is.EqualTo(play), "with no save the big balloon is Play's again");
+            }
+            finally
+            {
+                choice.Offer(true);
+            }
+        }
+
+        // Settings has a colour of its own, the UI theme's: that of the menu it opens, on the menu's title plaque.
+        [Test]
+        public void Settings_IsInTheUiThemesColour()
+        {
+            var plaque = _menu.transform.Find("Panel/Plaque/Face").GetComponent<Image>().color;
+            var body = IconOf(_settings);
+            var ribbon = Reference<Graphic>(_settings, "_ribbon").color;
+
+            Assert.That(body, Is.EqualTo(plaque), "the balloon is the menu's plaque colour");
+            Assert.That(ribbon, Is.EqualTo(plaque), "and so is its ribbon");
+            Assert.That(body, Is.Not.EqualTo(IconOf(_main)), "not Continue's");
+            Assert.That(body, Is.Not.EqualTo(IconOf(_startOver)), "not Play's");
+        }
+
         [Test]
         public void StartOversPress_GoesToTheChoice_AsStartOverAlone()
         {
@@ -497,6 +539,33 @@ namespace BalloonParty.Tests.Game
             var button = Reference<RectTransform>(view, "_balloon").GetComponent<ScaleDownButton>();
             Assert.That(button, Is.Not.Null, $"{view.name}'s balloon is a button");
             return button;
+        }
+
+        // The balloon's body, wherever it sits in the balloon's art.
+        private static Color IconOf(LaunchBalloonView view)
+        {
+            foreach (var image in view.Balloon.GetComponentsInChildren<Image>(true))
+            {
+                if (image.name == "Icon")
+                {
+                    return image.color;
+                }
+            }
+
+            Assert.Fail($"{view.name}'s balloon has no Icon");
+            return default;
+        }
+
+        private static Color[] ColoursOf(LaunchBalloonView view)
+        {
+            var graphics = view.Balloon.GetComponentsInChildren<Graphic>(true);
+            var colours = new Color[graphics.Length];
+            for (var i = 0; i < graphics.Length; i++)
+            {
+                colours[i] = graphics[i].color;
+            }
+
+            return colours;
         }
 
         private static T Reference<T>(Object owner, string field) where T : Object
