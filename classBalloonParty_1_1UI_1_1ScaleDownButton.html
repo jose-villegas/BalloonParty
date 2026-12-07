@@ -152,6 +152,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a8a06a7c598dd9a80d7b9bdb7286158e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4a9534d0e64b97f2f6e3406bb733ba0a" id="r_a4a9534d0e64b97f2f6e3406bb733ba0a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a9534d0e64b97f2f6e3406bb733ba0a">OnDisable</a> ()</td></tr>
 <tr class="separator:a4a9534d0e64b97f2f6e3406bb733ba0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afc85615c39c719cb5195cbfa53e837bf" id="r_afc85615c39c719cb5195cbfa53e837bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc85615c39c719cb5195cbfa53e837bf">Pressed</a> ()</td></tr>
+<tr class="separator:afc85615c39c719cb5195cbfa53e837bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -163,6 +165,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a83349daf38ece37ff59ac57d1f66f5f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a96b74d3469588da20fc2ac83c4029a87" id="r_a96b74d3469588da20fc2ac83c4029a87"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96b74d3469588da20fc2ac83c4029a87">_playing</a></td></tr>
 <tr class="separator:a96b74d3469588da20fc2ac83c4029a87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae041c0da75fc7d1fcd239cb7def0a0be" id="r_ae041c0da75fc7d1fcd239cb7def0a0be"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae041c0da75fc7d1fcd239cb7def0a0be">_restScale</a></td></tr>
+<tr class="separator:ae041c0da75fc7d1fcd239cb7def0a0be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49ce039bf520d825ab4dfb3695e7dbf4" id="r_a49ce039bf520d825ab4dfb3695e7dbf4"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49ce039bf520d825ab4dfb3695e7dbf4">_springBack</a></td></tr>
+<tr class="separator:a49ce039bf520d825ab4dfb3695e7dbf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac5f0b6787d554a680c210541a034bfd3" id="r_ac5f0b6787d554a680c210541a034bfd3"><td class="memItemLeft" align="right" valign="top">Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5f0b6787d554a680c210541a034bfd3">_target</a></td></tr>
 <tr class="separator:ac5f0b6787d554a680c210541a034bfd3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abb66658b33c6c6bb29e5c13fcc7025fb" id="r_abb66658b33c6c6bb29e5c13fcc7025fb"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb66658b33c6c6bb29e5c13fcc7025fb">_targetScale</a> = new(0.9f, 0.9f, 1f)</td></tr>
@@ -260,6 +266,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="afc85615c39c719cb5195cbfa53e837bf" name="afc85615c39c719cb5195cbfa53e837bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc85615c39c719cb5195cbfa53e837bf">&#9670;&#160;</a></span>Pressed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.UI.ScaleDownButton.Pressed </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="af1c4907fa3edcf9eae920590564a54b0" name="af1c4907fa3edcf9eae920590564a54b0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af1c4907fa3edcf9eae920590564a54b0">&#9670;&#160;</a></span>_duration</h2>
@@ -338,6 +369,50 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool BalloonParty.UI.ScaleDownButton._playing</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae041c0da75fc7d1fcd239cb7def0a0be" name="ae041c0da75fc7d1fcd239cb7def0a0be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae041c0da75fc7d1fcd239cb7def0a0be">&#9670;&#160;</a></span>_restScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3 BalloonParty.UI.ScaleDownButton._restScale</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a49ce039bf520d825ab4dfb3695e7dbf4" name="a49ce039bf520d825ab4dfb3695e7dbf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49ce039bf520d825ab4dfb3695e7dbf4">&#9670;&#160;</a></span>_springBack</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.UI.ScaleDownButton._springBack</td>
         </tr>
       </table>
   </td>

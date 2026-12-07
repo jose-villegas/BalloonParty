@@ -21,5 +21,5 @@ var searchData=
   ['mushroomchainsoneshort_18',['MushroomChainsOneShort',['../namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba6efee8c832118d69a327c3138b23bcca',1,'BalloonParty::Game::Telemetry']]],
   ['mushroomchargesbanked_19',['MushroomChargesBanked',['../namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba0c8676d1718fa94a3fea008829847bfe',1,'BalloonParty::Game::Telemetry']]],
   ['mushroomspores_20',['MushroomSpores',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#ac4f273f40bd759431308899fdb1194bda8622ce3a50a8c376fb7fe6a6e55892c8',1,'BalloonParty::Configuration::Effects']]],
-  ['music_21',['Music',['../namespaceBalloonParty_1_1Audio_1_1Configuration.html#ac5b2f541d895bda884bd17d9aaa85d4ba47dcbd834e669233d7eb8a51456ed217',1,'BalloonParty::Audio::Configuration']]]
+  ['music_21',['Music',['../namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efaa47dcbd834e669233d7eb8a51456ed217',1,'BalloonParty.Audio.Configuration.Music'],['../namespaceBalloonParty_1_1Audio_1_1Configuration.html#ac5b2f541d895bda884bd17d9aaa85d4ba47dcbd834e669233d7eb8a51456ed217',1,'BalloonParty.Audio.Configuration.Music']]]
 ];

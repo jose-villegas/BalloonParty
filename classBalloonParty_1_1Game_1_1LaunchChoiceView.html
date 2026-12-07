@@ -117,7 +117,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1LaunchChoiceView.html',''
 </div><!--header-->
 <div class="contents">
 
-<p>The launch screen's two balloons and what their ribbons say.  
+<p>The launch screen's balloons and what their ribbons say.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.LaunchChoiceView:</div>
@@ -138,16 +138,21 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1LaunchChoiceView.html',''
 Public Member Functions</h2></td></tr>
 <tr class="memitem:ae6fa7ab266f05de133bca2c1443d71a2" id="r_ae6fa7ab266f05de133bca2c1443d71a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> ()</td></tr>
 <tr class="separator:ae6fa7ab266f05de133bca2c1443d71a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2d2b84dbf1faea7f5f07499c33f11842" id="r_a2d2b84dbf1faea7f5f07499c33f11842"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> ()</td></tr>
+<tr class="separator:a2d2b84dbf1faea7f5f07499c33f11842"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a17c780f8ec73b190003b72dfb7245d" id="r_a1a17c780f8ec73b190003b72dfb7245d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> ()</td></tr>
 <tr class="separator:a1a17c780f8ec73b190003b72dfb7245d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="memitem:a19f804f0b21f42ca6bdc478cdc36ee3f" id="r_a19f804f0b21f42ca6bdc478cdc36ee3f"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt; ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19f804f0b21f42ca6bdc478cdc36ee3f">MainPressed</a><code> [get]</code></td></tr>
-<tr class="memdesc:a19f804f0b21f42ca6bdc478cdc36ee3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The big balloon, or the banner, pressed.  <br /></td></tr>
+<tr class="memdesc:a19f804f0b21f42ca6bdc478cdc36ee3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The big balloon, or its banner, pressed.  <br /></td></tr>
 <tr class="separator:a19f804f0b21f42ca6bdc478cdc36ee3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc6619e9902ee243a8f76716441d10a4" id="r_abc6619e9902ee243a8f76716441d10a4"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt; ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6619e9902ee243a8f76716441d10a4">SettingsPressed</a><code> [get]</code></td></tr>
+<tr class="memdesc:abc6619e9902ee243a8f76716441d10a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Settings balloon, or its banner, pressed.  <br /></td></tr>
+<tr class="separator:abc6619e9902ee243a8f76716441d10a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8a13433dc5fbde5fbf6b63c37ebfbea" id="r_ab8a13433dc5fbde5fbf6b63c37ebfbea"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt; ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8a13433dc5fbde5fbf6b63c37ebfbea">StartOverPressed</a><code> [get]</code></td></tr>
-<tr class="memdesc:ab8a13433dc5fbde5fbf6b63c37ebfbea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The small Start over balloon pressed.  <br /></td></tr>
+<tr class="memdesc:ab8a13433dc5fbde5fbf6b63c37ebfbea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The small Start over balloon, or its banner, pressed.  <br /></td></tr>
 <tr class="separator:ab8a13433dc5fbde5fbf6b63c37ebfbea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
@@ -168,14 +173,16 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a64e3f719c1b10008d2291ad43b294745"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa76f3c355bbaab5860caf2bfbfd3dd6f" id="r_aa76f3c355bbaab5860caf2bfbfd3dd6f"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa76f3c355bbaab5860caf2bfbfd3dd6f">_playLabel</a> = &quot;play&quot;</td></tr>
 <tr class="separator:aa76f3c355bbaab5860caf2bfbfd3dd6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a213e9d57d664800031303c026862f5e7" id="r_a213e9d57d664800031303c026862f5e7"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a213e9d57d664800031303c026862f5e7">_settingsPressed</a> = new()</td></tr>
+<tr class="separator:a213e9d57d664800031303c026862f5e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab41df87c33d9fa949ea5662ee1c0b305" id="r_ab41df87c33d9fa949ea5662ee1c0b305"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab41df87c33d9fa949ea5662ee1c0b305">_startOver</a></td></tr>
 <tr class="separator:ab41df87c33d9fa949ea5662ee1c0b305"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf919c2ff8c7538e363a8c155dfc5cd1" id="r_abf919c2ff8c7538e363a8c155dfc5cd1"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf919c2ff8c7538e363a8c155dfc5cd1">_startOverPressed</a> = new()</td></tr>
 <tr class="separator:abf919c2ff8c7538e363a8c155dfc5cd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The launch screen's two balloons and what their ribbons say. </p>
-<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one shows only while a run is saved and says Start over. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code>ScaleDownButton</code> On Scale Complete and <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's; the banner passes its tap on to the big balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what each press does. </p>
+<div class="textblock"><p>The launch screen's balloons and what their ribbons say. </p>
+<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The Settings balloon above them always shows. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code>ScaleDownButton</code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's and <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae6fa7ab266f05de133bca2c1443d71a2" name="ae6fa7ab266f05de133bca2c1443d71a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6fa7ab266f05de133bca2c1443d71a2">&#9670;&#160;</a></span>Main()</h2>
@@ -244,6 +251,23 @@ Private Attributes</h2></td></tr>
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2d2b84dbf1faea7f5f07499c33f11842" name="a2d2b84dbf1faea7f5f07499c33f11842"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2d2b84dbf1faea7f5f07499c33f11842">&#9670;&#160;</a></span>Settings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.LaunchChoiceView.Settings </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -354,6 +378,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a213e9d57d664800031303c026862f5e7" name="a213e9d57d664800031303c026862f5e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a213e9d57d664800031303c026862f5e7">&#9670;&#160;</a></span>_settingsPressed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly Subject&lt;Unit&gt; BalloonParty.Game.LaunchChoiceView._settingsPressed = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab41df87c33d9fa949ea5662ee1c0b305" name="ab41df87c33d9fa949ea5662ee1c0b305"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab41df87c33d9fa949ea5662ee1c0b305">&#9670;&#160;</a></span>_startOver</h2>
 
@@ -419,9 +465,35 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The big balloon, or the banner, pressed. </p>
+<p>The big balloon, or its banner, pressed. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html#ae767e69973d3c24ca01110b0fbfce904">BalloonParty.Game.ILaunchChoiceView</a>.</p>
+
+</div>
+</div>
+<a id="abc6619e9902ee243a8f76716441d10a4" name="abc6619e9902ee243a8f76716441d10a4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc6619e9902ee243a8f76716441d10a4">&#9670;&#160;</a></span>SettingsPressed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IObservable&lt;Unit&gt; ILaunchChoiceView. BalloonParty.Game.LaunchChoiceView.SettingsPressed</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The Settings balloon, or its banner, pressed. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html#a23b5aad88bd15aedc1d1c75412f83e56">BalloonParty.Game.ILaunchChoiceView</a>.</p>
 
 </div>
 </div>
@@ -445,7 +517,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The small Start over balloon pressed. </p>
+<p>The small Start over balloon, or its banner, pressed. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html#a873ca683e950896944dc5f42dcf13edd">BalloonParty.Game.ILaunchChoiceView</a>.</p>
 

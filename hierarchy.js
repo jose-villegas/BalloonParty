@@ -271,6 +271,12 @@ var hierarchy =
     [ "BalloonParty.Audio.Configuration.IAudioMixerSettings", "interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html", [
       [ "BalloonParty.Audio.Configuration.AudioMixerSettings", "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html", null ]
     ] ],
+    [ "BalloonParty.Audio.IAudioVolumes", "interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html", [
+      [ "BalloonParty.Audio.AudioVolumes", "classBalloonParty_1_1Audio_1_1AudioVolumes.html", null ]
+    ] ],
+    [ "BalloonParty.Audio.IAudioVolumeStore", "interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html", [
+      [ "BalloonParty.Audio.PlayerPrefsAudioVolumeStore", "classBalloonParty_1_1Audio_1_1PlayerPrefsAudioVolumeStore.html", null ]
+    ] ],
     [ "BalloonParty.Configuration.Effects.IBackgroundFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html", [
       [ "BalloonParty.Configuration.Effects.BackgroundFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html", null ]
     ] ],
@@ -480,6 +486,8 @@ var hierarchy =
     ] ],
     [ "IDisposable", null, [
       [ "BalloonParty.Audio.AudioChannelController", "classBalloonParty_1_1Audio_1_1AudioChannelController.html", null ],
+      [ "BalloonParty.Audio.AudioVolumeController", "classBalloonParty_1_1Audio_1_1AudioVolumeController.html", null ],
+      [ "BalloonParty.Audio.AudioVolumes", "classBalloonParty_1_1Audio_1_1AudioVolumes.html", null ],
       [ "BalloonParty.Audio.Routing.CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DangerSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DangerSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DiscoSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DiscoSoundRouter.html", null ],
@@ -525,6 +533,7 @@ var hierarchy =
       [ "BalloonParty.Game.HeadsUp.Routing.ProgressHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
       [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
+      [ "BalloonParty.Game.LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -809,6 +818,9 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Game.ILaunchChoiceView", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html", [
       [ "BalloonParty.Game.LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", null ]
+    ] ],
+    [ "BalloonParty.Game.ILaunchSettingsView", "interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html", [
+      [ "BalloonParty.Game.LaunchSettingsView", "classBalloonParty_1_1Game_1_1LaunchSettingsView.html", null ]
     ] ],
     [ "BalloonParty.Game.Telemetry.ILevelMetricsView", "interfaceBalloonParty_1_1Game_1_1Telemetry_1_1ILevelMetricsView.html", [
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ]
@@ -1247,6 +1259,7 @@ var hierarchy =
     ] ],
     [ "IStartable", null, [
       [ "BalloonParty.Audio.AudioChannelController", "classBalloonParty_1_1Audio_1_1AudioChannelController.html", null ],
+      [ "BalloonParty.Audio.AudioVolumeController", "classBalloonParty_1_1Audio_1_1AudioVolumeController.html", null ],
       [ "BalloonParty.Audio.Routing.CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DangerSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DangerSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DiscoSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DiscoSoundRouter.html", null ],
@@ -1286,6 +1299,7 @@ var hierarchy =
       [ "BalloonParty.Game.HeadsUp.Routing.ProgressHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
       [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
+      [ "BalloonParty.Game.LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -1449,13 +1463,14 @@ var hierarchy =
       [ "BalloonParty.Balloon.Model.BalloonModelBase", "classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html", null ]
     ] ],
     [ "BalloonParty.UI.ClothRibbon.KeepOut", "structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html", null ],
-    [ "BalloonParty.Editor.GameOverLayoutBuilder.Kit", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder_1_1Kit.html", null ],
+    [ "BalloonParty.Editor.UiTheme.Kit", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html", null ],
     [ "BalloonParty.Item.Laser.LaserCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserCross.html", null ],
     [ "BalloonParty.Item.Laser.LaserCrossParams", "structBalloonParty_1_1Item_1_1Laser_1_1LaserCrossParams.html", null ],
     [ "BalloonParty.Item.Effects.LaserEffectParams", "structBalloonParty_1_1Item_1_1Effects_1_1LaserEffectParams.html", null ],
     [ "BalloonParty.Configuration.Items.LaserSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1LaserSettings.html", null ],
     [ "BalloonParty.Shared.GameState.LaunchAscend", "classBalloonParty_1_1Shared_1_1GameState_1_1LaunchAscend.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html", null ],
+    [ "BalloonParty.Editor.LaunchSettingsMenuBuilder", "classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder.html", null ],
     [ "BalloonParty.Shared.Rendering.LayerPresence", "classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html", null ],
     [ "BalloonParty.Editor.Bush.LeafAtlasPacker", "classBalloonParty_1_1Editor_1_1Bush_1_1LeafAtlasPacker.html", null ],
     [ "BalloonParty.Slots.Actor.Archetype.LeafBatch", "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1LeafBatch.html", null ],
@@ -1566,6 +1581,7 @@ var hierarchy =
       [ "BalloonParty.Game.LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", null ],
       [ "BalloonParty.Game.LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", null ],
       [ "BalloonParty.Game.LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", null ],
+      [ "BalloonParty.Game.LaunchSettingsView", "classBalloonParty_1_1Game_1_1LaunchSettingsView.html", null ],
       [ "BalloonParty.Game.Score.Behaviours.BigScoreFormationGizmos", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreFormationGizmos.html", null ],
       [ "BalloonParty.Item.ItemDisplayService", "classBalloonParty_1_1Item_1_1ItemDisplayService.html", null ],
       [ "BalloonParty.Item.ItemVisualView", "classBalloonParty_1_1Item_1_1ItemVisualView.html", null ],
@@ -1723,7 +1739,7 @@ var hierarchy =
     [ "BalloonParty.Item.Paint.PaintTargets", "classBalloonParty_1_1Item_1_1Paint_1_1PaintTargets.html", null ],
     [ "BalloonParty.Item.Paint.PaintTriangle", "structBalloonParty_1_1Item_1_1Paint_1_1PaintTriangle.html", null ],
     [ "BalloonParty.Balloon.Formation.FormationPlanner.Pair", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Pair.html", null ],
-    [ "BalloonParty.Editor.GameOverLayoutBuilder.Palette", "structBalloonParty_1_1Editor_1_1GameOverLayoutBuilder_1_1Palette.html", null ],
+    [ "BalloonParty.Editor.UiTheme.Palette", "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html", null ],
     [ "BalloonParty.Configuration.Palette.PaletteChannelEncoding", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html", null ],
     [ "BalloonParty.Configuration.Palette.PaletteColorMaskedExtensions", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteColorMaskedExtensions.html", null ],
     [ "BalloonParty.Configuration.Palette.PaletteEntry", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html", null ],
@@ -2036,6 +2052,7 @@ var hierarchy =
     [ "BalloonParty.Shared.Messages.TransformCapturedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1TransformCapturedMessage.html", null ],
     [ "BalloonParty.Shared.Extensions.TransformExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1TransformExtensions.html", null ],
     [ "BalloonParty.Item.TransformSnapshot", "structBalloonParty_1_1Item_1_1TransformSnapshot.html", null ],
+    [ "BalloonParty.Editor.UiTheme", "classBalloonParty_1_1Editor_1_1UiTheme.html", null ],
     [ "BalloonParty.Shared.Messages.UpgradeCardHeldMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1UpgradeCardHeldMessage.html", null ],
     [ "BalloonParty.Editor.UpgradeCardSlotBuilder", "classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html", null ],
     [ "BalloonParty.Shared.UpgradeCardText", "classBalloonParty_1_1Shared_1_1UpgradeCardText.html", null ],

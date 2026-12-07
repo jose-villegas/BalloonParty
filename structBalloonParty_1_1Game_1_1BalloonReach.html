@@ -109,6 +109,7 @@ $(function(){initNavTree('structBalloonParty_1_1Game_1_1BalloonReach.html',''); 
 <div class="header">
   <div class="summary">
 <a href="#pac-methods">Package Functions</a> &#124;
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pac-attribs">Package Attributes</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="structBalloonParty_1_1Game_1_1BalloonReach-members.html">List of all members</a>  </div>
@@ -123,15 +124,15 @@ $(function(){initNavTree('structBalloonParty_1_1Game_1_1BalloonReach.html',''); 
 Package Functions</h2></td></tr>
 <tr class="memitem:a081725387fe11ae47eb1af91ca983db0" id="r_a081725387fe11ae47eb1af91ca983db0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a081725387fe11ae47eb1af91ca983db0">BalloonReach</a> (float radius, float up, float down, float shadow)</td></tr>
 <tr class="separator:a081725387fe11ae47eb1af91ca983db0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8fd3f6d27bd2eca9c600c2e470c0d95c" id="r_a8fd3f6d27bd2eca9c600c2e470c0d95c"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8fd3f6d27bd2eca9c600c2e470c0d95c">RoomAbove</a> (in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> lower, Rect area, float clearance, float gap)</td></tr>
-<tr class="memdesc:a8fd3f6d27bd2eca9c600c2e470c0d95c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre may be as the upper of two balloons, above <em>lower</em> .  <br /></td></tr>
-<tr class="separator:a8fd3f6d27bd2eca9c600c2e470c0d95c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8854b3fdbc11150e98ff1150e5cf283b" id="r_a8854b3fdbc11150e98ff1150e5cf283b"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8854b3fdbc11150e98ff1150e5cf283b">RoomAlone</a> (Rect area, float clearance)</td></tr>
 <tr class="memdesc:a8854b3fdbc11150e98ff1150e5cf283b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre may be with the screen to itself, <em>clearance</em>  from its edges.  <br /></td></tr>
 <tr class="separator:a8854b3fdbc11150e98ff1150e5cf283b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c7a1e711701796d0109fe603011e6db" id="r_a6c7a1e711701796d0109fe603011e6db"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c7a1e711701796d0109fe603011e6db">RoomBelow</a> (in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> upper, Rect area, float clearance, float gap)</td></tr>
-<tr class="memdesc:a6c7a1e711701796d0109fe603011e6db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre may be as the lower of two balloons, below <em>upper</em> .  <br /></td></tr>
-<tr class="separator:a6c7a1e711701796d0109fe603011e6db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:add347c1df13577bb543d227391ad99ac" id="r_add347c1df13577bb543d227391ad99ac"><td class="memItemLeft" align="right" valign="top">static Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add347c1df13577bb543d227391ad99ac">RoomInStack</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; stack, IReadOnlyList&lt; bool &gt; drawnOverAbove, int index, Rect area, float clearance, float gap)</td></tr>
+<tr class="memdesc:add347c1df13577bb543d227391ad99ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre of the balloon at <em>index</em>  may be, in a <em>stack</em>  listed top to bottom.  <br /></td></tr>
+<tr class="separator:add347c1df13577bb543d227391ad99ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-attribs" name="pac-attribs"></a>
 Package Attributes</h2></td></tr>
@@ -150,12 +151,12 @@ Package Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a6e79be95ab3bb89e583f161e272363b1" id="r_a6e79be95ab3bb89e583f161e272363b1"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e79be95ab3bb89e583f161e272363b1">Travel</a> (in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> upper, in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> lower, Rect area, float clearance, float gap)</td></tr>
-<tr class="separator:a6e79be95ab3bb89e583f161e272363b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8e85e526a050eb92bfa236e85b6beded" id="r_a8e85e526a050eb92bfa236e85b6beded"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e85e526a050eb92bfa236e85b6beded">TopOf</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; stack, IReadOnlyList&lt; bool &gt; drawnOverAbove, int index)</td></tr>
+<tr class="separator:a8e85e526a050eb92bfa236e85b6beded"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The room a drifting launch balloon takes up around its body's centre, and from that where the centre may be on a screen. </p>
-<p>Alone it has the whole screen. Two balloons share it one above the other (<a class="el" href="#a8fd3f6d27bd2eca9c600c2e470c0d95c" title="Where the centre may be as the upper of two balloons, above lower .">RoomAbove</a>, <a class="el" href="#a6c7a1e711701796d0109fe603011e6db" title="Where the centre may be as the lower of two balloons, below upper .">RoomBelow</a>): everything of the upper one, down to the bottom of its ribbon, stays a gap above everything of the lower one wherever each is in its room. A ribbon streams further sideways than a phone is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one arrangement in which neither can cover the other's. The lower balloon's shadow is kept under the gap too, so it never darkens the upper one's ribbon. </p>
+<p>Alone it has the whole screen. Several balloons share it stacked one above another (<a class="el" href="#add347c1df13577bb543d227391ad99ac" title="Where the centre of the balloon at index  may be, in a stack  listed top to bottom.">RoomInStack</a>): everything of each, down to the bottom of its ribbon, stays a gap above everything of the one below wherever each is in its room. A ribbon streams further sideways than a phone is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one arrangement in which neither can cover the other's. A balloon drawn over the one above it keeps its shadow under the gap too, so it never darkens that one's ribbon. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a081725387fe11ae47eb1af91ca983db0" name="a081725387fe11ae47eb1af91ca983db0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a081725387fe11ae47eb1af91ca983db0">&#9670;&#160;</a></span>BalloonReach()</h2>
@@ -197,47 +198,6 @@ Static Private Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a8fd3f6d27bd2eca9c600c2e470c0d95c" name="a8fd3f6d27bd2eca9c600c2e470c0d95c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8fd3f6d27bd2eca9c600c2e470c0d95c">&#9670;&#160;</a></span>RoomAbove()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Rect BalloonParty.Game.BalloonReach.RoomAbove </td>
-          <td>(</td>
-          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a></td>          <td class="paramname"><span class="paramname"><em>lower</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clearance</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>gap</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Where the centre may be as the upper of two balloons, above <em>lower</em> . </p>
-
-</div>
-</div>
 <a id="a8854b3fdbc11150e98ff1150e5cf283b" name="a8854b3fdbc11150e98ff1150e5cf283b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8854b3fdbc11150e98ff1150e5cf283b">&#9670;&#160;</a></span>RoomAlone()</h2>
 
@@ -269,8 +229,8 @@ Static Private Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a6c7a1e711701796d0109fe603011e6db" name="a6c7a1e711701796d0109fe603011e6db"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6c7a1e711701796d0109fe603011e6db">&#9670;&#160;</a></span>RoomBelow()</h2>
+<a id="add347c1df13577bb543d227391ad99ac" name="add347c1df13577bb543d227391ad99ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#add347c1df13577bb543d227391ad99ac">&#9670;&#160;</a></span>RoomInStack()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -279,9 +239,19 @@ Static Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Rect BalloonParty.Game.BalloonReach.RoomBelow </td>
+          <td class="memname">static Rect BalloonParty.Game.BalloonReach.RoomInStack </td>
           <td>(</td>
-          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a></td>          <td class="paramname"><span class="paramname"><em>upper</em></span>, </td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>stack</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; bool &gt;</td>          <td class="paramname"><span class="paramname"><em>drawnOverAbove</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -301,17 +271,18 @@ Static Private Member Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>Where the centre may be as the lower of two balloons, below <em>upper</em> . </p>
+<p>Where the centre of the balloon at <em>index</em>  may be, in a <em>stack</em>  listed top to bottom. </p>
+<p><em>drawnOverAbove</em>  says for each whether it is drawn over the one above it, whose ribbon its shadow would then darken: that shadow counts as part of it toward the gap. The height left once every balloon, the gaps and the edges have theirs is split evenly as each one's travel up and down; on a screen too short for the stack none is left, and the stack overflows the edges evenly. </p>
 
 </div>
 </div>
-<a id="a6e79be95ab3bb89e583f161e272363b1" name="a6e79be95ab3bb89e583f161e272363b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e79be95ab3bb89e583f161e272363b1">&#9670;&#160;</a></span>Travel()</h2>
+<a id="a8e85e526a050eb92bfa236e85b6beded" name="a8e85e526a050eb92bfa236e85b6beded"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8e85e526a050eb92bfa236e85b6beded">&#9670;&#160;</a></span>TopOf()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -320,29 +291,19 @@ Static Private Member Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static float BalloonParty.Game.BalloonReach.Travel </td>
+          <td class="memname">static float BalloonParty.Game.BalloonReach.TopOf </td>
           <td>(</td>
-          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a></td>          <td class="paramname"><span class="paramname"><em>upper</em></span>, </td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>stack</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a></td>          <td class="paramname"><span class="paramname"><em>lower</em></span>, </td>
+          <td class="paramtype">IReadOnlyList&lt; bool &gt;</td>          <td class="paramname"><span class="paramname"><em>drawnOverAbove</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clearance</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>gap</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

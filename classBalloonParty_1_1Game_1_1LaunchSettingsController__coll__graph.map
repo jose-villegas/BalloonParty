@@ -1,0 +1,15 @@
+<map id="BalloonParty.Game.LaunchSettingsController" name="BalloonParty.Game.LaunchSettingsController">
+<area shape="rect" id="Node000001" title="The launch screen&#39;s settings menu." alt="" coords="319,144,513,188"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="62,5,147,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="161,29,205,43,255,66,303,92,383,142,378,143,301,97,252,71,203,48,162,35"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="56,57,153,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="168,84,204,94,295,121,355,142,350,144,294,126,203,99,169,90"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="5,109,204,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="219,141,321,154,316,156,220,147"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html" title="The launch screen&#39;s settings menu as LaunchSettingsController sees it." alt="" coords="5,178,204,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="218,185,321,175,316,178,220,190"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html" title="The launch screen&#39;s way out into the game: the cloud ascent, then the switch. Taken once." alt="" coords="5,248,204,292"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="191,240,294,206,353,188,348,190,296,211,193,245"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="11,317,198,362"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="188,308,203,302,255,275,305,244,383,190,388,188,308,248,257,279,205,307,190,313"/>
+</map>

@@ -137,6 +137,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ad801fde7cd01da62d9a25cc98e41813f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa235a5b7743eb998bb2e580241944464" id="r_aa235a5b7743eb998bb2e580241944464"><td class="memItemLeft" align="right" valign="top">AudioMixerGroup&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa235a5b7743eb998bb2e580241944464">GroupFor</a> (<a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#ac5b2f541d895bda884bd17d9aaa85d4b">SfxChannel</a> channel)</td></tr>
 <tr class="separator:aa235a5b7743eb998bb2e580241944464"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f822cab191a556fd53e89485d0ae3f4" id="r_a7f822cab191a556fd53e89485d0ae3f4"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f822cab191a556fd53e89485d0ae3f4">VolumeParamFor</a> (<a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efa">AudioVolume</a> volume)</td></tr>
+<tr class="memdesc:a7f822cab191a556fd53e89485d0ae3f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The exposed mixer parameter one of the player's volumes is set on; empty when it has none.  <br /></td></tr>
+<tr class="separator:a7f822cab191a556fd53e89485d0ae3f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -160,6 +163,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a74e02d91abef00ce1b07d7c04c92f037"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aff2e5280fa50062841cadc44b7fc9009" id="r_aff2e5280fa50062841cadc44b7fc9009"><td class="memItemLeft" align="right" valign="top">AudioMixer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aff2e5280fa50062841cadc44b7fc9009">_mixer</a></td></tr>
 <tr class="separator:aff2e5280fa50062841cadc44b7fc9009"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25f9237417532414cc17ffcd5ffca042" id="r_a25f9237417532414cc17ffcd5ffca042"><td class="memItemLeft" align="right" valign="top">string[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25f9237417532414cc17ffcd5ffca042">_volumeParams</a></td></tr>
+<tr class="separator:a25f9237417532414cc17ffcd5ffca042"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="ad801fde7cd01da62d9a25cc98e41813f" name="ad801fde7cd01da62d9a25cc98e41813f"></a>
@@ -222,6 +227,27 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f822cab191a556fd53e89485d0ae3f4" name="a7f822cab191a556fd53e89485d0ae3f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f822cab191a556fd53e89485d0ae3f4">&#9670;&#160;</a></span>VolumeParamFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string BalloonParty.Audio.Configuration.AudioMixerSettings.VolumeParamFor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efa">AudioVolume</a></td>          <td class="paramname"><span class="paramname"><em>volume</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The exposed mixer parameter one of the player's volumes is set on; empty when it has none. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21">BalloonParty.Audio.Configuration.IAudioMixerSettings</a>.</p>
 
 </div>
 </div>
@@ -303,6 +329,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">AudioMixer BalloonParty.Audio.Configuration.AudioMixerSettings._mixer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a25f9237417532414cc17ffcd5ffca042" name="a25f9237417532414cc17ffcd5ffca042"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25f9237417532414cc17ffcd5ffca042">&#9670;&#160;</a></span>_volumeParams</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string [] BalloonParty.Audio.Configuration.AudioMixerSettings._volumeParams</td>
         </tr>
       </table>
   </td>

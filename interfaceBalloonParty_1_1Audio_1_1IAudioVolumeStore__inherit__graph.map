@@ -1,0 +1,5 @@
+<map id="BalloonParty.Audio.IAudioVolumeStore" name="BalloonParty.Audio.IAudioVolumeStore">
+<area shape="rect" id="Node000001" title="Where AudioVolumes keeps the player&#39;s volumes between launches." alt="" coords="5,5,193,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Audio_1_1PlayerPrefsAudioVolumeStore.html" title="IAudioVolumeStore as one float in PlayerPrefs per volume." alt="" coords="5,98,193,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,64,102,99,96,97,97,68"/>
+</map>

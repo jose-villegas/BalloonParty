@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.LaunchChoiceView" name="BalloonParty.Game.LaunchChoiceView">
-<area shape="rect" id="Node000001" title="The launch screen&#39;s two balloons and what their ribbons say." alt="" coords="1275,208,1469,253"/>
+<area shape="rect" id="Node000001" title="The launch screen&#39;s balloons and what their ribbons say." alt="" coords="1275,208,1469,253"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="366,207,490,235"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="504,210,629,199,792,189,975,186,1159,193,1277,211,1272,211,1158,198,975,191,792,195,630,204,505,215"/>
 <area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri..." alt="" coords="962,317,1157,362"/>

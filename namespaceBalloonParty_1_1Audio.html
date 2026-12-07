@@ -134,7 +134,19 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1AudioPoolKeys.html">AudioPoolKeys</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1AudioVolumeController.html">AudioVolumeController</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lays the player's volumes (<a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches.">IAudioVolumes</a>) on the mixer as they change, from the first frame: each volume is one exposed parameter on its own group, so it scales every voice of its channels, playing or not, under any fade a voice runs itself.  <a href="classBalloonParty_1_1Audio_1_1AudioVolumeController.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1AudioVolumes.html">AudioVolumes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's volumes (Model), read from <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html" title="Where AudioVolumes keeps the player&#39;s volumes between launches.">IAudioVolumeStore</a> once and written back on every change.  <a href="classBalloonParty_1_1Audio_1_1AudioVolumes.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioMixerRouter.html">IAudioMixerRouter</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's volumes, 0 (silent) to 1 (as mixed), kept between launches.  <a href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html">IAudioVolumeStore</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where <a class="el" href="classBalloonParty_1_1Audio_1_1AudioVolumes.html" title="The player&#39;s volumes (Model), read from IAudioVolumeStore once and written back on every change.">AudioVolumes</a> keeps the player's volumes between launches.  <a href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IMelodicContext.html">IMelodicContext</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -143,6 +155,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1NullAudioMixerRouter.html">NullAudioMixerRouter</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Audio_1_1PickContext.html">PickContext</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1PlayerPrefsAudioVolumeStore.html">PlayerPrefsAudioVolumeStore</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html" title="Where AudioVolumes keeps the player&#39;s volumes between launches.">IAudioVolumeStore</a> as one float in <code>PlayerPrefs</code> per volume.  <a href="classBalloonParty_1_1Audio_1_1PlayerPrefsAudioVolumeStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Audio_1_1SfxService.html">SfxService</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>

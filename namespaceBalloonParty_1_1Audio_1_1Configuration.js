@@ -6,6 +6,10 @@ var namespaceBalloonParty_1_1Audio_1_1Configuration =
     [ "SfxEntry", "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html", "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry" ],
     [ "SfxLayerEntry", "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html", "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry" ],
     [ "SoundBankConfiguration", "classBalloonParty_1_1Audio_1_1Configuration_1_1SoundBankConfiguration.html", "classBalloonParty_1_1Audio_1_1Configuration_1_1SoundBankConfiguration" ],
+    [ "AudioVolume", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efa", [
+      [ "Effects", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efaa527e4752a2eecd45e2d54bad52433916", null ],
+      [ "Music", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efaa47dcbd834e669233d7eb8a51456ed217", null ]
+    ] ],
     [ "ClipPickMode", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#ae8f0ef2b834660670f48bf240227810f", [
       [ "Random", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#ae8f0ef2b834660670f48bf240227810fa64663f4646781c9c0110838b905daa23", null ],
       [ "Unison", "namespaceBalloonParty_1_1Audio_1_1Configuration.html#ae8f0ef2b834660670f48bf240227810fa634a6ceed2dff57f563b54a769e64db9", null ],

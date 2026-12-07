@@ -109,6 +109,7 @@ $(function(){initNavTree('classBalloonParty_1_1Audio_1_1AudioMixerRouter.html','
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Audio_1_1AudioMixerRouter-members.html">List of all members</a>  </div>
@@ -138,6 +139,15 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ad23059e4655d8851782936313c5dfc46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0dcf2d122ccd03db909c66f64be5a2d3" id="r_a0dcf2d122ccd03db909c66f64be5a2d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0dcf2d122ccd03db909c66f64be5a2d3">SetChannelDucked</a> (<a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#ac5b2f541d895bda884bd17d9aaa85d4b">SfxChannel</a> channel, bool ducked)</td></tr>
 <tr class="separator:a0dcf2d122ccd03db909c66f64be5a2d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8dccc9b209fd86ba52af3c26862b7e6c" id="r_a8dccc9b209fd86ba52af3c26862b7e6c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dccc9b209fd86ba52af3c26862b7e6c">SetVolume</a> (<a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efa">AudioVolume</a> volume, float level)</td></tr>
+<tr class="memdesc:a8dccc9b209fd86ba52af3c26862b7e6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets one of the player's volumes on the mixer, 0 (silent) to 1 (as mixed).  <br /></td></tr>
+<tr class="separator:a8dccc9b209fd86ba52af3c26862b7e6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:adc7467b6bf419d95301a3b164359f592" id="r_adc7467b6bf419d95301a3b164359f592"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc7467b6bf419d95301a3b164359f592">DecibelsFor</a> (float level)</td></tr>
+<tr class="memdesc:adc7467b6bf419d95301a3b164359f592"><td class="mdescLeft">&#160;</td><td class="mdescRight">A mixer group's attenuation for a volume of <em>level</em> , 0..1: a slider's middle is half as loud (-6 dB), and 0 is the mixer's floor, silent.  <br /></td></tr>
+<tr class="separator:adc7467b6bf419d95301a3b164359f592"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -146,6 +156,10 @@ Private Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
+<tr class="memitem:ad44a35aeaa31a54ca018ac18c7caa12d" id="r_ad44a35aeaa31a54ca018ac18c7caa12d"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad44a35aeaa31a54ca018ac18c7caa12d">SilentDb</a> = -80f</td></tr>
+<tr class="separator:ad44a35aeaa31a54ca018ac18c7caa12d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8ab54a7148b035a2218746f6af2a15e8" id="r_a8ab54a7148b035a2218746f6af2a15e8"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ab54a7148b035a2218746f6af2a15e8">SilentLevel</a> = 0.0001f</td></tr>
+<tr class="separator:a8ab54a7148b035a2218746f6af2a15e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a25241fb39bd4cef4d0595639e16df3d6" id="r_a25241fb39bd4cef4d0595639e16df3d6"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25241fb39bd4cef4d0595639e16df3d6">UnduckedVolumeDb</a> = 0f</td></tr>
 <tr class="separator:a25241fb39bd4cef4d0595639e16df3d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -168,6 +182,33 @@ Static Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="adc7467b6bf419d95301a3b164359f592" name="adc7467b6bf419d95301a3b164359f592"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc7467b6bf419d95301a3b164359f592">&#9670;&#160;</a></span>DecibelsFor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static float BalloonParty.Audio.AudioMixerRouter.DecibelsFor </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A mixer group's attenuation for a volume of <em>level</em> , 0..1: a slider's middle is half as loud (-6 dB), and 0 is the mixer's floor, silent. </p>
+
+</div>
+</div>
 <a id="ad23059e4655d8851782936313c5dfc46" name="ad23059e4655d8851782936313c5dfc46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad23059e4655d8851782936313c5dfc46">&#9670;&#160;</a></span>GroupFor()</h2>
 
@@ -210,6 +251,31 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a8dccc9b209fd86ba52af3c26862b7e6c" name="a8dccc9b209fd86ba52af3c26862b7e6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8dccc9b209fd86ba52af3c26862b7e6c">&#9670;&#160;</a></span>SetVolume()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Audio.AudioMixerRouter.SetVolume </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Audio_1_1Configuration.html#a03f588c6812bd7a9741c51bb92fa1efa">AudioVolume</a></td>          <td class="paramname"><span class="paramname"><em>volume</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets one of the player's volumes on the mixer, 0 (silent) to 1 (as mixed). </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioMixerRouter.html#a8d960944767517218f7c9a372904f500">BalloonParty.Audio.IAudioMixerRouter</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a94626db3f4f8bf3b4e45c1ecf8f04a4f" name="a94626db3f4f8bf3b4e45c1ecf8f04a4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a94626db3f4f8bf3b4e45c1ecf8f04a4f">&#9670;&#160;</a></span>_settings</h2>
@@ -227,6 +293,50 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad44a35aeaa31a54ca018ac18c7caa12d" name="ad44a35aeaa31a54ca018ac18c7caa12d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad44a35aeaa31a54ca018ac18c7caa12d">&#9670;&#160;</a></span>SilentDb</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Audio.AudioMixerRouter.SilentDb = -80f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8ab54a7148b035a2218746f6af2a15e8" name="a8ab54a7148b035a2218746f6af2a15e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8ab54a7148b035a2218746f6af2a15e8">&#9670;&#160;</a></span>SilentLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Audio.AudioMixerRouter.SilentLevel = 0.0001f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

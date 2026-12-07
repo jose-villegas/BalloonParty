@@ -22,10 +22,13 @@ var dir_c33286056d2acf479cd8641ef845fec1 =
     [ "HitPipeline.cs", "HitPipeline_8cs.html", "HitPipeline_8cs" ],
     [ "ILaunchAscent.cs", "ILaunchAscent_8cs.html", "ILaunchAscent_8cs" ],
     [ "ILaunchChoiceView.cs", "ILaunchChoiceView_8cs.html", "ILaunchChoiceView_8cs" ],
+    [ "ILaunchSettingsView.cs", "ILaunchSettingsView_8cs.html", "ILaunchSettingsView_8cs" ],
     [ "LaunchBalloonView.cs", "LaunchBalloonView_8cs.html", "LaunchBalloonView_8cs" ],
     [ "LaunchChoiceController.cs", "LaunchChoiceController_8cs.html", "LaunchChoiceController_8cs" ],
     [ "LaunchChoiceView.cs", "LaunchChoiceView_8cs.html", "LaunchChoiceView_8cs" ],
     [ "LaunchDisturbanceStamp.cs", "LaunchDisturbanceStamp_8cs.html", "LaunchDisturbanceStamp_8cs" ],
     [ "LaunchLifetimeScope.cs", "LaunchLifetimeScope_8cs.html", "LaunchLifetimeScope_8cs" ],
-    [ "LaunchPlayTrigger.cs", "LaunchPlayTrigger_8cs.html", "LaunchPlayTrigger_8cs" ]
+    [ "LaunchPlayTrigger.cs", "LaunchPlayTrigger_8cs.html", "LaunchPlayTrigger_8cs" ],
+    [ "LaunchSettingsController.cs", "LaunchSettingsController_8cs.html", "LaunchSettingsController_8cs" ],
+    [ "LaunchSettingsView.cs", "LaunchSettingsView_8cs.html", "LaunchSettingsView_8cs" ]
 ];

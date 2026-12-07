@@ -172,6 +172,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LaunchBalloonsBuilder_8cs.html">LaunchBalloonsBuilder.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LaunchSettingsMenuBuilder_8cs.html">LaunchSettingsMenuBuilder.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LevelGenerationPreview_8cs.html">LevelGenerationPreview.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LevelPacingCurvePanel_8cs.html">LevelPacingCurvePanel.cs</a></td></tr>
@@ -228,6 +230,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TexturePreviewBox_8cs.html">TexturePreviewBox.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UiTheme_8cs.html">UiTheme.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UnitCircleDrawer_8cs.html">UnitCircleDrawer.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UnusedAssetsWindow_8cs.html">UnusedAssetsWindow.cs</a></td></tr>
@@ -237,7 +241,7 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Shared editor tooling — drawer infrastructure, custom inspectors, bake pipelines, and menu tools. Nothing in this folder is referenced at runtime — it compiles only in Editor builds.</p>
-<h1><a class="anchor" id="autotoc_md170"></a>
+<h1><a class="anchor" id="autotoc_md171"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -305,7 +309,11 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ShieldChains/</code>   </td><td class="markdownTableBodyNone"><code>ShieldChainWindow</code> — play-mode-only tool behind <b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Shield Chains</b>: counts how many opening angles collect every shield placed on the live board and steps through them one at a time, drawn in the Scene view — a chain still looks like ordinary items on a hex lattice, so this is the only practical way to see whether a level actually holds one. See <code><a class="el" href="Item_2README_8md.html">Item/README.md</a></code>'s <em>Shield chains</em> section. No README    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>GameOverLayoutBuilder</code>   </td><td class="markdownTableBodyNone"><b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Game Over &gt; Rebuild Layout</b> — rebuilds the game-over screen in the UI theme, with layout groups so the card sizes to its content: the title plaque, the result, Retry as the one green primary button, the offers row (the bonus retry tile, with a corner ribbon), and Start Over in red. Also creates the theme's text materials under <code>Assets/Fonts/Materials/</code> and clears the stale rect overrides <code>GameCanvas.prefab</code> keeps for the screen. Keeps the Retry and bonus retry buttons (their clicks and sounds) and re-creates the base popup's Restart button, which a variant can't move. Running it again rebuilds the panel. See <code><a class="el" href="UI_2GameOver_2README_8md.html">UI/GameOver/README.md</a></code>    </td></tr>
+<td class="markdownTableBodyNone"><code>GameOverLayoutBuilder</code>   </td><td class="markdownTableBodyNone"><b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Game Over &gt; Rebuild Layout</b> — rebuilds the game-over screen in the UI theme, with layout groups so the card sizes to its content: the title plaque, the result, Retry as the one green primary button, the offers row (the bonus retry tile, with a corner ribbon), and Start Over in red. Also creates the theme's text materials under <code>Assets/Fonts/Materials/</code> and clears the stale rect overrides <code>GameCanvas.prefab</code> keeps for the screen. Keeps the Retry and bonus retry buttons (their clicks and sounds) and re-creates the base popup's Restart button, which a variant can't move. Running it again rebuilds the panel. The theme's pieces it is made of are <code>UiTheme</code>'s. See <code><a class="el" href="UI_2GameOver_2README_8md.html">UI/GameOver/README.md</a></code>    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>UiTheme</code>   </td><td class="markdownTableBodyNone">The UI theme's pieces, shared by every screen built in it (the game-over screen and the launch screen's settings menu): its sizes, colours and button palettes, the card (<code>Card</code>, its body sized to its content), the title plaque (<code>Plaque</code>), the cream well (<code>Well</code>), a button's layers back to front (<code>Layers</code>: shadow, glow, lip, face, sheen, specular), the green primary button and its label (<code>PrimaryButton</code>, <code>StylePrimaryLabel</code>), the time-of-day tint on the faces (<code>TintFaces</code>), and <code>Kit</code>, the sprites, font and text materials, loaded once per build (<code>Kit.Load</code> is null when one is missing). A change here restyles every screen built from it, once its builder runs again    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>LaunchSettingsMenuBuilder</code>   </td><td class="markdownTableBodyNone">Builds the launch screen's settings menu (<code>Game/LaunchSettingsView</code>) from <code>UiTheme</code>'s pieces, so it looks like the game-over screen: the theme's dim over the screen, a card with "Settings" on its plaque, the two volumes in a cream well, each its name over a slider (a groove in the well's edge colour, filled in the theme's blue, with a small green knob layered as the buttons are), and Done as the card's green primary button. Called by <code>LaunchBalloonsBuilder</code>; it has no menu item of its own    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>PrefabRebuild</code>   </td><td class="markdownTableBodyNone">Shared by the two UI builders: finds the prefab whose root carries a component, then rebuilds one named child on it (asking before replacing an existing one) and saves    </td></tr>
 <tr class="markdownTableRowEven">
@@ -323,7 +331,7 @@ Contents</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>TestRunner/</code>   </td><td class="markdownTableBodyNone"><code>EditModeTestRunner</code> — runs the EditMode suite inside the open editor (no batchmode project-lock) via <b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Run EditMode Tests</b>, writing the same <code>Tools/last-test-run.md</code> the headless runner produces. No README   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md171"></a>
+<h1><a class="anchor" id="autotoc_md172"></a>
 AutoFieldPropertyDrawer</h1>
 <p>Subclasses declare one required property and up to three optional overrides:</p>
 <table class="markdownTable">
@@ -338,19 +346,19 @@ AutoFieldPropertyDrawer</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>BuildFoldoutLabel</code>   </td><td class="markdownTableBodyNone">No   </td><td class="markdownTableBodyNone">Override to append contextual text to the foldout header (e.g. <code>Element 0 [Deflect]</code>, <code>Element 2 [Bomb]</code>)   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md172"></a>
+<h2><a class="anchor" id="autotoc_md173"></a>
 Draw order when expanded</h2>
 <div class="fragment"><div class="line">1. Foldout header        ← BuildFoldoutLabel</div>
 <div class="line">2. Pinned fields         ← DrawPinnedFields   (default: nothing)</div>
 <div class="line">3. Auto common fields    ← DrawCommonFields via PropertyDrawerHelper</div>
 <div class="line">4. Special fields        ← DrawSpecialFields</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md173"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md174"></a>
 Adding new fields to a type</h2>
 <ul>
 <li><b>New common field</b> — add it to the data class. It appears in the Inspector automatically with a nicified name derived from the field name. No drawer changes needed.</li>
 <li><b>New field needing custom layout</b> — add its serialized name to <code>ExcludedFields</code> and handle it in <code>DrawPinnedFields</code> or <code>DrawSpecialFields</code> (with the matching height method).</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md174"></a>
+<h1><a class="anchor" id="autotoc_md175"></a>
 Current drawers using this base</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -364,7 +372,7 @@ Current drawers using this base</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>NudgeOverrideDrawer</code>   </td><td class="markdownTableBodyNone"><code>Nudge/Editor/</code>   </td><td class="markdownTableBodyNone"><code>BuildFoldoutLabel</code> appends <code>[NudgeType]</code>; <code>_appliesTo</code> pinned to top via <code>DrawPinnedFields</code> using <code>EnumFlagsField</code>; <code>_falloff</code> conditional on Shockwave flag   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md175"></a>
+<h1><a class="anchor" id="autotoc_md176"></a>
 Standalone drawers</h1>
 <p>These drawers extend <code>PropertyDrawer</code> directly and handle their own rendering without the auto-field pattern:</p>
 <table class="markdownTable">
@@ -389,7 +397,7 @@ Standalone drawers</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>MetricBindingDrawer</code>   </td><td class="markdownTableBodyNone"><code>Editor/</code>   </td><td class="markdownTableBodyNone">Two popups for a <code>MetricBinding</code> — which snapshot, then which value out of it — generated from <code>MetricCatalog</code>/<code>TimerCatalog</code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md176"></a>
+<h1><a class="anchor" id="autotoc_md177"></a>
 Custom editors</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -417,7 +425,7 @@ Custom editors</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>SpriteLayerCombinerEditor</code>   </td><td class="markdownTableBodyNone"><code>SpriteLayerCombiner</code>   </td><td class="markdownTableBodyNone">Bake button + sprite-layer flattening pipeline — see <code><a class="el" href="Editor_2SpriteCombine_2README_8md.html">SpriteCombine/README.md</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md177"></a>
+<h1><a class="anchor" id="autotoc_md178"></a>
 Scene overlays</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -427,7 +435,7 @@ Scene overlays</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>AimFanSceneOverlay</code>   </td><td class="markdownTableBodyNone"><code>[InitializeOnLoad]</code> static class (in <code><a class="el" href="ProjectileFlightConfigEditor_8cs.html">Configuration/Editor/ProjectileFlightConfigEditor.cs</a></code>, alongside <code>MapLimitsSceneOverlay</code>) — draws one ray per angle the quantized aim can actually reach, from the thrower's spawn point, clipped to the map limits (<code>WallLimits.TryFindCrossing</code>). Angles come from the exact <code>AimAngleGrid.ResolveSweepSampleCount</code>/<code>ResolveSweepAngle</code> helpers (<code>Shared/</code>) the Shot Solver and Fire Best Shot cheat sweep with, over the same config-sourced range (<code>IProjectileFlightConfig.AimAngleMinDegrees</code>/<code>AimAngleMaxDegrees</code>) the thrower itself clamps to, so the picture can't diverge from what those tools — and the player's own aim — consider reachable. Exists to make visible that a portrait board fired up its long axis does NOT map equal angular steps to equal board spacing — near-vertical rays run long and land far apart near the top, side rays hit the near walls and bunch up; the clipping is what shows this, an unclipped equal-length fan would hide it. Off by default; draws nothing when <code>AimAngleStepDegrees</code> is 0 (continuous aim has infinitely many reachable angles, so there is no finite fan to draw). Active in both edit and play mode. Toggle persisted via <code>EditorPrefs</code> and controllable from the <code>ProjectileFlightConfigEditor</code> inspector   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md178"></a>
+<h1><a class="anchor" id="autotoc_md179"></a>
 Menu tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -463,7 +471,7 @@ Menu tools</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>PencilFontBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; HeadsUp &gt; Build Pencil Font</code>   </td><td class="markdownTableBodyNone">Makes the Patrick Hand TMP font asset on the pencil shader and sets it on the tooltip — see <code><a class="el" href="UI_2HeadsUp_2README_8md.html">UI/HeadsUp/README.md</a></code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>LaunchBalloonsBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Launch &gt; Build Balloons</code>   </td><td class="markdownTableBodyNone">Builds the launch screen's two drifting balloons in the Launcher scene, replacing any built before: the big balloon's line and ribbon (taking the label off the <code>GameStarter</code> prefab), with its press going through <code>LaunchChoiceView.Main</code> and its ribbon made the banner, and the small Start over balloon with its own; call the static <code>Build()</code> from automation — see <code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>    </td></tr>
+<td class="markdownTableBodyNone"><code>LaunchBalloonsBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Launch &gt; Build Balloons</code>   </td><td class="markdownTableBodyNone">Builds the launch screen's three drifting balloons and the settings menu in the Launcher scene, replacing any built before: the big balloon's line and ribbon (taking the label off the <code>GameStarter</code> prefab), with its press going through <code>LaunchChoiceView.Main</code>, the small Start over balloon with its own, the small Settings balloon whose press opens the menu, every ribbon made its balloon's banner, and the menu (<code>LaunchSettingsView</code>, built in the UI theme by <code>LaunchSettingsMenuBuilder</code>) as the launch canvas's last child; call the static <code>Build()</code> from automation — see <code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>MushroomWallBaker</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Bake Mushroom Wall Catalogue</code>   </td><td class="markdownTableBodyNone">Bakes the layouts a meadow level's mushroom walls are dealt from (<code><a class="el" href="Slots_2README_8md.html">Slots/README.md</a></code>, <em>Mushroom placement</em>): reads the board, the cannon, the aim grid and the mushroom settings as they ship, draws up to 6000 candidate boards for each count of walls, turns away the ones that crowd the cannon (<code>CannonViewOf</code>), flies each of the rest from every aim angle with the shot simulator, keeps up to 64 of the ones well inside the settings' band (8 arming angles and 2 angles of window to spare, more than the drift the tests allow a layout between runtimes), and writes <code><a class="el" href="MushroomWallCatalogue_8Generated_8cs.html">Slots/Actor/MushroomWallCatalogue.Generated.cs</a></code>. Run it after changing any of those numbers; <code>MushroomAimGridTests</code> fails until it is. <code>Measure</code>, <code>CannonViewOf</code>, <code>Stamp</code> and <code>Bake</code> are plain code the tests call, so a bake can also be run outside the Editor. <code>ShippedBoard</code> stops with a message naming the scene, the prefab and the axis when it cannot find the thrower's place in the Game scene    </td></tr>
 <tr class="markdownTableRowEven">

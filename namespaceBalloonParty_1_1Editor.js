@@ -26,6 +26,7 @@ var namespaceBalloonParty_1_1Editor =
     [ "HeadsUpBuilder", "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html", "classBalloonParty_1_1Editor_1_1HeadsUpBuilder" ],
     [ "LaserViewEditor", "classBalloonParty_1_1Editor_1_1LaserViewEditor.html", "classBalloonParty_1_1Editor_1_1LaserViewEditor" ],
     [ "LaunchBalloonsBuilder", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder" ],
+    [ "LaunchSettingsMenuBuilder", "classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder.html", "classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder" ],
     [ "LevelGenerationPreview", "classBalloonParty_1_1Editor_1_1LevelGenerationPreview.html", "classBalloonParty_1_1Editor_1_1LevelGenerationPreview" ],
     [ "LevelPacingCurvePanel", "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html", "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel" ],
     [ "LevelPacingMigrationTool", "classBalloonParty_1_1Editor_1_1LevelPacingMigrationTool.html", "classBalloonParty_1_1Editor_1_1LevelPacingMigrationTool" ],
@@ -57,6 +58,7 @@ var namespaceBalloonParty_1_1Editor =
     [ "TelemetryLogMenu", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu.html", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu" ],
     [ "TextureAuditWindow", "classBalloonParty_1_1Editor_1_1TextureAuditWindow.html", "classBalloonParty_1_1Editor_1_1TextureAuditWindow" ],
     [ "TexturePreviewBox", "classBalloonParty_1_1Editor_1_1TexturePreviewBox.html", "classBalloonParty_1_1Editor_1_1TexturePreviewBox" ],
+    [ "UiTheme", "classBalloonParty_1_1Editor_1_1UiTheme.html", "classBalloonParty_1_1Editor_1_1UiTheme" ],
     [ "UnitCircleDrawer", "classBalloonParty_1_1Editor_1_1UnitCircleDrawer.html", "classBalloonParty_1_1Editor_1_1UnitCircleDrawer" ],
     [ "UnusedAssetsWindow", "classBalloonParty_1_1Editor_1_1UnusedAssetsWindow.html", "classBalloonParty_1_1Editor_1_1UnusedAssetsWindow" ],
     [ "UpgradeCardSlotBuilder", "classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html", "classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder" ]

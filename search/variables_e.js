@@ -35,6 +35,6 @@ var searchData=
   ['nukearmedrayscolorid_32',['NukeArmedRaysColorId',['../classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a8a8fb0d9087e9dc325adc70237000417',1,'BalloonParty::Configuration::Palette::GamePalette']]],
   ['nukepops_33',['NukePops',['../structBalloonParty_1_1Solver_1_1ShotFlightState.html#a2bdd441a1d3200b8dd0d1460bd9cb2d0',1,'BalloonParty.Solver.ShotFlightState.NukePops'],['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a82e844db64461f26d5b3cbdb59c33c0b',1,'BalloonParty.Solver.ShotSimulationResult.NukePops']]],
   ['nukerayscolorid_34',['NukeRaysColorId',['../classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a4b9b07ad23c93ce2c6b5e479f3fee82c',1,'BalloonParty::Configuration::Palette::GamePalette']]],
-  ['number_35',['Number',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder_1_1Kit.html#acf6749ddbee95d0c0ca0fb896ea6a1ad',1,'BalloonParty::Editor::GameOverLayoutBuilder::Kit']]],
+  ['number_35',['Number',['../classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a824fe63af71fb58d6b67761f813eb3dd',1,'BalloonParty::Editor::UiTheme::Kit']]],
   ['numbercolwidth_36',['NumberColWidth',['../classBalloonParty_1_1Editor_1_1LevelGenerationPreview.html#adb8df2315451caf8cf8af822d1860de9',1,'BalloonParty::Editor::LevelGenerationPreview']]]
 ];

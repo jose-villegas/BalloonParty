@@ -1,0 +1,5 @@
+<map id="BalloonParty.Editor.UiTheme" name="BalloonParty.Editor.UiTheme">
+<area shape="rect" id="Node000001" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens..." alt="" coords="7,166,213,194"/>
+<area shape="rect" id="Node000002" href="$structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html" title=" " alt="" coords="5,5,215,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,64,113,166,107,165,108,67"/>
+</map>

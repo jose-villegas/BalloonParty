@@ -117,14 +117,14 @@ $(function(){initNavTree('classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.h
 </div><!--header-->
 <div class="contents">
 
-<p>Builds the launch screen's two drifting balloons in the Launcher scene, replacing any built before.  
+<p>Builds the launch screen's three drifting balloons and the settings menu in the Launcher scene, replacing any built before.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Editor.LaunchBalloonsBuilder:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder__coll__graph.svg" width="214" height="183"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder__coll__graph.svg" width="214" height="199"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -139,12 +139,18 @@ Static Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a951be48d5ed27143f89375a5f603721c" id="r_a951be48d5ed27143f89375a5f603721c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a951be48d5ed27143f89375a5f603721c">AddBuilt&lt; T &gt;</a> (GameObject root, HashSet&lt; GameObject &gt; built)</td></tr>
+<tr class="separator:a951be48d5ed27143f89375a5f603721c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add067837eb4c126143ad707a3adce1bb" id="r_add067837eb4c126143ad707a3adce1bb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add067837eb4c126143ad707a3adce1bb">AddView</a> (GameObject root, RectTransform balloon, <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a> label)</td></tr>
 <tr class="separator:add067837eb4c126143ad707a3adce1bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad57c86eaf10a1c66bb0c8504aaa42035" id="r_ad57c86eaf10a1c66bb0c8504aaa42035"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad57c86eaf10a1c66bb0c8504aaa42035">BuildMain</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html">ScaleDownButton</a> button, out <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a> choice)</td></tr>
 <tr class="separator:ad57c86eaf10a1c66bb0c8504aaa42035"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdfba9530fcacdc0a0713b94dfc342ed" id="r_abdfba9530fcacdc0a0713b94dfc342ed"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdfba9530fcacdc0a0713b94dfc342ed">BuildSettings</a> (GameObject source, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a> choice)</td></tr>
+<tr class="separator:abdfba9530fcacdc0a0713b94dfc342ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0e2529340c108fbb14cd8b04ec438c4f" id="r_a0e2529340c108fbb14cd8b04ec438c4f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e2529340c108fbb14cd8b04ec438c4f">BuildStartOver</a> (GameObject source, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a> choice)</td></tr>
 <tr class="separator:a0e2529340c108fbb14cd8b04ec438c4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84445fab4dad9e01e0fd0ddd7c6850be" id="r_a84445fab4dad9e01e0fd0ddd7c6850be"><td class="memItemLeft" align="right" valign="top">static GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84445fab4dad9e01e0fd0ddd7c6850be">CopyBalloon</a> (GameObject source, GameObject root, float scale)</td></tr>
+<tr class="separator:a84445fab4dad9e01e0fd0ddd7c6850be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8a6037b6e73f2b1862eeba41b45bbc05" id="r_a8a6037b6e73f2b1862eeba41b45bbc05"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a6037b6e73f2b1862eeba41b45bbc05">DestroyLabel</a> (GameObject balloon)</td></tr>
 <tr class="separator:a8a6037b6e73f2b1862eeba41b45bbc05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4117655dcac268303a11c47bd3be53ff" id="r_a4117655dcac268303a11c47bd3be53ff"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4117655dcac268303a11c47bd3be53ff">Find&lt; T &gt;</a> (Scene scene)</td></tr>
@@ -169,8 +175,8 @@ Static Private Member Functions</h2></td></tr>
 <tr class="separator:a9d8aa0c0f1efaa2ddeb735398a94746f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0a45b5c9e5beae5e99ba87a98661f25e" id="r_a0a45b5c9e5beae5e99ba87a98661f25e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a45b5c9e5beae5e99ba87a98661f25e">RewirePress</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html">ScaleDownButton</a> button, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a> choice, GameObject root, <a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html">SceneTransition</a> mainTransition)</td></tr>
 <tr class="separator:a0a45b5c9e5beae5e99ba87a98661f25e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0d28477e3a6880675b195d18ef97c120" id="r_a0d28477e3a6880675b195d18ef97c120"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d28477e3a6880675b195d18ef97c120">SetOther</a> (<a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> view, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> other)</td></tr>
-<tr class="separator:a0d28477e3a6880675b195d18ef97c120"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae1cd346569eff02472555c25e426183b" id="r_ae1cd346569eff02472555c25e426183b"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae1cd346569eff02472555c25e426183b">Stack</a> (<a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> view, int rank, params <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>[] others)</td></tr>
+<tr class="separator:ae1cd346569eff02472555c25e426183b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abac55171e33d104fa622b1acaadc4381" id="r_abac55171e33d104fa622b1acaadc4381"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abac55171e33d104fa622b1acaadc4381">TryBuild</a> (Scene scene)</td></tr>
 <tr class="separator:abac55171e33d104fa622b1acaadc4381"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -186,6 +192,8 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a59955db92ca323a580b8a3e11e5e2cb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa7e5e6d910dc675c302ea98b2d7d01e" id="r_afa7e5e6d910dc675c302ea98b2d7d01e"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa7e5e6d910dc675c302ea98b2d7d01e">MainLineLength</a> = 20f</td></tr>
 <tr class="separator:afa7e5e6d910dc675c302ea98b2d7d01e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af8b13ccfbf90f5dd57b1c1676892b72f" id="r_af8b13ccfbf90f5dd57b1c1676892b72f"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af8b13ccfbf90f5dd57b1c1676892b72f">MainRank</a> = 1</td></tr>
+<tr class="separator:af8b13ccfbf90f5dd57b1c1676892b72f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3883d1dc752e230502f1c3979dec77c4" id="r_a3883d1dc752e230502f1c3979dec77c4"><td class="memItemLeft" align="right" valign="top">static readonly <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3883d1dc752e230502f1c3979dec77c4">MainRibbon</a> = new(&quot;play&quot;, 14f)</td></tr>
 <tr class="separator:a3883d1dc752e230502f1c3979dec77c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54635228a80d4bcad58e246e51d5517b" id="r_a54635228a80d4bcad58e246e51d5517b"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54635228a80d4bcad58e246e51d5517b">MainRibbonHeight</a> = 18f</td></tr>
@@ -200,6 +208,18 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:aca012ed30bec494c9de218e93fde79ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8386ac884583de47db1a2288cca5c2b3" id="r_a8386ac884583de47db1a2288cca5c2b3"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8386ac884583de47db1a2288cca5c2b3">ScenePath</a> = &quot;Assets/Scenes/Launcher.unity&quot;</td></tr>
 <tr class="separator:a8386ac884583de47db1a2288cca5c2b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54659fbab237c2e26433f601cfa4b9f7" id="r_a54659fbab237c2e26433f601cfa4b9f7"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54659fbab237c2e26433f601cfa4b9f7">SettingsLineLength</a> = 10f</td></tr>
+<tr class="separator:a54659fbab237c2e26433f601cfa4b9f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae3d2eb23d1b30466efa9a923e89545b9" id="r_ae3d2eb23d1b30466efa9a923e89545b9"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae3d2eb23d1b30466efa9a923e89545b9">SettingsRank</a> = 0</td></tr>
+<tr class="separator:ae3d2eb23d1b30466efa9a923e89545b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa13b3c0198a831cc0d48f930314ecbe" id="r_aaa13b3c0198a831cc0d48f930314ecbe"><td class="memItemLeft" align="right" valign="top">static readonly <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa13b3c0198a831cc0d48f930314ecbe">SettingsRibbon</a> = new(&quot;settings&quot;, 9f)</td></tr>
+<tr class="separator:aaa13b3c0198a831cc0d48f930314ecbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9c23ad609c8ec642e8eb8eaea13ae400" id="r_a9c23ad609c8ec642e8eb8eaea13ae400"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c23ad609c8ec642e8eb8eaea13ae400">SettingsRibbonHeight</a> = 12f</td></tr>
+<tr class="separator:a9c23ad609c8ec642e8eb8eaea13ae400"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af39dcf045f22bb41e27185c2588abff6" id="r_af39dcf045f22bb41e27185c2588abff6"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af39dcf045f22bb41e27185c2588abff6">SettingsScale</a> = 0.34f</td></tr>
+<tr class="separator:af39dcf045f22bb41e27185c2588abff6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab000418aca247f34e98b28560f8f7aa1" id="r_ab000418aca247f34e98b28560f8f7aa1"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab000418aca247f34e98b28560f8f7aa1">StartOverRank</a> = 2</td></tr>
+<tr class="separator:ab000418aca247f34e98b28560f8f7aa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aec7510124974856cff43221375172db3" id="r_aec7510124974856cff43221375172db3"><td class="memItemLeft" align="right" valign="top">static readonly <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec7510124974856cff43221375172db3">StartOverRibbon</a> = new(&quot;start over&quot;, 9.5f)</td></tr>
 <tr class="separator:aec7510124974856cff43221375172db3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07eb9c2e5d139f1a9590d60f57ecd453" id="r_a07eb9c2e5d139f1a9590d60f57ecd453"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07eb9c2e5d139f1a9590d60f57ecd453">StartOverScale</a> = 0.36f</td></tr>
@@ -210,11 +230,49 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a1afd7e3b67cecb18a9c365a408b6c81d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds the launch screen's two drifting balloons in the Launcher scene, replacing any built before. </p>
-<p>The big balloon is the Play button where the launch canvas has it. Its label comes off the button's prefab, and a root stretched over the launch canvas, drawn over the button, holds its <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri...">LaunchBalloonView</a>, spring line, cloth ribbon with "play" on both faces, and the <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html" title="The launch screen&#39;s two balloons and what their ribbons say.">LaunchChoiceView</a>. The button's press calls <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ae6fa7ab266f05de133bca2c1443d71a2">LaunchChoiceView.Main</a> in place of <code><a class="el" href="classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#ad95dfa5e82aa8a3091a76514c9793e00">LaunchPlayTrigger.Play</a></code> and hides that root along with the button. The ribbon is the banner: it takes a tap where it hangs and passes it on to the button (<a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>). </p>
+<div class="textblock"><p>Builds the launch screen's three drifting balloons and the settings menu in the Launcher scene, replacing any built before. </p>
+<p>The big balloon is the Play button where the launch canvas has it. Its label comes off the button's prefab, and a root stretched over the launch canvas, drawn over the button, holds its <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri...">LaunchBalloonView</a>, spring line, cloth ribbon with "play" on both faces, and the <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html" title="The launch screen&#39;s balloons and what their ribbons say.">LaunchChoiceView</a>. The button's press calls <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ae6fa7ab266f05de133bca2c1443d71a2">LaunchChoiceView.Main</a> in place of <code><a class="el" href="classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#ad95dfa5e82aa8a3091a76514c9793e00">LaunchPlayTrigger.Play</a></code> and hides that root along with the button. </p>
 <p>Start over is a root of its own, drawn over the big balloon: a <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri...">LaunchBalloonView</a>, the line, the ribbon saying "start over", and a small white copy of the big balloon. The copy keeps the big balloon's press actions (hide, title out, scene activation), with <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ae6fa7ab266f05de133bca2c1443d71a2">LaunchChoiceView.Main</a> swapped for <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d">LaunchChoiceView.StartOver</a>; its hide hides the whole of Start over, and its scene activation is the big balloon's own. Starts inactive: it shows only while a run is saved, when the big balloon's ribbon says "continue". </p>
-<p>Each balloon is handed the other, to share the screen with while both show: the big one its upper part, Start over its lower. A balloon's line and ribbon are drawn after the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the ribbon hanging under it. <a class="el" href="#a6b15cfc57b1d89cc19882abd54cbf6a4">Build</a> is the menu item's and automation's entry point. </p>
+<p>Settings is another small white copy with its own root, drawn last, its ribbon saying "settings". Its press does one thing, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a2d2b84dbf1faea7f5f07499c33f11842">LaunchChoiceView.Settings</a>, and the balloon springs back after it, as it stays on the screen. It always shows. The menu it opens (<a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html" title="The launch screen&#39;s settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">LaunchSettingsView</a>) is the launch canvas's last child, over everything, built in the game-over screen's theme by <a class="el" href="classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder.html" title="Builds the launch screen&#39;s settings menu (LaunchSettingsView) in the UI theme, from the same pieces a...">LaunchSettingsMenuBuilder</a>. It starts hidden. </p>
+<p>Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's button (<a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>). The balloons share the screen stacked while they show, Settings at the top, the big balloon under it and Start over at the bottom. A balloon's line and ribbon are drawn after the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the ribbon hanging under it. <a class="el" href="#a6b15cfc57b1d89cc19882abd54cbf6a4">Build</a> is the menu item's and automation's entry point. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a951be48d5ed27143f89375a5f603721c" name="a951be48d5ed27143f89375a5f603721c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a951be48d5ed27143f89375a5f603721c">&#9670;&#160;</a></span>AddBuilt&lt; T &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.LaunchBalloonsBuilder.AddBuilt&lt; T &gt; </td>
+          <td>(</td>
+          <td class="paramtype">GameObject</td>          <td class="paramname"><span class="paramname"><em>root</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">HashSet&lt; GameObject &gt;</td>          <td class="paramname"><span class="paramname"><em>built</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="typeconstraint">
+<dl><dt><b>Type Constraints</b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em>T</em></td><td>&#160;:</td><td valign="top"><em>Component</em></td><td>&#160;</td></tr>
+</table>
+</dd>
+</dl>
+</div>
+
+</div>
+</div>
 <a id="add067837eb4c126143ad707a3adce1bb" name="add067837eb4c126143ad707a3adce1bb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add067837eb4c126143ad707a3adce1bb">&#9670;&#160;</a></span>AddView()</h2>
 
@@ -303,6 +361,35 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="abdfba9530fcacdc0a0713b94dfc342ed" name="abdfba9530fcacdc0a0713b94dfc342ed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdfba9530fcacdc0a0713b94dfc342ed">&#9670;&#160;</a></span>BuildSettings()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> BalloonParty.Editor.LaunchBalloonsBuilder.BuildSettings </td>
+          <td>(</td>
+          <td class="paramtype">GameObject</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a0e2529340c108fbb14cd8b04ec438c4f" name="a0e2529340c108fbb14cd8b04ec438c4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0e2529340c108fbb14cd8b04ec438c4f">&#9670;&#160;</a></span>BuildStartOver()</h2>
 
@@ -321,6 +408,40 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a84445fab4dad9e01e0fd0ddd7c6850be" name="a84445fab4dad9e01e0fd0ddd7c6850be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84445fab4dad9e01e0fd0ddd7c6850be">&#9670;&#160;</a></span>CopyBalloon()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static GameObject BalloonParty.Editor.LaunchBalloonsBuilder.CopyBalloon </td>
+          <td>(</td>
+          <td class="paramtype">GameObject</td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">GameObject</td>          <td class="paramname"><span class="paramname"><em>root</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>scale</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -694,8 +815,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0d28477e3a6880675b195d18ef97c120" name="a0d28477e3a6880675b195d18ef97c120"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0d28477e3a6880675b195d18ef97c120">&#9670;&#160;</a></span>SetOther()</h2>
+<a id="ae1cd346569eff02472555c25e426183b" name="ae1cd346569eff02472555c25e426183b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1cd346569eff02472555c25e426183b">&#9670;&#160;</a></span>Stack()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -704,14 +825,19 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void BalloonParty.Editor.LaunchBalloonsBuilder.SetOther </td>
+          <td class="memname">static void BalloonParty.Editor.LaunchBalloonsBuilder.Stack </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a></td>          <td class="paramname"><span class="paramname"><em>other</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>rank</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">params <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>[]</td>          <td class="paramname"><span class="paramname"><em>others</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -848,6 +974,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const float BalloonParty.Editor.LaunchBalloonsBuilder.MainLineLength = 20f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af8b13ccfbf90f5dd57b1c1676892b72f" name="af8b13ccfbf90f5dd57b1c1676892b72f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8b13ccfbf90f5dd57b1c1676892b72f">&#9670;&#160;</a></span>MainRank</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int BalloonParty.Editor.LaunchBalloonsBuilder.MainRank = 1</td>
         </tr>
       </table>
   </td>
@@ -1002,6 +1150,138 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const string BalloonParty.Editor.LaunchBalloonsBuilder.ScenePath = &quot;Assets/Scenes/Launcher.unity&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a54659fbab237c2e26433f601cfa4b9f7" name="a54659fbab237c2e26433f601cfa4b9f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54659fbab237c2e26433f601cfa4b9f7">&#9670;&#160;</a></span>SettingsLineLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.LaunchBalloonsBuilder.SettingsLineLength = 10f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae3d2eb23d1b30466efa9a923e89545b9" name="ae3d2eb23d1b30466efa9a923e89545b9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae3d2eb23d1b30466efa9a923e89545b9">&#9670;&#160;</a></span>SettingsRank</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int BalloonParty.Editor.LaunchBalloonsBuilder.SettingsRank = 0</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa13b3c0198a831cc0d48f930314ecbe" name="aaa13b3c0198a831cc0d48f930314ecbe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa13b3c0198a831cc0d48f930314ecbe">&#9670;&#160;</a></span>SettingsRibbon</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a> BalloonParty.Editor.LaunchBalloonsBuilder.SettingsRibbon = new(&quot;settings&quot;, 9f)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9c23ad609c8ec642e8eb8eaea13ae400" name="a9c23ad609c8ec642e8eb8eaea13ae400"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9c23ad609c8ec642e8eb8eaea13ae400">&#9670;&#160;</a></span>SettingsRibbonHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.LaunchBalloonsBuilder.SettingsRibbonHeight = 12f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af39dcf045f22bb41e27185c2588abff6" name="af39dcf045f22bb41e27185c2588abff6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af39dcf045f22bb41e27185c2588abff6">&#9670;&#160;</a></span>SettingsScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.LaunchBalloonsBuilder.SettingsScale = 0.34f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab000418aca247f34e98b28560f8f7aa1" name="ab000418aca247f34e98b28560f8f7aa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab000418aca247f34e98b28560f8f7aa1">&#9670;&#160;</a></span>StartOverRank</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int BalloonParty.Editor.LaunchBalloonsBuilder.StartOverRank = 2</td>
         </tr>
       </table>
   </td>

@@ -1,0 +1,9 @@
+<map id="BalloonParty.Audio.AudioVolumes" name="BalloonParty.Audio.AudioVolumes">
+<area shape="rect" id="Node000001" title="The player&#39;s volumes (Model), read from IAudioVolumeStore once and written back on every change." alt="" coords="174,115,357,160"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="5,5,193,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,56,235,114,229,115,145,61"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="217,14,314,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="268,55,268,116,263,113,264,59"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html" title="Where AudioVolumes keeps the player&#39;s volumes between launches." alt="" coords="339,5,526,50"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="388,58,300,117,298,112,383,60"/>
+</map>

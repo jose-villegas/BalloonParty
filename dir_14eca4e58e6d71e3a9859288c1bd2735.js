@@ -28,6 +28,7 @@ var dir_14eca4e58e6d71e3a9859288c1bd2735 =
     [ "HeadsUpBuilder.cs", "HeadsUpBuilder_8cs.html", "HeadsUpBuilder_8cs" ],
     [ "LaserViewEditor.cs", "LaserViewEditor_8cs.html", "LaserViewEditor_8cs" ],
     [ "LaunchBalloonsBuilder.cs", "LaunchBalloonsBuilder_8cs.html", "LaunchBalloonsBuilder_8cs" ],
+    [ "LaunchSettingsMenuBuilder.cs", "LaunchSettingsMenuBuilder_8cs.html", "LaunchSettingsMenuBuilder_8cs" ],
     [ "LevelGenerationPreview.cs", "LevelGenerationPreview_8cs.html", "LevelGenerationPreview_8cs" ],
     [ "LevelPacingCurvePanel.cs", "LevelPacingCurvePanel_8cs.html", "LevelPacingCurvePanel_8cs" ],
     [ "LevelPacingMigrationTool.cs", "LevelPacingMigrationTool_8cs.html", "LevelPacingMigrationTool_8cs" ],
@@ -56,6 +57,7 @@ var dir_14eca4e58e6d71e3a9859288c1bd2735 =
     [ "TelemetryLogMenu.cs", "TelemetryLogMenu_8cs.html", "TelemetryLogMenu_8cs" ],
     [ "TextureAuditWindow.cs", "TextureAuditWindow_8cs.html", "TextureAuditWindow_8cs" ],
     [ "TexturePreviewBox.cs", "TexturePreviewBox_8cs.html", "TexturePreviewBox_8cs" ],
+    [ "UiTheme.cs", "UiTheme_8cs.html", "UiTheme_8cs" ],
     [ "UnitCircleDrawer.cs", "UnitCircleDrawer_8cs.html", "UnitCircleDrawer_8cs" ],
     [ "UnusedAssetsWindow.cs", "UnusedAssetsWindow_8cs.html", "UnusedAssetsWindow_8cs" ],
     [ "UpgradeCardSlotBuilder.cs", "UpgradeCardSlotBuilder_8cs.html", "UpgradeCardSlotBuilder_8cs" ]

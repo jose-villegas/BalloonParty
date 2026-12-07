@@ -58,7 +58,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The launch screen&#39;s two balloons and what their ribbons say.">
+<g id="a_Node000001"><a xlink:title="The launch screen&#39;s balloons and what their ribbons say.">
 <polygon fill="#999999" stroke="#666666" points="1097.75,-229.5 952,-229.5 952,-196 1097.75,-196 1097.75,-229.5"/>
 <text xml:space="preserve" text-anchor="start" x="960" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
 <text xml:space="preserve" text-anchor="middle" x="1024.88" y="-203.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChoiceView</text>
@@ -159,7 +159,7 @@ var sectionId = 'dynsection-1';
 <polygon fill="#9a32cd" stroke="#9a32cd" points="775.33,-158.82 770.46,-149.41 768.4,-159.81 775.33,-158.82"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="790.62" y="-168.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _other</text>
+<text xml:space="preserve" text-anchor="middle" x="790.62" y="-168.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _others</text>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">

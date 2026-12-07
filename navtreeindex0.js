@@ -25,6 +25,9 @@ var NAVTREEINDEX0 =
 "AudioMixerSettings_8cs.html":[7,0,0,0,0],
 "AudioPoolKeys_8cs.html":[7,0,0,6],
 "AudioSourceVoice_8cs.html":[7,0,0,3,0],
+"AudioVolumeController_8cs.html":[7,0,0,7],
+"AudioVolume_8cs.html":[7,0,0,0,1],
+"AudioVolumes_8cs.html":[7,0,0,8],
 "AutoFieldPropertyDrawer_8cs.html":[7,0,6,12],
 "AutoplayController_8cs.html":[7,0,2,0,0],
 "AutoplayDice_8cs.html":[7,0,2,0,1],
@@ -186,8 +189,8 @@ var NAVTREEINDEX0 =
 "CircleContact_8cs.html":[7,0,14,17],
 "ClearShotsInFlightMessage_8cs.html":[7,0,14,7,8],
 "ClearingView_8cs.html":[7,0,5,4],
-"ClipPickMode_8cs.html":[7,0,0,0,1],
-"ClipWrapMode_8cs.html":[7,0,0,0,2],
+"ClipPickMode_8cs.html":[7,0,0,0,2],
+"ClipWrapMode_8cs.html":[7,0,0,0,3],
 "ClothRibbonGraphic_8cs.html":[7,0,18,2,0],
 "ClothRibbonWriting_8cs.html":[7,0,18,2,1],
 "CloudNoiseTextureGenerator_8cs.html":[7,0,6,19],
@@ -246,8 +249,5 @@ var NAVTREEINDEX0 =
 "EditModeTestRunner_8cs.html":[7,0,6,10,0],
 "EditorGridHelper_8cs.html":[7,0,6,1,1],
 "EditorNavigationBootstrap_8cs.html":[7,0,14,5,5],
-"Editor_2AssemblyInfo_8cs.html":[7,0,6,11],
-"EffectCadenceCoordinator_8cs.html":[7,0,14,1,0],
-"EffectPreviewContext_8cs.html":[7,0,6,1,2],
-"EffectViewPreviewPlayer_8cs.html":[7,0,6,1,3]
+"Editor_2AssemblyInfo_8cs.html":[7,0,6,11]
 };
