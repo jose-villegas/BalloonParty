@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"MushroomSporeBurst_8cs.html":[7,0,15,0,0,19],
+"MushroomSporePlanner_8cs.html":[7,0,15,0,0,20],
 "MushroomSporeRouter_8cs.html":[7,0,15,0,0,21],
 "MushroomSporeTuning_8cs.html":[7,0,15,0,24],
 "MushroomSwayedMessage_8cs.html":[7,0,14,7,30],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "ScorePointsGroupMessage_8cs.html":[7,0,14,7,53],
 "ScoreTrailArrivedMessage_8cs.html":[7,0,14,7,54],
 "ScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,25],
-"ScoreTrailBehaviourId_8cs.html":[7,0,7,9,0,7],
-"ScoreTrailBehaviourResolver_8cs.html":[7,0,7,9,0,8],
-"ScoreTrailContext_8cs.html":[7,0,7,9,0,9]
+"ScoreTrailBehaviourId_8cs.html":[7,0,7,9,0,7]
 };

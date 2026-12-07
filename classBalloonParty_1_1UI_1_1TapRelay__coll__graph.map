@@ -1,0 +1,11 @@
+<map id="BalloonParty.UI.TapRelay" name="BalloonParty.UI.TapRelay">
+<area shape="rect" id="Node000001" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ..." alt="" coords="42,192,225,220"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="44,48,35,65,26,85,22,106,27,126,41,147,60,164,103,190,98,192,57,168,37,150,22,128,17,106,21,83,30,62,46,43"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but..." alt="" coords="36,82,231,127"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="87,42,119,81,114,82,86,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="172,5,327,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="255,46,257,87,253,108,245,128,230,150,210,168,168,194,166,189,207,164,226,147,241,126,248,107,251,87,252,50"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="217,44,165,84,162,80,221,40"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="136,141,136,193,131,191,132,144"/>
+</map>

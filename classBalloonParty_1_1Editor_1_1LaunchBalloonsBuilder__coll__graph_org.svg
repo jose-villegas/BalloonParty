@@ -36,8 +36,8 @@
 <polygon fill="#9a32cd" stroke="#9a32cd" points="68.63,-83.04 72.13,-93.04 75.63,-83.04 68.63,-83.04"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="112.25" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> ContinueRibbon</text>
-<text xml:space="preserve" text-anchor="middle" x="112.25" y="-54.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">PlayRibbon</text>
+<text xml:space="preserve" text-anchor="middle" x="112.25" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> MainRibbon</text>
+<text xml:space="preserve" text-anchor="middle" x="112.25" y="-54.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">StartOverRibbon</text>
 </g>
 </g>
 </svg>

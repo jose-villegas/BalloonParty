@@ -1,5 +1,12 @@
 var NAVTREEINDEX61 =
 {
+"classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html#ae5417a2b2542a14d6ddedcf0fede8def":[6,0,0,5,59,4],
+"classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html#af31113cbc1702176598f693448a247e2":[5,0,0,5,59,11],
+"classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html#af31113cbc1702176598f693448a247e2":[6,0,0,5,59,11],
+"classBalloonParty_1_1Game_1_1AppLifetimeScope.html":[5,0,0,6,12],
+"classBalloonParty_1_1Game_1_1AppLifetimeScope.html":[6,0,0,6,12],
+"classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a01606de8c2b3ce7760387623af05de90":[5,0,0,6,12,12],
+"classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a01606de8c2b3ce7760387623af05de90":[6,0,0,6,12,12],
 "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a0a463082eed24d6ffafe3996d847090f":[5,0,0,6,12,5],
 "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a0a463082eed24d6ffafe3996d847090f":[6,0,0,6,12,5],
 "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a21dc7b02f40b8dcb9b5ecc6188003a70":[5,0,0,6,12,7],
@@ -242,12 +249,5 @@ var NAVTREEINDEX61 =
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#aa5f2cea4051dc7eeb83e16ebfdabce2b":[6,0,0,6,1,0,0],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ab36cc70333252f5a7a2dbe238ba5fe94":[5,0,0,6,1,0,13],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ab36cc70333252f5a7a2dbe238ba5fe94":[6,0,0,6,1,0,13],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#abc47c3a6077ae088f44d47f8548fd24a":[5,0,0,6,1,0,8],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#abc47c3a6077ae088f44d47f8548fd24a":[6,0,0,6,1,0,8],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ac32bcc9da223feee95ad72d7bbc34b4d":[5,0,0,6,1,0,17],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ac32bcc9da223feee95ad72d7bbc34b4d":[6,0,0,6,1,0,17],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ac56bf87d5a933c89c128c8a006937464":[5,0,0,6,1,0,12],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#ac56bf87d5a933c89c128c8a006937464":[6,0,0,6,1,0,12],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#adafa452e3ce19c1a538392e8ab286ecb":[5,0,0,6,1,0,9],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#adafa452e3ce19c1a538392e8ab286ecb":[6,0,0,6,1,0,9]
+"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html#abc47c3a6077ae088f44d47f8548fd24a":[5,0,0,6,1,0,8]
 };

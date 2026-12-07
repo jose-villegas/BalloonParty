@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"ScoreTrailBehaviourResolver_8cs.html":[7,0,7,9,0,8],
+"ScoreTrailContext_8cs.html":[7,0,7,9,0,9],
 "ScoreTrailService_8cs.html":[7,0,7,9,5],
 "ScoreUILifetimeScope_8cs.html":[7,0,18,8,7],
 "ScoringControlPoint_8cs.html":[7,0,3,9,32],
@@ -156,6 +158,7 @@ var NAVTREEINDEX4 =
 "StubThermalSource_8cs.html":[7,0,14,12,2],
 "TailGrowthConfig_8cs.html":[7,0,3,9,35],
 "TailGrowthMode_8cs.html":[7,0,3,9,36],
+"TapRelay_8cs.html":[7,0,18,22],
 "TelemetryEnvelopeSerializer_8cs.html":[7,0,7,10,28],
 "TelemetryEnvelope_8cs.html":[7,0,7,10,27],
 "TelemetryLogMenu_8cs.html":[7,0,6,53],
@@ -176,13 +179,13 @@ var NAVTREEINDEX4 =
 "TimeOfDayCheat_8cs.html":[7,0,2,25],
 "TimeOfDayClock_8cs.html":[7,0,14,11,6],
 "TimeOfDayCycle_8cs.html":[7,0,7,7,11],
-"TimeOfDayOrbit_8cs.html":[7,0,18,22],
+"TimeOfDayOrbit_8cs.html":[7,0,18,23],
 "TimeOfDayService_8cs.html":[7,0,14,11,7],
 "TimeOfDaySource_8cs.html":[7,0,3,5,36],
-"TimeOfDaySpecular_8cs.html":[7,0,18,23],
-"TimeOfDaySwap_8cs.html":[7,0,18,24],
-"TimeOfDayTint_8cs.html":[7,0,18,25],
-"TimeOfDayVisibility_8cs.html":[7,0,18,26],
+"TimeOfDaySpecular_8cs.html":[7,0,18,24],
+"TimeOfDaySwap_8cs.html":[7,0,18,25],
+"TimeOfDayTint_8cs.html":[7,0,18,26],
+"TimeOfDayVisibility_8cs.html":[7,0,18,27],
 "TimeScaleService_8cs.html":[7,0,14,8,5],
 "TimeScaleSource_8cs.html":[7,0,14,8,6],
 "TimerCatalog_8cs.html":[7,0,7,10,31],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "WaveDamageMessage_8cs.html":[7,0,14,7,69],
 "WaveDeficitCalculator_8cs.html":[7,0,7,6,7],
 "WaveDeficit_8cs.html":[7,0,7,6,6],
-"WeightedPickExtensions_8cs.html":[7,0,14,4,24],
-"WindSoundRouter_8cs.html":[7,0,0,2,9],
-"WorldPolylineGizmo_8cs.html":[7,0,14,10,17],
-"WriteOnMath_8cs.html":[7,0,18,5,3]
+"WeightedPickExtensions_8cs.html":[7,0,14,4,24]
 };

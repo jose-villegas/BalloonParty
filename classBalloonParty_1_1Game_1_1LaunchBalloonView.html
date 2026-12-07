@@ -149,6 +149,9 @@ Package Functions</h2></td></tr>
 <tr class="memitem:ae91a9ec979f1745b851b4046806b9d53" id="r_ae91a9ec979f1745b851b4046806b9d53"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae91a9ec979f1745b851b4046806b9d53">RoomOn</a> (Rect area)</td></tr>
 <tr class="memdesc:ae91a9ec979f1745b851b4046806b9d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the body's centre may be on a screen of <em>area</em> : on screen with room below for what hangs from it, and in this balloon's part of the screen while the other shows.  <br /></td></tr>
 <tr class="separator:ae91a9ec979f1745b851b4046806b9d53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af73a26a8ba6b9f1e9f6c5bf52ae69bd5" id="r_af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af73a26a8ba6b9f1e9f6c5bf52ae69bd5">Write</a> (string line)</td></tr>
+<tr class="memdesc:af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <em>line</em>  on the ribbon.  <br /></td></tr>
+<tr class="separator:af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -253,7 +256,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spring line (<a class="el" href="classBalloonParty_1_1Game_1_1BalloonDrift.html" title="One launch balloon&#39;s motion, with nothing of the engine&#39;s in it: its body&#39;s centre wandering a room (...">BalloonDrift</a>). </p>
-<p>Play and Continue each have one. Alone, a balloon has the whole screen; while both show they share it one above the other (<a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html" title="The room a drifting launch balloon takes up around its body&#39;s centre, and from that where the centre ...">BalloonReach</a>), a gap between everything of the upper one and everything of the lower, so neither balloon nor its ribbon can cover the other's ribbon wherever the two drift and however their ribbons swing. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and the two balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child or a sibling: Play's is the Play button itself, where the launch canvas has it. </p>
+<p>The big balloon (Play or Continue) and the small one (Start over) each have one. Alone, a balloon has the whole screen; while both show they share it one above the other (<a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html" title="The room a drifting launch balloon takes up around its body&#39;s centre, and from that where the centre ...">BalloonReach</a>), a gap between everything of the upper one and everything of the lower, so neither balloon nor its ribbon can cover the other's ribbon wherever the two drift and however their ribbons swing. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and the two balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child or a sibling: the big one's is the Play button itself, where the launch canvas has it. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a2f0d8ff51bbc99ad6040c179820f24b5" name="a2f0d8ff51bbc99ad6040c179820f24b5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2f0d8ff51bbc99ad6040c179820f24b5">&#9670;&#160;</a></span>Awake()</h2>
@@ -586,6 +589,34 @@ Static Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af73a26a8ba6b9f1e9f6c5bf52ae69bd5" name="af73a26a8ba6b9f1e9f6c5bf52ae69bd5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af73a26a8ba6b9f1e9f6c5bf52ae69bd5">&#9670;&#160;</a></span>Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.LaunchBalloonView.Write </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>line</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes <em>line</em>  on the ribbon. </p>
+<p>The ribbon's length follows its writing, so a balloon already drifting starts over with the new one. </p>
 
 </div>
 </div>

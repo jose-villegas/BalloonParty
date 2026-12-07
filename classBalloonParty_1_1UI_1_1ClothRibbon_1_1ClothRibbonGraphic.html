@@ -108,10 +108,12 @@ $(function(){initNavTree('classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonG
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="#pac-methods">Package Functions</a> &#124;
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic-members.html">List of all members</a>  </div>
@@ -136,6 +138,11 @@ $(function(){initNavTree('classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonG
 <div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic__coll__graph.svg" width="374" height="275"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:afca487e571592ca5bd05511008921fb5" id="r_afca487e571592ca5bd05511008921fb5"><td class="memItemLeft" align="right" valign="top">override bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afca487e571592ca5bd05511008921fb5">Raycast</a> (Vector2 sp, Camera eventCamera)</td></tr>
+<tr class="separator:afca487e571592ca5bd05511008921fb5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pro-methods" name="pro-methods"></a>
 Protected Member Functions</h2></td></tr>
 <tr class="memitem:a2425cc106d7802eb211c82b2e92d9626" id="r_a2425cc106d7802eb211c82b2e92d9626"><td class="memItemLeft" align="right" valign="top">override void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2425cc106d7802eb211c82b2e92d9626">OnPopulateMesh</a> (VertexHelper vh)</td></tr>
@@ -148,6 +155,9 @@ Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
+<tr class="memitem:a7d7f24d21113ecb5de378d5919458532" id="r_a7d7f24d21113ecb5de378d5919458532"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7d7f24d21113ecb5de378d5919458532">Covers</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> cloth, Vector2 point, float margin)</td></tr>
+<tr class="memdesc:a7d7f24d21113ecb5de378d5919458532"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <em>point</em> , in the cloth's space, lies on the ribbon as it hangs now, or within <em>margin</em>  of its long edges.  <br /></td></tr>
+<tr class="separator:a7d7f24d21113ecb5de378d5919458532"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8235f0c6dc5ab39ca8b77b71f0ad4b11" id="r_a8235f0c6dc5ab39ca8b77b71f0ad4b11"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8235f0c6dc5ab39ca8b77b71f0ad4b11">Turn</a> (Vector3 normal, float gain)</td></tr>
 <tr class="memdesc:a8235f0c6dc5ab39ca8b77b71f0ad4b11"><td class="mdescLeft">&#160;</td><td class="mdescRight">The shading's turn for a fold with unit normal <em>normal</em> : its lean to the right as seen from the side facing the screen, scaled by <em>gain</em>  and kept to -1..1.  <br /></td></tr>
 <tr class="separator:a8235f0c6dc5ab39ca8b77b71f0ad4b11"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -157,12 +167,23 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a6105f822e535e7d38be1a4417c13d45a" id="r_a6105f822e535e7d38be1a4417c13d45a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6105f822e535e7d38be1a4417c13d45a">AddStrip</a> (VertexHelper vh, bool shadow)</td></tr>
 <tr class="separator:a6105f822e535e7d38be1a4417c13d45a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a8975f457737dbab5f7e2b91659bebc03" id="r_a8975f457737dbab5f7e2b91659bebc03"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8975f457737dbab5f7e2b91659bebc03">Cross</a> (Vector2 a, Vector2 b, Vector2 p)</td></tr>
+<tr class="separator:a8975f457737dbab5f7e2b91659bebc03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac6e280a3bdf49b99dddd89cbf33628db" id="r_ac6e280a3bdf49b99dddd89cbf33628db"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac6e280a3bdf49b99dddd89cbf33628db">Edges</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> cloth, int column, float margin, out Vector2 top, out Vector2 bottom)</td></tr>
+<tr class="separator:ac6e280a3bdf49b99dddd89cbf33628db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a22eaab258b7914f6cf61a742ee5f639e" id="r_a22eaab258b7914f6cf61a742ee5f639e"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22eaab258b7914f6cf61a742ee5f639e">InTriangle</a> (Vector2 p, Vector2 a, Vector2 b, Vector2 c)</td></tr>
+<tr class="separator:a22eaab258b7914f6cf61a742ee5f639e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a1c7a235db4d1b9ad35c571b48faf1301" id="r_a1c7a235db4d1b9ad35c571b48faf1301"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1c7a235db4d1b9ad35c571b48faf1301">_cloth</a></td></tr>
 <tr class="separator:a1c7a235db4d1b9ad35c571b48faf1301"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae307ce57720bc8c24e1c313718dd47e8" id="r_ae307ce57720bc8c24e1c313718dd47e8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae307ce57720bc8c24e1c313718dd47e8">_foldShading</a> = 2.5f</td></tr>
 <tr class="separator:ae307ce57720bc8c24e1c313718dd47e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a069058dc59f0ae88bd14b268dbe7afa5" id="r_a069058dc59f0ae88bd14b268dbe7afa5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a069058dc59f0ae88bd14b268dbe7afa5">_tapMargin</a> = 4f</td></tr>
+<tr class="separator:a069058dc59f0ae88bd14b268dbe7afa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
@@ -202,6 +223,76 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a7d7f24d21113ecb5de378d5919458532" name="a7d7f24d21113ecb5de378d5919458532"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d7f24d21113ecb5de378d5919458532">&#9670;&#160;</a></span>Covers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.Covers </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a></td>          <td class="paramname"><span class="paramname"><em>cloth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>point</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>margin</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether <em>point</em> , in the cloth's space, lies on the ribbon as it hangs now, or within <em>margin</em>  of its long edges. </p>
+
+</div>
+</div>
+<a id="a8975f457737dbab5f7e2b91659bebc03" name="a8975f457737dbab5f7e2b91659bebc03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8975f457737dbab5f7e2b91659bebc03">&#9670;&#160;</a></span>Cross()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static float BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.Cross </td>
+          <td>(</td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>p</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a0a6b008612d7c0be27a83c35f3ce3d90" name="a0a6b008612d7c0be27a83c35f3ce3d90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0a6b008612d7c0be27a83c35f3ce3d90">&#9670;&#160;</a></span>Draw()</h2>
 
@@ -221,6 +312,89 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac6e280a3bdf49b99dddd89cbf33628db" name="ac6e280a3bdf49b99dddd89cbf33628db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac6e280a3bdf49b99dddd89cbf33628db">&#9670;&#160;</a></span>Edges()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.Edges </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a></td>          <td class="paramname"><span class="paramname"><em>cloth</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>margin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out Vector2</td>          <td class="paramname"><span class="paramname"><em>top</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out Vector2</td>          <td class="paramname"><span class="paramname"><em>bottom</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a22eaab258b7914f6cf61a742ee5f639e" name="a22eaab258b7914f6cf61a742ee5f639e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a22eaab258b7914f6cf61a742ee5f639e">&#9670;&#160;</a></span>InTriangle()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.InTriangle </td>
+          <td>(</td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>p</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>a</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>b</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -248,6 +422,27 @@ Static Private Attributes</h2></td></tr>
 <span class="mlabels"><span class="mlabel protected">protected</span></span>  </td>
   </tr>
 </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afca487e571592ca5bd05511008921fb5" name="afca487e571592ca5bd05511008921fb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afca487e571592ca5bd05511008921fb5">&#9670;&#160;</a></span>Raycast()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">override bool BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.Raycast </td>
+          <td>(</td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>sp</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Camera</td>          <td class="paramname"><span class="paramname"><em>eventCamera</em></span>&#160;)</td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>
@@ -317,6 +512,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._foldShading = 2.5f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a069058dc59f0ae88bd14b268dbe7afa5" name="a069058dc59f0ae88bd14b268dbe7afa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a069058dc59f0ae88bd14b268dbe7afa5">&#9670;&#160;</a></span>_tapMargin</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._tapMargin = 4f</td>
         </tr>
       </table>
   </td>

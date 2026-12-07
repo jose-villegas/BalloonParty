@@ -1,5 +1,12 @@
 var NAVTREEINDEX65 =
 {
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#ade1ce9a94b6f55d35bc2fb0ab447cc9c":[6,0,0,6,17,32],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#ae442dab37c076f9d692c3d90e6b5baff":[5,0,0,6,17,6],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#ae442dab37c076f9d692c3d90e6b5baff":[6,0,0,6,17,6],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aeb41585185bd98f7c0b182011da6ba41":[5,0,0,6,17,2],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aeb41585185bd98f7c0b182011da6ba41":[6,0,0,6,17,2],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aedacf2bf2f5681a606d0c0c7f7cf0e0d":[5,0,0,6,17,25],
+"classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aedacf2bf2f5681a606d0c0c7f7cf0e0d":[6,0,0,6,17,25],
 "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#af0766435eeb184ac7a7f5ac648deb15e":[5,0,0,6,17,28],
 "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#af0766435eeb184ac7a7f5ac648deb15e":[6,0,0,6,17,28],
 "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#af7500696180dd81b5727f9ffb622983d":[5,0,0,6,17,3],
@@ -242,12 +249,5 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#acc2cc676c92d5f459b56e3559b80d668":[6,0,0,6,6,0,4],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#ad06573d449e9574902ba2d028eac7051":[5,0,0,6,6,0,3],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#ad06573d449e9574902ba2d028eac7051":[6,0,0,6,6,0,3],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#aec97b2aafe3f088c83517998d2ff4df2":[5,0,0,6,6,0,2],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#aec97b2aafe3f088c83517998d2ff4df2":[6,0,0,6,6,0,2],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html":[5,0,0,6,6,4],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html":[6,0,0,6,6,4],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a46065db2ef8fab46d3928d8b26e1958a":[5,0,0,6,6,4,0],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a46065db2ef8fab46d3928d8b26e1958a":[6,0,0,6,6,4,0],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a62dd0d388a210364496bfe3b36f834e6":[5,0,0,6,6,4,2],
-"classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a62dd0d388a210364496bfe3b36f834e6":[6,0,0,6,6,4,2]
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#aec97b2aafe3f088c83517998d2ff4df2":[5,0,0,6,6,0,2]
 };

@@ -1,0 +1,7 @@
+<map id="BalloonParty.UI.TapRelay" name="BalloonParty.UI.TapRelay">
+<area shape="rect" id="Node000001" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ..." alt="" coords="57,81,240,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,41,137,80,131,81,92,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="152,5,307,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,43,164,83,161,78,201,44"/>
+</map>

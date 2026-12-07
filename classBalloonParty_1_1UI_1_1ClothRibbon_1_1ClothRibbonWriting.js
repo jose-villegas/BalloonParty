@@ -5,6 +5,7 @@ var classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting =
     [ "Bend", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af1ad1c08c8cf57a2dc80eea40791e0e9", null ],
     [ "Layout", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a2f4228d8af3dcdf439cc74cc7aae2e7e", null ],
     [ "ShownFor", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#aa1bfc346a295c0d1922e54a22b473d54", null ],
+    [ "Write", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a5392bfbe52c0732b90038b73470200bf", null ],
     [ "_back", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a0b916b00b50c215fd69800e743c0c502", null ],
     [ "_backFace", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a9f774344a1b656b438a12cdefcf2b183", null ],
     [ "_fade", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#ade6777c6cbdff102f4737252c26e1441", null ],

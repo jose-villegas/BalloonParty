@@ -22,6 +22,7 @@ var dir_53ff6e473d46d4e442ba5a7ce9f895e3 =
     [ "RectAnchorMath.cs", "RectAnchorMath_8cs.html", "RectAnchorMath_8cs" ],
     [ "RollingCounterDisplay.cs", "RollingCounterDisplay_8cs.html", "RollingCounterDisplay_8cs" ],
     [ "ScaleDownButton.cs", "ScaleDownButton_8cs.html", "ScaleDownButton_8cs" ],
+    [ "TapRelay.cs", "TapRelay_8cs.html", "TapRelay_8cs" ],
     [ "TimeOfDayOrbit.cs", "TimeOfDayOrbit_8cs.html", "TimeOfDayOrbit_8cs" ],
     [ "TimeOfDaySpecular.cs", "TimeOfDaySpecular_8cs.html", "TimeOfDaySpecular_8cs" ],
     [ "TimeOfDaySwap.cs", "TimeOfDaySwap_8cs.html", "TimeOfDaySwap_8cs" ],

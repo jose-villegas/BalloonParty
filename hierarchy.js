@@ -524,7 +524,7 @@ var hierarchy =
       [ "BalloonParty.Game.HeadsUp.Routing.CombatHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1CombatHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.HeadsUp.Routing.ProgressHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
-      [ "BalloonParty.Game.LaunchContinueController", "classBalloonParty_1_1Game_1_1LaunchContinueController.html", null ],
+      [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -804,6 +804,12 @@ var hierarchy =
       [ "BalloonParty.Item.Preview.ItemRangePreviewController", "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html", null ],
       [ "BalloonParty.Shared.ImpactEventBus", "classBalloonParty_1_1Shared_1_1ImpactEventBus.html", null ]
     ] ],
+    [ "BalloonParty.Game.ILaunchAscent", "interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html", [
+      [ "BalloonParty.Game.LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", null ]
+    ] ],
+    [ "BalloonParty.Game.ILaunchChoiceView", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html", [
+      [ "BalloonParty.Game.LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", null ]
+    ] ],
     [ "BalloonParty.Game.Telemetry.ILevelMetricsView", "interfaceBalloonParty_1_1Game_1_1Telemetry_1_1ILevelMetricsView.html", [
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ]
     ] ],
@@ -903,7 +909,8 @@ var hierarchy =
       [ "BalloonParty.Game.Assist.PlayerNeed", "classBalloonParty_1_1Game_1_1Assist_1_1PlayerNeed.html", null ]
     ] ],
     [ "IPointerClickHandler", null, [
-      [ "BalloonParty.UI.ScaleDownButton", "classBalloonParty_1_1UI_1_1ScaleDownButton.html", null ]
+      [ "BalloonParty.UI.ScaleDownButton", "classBalloonParty_1_1UI_1_1ScaleDownButton.html", null ],
+      [ "BalloonParty.UI.TapRelay", "classBalloonParty_1_1UI_1_1TapRelay.html", null ]
     ] ],
     [ "BalloonParty.Shared.Pool.IPoolable", "interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html", [
       [ "BalloonParty.Audio.View.AudioSourceVoice", "classBalloonParty_1_1Audio_1_1View_1_1AudioSourceVoice.html", null ],
@@ -1278,7 +1285,7 @@ var hierarchy =
       [ "BalloonParty.Game.HeadsUp.Routing.CombatHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1CombatHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.HeadsUp.Routing.ProgressHeadsUpRouter", "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html", null ],
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
-      [ "BalloonParty.Game.LaunchContinueController", "classBalloonParty_1_1Game_1_1LaunchContinueController.html", null ],
+      [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -1557,7 +1564,7 @@ var hierarchy =
       [ "BalloonParty.Display.ScreenSpaceLightService", "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicCameraView", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraView.html", null ],
       [ "BalloonParty.Game.LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", null ],
-      [ "BalloonParty.Game.LaunchContinueView", "classBalloonParty_1_1Game_1_1LaunchContinueView.html", null ],
+      [ "BalloonParty.Game.LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", null ],
       [ "BalloonParty.Game.LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", null ],
       [ "BalloonParty.Game.Score.Behaviours.BigScoreFormationGizmos", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreFormationGizmos.html", null ],
       [ "BalloonParty.Item.ItemDisplayService", "classBalloonParty_1_1Item_1_1ItemDisplayService.html", null ],
@@ -1636,6 +1643,7 @@ var hierarchy =
       [ "BalloonParty.UI.Score.ProgressNotice", "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html", null ],
       [ "BalloonParty.UI.Score.ShapeInkView", "classBalloonParty_1_1UI_1_1Score_1_1ShapeInkView.html", null ],
       [ "BalloonParty.UI.Shields.ShieldCounterAnimation", "classBalloonParty_1_1UI_1_1Shields_1_1ShieldCounterAnimation.html", null ],
+      [ "BalloonParty.UI.TapRelay", "classBalloonParty_1_1UI_1_1TapRelay.html", null ],
       [ "BalloonParty.UI.Telemetry.MetricLabel", "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html", null ],
       [ "BalloonParty.UI.TimeOfDayOrbit", "classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html", null ],
       [ "BalloonParty.UI.TimeOfDaySwap", "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html", null ],

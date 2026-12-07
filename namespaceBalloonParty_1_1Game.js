@@ -20,9 +20,11 @@ var namespaceBalloonParty_1_1Game =
     [ "GameLifetimeScope", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html", "classBalloonParty_1_1Game_1_1GameLifetimeScope" ],
     [ "GameScopeRegistration", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html", "classBalloonParty_1_1Game_1_1GameScopeRegistration" ],
     [ "HitPipeline", "classBalloonParty_1_1Game_1_1HitPipeline.html", "classBalloonParty_1_1Game_1_1HitPipeline" ],
+    [ "ILaunchAscent", "interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html", "interfaceBalloonParty_1_1Game_1_1ILaunchAscent" ],
+    [ "ILaunchChoiceView", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView" ],
     [ "LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", "classBalloonParty_1_1Game_1_1LaunchBalloonView" ],
-    [ "LaunchContinueController", "classBalloonParty_1_1Game_1_1LaunchContinueController.html", "classBalloonParty_1_1Game_1_1LaunchContinueController" ],
-    [ "LaunchContinueView", "classBalloonParty_1_1Game_1_1LaunchContinueView.html", "classBalloonParty_1_1Game_1_1LaunchContinueView" ],
+    [ "LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", "classBalloonParty_1_1Game_1_1LaunchChoiceController" ],
+    [ "LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", "classBalloonParty_1_1Game_1_1LaunchChoiceView" ],
     [ "LaunchDisturbanceStamp", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp" ],
     [ "LaunchLifetimeScope", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope" ],
     [ "LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger" ]

@@ -1,5 +1,8 @@
 var NAVTREEINDEX46 =
 {
+"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#aa634ff80371c4081929680f77d282a22":[6,0,0,3,29,0],
+"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#ab7b8fd69e97e814c066e281fb4c35028":[5,0,0,3,29,13],
+"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#ab7b8fd69e97e814c066e281fb4c35028":[6,0,0,3,29,13],
 "classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#abaeb09222d0547a6b4fe71a9bcc37f17":[5,0,0,3,29,1],
 "classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#abaeb09222d0547a6b4fe71a9bcc37f17":[6,0,0,3,29,1],
 "classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#ad0a64e70d7d8d41c3fa63ba33bdbc11d":[5,0,0,3,29,5],
@@ -246,8 +249,5 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Display_1_1CameraShakeView.html#a64e48d004c644c7c27c19bcdd91f956d":[6,0,0,4,3,13],
 "classBalloonParty_1_1Display_1_1CameraShakeView.html#a7b1d83b684ba3cb356e83f65b9794203":[5,0,0,4,3,2],
 "classBalloonParty_1_1Display_1_1CameraShakeView.html#a7b1d83b684ba3cb356e83f65b9794203":[6,0,0,4,3,2],
-"classBalloonParty_1_1Display_1_1CameraShakeView.html#a8193f1d0c7e9eeba0b1c8bae9764737d":[5,0,0,4,3,11],
-"classBalloonParty_1_1Display_1_1CameraShakeView.html#a8193f1d0c7e9eeba0b1c8bae9764737d":[6,0,0,4,3,11],
-"classBalloonParty_1_1Display_1_1CameraShakeView.html#a975ba3c51480760466ce658719c2264b":[5,0,0,4,3,14],
-"classBalloonParty_1_1Display_1_1CameraShakeView.html#a975ba3c51480760466ce658719c2264b":[6,0,0,4,3,14]
+"classBalloonParty_1_1Display_1_1CameraShakeView.html#a8193f1d0c7e9eeba0b1c8bae9764737d":[5,0,0,4,3,11]
 };

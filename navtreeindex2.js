@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"IPaintReactive_8cs.html":[7,0,15,0,10],
+"IPaintable_8cs.html":[7,0,15,1,13],
 "IPaletteColorMasked_8cs.html":[7,0,3,10,3],
 "IPassThrough_8cs.html":[7,0,15,1,14],
 "IPierceItemField_8cs.html":[7,0,14,30],
@@ -150,13 +152,13 @@ var NAVTREEINDEX2 =
 "LaserViewEditor_8cs.html":[7,0,6,26],
 "LaserView_8cs.html":[7,0,8,2,2],
 "LaunchAscend_8cs.html":[7,0,14,5,8],
-"LaunchBalloonView_8cs.html":[7,0,7,20],
+"LaunchBalloonView_8cs.html":[7,0,7,22],
 "LaunchBalloonsBuilder_8cs.html":[7,0,6,27],
-"LaunchContinueController_8cs.html":[7,0,7,21],
-"LaunchContinueView_8cs.html":[7,0,7,22],
-"LaunchDisturbanceStamp_8cs.html":[7,0,7,23],
-"LaunchLifetimeScope_8cs.html":[7,0,7,24],
-"LaunchPlayTrigger_8cs.html":[7,0,7,25],
+"LaunchChoiceController_8cs.html":[7,0,7,23],
+"LaunchChoiceView_8cs.html":[7,0,7,24],
+"LaunchDisturbanceStamp_8cs.html":[7,0,7,25],
+"LaunchLifetimeScope_8cs.html":[7,0,7,26],
+"LaunchPlayTrigger_8cs.html":[7,0,7,27],
 "LayerPresenceTag_8cs.html":[7,0,14,10,9],
 "LayerPresence_8cs.html":[7,0,14,10,8],
 "LeafAtlasPacker_8cs.html":[7,0,6,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "MushroomRegrowController_8cs.html":[7,0,8,7,5],
 "MushroomRegrownMessage_8cs.html":[7,0,14,7,29],
 "MushroomSettings_8cs.html":[7,0,3,6,5],
-"MushroomSoundRouter_8cs.html":[7,0,0,2,5],
-"MushroomSporeBurst_8cs.html":[7,0,15,0,0,19],
-"MushroomSporePlanner_8cs.html":[7,0,15,0,0,20]
+"MushroomSoundRouter_8cs.html":[7,0,0,2,5]
 };

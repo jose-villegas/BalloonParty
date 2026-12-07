@@ -14,6 +14,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "StartIn", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#af1f0acd3ba84e9c5671f8380eee16a16", null ],
     [ "Tick", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a02314bf29134e1d5829ba1e844ddff85", null ],
     [ "Update", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aa10c38510482d07eb357ffddf0b42bf3", null ],
+    [ "Write", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#af73a26a8ba6b9f1e9f6c5bf52ae69bd5", null ],
     [ "_above", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aa6b6001c8550609993880cd08b06f91d", null ],
     [ "_area", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a529a2f51daaef43aee66b2eb32699de4", null ],
     [ "_balloon", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a4d80aa88ae025067568b9ab98bbe5ea0", null ],

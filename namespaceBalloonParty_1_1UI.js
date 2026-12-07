@@ -22,6 +22,7 @@ var namespaceBalloonParty_1_1UI =
     [ "RectAnchorMath", "classBalloonParty_1_1UI_1_1RectAnchorMath.html", "classBalloonParty_1_1UI_1_1RectAnchorMath" ],
     [ "RollingCounterDisplay", "classBalloonParty_1_1UI_1_1RollingCounterDisplay.html", "classBalloonParty_1_1UI_1_1RollingCounterDisplay" ],
     [ "ScaleDownButton", "classBalloonParty_1_1UI_1_1ScaleDownButton.html", "classBalloonParty_1_1UI_1_1ScaleDownButton" ],
+    [ "TapRelay", "classBalloonParty_1_1UI_1_1TapRelay.html", "classBalloonParty_1_1UI_1_1TapRelay" ],
     [ "TimeOfDayOrbit", "classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html", "classBalloonParty_1_1UI_1_1TimeOfDayOrbit" ],
     [ "TimeOfDaySpecular", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular" ],
     [ "TimeOfDaySwap", "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html", "classBalloonParty_1_1UI_1_1TimeOfDaySwap" ],
