@@ -6,12 +6,17 @@
 <style>
   html, body { margin: 0; height: 100%; background: #f7f3ea; font-family: system-ui, sans-serif; }
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
-  svg { width: min(96vw, 170vh); height: auto; display: block; }
+  #frame { position: relative; width: min(96vw, 170vh); }
+  svg { width: 100%; height: auto; display: block; }
+  /* Over the window (505,236 660x430 of the 1672x941 frame), brightening what is under it. */
+  #light { position: absolute; left: 30.2033%; top: 25.0797%; width: 39.4737%; height: 45.6961%;
+           mix-blend-mode: screen; pointer-events: none; }
   button { font: 600 15px system-ui, sans-serif; padding: 8px 22px; border-radius: 999px; border: 2px solid #6b2a16;
            background: #fbe6c4; color: #6b2a16; cursor: pointer; }
 </style>
 </head>
 <body>
+<div id="frame">
 <svg id="stage" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
   <defs>
     <clipPath id="windowClip"><rect x="505" y="236" width="660" height="430" rx="6"/></clipPath>
@@ -22,6 +27,8 @@
   <ellipse id="capyShadow" cx="690" cy="805" rx="115" ry="16" fill="url(#shadowGrad)" opacity="0"/>
   <g id="world"></g>
 </svg>
+<canvas id="light"></canvas>
+</div>
 <button id="replay">Replay</button>
 <script>
 // Each piece is its own traced SVG (svg/), placed in the 1672×941 frame. Sizes are [source width, height].
@@ -318,12 +325,14 @@ function renderWater(t) {
   for (const g of glints) {
     const on = Math.pow(Math.max(0, Math.sin(g.speed * t + g.phase)), 3);
     g.el.setAttribute("transform", `translate(${g.x + swayAt(g.y, t)} ${g.y})`);
-    g.el.setAttribute("opacity", on * 0.95);
+    g.on = on * 0.95;
+    g.el.setAttribute("opacity", g.on);
   }
   for (const p of speckles) {
     const on = Math.pow(Math.max(0, Math.sin(p.speed * t + p.phase)), 6);
     p.el.setAttribute("cx", p.x + swayAt(p.y, t));
     p.el.setAttribute("cy", p.y);
+    p.on = on;
     p.el.setAttribute("opacity", on);
   }
   for (const c of crests) {
@@ -353,6 +362,213 @@ function renderWater(t) {
   }
 }
 
+
+// The sun's path: its light laid on the water from the horizon to the shore, a soft glow broken into ripples that
+// shimmer and widen towards the viewer. Frame units, like the sea's.
+const SUN = { x: 836, y: 456, r: 70 };
+{
+  const grad = svgEl("linearGradient", { id: "sunPathGlow", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0,
+    y1: SEA.horizon, y2: SEA.shore }, defs);
+  [[0, 0.85], [0.45, 0.45], [1, 0.05]].forEach(([o, a]) =>
+    svgEl("stop", { offset: o, "stop-color": "#ffe9a6", "stop-opacity": a }, grad));
+  const blur = svgEl("filter", { id: "sunPathBlur", x: "-50%", y: "-20%", width: "200%", height: "140%" }, defs);
+  svgEl("feGaussianBlur", { stdDeviation: 9 }, blur);
+  const h = SEA.horizon, s = SEA.shore;
+  water.insertBefore(svgEl("path", { d: `M${SUN.x - 40} ${h + 1} L${SUN.x + 40} ${h + 1} L${SUN.x + 140} ${s} ` +
+    `L${SUN.x - 140} ${s} Z`, fill: "url(#sunPathGlow)", filter: "url(#sunPathBlur)" }, water), glints[0].el);
+}
+const ripples = Array.from({ length: 60 }, () => {
+  const d = Math.pow(rand(), 1.2);
+  const y = lerp(SEA.horizon + 2, SEA.shore - 8, d);
+  const w = lerp(8, 34, d) * (0.6 + rand() * 0.8);
+  const r = { x: SUN.x + (rand() - 0.5) * 2 * lerp(14, 90, d), y, d, w, speed: 2 * Math.PI / (700 + rand() * 900),
+    phase: rand() * 6.3, on: 0 };
+  r.el = svgEl("rect", { width: w, height: lerp(1.2, 3, d), rx: 1.5, x: -w / 2, fill: "#fff1bd" }, water);
+  water.insertBefore(r.el, glints[0].el);
+  return r;
+});
+function renderSunPath(t) {
+  for (const r of ripples) {
+    r.on = 0.3 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(r.speed * t + r.phase), 2);
+    const wobble = 3 * Math.sin(t / 1300 + r.phase) * r.d;
+    r.el.setAttribute("transform", `translate(${r.x + swayAt(r.y, t) + wobble} ${r.y})`);
+    r.el.setAttribute("opacity", r.on);
+  }
+}
+
+// The light: the sun, its path and the glints are drawn again on a canvas over the window (screen-blended, so it
+// only brightens), with everything standing in front of the view (the palms, the characters, the shopkeeper and his
+// tag, the storefront, the macaw) cut out of it in black, as each stands this frame. Halved and halved again (a mip
+// chain) and laid back up, it glows round the glints and the sun; smeared out from the sun, it makes shafts in the air
+// that the light passes between the shapes in front and they break.
+const LIGHT = { x: 505, y: 236, w: 660, h: 430, scale: 1,
+  bloom: [0.6, 0.55, 0.45, 0.35],             // each smaller copy's share of the glow
+  passes: 6, reach: 1.024, shafts: 2 };        // the shafts: 2^passes samples, each reach times further out
+const svgRoot = document.getElementById("stage");
+const lightOut = document.getElementById("light");
+function canvas(w, h) {
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  return c;
+}
+lightOut.width = Math.round(LIGHT.w * LIGHT.scale);
+lightOut.height = Math.round(LIGHT.h * LIGHT.scale);
+const lightSrc = canvas(lightOut.width, lightOut.height);
+const mips = [1, 2, 3, 4].map(i => canvas(lightOut.width / 2 ** i, lightOut.height / 2 ** i));
+const shaftBuf = [0, 1].map(() => canvas(lightOut.width / 2, lightOut.height / 2));
+// The shapes in front, each as a black silhouette made once from its own art.
+const sceneImg = sceneP.el.querySelector("image");
+const occluders = [...world.querySelectorAll("image")].filter(el => el !== sceneImg && !water.contains(el))
+  .map(el => ({ el, sil: null }));
+const silhouettes = new Map();
+for (const o of occluders) {
+  const src = o.el.getAttribute("href");
+  if (!silhouettes.has(src)) {
+    const entry = { canvas: null };
+    silhouettes.set(src, entry);
+    const img = new Image();
+    img.onload = () => {
+      const w = +o.el.getAttribute("width"), h = +o.el.getAttribute("height");
+      const k = 1024 / Math.max(w, h);
+      const c = canvas(w * k, h * k);
+      const ctx = c.getContext("2d");
+      ctx.drawImage(img, 0, 0, c.width, c.height);
+      ctx.globalCompositeOperation = "source-in";
+      ctx.fillRect(0, 0, c.width, c.height);
+      entry.canvas = c;
+    };
+    img.src = src;
+  }
+  o.sil = silhouettes.get(src);
+}
+const occluderPaths = [arm.upperInk, arm.foreInk, arm.lip, arm.cuff];
+const opacityOf = el => {
+  let o = 1;
+  for (let n = el; n && n !== svgRoot; n = n.parentNode) {
+    const a = n.getAttribute("opacity");
+    if (a !== null && a !== "") {
+      o *= +a;
+    }
+  }
+  return o;
+};
+
+// Light and shapes into ctx, whose canvas covers the window at scale k; withGlints adds the water's sparkle.
+function drawLight(ctx, k, withGlints) {
+  const toCanvas = new DOMMatrix([k, 0, 0, k, -LIGHT.x * k, -LIGHT.y * k]);
+  const toFrame = svgRoot.getScreenCTM().inverse();
+  const frameOf = el => toFrame.multiply(el.getScreenCTM());
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+  ctx.fillStyle = "black";
+  ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+  const clip = document.getElementById("windowClip").firstElementChild;
+  ctx.save();
+  ctx.setTransform(toCanvas);
+  ctx.beginPath();
+  ctx.rect(+clip.getAttribute("x"), LIGHT.y, +clip.getAttribute("width"), LIGHT.h);
+  ctx.clip();
+  ctx.setTransform(toCanvas.multiply(frameOf(water)));
+  ctx.globalAlpha = opacityOf(water);
+  // The sun, and the sky lit round it; the shafts take only these.
+  const sky = ctx.createRadialGradient(SUN.x, SUN.y, 0, SUN.x, SUN.y, SUN.r * 3.2);
+  sky.addColorStop(0, `rgba(255,200,120,${withGlints ? 0.12 : 0.6})`);
+  sky.addColorStop(1, "rgba(255,170,90,0)");
+  ctx.fillStyle = sky;
+  ctx.fillRect(SUN.x - SUN.r * 3.2, SUN.y - SUN.r * 3.2, SUN.r * 6.4, SUN.r * 6.4);
+  const disc = ctx.createRadialGradient(SUN.x, SUN.y, 0, SUN.x, SUN.y, SUN.r * 1.15);
+  disc.addColorStop(0, "rgba(255,248,215,1)");
+  disc.addColorStop(0.75, "rgba(255,232,160,0.9)");
+  disc.addColorStop(1, "rgba(255,210,120,0)");
+  ctx.fillStyle = disc;
+  ctx.fillRect(SUN.x - SUN.r * 1.2, SUN.y - SUN.r * 1.2, SUN.r * 2.4, SUN.r * 1.2 + 4);
+  if (withGlints) {
+    ctx.fillStyle = "#ffe9a0";
+    for (const r of ripples) {
+      ctx.globalAlpha = r.on * opacityOf(water);
+      const m = r.el.transform.baseVal.consolidate().matrix;
+      ctx.fillRect(m.e - r.w / 2, m.f, r.w, lerp(1.2, 3, r.d));
+    }
+    // The glints a little larger and added up, so they bloom brighter than the water round them.
+    ctx.fillStyle = "#fffef4";
+    ctx.globalCompositeOperation = "lighter";
+    for (const g of glints) {
+      ctx.globalAlpha = g.on;
+      const m = g.el.transform.baseVal.consolidate().matrix;
+      const w = +g.el.getAttribute("width") + 4;
+      ctx.fillRect(m.e - w / 2, m.f - 1, w, +g.el.getAttribute("height") + 2);
+      ctx.fillRect(m.e - w / 2, m.f - 1, w, +g.el.getAttribute("height") + 2);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "white";
+    for (const p of speckles) {
+      ctx.globalAlpha = p.on;
+      ctx.beginPath();
+      ctx.arc(+p.el.getAttribute("cx"), p.y, +p.el.getAttribute("r") + 0.6, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+  }
+  ctx.restore();
+  // Whatever stands in front puts the light out where it stands.
+  ctx.fillStyle = "black";
+  for (const o of occluders) {
+    const op = o.sil.canvas && opacityOf(o.el);
+    if (op > 0.01) {
+      ctx.globalAlpha = op;
+      ctx.setTransform(toCanvas.multiply(frameOf(o.el)));
+      ctx.drawImage(o.sil.canvas, 0, 0, +o.el.getAttribute("width"), +o.el.getAttribute("height"));
+    }
+  }
+  ctx.globalAlpha = opacityOf(arm.root);
+  for (const p of occluderPaths) {
+    ctx.setTransform(toCanvas.multiply(frameOf(p)));
+    ctx.fill(new Path2D(p.getAttribute("d")));
+  }
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.globalAlpha = 1;
+}
+
+function renderLight() {
+  const src = lightSrc.getContext("2d");
+  drawLight(src, LIGHT.scale, true);
+  // The mip chain: each a half of the one before; halving with the canvas's own smoothing averages each 2x2.
+  let prev = lightSrc;
+  for (const m of mips) {
+    const c = m.getContext("2d");
+    c.drawImage(prev, 0, 0, m.width, m.height);
+    prev = m;
+  }
+  // The shafts: the sun alone, smeared out from it. Each pass averages the buffer with itself scaled up about the
+  // sun, twice as far as the pass before, so six passes gather 64 samples along the way to the sun.
+  let [a, b] = shaftBuf;
+  const k = LIGHT.scale / 2;
+  drawLight(a.getContext("2d"), k, false);
+  const sx = (SUN.x - LIGHT.x) * k, sy = (SUN.y - LIGHT.y) * k;
+  for (let i = 0; i < LIGHT.passes; i++) {
+    const f = Math.pow(LIGHT.reach, 2 ** i);
+    const c = b.getContext("2d");
+    c.globalAlpha = 1;
+    c.drawImage(a, 0, 0);
+    c.globalAlpha = 0.5;
+    c.setTransform(f, 0, 0, f, sx - sx * f, sy - sy * f);
+    c.drawImage(a, 0, 0);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    [a, b] = [b, a];
+  }
+  const out = lightOut.getContext("2d");
+  out.globalCompositeOperation = "source-over";
+  out.globalAlpha = 1;
+  out.fillStyle = "black";
+  out.fillRect(0, 0, lightOut.width, lightOut.height);
+  out.globalCompositeOperation = "lighter";
+  mips.forEach((m, i) => {
+    out.globalAlpha = LIGHT.bloom[i];
+    out.drawImage(m, 0, 0, lightOut.width, lightOut.height);
+  });
+  out.globalAlpha = LIGHT.shafts;
+  out.drawImage(a, 0, 0, lightOut.width, lightOut.height);
+}
 
 function render(t) {
   // The capybara pops up from its feet with a squash and stretch, then raises the tag.
@@ -491,15 +707,19 @@ function frame(now) {
   if (!seekMode) {
     render(Math.min(now - start, T.end));
     renderWater(now - start);
+    renderSunPath(now - start);
+    renderLight();
   }
   requestAnimationFrame(frame);
 }
 render(0);
 renderWater(0);
+renderSunPath(0);
+renderLight();
 requestAnimationFrame(frame);
 document.getElementById("replay").onclick = () => { seekMode = false; start = performance.now(); };
 // For checking frames: at(ms) freezes the animation at that time.
-window.at = ms => { seekMode = true; render(Math.min(ms, T.end)); renderWater(ms); return ms; };
+window.at = ms => { seekMode = true; render(Math.min(ms, T.end)); renderWater(ms); renderSunPath(ms); renderLight(); return ms; };
 </script>
 </body>
 </html>

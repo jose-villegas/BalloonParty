@@ -65,3 +65,12 @@ The sea moves, drawn by `logo.html` over the window's view and running on after 
 Three bands of the painted sea, from the horizon to the shore, sway side to side, the nearer ones farther,
 so the water has depth. Over them sit glints on the sun's path, twinkling speckles, small white crests
 that come and go, and two lines of foam washing up the wet sand; each drifts with the band at its depth.
+The sun's path runs down the water from the sun to the shore, a soft glow broken into ripples that shimmer
+and widen towards the viewer.
+
+The light is drawn again on a canvas over the window, screen-blended so it only brightens: the sun, its path,
+the glints and the speckles, with every shape standing in front of the view (palms, characters, shopkeeper and
+tag, storefront, macaw) cut out of it in black as it stands that frame. Halved four times and laid back up (a
+mip chain), it glows round the glints and the sun; the sun alone, smeared out from itself over 64 samples, makes
+shafts in the air that pass between those shapes and are broken by them. It renders at the frame's full
+resolution, since the logo is baked to frames rather than run live; `LIGHT` in `logo.html` holds its settings.
