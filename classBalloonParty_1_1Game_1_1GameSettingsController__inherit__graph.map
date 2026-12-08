@@ -1,0 +1,7 @@
+<map id="BalloonParty.Game.GameSettingsController" name="BalloonParty.Game.GameSettingsController">
+<area shape="rect" id="Node000001" title="The settings menu in play." alt="" coords="5,81,246,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="26,5,110,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,44,113,80,108,81,85,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="134,5,232,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,45,143,82,139,78,163,47"/>
+</map>

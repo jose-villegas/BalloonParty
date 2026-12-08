@@ -1,0 +1,7 @@
+<map id="BalloonParty.Game.SettingsButtonView" name="BalloonParty.Game.SettingsButtonView">
+<area shape="rect" id="Node000001" title="The cog on the score bar&#39;s right end, in the settings balloon&#39;s vermilion, that opens the settings me..." alt="" coords="60,98,261,143"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,50,141,97,135,98,90,55"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html" title=" " alt="" coords="152,5,358,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,60,184,100,181,96,219,62"/>
+</map>

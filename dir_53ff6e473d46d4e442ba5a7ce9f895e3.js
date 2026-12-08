@@ -27,5 +27,6 @@ var dir_53ff6e473d46d4e442ba5a7ce9f895e3 =
     [ "TimeOfDaySpecular.cs", "TimeOfDaySpecular_8cs.html", "TimeOfDaySpecular_8cs" ],
     [ "TimeOfDaySwap.cs", "TimeOfDaySwap_8cs.html", "TimeOfDaySwap_8cs" ],
     [ "TimeOfDayTint.cs", "TimeOfDayTint_8cs.html", "TimeOfDayTint_8cs" ],
+    [ "TimeOfDayTurn.cs", "TimeOfDayTurn_8cs.html", "TimeOfDayTurn_8cs" ],
     [ "TimeOfDayVisibility.cs", "TimeOfDayVisibility_8cs.html", "TimeOfDayVisibility_8cs" ]
 ];

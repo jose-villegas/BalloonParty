@@ -27,5 +27,6 @@ var namespaceBalloonParty_1_1UI =
     [ "TimeOfDaySpecular", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular" ],
     [ "TimeOfDaySwap", "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html", "classBalloonParty_1_1UI_1_1TimeOfDaySwap" ],
     [ "TimeOfDayTint", "classBalloonParty_1_1UI_1_1TimeOfDayTint.html", "classBalloonParty_1_1UI_1_1TimeOfDayTint" ],
+    [ "TimeOfDayTurn", "classBalloonParty_1_1UI_1_1TimeOfDayTurn.html", "classBalloonParty_1_1UI_1_1TimeOfDayTurn" ],
     [ "TimeOfDayVisibility", "classBalloonParty_1_1UI_1_1TimeOfDayVisibility.html", "classBalloonParty_1_1UI_1_1TimeOfDayVisibility" ]
 ];

@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.ISettingsButtonView" name="BalloonParty.Game.ISettingsButtonView">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,211,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1SettingsButtonView.html" title="The cog on the score bar&#39;s right end, in the settings balloon&#39;s vermilion, that opens the settings me..." alt="" coords="7,98,209,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,64,110,99,106,97,106,68"/>
+</map>

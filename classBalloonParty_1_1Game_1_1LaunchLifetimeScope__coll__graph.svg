@@ -162,10 +162,10 @@ var sectionId = 'dynsection-1';
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html" target="_top" xlink:title="The launch screen&#39;s settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">
-<polygon fill="white" stroke="#666666" points="633.75,-33.5 488,-33.5 488,0 633.75,0 633.75,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="496" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
-<text xml:space="preserve" text-anchor="middle" x="560.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">SettingsView</text>
+<g id="a_Node000018"><a xlink:href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" target="_top" xlink:title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">
+<polygon fill="white" stroke="#666666" points="636.38,-33.5 485.38,-33.5 485.38,0 636.38,0 636.38,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="493.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Settings</text>
+<text xml:space="preserve" text-anchor="middle" x="560.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MenuView</text>
 </a>
 </g>
 </g>
@@ -460,8 +460,8 @@ var sectionId = 'dynsection-1';
 <g id="edge23_Node000001_Node000018" class="edge">
 <title>Node18&#45;&gt;Node1</title>
 <g id="a_edge23_Node000001_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M645.67,-17.95C706.56,-19.14 790.93,-21.43 865,-25.75 977.68,-32.32 1005.92,-34.4 1118,-47.75 1150.77,-51.65 1186.9,-56.97 1217.53,-61.79"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="645.77,-14.46 635.71,-17.77 645.64,-21.45 645.77,-14.46"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M648.12,-18C708.81,-19.2 791.92,-21.49 865,-25.75 977.68,-32.32 1005.92,-34.4 1118,-47.75 1150.77,-51.65 1186.9,-56.97 1217.53,-61.79"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="648.25,-14.5 638.18,-17.81 648.11,-21.5 648.25,-14.5"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="918.62" y="-34.49" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _settingsView</text>
@@ -469,10 +469,10 @@ var sectionId = 'dynsection-1';
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html" target="_top" xlink:title="The launch screen&#39;s settings menu as LaunchSettingsController sees it.">
-<polygon fill="white" stroke="#666666" points="391.25,-33.5 242.5,-33.5 242.5,0 391.25,0 391.25,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="250.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.ILaunch</text>
-<text xml:space="preserve" text-anchor="middle" x="316.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">SettingsView</text>
+<g id="a_Node000019"><a xlink:href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" target="_top" xlink:title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio...">
+<polygon fill="white" stroke="#666666" points="393.88,-33.5 239.88,-33.5 239.88,0 393.88,0 393.88,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="247.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.ISettings</text>
+<text xml:space="preserve" text-anchor="middle" x="316.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MenuView</text>
 </a>
 </g>
 </g>
@@ -480,8 +480,8 @@ var sectionId = 'dynsection-1';
 <g id="edge25_Node000018_Node000019" class="edge">
 <title>Node19&#45;&gt;Node18</title>
 <g id="a_edge25_Node000018_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M402.78,-16.75C430.56,-16.75 461.14,-16.75 487.88,-16.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="402.98,-13.25 392.98,-16.75 402.98,-20.25 402.98,-13.25"/>
+<path fill="none" stroke="#63b8ff" d="M405.55,-16.75C431.68,-16.75 460.05,-16.75 485.26,-16.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="405.63,-13.25 395.63,-16.75 405.63,-20.25 405.63,-13.25"/>
 </a>
 </g>
 </g>

@@ -93,6 +93,6 @@ var searchData=
   ['mushroomwallmeasure_90',['MushroomWallMeasure',['../structBalloonParty_1_1Editor_1_1MushroomWallMeasure.html#a123bf9fc6d6d2354b712ef33b68f29ca',1,'BalloonParty::Editor::MushroomWallMeasure']]],
   ['mushroomwallsfor_91',['MushroomWallsFor',['../classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerator.html#aa2ae4cca29b35bd8138b777afdcafc4d',1,'BalloonParty::Configuration::Level::LevelGenerator']]],
   ['musicalnoteattribute_92',['MusicalNoteAttribute',['../classBalloonParty_1_1Shared_1_1MusicalNoteAttribute.html#ad09b56f710ab5f2d453dc508d6c9dfba',1,'BalloonParty::Shared::MusicalNoteAttribute']]],
-  ['musicchanged_93',['MusicChanged',['../classBalloonParty_1_1Game_1_1LaunchSettingsView.html#a081f3b8f5344eae60f801f6f15b04790',1,'BalloonParty::Game::LaunchSettingsView']]],
+  ['musicchanged_93',['MusicChanged',['../classBalloonParty_1_1Game_1_1SettingsMenuView.html#a208f488f7a30b4968fe213dae20006b6',1,'BalloonParty::Game::SettingsMenuView']]],
   ['musicsoundrouter_94',['MusicSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1MusicSoundRouter.html#aa9d5056c237a49d00daefe2687857e97',1,'BalloonParty::Audio::Routing::MusicSoundRouter']]]
 ];

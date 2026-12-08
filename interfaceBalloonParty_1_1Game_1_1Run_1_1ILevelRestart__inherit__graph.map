@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Run.ILevelRestart" name="BalloonParty.Game.Run.ILevelRestart">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,222,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html" title="Takes the launch screen&#39;s Continue (IRunResumeRequest) and resumes the saved run while the launch scr..." alt="" coords="12,98,215,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,64,116,99,111,97,112,68"/>
+</map>

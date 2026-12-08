@@ -109,6 +109,7 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelp
 <div class="header">
   <div class="summary">
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelper-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Shared.Extensions.InputHelper Class Reference</div></div>
 </div><!--header-->
@@ -116,11 +117,47 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelp
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
+<tr class="memitem:ab5ed0a64c73139136394a8402200df29" id="r_ab5ed0a64c73139136394a8402200df29"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5ed0a64c73139136394a8402200df29">IsOnUIControl</a> (Vector2 screenPosition)</td></tr>
+<tr class="memdesc:ab5ed0a64c73139136394a8402200df29"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when a tap at this screen position lands on a control (a button, a slider): the top-most <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> under it takes clicks.  <br /></td></tr>
+<tr class="separator:ab5ed0a64c73139136394a8402200df29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae2f839c7848603112bcbdae8dcb3a08a" id="r_ae2f839c7848603112bcbdae8dcb3a08a"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae2f839c7848603112bcbdae8dcb3a08a">PointerIsOverUI</a> ()</td></tr>
 <tr class="memdesc:ae2f839c7848603112bcbdae8dcb3a08a"><td class="mdescLeft">&#160;</td><td class="mdescRight">True when the current primary pointer is over a uGUI element (a Button, a panel), so raw <code>Input.GetMouseButton</code> world handlers can ignore taps the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> already consumed.  <br /></td></tr>
 <tr class="separator:ae2f839c7848603112bcbdae8dcb3a08a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:a29dbe2034e382cc960c3e370181283ea" id="r_a29dbe2034e382cc960c3e370181283ea"><td class="memItemLeft" align="right" valign="top">static readonly List&lt; RaycastResult &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29dbe2034e382cc960c3e370181283ea">Hits</a> = new()</td></tr>
+<tr class="separator:a29dbe2034e382cc960c3e370181283ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="ab5ed0a64c73139136394a8402200df29" name="ab5ed0a64c73139136394a8402200df29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab5ed0a64c73139136394a8402200df29">&#9670;&#160;</a></span>IsOnUIControl()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Shared.Extensions.InputHelper.IsOnUIControl </td>
+          <td>(</td>
+          <td class="paramtype">Vector2</td>          <td class="paramname"><span class="paramname"><em>screenPosition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>True when a tap at this screen position lands on a control (a button, a slider): the top-most <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> under it takes clicks. </p>
+<p>Casts against the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> itself rather than asking the event system, which hasn't seen a touch on the frame it begins. A label or a backing under the point isn't a control. </p>
+
+</div>
+</div>
 <a id="ae2f839c7848603112bcbdae8dcb3a08a" name="ae2f839c7848603112bcbdae8dcb3a08a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae2f839c7848603112bcbdae8dcb3a08a">&#9670;&#160;</a></span>PointerIsOverUI()</h2>
 
@@ -146,6 +183,29 @@ Static Package Functions</h2></td></tr>
 
 <p>True when the current primary pointer is over a uGUI element (a Button, a panel), so raw <code>Input.GetMouseButton</code> world handlers can ignore taps the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> already consumed. </p>
 <p>Passes the active touch's fingerId on device (the no-arg overload only tracks the mouse pointer); falls back to the mouse pointer in the editor. Safe before an EventSystem exists (returns false). </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a29dbe2034e382cc960c3e370181283ea" name="a29dbe2034e382cc960c3e370181283ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a29dbe2034e382cc960c3e370181283ea">&#9670;&#160;</a></span>Hits</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly List&lt;RaycastResult&gt; BalloonParty.Shared.Extensions.InputHelper.Hits = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

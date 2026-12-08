@@ -7,6 +7,7 @@ var dir_a922d0da53072a69a8c84216d9a53ba4 =
     [ "IBoardResettable.cs", "IBoardResettable_8cs.html", "IBoardResettable_8cs" ],
     [ "IBonusCardSource.cs", "IBonusCardSource_8cs.html", "IBonusCardSource_8cs" ],
     [ "IFailureOffers.cs", "IFailureOffers_8cs.html", "IFailureOffers_8cs" ],
+    [ "ILevelRestart.cs", "ILevelRestart_8cs.html", "ILevelRestart_8cs" ],
     [ "IRetryStaging.cs", "IRetryStaging_8cs.html", "IRetryStaging_8cs" ],
     [ "IRetryState.cs", "IRetryState_8cs.html", "IRetryState_8cs" ],
     [ "IRunMeta.cs", "IRunMeta_8cs.html", "IRunMeta_8cs" ],

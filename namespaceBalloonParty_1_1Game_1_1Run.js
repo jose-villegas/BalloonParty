@@ -9,6 +9,7 @@ var namespaceBalloonParty_1_1Game_1_1Run =
     [ "IBoardResettable", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable" ],
     [ "IBonusCardSource", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource" ],
     [ "IFailureOffers", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers" ],
+    [ "ILevelRestart", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart" ],
     [ "IRetryStaging", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging" ],
     [ "IRetryState", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryState.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryState" ],
     [ "IRunMeta", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta" ],

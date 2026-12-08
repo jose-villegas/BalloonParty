@@ -523,11 +523,11 @@ var annotated_dup =
         [ "EnumIndexedDrawer", "classBalloonParty_1_1Editor_1_1EnumIndexedDrawer.html", "classBalloonParty_1_1Editor_1_1EnumIndexedDrawer" ],
         [ "GameOverLayoutBuilder", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder" ],
         [ "GamePaletteAdapter", "classBalloonParty_1_1Editor_1_1GamePaletteAdapter.html", "classBalloonParty_1_1Editor_1_1GamePaletteAdapter" ],
+        [ "GameSettingsBuilder", "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html", "classBalloonParty_1_1Editor_1_1GameSettingsBuilder" ],
         [ "GradientTextureDrawer", "classBalloonParty_1_1Editor_1_1GradientTextureDrawer.html", "classBalloonParty_1_1Editor_1_1GradientTextureDrawer" ],
         [ "HeadsUpBuilder", "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html", "classBalloonParty_1_1Editor_1_1HeadsUpBuilder" ],
         [ "LaserViewEditor", "classBalloonParty_1_1Editor_1_1LaserViewEditor.html", "classBalloonParty_1_1Editor_1_1LaserViewEditor" ],
         [ "LaunchBalloonsBuilder", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder" ],
-        [ "LaunchSettingsMenuBuilder", "classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder.html", "classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder" ],
         [ "LevelGenerationPreview", "classBalloonParty_1_1Editor_1_1LevelGenerationPreview.html", "classBalloonParty_1_1Editor_1_1LevelGenerationPreview" ],
         [ "LevelPacingCurvePanel", "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html", "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel" ],
         [ "LevelPacingMigrationTool", "classBalloonParty_1_1Editor_1_1LevelPacingMigrationTool.html", "classBalloonParty_1_1Editor_1_1LevelPacingMigrationTool" ],
@@ -554,6 +554,7 @@ var annotated_dup =
         [ "ScriptReferenceRemap", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap.html", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap" ],
         [ "ScriptSearchPopup", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup.html", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup" ],
         [ "SetMobileTextureSize", "classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html", "classBalloonParty_1_1Editor_1_1SetMobileTextureSize" ],
+        [ "SettingsMenuBuilder", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder" ],
         [ "ShowIfEnumDrawer", "classBalloonParty_1_1Editor_1_1ShowIfEnumDrawer.html", "classBalloonParty_1_1Editor_1_1ShowIfEnumDrawer" ],
         [ "SortingLayerNameDrawer", "classBalloonParty_1_1Editor_1_1SortingLayerNameDrawer.html", "classBalloonParty_1_1Editor_1_1SortingLayerNameDrawer" ],
         [ "TelemetryLogMenu", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu.html", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu" ],
@@ -661,6 +662,7 @@ var annotated_dup =
           [ "IBoardResettable", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable" ],
           [ "IBonusCardSource", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource" ],
           [ "IFailureOffers", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers" ],
+          [ "ILevelRestart", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart" ],
           [ "IRetryStaging", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging" ],
           [ "IRetryState", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryState.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryState" ],
           [ "IRunMeta", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta" ],
@@ -753,18 +755,24 @@ var annotated_dup =
         [ "BalloonWanderSettings", "classBalloonParty_1_1Game_1_1BalloonWanderSettings.html", "classBalloonParty_1_1Game_1_1BalloonWanderSettings" ],
         [ "GameLifetimeScope", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html", "classBalloonParty_1_1Game_1_1GameLifetimeScope" ],
         [ "GameScopeRegistration", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html", "classBalloonParty_1_1Game_1_1GameScopeRegistration" ],
+        [ "GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html", "classBalloonParty_1_1Game_1_1GameSettingsController" ],
         [ "HitPipeline", "classBalloonParty_1_1Game_1_1HitPipeline.html", "classBalloonParty_1_1Game_1_1HitPipeline" ],
         [ "ILaunchAscent", "interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html", "interfaceBalloonParty_1_1Game_1_1ILaunchAscent" ],
         [ "ILaunchChoiceView", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html", "interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView" ],
-        [ "ILaunchSettingsView", "interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html", "interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView" ],
+        [ "ILaunchReturn", "interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html", "interfaceBalloonParty_1_1Game_1_1ILaunchReturn" ],
+        [ "ISettingsButtonView", "interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html", "interfaceBalloonParty_1_1Game_1_1ISettingsButtonView" ],
+        [ "ISettingsMenuView", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView" ],
         [ "LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", "classBalloonParty_1_1Game_1_1LaunchBalloonView" ],
         [ "LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", "classBalloonParty_1_1Game_1_1LaunchChoiceController" ],
         [ "LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", "classBalloonParty_1_1Game_1_1LaunchChoiceView" ],
         [ "LaunchDisturbanceStamp", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp" ],
         [ "LaunchLifetimeScope", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope" ],
         [ "LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger" ],
+        [ "LaunchReturnView", "classBalloonParty_1_1Game_1_1LaunchReturnView.html", "classBalloonParty_1_1Game_1_1LaunchReturnView" ],
         [ "LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", "classBalloonParty_1_1Game_1_1LaunchSettingsController" ],
-        [ "LaunchSettingsView", "classBalloonParty_1_1Game_1_1LaunchSettingsView.html", "classBalloonParty_1_1Game_1_1LaunchSettingsView" ]
+        [ "SettingsButtonView", "classBalloonParty_1_1Game_1_1SettingsButtonView.html", "classBalloonParty_1_1Game_1_1SettingsButtonView" ],
+        [ "SettingsMenu", "classBalloonParty_1_1Game_1_1SettingsMenu.html", "classBalloonParty_1_1Game_1_1SettingsMenu" ],
+        [ "SettingsMenuView", "classBalloonParty_1_1Game_1_1SettingsMenuView.html", "classBalloonParty_1_1Game_1_1SettingsMenuView" ]
       ] ],
       [ "Item", "namespaceBalloonParty_1_1Item.html", [
         [ "Bomb", "namespaceBalloonParty_1_1Item_1_1Bomb.html", [
@@ -1508,6 +1516,7 @@ var annotated_dup =
         [ "TimeOfDaySpecular", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular" ],
         [ "TimeOfDaySwap", "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html", "classBalloonParty_1_1UI_1_1TimeOfDaySwap" ],
         [ "TimeOfDayTint", "classBalloonParty_1_1UI_1_1TimeOfDayTint.html", "classBalloonParty_1_1UI_1_1TimeOfDayTint" ],
+        [ "TimeOfDayTurn", "classBalloonParty_1_1UI_1_1TimeOfDayTurn.html", "classBalloonParty_1_1UI_1_1TimeOfDayTurn" ],
         [ "TimeOfDayVisibility", "classBalloonParty_1_1UI_1_1TimeOfDayVisibility.html", "classBalloonParty_1_1UI_1_1TimeOfDayVisibility" ]
       ] ]
     ] ]

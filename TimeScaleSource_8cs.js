@@ -8,6 +8,7 @@ var TimeScaleSource_8cs =
       [ "BalloonParty.Shared.Pause.TimeScaleSource.PierceDischarge", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aae1eb86b5a3508b638909eaf2544ca4ab", null ],
       [ "BalloonParty.Shared.Pause.TimeScaleSource.LevelUpCeremony", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aad82f57e7543a13b966c9f1b3997a833e", null ],
       [ "BalloonParty.Shared.Pause.TimeScaleSource.Capture", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aa44a50f07b4bdc57740901280f9eddaf5", null ],
-      [ "BalloonParty.Shared.Pause.TimeScaleSource.CardReveal", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aa5fd69af7dfec39ca9709b909d5212277", null ]
+      [ "BalloonParty.Shared.Pause.TimeScaleSource.CardReveal", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aa5fd69af7dfec39ca9709b909d5212277", null ],
+      [ "BalloonParty.Shared.Pause.TimeScaleSource.Menu", "namespaceBalloonParty_1_1Shared_1_1Pause.html#acc1e7c1eb619c5c323a6c18c9a586b9aab61541208db7fa7dba42c85224405911", null ]
     ] ]
 ];

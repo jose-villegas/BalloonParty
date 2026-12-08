@@ -1,6 +1,7 @@
 var classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition =
 [
     [ "ActivatePreloadedScene", "classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html#a32b376150acba6e947c2aafdfd0c40d2", null ],
+    [ "Adopt", "classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html#a6db0f662b054c63d61a1071b8018e825", null ],
     [ "Load", "classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html#a9fa2f09f742b94ed32f005d2c596ec41", null ],
     [ "OnSceneLoaded", "classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html#a7bbefdfa511dc20419d9b7d5416c2202", null ],
     [ "Preload", "classBalloonParty_1_1Shared_1_1GameState_1_1SceneTransition.html#ab25a030132d934e972a99ec50681754e", null ],

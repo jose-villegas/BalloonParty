@@ -8,7 +8,7 @@ var searchData=
   ['newchild_5',['NewChild',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a1f2b7eb9049005cede2a321754f3e0a7',1,'BalloonParty::Editor::LaunchBalloonsBuilder']]],
   ['newdrift_6',['NewDrift',['../classBalloonParty_1_1Game_1_1LaunchBalloonView.html#af30edbfc3baaaa6e899c4c4fa212a767',1,'BalloonParty::Game::LaunchBalloonView']]],
   ['newroot_7',['NewRoot',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a7df8babbefe7a468e1e26eb92ae52e6a',1,'BalloonParty::Editor::LaunchBalloonsBuilder']]],
-  ['newslider_8',['NewSlider',['../classBalloonParty_1_1Editor_1_1LaunchSettingsMenuBuilder.html#a64ef6dcbe9993847e60d227d6c48d40b',1,'BalloonParty::Editor::LaunchSettingsMenuBuilder']]],
+  ['newslider_8',['NewSlider',['../classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a7c659d4bc723801236eb6fb0a821e261',1,'BalloonParty::Editor::SettingsMenuBuilder']]],
   ['newtext_9',['NewText',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a542624ff78bd76fc9c0c1aed4b63ef4b',1,'BalloonParty::Editor::LaunchBalloonsBuilder']]],
   ['next_10',['Next',['../structBalloonParty_1_1Shared_1_1XorShift32.html#ab7b0f0e31443adcd9da60bbf417efef2',1,'BalloonParty::Shared::XorShift32']]],
   ['nextbatchentry_11',['NextBatchEntry',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonSpawner.html#a3a99065ec41e8700cebb64716580dd84',1,'BalloonParty::Balloon::Spawner::BalloonSpawner']]],

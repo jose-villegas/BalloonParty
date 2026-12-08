@@ -12,6 +12,7 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunController =
     [ "_cinematic", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a1a310d3c4fbf2d09a728817e82b55598", null ],
     [ "_endRunSubscriber", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a87172794eb6c548e3f0daa3070912e99", null ],
     [ "_gameOverPublisher", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a15e083651e9694c8fde1491a96971540", null ],
+    [ "_gameShown", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a858afcd14898b78db095c6db9ae70b72", null ],
     [ "_generation", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#ad27012b68b13a374f14369c2a392753c", null ],
     [ "_levelProgress", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a38d96f0fbfe8e237cfdc429471cf8426", null ],
     [ "_lossPending", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a94f21356c2e908e42dbda6a202b3236c", null ],
