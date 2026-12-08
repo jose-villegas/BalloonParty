@@ -7,6 +7,11 @@ namespace BalloonParty.Shared.Quality
 
         void Write(GraphicsQualityChoice choice);
 
+        /// <summary>The highest quality Auto may give this device, once play found it too slow; null if it never was.</summary>
+        GraphicsQuality? ReadAutoCeiling();
+
+        void WriteAutoCeiling(GraphicsQuality ceiling);
+
         void Flush();
     }
 }

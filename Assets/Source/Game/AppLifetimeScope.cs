@@ -54,7 +54,7 @@ namespace BalloonParty.Game
 
             // The graphics quality, first: the camera pipeline below sizes its buffers by it from the first frame.
             // An unassigned asset falls back to the defaults the settings class carries.
-            builder.RegisterInstance<IGraphicsQualitySettings>(
+            builder.RegisterInstance<IGraphicsQualitySettings, IGraphicsQualityWatchSettings>(
                 _graphicsQualitySettings != null
                     ? _graphicsQualitySettings
                     : ScriptableObject.CreateInstance<GraphicsQualitySettings>());

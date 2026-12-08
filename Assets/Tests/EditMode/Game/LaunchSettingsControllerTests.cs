@@ -221,6 +221,11 @@ namespace BalloonParty.Tests.Game
             {
                 Saves++;
             }
+
+            public bool StepDownAuto()
+            {
+                return false;
+            }
         }
 
         private sealed class FakeAscent : ILaunchAscent

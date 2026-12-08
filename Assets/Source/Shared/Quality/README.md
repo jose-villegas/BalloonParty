@@ -3,7 +3,8 @@
 The graphics quality: **Low**, **Medium** or **High**, so the game can hold a steady frame rate on phones
 weaker than the ones it is made on. High is the game as it is made; Medium and Low each draw the same
 scene for less. The player picks one in the launch screen's settings menu, or leaves it on **Auto**, which
-gives the quality the phone was found to get when the game started.
+gives the quality the phone was found to get when the game started, and a quality lower if play then
+stays too slow.
 
 ## What a quality changes
 
@@ -45,6 +46,29 @@ The shipped rules give the Pixel 9 (Mali-G715) and the Legion tablet (Adreno 750
 `Tests/EditMode/Configuration/ShippedGraphicsQualityTests` holds them to it. The pick is logged at
 launch (`[GraphicsQuality]`), with the device it read.
 
+## When Auto steps down in play
+
+The pick reads only names and sizes, so a phone the rules rate too high, or one that runs hot, could get
+a quality it can't hold. `GraphicsQualityWatcher` (plain C#, `ITickable`, in the game scope) watches the
+frames while the player is on Auto, and steps Auto down one quality when play stays slow:
+
+- A frame is **slow** when it takes longer than `SlowBelowFps` allows (45: 22 ms), whatever the target.
+  Under a target below that (a run pinned at 30), only a frame longer than `MissedTargetFactor` (1.5)
+  times the target's length is.
+- A **window** is `WindowSeconds` (10) of play; it is slow when at least `SlowTimeShare` (a quarter) of
+  its time went to slow frames. `SlowWindowsToStep` (3) slow windows in a row step Auto down one quality.
+  So a spike, or a busy moment, never does it; half a minute of struggling does.
+- Only play counts: the game screen, unpaused, with no cinematic. A frame longer than `HitchSeconds`
+  (0.25 s) is a load or a return from the background and is left out. After play starts or resumes, or
+  the quality changes, `SettleSeconds` (3) are left out while shaders warm and buffers resize. A pause
+  drops the window under way but keeps the streak of slow windows.
+
+The step is a **ceiling** on what Auto gives this device, written to the store and flushed at once, so
+the next launch starts under it; the menu's "Auto: ..." shows it. It is never raised on its own. The
+player can still pick any quality, which the ceiling doesn't touch. Off a phone or tablet the watcher
+is off, as the pick is: the Editor would otherwise lower its own Auto under the profiler. Each step is
+logged as a warning (`[GraphicsQuality] Auto stepped down ...`), so it shows in a release build's logcat.
+
 ## Contents
 
 | File | What it does |
@@ -52,8 +76,9 @@ launch (`[GraphicsQuality]`), with the device it read.
 | `GraphicsQuality` | Low, Medium, High |
 | `GraphicsQualityChoice` | What the player picked: Auto, or one of the qualities |
 | `IGraphicsQuality` | The quality the game draws at: `Current` (reactive) and its `Tier`. What the effects read |
-| `IGraphicsQualitySelection` / `GraphicsQualityModel` | The player's side, for the settings menu: the `Detected` quality Auto gives and the player's `Choice`. `Choose` holds at once and writes the choice to the store; `Save` flushes it, as the menu does on closing. The model (plain C#) is both |
-| `IGraphicsQualityStore` / `PlayerPrefsGraphicsQualityStore` | Keeps the choice between launches, by name (key `GraphicsQuality`); nothing saved is Auto |
+| `IGraphicsQualitySelection` / `GraphicsQualityModel` | The player's side, for the settings menu: the `Detected` quality Auto gives (under any ceiling) and the player's `Choice`. `Choose` holds at once and writes the choice to the store; `Save` flushes it, as the menu does on closing. `StepDownAuto` lowers the ceiling, for the watcher. The model (plain C#) is both |
+| `IGraphicsQualityStore` / `PlayerPrefsGraphicsQualityStore` | Keeps the choice between launches, by name (key `GraphicsQuality`; nothing saved is Auto), and Auto's ceiling (key `GraphicsQuality.AutoCeiling`; nothing saved is none) |
+| `GraphicsQualityWatcher` | Plain C# (`ITickable`). Steps Auto down a quality when play stays too slow (above) |
 | `GraphicsQualityController` | Plain C# (`IStartable`). Lays the render scale and the frame-rate cap on as the quality changes, and puts the pipeline's render scale back on leaving (in the Editor the pipeline asset is a file on disk) |
 | `GraphicsQualityDetection` | Auto's pick for a `DeviceProfile` |
 | `DeviceProfile` | What the pick reads of a device |
@@ -65,3 +90,5 @@ launch (`[GraphicsQuality]`), with the device it read.
 defaults when unassigned), the store, the device (`DeviceProfile.Current`, read once), the model (as both
 interfaces) and the controller, first, so every scope resolves the
 one quality from the app's root. The launch screen's `Game/LaunchSettingsController` shows and sets it.
+`Game/GameScopeRegistration` registers the watcher beside the thermal governor, as it reads the game's
+navigation, pause and cinematic state.

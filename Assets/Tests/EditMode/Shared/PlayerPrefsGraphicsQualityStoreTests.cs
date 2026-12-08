@@ -5,13 +5,15 @@ using UnityEngine;
 namespace BalloonParty.Tests.Shared
 {
     /// <summary>
-    ///     What the saved graphics choice reads back as: kept by name, and anything unreadable falls back to Auto.
+    ///     What the saved graphics choice and Auto's ceiling read back as: kept by name, and anything unreadable falls
+    ///     back to Auto and no ceiling.
     ///     The store runs on a key of the tests' own, so the Editor's saved choice is never touched.
     /// </summary>
     [TestFixture]
     public class PlayerPrefsGraphicsQualityStoreTests
     {
         private const string Key = "Tests.GraphicsQuality";
+        private const string CeilingKey = Key + ".AutoCeiling";
 
         private PlayerPrefsGraphicsQualityStore _store;
 
@@ -19,6 +21,7 @@ namespace BalloonParty.Tests.Shared
         public void SetUp()
         {
             PlayerPrefs.DeleteKey(Key);
+            PlayerPrefs.DeleteKey(CeilingKey);
             _store = new PlayerPrefsGraphicsQualityStore(Key);
         }
 
@@ -26,6 +29,7 @@ namespace BalloonParty.Tests.Shared
         public void TearDown()
         {
             PlayerPrefs.DeleteKey(Key);
+            PlayerPrefs.DeleteKey(CeilingKey);
         }
 
         [Test]
@@ -63,6 +67,33 @@ namespace BalloonParty.Tests.Shared
             PlayerPrefs.SetString(Key, saved);
 
             Assert.That(_store.Read(), Is.EqualTo(GraphicsQualityChoice.Auto));
+        }
+
+        [Test]
+        public void NoCeilingSaved_ReadsNone()
+        {
+            Assert.That(_store.ReadAutoCeiling(), Is.Null);
+        }
+
+        [Test]
+        public void AWrittenCeiling_ReadsBack_ByName_BesideTheChoice()
+        {
+            _store.Write(GraphicsQualityChoice.Auto);
+
+            _store.WriteAutoCeiling(GraphicsQuality.Medium);
+
+            Assert.That(_store.ReadAutoCeiling(), Is.EqualTo(GraphicsQuality.Medium));
+            Assert.That(PlayerPrefs.GetString(CeilingKey), Is.EqualTo("Medium"));
+            Assert.That(_store.Read(), Is.EqualTo(GraphicsQualityChoice.Auto));
+        }
+
+        [TestCase("Ultra")]
+        [TestCase("7")]
+        public void AnUnknownCeiling_ReadsNone(string saved)
+        {
+            PlayerPrefs.SetString(CeilingKey, saved);
+
+            Assert.That(_store.ReadAutoCeiling(), Is.Null);
         }
     }
 }

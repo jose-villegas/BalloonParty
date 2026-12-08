@@ -57,6 +57,7 @@ using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Thermal;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Actor.Archetype;
@@ -245,6 +246,7 @@ namespace BalloonParty.Game
             builder.Register<IThermalSource, StubThermalSource>(Lifetime.Singleton);
 #endif
             builder.RegisterEntryPoint<ThermalFrameRateGovernor>().AsSelf();
+            builder.RegisterEntryPoint<GraphicsQualityWatcher>();
 
             builder.RegisterComponentInHierarchy<SlotGridView>();
 #if UNITY_EDITOR

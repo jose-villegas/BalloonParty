@@ -6,8 +6,8 @@ using UnityEngine;
 namespace BalloonParty.Tests.Shared
 {
     /// <summary>
-    ///     The quality the game draws at: on Auto the device's, otherwise the player's choice, which holds at once and
-    ///     is kept between launches.
+    ///     The quality the game draws at: on Auto the device's, under any ceiling play has found, otherwise the player's
+    ///     choice, which holds at once and is kept between launches.
     /// </summary>
     [TestFixture]
     public class GraphicsQualityModelTests
@@ -94,9 +94,81 @@ namespace BalloonParty.Tests.Shared
             Assert.That(model.Tier, Is.SameAs(_settings.TierFor(GraphicsQuality.Low)));
         }
 
+        [Test]
+        public void ACeiling_LowersAuto_FromLaunch()
+        {
+            _store.Ceiling = GraphicsQuality.Low;
+
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Low));
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+        }
+
+        [Test]
+        public void ACeilingAboveThePick_ChangesNothing()
+        {
+            _store.Ceiling = GraphicsQuality.High;
+
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium));
+        }
+
+        [Test]
+        public void ACeiling_LeavesAnExplicitChoiceAlone()
+        {
+            _store.Ceiling = GraphicsQuality.Low;
+            _store.Saved = GraphicsQualityChoice.High;
+
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.High));
+        }
+
+        [Test]
+        public void SteppingAutoDown_LowersItAtOnce_AndKeepsItForTheNextLaunch()
+        {
+            using (var model = new GraphicsQualityModel(_settings, _store, MidPhone))
+            {
+                Assert.That(model.StepDownAuto(), Is.True);
+
+                Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+                Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Low));
+                Assert.That(_store.Ceiling, Is.EqualTo(GraphicsQuality.Low));
+                Assert.That(_store.Flushes, Is.EqualTo(1), "kept now, not when the menu next closes");
+            }
+
+            using var next = new GraphicsQualityModel(_settings, _store, MidPhone);
+            Assert.That(next.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+        }
+
+        [Test]
+        public void SteppingAutoDown_OffAuto_ChangesNothing()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+            model.Choose(GraphicsQualityChoice.High);
+
+            Assert.That(model.StepDownAuto(), Is.False);
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.High));
+            Assert.That(_store.Ceiling, Is.Null);
+        }
+
+        [Test]
+        public void SteppingAutoDown_AtLow_ChangesNothing()
+        {
+            _store.Ceiling = GraphicsQuality.Low;
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.StepDownAuto(), Is.False);
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+            Assert.That(_store.Flushes, Is.EqualTo(0));
+        }
+
         private sealed class FakeStore : IGraphicsQualityStore
         {
             internal GraphicsQualityChoice Saved { get; set; }
+            internal GraphicsQuality? Ceiling { get; set; }
             internal int Flushes { get; private set; }
 
             public GraphicsQualityChoice Read()
@@ -107,6 +179,16 @@ namespace BalloonParty.Tests.Shared
             public void Write(GraphicsQualityChoice choice)
             {
                 Saved = choice;
+            }
+
+            public GraphicsQuality? ReadAutoCeiling()
+            {
+                return Ceiling;
+            }
+
+            public void WriteAutoCeiling(GraphicsQuality ceiling)
+            {
+                Ceiling = ceiling;
             }
 
             public void Flush()

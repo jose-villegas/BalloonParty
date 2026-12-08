@@ -49,11 +49,47 @@ namespace BalloonParty.Configuration
 
         [SerializeField] private GraphicsQuality _fallbackApiCap = GraphicsQuality.Medium;
 
+        [Header("Auto, in play")]
+        [Tooltip("A frame slower than this rate is slow. Below the 60 the lower qualities cap at, so a phone that " +
+                 "holds 60, or the thermal governor's lowest rung, is never slow.")]
+        [Min(1)]
+        [SerializeField] private int _slowBelowFps = 45;
+
+        [Tooltip("Under a target below the slow rate (a run pinned at 30), a frame is slow only past this many times " +
+                 "the target's length.")]
+        [Min(1f)]
+        [SerializeField] private float _missedTargetFactor = 1.5f;
+
+        [Min(1f)]
+        [SerializeField] private float _windowSeconds = 10f;
+
+        [Range(0.05f, 1f)]
+        [SerializeField] private float _slowTimeShare = 0.25f;
+
+        [Tooltip("Slow windows in a row that step Auto down, so it takes this many windows of sustained slowness.")]
+        [Min(1)]
+        [SerializeField] private int _slowWindowsToStep = 3;
+
+        [Tooltip("A frame longer than this is a load or a return from the background, and is left out.")]
+        [Min(0.05f)]
+        [SerializeField] private float _hitchSeconds = 0.25f;
+
+        [Tooltip("Left out after play starts or resumes, or the quality changes: shaders warm and buffers resize.")]
+        [Min(0f)]
+        [SerializeField] private float _settleSeconds = 3f;
+
         public IReadOnlyList<GpuQualityRule> GpuRules => _gpuRules;
         public GraphicsQuality UnknownGpu => _unknownGpu;
         public int LowBelowMemoryMb => _lowBelowMemoryMb;
         public int HighFromMemoryMb => _highFromMemoryMb;
         public GraphicsQuality FallbackApiCap => _fallbackApiCap;
+        public int SlowBelowFps => _slowBelowFps;
+        public float MissedTargetFactor => _missedTargetFactor;
+        public float WindowSeconds => _windowSeconds;
+        public float SlowTimeShare => _slowTimeShare;
+        public int SlowWindowsToStep => _slowWindowsToStep;
+        public float HitchSeconds => _hitchSeconds;
+        public float SettleSeconds => _settleSeconds;
 
         public IGraphicsQualityTier TierFor(GraphicsQuality quality)
         {

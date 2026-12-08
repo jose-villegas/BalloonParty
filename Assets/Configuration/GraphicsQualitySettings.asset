@@ -103,3 +103,10 @@ MonoBehaviour:
   _lowBelowMemoryMb: 3000
   _highFromMemoryMb: 5000
   _fallbackApiCap: 1
+  _slowBelowFps: 45
+  _missedTargetFactor: 1.5
+  _windowSeconds: 10
+  _slowTimeShare: 0.25
+  _slowWindowsToStep: 3
+  _hitchSeconds: 0.25
+  _settleSeconds: 3
