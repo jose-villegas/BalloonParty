@@ -262,6 +262,50 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void ResumeRun_AfterTheGameHasShown_ResetsTheBoardToo()
+        {
+            var boardResets = 0;
+            _navState.Value = NavigationState.Launch;
+            var controller = CreateController(new RecordingBoardResettable(() => boardResets++));
+            controller.Start();
+            _navState.Value = NavigationState.Game;
+            _navState.Value = NavigationState.Launch;
+
+            controller.ResumeRun();
+
+            Assert.AreEqual(1, boardResets, "back on the launch screen from a run, the board it left is swapped");
+            _resetPublisher.Received(1).Publish(Arg.Is<RunResetMessage>(m => m.BoardReset));
+        }
+
+        [Test]
+        public void ResumeRun_OnTheLaunchScreenBeforeAnyGame_LeavesTheBoardAlone_EvenWhenStarted()
+        {
+            var boardResets = 0;
+            _navState.Value = NavigationState.Launch;
+            var controller = CreateController(new RecordingBoardResettable(() => boardResets++));
+            controller.Start();
+
+            controller.ResumeRun();
+
+            Assert.AreEqual(0, boardResets);
+        }
+
+        [Test]
+        public void ResumeRun_AfterAnyNonLaunchState_CountsAsTheGameHavingShown()
+        {
+            var boardResets = 0;
+            _navState.Value = NavigationState.Launch;
+            var controller = CreateController(new RecordingBoardResettable(() => boardResets++));
+            controller.Start();
+            _navState.Value = NavigationState.GameOver;
+            _navState.Value = NavigationState.Launch;
+
+            controller.ResumeRun();
+
+            Assert.AreEqual(1, boardResets);
+        }
+
+        [Test]
         public void RestoreLoss_PublishesARestoredGameOver_WithoutRecordingTheRunAgain()
         {
             CreateController().RestoreLoss(6, 1100);

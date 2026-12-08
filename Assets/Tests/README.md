@@ -150,7 +150,7 @@ Tests the scoring pipeline, level-up logic, streak multiplier, `WillLevelUp` pro
 | `ResetRun` clears score and all color progress | 1 | Stale progress carries into the next run |
 | Run state is not persisted | 1 | Run leaks to `PlayerPrefs` across sessions |
 
-### `RunControllerTests` — 12 tests
+### `RunControllerTests` — 23 tests
 
 Tests the run lifecycle — loss commit/announce/transition, the suppression gates, and ordered reset. Isolated from the static `Navigation` / `Cinematic` via the `INavigation` / `ICinematicState` seams (substituted with NSubstitute).
 
@@ -166,6 +166,7 @@ Tests the run lifecycle — loss commit/announce/transition, the suppression gat
 | `RestartRun` passes one incrementing run number to all resettables | 1 | Per-service generation drift — stale async survives a reset |
 | `RestartRun` transitions to `Game` | 1 | Stuck on the GameOver screen after restart |
 | `RestartRun` does not record meta | 1 | Best score inflated by a restart |
+| `ResumeRun` swaps the board once the game has shown, and leaves it alone before (any state but `Launch` counts) | 3 | Continue after Quit keeps the old run's board, or Continue at boot spawns the level twice |
 
 ### `RunMetaTests` — 5 tests
 
@@ -795,10 +796,11 @@ the banner's too.
 | The Settings balloon neither plays nor continues | Its press leaves the screen where it is |
 | After dispose a press does nothing | The subscriptions go with the controller |
 
-### Launch settings menu (`LaunchSettingsControllerTests`) — 6 tests
+### Launch settings menu (`LaunchSettingsControllerTests`) — 9 tests
 
 What the settings menu does, through fakes of the balloons, the menu and the ascent, and real `AudioVolumes`
-over an in-memory store. The Settings balloon's banner passes its tap to the balloon (wiring above), so its
+over an in-memory store. The menu, graphics-quality and volume-store fakes are shared with the game's menu
+(`SettingsMenuFakes`). The Settings balloon's banner passes its tap to the balloon (wiring above), so its
 press is the banner's too.
 
 | Test | Guards |
@@ -809,6 +811,37 @@ press is the banner's too.
 | A slider sets its volume at once | Each slider sets its own volume; nothing reaches the device yet |
 | Closing keeps the volumes and closes the menu | One flush to the device, the menu hidden |
 | Reopened, the menu shows the volumes as last set | The sliders follow the volumes, not the first open |
+
+### Settings menu in play (`GameSettingsControllerTests`) — 17 tests
+
+The cog's menu, through the shared menu fakes, a real `PauseService`, a substituted `ITimeScaleClaims` and fakes of
+the cog, the level restart and the way back to the launch screen.
+
+| Test | Guards |
+|---|---|
+| The menu starts hidden | The controller hides it on start |
+| The cog opens it in play, pausing the game and holding the world still | `PauseSource.Menu` held, `TimeScaleSource.Menu` claimed at 0, the volumes shown |
+| Outside play (launch, level-up, game over), over a cinematic or another pause, the cog opens nothing | No menu over a level's end, a card reveal or another screen |
+| A second press while open is ignored | One pause, one claim |
+| Closing keeps the settings, hides the menu and lets go of the hold; reopened, it holds again | Settings saved; the pause and the time claim released |
+| Restart level closes and lets go first, then restarts | The restart runs unpaused |
+| Quit saves the settings, lets go of the time, keeps the pause and leaves for the launch screen | The run left behind can't play on under the launch screen |
+| Quit with a launch screen that can't load stays in play | The pause let go, the cog works again |
+| Restart, Quit and Done do nothing while closed | No stray pause release |
+
+### Leaving a run for the launch screen, and Restart level (`RunResumeTests`, part)
+
+Through the launch harness (real `RunController`, `RunResumeController`, `RetryTracker` and run save):
+
+| Test | Guards |
+|---|---|
+| At first boot, Play starts nothing new | The boot path is unchanged |
+| Restart level with a level start saved begins that level again, spending no retry | The level's score, hearts and seed come back |
+| Restart level with nothing saved, or a game-over save, starts a new run | A new run's first level restarts as a new run |
+| Quit then Continue resumes the saved level and swaps the board the run left | The old board doesn't stay out |
+| Quit then Play starts a new run in place of the one left, and drops the save | The run left behind doesn't carry on |
+| Quitting again after a Continue takes the choice again | It re-arms every time |
+| Returning to the launch screen alone changes nothing | No reset until the player chooses |
 
 ### `PauseServiceTests` — 9 tests
 

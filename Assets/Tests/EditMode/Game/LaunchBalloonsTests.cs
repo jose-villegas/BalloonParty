@@ -47,7 +47,7 @@ namespace BalloonParty.Tests.Game
         private Scene _scene;
         private LaunchLifetimeScope _scope;
         private LaunchChoiceView _choice;
-        private LaunchSettingsView _menu;
+        private SettingsMenuView _menu;
         private LaunchBalloonView _main;
         private LaunchBalloonView _startOver;
         private LaunchBalloonView _settings;
@@ -71,7 +71,7 @@ namespace BalloonParty.Tests.Game
             foreach (var root in _scene.GetRootGameObjects())
             {
                 _scope ??= root.GetComponentInChildren<LaunchLifetimeScope>(true);
-                _menu ??= root.GetComponentInChildren<LaunchSettingsView>(true);
+                _menu ??= root.GetComponentInChildren<SettingsMenuView>(true);
                 _choice ??= root.GetComponentInChildren<LaunchChoiceView>(true);
             }
 
@@ -225,7 +225,7 @@ namespace BalloonParty.Tests.Game
             Assert.That(Reference<LaunchBalloonView>(_choice, "_main"), Is.SameAs(_main));
             Assert.That(Reference<LaunchBalloonView>(_choice, "_startOver"), Is.SameAs(_startOver));
             Assert.That(Reference<LaunchChoiceView>(_scope, "_choiceView"), Is.SameAs(_choice));
-            Assert.That(Reference<LaunchSettingsView>(_scope, "_settingsView"), Is.SameAs(_menu));
+            Assert.That(Reference<SettingsMenuView>(_scope, "_settingsView"), Is.SameAs(_menu));
             Assert.That(_startOverShipsHidden, Is.True, "Start over shows only once a save is found");
         }
 
@@ -240,15 +240,15 @@ namespace BalloonParty.Tests.Game
             var music = Reference<Slider>(_menu, "_music");
             Assert.That(effects, Is.Not.Null);
             Assert.That(music, Is.Not.Null);
-            Assert.That(Calls(effects.onValueChanged, _menu, nameof(LaunchSettingsView.EffectsChanged)), Is.True);
-            Assert.That(Calls(music.onValueChanged, _menu, nameof(LaunchSettingsView.MusicChanged)), Is.True);
+            Assert.That(Calls(effects.onValueChanged, _menu, nameof(SettingsMenuView.EffectsChanged)), Is.True);
+            Assert.That(Calls(music.onValueChanged, _menu, nameof(SettingsMenuView.MusicChanged)), Is.True);
             Assert.That((effects.minValue, effects.maxValue), Is.EqualTo((0f, 1f)), "a volume runs from 0 to 1");
             Assert.That((music.minValue, music.maxValue), Is.EqualTo((0f, 1f)), "a volume runs from 0 to 1");
 
             var closes = 0;
             foreach (var button in _menu.GetComponentsInChildren<Button>(true))
             {
-                if (Calls(button.onClick, _menu, nameof(LaunchSettingsView.Close)))
+                if (Calls(button.onClick, _menu, nameof(SettingsMenuView.Close)))
                 {
                     closes++;
                 }
@@ -276,7 +276,7 @@ namespace BalloonParty.Tests.Game
                 var call = calls.GetArrayElementAtIndex(0);
                 Assert.That(call.FindPropertyRelative("m_Target").objectReferenceValue, Is.SameAs(_menu));
                 Assert.That(call.FindPropertyRelative("m_MethodName").stringValue,
-                    Is.EqualTo(nameof(LaunchSettingsView.ChooseQuality)));
+                    Is.EqualTo(nameof(SettingsMenuView.ChooseQuality)));
                 Assert.That(call.FindPropertyRelative("m_Arguments.m_IntArgument").intValue, Is.EqualTo((int)choice),
                     $"{choice}'s number");
 

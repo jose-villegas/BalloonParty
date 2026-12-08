@@ -17,6 +17,10 @@ namespace BalloonParty.Shared.Pause
         Cheat = 4,
 
         /// <summary>A card reveal is playing over play (a retry's bonus card): the player can't aim through it.</summary>
-        CardReveal = 5
+        CardReveal = 5,
+
+        /// <summary>The settings menu is open in play, or the player left the run for the launch screen through
+        /// it: held until a run reset (Continue, or a new run) lets go of every source.</summary>
+        Menu = 6
     }
 }

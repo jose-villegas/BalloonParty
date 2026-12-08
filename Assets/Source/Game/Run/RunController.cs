@@ -29,6 +29,7 @@ namespace BalloonParty.Game.Run
         private IDisposable _subscription;
         private IDisposable _navSubscription;
         private bool _lossPending;
+        private bool _gameShown;
         private int _generation = 1;
 
         public RunController(
@@ -112,12 +113,13 @@ namespace BalloonParty.Game.Run
 
         // A saved run picked up on the launch screen, with the resume already staged (IRunResumeStaging): the
         // reset runs as the saved level's retry would. Navigation stays on Launch; the launch screen's own
-        // transition shows the game. The board is left alone because nothing has spawned before the first Game,
-        // and the first spawn, held for Game, lays out the resumed level; resetting it here would spawn it twice.
+        // transition shows the game. Before the game has first shown, the board is left alone: nothing has
+        // spawned, and the first spawn, held for Game, lays out the resumed level; resetting it here would spawn
+        // it twice. Back on the launch screen from a run (Quit), the board that run left is swapped now.
         // Nothing waits on a cinematic, so the reset message says the board is settled.
         public void ResumeRun()
         {
-            ResetRunState(resetBoard: false);
+            ResetRunState(resetBoard: _gameShown);
             _resetPublisher.Publish(new RunResetMessage(true));
         }
 
@@ -156,6 +158,7 @@ namespace BalloonParty.Game.Run
         // Fires a loss that was deferred by the level-up gates the moment play resumes.
         private void OnNavigationChanged(NavigationState state)
         {
+            _gameShown |= state != NavigationState.Launch;
             if (state == NavigationState.Game && _lossPending)
             {
                 _lossPending = false;

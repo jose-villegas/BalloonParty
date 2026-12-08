@@ -38,9 +38,9 @@ namespace BalloonParty.Editor
     ///         Settings is another small copy with its own root, drawn last, its ribbon saying "settings", in the UI
     ///         theme's vermilion (<see cref="UiTheme" />), the colour of the menu's title plaque: the balloon with
     ///         cream glows, the ribbon written in white. Its press does one thing, <see cref="LaunchChoiceView.Settings" />, and the balloon springs back after it,
-    ///         as it stays on the screen. It always shows. The menu it opens (<see cref="LaunchSettingsView" />) is the
+    ///         as it stays on the screen. It always shows. The menu it opens (<see cref="SettingsMenuView" />) is the
     ///         launch canvas's last child, over everything, built in the game-over screen's theme by
-    ///         <see cref="LaunchSettingsMenuBuilder" />. It starts hidden.
+    ///         <see cref="SettingsMenuBuilder" />. It starts hidden.
     ///     </para>
     ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
     ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show, Settings at the
@@ -149,8 +149,8 @@ namespace BalloonParty.Editor
             Stack(settingsView, SettingsRank, mainView, startOverView);
             Stack(mainView, MainRank, settingsView, startOverView);
             Stack(startOverView, StartOverRank, settingsView, mainView);
-            var menu = LaunchSettingsMenuBuilder.Build(
-                mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform, kit);
+            var menu = SettingsMenuBuilder.Build(
+                mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform, kit, false);
             Undo.RegisterCreatedObjectUndo(menu.gameObject, UndoName);
 
             var choiceObject = new SerializedObject(choice);
@@ -419,7 +419,7 @@ namespace BalloonParty.Editor
             {
                 AddBuilt<LaunchBalloonView>(root, built);
                 AddBuilt<LaunchChoiceView>(root, built);
-                AddBuilt<LaunchSettingsView>(root, built);
+                AddBuilt<SettingsMenuView>(root, built);
             }
 
             if (mainButton.OnScaleComplete is UnityEvent press)

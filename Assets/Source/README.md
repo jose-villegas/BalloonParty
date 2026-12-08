@@ -243,6 +243,8 @@ gameplay on the one that's already rendering.
 3. **`GridSpawnerCoordinator`** — waits on `NavigationReadyGate(Game)` (`IReadyGate`), then runs all `IGridSpawner` implementations in `SpawnStage` order: `StaticActors(0)` → `DynamicActors(50)` → `BalloonActors(100)`. Spawners within the same stage run in parallel via `UniTask.WhenAll`.
 4. **`ThrowerController`** — observes state reactively; plays entrance animation on `Game`, blocks input during `LevelUp`.
 
+Quit, in the game's settings menu, runs this the other way without unloading the game: navigation goes back to `Launch`, `Game/LaunchReturnView` hides the game's canvases and loads the Launcher additively, and the Launcher's `SceneTransition` takes the loaded game as its preload (hiding a scene already hidden hands back the handle that holds it), so its way out shows the game again. See `Game/README.md`.
+
 `CanvasCameraBinder` (`UI/`) binds each Screen Space - Camera canvas (Game/Launcher HUD) to the
 persistent camera at runtime — that camera lives on a `DontDestroyOnLoad` prefab, so it doesn't exist
 yet when a canvas would normally be wired to it at edit time.

@@ -21,6 +21,7 @@ namespace BalloonParty.UI.Score
         {
             var bars = GetComponentsInChildren<ColorProgressBar>(true);
             var orbits = GetComponentsInChildren<TimeOfDayOrbit>(true);
+            var turns = GetComponentsInChildren<TimeOfDayTurn>(true);
             var tints = GetComponentsInChildren<TimeOfDayTint>(true);
             var swaps = GetComponentsInChildren<TimeOfDaySwap>(true);
             var visibilities = GetComponentsInChildren<TimeOfDayVisibility>(true);
@@ -38,6 +39,11 @@ namespace BalloonParty.UI.Score
                 foreach (var orbit in orbits)
                 {
                     resolver.Inject(orbit);
+                }
+
+                foreach (var turn in turns)
+                {
+                    resolver.Inject(turn);
                 }
 
                 foreach (var tint in tints)

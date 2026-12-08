@@ -14,7 +14,7 @@ namespace BalloonParty.Editor
     ///     edge, a cream well, and panels and buttons as a stack of soft layers (drop shadow, glow outline, lip,
     ///     gradient face, sheen and the balloons' specular along the rim). The game-over screen
     ///     (<see cref="GameOverLayoutBuilder" />) and the launch screen's settings menu
-    ///     (<see cref="LaunchSettingsMenuBuilder" />) are built from it.
+    ///     (<see cref="SettingsMenuBuilder" />) are built from it.
     /// </summary>
     internal static class UiTheme
     {

@@ -20,24 +20,24 @@ namespace BalloonParty.Tests.Game
     public class LaunchSettingsControllerTests
     {
         private FakeChoice _choice;
-        private FakeMenu _menu;
+        private FakeSettingsMenu _menu;
         private FakeAscent _ascent;
-        private FakeStore _store;
+        private FakeVolumeStore _store;
         private AudioVolumes _volumes;
-        private FakeQuality _quality;
+        private FakeQualitySelection _quality;
         private LaunchSettingsController _controller;
 
         [SetUp]
         public void SetUp()
         {
             _choice = new FakeChoice();
-            _menu = new FakeMenu();
+            _menu = new FakeSettingsMenu();
             _ascent = new FakeAscent();
-            _store = new FakeStore();
+            _store = new FakeVolumeStore();
             _store.Levels[AudioVolume.Effects] = 0.4f;
             _store.Levels[AudioVolume.Music] = 0.7f;
             _volumes = new AudioVolumes(_store);
-            _quality = new FakeQuality();
+            _quality = new FakeQualitySelection();
             _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _quality);
             _controller.Start();
         }
@@ -162,72 +162,6 @@ namespace BalloonParty.Tests.Game
             }
         }
 
-        private sealed class FakeMenu : ILaunchSettingsView
-        {
-            internal readonly Subject<float> Effects = new();
-            internal readonly Subject<float> Music = new();
-            internal readonly Subject<Unit> Closed = new();
-            internal readonly Subject<GraphicsQualityChoice> Quality = new();
-
-            internal bool Open { get; private set; } = true;
-            internal float ShownEffects { get; private set; } = -1f;
-            internal float ShownMusic { get; private set; } = -1f;
-            internal GraphicsQualityChoice? ShownQuality { get; private set; }
-            internal GraphicsQuality? ShownDetected { get; private set; }
-
-            IObservable<float> ILaunchSettingsView.EffectsChanged => Effects;
-
-            IObservable<float> ILaunchSettingsView.MusicChanged => Music;
-
-            IObservable<GraphicsQualityChoice> ILaunchSettingsView.QualityChosen => Quality;
-
-            IObservable<Unit> ILaunchSettingsView.Closed => Closed;
-
-            public void Show(float effects, float music)
-            {
-                ShownEffects = effects;
-                ShownMusic = music;
-                Open = true;
-            }
-
-            public void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected)
-            {
-                ShownQuality = choice;
-                ShownDetected = detected;
-            }
-
-            public void Hide()
-            {
-                Open = false;
-            }
-        }
-
-        private sealed class FakeQuality : IGraphicsQualitySelection
-        {
-            private readonly ReactiveProperty<GraphicsQuality> _current = new(GraphicsQuality.Medium);
-
-            public IReadOnlyReactiveProperty<GraphicsQuality> Current => _current;
-            public IGraphicsQualityTier Tier => null;
-            public GraphicsQuality Detected => GraphicsQuality.Medium;
-            public GraphicsQualityChoice Choice { get; set; }
-            internal int Saves { get; private set; }
-
-            public void Choose(GraphicsQualityChoice choice)
-            {
-                Choice = choice;
-            }
-
-            public void Save()
-            {
-                Saves++;
-            }
-
-            public bool StepDownAuto()
-            {
-                return false;
-            }
-        }
-
         private sealed class FakeAscent : ILaunchAscent
         {
             public bool Triggered { get; private set; }
@@ -235,28 +169,6 @@ namespace BalloonParty.Tests.Game
             public void Play()
             {
                 Triggered = true;
-            }
-        }
-
-        private sealed class FakeStore : IAudioVolumeStore
-        {
-            internal readonly Dictionary<AudioVolume, float> Levels = new();
-
-            internal int Flushes { get; private set; }
-
-            public float Read(AudioVolume volume, float fallback)
-            {
-                return Levels.TryGetValue(volume, out var level) ? level : fallback;
-            }
-
-            public void Write(AudioVolume volume, float level)
-            {
-                Levels[volume] = level;
-            }
-
-            public void Flush()
-            {
-                Flushes++;
             }
         }
     }

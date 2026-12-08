@@ -18,7 +18,7 @@ Tracks and displays player progress toward the next level — one bar per balloo
 | `ShapeInkFrame` | Readonly struct: a shape's centre, rotation, world radius, pen distance, ink coverage, snap fade and the waving sphere's amplitude and clock for one frame |
 | `SimplePoolChannel<FlyingTrail>` | per-color pool keyed by `ScoreTrail_{colorName}` |
 | `ScoreCounterLabel` | Empty marker subclass of `ReactiveCounterLabel`; rendering delegated to a `RollingCounterDisplay` sibling component. Bound to `ScoreController.TotalScore` by the scope |
-| `LevelLabel` | Binds level `TMP_Text` to `LevelController.Level`; `_showNextLevel` toggle |
+| `LevelLabel` | Binds level `TMP_Text` to `LevelController.Level`; `_showNextLevel` toggle. Only the bar's left badge (`Current`) carries one: the right end, where the next level's badge was, is the settings cog (`Game/SettingsButtonView`, built by `Editor/GameSettingsBuilder`) |
 
 ## How it works
 

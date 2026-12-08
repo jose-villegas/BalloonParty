@@ -345,7 +345,7 @@ breaks while the asset is missing. See *Configuration* for what to author to tur
 
 ## The player's volumes
 
-The player sets two volumes on the launch screen's settings menu (`Game/LaunchSettingsController`): the sound
+The player sets two volumes on the settings menu (`Game/SettingsMenu`, on the launch screen and in play): the sound
 effects and the music (`AudioVolume`). Each is one group under the mixer's Master: `Effects`, which the
 `Gameplay`, `UI` and `Stinger` channels play through, and `Music`, which the `Music` channel plays through.
 Each group's volume is exposed (`EffectsVolume`, `MusicVolume`), and `AudioVolumeController` sets it from

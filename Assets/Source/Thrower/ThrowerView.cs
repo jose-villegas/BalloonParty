@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using BalloonParty.Prediction;
 using BalloonParty.Scenario;
 using BalloonParty.Shared.Disturbance;
+using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.SceneLight;
 using DG.Tweening;
 using UnityEngine;
@@ -27,6 +28,10 @@ namespace BalloonParty.Thrower
         private Camera _camera;
         private Tween _recoilTween;
 
+        // A press that began on a control (the settings cog) is the control's: it neither aims nor fires.
+        private bool _pressOnControl;
+        private int _pressCheckedFrame = -1;
+
         public Vector3 Position
         {
             get => transform.position;
@@ -45,13 +50,19 @@ namespace BalloonParty.Thrower
 
         public Quaternion Rotation => transform.rotation;
 
-        public bool IsAiming => Input.GetMouseButton(0);
+        public bool IsAiming => Input.GetMouseButton(0) && !PressOnControl();
 
-        public bool FireReleased => Input.GetMouseButtonUp(0) && Input.touchCount < 3;
+        public bool FireReleased => Input.GetMouseButtonUp(0) && Input.touchCount < 3 && !PressOnControl();
 
         private void Awake()
         {
             _traceView = GetComponentInChildren<PredictionTraceView>(true);
+        }
+
+        // Every frame, so a press is judged where it began even on a frame nothing reads the input.
+        private void Update()
+        {
+            PressOnControl();
         }
 
         [Inject]
@@ -130,6 +141,20 @@ namespace BalloonParty.Thrower
         public void SetTraceColor(Color color)
         {
             _traceView?.SetColor(color);
+        }
+
+        private bool PressOnControl()
+        {
+            if (_pressCheckedFrame != Time.frameCount)
+            {
+                _pressCheckedFrame = Time.frameCount;
+                if (Input.GetMouseButtonDown(0))
+                {
+                    _pressOnControl = InputHelper.IsOnUIControl(Input.mousePosition);
+                }
+            }
+
+            return _pressOnControl;
         }
     }
 }

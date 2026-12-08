@@ -227,6 +227,130 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(0, launch.Resets, "nothing to resume, so the run already set up stands");
         }
 
+        [Test]
+        public void FirstBoot_PlayWithoutContinue_StartsNothingNew()
+        {
+            var launch = new Launch(_save);
+
+            launch.Play();
+
+            Assert.AreEqual(0, launch.Resets, "the first run is the one already set up");
+        }
+
+        [Test]
+        public void RestartLevel_WithALevelStartSaved_BeginsThatLevelAgain_SpendingNoRetry()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.ReachLevel(6, levelStartScore: 2000, hearts: 1);
+            var seed = launch.Seed.Value;
+
+            launch.Resume.RestartLevel();
+
+            Assert.AreEqual(1, launch.Resets);
+            Assert.AreEqual(6, launch.LevelSetUp, "the level being played, not the first");
+            Assert.AreEqual(0, launch.Tracker.RetriesUsed);
+            Assert.AreEqual(seed, launch.Seed.Value, "same level, same layout");
+            Assert.AreEqual(NavigationState.Game, launch.Navigation.Value);
+            Assert.IsTrue(_save.TryLoad(out var saved), "the level start stays the save");
+            Assert.AreEqual(6, saved.Level);
+        }
+
+        [Test]
+        public void RestartLevel_WithNothingSaved_StartsANewRun()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+
+            launch.Resume.RestartLevel();
+
+            Assert.AreEqual(1, launch.Resets);
+            Assert.AreEqual(1, launch.LevelSetUp);
+            Assert.AreEqual(0, launch.Tracker.RetriesUsed);
+        }
+
+        [Test]
+        public void RestartLevel_WithAGameOverSave_StartsANewRun_NotThatLevel()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(4, levelStartScore: 500, hearts: 2);
+            launch.Lose(finalScore: 700);
+            Assert.IsTrue(_save.TryLoad(out var saved) && saved.OnGameOver);
+
+            launch.Resume.RestartLevel();
+
+            Assert.AreEqual(1, launch.LevelSetUp, "a game-over save is not a level to begin again");
+        }
+
+        [Test]
+        public void QuitThenContinue_ResumesTheSavedLevel_AndSwapsTheBoardTheRunLeft()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.ReturnToLaunch();
+
+            launch.Continue();
+
+            Assert.AreEqual(1, launch.Resets);
+            Assert.AreEqual(5, launch.LevelSetUp);
+            Assert.AreEqual(1, launch.BoardResets, "the board of the run left behind is replaced");
+            Assert.AreEqual(NavigationState.Launch, launch.Navigation.Value);
+
+            launch.Show();
+
+            Assert.AreEqual(1, launch.Resets, "showing the game after a resume starts nothing more");
+            Assert.IsTrue(_save.TryLoad(out _), "the resumed run keeps its save");
+        }
+
+        [Test]
+        public void QuitThenPlay_StartsANewRunInPlaceOfTheOneLeft_AndDropsTheSave()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.ReturnToLaunch();
+
+            launch.Show();
+
+            Assert.AreEqual(1, launch.Resets, "a new run replaces the one left");
+            Assert.AreEqual(1, launch.LevelSetUp);
+            Assert.IsFalse(_save.TryLoad(out _));
+        }
+
+        [Test]
+        public void QuitAgainAfterAContinue_TakesTheChoiceAgain()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.ReturnToLaunch();
+            launch.Continue();
+            launch.Show();
+            Assert.AreEqual(1, launch.Resets);
+
+            launch.ReturnToLaunch();
+            launch.Show();
+
+            Assert.AreEqual(2, launch.Resets, "the second way out, with no Continue, is a new run");
+            Assert.IsFalse(_save.TryLoad(out _));
+        }
+
+        [Test]
+        public void ReturningToLaunch_Alone_ChangesNothing()
+        {
+            var launch = new Launch(_save);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+
+            launch.ReturnToLaunch();
+
+            Assert.AreEqual(0, launch.Resets);
+            Assert.IsTrue(_save.TryLoad(out _));
+        }
+
         private sealed class MemoryRunSave : IRunSave
         {
             private string _json;
@@ -272,6 +396,7 @@ namespace BalloonParty.Tests.Game
 
             internal int LevelSetUp { get; private set; }
             internal int Resets { get; private set; }
+            internal int BoardResets { get; private set; }
 
             internal Launch(IRunSave save)
             {
@@ -318,7 +443,7 @@ namespace BalloonParty.Tests.Game
                 var cinematic = Substitute.For<ICinematicState>();
                 Controller = new RunController(navigation, cinematic, RunMeta, _score, levelProgress,
                     gameOverPublisher, resetPublisher, Substitute.For<ISubscriber<EndRunRequestedMessage>>(),
-                    new IRunResettable[] { Tracker, Seed, recorder, levelReader });
+                    new IRunResettable[] { Tracker, Seed, recorder, levelReader, new BoardReader(() => BoardResets++) });
                 Controller.Start();
 
                 Resume = new RunResumeController(_request, Tracker, save, Controller, navigation);
@@ -333,6 +458,12 @@ namespace BalloonParty.Tests.Game
             internal void Continue()
             {
                 _request.Request();
+            }
+
+            // The settings menu's Quit: the launch screen comes back over the game.
+            internal void ReturnToLaunch()
+            {
+                Navigation.Value = NavigationState.Launch;
             }
 
             // The launch screen's ascent ends.
@@ -392,6 +523,23 @@ namespace BalloonParty.Tests.Game
             }
 
             public int ResetOrder { get; }
+
+            public void ResetRun(int generation)
+            {
+                _onReset();
+            }
+        }
+
+        private sealed class BoardReader : IBoardResettable
+        {
+            private readonly Action _onReset;
+
+            internal BoardReader(Action onReset)
+            {
+                _onReset = onReset;
+            }
+
+            public int ResetOrder => RunResetOrder.Board;
 
             public void ResetRun(int generation)
             {

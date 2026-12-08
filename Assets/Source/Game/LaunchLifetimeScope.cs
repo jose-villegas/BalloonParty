@@ -14,7 +14,7 @@ namespace BalloonParty.Game
         [SerializeField] private LaunchChoiceView _choiceView;
 
         [Tooltip("The settings menu the top balloon opens.")]
-        [SerializeField] private LaunchSettingsView _settingsView;
+        [SerializeField] private SettingsMenuView _settingsView;
 
         // AppLifetimeScope (the persistent project root) owns the display config, the ambient time-of-day, the
         // single shared camera pipeline, the run save and the player's volumes, all resolved from the parent. The
@@ -34,12 +34,12 @@ namespace BalloonParty.Game
 
             if (_settingsView == null)
             {
-                Log.Error("Launch", "LaunchLifetimeScope has no LaunchSettingsView: the settings balloon does nothing.",
+                Log.Error("Launch", "LaunchLifetimeScope has no SettingsMenuView: the settings balloon does nothing.",
                     this);
                 return;
             }
 
-            builder.RegisterComponent(_settingsView).As<ILaunchSettingsView>();
+            builder.RegisterComponent(_settingsView).As<ISettingsMenuView>();
             builder.RegisterEntryPoint<LaunchSettingsController>();
             builder.RegisterBuildCallback(InjectMenuLight);
         }

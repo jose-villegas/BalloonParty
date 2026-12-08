@@ -17,11 +17,15 @@ Per Unit Multiplier to size the corners (4 gives a 16-unit radius on the 225x400
 - gloss.png             the face's upper sheen: white, fading out downward, soft sides (border 80 l/r/top)
 - card_plus.png         an upgrade card with a plus: "a card for your retry"
 - play.png              a rounded play triangle: "watch an ad"
+- cog.png               a cog of round bubble teeth about a ring: "settings"
+- cog_shine.png         the cog's shine, a short arc on its ring facing right, in the cog's frame: a layer
+                        of its own, turned to face the scene light
 
 The hollow ones are for a see-through card, whose body must not show its back layers through it. They
 are drawn for a corner multiplier of 4: a shadow dropped 5 units.
 
-Usage: python3 Tools/art/make_ui_shapes.py Assets/Sprites/UI
+Usage: python3 Tools/art/make_ui_shapes.py Assets/Sprites/UI [name ...]
+Name shapes (cog, play, ...) to draw only those; with none, it draws them all.
 """
 import sys
 from pathlib import Path
@@ -151,13 +155,54 @@ def play(size=128):
     return _down(_white(mask), (size, size))
 
 
+def cog(size=128, teeth=8):
+    # Drawn as a field so the bubbles melt into the ring the way soap bubbles join: a smooth union, not
+    # circles stuck on.
+    s = size * SS
+    xs, ys = _grid(s, s)
+    cx = cy = s / 2
+    r = np.hypot(xs - cx, ys - cy)
+    body = r - 0.31 * s
+    blend = 0.035 * s
+    for i in range(teeth):
+        a = 2 * np.pi * i / teeth + np.pi / teeth
+        bubble = np.hypot(xs - cx - 0.36 * s * np.cos(a), ys - cy - 0.36 * s * np.sin(a)) - 0.085 * s
+        h = np.clip(0.5 + 0.5 * (bubble - body) / blend, 0, 1)
+        body = bubble * (1 - h) + body * h - blend * h * (1 - h)
+    hole = 0.12 * s - r
+    return _field_image(np.maximum(body, hole), size)
+
+
+def cog_shine(size=128):
+    # Facing right, so turning the layer by the light's angle puts it on the lit side.
+    s = size * SS
+    xs, ys = _grid(s, s)
+    cx = cy = s / 2
+    r = np.hypot(xs - cx, ys - cy)
+    arc = np.abs(r - 0.215 * s) - 0.025 * s
+    span = np.abs(np.arctan2(ys - cy, xs - cx)) - 0.22 * np.pi
+    return _field_image(np.maximum(arc, span * 0.2 * s), size)
+
+
+def _field_image(field, size):
+    mask = Image.fromarray((_soft(field, SS * 1.5) * 255).astype(np.uint8), "L")
+    return _down(_white(mask), (size, size))
+
+
+SHAPES = {
+    "rounded_panel": rounded_panel,
+    "rounded_gradient": rounded_gradient,
+    "rounded_glow": rounded_glow,
+    "rounded_shadow": rounded_shadow,
+    "rounded_smear": rounded_smear,
+    "rounded_drop_shadow": rounded_drop_shadow,
+    "gloss": gloss,
+    "card_plus": card_plus,
+    "play": play,
+    "cog": cog,
+    "cog_shine": cog_shine,
+}
+
 out = Path(sys.argv[1])
-rounded_panel().save(out / "rounded_panel.png")
-rounded_gradient().save(out / "rounded_gradient.png")
-rounded_glow().save(out / "rounded_glow.png")
-rounded_shadow().save(out / "rounded_shadow.png")
-rounded_smear().save(out / "rounded_smear.png")
-rounded_drop_shadow().save(out / "rounded_drop_shadow.png")
-gloss().save(out / "gloss.png")
-card_plus().save(out / "card_plus.png")
-play().save(out / "play.png")
+for name in sys.argv[2:] or SHAPES:
+    SHAPES[name]().save(out / f"{name}.png")

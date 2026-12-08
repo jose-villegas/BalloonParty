@@ -8,7 +8,7 @@ The thrower is the player-controlled launcher at the bottom of the screen. It ai
 |---|---|
 | `ThrowerController` | Plain C# class (`IStartable`, `ITickable`) — aiming, loading, firing and the prediction trace; owns a `ThrowerReload` |
 | `ThrowerReload` | Plain C# class owned by the controller — the reload rules: how far the held ball has slid out and whether a release may fire it (see Rapid fire below) |
-| `ThrowerView` | MonoBehaviour — owns the thrower's transform, rotation, entrance animation, prediction trace display, and pointer input (`IsAiming`, `FireReleased`, `TryGetAimDirection` — the only place that touches `Input`/`Camera`) |
+| `ThrowerView` | MonoBehaviour — owns the thrower's transform, rotation, entrance animation, prediction trace display, and pointer input (`IsAiming`, `FireReleased`, `TryGetAimDirection` — the only place that touches `Input`/`Camera`). A press that begins on a UI control (the settings cog; `Shared/Extensions/InputHelper.IsOnUIControl`, which casts against the UI itself, as the event system hasn't seen a touch on the frame it begins) neither aims nor fires: it is the control's |
 | `ThrowerLifetimeScope` | Child `LifetimeScope` on the Thrower GameObject — registers `ThrowerView` and `ThrowerController` (`.AsSelf()`, so editor tooling can resolve the concrete controller — see `FireAt` below) |
 | `ThrowerSettings` | Holds the `ProjectileView` prefab reference for pool creation (registered in `GameLifetimeScope`) |
 | `SnipeWhirlwindView` | MonoBehaviour on the `SnipeWhirlwind` child of `Thrower.prefab` (so it turns with the aim) — the cue that a ball loaded Snipe-armed (the Sharpshooter card): a white light falling from the sky onto the cannon, then a whirlwind around it. See Sharpshooter whirlwind below |

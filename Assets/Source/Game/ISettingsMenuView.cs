@@ -4,8 +4,8 @@ using UniRx;
 
 namespace BalloonParty.Game
 {
-    /// <summary>The launch screen's settings menu as <see cref="LaunchSettingsController" /> sees it.</summary>
-    internal interface ILaunchSettingsView
+    /// <summary>The settings menu as its controllers see it: the launch screen's, and the game's with the run's actions.</summary>
+    internal interface ISettingsMenuView
     {
         /// <summary>The sound effects slider moved, to a level from 0 to 1.</summary>
         IObservable<float> EffectsChanged { get; }
@@ -15,6 +15,12 @@ namespace BalloonParty.Game
 
         /// <summary>One of the graphics buttons was pressed.</summary>
         IObservable<GraphicsQualityChoice> QualityChosen { get; }
+
+        /// <summary>Restart level was pressed. Only the game's menu has the button.</summary>
+        IObservable<Unit> RestartPressed { get; }
+
+        /// <summary>Quit was pressed. Only the game's menu has the button.</summary>
+        IObservable<Unit> QuitPressed { get; }
 
         /// <summary>Done, or a tap beside the menu.</summary>
         IObservable<Unit> Closed { get; }

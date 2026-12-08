@@ -349,7 +349,7 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<RunController>().AsSelf();
             // IRunSave and IRunResumeRequest come from AppLifetimeScope, so the launch screen shares them.
             builder.RegisterEntryPoint<RunSaveRecorder>().As<IRunResettable>();
-            builder.RegisterEntryPoint<RunResumeController>();
+            builder.RegisterEntryPoint<RunResumeController>().As<ILevelRestart>();
             builder.Register<BoardClearController>(Lifetime.Singleton).As<IRunResettable>();
             builder.RegisterEntryPoint<PlayerHealthController>().AsSelf().As<IRunResettable>().As<IPlayerHealth>()
                 .As<IPlayerHealing>();
@@ -465,6 +465,10 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<LevelTransitionController>();
             builder.RegisterComponentInHierarchy<GameOverScreen>();
             builder.RegisterComponentInHierarchy<TooltipBanner>();
+            builder.RegisterComponentInHierarchy<SettingsButtonView>().As<ISettingsButtonView>();
+            builder.RegisterComponentInHierarchy<SettingsMenuView>().AsSelf().As<ISettingsMenuView>();
+            builder.RegisterComponentInHierarchy<LaunchReturnView>().As<ILaunchReturn>();
+            builder.RegisterEntryPoint<GameSettingsController>();
 
             builder.RegisterBuildCallback(InjectSceneViews);
             return;
@@ -484,6 +488,18 @@ namespace BalloonParty.Game
                 }
 
                 foreach (var specular in UnityEngine.Object.FindObjectsByType<TimeOfDaySpecular>())
+                {
+                    resolver.Inject(specular);
+                }
+
+                // The settings menu is hidden at build, so the search above misses its card's light.
+                var menu = resolver.Resolve<SettingsMenuView>();
+                foreach (var tint in menu.GetComponentsInChildren<TimeOfDayTint>(true))
+                {
+                    resolver.Inject(tint);
+                }
+
+                foreach (var specular in menu.GetComponentsInChildren<TimeOfDaySpecular>(true))
                 {
                     resolver.Inject(specular);
                 }

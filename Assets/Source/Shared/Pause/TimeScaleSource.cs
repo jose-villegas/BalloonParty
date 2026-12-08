@@ -28,6 +28,9 @@ namespace BalloonParty.Shared.Pause
 
         /// <summary>Play coming back after a card reveal held the board: eased up from a standstill once the card
         /// is out (<c>Game/CardReveal/CardRevealBoardHold</c>).</summary>
-        CardReveal
+        CardReveal,
+
+        /// <summary>The settings menu holds the world still (0) while it is open in play.</summary>
+        Menu
     }
 }

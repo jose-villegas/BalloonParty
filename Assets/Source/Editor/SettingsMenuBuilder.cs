@@ -12,16 +12,18 @@ using static BalloonParty.Editor.UiTheme;
 namespace BalloonParty.Editor
 {
     /// <summary>
-    ///     Builds the launch screen's settings menu (<see cref="LaunchSettingsView" />) in the UI theme, from the
+    ///     Builds a settings menu (<see cref="SettingsMenuView" />) in the UI theme, from the
     ///     same pieces as the game-over screen (<see cref="UiTheme" />): the theme's dim over the screen, a card
     ///     with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics
     ///     in a second well (its name over Auto, with Low, Medium and High in a row under it) and Done as the card's
     ///     one green button. A slider is a groove in the well's edge colour filled in the theme's blue, with a small
     ///     green knob made as the buttons are; a graphics button is a pale blue tab, the chosen one green and made as
-    ///     the buttons are. The dim and Done close the menu. It starts hidden.
-    ///     <see cref="LaunchBalloonsBuilder" /> calls it as the launch canvas's last child, over everything.
+    ///     the buttons are. The dim and Done close the menu. With the run's actions, a row over Done holds Restart
+    ///     level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden.
+    ///     <see cref="LaunchBalloonsBuilder" /> calls it for the launch screen, as the launch canvas's last child,
+    ///     and <see cref="GameSettingsBuilder" /> for the game's, with the run's actions.
     /// </summary>
-    internal static class LaunchSettingsMenuBuilder
+    internal static class SettingsMenuBuilder
     {
         private const string RootName = "SettingsMenu";
 
@@ -44,11 +46,16 @@ namespace BalloonParty.Editor
         private const float ChoicePadding = 2f;
         private const float ChoiceTabAlpha = 0.14f;
 
-        internal static LaunchSettingsView Build(Transform canvas, Kit kit)
+        // The run's actions: two to a row, each the game-over screen's secondary button.
+        private const float ActionGap = 6f;
+        private const float ActionLip = 2.5f;
+        private const float ActionTextSize = 10f;
+
+        internal static SettingsMenuView Build(Transform canvas, Kit kit, bool withRunActions)
         {
             var root = Node(RootName, canvas);
             Stretch((RectTransform)root, 0f);
-            var view = root.gameObject.AddComponent<LaunchSettingsView>();
+            var view = root.gameObject.AddComponent<SettingsMenuView>();
             Backdrop(root, view);
 
             var panel = Card(root, kit);
@@ -67,6 +74,11 @@ namespace BalloonParty.Editor
             caption.fontSizeMin = ChoiceTextMinSize;
             caption.fontSizeMax = WellTextSize;
             var chosen = QualityRow(graphics, kit, view);
+            if (withRunActions)
+            {
+                RunActions(panel, kit, view);
+            }
+
             Done(panel, kit, view);
             TintFaces(panel);
 
@@ -88,7 +100,7 @@ namespace BalloonParty.Editor
 
         // The theme's dim over the whole screen. It takes every tap beside the card, so no balloon can be pressed
         // under the menu, and closes it.
-        private static void Backdrop(Transform root, LaunchSettingsView view)
+        private static void Backdrop(Transform root, SettingsMenuView view)
         {
             var dim = Node("Backdrop", root);
             Stretch((RectTransform)dim, 0f);
@@ -158,7 +170,7 @@ namespace BalloonParty.Editor
         // A button for each graphics choice: Auto across the well, the three qualities in a row under it (four in
         // one row leave "Medium" too narrow to read). Returns each one's chosen look, in the choices' order, which
         // the view shows on the chosen one; Auto's is shown to start with.
-        private static GameObject[] QualityRow(Transform well, Kit kit, LaunchSettingsView view)
+        private static GameObject[] QualityRow(Transform well, Kit kit, SettingsMenuView view)
         {
             var rows = Node("QualityButtons", well);
             rows.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -194,7 +206,7 @@ namespace BalloonParty.Editor
         }
 
         // A pale tab with its name in the well's blue; chosen, the green of the buttons over it with its name in white.
-        private static GameObject QualityButton(Transform row, Kit kit, LaunchSettingsView view,
+        private static GameObject QualityButton(Transform row, Kit kit, SettingsMenuView view,
             GraphicsQualityChoice choice)
         {
             var node = Node(choice.ToString(), row);
@@ -241,7 +253,38 @@ namespace BalloonParty.Editor
             return band;
         }
 
-        private static void Done(Transform panel, Kit kit, LaunchSettingsView view)
+        private static void RunActions(Transform panel, Kit kit, SettingsMenuView view)
+        {
+            var row = Node("RunActions", panel);
+            Size(row.gameObject, -1f, MinTouchHeight);
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = ActionGap;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+            Action(row, kit, "RestartLevel", "Restart level", Vermilion, kit.Title, view.RestartLevel);
+            Action(row, kit, "Quit", "Quit", Danger, kit.ButtonRed, view.Quit);
+        }
+
+        private static void Action(Transform row, Kit kit, string name, string text, Palette palette,
+            Material labelMaterial, UnityAction pressed)
+        {
+            var node = Node(name, row);
+            node.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+
+            // The button's own image only takes the taps; the layers draw it.
+            var taps = node.gameObject.AddComponent<Image>();
+            taps.color = Color.clear;
+            var button = node.gameObject.AddComponent<Button>();
+            button.targetGraphic = Layers(node, kit, palette, ButtonCorner, ActionLip);
+            var label = Label(node, "Text", text, kit.TitleFont, labelMaterial, ActionTextSize, Color.white);
+            ChoiceLabel(label);
+            label.fontSizeMax = ActionTextSize;
+            UnityEventTools.AddPersistentListener(button.onClick, pressed);
+        }
+
+        private static void Done(Transform panel, Kit kit, SettingsMenuView view)
         {
             var node = Node("Done", panel);
 

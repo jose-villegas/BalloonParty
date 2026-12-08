@@ -29,7 +29,8 @@ boundary and offered as **Continue** on the next launch (see Resuming an interru
 | `RunSaveRecorder` | Keeps the save at the last level boundary. As a level begins, after `LevelTransitionCompletedMessage` and after a retry's reset, it saves what the level begins with; on `GameOverMessage` it saves the game-over screen; a fresh run clears it. It reads whether a reset was fresh, a retry or a resume at `Score + 5`, before `RetryTracker` clears that, and saves on `RunResetMessage`, once the retry count is updated: the retry just spent is in the save. Once a loss is saved, only a reset saves a level start again, because a loss deferred past a level-up arrives inside the transition's own handlers. A resume's reset saves nothing, so a game-over save stays one until the screen is back |
 | `IRunResumeRequest` / `RunResumeRequest` | The launch screen's Continue, handed to the game scope (the two scopes share no message bus). App scope; the request waits until the game takes it, even if the game scene finishes loading after the tap |
 | `IRunResumeStaging` | The write side of a resume: `PrepareResume(snapshot)`, implemented by `RetryTracker`. Only `RunResumeController` holds it |
-| `RunResumeController` | Takes the request while the launch screen is up: loads the save, stages it, and calls `RunController.ResumeRun`. A run saved on the game-over screen goes back to it on the first `Tick` after navigation reaches `Game` (a frame later rather than inside the navigation change, so the two transitions don't nest). Leaving the launch screen without a resume (Play) is a new run, and clears the save |
+| `RunResumeController` | Takes the request while the launch screen is up: loads the save, stages it, and calls `RunController.ResumeRun`. A run saved on the game-over screen goes back to it on the first `Tick` after navigation reaches `Game` (a frame later rather than inside the navigation change, so the two transitions don't nest). Leaving the launch screen without a resume (Play) is a new run, and clears the save. Back on the launch screen from a run (Quit, in the settings menu), it takes the choice again: Continue resumes as at boot, and Play or Start over starts a new run (`RunController.RestartRun`) as the game shows, in place of the run left behind. As `ILevelRestart` it is the settings menu's Restart level: the save staged as at Continue, then `RunController.RestartRun`; with no level start saved (a new run's first level) a plain new run |
+| `ILevelRestart` | `RestartLevel()`: begins the level being played again as it began — its score, hearts and cards, spending no retry. Implemented by `RunResumeController`, held by `Game/GameSettingsController` |
 
 ## Loss flow
 
@@ -62,6 +63,10 @@ launch → save exists → the big balloon says Continue, the small Start over b
        → saved on the game-over screen? next Tick: RunController.RestoreLoss → GameOver, same offer
 ```
 
+The settings menu's **Restart level** is the same resume in play: the save is the level's start, so
+`RunResumeController.RestartLevel` stages it and `RunController.RestartRun` begins the level again, with no
+retry spent.
+
 The resume **reuses the retry path**. `PrepareResume` sets `RetryLevel` to the saved level, so every reader
 of a retry (level, difficulty, seed, cards, score) sets the level up as its retry would, and
 `IRetryState.Resuming` carries the snapshot for the parts a retry doesn't keep: `RunSeed` takes the saved
@@ -73,7 +78,8 @@ with the same `FailureOffers.Current`.
 
 `ResumeRun` resets everything but the board and stays on `Launch`: nothing has spawned before the first
 `Game` (the first spawn waits for it), so the held spawn lays out the resumed level, and resetting the
-board here would spawn it twice. Its `RunResetMessage` says the board is settled, since nothing waits on a
+board here would spawn it twice. Back on the launch screen from a run (Quit), the board that run left is
+still out, so once the game has shown `ResumeRun` swaps the board too, behind the launch screen. Its `RunResetMessage` says the board is settled, since nothing waits on a
 cinematic. `RestoreLoss` publishes `GameOverMessage` with `Restored` set, without `RecordRun`: the loss was
 recorded, sounded and scored when it happened, so the loss cinematic skips its beat (the screen shows bare,
 and a dismiss restarts at once), the game-over sting stays quiet, and telemetry writes nothing for it.

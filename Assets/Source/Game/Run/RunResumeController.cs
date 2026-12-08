@@ -10,9 +10,12 @@ namespace BalloonParty.Game.Run
     ///     Takes the launch screen's Continue (<see cref="IRunResumeRequest" />) and resumes the saved run while
     ///     the launch screen is still up: stages it as a retry of its level that spends no retry, and resets the
     ///     run. A run saved on the game-over screen goes back to it once the game shows. Leaving the launch screen
-    ///     any other way starts a new run, which drops the save.
+    ///     any other way starts a new run, which drops the save. Back on the launch screen from a run (Quit, in the
+    ///     settings menu), it takes the choice again: Continue resumes the save, and the other way out starts a new
+    ///     run as the game shows, in place of the one left behind. Restart level (<see cref="ILevelRestart" />)
+    ///     resumes the save in play.
     /// </summary>
-    internal sealed class RunResumeController : IStartable, ITickable, IDisposable
+    internal sealed class RunResumeController : IStartable, ITickable, IDisposable, ILevelRestart
     {
         private readonly IRunResumeRequest _request;
         private readonly IRunResumeStaging _staging;
@@ -25,6 +28,7 @@ namespace BalloonParty.Game.Run
         private bool _resumed;
         private bool _leftLaunch;
         private bool _keepSave;
+        private bool _returned;
 
         public RunResumeController(
             IRunResumeRequest request,
@@ -66,6 +70,21 @@ namespace BalloonParty.Game.Run
             _subscriptions.Dispose();
         }
 
+        // The save is the level's start, written as it began, so resuming it begins the level again. The launch
+        // screen's resume, but in play: the reset shows the game itself.
+        public void RestartLevel()
+        {
+            if (!_save.TryLoad(out var snapshot) || snapshot.OnGameOver)
+            {
+                Log.Info("RunSave", "Restart level with no level start saved; starting a new run");
+                _runController.RestartRun();
+                return;
+            }
+
+            _staging.PrepareResume(snapshot);
+            _runController.RestartRun();
+        }
+
         private void OnRequested()
         {
             if (!_request.Consume())
@@ -95,16 +114,46 @@ namespace BalloonParty.Game.Run
 
         private void OnNavigationChanged(NavigationState state)
         {
-            if (state == NavigationState.Launch || _leftLaunch)
+            if (state == NavigationState.Launch)
+            {
+                if (_leftLaunch)
+                {
+                    Rearm();
+                }
+
+                return;
+            }
+
+            if (_leftLaunch)
             {
                 return;
             }
 
             _leftLaunch = true;
-            if (!_resumed && !_keepSave)
+            if (_resumed)
+            {
+                return;
+            }
+
+            if (!_keepSave)
             {
                 _save.Clear();
             }
+
+            // The run left behind is still on the board; a new one takes its place as the game shows.
+            if (_returned)
+            {
+                _runController.RestartRun();
+            }
+        }
+
+        private void Rearm()
+        {
+            _leftLaunch = false;
+            _resumed = false;
+            _keepSave = false;
+            _pendingLoss = null;
+            _returned = true;
         }
     }
 }

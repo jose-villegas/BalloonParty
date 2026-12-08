@@ -89,6 +89,6 @@ logged as a warning (`[GraphicsQuality] Auto stepped down ...`), so it shows in 
 `Game/AppLifetimeScope` registers the settings (`_graphicsQualitySettings`, falling back to the class's
 defaults when unassigned), the store, the device (`DeviceProfile.Current`, read once), the model (as both
 interfaces) and the controller, first, so every scope resolves the
-one quality from the app's root. The launch screen's `Game/LaunchSettingsController` shows and sets it.
+one quality from the app's root. The settings menu (`Game/SettingsMenu`, on the launch screen and in play) shows and sets it.
 `Game/GameScopeRegistration` registers the watcher beside the thermal governor, as it reads the game's
 navigation, pause and cinematic state.
