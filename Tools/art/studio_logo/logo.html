@@ -8,9 +8,9 @@
   body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
   #frame { position: relative; width: min(96vw, 170vh); }
   svg { width: 100%; height: auto; display: block; }
-  /* Over the window (505,236 660x430 of the 1672x941 frame), brightening what is under it. */
-  #light { position: absolute; left: 30.2033%; top: 25.0797%; width: 39.4737%; height: 45.6961%;
-           mix-blend-mode: screen; pointer-events: none; }
+  /* Over the whole frame, brightening what is under it. */
+  #light { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+           pointer-events: none; }
   button { font: 600 15px system-ui, sans-serif; padding: 8px 22px; border-radius: 999px; border: 2px solid #6b2a16;
            background: #fbe6c4; color: #6b2a16; cursor: pointer; }
 </style>
@@ -123,6 +123,15 @@ const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 function mix(a, b, u) {
   const [p, q] = [hexRgb(a), hexRgb(b)];
   return `rgb(${p.map((v, i) => Math.round(lerp(v, q[i], u))).join(",")})`;
+}
+// The two keys either side of how high the sun is, and how far it has come from the first to the second.
+function keysAt(keys, day) {
+  const k = keys.findIndex(key => key.at <= day);
+  if (k <= 0) {
+    const end = k === 0 ? keys[0] : keys[keys.length - 1];
+    return [end, end, 0];
+  }
+  return [keys[k - 1], keys[k], (keys[k - 1].at - day) / (keys[k - 1].at - keys[k].at)];
 }
 const sparkle = kind => mix(SPARKLE[kind][1], SPARKLE[kind][0], SUN.day);
 
@@ -330,6 +339,23 @@ BANDS.forEach((b, i) => {
   b.el = svgEl("image", { href: href("window_scene"), x: sceneP.x, y: sceneP.y, width: sceneP.w, height: sceneP.h,
     preserveAspectRatio: "none" }, g);
 });
+// The sea takes the sky's colour as the sun sets, as water does: deep blue under a high sun, gold near the horizon in
+// the golden hour, the sunset's orange there at the end; nearer the shore it keeps more of its own turquoise. It is
+// laid over the painted sea in colour alone. Each key: how high the sun is (1 high, 0 set), and at the horizon, the
+// middle and the shore, [colour, strength].
+const SEA_TINT = {
+  keys: [
+    { at: 1, stops: [["#2c6fb8", 0.6], ["#2a85c2", 0.45], ["#36a2c6", 0.2]] },
+    { at: 0.65, stops: [["#5a8fc2", 0.55], ["#3a92c2", 0.35], ["#40a8c4", 0.15]] },
+    { at: 0.35, stops: [["#e8b46e", 0.5], ["#86a9bb", 0.3], ["#4aa8bf", 0.1]] },
+    { at: 0, stops: [["#f2a45a", 0.4], ["#d9a374", 0.18], ["#4aa8bf", 0]] },
+  ],
+};
+const seaGrad = svgEl("linearGradient", { id: "seaTint", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: 452.3,
+  y2: SEA.shore + 4 }, defs);
+const seaStops = [0, 0.45, 1].map(o => svgEl("stop", { offset: o }, seaGrad));
+svgEl("rect", { x: sceneP.x, y: 452.3, width: sceneP.w, height: SEA.shore + 4 - 452.3, fill: "url(#seaTint)",
+  style: "mix-blend-mode: color" }, water);
 // How far the water at y sways at time t: the bands' sway, eased from the horizon to the shore.
 const seaDepth = y => clamp01((y - SEA.horizon) / (SEA.shore - SEA.horizon));
 const swayAt = (y, t) => lerp(2.5, 10, seaDepth(y)) * Math.sin(2 * Math.PI * t / SEA.sway);
@@ -441,14 +467,17 @@ function renderSunPath(t) {
   }
 }
 
-// The light: the sun, its path and the glints are drawn again on a canvas over the window (screen-blended, so it
-// only brightens), with everything standing in front of the view (the palms, the characters, the shopkeeper and his
+// The light: the sun, its path and the glints are drawn again on a canvas over the logo, with everything standing in front of the view (the palms, the characters, the shopkeeper and his
 // tag, the storefront, the macaw) cut out of it in black, as each stands this frame. Halved and halved again (a mip
 // chain) and laid back up, it glows round the glints and the sun; smeared out from the sun, it makes shafts in the air
-// that the light passes between the shapes in front and they break.
-const LIGHT = { x: 505, y: 236, w: 660, h: 430, scale: 1,
+// that the light passes between the shapes in front and they break. It covers the whole frame, so the shafts run on out
+// of the window, over the storefront and past it; and it is laid on as a haze of its own colour, so it shows over the
+// pale wood and page as well as the dark window.
+const LIGHT = { x: 0, y: 0, w: 1672, h: 941, scale: 1,
   bloom: [0.6, 0.55, 0.45, 0.35],             // each smaller copy's share of the glow
-  passes: 6, reach: 1.024, shafts: 2 };        // the shafts: 2^passes samples, each reach times further out
+  // The shafts: each point gathers this many samples on its way to the sun, the last this many times nearer it; their
+  // strength, and the power their brightness is raised to, which lifts their faint far ends past the storefront.
+  shaftSamples: 48, shaftReach: 4.4, shafts: 0.8, lift: 0.65 };        // the shafts: 2^passes samples, each reach times further out
 const svgRoot = document.getElementById("stage");
 const lightOut = document.getElementById("light");
 function canvas(w, h) {
@@ -457,11 +486,18 @@ function canvas(w, h) {
   c.height = Math.max(1, Math.round(h));
   return c;
 }
-lightOut.width = Math.round(LIGHT.w * LIGHT.scale);
-lightOut.height = Math.round(LIGHT.h * LIGHT.scale);
-const lightSrc = canvas(lightOut.width, lightOut.height);
-const mips = [1, 2, 3, 4].map(i => canvas(lightOut.width / 2 ** i, lightOut.height / 2 ** i));
-const shaftBuf = [0, 1].map(() => canvas(lightOut.width / 2, lightOut.height / 2));
+// The light is drawn at full size, and laid on at half: by then it is all glow and shafts.
+const lightSrc = canvas(LIGHT.w * LIGHT.scale, LIGHT.h * LIGHT.scale);
+lightOut.width = Math.round(lightSrc.width / 2);
+lightOut.height = Math.round(lightSrc.height / 2);
+const mips = [1, 2, 3, 4].map(i => canvas(lightSrc.width / 2 ** i, lightSrc.height / 2 ** i));
+// The shafts are worked out in floating point at a quarter size: a canvas holds 256 levels, and the faint ends, lifted,
+// would show those steps as rings.
+const shaftSrc = canvas(lightSrc.width / 4, lightSrc.height / 4);
+const shaftSrcCtx = shaftSrc.getContext("2d", { willReadFrequently: true });
+const shafts = new Float32Array(shaftSrc.width * shaftSrc.height * 3);
+const shaftSteps = Array.from({ length: LIGHT.shaftSamples },
+  (_, i) => Math.pow(LIGHT.shaftReach, -i / (LIGHT.shaftSamples - 1)));
 // The shapes in front, each as a black silhouette made once from its own art.
 const sceneImg = sceneP.el.querySelector("image");
 // The view itself, the sea drawn over it and the sun are the light, not in front of it.
@@ -514,7 +550,8 @@ function drawLight(ctx, k, withGlints) {
   ctx.save();
   ctx.setTransform(toCanvas);
   ctx.beginPath();
-  ctx.rect(+clip.getAttribute("x"), LIGHT.y, +clip.getAttribute("width"), LIGHT.h);
+  // The light itself is only what shows through the window.
+  ctx.rect(+clip.getAttribute("x"), +clip.getAttribute("y"), +clip.getAttribute("width"), +clip.getAttribute("height"));
   ctx.clip();
   ctx.setTransform(toCanvas.multiply(frameOf(water)));
   ctx.globalAlpha = opacityOf(water);
@@ -588,24 +625,34 @@ function renderLight() {
     c.drawImage(prev, 0, 0, m.width, m.height);
     prev = m;
   }
-  // The shafts: the sun alone, smeared out from it. Each pass averages the buffer with itself scaled up about the
-  // sun, twice as far as the pass before, so six passes gather 64 samples along the way to the sun.
-  let [a, b] = shaftBuf;
-  const k = LIGHT.scale / 2;
-  drawLight(a.getContext("2d"), k, false);
+  // The shafts: the sun alone, smeared out from it; each point is the average of the light on its way to the sun.
+  const k = LIGHT.scale / 4;
+  drawLight(shaftSrcCtx, k, false);
+  const sw = shaftSrc.width, sh = shaftSrc.height;
+  const light = shaftSrcCtx.getImageData(0, 0, sw, sh).data;
   const sx = (SUN.x - LIGHT.x) * k, sy = (SUN.y - LIGHT.y) * k;
-  for (let i = 0; i < LIGHT.passes; i++) {
-    const f = Math.pow(LIGHT.reach, 2 ** i);
-    const c = b.getContext("2d");
-    c.globalAlpha = 1;
-    c.drawImage(a, 0, 0);
-    c.globalAlpha = 0.5;
-    c.setTransform(f, 0, 0, f, sx - sx * f, sy - sy * f);
-    c.drawImage(a, 0, 0);
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    [a, b] = [b, a];
+  for (let y = 0; y < sh; y++) {
+    for (let x = 0; x < sw; x++) {
+      let r = 0, g = 0, bl = 0;
+      for (const c of shaftSteps) {
+        const X = Math.round(sx + (x - sx) * c), Y = Math.round(sy + (y - sy) * c);
+        if (X >= 0 && X < sw && Y >= 0 && Y < sh) {
+          const i = (Y * sw + X) * 4;
+          r += light[i];
+          g += light[i + 1];
+          bl += light[i + 2];
+        }
+      }
+      const o = (y * sw + x) * 3, n = 255 * shaftSteps.length;
+      shafts[o] = r / n;
+      shafts[o + 1] = g / n;
+      shafts[o + 2] = bl / n;
+    }
   }
-  const out = lightOut.getContext("2d");
+  // The glow, in the canvas; then each pixel of it with the shafts added, as a haze of its own colour: its brightest
+  // channel is how much it covers. Over the dark window that adds up as light does; over the pale wood and page,
+  // which light can hardly brighten, it still shows, warm.
+  const out = lightOut.getContext("2d", { willReadFrequently: true });
   out.globalCompositeOperation = "source-over";
   out.globalAlpha = 1;
   out.fillStyle = "black";
@@ -615,8 +662,31 @@ function renderLight() {
     out.globalAlpha = LIGHT.bloom[i];
     out.drawImage(m, 0, 0, lightOut.width, lightOut.height);
   });
-  out.globalAlpha = LIGHT.shafts;
-  out.drawImage(a, 0, 0, lightOut.width, lightOut.height);
+  const image = out.getImageData(0, 0, lightOut.width, lightOut.height);
+  const px = image.data;
+  const ow = lightOut.width, toShaft = sw / ow;
+  for (let y = 0, i = 0; y < lightOut.height; y++) {
+    // The shafts at this pixel, read between their four nearest samples.
+    const fy = Math.min(sh - 1.001, Math.max(0, (y + 0.5) * toShaft - 0.5)), y0 = Math.floor(fy), ty = fy - y0;
+    for (let x = 0; x < ow; x++, i += 4) {
+      const fx = Math.min(sw - 1.001, Math.max(0, (x + 0.5) * toShaft - 0.5)), x0 = Math.floor(fx), tx = fx - x0;
+      const a = (y0 * sw + x0) * 3, b2 = a + sw * 3;
+      const rgb = [0, 1, 2].map(c => lerp(lerp(shafts[a + c], shafts[a + 3 + c], tx),
+        lerp(shafts[b2 + c], shafts[b2 + 3 + c], tx), ty));
+      const s = Math.max(rgb[0], rgb[1], rgb[2]);
+      const gain = s > 0 ? LIGHT.shafts * Math.pow(s, LIGHT.lift) / s : 0;
+      const r = px[i] / 255 + rgb[0] * gain, g = px[i + 1] / 255 + rgb[1] * gain, bl = px[i + 2] / 255 + rgb[2] * gain;
+      const m = Math.min(1, Math.max(r, g, bl));
+      if (m > 0) {
+        px[i] = 255 * Math.min(1, r / m);
+        px[i + 1] = 255 * Math.min(1, g / m);
+        px[i + 2] = 255 * Math.min(1, bl / m);
+      }
+      // Dithered, so the haze's faintest steps blend rather than band.
+      px[i + 3] = 255 * m + Math.random() - 0.5;
+    }
+  }
+  out.putImageData(image, 0, 0);
 }
 
 function render(t) {
@@ -697,13 +767,16 @@ function render(t) {
     setT(sunP, { ty: -sunDrop });
     SUN.y = SUN.restY - sunDrop;
     SUN.day = sunDrop / SUN_HIGH;
-    // Between the two keys either side of the sun's height; below the last, the painted sunset shows through.
-    const keys = SKY.keys, last = keys[keys.length - 1];
-    const k = Math.max(1, keys.findIndex(key => key.at <= SUN.day));
-    const [hi, lo] = SUN.day <= last.at ? [last, last] : [keys[k - 1], keys[k]];
-    const between = hi === lo ? 0 : (hi.at - SUN.day) / (hi.at - lo.at);
+    // The sky and the sea between the keys either side of the sun's height; below the sky's last key, the painted
+    // sunset shows through.
+    const [hi, lo, between] = keysAt(SKY.keys, SUN.day);
     skyStops.forEach((s, i) => s.setAttribute("stop-color", mix(hi.colours[i], lo.colours[i], between)));
-    skyTint.setAttribute("opacity", Math.min(1, SUN.day / last.at));
+    skyTint.setAttribute("opacity", Math.min(1, SUN.day / SKY.keys[SKY.keys.length - 1].at));
+    const [seaHi, seaLo, seaBetween] = keysAt(SEA_TINT.keys, SUN.day);
+    seaStops.forEach((s, i) => {
+      s.setAttribute("stop-color", mix(seaHi.stops[i][0], seaLo.stops[i][0], seaBetween));
+      s.setAttribute("stop-opacity", lerp(seaHi.stops[i][1], seaLo.stops[i][1], seaBetween));
+    });
     const c = seg(t, T.chars, T.chars + 550);
     setT(charsP, { ty: lerp(40, 0, spring(c, 1.8, 6)), sx: spring(c, 1.8, 6), sy: spring(c, 1.8, 6), op: c > 0 ? 1 : 0 });
   }

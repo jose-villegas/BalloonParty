@@ -74,12 +74,16 @@ and widen towards the viewer.
 The sun sets over the intro, from high in the sky to where it was painted, and the colours follow it: the sky
 is tinted in colour alone (keeping the paint's light and streaks) as a sky over the sea goes through an afternoon:
 deep blue paling to haze at the horizon, softer with cream low down, blue-grey over peach and gold, then the
-painted sunset; and the water's sparkle goes from white to warm. `SKY` and `SPARKLE`
-in `logo.html` hold those colours.
+painted sunset. The sea takes the sky's colour the same way (deep blue under the high sun, gold and then the
+sunset's orange near the horizon, its own turquoise nearer the shore), and its sparkle goes from white to warm.
+`SKY`, `SEA_TINT` and `SPARKLE` in `logo.html` hold those colours.
 
-The light is drawn again on a canvas over the window, screen-blended so it only brightens: the sun, its path,
-the glints and the speckles, with every shape standing in front of the view (palms, characters, shopkeeper and
-tag, storefront, macaw) cut out of it in black as it stands that frame. Halved four times and laid back up (a
-mip chain), it glows round the glints and the sun; the sun alone, smeared out from itself over 64 samples, makes
-shafts in the air that pass between those shapes and are broken by them. It renders at the frame's full
-resolution, since the logo is baked to frames rather than run live; `LIGHT` in `logo.html` holds its settings.
+The light is drawn again on a canvas over the whole frame: the sun, its path, the glints and the speckles, as they
+show through the window, with every shape standing in front of the view (palms, characters, shopkeeper and tag,
+storefront, macaw) cut out of it in black as it stands that frame. Halved four times and laid back up (a mip
+chain), it glows round the glints and the sun; the sun alone, each point averaging the light on its way to the sun,
+makes shafts in the air that pass between those shapes, are broken by them, and run on past the storefront. The
+shafts are worked out in floating point, their faint ends lifted, and the light is laid on as a haze of its own
+colour (its brightest channel is how much it covers), so it shows over the pale wood and page as well as the dark
+window. It is slow (a fifth of a second a frame) because the logo is baked to frames rather than run live;
+`LIGHT` in `logo.html` holds its settings.
