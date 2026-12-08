@@ -1,5 +1,7 @@
 var NAVTREEINDEX139 =
 {
+"namespaceBalloonParty_1_1Configuration_1_1Editor.html":[5,0,0,3,4],
+"namespaceBalloonParty_1_1Configuration_1_1Effects.html":[5,0,0,3,5],
 "namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0e":[5,0,0,3,5,45],
 "namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0ea0e30236f031ba5b65ca19c59d8bd912c":[5,0,0,3,5,45,14],
 "namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0ea1f4a87dac642b8064a663eb742408cb2":[5,0,0,3,5,45,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX139 =
 "namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba8500b63132a4f08ad0e93aa4802c3b13":[5,0,0,9,8,3],
 "namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba94e8a499539d1a472f3b5dbbb85508c0":[5,0,0,9,8,1],
 "namespaceBalloonParty_1_1Projectile.html":[5,0,0,10],
-"namespaceBalloonParty_1_1Projectile_1_1Buffs.html":[5,0,0,10,0],
-"namespaceBalloonParty_1_1Projectile_1_1Controller.html":[5,0,0,10,1],
-"namespaceBalloonParty_1_1Projectile_1_1Controller.html#a269c35de6ac7d821e1a397646dd92704":[5,0,0,10,1,18]
+"namespaceBalloonParty_1_1Projectile_1_1Buffs.html":[5,0,0,10,0]
 };

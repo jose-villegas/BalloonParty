@@ -1,5 +1,7 @@
 var NAVTREEINDEX143 =
 {
+"plan_reward_balloons.html#autotoc_md932":[3,24,0,1],
+"plan_reward_balloons.html#autotoc_md933":[3,24,0,2],
 "plan_reward_balloons.html#autotoc_md934":[3,24,0,3],
 "plan_reward_balloons.html#autotoc_md935":[3,24,0,4],
 "plan_reward_balloons.html#autotoc_md936":[3,24,0,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX143 =
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a673c497a9d0ad4d0dd3a6ef6ed54123c":[6,0,0,1,0,0,2,2],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a69c97c895eb089266361909eb8968f8f":[5,0,0,1,0,0,2,0],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a69c97c895eb089266361909eb8968f8f":[6,0,0,1,0,0,2,0],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a7d54835332cc24b7d05716184236eeab":[5,0,0,1,0,0,2,4],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a7d54835332cc24b7d05716184236eeab":[6,0,0,1,0,0,2,4],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#afaa63e65565cd990807561813a5ed88e":[5,0,0,1,0,0,2,1]
+"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a7d54835332cc24b7d05716184236eeab":[5,0,0,1,0,0,2,4]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX141 =
 {
+"pages.html":[],
+"plan_audio.html":[3,15],
 "plan_audio.html#autotoc_md329":[3,15,0],
 "plan_audio.html#autotoc_md331":[3,15,0,0],
 "plan_audio.html#autotoc_md333":[3,15,0,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX141 =
 "plan_gameplay_telemetry.html#autotoc_md646":[3,13,0,5,0],
 "plan_gameplay_telemetry.html#autotoc_md647":[3,13,0,5,0,0],
 "plan_gameplay_telemetry.html#autotoc_md648":[3,13,0,5,0,1],
-"plan_gameplay_telemetry.html#autotoc_md649":[3,13,0,5,1],
-"plan_gameplay_telemetry.html#autotoc_md651":[3,13,0,6],
-"plan_grid_actor_expansion.html":[3,3]
+"plan_gameplay_telemetry.html#autotoc_md649":[3,13,0,5,1]
 };

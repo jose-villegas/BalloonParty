@@ -1,5 +1,7 @@
 var NAVTREEINDEX137 =
 {
+"interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html#a7e4016602dc7738982b1bf87bc1e36c4":[5,0,0,12,44,2],
+"interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html#a7e4016602dc7738982b1bf87bc1e36c4":[6,0,0,12,44,2],
 "interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html#aad7016329cf854302e1b6e79a3460a65":[5,0,0,12,44,7],
 "interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html#aad7016329cf854302e1b6e79a3460a65":[6,0,0,12,44,7],
 "interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html#acd73ddcc2474f9fd01cdf07922cc3187":[5,0,0,12,44,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX137 =
 "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html":[5,0,0,13,0,13],
 "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html":[6,0,0,13,0,13],
 "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html#aee11f13b38895310b59ed09122d25f49":[5,0,0,13,0,13,0],
-"interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html#aee11f13b38895310b59ed09122d25f49":[6,0,0,13,0,13,0],
-"interfaceBalloonParty_1_1Slots_1_1Actor_1_1ITransitionOutgoingContent.html":[5,0,0,13,0,14],
-"interfaceBalloonParty_1_1Slots_1_1Actor_1_1ITransitionOutgoingContent.html":[6,0,0,13,0,14]
+"interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html#aee11f13b38895310b59ed09122d25f49":[6,0,0,13,0,13,0]
 };

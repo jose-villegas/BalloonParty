@@ -1,5 +1,7 @@
 var NAVTREEINDEX145 =
 {
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#addd3a3d6705a45e8b431e9ca6bdc861a":[6,0,0,1,3,11,6],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#af78a10d22eab21e967c6fcb7a17b9408":[5,0,0,1,3,11,10],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#af78a10d22eab21e967c6fcb7a17b9408":[6,0,0,1,3,11,10],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#aff14631bc786c52ac92e00d9d78ba8d7":[5,0,0,1,3,11,2],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#aff14631bc786c52ac92e00d9d78ba8d7":[6,0,0,1,3,11,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX145 =
 "structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#aa64676ef0096c18c1ab6ad700c83daf3":[6,0,0,3,5,26,7],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#acc25e66a7999e5e7a61dc2a7ea8dd294":[5,0,0,3,5,26,2],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#acc25e66a7999e5e7a61dc2a7ea8dd294":[6,0,0,3,5,26,2],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#afebfdb09faaf58bb3f48aed55a7bedd0":[5,0,0,3,5,26,0],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#afebfdb09faaf58bb3f48aed55a7bedd0":[6,0,0,3,5,26,0],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGrade.html":[5,0,0,3,5,29]
+"structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#afebfdb09faaf58bb3f48aed55a7bedd0":[5,0,0,3,5,26,0]
 };

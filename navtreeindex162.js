@@ -1,5 +1,7 @@
 var NAVTREEINDEX162 =
 {
+"structBalloonParty_1_1Solver_1_1ShotPopCause.html#a8cc675e5004e204e23bbdf69e926abb8":[6,0,0,14,20,2],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html":[5,0,0,14,22],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html":[6,0,0,14,22],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a02814ad7c50320ffdb7e0eb89cdfecb7":[5,0,0,14,22,2],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a02814ad7c50320ffdb7e0eb89cdfecb7":[6,0,0,14,22,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX162 =
 "style_guide.html#autotoc_md1084":[1,0,2,2],
 "style_guide.html#autotoc_md1085":[1,0,2,3],
 "style_guide.html#autotoc_md1087":[1,0,3],
-"style_guide.html#autotoc_md1089":[1,0,4],
-"style_guide.html#autotoc_md1090":[1,0,4,0],
-"style_guide.html#autotoc_md1092":[1,0,5]
+"style_guide.html#autotoc_md1089":[1,0,4]
 };

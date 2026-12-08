@@ -1,5 +1,7 @@
 var NAVTREEINDEX142 =
 {
+"plan_gameplay_telemetry.html#autotoc_md651":[3,13,0,6],
+"plan_grid_actor_expansion.html":[3,3],
 "plan_grid_actor_expansion.html#autotoc_md652":[3,3,0],
 "plan_grid_actor_expansion.html#autotoc_md654":[3,3,0,0],
 "plan_grid_actor_expansion.html#autotoc_md656":[3,3,0,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX142 =
 "plan_performance_recovery.html#autotoc_md928":[3,14,0,12],
 "plan_reward_balloons.html":[3,24],
 "plan_reward_balloons.html#autotoc_md929":[3,24,0],
-"plan_reward_balloons.html#autotoc_md931":[3,24,0,0],
-"plan_reward_balloons.html#autotoc_md932":[3,24,0,1],
-"plan_reward_balloons.html#autotoc_md933":[3,24,0,2]
+"plan_reward_balloons.html#autotoc_md931":[3,24,0,0]
 };

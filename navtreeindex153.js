@@ -1,5 +1,7 @@
 var NAVTREEINDEX153 =
 {
+"structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html#abecca63fd5a98c4599c5305dd3491b38":[6,0,0,10,1,2,0,0],
+"structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html#acbbbd73d30b8d11f8c63204105d04ad4":[5,0,0,10,1,2,0,1],
 "structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html#acbbbd73d30b8d11f8c63204105d04ad4":[6,0,0,10,1,2,0,1],
 "structBalloonParty_1_1Projectile_1_1Controller_1_1CapCut.html":[5,0,0,10,1,3],
 "structBalloonParty_1_1Projectile_1_1Controller_1_1CapCut.html":[6,0,0,10,1,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX153 =
 "structBalloonParty_1_1Shared_1_1Animation_1_1OscillationChannel.html#ad8e68b8d06bf203df9923640b199ca61":[6,0,0,12,0,0,3],
 "structBalloonParty_1_1Shared_1_1BumperCircle.html":[5,0,0,12,15],
 "structBalloonParty_1_1Shared_1_1BumperCircle.html":[6,0,0,12,15],
-"structBalloonParty_1_1Shared_1_1BumperCircle.html#a3946349b4b1e9a4a89781246965350e6":[5,0,0,12,15,4],
-"structBalloonParty_1_1Shared_1_1BumperCircle.html#a3946349b4b1e9a4a89781246965350e6":[6,0,0,12,15,4],
-"structBalloonParty_1_1Shared_1_1BumperCircle.html#a3f3de46248e12bc50353a8cda483bac6":[5,0,0,12,15,5]
+"structBalloonParty_1_1Shared_1_1BumperCircle.html#a3946349b4b1e9a4a89781246965350e6":[5,0,0,12,15,4]
 };

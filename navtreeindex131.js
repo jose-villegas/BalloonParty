@@ -1,5 +1,7 @@
 var NAVTREEINDEX131 =
 {
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html":[5,0,0,3,5,17],
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html":[6,0,0,3,5,17],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html#a0728dbb3707db31217e1eec5e1c3f36f":[5,0,0,3,5,17,11],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html#a0728dbb3707db31217e1eec5e1c3f36f":[6,0,0,3,5,17,11],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html#a1ae306963ab4e100a676fe5d40776e00":[5,0,0,3,5,17,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX131 =
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#ae240b64c8d473651c3ab5d7c96052d46":[5,0,0,3,20,1],
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#ae240b64c8d473651c3ab5d7c96052d46":[6,0,0,3,20,1],
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#af00533a29ebbb3ee67f102f0bc1cebcc":[5,0,0,3,20,4],
-"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#af00533a29ebbb3ee67f102f0bc1cebcc":[6,0,0,3,20,4],
-"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html":[5,0,0,3,21],
-"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html":[6,0,0,3,21]
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#af00533a29ebbb3ee67f102f0bc1cebcc":[6,0,0,3,20,4]
 };

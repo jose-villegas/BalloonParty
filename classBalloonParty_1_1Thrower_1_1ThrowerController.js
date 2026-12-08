@@ -19,6 +19,7 @@ var classBalloonParty_1_1Thrower_1_1ThrowerController =
     [ "LoadProjectile", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a80e4e916592f6307227d4f7de7804297", null ],
     [ "OnRunReset", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#afc22cc36dbd82218c29dc3ca91eca9e0", null ],
     [ "PlayEntrance", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a30735ba0f34d91dba7302e7526567f75", null ],
+    [ "PoolShotsInFlight", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a715e9497450e2722acde32f24f184ea8", null ],
     [ "ReleaseHeldDead", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8b55d1e0f65b4ae52f9066ca3147e36f", null ],
     [ "Reload", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a02930293b10d19627f15ddb4abbc0f61", null ],
     [ "ResolveLatchedDirection", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#aadf06e2db35f396fc78810ecfec3bf0b", null ],

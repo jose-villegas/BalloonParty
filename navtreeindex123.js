@@ -1,5 +1,7 @@
 var NAVTREEINDEX123 =
 {
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a324c244af08cf6f907bef0ad3f03e2df":[6,0,0,16,8,4,19],
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a3af6d4dc935985bc889240a219f30a3f":[5,0,0,16,8,4,2],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a3af6d4dc935985bc889240a219f30a3f":[6,0,0,16,8,4,2],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a3dd28ea74c3c1640f14d5ba71894c559":[5,0,0,16,8,4,4],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a3dd28ea74c3c1640f14d5ba71894c559":[6,0,0,16,8,4,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX123 =
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#a728a8c832876d1645b9e6be09e3f11e1":[6,0,0,16,10,2,0],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#a8c4c3853e734e6d9f7f736722d851c5f":[5,0,0,16,10,2,4],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#a8c4c3853e734e6d9f7f736722d851c5f":[6,0,0,16,10,2,4],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#adbdaee26f025a9bb8f22e2401e995412":[5,0,0,16,10,2,3],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#adbdaee26f025a9bb8f22e2401e995412":[6,0,0,16,10,2,3],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelRegistration.html":[5,0,0,16,10,3]
+"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html#adbdaee26f025a9bb8f22e2401e995412":[5,0,0,16,10,2,3]
 };
