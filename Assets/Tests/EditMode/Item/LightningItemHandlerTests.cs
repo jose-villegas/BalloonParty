@@ -75,7 +75,7 @@ namespace BalloonParty.Tests.Item
             // per-jump light path exercises without a full render setup.
             var lightField = new SceneLightFieldService(
                 Substitute.For<IGameDisplayConfiguration>(), palette,
-                Substitute.For<ISceneLightFieldSettings>());
+                Substitute.For<ISceneLightFieldSettings>(), null);
 
             _handler = new LightningItemHandler(
                 itemConfig,
@@ -215,7 +215,7 @@ namespace BalloonParty.Tests.Item
             var lightField = new SceneLightFieldService(
                 Substitute.For<IGameDisplayConfiguration>(),
                 Substitute.For<IGamePalette>(),
-                Substitute.For<ISceneLightFieldSettings>());
+                Substitute.For<ISceneLightFieldSettings>(), null);
             var handler = new LightningItemHandler(
                 itemConfig, dispatcher, Substitute.For<IGamePalette>(), _grid, new PoolManager(), lightField);
 

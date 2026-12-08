@@ -50,3 +50,7 @@ the gameplay session (where the heat builds).
 Note: `FrameRateSettings` itself is a boot-only component in the Launcher scene (that scene is
 unloaded on the transition to Game), so the seam is a `static` method — the governor never needs
 a live `FrameRateSettings` instance.
+
+The graphics quality (`Shared/Quality/`) sets a ceiling on the same seam (`FrameRateSettings.Cap`;
+Medium and Low ship at 60): whatever the boot vote or a rung asks for, the lower of it and the
+ceiling holds. The governor's steps above the ceiling change nothing.

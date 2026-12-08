@@ -1,5 +1,6 @@
 using BalloonParty.Game;
 using BalloonParty.Shared.GameState;
+using BalloonParty.Shared.Quality;
 using BalloonParty.UI;
 using BalloonParty.UI.ClothRibbon;
 using BalloonParty.UI.GameOver;
@@ -254,6 +255,48 @@ namespace BalloonParty.Tests.Game
             }
 
             Assert.That(closes, Is.EqualTo(2), "Done and a tap beside the panel close it");
+        }
+
+        // Each graphics button presses ChooseQuality with its own choice as the number the view casts back, and the
+        // view's list of chosen looks runs in the choices' order: a reordered enum would otherwise light the wrong one.
+        [Test]
+        public void TheGraphicsButtons_EachPressTheirOwnChoice_AndTheirChosenLooksRunInTheChoicesOrder()
+        {
+            var choices = (GraphicsQualityChoice[])System.Enum.GetValues(typeof(GraphicsQualityChoice));
+            var chosen = new SerializedObject(_menu).FindProperty("_qualityChosen");
+            Assert.That(chosen.arraySize, Is.EqualTo(choices.Length), "a chosen look for each choice");
+            Assert.That(Reference<Object>(_menu, "_qualityCaption"), Is.Not.Null, "the caption");
+
+            foreach (var choice in choices)
+            {
+                var button = FindButton(_menu.transform, choice.ToString());
+                Assert.That(button, Is.Not.Null, $"a button for {choice}");
+                var calls = new SerializedObject(button).FindProperty("m_OnClick.m_PersistentCalls.m_Calls");
+                Assert.That(calls.arraySize, Is.EqualTo(1), $"{choice} presses one thing");
+                var call = calls.GetArrayElementAtIndex(0);
+                Assert.That(call.FindPropertyRelative("m_Target").objectReferenceValue, Is.SameAs(_menu));
+                Assert.That(call.FindPropertyRelative("m_MethodName").stringValue,
+                    Is.EqualTo(nameof(LaunchSettingsView.ChooseQuality)));
+                Assert.That(call.FindPropertyRelative("m_Arguments.m_IntArgument").intValue, Is.EqualTo((int)choice),
+                    $"{choice}'s number");
+
+                var look = chosen.GetArrayElementAtIndex((int)choice).objectReferenceValue as GameObject;
+                Assert.That(look, Is.Not.Null, $"{choice}'s chosen look");
+                Assert.That(look.transform.parent, Is.SameAs(button.transform), $"{choice}'s look is on its own button");
+            }
+        }
+
+        private static Button FindButton(Transform root, string name)
+        {
+            foreach (var button in root.GetComponentsInChildren<Button>(true))
+            {
+                if (button.name == name)
+                {
+                    return button;
+                }
+            }
+
+            return null;
         }
 
         // The menu is made of the game-over screen's pieces: the same card, its title on the same plaque in the same

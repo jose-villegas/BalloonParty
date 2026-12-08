@@ -2,15 +2,18 @@ using System;
 using System.Collections.Generic;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
+using BalloonParty.Configuration;
 using BalloonParty.Game;
+using BalloonParty.Shared.Quality;
 using NUnit.Framework;
 using UniRx;
 
 namespace BalloonParty.Tests.Game
 {
     /// <summary>
-    ///     The launch screen's settings menu: the Settings balloon opens it, its sliders set the volumes, and closing
-    ///     it keeps them. The balloon's banner passes its tap on to the balloon, so a press here is the banner's too
+    ///     The launch screen's settings menu: the Settings balloon opens it, its sliders set the volumes and its
+    ///     buttons the graphics quality, and closing it keeps them. The balloon's banner passes its tap on to the
+    ///     balloon, so a press here is the banner's too
     ///     (the scene's wiring is in <see cref="LaunchBalloonsTests" />).
     /// </summary>
     [TestFixture]
@@ -21,6 +24,7 @@ namespace BalloonParty.Tests.Game
         private FakeAscent _ascent;
         private FakeStore _store;
         private AudioVolumes _volumes;
+        private FakeQuality _quality;
         private LaunchSettingsController _controller;
 
         [SetUp]
@@ -33,7 +37,8 @@ namespace BalloonParty.Tests.Game
             _store.Levels[AudioVolume.Effects] = 0.4f;
             _store.Levels[AudioVolume.Music] = 0.7f;
             _volumes = new AudioVolumes(_store);
-            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes);
+            _quality = new FakeQuality();
+            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _quality);
             _controller.Start();
         }
 
@@ -108,6 +113,40 @@ namespace BalloonParty.Tests.Game
             Assert.That(_menu.ShownEffects, Is.EqualTo(0.25f).Within(0.0001f));
         }
 
+        [Test]
+        public void Opening_MarksTheGraphicsChoice_AndNamesAutosPick()
+        {
+            _quality.Choice = GraphicsQualityChoice.High;
+
+            _choice.Settings.OnNext(Unit.Default);
+
+            Assert.That(_menu.ShownQuality, Is.EqualTo(GraphicsQualityChoice.High));
+            Assert.That(_menu.ShownDetected, Is.EqualTo(_quality.Detected));
+        }
+
+        [Test]
+        public void AGraphicsButton_SetsTheQualityAtOnce_AndIsMarked()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+
+            _menu.Quality.OnNext(GraphicsQualityChoice.Low);
+
+            Assert.That(_quality.Choice, Is.EqualTo(GraphicsQualityChoice.Low));
+            Assert.That(_menu.ShownQuality, Is.EqualTo(GraphicsQualityChoice.Low));
+            Assert.That(_quality.Saves, Is.EqualTo(0), "kept on the device once the menu closes");
+        }
+
+        [Test]
+        public void Closing_KeepsTheGraphicsChoice()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+            _menu.Quality.OnNext(GraphicsQualityChoice.Medium);
+
+            _menu.Closed.OnNext(Unit.Default);
+
+            Assert.That(_quality.Saves, Is.EqualTo(1));
+        }
+
         private sealed class FakeChoice : ILaunchChoiceView
         {
             internal readonly Subject<Unit> Settings = new();
@@ -128,14 +167,19 @@ namespace BalloonParty.Tests.Game
             internal readonly Subject<float> Effects = new();
             internal readonly Subject<float> Music = new();
             internal readonly Subject<Unit> Closed = new();
+            internal readonly Subject<GraphicsQualityChoice> Quality = new();
 
             internal bool Open { get; private set; } = true;
             internal float ShownEffects { get; private set; } = -1f;
             internal float ShownMusic { get; private set; } = -1f;
+            internal GraphicsQualityChoice? ShownQuality { get; private set; }
+            internal GraphicsQuality? ShownDetected { get; private set; }
 
             IObservable<float> ILaunchSettingsView.EffectsChanged => Effects;
 
             IObservable<float> ILaunchSettingsView.MusicChanged => Music;
+
+            IObservable<GraphicsQualityChoice> ILaunchSettingsView.QualityChosen => Quality;
 
             IObservable<Unit> ILaunchSettingsView.Closed => Closed;
 
@@ -146,9 +190,36 @@ namespace BalloonParty.Tests.Game
                 Open = true;
             }
 
+            public void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected)
+            {
+                ShownQuality = choice;
+                ShownDetected = detected;
+            }
+
             public void Hide()
             {
                 Open = false;
+            }
+        }
+
+        private sealed class FakeQuality : IGraphicsQualitySelection
+        {
+            private readonly ReactiveProperty<GraphicsQuality> _current = new(GraphicsQuality.Medium);
+
+            public IReadOnlyReactiveProperty<GraphicsQuality> Current => _current;
+            public IGraphicsQualityTier Tier => null;
+            public GraphicsQuality Detected => GraphicsQuality.Medium;
+            public GraphicsQualityChoice Choice { get; set; }
+            internal int Saves { get; private set; }
+
+            public void Choose(GraphicsQualityChoice choice)
+            {
+                Choice = choice;
+            }
+
+            public void Save()
+            {
+                Saves++;
             }
         }
 

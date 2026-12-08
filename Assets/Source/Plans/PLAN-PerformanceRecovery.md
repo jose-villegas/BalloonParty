@@ -760,6 +760,12 @@ light-field chain hot, and never ship the naive skip.
 
 ### A4 — Quality tiers + ADPF · **opus** — required for ship, promoted earlier
 
+**Status**: the tiers exist, picked per device rather than by heat: `Shared/Quality/` (Low, Medium,
+High, and Auto from the GPU and memory; see its README) scales render scale, a frame-rate cap, the
+screen-sized buffers, the capture and light-field cadence and the speck count, and the player can pick
+one in the launch screen's settings. Still open from the spec below: thermal-driven stepping between
+tiers (ADPF), and the `_LOW_QUALITY_*` cloud variants as a tier knob.
+
 Sustained raw 120 on Tensor G4 is thermally unrealistic (~59% GPU stress stability).
 Package status: the adaptiveperformance module is present, but the **Google Android
 provider (`com.unity.adaptiveperformance.google.android`) is NOT in the manifest** — add

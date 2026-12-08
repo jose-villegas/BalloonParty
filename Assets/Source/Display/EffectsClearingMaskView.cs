@@ -1,5 +1,6 @@
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Diagnostics;
+using BalloonParty.Shared.Quality;
 using UnityEngine;
 using VContainer;
 
@@ -35,6 +36,7 @@ namespace BalloonParty.Display
         private static readonly int AspectId = Shader.PropertyToID("_Aspect");
 
         [Inject] private IEffectsClearingSettings _settings;
+        [Inject] private IGraphicsQuality _quality;
 
         private readonly EffectsClearingStamps _stamps = new();
 
@@ -208,9 +210,9 @@ namespace BalloonParty.Display
 
         private void EnsureTargets()
         {
-            var downscale = Mathf.Max(1, _settings.MaskDownscale);
-            var width = Mathf.Max(1, Screen.width / downscale);
-            var height = Mathf.Max(1, Screen.height / downscale);
+            var size = ScreenBuffer.Size(_settings.MaskDownscale, _quality);
+            var width = size.x;
+            var height = size.y;
 
             if (_front != null && _front.width == width && _front.height == height)
             {

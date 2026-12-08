@@ -175,7 +175,7 @@ namespace BalloonParty.Tests.Balloon
             });
             // The flash is held for no time (the settings' 0), so the light service is never started.
             var lightField = new SceneLightFieldService(
-                Substitute.For<IGameDisplayConfiguration>(), _palette, Substitute.For<ISceneLightFieldSettings>());
+                Substitute.For<IGameDisplayConfiguration>(), _palette, Substitute.For<ISceneLightFieldSettings>(), null);
             _nudges.Clear();
             var nudgePublisher = Substitute.For<IPublisher<NudgeMessage>>();
             nudgePublisher.When(p => p.Publish(Arg.Any<NudgeMessage>()))

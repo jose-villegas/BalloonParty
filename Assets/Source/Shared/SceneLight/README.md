@@ -131,7 +131,7 @@ dirty the field every tick, running the full pipeline at the display's refresh r
 a 120 Hz panel versus 60 Hz, for identical visuals. `FieldFrameInterval` (on `ISceneLightFieldSettings`)
 is authored as "every N frames at 60 fps" and reinterpreted as seconds, accumulated with
 `Time.unscaledDeltaTime` (mirroring `SceneCaptureService`'s capture-cadence knob) — so the render cadence
-is capped independent of display refresh. Unscaled time keeps the cadence advancing during a freeze
+is capped independent of display refresh. A lower graphics quality stretches the cap by its `RefreshScale` (Low waits twice as long; `Shared/Quality/README.md`). Unscaled time keeps the cadence advancing during a freeze
 (e.g. the level-up cinematic), same as the dirty-driven lights animating through it. The very first
 render (before the on-flag is set) always fires immediately, regardless of the cap, so consumers never
 sample an empty RT.

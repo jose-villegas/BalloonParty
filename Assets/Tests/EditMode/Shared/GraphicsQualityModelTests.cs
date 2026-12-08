@@ -1,0 +1,118 @@
+using BalloonParty.Configuration;
+using BalloonParty.Shared.Quality;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace BalloonParty.Tests.Shared
+{
+    /// <summary>
+    ///     The quality the game draws at: on Auto the device's, otherwise the player's choice, which holds at once and
+    ///     is kept between launches.
+    /// </summary>
+    [TestFixture]
+    public class GraphicsQualityModelTests
+    {
+        private static readonly DeviceProfile MidPhone = new(true, "Adreno (TM) 650", 8000, false);
+
+        private GraphicsQualitySettings _settings;
+        private FakeStore _store;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _settings = ScriptableObject.CreateInstance<GraphicsQualitySettings>();
+            _store = new FakeStore();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            Object.DestroyImmediate(_settings);
+        }
+
+        [Test]
+        public void NothingSaved_IsAuto_AtTheDevicesQuality()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.Choice, Is.EqualTo(GraphicsQualityChoice.Auto));
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium));
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Medium));
+        }
+
+        [Test]
+        public void ASavedChoice_HoldsFromLaunch()
+        {
+            _store.Saved = GraphicsQualityChoice.High;
+
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.High));
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium), "Auto still names the device's");
+        }
+
+        [Test]
+        public void AChoice_HoldsAtOnce_AndIsWrittenButNotYetFlushed()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            model.Choose(GraphicsQualityChoice.Low);
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+            Assert.That(_store.Saved, Is.EqualTo(GraphicsQualityChoice.Low));
+            Assert.That(_store.Flushes, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void BackToAuto_IsTheDevicesQualityAgain()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+            model.Choose(GraphicsQualityChoice.High);
+
+            model.Choose(GraphicsQualityChoice.Auto);
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Medium));
+        }
+
+        [Test]
+        public void Save_Flushes()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            model.Save();
+
+            Assert.That(_store.Flushes, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void TheTier_FollowsTheQuality()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            model.Choose(GraphicsQualityChoice.Low);
+
+            Assert.That(model.Tier, Is.SameAs(_settings.TierFor(GraphicsQuality.Low)));
+        }
+
+        private sealed class FakeStore : IGraphicsQualityStore
+        {
+            internal GraphicsQualityChoice Saved { get; set; }
+            internal int Flushes { get; private set; }
+
+            public GraphicsQualityChoice Read()
+            {
+                return Saved;
+            }
+
+            public void Write(GraphicsQualityChoice choice)
+            {
+                Saved = choice;
+            }
+
+            public void Flush()
+            {
+                Flushes++;
+            }
+        }
+    }
+}

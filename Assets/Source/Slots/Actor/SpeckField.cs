@@ -7,6 +7,7 @@ using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
+using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
@@ -96,6 +97,7 @@ namespace BalloonParty.Slots.Actor
         [Inject] private IGamePalette _palette;
         [Inject] private ISubscriber<ActorHitMessage> _hitSubscriber;
         [Inject] private ISubscriber<SpeckSpawnRequestMessage> _requestSubscriber;
+        [Inject] private IGraphicsQuality _quality;
 
         private readonly List<PendingSpeck> _pending = new();
 
@@ -122,6 +124,10 @@ namespace BalloonParty.Slots.Actor
         private Vector4[] _lifetime;
         private IDisposable _hitSubscription;
         private IDisposable _requestSubscription;
+
+        // The specks the graphics quality lets live at once: the buffer holds them all, the field never fills past this.
+        // Lowered mid-session, the specks past it go at once rather than fading.
+        private int Capacity => Mathf.RoundToInt(_count * (_quality?.Tier.SpeckShare ?? 1f));
 
         private void Start()
         {
@@ -175,8 +181,8 @@ namespace BalloonParty.Slots.Actor
             // Full on the launch screen (drained once we enter the game — see UpdateReduction) or in the
             // spawn-all testing mode; otherwise it builds up from InitialActiveCount as pops enable bursts.
             var startFull = _settings.Spawning.SpawnAllImmediately || Navigation.Current.Value == NavigationState.Launch;
-            _activeCount = startFull ? _count : Mathf.Clamp(_settings.Spawning.InitialActiveCount, 0, _count);
-            _ceiling = _count;
+            _activeCount = startFull ? Capacity : Mathf.Clamp(_settings.Spawning.InitialActiveCount, 0, Capacity);
+            _ceiling = Capacity;
 
             // Pops (and explicit spawn requests) enable bursts and restart the reduction curve; between
             // bursts the curve drains the field — so the balance of spawns vs the drain is the feedback.
@@ -506,7 +512,8 @@ namespace BalloonParty.Slots.Actor
             // Testing mode: the field stays full — no drain, no clamp.
             if (_settings.Spawning.SpawnAllImmediately)
             {
-                _ceiling = _count;
+                _ceiling = Capacity;
+                _activeCount = Mathf.Min(_activeCount, _ceiling);
                 return;
             }
 
@@ -515,15 +522,15 @@ namespace BalloonParty.Slots.Actor
             // drains the field from full down to the pop-driven baseline.
             if (Navigation.Current.Value == NavigationState.Launch)
             {
-                _ceiling = _count;
-                _activeCount = _count;
+                _ceiling = Capacity;
+                _activeCount = Capacity;
                 _reductionElapsed = 0f;
                 return;
             }
 
             _reductionElapsed += dt;
             var frac = Mathf.Clamp01(_settings.Spawning.ReductionCurve.Evaluate(_reductionElapsed));
-            _ceiling = Mathf.RoundToInt(frac * _count);
+            _ceiling = Mathf.RoundToInt(frac * Capacity);
             _activeCount = Mathf.Min(_activeCount, _ceiling);
         }
 

@@ -18,6 +18,11 @@ namespace BalloonParty.Shared.Diagnostics
         [ShowIf(nameof(IsCustom))]
         [SerializeField] private int _customFrameRate = 60;
 
+        // Static, as the frame rate they write is: the boot vote, the governor and the graphics quality reach this
+        // one seam from scopes that never see each other.
+        private static int _voted = -1;
+        private static int _cap;
+
         private bool IsCustom => _mode == FrameRateMode.Custom;
 
         private void Awake()
@@ -47,8 +52,41 @@ namespace BalloonParty.Shared.Diagnostics
         // "never down-correct from a reading" rule.
         internal static void ApplyGovernedRate(int fps)
         {
+            _voted = fps;
+            Write();
+        }
+
+        // The graphics quality's ceiling (0 = none) over whatever the boot vote or the governor asks for, so the
+        // governor can step below it but never above. Set before or after the vote, the lower one holds.
+        internal static void Cap(int fps)
+        {
+            _cap = Mathf.Max(0, fps);
+            Write();
+        }
+
+        // -1 is Unity's "as fast as the platform allows".
+        internal static int Capped(int voted, int cap)
+        {
+            if (cap <= 0)
+            {
+                return voted;
+            }
+
+            return voted <= 0 ? cap : Mathf.Min(voted, cap);
+        }
+
+        // Play mode without a domain reload keeps statics: a cap from the last session must not hold into the next.
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetOnPlay()
+        {
+            _voted = -1;
+            _cap = 0;
+        }
+
+        private static void Write()
+        {
             QualitySettings.vSyncCount = 0;
-            Application.targetFrameRate = fps;
+            Application.targetFrameRate = Capped(_voted, _cap);
         }
 
         private void Apply()

@@ -7,6 +7,7 @@ using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Disturbance;
+using BalloonParty.Shared.Quality;
 using Cysharp.Threading.Tasks;
 using UniRx;
 using UnityEngine;
@@ -60,6 +61,7 @@ namespace BalloonParty.Shared.SceneLight
         private readonly IGameDisplayConfiguration _displayConfig;
         private readonly IGamePalette _palette;
         private readonly ISceneLightFieldSettings _settings;
+        private readonly IGraphicsQuality _quality;
         private readonly SceneLightFieldResources _resources = new();
         private readonly CancellationTokenSource _lifetime = new();
         private readonly Vector4[] _paletteBuffer = new Vector4[PaletteChannelEncoding.Slots];
@@ -99,11 +101,12 @@ namespace BalloonParty.Shared.SceneLight
 
         internal SceneLightFieldService(
             IGameDisplayConfiguration displayConfig, IGamePalette palette,
-            ISceneLightFieldSettings settings)
+            ISceneLightFieldSettings settings, IGraphicsQuality quality)
         {
             _displayConfig = displayConfig;
             _palette = palette;
             _settings = settings;
+            _quality = quality;
         }
 
         void IStartable.Start()
@@ -149,7 +152,7 @@ namespace BalloonParty.Shared.SceneLight
             // otherwise double it. Unscaled time on purpose: the dirty gate already makes a frozen scene
             // free, and lights animating during the level-up freeze keep working. Clamped to at most one
             // interval so idle time can't bank multiple instant re-renders.
-            var interval = _settings.FieldFrameInterval / 60f;
+            var interval = RenderInterval();
             _renderAccumulator = Mathf.Min(_renderAccumulator + Time.unscaledDeltaTime, interval);
 
             if (!_resources.IsReady || (_fieldOn && (!_dirty || _renderAccumulator < interval)))
@@ -212,8 +215,7 @@ namespace BalloonParty.Shared.SceneLight
 
         void ICadencedEffect.ApplyPhaseOffset(float offset01)
         {
-            var interval = _settings.FieldFrameInterval / 60f;
-            _renderAccumulator = offset01 * interval;
+            _renderAccumulator = offset01 * RenderInterval();
         }
 
         /// <summary>Turns <paramref name="light"/> on: the field composites it every render until the returned
@@ -301,6 +303,12 @@ namespace BalloonParty.Shared.SceneLight
             {
                 registration.Dispose();
             }
+        }
+
+        // A lower graphics quality waits longer between the field's renders.
+        private float RenderInterval()
+        {
+            return _settings.FieldFrameInterval / 60f * (_quality?.Tier.RefreshScale ?? 1f);
         }
 
         private int BuildBatch()

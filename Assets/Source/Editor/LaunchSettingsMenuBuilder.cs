@@ -1,4 +1,6 @@
+using System;
 using BalloonParty.Game;
+using BalloonParty.Shared.Quality;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -12,9 +14,11 @@ namespace BalloonParty.Editor
     /// <summary>
     ///     Builds the launch screen's settings menu (<see cref="LaunchSettingsView" />) in the UI theme, from the
     ///     same pieces as the game-over screen (<see cref="UiTheme" />): the theme's dim over the screen, a card
-    ///     with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider) and Done as
-    ///     the card's one green button. A slider is a groove in the well's edge colour filled in the theme's blue,
-    ///     with a small green knob made as the buttons are. The dim and Done close the menu. It starts hidden.
+    ///     with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics
+    ///     in a second well (its name over Auto, with Low, Medium and High in a row under it) and Done as the card's
+    ///     one green button. A slider is a groove in the well's edge colour filled in the theme's blue, with a small
+    ///     green knob made as the buttons are; a graphics button is a pale blue tab, the chosen one green and made as
+    ///     the buttons are. The dim and Done close the menu. It starts hidden.
     ///     <see cref="LaunchBalloonsBuilder" /> calls it as the launch canvas's last child, over everything.
     /// </summary>
     internal static class LaunchSettingsMenuBuilder
@@ -30,6 +34,16 @@ namespace BalloonParty.Editor
         // Between a setting's name and its slider, and between one setting and the next.
         private const float SettingGap = 2f;
 
+        // A graphics button: as tall as a thumb needs, its label shrinking to fit the row's quarter of the well.
+        private const float ChoiceHeight = 27f;
+        private const float ChoiceGap = 4f;
+        private const float ChoiceCorner = 5f;
+        private const float ChoiceLip = 2f;
+        private const float ChoiceTextSize = 11f;
+        private const float ChoiceTextMinSize = 7f;
+        private const float ChoicePadding = 2f;
+        private const float ChoiceTabAlpha = 0.14f;
+
         internal static LaunchSettingsView Build(Transform canvas, Kit kit)
         {
             var root = Node(RootName, canvas);
@@ -43,12 +57,29 @@ namespace BalloonParty.Editor
             well.GetComponent<VerticalLayoutGroup>().spacing = SettingGap;
             var effects = Setting(well, kit, "Effects", "Sound effects", view.EffectsChanged);
             var music = Setting(well, kit, "Music", "Music", view.MusicChanged);
+            var graphics = Well(panel, kit, "Graphics");
+            graphics.GetComponent<VerticalLayoutGroup>().spacing = SettingGap + ChoiceGap;
+            var caption = Label(graphics, "GraphicsLabel", "Graphics", kit.TitleFont, kit.Plain, WellTextSize, Blue);
+
+            // The view writes what Auto gives the device into it, which may not fit the well at full size.
+            caption.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            caption.enableAutoSizing = true;
+            caption.fontSizeMin = ChoiceTextMinSize;
+            caption.fontSizeMax = WellTextSize;
+            var chosen = QualityRow(graphics, kit, view);
             Done(panel, kit, view);
             TintFaces(panel);
 
             var fields = new SerializedObject(view);
             fields.FindProperty("_effects").objectReferenceValue = effects;
             fields.FindProperty("_music").objectReferenceValue = music;
+            fields.FindProperty("_qualityCaption").objectReferenceValue = caption;
+            var chosenField = fields.FindProperty("_qualityChosen");
+            chosenField.arraySize = chosen.Length;
+            for (var i = 0; i < chosen.Length; i++)
+            {
+                chosenField.GetArrayElementAtIndex(i).objectReferenceValue = chosen[i];
+            }
             fields.ApplyModifiedPropertiesWithoutUndo();
 
             root.gameObject.SetActive(false);
@@ -122,6 +153,80 @@ namespace BalloonParty.Editor
             slider.maxValue = 1f;
             slider.value = 1f;
             return slider;
+        }
+
+        // A button for each graphics choice: Auto across the well, the three qualities in a row under it (four in
+        // one row leave "Medium" too narrow to read). Returns each one's chosen look, in the choices' order, which
+        // the view shows on the chosen one; Auto's is shown to start with.
+        private static GameObject[] QualityRow(Transform well, Kit kit, LaunchSettingsView view)
+        {
+            var rows = Node("QualityButtons", well);
+            rows.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.spacing = ChoiceGap;
+            Column(column, TextAnchor.MiddleCenter);
+            column.childForceExpandWidth = true;
+
+            var autoRow = ChoiceRow(rows, "AutoRow");
+            var qualityRow = ChoiceRow(rows, "QualityRow");
+            var choices = (GraphicsQualityChoice[])Enum.GetValues(typeof(GraphicsQualityChoice));
+            var chosen = new GameObject[choices.Length];
+            foreach (var choice in choices)
+            {
+                var row = choice == GraphicsQualityChoice.Auto ? autoRow : qualityRow;
+                chosen[(int)choice] = QualityButton(row, kit, view, choice);
+            }
+
+            return chosen;
+        }
+
+        private static Transform ChoiceRow(Transform rows, string name)
+        {
+            var row = Node(name, rows);
+            Size(row.gameObject, -1f, ChoiceHeight);
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = ChoiceGap;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+            return row;
+        }
+
+        // A pale tab with its name in the well's blue; chosen, the green of the buttons over it with its name in white.
+        private static GameObject QualityButton(Transform row, Kit kit, LaunchSettingsView view,
+            GraphicsQualityChoice choice)
+        {
+            var node = Node(choice.ToString(), row);
+            node.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var tab = node.gameObject.AddComponent<Image>();
+            Rounded(tab, kit.Flat, new Color(Blue.r, Blue.g, Blue.b, ChoiceTabAlpha), CornerFor(ChoiceCorner));
+            var button = node.gameObject.AddComponent<Button>();
+            button.targetGraphic = tab;
+            UnityEventTools.AddIntPersistentListener(button.onClick, view.ChooseQuality, (int)choice);
+            ChoiceLabel(Label(node, "Text", choice.ToString(), kit.TitleFont, kit.Plain, ChoiceTextSize, Blue));
+
+            var chosen = Node("Chosen", node);
+            Stretch((RectTransform)chosen, 0f);
+            Layers(chosen, kit, Green, CornerFor(ChoiceCorner), ChoiceLip);
+            foreach (var image in chosen.GetComponentsInChildren<Image>(true))
+            {
+                image.raycastTarget = false;
+            }
+
+            ChoiceLabel(Label(chosen, "Text", choice.ToString(), kit.TitleFont, kit.ButtonGreen, ChoiceTextSize,
+                Color.white));
+            chosen.gameObject.SetActive(choice == GraphicsQualityChoice.Auto);
+            return chosen.gameObject;
+        }
+
+        // Over the whole button, shrinking a long name ("Medium") to fit a narrow one rather than spilling out.
+        private static void ChoiceLabel(TMP_Text label)
+        {
+            Stretch((RectTransform)label.transform, ChoicePadding);
+            label.enableAutoSizing = true;
+            label.fontSizeMin = ChoiceTextMinSize;
+            label.fontSizeMax = ChoiceTextSize;
         }
 
         // A band across the slider's middle, inset from its ends, half this tall.

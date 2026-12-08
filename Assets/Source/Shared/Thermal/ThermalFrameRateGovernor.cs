@@ -68,7 +68,8 @@ namespace BalloonParty.Shared.Thermal
 
         /// <summary>
         ///     Holds the frame rate at <paramref name="fps" /> whatever the phone's temperature, until the app
-        ///     quits. For performance runs: two builds can only be compared at the same rate.
+        ///     quits. For performance runs: two builds can only be compared at the same rate. The graphics
+        ///     quality's frame-rate cap still holds over it, so pin a run at High.
         /// </summary>
         internal void Pin(int fps)
         {

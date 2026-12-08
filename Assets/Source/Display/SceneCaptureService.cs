@@ -1,6 +1,7 @@
 using BalloonParty.Configuration;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
+using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -30,6 +31,7 @@ namespace BalloonParty.Display
         [SerializeField] private Color _backgroundColor = Color.black;
 
         [Inject] private IGameDisplayConfiguration _displayConfig;
+        [Inject] private IGraphicsQuality _quality;
 
         private Camera _mainCamera;
         private Camera _captureCamera;
@@ -77,7 +79,7 @@ namespace BalloonParty.Display
             // here as seconds so capture cadence (and the GI chain it feeds) doesn't scale with
             // display refresh — a 120 Hz panel would otherwise double this chain's GPU cost.
             // Unscaled so cadence keeps refreshing during pause/slow-mo, same as the old frame count did.
-            var captureInterval = _displayConfig.SceneCaptureFrameInterval / 60f;
+            var captureInterval = CaptureInterval();
             var shouldRender = _consumers > 0 && _captureAccumulator >= captureInterval;
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
             shouldRender &= (BalloonParty.Cheats.CheatState.PerfOff & BalloonParty.Cheats.PerfOff.Capture) == 0;
@@ -114,8 +116,7 @@ namespace BalloonParty.Display
 
         void ICadencedEffect.ApplyPhaseOffset(float offset01)
         {
-            var interval = _displayConfig.SceneCaptureFrameInterval / 60f;
-            _captureAccumulator = offset01 * interval;
+            _captureAccumulator = offset01 * CaptureInterval();
         }
 
         internal void Acquire()
@@ -164,11 +165,17 @@ namespace BalloonParty.Display
             _captureCamera.backgroundColor = background;
         }
 
+        // A lower graphics quality waits longer between captures, and so between the GI's refreshes.
+        private float CaptureInterval()
+        {
+            return _displayConfig.SceneCaptureFrameInterval / 60f * (_quality?.Tier.RefreshScale ?? 1f);
+        }
+
         private void EnsureTexture()
         {
-            var downscale = Mathf.Max(2, _displayConfig.SceneCaptureDownscale);
-            var width = Mathf.Max(1, Screen.width / downscale);
-            var height = Mathf.Max(1, Screen.height / downscale);
+            var size = ScreenBuffer.Size(Mathf.Max(2, _displayConfig.SceneCaptureDownscale), _quality);
+            var width = size.x;
+            var height = size.y;
 
             if (_texture != null && _texture.width == width && _texture.height == height)
             {

@@ -7,6 +7,7 @@ using BalloonParty.Shared;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Pool;
+using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
@@ -45,10 +46,22 @@ namespace BalloonParty.Game
         [SerializeField] private Audio.Configuration.AudioMixerSettings _audioMixerSettings;
         [SerializeField] private ProjectileFlightConfig _projectileFlightConfig;
         [SerializeField] private EffectsClearingSettings _effectsClearingSettings;
+        [SerializeField] private GraphicsQualitySettings _graphicsQualitySettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance<IGameDisplayConfiguration>(_displayConfiguration);
+
+            // The graphics quality, first: the camera pipeline below sizes its buffers by it from the first frame.
+            // An unassigned asset falls back to the defaults the settings class carries.
+            builder.RegisterInstance<IGraphicsQualitySettings>(
+                _graphicsQualitySettings != null
+                    ? _graphicsQualitySettings
+                    : ScriptableObject.CreateInstance<GraphicsQualitySettings>());
+            builder.RegisterInstance<IGraphicsQualityStore>(new PlayerPrefsGraphicsQualityStore());
+            builder.RegisterInstance(DeviceProfile.Current());
+            builder.Register<GraphicsQualityModel>(Lifetime.Singleton).As<IGraphicsQuality, IGraphicsQualitySelection>();
+            builder.RegisterEntryPoint<GraphicsQualityController>();
 
             // The ambient (direction/colour/intensity) globals every camera and the backdrop read. A single
             // owner here replaces the two independent instances the Launch and Game roots each built — those

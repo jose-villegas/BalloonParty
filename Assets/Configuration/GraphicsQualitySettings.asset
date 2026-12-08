@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3953e0e74f1c4f6894e9763bf6a0b775, type: 3}
+  m_Name: GraphicsQualitySettings
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Configuration.GraphicsQualitySettings
+  _high:
+    _renderScale: 1
+    _maxFrameRate: 0
+    _screenBufferScale: 1
+    _refreshScale: 1
+    _speckShare: 1
+  _medium:
+    _renderScale: 0.85
+    _maxFrameRate: 60
+    _screenBufferScale: 0.75
+    _refreshScale: 1
+    _speckShare: 0.5
+  _low:
+    _renderScale: 0.7
+    _maxFrameRate: 60
+    _screenBufferScale: 0.5
+    _refreshScale: 2
+    _speckShare: 0.25
+  _gpuRules:
+  - _family: Adreno
+    _from: 820
+    _to: 899
+    _quality: 2
+  - _family: Adreno
+    _from: 800
+    _to: 819
+    _quality: 1
+  - _family: Adreno
+    _from: 730
+    _to: 799
+    _quality: 2
+  - _family: Adreno
+    _from: 640
+    _to: 729
+    _quality: 1
+  - _family: Adreno
+    _from: 0
+    _to: 639
+    _quality: 0
+  - _family: Immortalis
+    _from: 0
+    _to: 999
+    _quality: 2
+  - _family: G1-Ultra
+    _from: -1
+    _to: 99
+    _quality: 2
+  - _family: G1-Premium
+    _from: -1
+    _to: 99
+    _quality: 1
+  - _family: G1-Pro
+    _from: -1
+    _to: 99
+    _quality: 1
+  - _family: Mali-G
+    _from: 700
+    _to: 999
+    _quality: 2
+  - _family: Mali-G
+    _from: 600
+    _to: 699
+    _quality: 1
+  - _family: Mali-G
+    _from: 68
+    _to: 79
+    _quality: 1
+  - _family: Mali-G
+    _from: 0
+    _to: 599
+    _quality: 0
+  - _family: Mali-T
+    _from: 0
+    _to: 9999
+    _quality: 0
+  - _family: Xclipse
+    _from: 900
+    _to: 999
+    _quality: 2
+  - _family: Xclipse
+    _from: 0
+    _to: 899
+    _quality: 1
+  - _family: PowerVR Rogue
+    _from: 0
+    _to: 99999
+    _quality: 0
+  _unknownGpu: 1
+  _lowBelowMemoryMb: 3000
+  _highFromMemoryMb: 5000
+  _fallbackApiCap: 1

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Diagnostics;
+using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -56,6 +57,7 @@ namespace BalloonParty.Display
 
         [Inject] private IEffectsClearingSettings _settings;
         [Inject] private EffectsClearingMaskView _mask;
+        [Inject] private IGraphicsQuality _quality;
 #if UNITY_ENABLE_CHECKS
 
         private readonly HashSet<Renderer> _warned = new();
@@ -324,9 +326,9 @@ namespace BalloonParty.Display
 
         private void EnsureTarget()
         {
-            var downscale = Mathf.Max(1, _settings.MapDownscale);
-            var width = Mathf.Max(1, Screen.width / downscale);
-            var height = Mathf.Max(1, Screen.height / downscale);
+            var size = ScreenBuffer.Size(_settings.MapDownscale, _quality);
+            var width = size.x;
+            var height = size.y;
 
             if (_map != null && _map.width == width && _map.height == height)
             {
