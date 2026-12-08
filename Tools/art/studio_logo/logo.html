@@ -33,6 +33,7 @@ const SRC = {
   window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815],
 };
 const NS = "http://www.w3.org/2000/svg";
+const href = name => `svg/${name}.svg`;
 const world = document.getElementById("world");
 
 // A piece: an outer group the animation transforms (about a pivot in frame coordinates) around an image placed at
@@ -43,7 +44,7 @@ function piece(name, x, y, w, opts = {}) {
   const outer = document.createElementNS(NS, "g");
   const inner = document.createElementNS(NS, "g");
   const img = document.createElementNS(NS, "image");
-  img.setAttribute("href", `svg/${name}.svg`);
+  img.setAttribute("href", href(name));
   img.setAttribute("width", w);
   img.setAttribute("height", h);
   img.setAttribute("preserveAspectRatio", opts.par ?? "none");
@@ -79,6 +80,7 @@ const sceneP = fromScene("window_scene", 27, 82, { parent: windowGroup });
 // The palms sway about the foot of the trunk (picture pixels 235,880 and 1298,880).
 const palmL = fromScene("palm_left", 50, 94, { parent: sceneP.el, pivot: [(235 - 50) / 494, (880 - 94) / 819] });
 const palmR = fromScene("palm_right", 995, 97, { parent: sceneP.el, pivot: [(1298 - 995) / 491, (880 - 97) / 815] });
+
 const charsP = piece("characters", 750, 248, 320, { parent: windowGroup });
 const capyGroup = group();
 const CAPY_X = 560;
@@ -118,7 +120,7 @@ arm.upperFill = armPath(ARM.fill);
 arm.foreFill = armPath(ARM.fill);
 arm.light = armPath(ARM.light);
 arm.hand = document.createElementNS(NS, "image");
-arm.hand.setAttribute("href", "svg/capybara_hand.svg");
+arm.hand.setAttribute("href", href("capybara_hand"));
 arm.hand.setAttribute("width", SRC.capybara_hand[0]);
 arm.hand.setAttribute("height", SRC.capybara_hand[1]);
 arm.root.appendChild(arm.hand);
@@ -216,6 +218,110 @@ const T = {
   scene: 1250, chars: 1700,                                // the window
   flyIn: 1950, land: 3350, end: 4100,                      // the macaw
 };
+
+// The sea moves, under the palms: three bands of it (far, middle, near the shore) sway from side to side, further
+// the nearer they are, which reads as depth; glints of the sun twinkle in a path under it, speckles of light come
+// and go over the water, crests break white and fade, and foam washes up the sand and back. It keeps on after the
+// intro ends. Frame units: the horizon is at 453, the shore about 585, the sun over 836.
+const SEA = { horizon: 453, shore: 585, sun: 836, left: 500, right: 1170, sway: 4200 };
+const defs = document.querySelector("svg defs");
+const water = document.createElementNS(NS, "g");
+sceneP.el.insertBefore(water, palmL.el);
+function svgEl(tag, attrs, parent) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    el.setAttribute(k, v);
+  }
+  parent.appendChild(el);
+  return el;
+}
+// A band: the view drawn again, shown only between top and bottom (fading in over the feathers), swaying by amp.
+const BANDS = [
+  { top: 453.5, bottom: 488, feather: [0, 10], amp: 2.5 },
+  { top: 488, bottom: 532, feather: [10, 12], amp: 5.5 },
+  { top: 532, bottom: 590, feather: [12, 8], amp: 10 },
+];
+BANDS.forEach((b, i) => {
+  const [up, down] = b.feather;
+  const grad = svgEl("linearGradient", { id: `seaBand${i}`, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0,
+    y1: b.top - up, y2: b.bottom + down }, defs);
+  const span = b.bottom + down - (b.top - up);
+  [[0, 0], [up / span, 1], [1 - down / span, 1], [1, 0]].forEach(([o, a]) =>
+    svgEl("stop", { offset: o, "stop-color": "white", "stop-opacity": a }, grad));
+  const mask = svgEl("mask", { id: `seaMask${i}`, maskUnits: "userSpaceOnUse", x: 0, y: 0, width: 1672, height: 941 }, defs);
+  svgEl("rect", { x: 0, y: b.top - up, width: 1672, height: span, fill: `url(#seaBand${i})` }, mask);
+  const g = svgEl("g", { mask: `url(#seaMask${i})` }, water);
+  b.el = svgEl("image", { href: href("window_scene"), x: sceneP.x, y: sceneP.y, width: sceneP.w, height: sceneP.h,
+    preserveAspectRatio: "none" }, g);
+});
+// How far the water at y sways at time t: the bands' sway, eased from the horizon to the shore.
+const seaDepth = y => clamp01((y - SEA.horizon) / (SEA.shore - SEA.horizon));
+const swayAt = (y, t) => lerp(2.5, 10, seaDepth(y)) * Math.sin(2 * Math.PI * t / SEA.sway);
+// Seeded, so the sparkle falls the same way every time.
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const glints = Array.from({ length: 46 }, () => {
+  const d = Math.pow(rand(), 0.8);
+  const y = lerp(SEA.horizon + 3, SEA.shore - 4, d);
+  const x = SEA.sun + (rand() + rand() - 1) * lerp(12, 80, d);
+  const w = lerp(5, 18, d) * (0.6 + rand() * 0.6);
+  return { x, y, speed: 2 * Math.PI / (600 + rand() * 1000), phase: rand() * 6.3,
+    el: svgEl("rect", { width: w, height: lerp(1.6, 3.2, d), rx: 1.5, x: -w / 2, fill: "#fffef4" }, water) };
+});
+const speckles = Array.from({ length: 70 }, () => {
+  const d = rand();
+  return { x: lerp(SEA.left, SEA.right, rand()), y: lerp(SEA.horizon + 4, SEA.shore - 6, d),
+    speed: 2 * Math.PI / (900 + rand() * 1400), phase: rand() * 6.3,
+    el: svgEl("circle", { r: lerp(1, 2.4, d), fill: "white" }, water) };
+});
+// Crests: a white arc that rises along a wave, stretches and fades, then breaks again somewhere else.
+const CREST_CYCLE = 2600;
+const crests = Array.from({ length: 7 }, (_, i) => ({ offset: i * CREST_CYCLE / 7,
+  el: svgEl("path", { fill: "none", stroke: "#fffbe8", "stroke-linecap": "round" }, water) }));
+const foam = [0, 1].map(i => ({ phase: i * Math.PI,
+  el: svgEl("path", { fill: "none", stroke: "#fffdf2", "stroke-linecap": "round", "stroke-width": 3.4 - i * 1.2 }, water) }));
+const hash = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+
+function renderWater(t) {
+  BANDS.forEach(b => b.el.setAttribute("x", sceneP.x + b.amp * Math.sin(2 * Math.PI * t / SEA.sway)));
+  for (const g of glints) {
+    const on = Math.pow(Math.max(0, Math.sin(g.speed * t + g.phase)), 3);
+    g.el.setAttribute("transform", `translate(${g.x + swayAt(g.y, t)} ${g.y})`);
+    g.el.setAttribute("opacity", on * 0.95);
+  }
+  for (const p of speckles) {
+    const on = Math.pow(Math.max(0, Math.sin(p.speed * t + p.phase)), 6);
+    p.el.setAttribute("cx", p.x + swayAt(p.y, t));
+    p.el.setAttribute("cy", p.y);
+    p.el.setAttribute("opacity", on);
+  }
+  for (const c of crests) {
+    const k = Math.floor((t + c.offset) / CREST_CYCLE);
+    const u = ((t + c.offset) % CREST_CYCLE) / CREST_CYCLE;
+    const d = 0.25 + hash(k * 7 + c.offset) * 0.7;
+    const y = lerp(SEA.horizon, SEA.shore - 12, d);
+    const x = lerp(SEA.left + 30, SEA.right - 30, hash(k * 13 + c.offset + 1)) + swayAt(y, t);
+    const half = lerp(6, 26, d) * (0.4 + 0.6 * easeOut(u));
+    const lift = lerp(1, 3, d) * Math.sin(Math.PI * u);
+    c.el.setAttribute("d", `M${x - half} ${y} Q${x} ${y - lift * 2} ${x + half} ${y}`);
+    c.el.setAttribute("stroke-width", lerp(1.2, 3, d));
+    c.el.setAttribute("opacity", Math.sin(Math.PI * u) * 0.85);
+  }
+  // The foam: a wavy line along the water's edge that runs up the wet sand, thins and slides back, the second half a
+  // wash behind.
+  for (const fl of foam) {
+    const w = 0.5 - 0.5 * Math.cos(2 * Math.PI * t / 3400 + fl.phase);
+    const y = SEA.shore + 2 + w * 10;
+    let d = "";
+    for (let x = SEA.left; x <= SEA.right; x += 10) {
+      const yy = y + 2.2 * Math.sin(x / 23 + t / 900 + fl.phase) + 1.4 * Math.sin(x / 9.5 - t / 700);
+      d += `${d ? "L" : "M"}${x} ${yy.toFixed(1)}`;
+    }
+    fl.el.setAttribute("d", d);
+    fl.el.setAttribute("opacity", 0.25 + 0.6 * Math.sin(Math.PI * w));
+  }
+}
+
 
 function render(t) {
   // The capybara pops up from its feet with a squash and stretch, then raises the tag.
@@ -353,14 +459,16 @@ let seekMode = false;
 function frame(now) {
   if (!seekMode) {
     render(Math.min(now - start, T.end));
+    renderWater(now - start);
   }
   requestAnimationFrame(frame);
 }
 render(0);
+renderWater(0);
 requestAnimationFrame(frame);
 document.getElementById("replay").onclick = () => { seekMode = false; start = performance.now(); };
 // For checking frames: at(ms) freezes the animation at that time.
-window.at = ms => { seekMode = true; render(ms); return ms; };
+window.at = ms => { seekMode = true; render(Math.min(ms, T.end)); renderWater(ms); return ms; };
 </script>
 </body>
 </html>

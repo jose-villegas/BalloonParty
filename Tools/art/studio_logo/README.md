@@ -2,7 +2,7 @@
 
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
 storefront as it builds itself around him, the window behind him fills with a beach at sunset whose palms
-swing in and settle, he holds up
+swing in and settle while the sea keeps moving, he holds up
 a price tag of 100, and a macaw flies in and perches on the counter. It is meant for the launcher's intro.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -60,3 +60,8 @@ Some pieces are made from others here:
 
 The tag arm's sleeve is not a piece: `logo.html` draws it, sized to the cuff, as one rigid bent arm turning
 about the shoulder behind the body.
+
+The sea moves, drawn by `logo.html` over the window's view and running on after the rest has settled.
+Three bands of the painted sea, from the horizon to the shore, sway side to side, the nearer ones farther,
+so the water has depth. Over them sit glints on the sun's path, twinkling speckles, small white crests
+that come and go, and two lines of foam washing up the wet sand; each drifts with the band at its depth.
