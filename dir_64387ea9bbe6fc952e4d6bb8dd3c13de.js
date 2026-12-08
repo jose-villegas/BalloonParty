@@ -21,6 +21,7 @@ var dir_64387ea9bbe6fc952e4d6bb8dd3c13de =
     [ "IGraphicsQualityDetectionSettings.cs", "IGraphicsQualityDetectionSettings_8cs.html", "IGraphicsQualityDetectionSettings_8cs" ],
     [ "IGraphicsQualitySettings.cs", "IGraphicsQualitySettings_8cs.html", "IGraphicsQualitySettings_8cs" ],
     [ "IGraphicsQualityTier.cs", "IGraphicsQualityTier_8cs.html", "IGraphicsQualityTier_8cs" ],
+    [ "IGraphicsQualityWatchSettings.cs", "IGraphicsQualityWatchSettings_8cs.html", "IGraphicsQualityWatchSettings_8cs" ],
     [ "IItemPreviewConfig.cs", "IItemPreviewConfig_8cs.html", "IItemPreviewConfig_8cs" ],
     [ "IOverflowSettings.cs", "IOverflowSettings_8cs.html", "IOverflowSettings_8cs" ],
     [ "IScoreTrailBehaviourConfiguration.cs", "IScoreTrailBehaviourConfiguration_8cs.html", "IScoreTrailBehaviourConfiguration_8cs" ],

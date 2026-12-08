@@ -4,6 +4,7 @@ var namespaceBalloonParty_1_1Shared_1_1Quality =
     [ "GraphicsQualityController", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController" ],
     [ "GraphicsQualityDetection", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection" ],
     [ "GraphicsQualityModel", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel" ],
+    [ "GraphicsQualityWatcher", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher" ],
     [ "IGraphicsQuality", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality" ],
     [ "IGraphicsQualitySelection", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection" ],
     [ "IGraphicsQualityStore", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore" ],

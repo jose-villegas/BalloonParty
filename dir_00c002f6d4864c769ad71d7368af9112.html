@@ -132,6 +132,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="GraphicsQualityModel_8cs.html">GraphicsQualityModel.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="GraphicsQualityWatcher_8cs.html">GraphicsQualityWatcher.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IGraphicsQuality_8cs.html">IGraphicsQuality.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IGraphicsQualitySelection_8cs.html">IGraphicsQualitySelection.cs</a></td></tr>
@@ -144,7 +146,7 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<p>The graphics quality: <b>Low</b>, <b>Medium</b> or <b>High</b>, so the game can hold a steady frame rate on phones weaker than the ones it is made on. High is the game as it is made; Medium and Low each draw the same scene for less. The player picks one in the launch screen's settings menu, or leaves it on <b>Auto</b>, which gives the quality the phone was found to get when the game started.</p>
+<p>The graphics quality: <b>Low</b>, <b>Medium</b> or <b>High</b>, so the game can hold a steady frame rate on phones weaker than the ones it is made on. High is the game as it is made; Medium and Low each draw the same scene for less. The player picks one in the launch screen's settings menu, or leaves it on <b>Auto</b>, which gives the quality the phone was found to get when the game started, and a quality lower if play then stays too slow.</p>
 <h1><a class="anchor" id="autotoc_md1206"></a>
 What a quality changes</h1>
 <p>Each quality is a set of shares on top of the base config (<code>Configuration/GraphicsQualitySettings</code>, read as <code>IGraphicsQualityTier</code>). None of them replaces a base value: High is 1 everywhere, with no frame-rate cap.</p>
@@ -174,6 +176,15 @@ How Auto picks</h1>
 </ol>
 <p>The shipped rules give the Pixel 9 (Mali-G715) and the Legion tablet (Adreno 750) High; <code>Tests/EditMode/Configuration/ShippedGraphicsQualityTests</code> holds them to it. The pick is logged at launch (<code>[GraphicsQuality]</code>), with the device it read.</p>
 <h1><a class="anchor" id="autotoc_md1208"></a>
+When Auto steps down in play</h1>
+<p>The pick reads only names and sizes, so a phone the rules rate too high, or one that runs hot, could get a quality it can't hold. <code>GraphicsQualityWatcher</code> (plain C#, <code>ITickable</code>, in the game scope) watches the frames while the player is on Auto, and steps Auto down one quality when play stays slow:</p>
+<ul>
+<li>A frame is <b>slow</b> when it takes longer than <code>SlowBelowFps</code> allows (45: 22 ms), whatever the target. Under a target below that (a run pinned at 30), only a frame longer than <code>MissedTargetFactor</code> (1.5) times the target's length is.</li>
+<li>A <b>window</b> is <code>WindowSeconds</code> (10) of play; it is slow when at least <code>SlowTimeShare</code> (a quarter) of its time went to slow frames. <code>SlowWindowsToStep</code> (3) slow windows in a row step Auto down one quality. So a spike, or a busy moment, never does it; half a minute of struggling does.</li>
+<li>Only play counts: the game screen, unpaused, with no cinematic. A frame longer than <code>HitchSeconds</code> (0.25 s) is a load or a return from the background and is left out. After play starts or resumes, or the quality changes, <code>SettleSeconds</code> (3) are left out while shaders warm and buffers resize. A pause drops the window under way but keeps the streak of slow windows.</li>
+</ul>
+<p>The step is a <b>ceiling</b> on what Auto gives this device, written to the store and flushed at once, so the next launch starts under it; the menu's "Auto: ..." shows it. It is never raised on its own. The player can still pick any quality, which the ceiling doesn't touch. Off a phone or tablet the watcher is off, as the pick is: the Editor would otherwise lower its own Auto under the profiler. Each step is logged as a warning (<code>[GraphicsQuality] Auto stepped down ...</code>), so it shows in a release build's logcat.</p>
+<h1><a class="anchor" id="autotoc_md1209"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -185,21 +196,23 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>IGraphicsQuality</code>   </td><td class="markdownTableBodyNone">The quality the game draws at: <code>Current</code> (reactive) and its <code>Tier</code>. What the effects read    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>IGraphicsQualitySelection</code> / <code>GraphicsQualityModel</code>   </td><td class="markdownTableBodyNone">The player's side, for the settings menu: the <code>Detected</code> quality Auto gives and the player's <code>Choice</code>. <code>Choose</code> holds at once and writes the choice to the store; <code>Save</code> flushes it, as the menu does on closing. The model (plain C#) is both    </td></tr>
+<td class="markdownTableBodyNone"><code>IGraphicsQualitySelection</code> / <code>GraphicsQualityModel</code>   </td><td class="markdownTableBodyNone">The player's side, for the settings menu: the <code>Detected</code> quality Auto gives (under any ceiling) and the player's <code>Choice</code>. <code>Choose</code> holds at once and writes the choice to the store; <code>Save</code> flushes it, as the menu does on closing. <code>StepDownAuto</code> lowers the ceiling, for the watcher. The model (plain C#) is both    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>IGraphicsQualityStore</code> / <code>PlayerPrefsGraphicsQualityStore</code>   </td><td class="markdownTableBodyNone">Keeps the choice between launches, by name (key <code>GraphicsQuality</code>); nothing saved is Auto    </td></tr>
+<td class="markdownTableBodyNone"><code>IGraphicsQualityStore</code> / <code>PlayerPrefsGraphicsQualityStore</code>   </td><td class="markdownTableBodyNone">Keeps the choice between launches, by name (key <code>GraphicsQuality</code>; nothing saved is Auto), and Auto's ceiling (key <code>GraphicsQuality.AutoCeiling</code>; nothing saved is none)    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>GraphicsQualityWatcher</code>   </td><td class="markdownTableBodyNone">Plain C# (<code>ITickable</code>). Steps Auto down a quality when play stays too slow (above)    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>GraphicsQualityController</code>   </td><td class="markdownTableBodyNone">Plain C# (<code>IStartable</code>). Lays the render scale and the frame-rate cap on as the quality changes, and puts the pipeline's render scale back on leaving (in the Editor the pipeline asset is a file on disk)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>GraphicsQualityDetection</code>   </td><td class="markdownTableBodyNone">Auto's pick for a <code>DeviceProfile</code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>DeviceProfile</code>   </td><td class="markdownTableBodyNone">What the pick reads of a device    </td></tr>
+<td class="markdownTableBodyNone"><code>GraphicsQualityDetection</code>   </td><td class="markdownTableBodyNone">Auto's pick for a <code>DeviceProfile</code>    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>DeviceProfile</code>   </td><td class="markdownTableBodyNone">What the pick reads of a device    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>ScreenBuffer</code>   </td><td class="markdownTableBodyNone">The size of a screen-sized buffer at a downscale, as the quality shares it   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md1209"></a>
+<h1><a class="anchor" id="autotoc_md1210"></a>
 Wiring</h1>
-<p><code>Game/AppLifetimeScope</code> registers the settings (<code>_graphicsQualitySettings</code>, falling back to the class's defaults when unassigned), the store, the device (<code>DeviceProfile.Current</code>, read once), the model (as both interfaces) and the controller, first, so every scope resolves the one quality from the app's root. The launch screen's <code>Game/LaunchSettingsController</code> shows and sets it. </p>
+<p><code>Game/AppLifetimeScope</code> registers the settings (<code>_graphicsQualitySettings</code>, falling back to the class's defaults when unassigned), the store, the device (<code>DeviceProfile.Current</code>, read once), the model (as both interfaces) and the controller, first, so every scope resolves the one quality from the app's root. The launch screen's <code>Game/LaunchSettingsController</code> shows and sets it. <code>Game/GameScopeRegistration</code> registers the watcher beside the thermal governor, as it reads the game's navigation, pause and cinematic state. </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

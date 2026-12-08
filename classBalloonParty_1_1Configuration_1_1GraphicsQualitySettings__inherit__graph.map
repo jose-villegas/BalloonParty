@@ -1,9 +1,11 @@
 <map id="BalloonParty.Configuration.GraphicsQualitySettings" name="BalloonParty.Configuration.GraphicsQualitySettings">
-<area shape="rect" id="Node000001" title=" " alt="" coords="65,191,261,235"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,134,134"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,142,143,189,138,191,93,147"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, and how Auto picks one for the device." alt="" coords="158,98,354,143"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,152,186,193,183,188,221,154"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="134,5,379,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="258,63,259,99,254,97,255,68"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="543,28,739,72"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="333,5,461,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="477,26,545,37,540,38,477,32"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, how Auto picks one for the device, and when it gives one up." alt="" coords="299,57,495,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="510,63,545,61,540,62,511,68"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="5,22,251,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="266,60,301,66,295,67,266,65"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html" title="When Auto gives up a quality the device can&#39;t hold (GraphicsQualityWatcher)." alt="" coords="17,92,239,136"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="254,95,301,91,296,92,255,100"/>
 </map>

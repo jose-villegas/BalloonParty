@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"UnbreakableFormationLook_8cs.html":[7,0,1,5,12],
+"UnbreakableFormationService_8cs.html":[7,0,1,1,13],
 "UnbreakableFormationService_8cs.html#a832e8f52fca5a678819ec96269dcb532":[7,0,1,1,13,1],
 "UnbreakableFormationSettings_8cs.html":[7,0,3,0,30],
 "UnitCircleAttribute_8cs.html":[7,0,14,52],
@@ -9,7 +11,7 @@ var NAVTREEINDEX5 =
 "UpgradeCardSlotBuilder_8cs.html":[7,0,6,60],
 "UpgradeCardText_8cs.html":[7,0,14,53],
 "UpgradeCardView_8cs.html":[7,0,18,7,2],
-"UpgradeSettings_8cs.html":[7,0,3,36],
+"UpgradeSettings_8cs.html":[7,0,3,37],
 "VariationPicker_8cs.html":[7,0,0,23],
 "VectorExtensions_8cs.html":[7,0,14,4,22],
 "VectorMathExtensions_8cs.html":[7,0,14,4,23],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a48c3170743a4904ade4e383e90a923be":[6,0,0,0,0,3,7],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a4983529e73b7273fb3055d0c5a67665b":[5,0,0,0,0,3,40],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a4983529e73b7273fb3055d0c5a67665b":[6,0,0,0,0,3,40],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a4d82270e292819d69a908e79158d9245":[5,0,0,0,0,3,33],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a4d82270e292819d69a908e79158d9245":[6,0,0,0,0,3,33],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a57923f1c1d7cc3cd9241ce034cbe9390":[5,0,0,0,0,3,11]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a4d82270e292819d69a908e79158d9245":[5,0,0,0,0,3,33]
 };

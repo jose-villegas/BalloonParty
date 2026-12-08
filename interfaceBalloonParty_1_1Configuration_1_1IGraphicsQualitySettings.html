@@ -115,21 +115,21 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Configuration_1_1IGraphicsQua
 </div><!--header-->
 <div class="contents">
 
-<p>The three qualities' costs, and how Auto picks one for the device.  
+<p>The three qualities' costs, how Auto picks one for the device, and when it gives one up.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Configuration.IGraphicsQualitySettings:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings__inherit__graph.svg" width="256" height="242"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings__inherit__graph.svg" width="100%" height="394"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-1-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Configuration.IGraphicsQualitySettings:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings__coll__graph.svg" width="256" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings__coll__graph.svg" width="500" height="126"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -148,15 +148,36 @@ Properties</h2></td></tr>
 <tr class="memitem:ab7d90c94be2479be224a6b60e66e13ff" id="r_ab7d90c94be2479be224a6b60e66e13ff"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#ab7d90c94be2479be224a6b60e66e13ff">HighFromMemoryMb</a><code> [get]</code></td></tr>
 <tr class="memdesc:ab7d90c94be2479be224a6b60e66e13ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">A phone with less memory than this is at most Medium.  <br /></td></tr>
 <tr class="separator:ab7d90c94be2479be224a6b60e66e13ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5ef40af9ac91d07b87410353945c69b" id="r_ae5ef40af9ac91d07b87410353945c69b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#ae5ef40af9ac91d07b87410353945c69b">HitchSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:ae5ef40af9ac91d07b87410353945c69b"><td class="mdescLeft">&#160;</td><td class="mdescRight">A frame longer than this is a load or a return from the background, and is left out.  <br /></td></tr>
+<tr class="separator:ae5ef40af9ac91d07b87410353945c69b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2d6fda8db0a78ab3553861070c09350b" id="r_a2d6fda8db0a78ab3553861070c09350b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#a2d6fda8db0a78ab3553861070c09350b">LowBelowMemoryMb</a><code> [get]</code></td></tr>
 <tr class="memdesc:a2d6fda8db0a78ab3553861070c09350b"><td class="mdescLeft">&#160;</td><td class="mdescRight">A phone with less memory than this is Low, whatever its GPU.  <br /></td></tr>
 <tr class="separator:a2d6fda8db0a78ab3553861070c09350b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a605ac568bbea9bce239a6ecae49b278e" id="r_a605ac568bbea9bce239a6ecae49b278e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a605ac568bbea9bce239a6ecae49b278e">MissedTargetFactor</a><code> [get]</code></td></tr>
+<tr class="memdesc:a605ac568bbea9bce239a6ecae49b278e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Under a target below <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9" title="A frame slower than this rate is slow, whatever the game asks for.">SlowBelowFps</a> (a run pinned at 30), a frame is slow only past this many times the target's length.  <br /></td></tr>
+<tr class="separator:a605ac568bbea9bce239a6ecae49b278e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af54952efd72e3101c5e8fd297fa1ac3d" id="r_af54952efd72e3101c5e8fd297fa1ac3d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#af54952efd72e3101c5e8fd297fa1ac3d">SettleSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:af54952efd72e3101c5e8fd297fa1ac3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play time left out after play starts or resumes, or the quality changes, while it settles.  <br /></td></tr>
+<tr class="separator:af54952efd72e3101c5e8fd297fa1ac3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a46c19e9c58bc776180b234e9cd004cd9" id="r_a46c19e9c58bc776180b234e9cd004cd9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9">SlowBelowFps</a><code> [get]</code></td></tr>
+<tr class="memdesc:a46c19e9c58bc776180b234e9cd004cd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A frame slower than this rate is slow, whatever the game asks for.  <br /></td></tr>
+<tr class="separator:a46c19e9c58bc776180b234e9cd004cd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adf144c4c6d5cd9dda27c91386fb06327" id="r_adf144c4c6d5cd9dda27c91386fb06327"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adf144c4c6d5cd9dda27c91386fb06327">SlowTimeShare</a><code> [get]</code></td></tr>
+<tr class="memdesc:adf144c4c6d5cd9dda27c91386fb06327"><td class="mdescLeft">&#160;</td><td class="mdescRight">The share of a window's time spent in slow frames that makes the window slow.  <br /></td></tr>
+<tr class="separator:adf144c4c6d5cd9dda27c91386fb06327"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb83a6eb0c1daaebca3148a4faafc50b" id="r_adb83a6eb0c1daaebca3148a4faafc50b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adb83a6eb0c1daaebca3148a4faafc50b">SlowWindowsToStep</a><code> [get]</code></td></tr>
+<tr class="memdesc:adb83a6eb0c1daaebca3148a4faafc50b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slow windows in a row that step Auto down a quality.  <br /></td></tr>
+<tr class="separator:adb83a6eb0c1daaebca3148a4faafc50b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af00533a29ebbb3ee67f102f0bc1cebcc" id="r_af00533a29ebbb3ee67f102f0bc1cebcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#af00533a29ebbb3ee67f102f0bc1cebcc">UnknownGpu</a><code> [get]</code></td></tr>
 <tr class="memdesc:af00533a29ebbb3ee67f102f0bc1cebcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quality a phone gets when no rule knows its GPU.  <br /></td></tr>
 <tr class="separator:af00533a29ebbb3ee67f102f0bc1cebcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1114b99a1c76a4e4e03342cae3eec7e8" id="r_a1114b99a1c76a4e4e03342cae3eec7e8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a1114b99a1c76a4e4e03342cae3eec7e8">WindowSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:a1114b99a1c76a4e4e03342cae3eec7e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The play time one verdict is taken over.  <br /></td></tr>
+<tr class="separator:a1114b99a1c76a4e4e03342cae3eec7e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The three qualities' costs, and how Auto picks one for the device. </p>
+<div class="textblock"><p>The three qualities' costs, how Auto picks one for the device, and when it gives one up. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a289c2d562bcc8898af7ee223e83bc68c" name="a289c2d562bcc8898af7ee223e83bc68c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a289c2d562bcc8898af7ee223e83bc68c">&#9670;&#160;</a></span>TierFor()</h2>
@@ -256,6 +277,32 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="ae5ef40af9ac91d07b87410353945c69b" name="ae5ef40af9ac91d07b87410353945c69b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5ef40af9ac91d07b87410353945c69b">&#9670;&#160;</a></span>HitchSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.IGraphicsQualityWatchSettings.HitchSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A frame longer than this is a load or a return from the background, and is left out. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#ad9097b7c5396a15ec698f26649a74c93">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
 <a id="a2d6fda8db0a78ab3553861070c09350b" name="a2d6fda8db0a78ab3553861070c09350b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2d6fda8db0a78ab3553861070c09350b">&#9670;&#160;</a></span>LowBelowMemoryMb</h2>
 
@@ -282,6 +329,136 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="a605ac568bbea9bce239a6ecae49b278e" name="a605ac568bbea9bce239a6ecae49b278e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a605ac568bbea9bce239a6ecae49b278e">&#9670;&#160;</a></span>MissedTargetFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.IGraphicsQualityWatchSettings.MissedTargetFactor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Under a target below <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9" title="A frame slower than this rate is slow, whatever the game asks for.">SlowBelowFps</a> (a run pinned at 30), a frame is slow only past this many times the target's length. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a4d8f366c219e4a9bc01cbad61017f5c7">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
+<a id="af54952efd72e3101c5e8fd297fa1ac3d" name="af54952efd72e3101c5e8fd297fa1ac3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af54952efd72e3101c5e8fd297fa1ac3d">&#9670;&#160;</a></span>SettleSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.IGraphicsQualityWatchSettings.SettleSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Play time left out after play starts or resumes, or the quality changes, while it settles. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#af44c79aa8d3c9f784461b70db2de6e58">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
+<a id="a46c19e9c58bc776180b234e9cd004cd9" name="a46c19e9c58bc776180b234e9cd004cd9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a46c19e9c58bc776180b234e9cd004cd9">&#9670;&#160;</a></span>SlowBelowFps</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.IGraphicsQualityWatchSettings.SlowBelowFps</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A frame slower than this rate is slow, whatever the game asks for. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#afa2c4f8ab91ae3ca10b69361cf840b83">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
+<a id="adf144c4c6d5cd9dda27c91386fb06327" name="adf144c4c6d5cd9dda27c91386fb06327"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adf144c4c6d5cd9dda27c91386fb06327">&#9670;&#160;</a></span>SlowTimeShare</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.IGraphicsQualityWatchSettings.SlowTimeShare</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The share of a window's time spent in slow frames that makes the window slow. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a08897e3406d320bb4ef969b65bb82e53">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
+<a id="adb83a6eb0c1daaebca3148a4faafc50b" name="adb83a6eb0c1daaebca3148a4faafc50b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb83a6eb0c1daaebca3148a4faafc50b">&#9670;&#160;</a></span>SlowWindowsToStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.IGraphicsQualityWatchSettings.SlowWindowsToStep</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Slow windows in a row that step Auto down a quality. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#ab2b6b5235ffe649c38acd3ae3a649e0b">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
 <a id="af00533a29ebbb3ee67f102f0bc1cebcc" name="af00533a29ebbb3ee67f102f0bc1cebcc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af00533a29ebbb3ee67f102f0bc1cebcc">&#9670;&#160;</a></span>UnknownGpu</h2>
 
@@ -305,6 +482,32 @@ Properties</h2></td></tr>
 <p>The quality a phone gets when no rule knows its GPU. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a4196d00a8271cbecc21971525b299f03">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
+
+</div>
+</div>
+<a id="a1114b99a1c76a4e4e03342cae3eec7e8" name="a1114b99a1c76a4e4e03342cae3eec7e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1114b99a1c76a4e4e03342cae3eec7e8">&#9670;&#160;</a></span>WindowSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.IGraphicsQualityWatchSettings.WindowSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The play time one verdict is taken over. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6aa6d31040662d65227ff16123610d5c">BalloonParty.Configuration.GraphicsQualitySettings</a>.</p>
 
 </div>
 </div>

@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, and how Auto picks one for the device.">
+<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, how Auto picks one for the device, and when it gives one up.">
 <polygon fill="white" stroke="#666666" points="165.62,-103 18.38,-103 18.38,-69.5 165.62,-69.5 165.62,-103"/>
 <text xml:space="preserve" text-anchor="start" x="26.38" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="92" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualitySettings</text>

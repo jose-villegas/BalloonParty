@@ -124,7 +124,7 @@ var sectionId = 'dynsection-1';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, and how Auto picks one for the device.">
+<g id="a_Node000005"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, how Auto picks one for the device, and when it gives one up.">
 <polygon fill="white" stroke="#666666" points="370.88,-85.5 223.62,-85.5 223.62,-52 370.88,-52 370.88,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="231.62" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="297.25" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualitySettings</text>
@@ -145,9 +145,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" target="_top" xlink:title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto.">
-<polygon fill="white" stroke="#666666" points="184,-85.5 0,-85.5 0,-52 184,-52 184,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
-<text xml:space="preserve" text-anchor="middle" x="92" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityDetectionSettings</text>
+<polygon fill="white" stroke="#666666" points="184,-104.5 0,-104.5 0,-71 184,-71 184,-104.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-91" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="92" y="-78.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityDetectionSettings</text>
 </a>
 </g>
 </g>
@@ -155,25 +155,44 @@ var sectionId = 'dynsection-1';
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node6&#45;&gt;Node5</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M195.61,-68.75C204.95,-68.75 214.29,-68.75 223.3,-68.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="195.73,-65.25 185.73,-68.75 195.73,-72.25 195.73,-65.25"/>
+<path fill="none" stroke="#63b8ff" d="M195.61,-78.16C204.95,-77.28 214.29,-76.41 223.3,-75.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="195.36,-74.67 185.73,-79.08 196.01,-81.64 195.36,-74.67"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html" target="_top" xlink:title="Where GraphicsQualityModel keeps the player&#39;s quality choice between launches.">
+<g id="a_Node000007"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html" target="_top" xlink:title="When Auto gives up a quality the device can&#39;t hold (GraphicsQualityWatcher).">
+<polygon fill="white" stroke="#666666" points="175.38,-52.5 8.62,-52.5 8.62,-19 175.38,-19 175.38,-52.5"/>
+<text xml:space="preserve" text-anchor="start" x="16.62" y="-39" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="92" y="-26.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityWatchSettings</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node5 -->
+<g id="edge6_Node000005_Node000007" class="edge">
+<title>Node7&#45;&gt;Node5</title>
+<g id="a_edge6_Node000005_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M186.88,-50.99C199.16,-52.99 211.59,-55 223.45,-56.93"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="187.6,-47.56 177.16,-49.41 186.47,-54.47 187.6,-47.56"/>
+</a>
+</g>
+</g>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html" target="_top" xlink:title="Where GraphicsQualityModel keeps the player&#39;s quality choice between launches.">
 <polygon fill="white" stroke="#666666" points="373.5,-33.5 221,-33.5 221,0 373.5,0 373.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="229" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Quality.</text>
 <text xml:space="preserve" text-anchor="middle" x="297.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityStore</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node1 -->
-<g id="edge6_Node000001_Node000007" class="edge">
-<title>Node7&#45;&gt;Node1</title>
-<g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node1 -->
+<g id="edge7_Node000001_Node000008" class="edge">
+<title>Node8&#45;&gt;Node1</title>
+<g id="a_edge7_Node000001_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M361.61,-37.57C385.8,-45.65 413.61,-55.09 438.75,-64 454.55,-69.6 471.76,-75.94 487.05,-81.66"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="362.79,-34.28 352.2,-34.44 360.58,-40.92 362.79,-34.28"/>
 </a>

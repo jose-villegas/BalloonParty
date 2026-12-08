@@ -709,6 +709,9 @@ var hierarchy =
     [ "BalloonParty.Configuration.IGraphicsQualityTier", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html", [
       [ "BalloonParty.Configuration.GraphicsQualityTierSettings", "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html", null ]
     ] ],
+    [ "BalloonParty.Configuration.IGraphicsQualityWatchSettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html", [
+      [ "BalloonParty.Configuration.IGraphicsQualitySettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html", null ]
+    ] ],
     [ "BalloonParty.Configuration.GridActors.IGridActorConfiguration", "interfaceBalloonParty_1_1Configuration_1_1GridActors_1_1IGridActorConfiguration.html", [
       [ "BalloonParty.Configuration.GridActors.GridActorConfiguration", "classBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorConfiguration.html", null ]
     ] ],
@@ -1423,6 +1426,7 @@ var hierarchy =
       [ "BalloonParty.Scenario.BackgroundFieldService", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html", null ],
       [ "BalloonParty.Scenario.SmokeFieldService", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html", null ],
       [ "BalloonParty.Shared.Disturbance.DisturbanceFieldService", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html", null ],
+      [ "BalloonParty.Shared.Quality.GraphicsQualityWatcher", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher.html", null ],
       [ "BalloonParty.Shared.Rendering.ShaderTimeService", "classBalloonParty_1_1Shared_1_1Rendering_1_1ShaderTimeService.html", null ],
       [ "BalloonParty.Shared.SceneLight.SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", null ],
       [ "BalloonParty.Shared.SceneLight.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", null ],

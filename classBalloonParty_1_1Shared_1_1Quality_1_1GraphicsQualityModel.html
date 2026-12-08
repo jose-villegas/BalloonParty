@@ -146,6 +146,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a230fef09c6898d957ca0f868ef4c5283"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a52bdb106d0a9afa534ca834384bdde84" id="r_a52bdb106d0a9afa534ca834384bdde84"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a52bdb106d0a9afa534ca834384bdde84">Save</a> ()</td></tr>
 <tr class="separator:a52bdb106d0a9afa534ca834384bdde84"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a586cd78f9089ef2dbc1e52adbcb33ffb" id="r_a586cd78f9089ef2dbc1e52adbcb33ffb"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a586cd78f9089ef2dbc1e52adbcb33ffb">StepDownAuto</a> ()</td></tr>
+<tr class="memdesc:a586cd78f9089ef2dbc1e52adbcb33ffb"><td class="mdescLeft">&#160;</td><td class="mdescRight">On Auto, lowers what Auto gives this device by one quality and keeps it so on the device: play found the quality too slow to hold.  <br /></td></tr>
+<tr class="separator:a586cd78f9089ef2dbc1e52adbcb33ffb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -154,7 +157,7 @@ Properties</h2></td></tr>
 <tr class="memitem:a10f1458175d316211d3e1fa90e79cca1" id="r_a10f1458175d316211d3e1fa90e79cca1"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a10f1458175d316211d3e1fa90e79cca1">Current</a><code> [get]</code></td></tr>
 <tr class="separator:a10f1458175d316211d3e1fa90e79cca1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa4dc35f2c462548f09a7b45c7b5f382d" id="r_aa4dc35f2c462548f09a7b45c7b5f382d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4dc35f2c462548f09a7b45c7b5f382d">Detected</a><code> [get]</code></td></tr>
-<tr class="memdesc:aa4dc35f2c462548f09a7b45c7b5f382d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quality Auto gives this device.  <br /></td></tr>
+<tr class="memdesc:aa4dc35f2c462548f09a7b45c7b5f382d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quality Auto gives this device: the launch-time pick, under any ceiling play has set.  <br /></td></tr>
 <tr class="separator:aa4dc35f2c462548f09a7b45c7b5f382d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a53e7a7b31e947d7d842cf30aa021d5f9" id="r_a53e7a7b31e947d7d842cf30aa021d5f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html">IGraphicsQualityTier</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53e7a7b31e947d7d842cf30aa021d5f9">Tier</a><code> [get]</code></td></tr>
 <tr class="memdesc:a53e7a7b31e947d7d842cf30aa021d5f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">What <a class="el" href="#a10f1458175d316211d3e1fa90e79cca1">Current</a> costs: the share of each effect's resolution, refresh and count.  <br /></td></tr>
@@ -171,6 +174,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a1a2ed43faf457b9fee8758d2b7f3346a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaa0442f964d3c2fb22b7a3bde9c31064" id="r_aaa0442f964d3c2fb22b7a3bde9c31064"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa0442f964d3c2fb22b7a3bde9c31064">_current</a></td></tr>
 <tr class="separator:aaa0442f964d3c2fb22b7a3bde9c31064"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c8ee30ab384b5c329deb7460f80f633" id="r_a8c8ee30ab384b5c329deb7460f80f633"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c8ee30ab384b5c329deb7460f80f633">_detected</a></td></tr>
+<tr class="separator:a8c8ee30ab384b5c329deb7460f80f633"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b002f980d154e43ff5b2a08c535e73c" id="r_a7b002f980d154e43ff5b2a08c535e73c"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html">IGraphicsQualitySettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b002f980d154e43ff5b2a08c535e73c">_settings</a></td></tr>
 <tr class="separator:a7b002f980d154e43ff5b2a08c535e73c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88445b8a15b22f381f9b7ac86406b091" id="r_a88445b8a15b22f381f9b7ac86406b091"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html">IGraphicsQualityStore</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88445b8a15b22f381f9b7ac86406b091">_store</a></td></tr>
@@ -183,7 +188,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The quality the game draws at (Model). </p>
-<p>The device is read once, at launch, for the quality Auto gives it; the player's choice is read from <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html" title="Where GraphicsQualityModel keeps the player&#39;s quality choice between launches.">IGraphicsQualityStore</a> and written back on every change. <a class="el" href="classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html" title="Lays the graphics quality on the renderer as it changes: the pipeline&#39;s render scale and the frame-ra...">GraphicsQualityController</a> lays the quality on the renderer; each effect reads <a class="el" href="#a53e7a7b31e947d7d842cf30aa021d5f9" title="What Current costs: the share of each effect&#39;s resolution, refresh and count.">Tier</a> when it sizes its buffers and follows <a class="el" href="#a10f1458175d316211d3e1fa90e79cca1">Current</a> to resize them. </p>
+<p>The device is read once, at launch, for the quality Auto gives it, kept under any ceiling <a class="el" href="classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher.html" title="Steps Auto down a quality when the phone can&#39;t hold the one it was given (Controller).">GraphicsQualityWatcher</a> has found in play; the player's choice is read from <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html" title="Where GraphicsQualityModel keeps the player&#39;s quality choice between launches.">IGraphicsQualityStore</a> and written back on every change. <a class="el" href="classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html" title="Lays the graphics quality on the renderer as it changes: the pipeline&#39;s render scale and the frame-ra...">GraphicsQualityController</a> lays the quality on the renderer; each effect reads <a class="el" href="#a53e7a7b31e947d7d842cf30aa021d5f9" title="What Current costs: the share of each effect&#39;s resolution, refresh and count.">Tier</a> when it sizes its buffers and follows <a class="el" href="#a10f1458175d316211d3e1fa90e79cca1">Current</a> to resize them. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aac92a6e8044b679323ab710dea2110e4" name="aac92a6e8044b679323ab710dea2110e4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac92a6e8044b679323ab710dea2110e4">&#9670;&#160;</a></span>GraphicsQualityModel()</h2>
@@ -294,6 +299,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a586cd78f9089ef2dbc1e52adbcb33ffb" name="a586cd78f9089ef2dbc1e52adbcb33ffb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a586cd78f9089ef2dbc1e52adbcb33ffb">&#9670;&#160;</a></span>StepDownAuto()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Shared.Quality.GraphicsQualityModel.StepDownAuto </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>On Auto, lowers what Auto gives this device by one quality and keeps it so on the device: play found the quality too slow to hold. </p>
+<p>False, and nothing changes, off Auto or at Low. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html#a956bf4f6c3f7d5ac824d72e4bbb24335">BalloonParty.Shared.Quality.IGraphicsQualitySelection</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a1a2ed43faf457b9fee8758d2b7f3346a" name="a1a2ed43faf457b9fee8758d2b7f3346a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a2ed43faf457b9fee8758d2b7f3346a">&#9670;&#160;</a></span>_choice</h2>
@@ -328,6 +355,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly ReactiveProperty&lt;<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&gt; BalloonParty.Shared.Quality.GraphicsQualityModel._current</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c8ee30ab384b5c329deb7460f80f633" name="a8c8ee30ab384b5c329deb7460f80f633"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c8ee30ab384b5c329deb7460f80f633">&#9670;&#160;</a></span>_detected</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> BalloonParty.Shared.Quality.GraphicsQualityModel._detected</td>
         </tr>
       </table>
   </td>
@@ -474,7 +523,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The quality Auto gives this device. </p>
+<p>The quality Auto gives this device: the launch-time pick, under any ceiling play has set. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html#a06ffcbd7f57eddbc549a1201c4593568">BalloonParty.Shared.Quality.IGraphicsQualitySelection</a>.</p>
 

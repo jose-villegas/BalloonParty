@@ -120,14 +120,14 @@ $(function(){initNavTree('classBalloonParty_1_1Configuration_1_1GraphicsQualityS
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings__inherit__graph.svg" width="384" height="242"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings__inherit__graph.svg" width="100%" height="406"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-1-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Configuration.GraphicsQualitySettings:</div>
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings__coll__graph.svg" width="100%" height="432"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings__coll__graph.svg" width="100%" height="446"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -146,12 +146,33 @@ Properties</h2></td></tr>
 <tr class="memitem:af97564337af77350e70f3d6fa7d75fe5" id="r_af97564337af77350e70f3d6fa7d75fe5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af97564337af77350e70f3d6fa7d75fe5">HighFromMemoryMb</a><code> [get]</code></td></tr>
 <tr class="memdesc:af97564337af77350e70f3d6fa7d75fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">A phone with less memory than this is at most Medium.  <br /></td></tr>
 <tr class="separator:af97564337af77350e70f3d6fa7d75fe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9097b7c5396a15ec698f26649a74c93" id="r_ad9097b7c5396a15ec698f26649a74c93"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9097b7c5396a15ec698f26649a74c93">HitchSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:ad9097b7c5396a15ec698f26649a74c93"><td class="mdescLeft">&#160;</td><td class="mdescRight">A frame longer than this is a load or a return from the background, and is left out.  <br /></td></tr>
+<tr class="separator:ad9097b7c5396a15ec698f26649a74c93"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af409fc7a49efa2fd2d51bf9c03bf21dc" id="r_af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af409fc7a49efa2fd2d51bf9c03bf21dc">LowBelowMemoryMb</a><code> [get]</code></td></tr>
 <tr class="memdesc:af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">A phone with less memory than this is Low, whatever its GPU.  <br /></td></tr>
 <tr class="separator:af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4d8f366c219e4a9bc01cbad61017f5c7" id="r_a4d8f366c219e4a9bc01cbad61017f5c7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d8f366c219e4a9bc01cbad61017f5c7">MissedTargetFactor</a><code> [get]</code></td></tr>
+<tr class="memdesc:a4d8f366c219e4a9bc01cbad61017f5c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Under a target below <a class="el" href="#afa2c4f8ab91ae3ca10b69361cf840b83" title="A frame slower than this rate is slow, whatever the game asks for.">SlowBelowFps</a> (a run pinned at 30), a frame is slow only past this many times the target's length.  <br /></td></tr>
+<tr class="separator:a4d8f366c219e4a9bc01cbad61017f5c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af44c79aa8d3c9f784461b70db2de6e58" id="r_af44c79aa8d3c9f784461b70db2de6e58"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af44c79aa8d3c9f784461b70db2de6e58">SettleSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:af44c79aa8d3c9f784461b70db2de6e58"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play time left out after play starts or resumes, or the quality changes, while it settles.  <br /></td></tr>
+<tr class="separator:af44c79aa8d3c9f784461b70db2de6e58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa2c4f8ab91ae3ca10b69361cf840b83" id="r_afa2c4f8ab91ae3ca10b69361cf840b83"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa2c4f8ab91ae3ca10b69361cf840b83">SlowBelowFps</a><code> [get]</code></td></tr>
+<tr class="memdesc:afa2c4f8ab91ae3ca10b69361cf840b83"><td class="mdescLeft">&#160;</td><td class="mdescRight">A frame slower than this rate is slow, whatever the game asks for.  <br /></td></tr>
+<tr class="separator:afa2c4f8ab91ae3ca10b69361cf840b83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08897e3406d320bb4ef969b65bb82e53" id="r_a08897e3406d320bb4ef969b65bb82e53"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a08897e3406d320bb4ef969b65bb82e53">SlowTimeShare</a><code> [get]</code></td></tr>
+<tr class="memdesc:a08897e3406d320bb4ef969b65bb82e53"><td class="mdescLeft">&#160;</td><td class="mdescRight">The share of a window's time spent in slow frames that makes the window slow.  <br /></td></tr>
+<tr class="separator:a08897e3406d320bb4ef969b65bb82e53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2b6b5235ffe649c38acd3ae3a649e0b" id="r_ab2b6b5235ffe649c38acd3ae3a649e0b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2b6b5235ffe649c38acd3ae3a649e0b">SlowWindowsToStep</a><code> [get]</code></td></tr>
+<tr class="memdesc:ab2b6b5235ffe649c38acd3ae3a649e0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Slow windows in a row that step Auto down a quality.  <br /></td></tr>
+<tr class="separator:ab2b6b5235ffe649c38acd3ae3a649e0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4196d00a8271cbecc21971525b299f03" id="r_a4196d00a8271cbecc21971525b299f03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4196d00a8271cbecc21971525b299f03">UnknownGpu</a><code> [get]</code></td></tr>
 <tr class="memdesc:a4196d00a8271cbecc21971525b299f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">The quality a phone gets when no rule knows its GPU.  <br /></td></tr>
 <tr class="separator:a4196d00a8271cbecc21971525b299f03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6aa6d31040662d65227ff16123610d5c" id="r_a6aa6d31040662d65227ff16123610d5c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6aa6d31040662d65227ff16123610d5c">WindowSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:a6aa6d31040662d65227ff16123610d5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The play time one verdict is taken over.  <br /></td></tr>
+<tr class="separator:a6aa6d31040662d65227ff16123610d5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -163,14 +184,28 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a6fbe532925c082516970d720d499a8a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2881419c278fa5ae8b58d9bc44a05b36" id="r_a2881419c278fa5ae8b58d9bc44a05b36"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2881419c278fa5ae8b58d9bc44a05b36">_highFromMemoryMb</a> = 5000</td></tr>
 <tr class="separator:a2881419c278fa5ae8b58d9bc44a05b36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaf498c49e663c67397d3b2b2e76a2e63" id="r_aaf498c49e663c67397d3b2b2e76a2e63"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf498c49e663c67397d3b2b2e76a2e63">_hitchSeconds</a> = 0.25f</td></tr>
+<tr class="separator:aaf498c49e663c67397d3b2b2e76a2e63"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d2417906db50eb205285f49119ffc25" id="r_a0d2417906db50eb205285f49119ffc25"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html">GraphicsQualityTierSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d2417906db50eb205285f49119ffc25">_low</a> = new(0.7f, 60, 0.5f, 2f, 0.25f)</td></tr>
 <tr class="separator:a0d2417906db50eb205285f49119ffc25"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1284fb75fbfbf98645872dc7aa27fef5" id="r_a1284fb75fbfbf98645872dc7aa27fef5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1284fb75fbfbf98645872dc7aa27fef5">_lowBelowMemoryMb</a> = 3000</td></tr>
 <tr class="separator:a1284fb75fbfbf98645872dc7aa27fef5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac83c58c1d6f130e87c7553093706b61e" id="r_ac83c58c1d6f130e87c7553093706b61e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html">GraphicsQualityTierSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac83c58c1d6f130e87c7553093706b61e">_medium</a> = new(0.85f, 60, 0.75f, 1f, 0.5f)</td></tr>
 <tr class="separator:ac83c58c1d6f130e87c7553093706b61e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae55c6b57320b0ff75c1b05aa6d075588" id="r_ae55c6b57320b0ff75c1b05aa6d075588"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae55c6b57320b0ff75c1b05aa6d075588">_missedTargetFactor</a> = 1.5f</td></tr>
+<tr class="separator:ae55c6b57320b0ff75c1b05aa6d075588"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8be23e7a3b34ebd9866870833806c53" id="r_ab8be23e7a3b34ebd9866870833806c53"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8be23e7a3b34ebd9866870833806c53">_settleSeconds</a> = 3f</td></tr>
+<tr class="separator:ab8be23e7a3b34ebd9866870833806c53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dad538f103edb309de96d7fd1a8d83d" id="r_a6dad538f103edb309de96d7fd1a8d83d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6dad538f103edb309de96d7fd1a8d83d">_slowBelowFps</a> = 45</td></tr>
+<tr class="separator:a6dad538f103edb309de96d7fd1a8d83d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4940b5f6bf3a187cdbfcb7db3e4efb4" id="r_af4940b5f6bf3a187cdbfcb7db3e4efb4"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4940b5f6bf3a187cdbfcb7db3e4efb4">_slowTimeShare</a> = 0.25f</td></tr>
+<tr class="separator:af4940b5f6bf3a187cdbfcb7db3e4efb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a41b7fb01a18b45985620fc2cd4570383" id="r_a41b7fb01a18b45985620fc2cd4570383"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41b7fb01a18b45985620fc2cd4570383">_slowWindowsToStep</a> = 3</td></tr>
+<tr class="separator:a41b7fb01a18b45985620fc2cd4570383"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf876ef60a7ce5b39ca8dd7f4c7cf1a3" id="r_abf876ef60a7ce5b39ca8dd7f4c7cf1a3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf876ef60a7ce5b39ca8dd7f4c7cf1a3">_unknownGpu</a> = GraphicsQuality.Medium</td></tr>
 <tr class="separator:abf876ef60a7ce5b39ca8dd7f4c7cf1a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a166e9fb8f6cac86ccb8bc0fa6e429871" id="r_a166e9fb8f6cac86ccb8bc0fa6e429871"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a166e9fb8f6cac86ccb8bc0fa6e429871">_windowSeconds</a> = 10f</td></tr>
+<tr class="separator:a166e9fb8f6cac86ccb8bc0fa6e429871"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="abc2684d19bcb0057ee9913f9884c1565" name="abc2684d19bcb0057ee9913f9884c1565"></a>
@@ -302,6 +337,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aaf498c49e663c67397d3b2b2e76a2e63" name="aaf498c49e663c67397d3b2b2e76a2e63"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf498c49e663c67397d3b2b2e76a2e63">&#9670;&#160;</a></span>_hitchSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._hitchSeconds = 0.25f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a0d2417906db50eb205285f49119ffc25" name="a0d2417906db50eb205285f49119ffc25"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d2417906db50eb205285f49119ffc25">&#9670;&#160;</a></span>_low</h2>
 
@@ -368,6 +425,116 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae55c6b57320b0ff75c1b05aa6d075588" name="ae55c6b57320b0ff75c1b05aa6d075588"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae55c6b57320b0ff75c1b05aa6d075588">&#9670;&#160;</a></span>_missedTargetFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._missedTargetFactor = 1.5f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab8be23e7a3b34ebd9866870833806c53" name="ab8be23e7a3b34ebd9866870833806c53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8be23e7a3b34ebd9866870833806c53">&#9670;&#160;</a></span>_settleSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._settleSeconds = 3f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6dad538f103edb309de96d7fd1a8d83d" name="a6dad538f103edb309de96d7fd1a8d83d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dad538f103edb309de96d7fd1a8d83d">&#9670;&#160;</a></span>_slowBelowFps</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.GraphicsQualitySettings._slowBelowFps = 45</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af4940b5f6bf3a187cdbfcb7db3e4efb4" name="af4940b5f6bf3a187cdbfcb7db3e4efb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4940b5f6bf3a187cdbfcb7db3e4efb4">&#9670;&#160;</a></span>_slowTimeShare</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._slowTimeShare = 0.25f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a41b7fb01a18b45985620fc2cd4570383" name="a41b7fb01a18b45985620fc2cd4570383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b7fb01a18b45985620fc2cd4570383">&#9670;&#160;</a></span>_slowWindowsToStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.GraphicsQualitySettings._slowWindowsToStep = 3</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abf876ef60a7ce5b39ca8dd7f4c7cf1a3" name="abf876ef60a7ce5b39ca8dd7f4c7cf1a3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abf876ef60a7ce5b39ca8dd7f4c7cf1a3">&#9670;&#160;</a></span>_unknownGpu</h2>
 
@@ -379,6 +546,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> BalloonParty.Configuration.GraphicsQualitySettings._unknownGpu = GraphicsQuality.Medium</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a166e9fb8f6cac86ccb8bc0fa6e429871" name="a166e9fb8f6cac86ccb8bc0fa6e429871"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a166e9fb8f6cac86ccb8bc0fa6e429871">&#9670;&#160;</a></span>_windowSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._windowSeconds = 10f</td>
         </tr>
       </table>
   </td>
@@ -469,6 +658,32 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad9097b7c5396a15ec698f26649a74c93" name="ad9097b7c5396a15ec698f26649a74c93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9097b7c5396a15ec698f26649a74c93">&#9670;&#160;</a></span>HitchSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.HitchSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A frame longer than this is a load or a return from the background, and is left out. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#ae5ef40af9ac91d07b87410353945c69b">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
 <a id="af409fc7a49efa2fd2d51bf9c03bf21dc" name="af409fc7a49efa2fd2d51bf9c03bf21dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af409fc7a49efa2fd2d51bf9c03bf21dc">&#9670;&#160;</a></span>LowBelowMemoryMb</h2>
 
@@ -495,6 +710,136 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a4d8f366c219e4a9bc01cbad61017f5c7" name="a4d8f366c219e4a9bc01cbad61017f5c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4d8f366c219e4a9bc01cbad61017f5c7">&#9670;&#160;</a></span>MissedTargetFactor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.MissedTargetFactor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Under a target below <a class="el" href="#afa2c4f8ab91ae3ca10b69361cf840b83" title="A frame slower than this rate is slow, whatever the game asks for.">SlowBelowFps</a> (a run pinned at 30), a frame is slow only past this many times the target's length. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a605ac568bbea9bce239a6ecae49b278e">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
+<a id="af44c79aa8d3c9f784461b70db2de6e58" name="af44c79aa8d3c9f784461b70db2de6e58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af44c79aa8d3c9f784461b70db2de6e58">&#9670;&#160;</a></span>SettleSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.SettleSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Play time left out after play starts or resumes, or the quality changes, while it settles. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#af54952efd72e3101c5e8fd297fa1ac3d">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
+<a id="afa2c4f8ab91ae3ca10b69361cf840b83" name="afa2c4f8ab91ae3ca10b69361cf840b83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa2c4f8ab91ae3ca10b69361cf840b83">&#9670;&#160;</a></span>SlowBelowFps</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.GraphicsQualitySettings.SlowBelowFps</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A frame slower than this rate is slow, whatever the game asks for. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
+<a id="a08897e3406d320bb4ef969b65bb82e53" name="a08897e3406d320bb4ef969b65bb82e53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08897e3406d320bb4ef969b65bb82e53">&#9670;&#160;</a></span>SlowTimeShare</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.SlowTimeShare</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The share of a window's time spent in slow frames that makes the window slow. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adf144c4c6d5cd9dda27c91386fb06327">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
+<a id="ab2b6b5235ffe649c38acd3ae3a649e0b" name="ab2b6b5235ffe649c38acd3ae3a649e0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2b6b5235ffe649c38acd3ae3a649e0b">&#9670;&#160;</a></span>SlowWindowsToStep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.GraphicsQualitySettings.SlowWindowsToStep</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Slow windows in a row that step Auto down a quality. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adb83a6eb0c1daaebca3148a4faafc50b">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
+
+</div>
+</div>
 <a id="a4196d00a8271cbecc21971525b299f03" name="a4196d00a8271cbecc21971525b299f03"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4196d00a8271cbecc21971525b299f03">&#9670;&#160;</a></span>UnknownGpu</h2>
 
@@ -518,6 +863,32 @@ Private Attributes</h2></td></tr>
 <p>The quality a phone gets when no rule knows its GPU. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#af00533a29ebbb3ee67f102f0bc1cebcc">BalloonParty.Configuration.IGraphicsQualityDetectionSettings</a>.</p>
+
+</div>
+</div>
+<a id="a6aa6d31040662d65227ff16123610d5c" name="a6aa6d31040662d65227ff16123610d5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6aa6d31040662d65227ff16123610d5c">&#9670;&#160;</a></span>WindowSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.WindowSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The play time one verdict is taken over. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a1114b99a1c76a4e4e03342cae3eec7e8">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
 
 </div>
 </div>

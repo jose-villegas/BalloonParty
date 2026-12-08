@@ -110,6 +110,7 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsG
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pac-methods">Package Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore-members.html">List of all members</a>  </div>
@@ -139,13 +140,23 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a7ab9f804c33c4335bfc30389edf2835a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b4ec6e5aea4ad91a6e89c83f9b5ab59" id="r_a9b4ec6e5aea4ad91a6e89c83f9b5ab59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b4ec6e5aea4ad91a6e89c83f9b5ab59">Read</a> ()</td></tr>
 <tr class="separator:a9b4ec6e5aea4ad91a6e89c83f9b5ab59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fa095a90eeadfef71c7ca6a2553f021" id="r_a2fa095a90eeadfef71c7ca6a2553f021"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fa095a90eeadfef71c7ca6a2553f021">ReadAutoCeiling</a> ()</td></tr>
+<tr class="memdesc:a2fa095a90eeadfef71c7ca6a2553f021"><td class="mdescLeft">&#160;</td><td class="mdescRight">The highest quality Auto may give this device, once play found it too slow; null if it never was.  <br /></td></tr>
+<tr class="separator:a2fa095a90eeadfef71c7ca6a2553f021"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a099d62ca8c9fc774c8318550a9c89882" id="r_a099d62ca8c9fc774c8318550a9c89882"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a099d62ca8c9fc774c8318550a9c89882">Write</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice)</td></tr>
 <tr class="separator:a099d62ca8c9fc774c8318550a9c89882"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57dd30c30fef847c65e443189c8f8014" id="r_a57dd30c30fef847c65e443189c8f8014"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57dd30c30fef847c65e443189c8f8014">WriteAutoCeiling</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> ceiling)</td></tr>
+<tr class="separator:a57dd30c30fef847c65e443189c8f8014"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
 <tr class="memitem:afdbb136da0ecd30a7a62f88bd06f17b7" id="r_afdbb136da0ecd30a7a62f88bd06f17b7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdbb136da0ecd30a7a62f88bd06f17b7">PlayerPrefsGraphicsQualityStore</a> (string key)</td></tr>
 <tr class="separator:afdbb136da0ecd30a7a62f88bd06f17b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:ab0b5ba451848bc4e7c053dffb0ba7b7f" id="r_ab0b5ba451848bc4e7c053dffb0ba7b7f"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0b5ba451848bc4e7c053dffb0ba7b7f">Parse&lt; T &gt;</a> (string key, out T value)</td></tr>
+<tr class="separator:ab0b5ba451848bc4e7c053dffb0ba7b7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -154,6 +165,8 @@ Private Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
+<tr class="memitem:a06fd0432e58ddd9fb09d3086b5037228" id="r_a06fd0432e58ddd9fb09d3086b5037228"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06fd0432e58ddd9fb09d3086b5037228">CeilingSuffix</a> = &quot;.AutoCeiling&quot;</td></tr>
+<tr class="separator:a06fd0432e58ddd9fb09d3086b5037228"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abaa5e8627f6de850d89f34507f50c828" id="r_abaa5e8627f6de850d89f34507f50c828"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abaa5e8627f6de850d89f34507f50c828">DefaultKey</a> = &quot;GraphicsQuality&quot;</td></tr>
 <tr class="separator:abaa5e8627f6de850d89f34507f50c828"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -220,6 +233,44 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ab0b5ba451848bc4e7c053dffb0ba7b7f" name="ab0b5ba451848bc4e7c053dffb0ba7b7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0b5ba451848bc4e7c053dffb0ba7b7f">&#9670;&#160;</a></span>Parse&lt; T &gt;()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Shared.Quality.PlayerPrefsGraphicsQualityStore.Parse&lt; T &gt; </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out T</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="typeconstraint">
+<dl><dt><b>Type Constraints</b></dt><dd>
+<table border="0" cellspacing="2" cellpadding="0">
+<tr><td valign="top"><em>T</em></td><td>&#160;:</td><td valign="top"><em>struct</em></td><td>&#160;</td></tr>
+<tr><td valign="top"><em>T</em></td><td>&#160;:</td><td valign="top"><em>Enum</em></td><td>&#160;</td></tr>
+</table>
+</dd>
+</dl>
+</div>
+
+</div>
+</div>
 <a id="a9b4ec6e5aea4ad91a6e89c83f9b5ab59" name="a9b4ec6e5aea4ad91a6e89c83f9b5ab59"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9b4ec6e5aea4ad91a6e89c83f9b5ab59">&#9670;&#160;</a></span>Read()</h2>
 
@@ -236,6 +287,27 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html#a9d7b3fd2ccc5bef138d7d4f510e3180c">BalloonParty.Shared.Quality.IGraphicsQualityStore</a>.</p>
+
+</div>
+</div>
+<a id="a2fa095a90eeadfef71c7ca6a2553f021" name="a2fa095a90eeadfef71c7ca6a2553f021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fa095a90eeadfef71c7ca6a2553f021">&#9670;&#160;</a></span>ReadAutoCeiling()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a>? BalloonParty.Shared.Quality.PlayerPrefsGraphicsQualityStore.ReadAutoCeiling </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The highest quality Auto may give this device, once play found it too slow; null if it never was. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html#a8a0e650b43476fbd494815db40a1863f">BalloonParty.Shared.Quality.IGraphicsQualityStore</a>.</p>
 
 </div>
 </div>
@@ -258,6 +330,25 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a57dd30c30fef847c65e443189c8f8014" name="a57dd30c30fef847c65e443189c8f8014"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a57dd30c30fef847c65e443189c8f8014">&#9670;&#160;</a></span>WriteAutoCeiling()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Shared.Quality.PlayerPrefsGraphicsQualityStore.WriteAutoCeiling </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a></td>          <td class="paramname"><span class="paramname"><em>ceiling</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html#a0dd8285b983e91241d92d4ca565d9145">BalloonParty.Shared.Quality.IGraphicsQualityStore</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a1a9015d13f68785085f9dd000f7a1cd0" name="a1a9015d13f68785085f9dd000f7a1cd0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a9015d13f68785085f9dd000f7a1cd0">&#9670;&#160;</a></span>_key</h2>
@@ -275,6 +366,28 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a06fd0432e58ddd9fb09d3086b5037228" name="a06fd0432e58ddd9fb09d3086b5037228"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a06fd0432e58ddd9fb09d3086b5037228">&#9670;&#160;</a></span>CeilingSuffix</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.Shared.Quality.PlayerPrefsGraphicsQualityStore.CeilingSuffix = &quot;.AutoCeiling&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

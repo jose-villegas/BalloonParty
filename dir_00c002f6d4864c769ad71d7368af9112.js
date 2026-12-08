@@ -6,6 +6,7 @@ var dir_00c002f6d4864c769ad71d7368af9112 =
     [ "GraphicsQualityController.cs", "GraphicsQualityController_8cs.html", "GraphicsQualityController_8cs" ],
     [ "GraphicsQualityDetection.cs", "GraphicsQualityDetection_8cs.html", "GraphicsQualityDetection_8cs" ],
     [ "GraphicsQualityModel.cs", "GraphicsQualityModel_8cs.html", "GraphicsQualityModel_8cs" ],
+    [ "GraphicsQualityWatcher.cs", "GraphicsQualityWatcher_8cs.html", "GraphicsQualityWatcher_8cs" ],
     [ "IGraphicsQuality.cs", "IGraphicsQuality_8cs.html", "IGraphicsQuality_8cs" ],
     [ "IGraphicsQualitySelection.cs", "IGraphicsQualitySelection_8cs.html", "IGraphicsQualitySelection_8cs" ],
     [ "IGraphicsQualityStore.cs", "IGraphicsQualityStore_8cs.html", "IGraphicsQualityStore_8cs" ],

@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"ILaunchSettingsView_8cs.html":[7,0,7,22],
+"ILevelMetricsView_8cs.html":[7,0,7,10,9],
 "ILevelPacingConfiguration_8cs.html":[7,0,3,9,10],
 "ILevelParameters_8cs.html":[7,0,3,9,11],
 "ILevelProgress_8cs.html":[7,0,7,7,3],
@@ -20,7 +22,7 @@ var NAVTREEINDEX2 =
 "INukeFuseSettings_8cs.html":[7,0,3,0,17],
 "INukeOddsSettings_8cs.html":[7,0,3,0,18],
 "INukeOdds_8cs.html":[7,0,1,3,3],
-"IOverflowSettings_8cs.html":[7,0,3,22],
+"IOverflowSettings_8cs.html":[7,0,3,23],
 "IPaintReactive_8cs.html":[7,0,15,0,10],
 "IPaintable_8cs.html":[7,0,15,1,13],
 "IPaletteColorMasked_8cs.html":[7,0,3,10,3],
@@ -69,7 +71,7 @@ var NAVTREEINDEX2 =
 "ISceneLightRuntime_8cs.html":[7,0,14,12,0],
 "ISceneLightSettings_8cs.html":[7,0,3,5,15],
 "IScoreShapeCover_8cs.html":[7,0,7,9,0,4],
-"IScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,23],
+"IScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,24],
 "IScoreTrailBehaviour_8cs.html":[7,0,7,9,0,5],
 "IScoreTrailConfig_8cs.html":[7,0,14,37],
 "IScoreTrailReporter_8cs.html":[7,0,7,9,0,6],
@@ -100,7 +102,7 @@ var NAVTREEINDEX2 =
 "ISpinningItemVisual_8cs.html":[7,0,8,17],
 "ISplashEffect_8cs.html":[7,0,8,4,0],
 "ITelemetrySink_8cs.html":[7,0,7,10,12],
-"IThermalGovernorSettings_8cs.html":[7,0,3,25],
+"IThermalGovernorSettings_8cs.html":[7,0,3,26],
 "IThermalSource_8cs.html":[7,0,14,13,1],
 "ITimeOfDayNight_8cs.html":[7,0,14,12,1],
 "ITimeOfDaySettings_8cs.html":[7,0,3,5,21],
@@ -144,7 +146,7 @@ var NAVTREEINDEX2 =
 "ItemEffectParams_8cs.html":[7,0,8,1,2],
 "ItemEffectPlayer_8cs.html":[7,0,8,22],
 "ItemPreviewConfigEditor_8cs.html":[7,0,3,4,3],
-"ItemPreviewConfig_8cs.html":[7,0,3,24],
+"ItemPreviewConfig_8cs.html":[7,0,3,25],
 "ItemPreviewContext_8cs.html":[7,0,8,5,3],
 "ItemPreviewEntry_8cs.html":[7,0,8,5,4],
 "ItemPreviewPoolBootstrap_8cs.html":[7,0,8,5,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "MetricScope_8cs.html":[7,0,7,10,19],
 "MetricSet_8cs.html":[7,0,7,10,22],
 "MetricValueKind_8cs.html":[7,0,18,10,5],
-"MetricValueResolver_8cs.html":[7,0,18,10,6],
-"MetricsSnapshotBase_8cs.html":[7,0,7,10,23],
-"MoveWeightEvaluator_8cs.html":[7,0,15,2,4]
+"MetricValueResolver_8cs.html":[7,0,18,10,6]
 };

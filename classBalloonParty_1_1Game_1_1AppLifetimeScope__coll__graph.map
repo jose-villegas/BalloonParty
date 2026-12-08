@@ -18,8 +18,8 @@
 <area shape="poly" id="edge22_Node000018_Node000004" title=" " alt="" coords="500,595,705,638,700,640,500,600"/>
 <area shape="rect" id="Node000020" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html" title="Authored tuning for the effects clearing; wired into AppLifetimeScope." alt="" coords="691,707,911,751"/>
 <area shape="poly" id="edge25_Node000020_Node000004" title=" " alt="" coords="491,597,543,617,567,633,625,666,686,692,721,706,716,706,684,697,623,670,564,638,540,622,492,603"/>
-<area shape="rect" id="Node000022" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html" title=" " alt="" coords="703,789,899,834"/>
-<area shape="poly" id="edge28_Node000022_Node000004" title=" " alt="" coords="500,592,523,603,543,618,555,636,557,653,559,670,568,687,594,715,620,732,686,761,743,789,737,789,684,766,618,736,591,719,563,691,554,671,552,654,550,637,539,621,521,607,500,598"/>
+<area shape="rect" id="Node000022" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html" title=" " alt="" coords="703,799,899,843"/>
+<area shape="poly" id="edge28_Node000022_Node000004" title=" " alt="" coords="500,592,523,603,543,618,555,636,557,653,559,670,568,687,595,715,621,731,687,761,755,798,749,798,684,766,618,736,591,719,563,691,554,671,552,654,550,637,539,621,521,607,500,598"/>
 <area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="320,421,521,466"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="536,444,705,448,700,451,537,449"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="880,261,994,312,1055,344,1113,381,1149,410,1181,441,1232,499,1227,498,1177,444,1145,414,1110,386,1053,349,992,317,880,267"/>
@@ -48,13 +48,15 @@
 <area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="926,714,1019,693,1066,677,1110,656,1147,630,1181,600,1230,545,1234,542,1185,604,1151,634,1113,660,1068,681,1021,698,927,719"/>
 <area shape="rect" id="Node000021" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IEffectsClearingSettings.html" title="Read&#45;only tuning for the effects clearing (see Effects Layer Clearing): how wide a clearing each ball..." alt="" coords="308,771,533,815"/>
 <area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="547,769,693,747,688,748,549,774"/>
-<area shape="poly" id="edge27_Node000001_Node000022" title=" " alt="" coords="915,802,964,794,1015,780,1065,761,1110,734,1135,714,1157,690,1194,637,1221,584,1238,545,1242,542,1226,587,1198,639,1161,693,1138,718,1113,739,1067,766,1016,786,965,799,915,808"/>
-<area shape="rect" id="Node000023" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, and how Auto picks one for the device." alt="" coords="322,840,519,885"/>
-<area shape="poly" id="edge29_Node000022_Node000023" title=" " alt="" coords="534,845,705,824,700,825,535,850"/>
-<area shape="rect" id="Node000024" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="5,840,251,885"/>
-<area shape="poly" id="edge30_Node000023_Node000024" title=" " alt="" coords="266,860,325,862,320,863,266,865"/>
-<area shape="rect" id="Node000025" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html" title=" " alt="" coords="319,909,522,954"/>
-<area shape="poly" id="edge31_Node000022_Node000025" title=" " alt="" coords="538,924,599,914,660,898,721,867,769,835,774,834,724,872,662,902,601,920,538,929"/>
-<area shape="rect" id="Node000026" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html" title="What one quality costs, as shares of the game as it is made (High is 1 everywhere,..." alt="" coords="30,909,226,954"/>
-<area shape="poly" id="edge32_Node000025_Node000026" title=" " alt="" coords="242,929,321,931,316,932,242,934"/>
+<area shape="poly" id="edge27_Node000001_Node000022" title=" " alt="" coords="914,808,963,798,1014,783,1064,762,1110,735,1134,714,1156,690,1193,636,1220,584,1238,546,1242,542,1225,587,1198,639,1161,693,1138,717,1113,739,1067,767,1016,788,964,803,915,813"/>
+<area shape="rect" id="Node000023" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, how Auto picks one for the device, and when it gives one up." alt="" coords="322,840,519,885"/>
+<area shape="poly" id="edge29_Node000022_Node000023" title=" " alt="" coords="534,847,705,831,700,832,535,853"/>
+<area shape="rect" id="Node000024" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="5,771,251,815"/>
+<area shape="poly" id="edge30_Node000023_Node000024" title=" " alt="" coords="240,817,326,839,321,840,240,822"/>
+<area shape="rect" id="Node000025" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html" title="When Auto gives up a quality the device can&#39;t hold (GraphicsQualityWatcher)." alt="" coords="17,840,239,885"/>
+<area shape="poly" id="edge31_Node000023_Node000025" title=" " alt="" coords="254,860,325,862,319,863,255,865"/>
+<area shape="rect" id="Node000026" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html" title=" " alt="" coords="319,909,522,954"/>
+<area shape="poly" id="edge32_Node000022_Node000026" title=" " alt="" coords="537,925,599,916,660,900,719,873,767,845,772,843,722,878,662,905,600,921,538,930"/>
+<area shape="rect" id="Node000027" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html" title="What one quality costs, as shares of the game as it is made (High is 1 everywhere,..." alt="" coords="30,909,226,954"/>
+<area shape="poly" id="edge33_Node000026_Node000027" title=" " alt="" coords="242,929,321,931,316,932,242,934"/>
 </map>

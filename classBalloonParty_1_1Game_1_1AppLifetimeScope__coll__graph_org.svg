@@ -192,9 +192,9 @@
 <g id="Node000022" class="node">
 <title>Node22</title>
 <g id="a_Node000022"><a xlink:href="classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="670.38,-123.5 523.12,-123.5 523.12,-90 670.38,-90 670.38,-123.5"/>
-<text xml:space="preserve" text-anchor="start" x="531.12" y="-110" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
-<text xml:space="preserve" text-anchor="middle" x="596.75" y="-97.25" font-family="Helvetica,sans-Serif" font-size="10.00">GraphicsQualitySettings</text>
+<polygon fill="white" stroke="#666666" points="670.38,-116.5 523.12,-116.5 523.12,-83 670.38,-83 670.38,-116.5"/>
+<text xml:space="preserve" text-anchor="start" x="531.12" y="-103" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="596.75" y="-90.25" font-family="Helvetica,sans-Serif" font-size="10.00">GraphicsQualitySettings</text>
 </a>
 </g>
 </g>
@@ -202,7 +202,7 @@
 <g id="edge28_Node000022_Node000004" class="edge">
 <title>Node4&#45;&gt;Node22</title>
 <g id="a_edge28_Node000022_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M371.03,-269.36C382.4,-265.12 393.43,-259.15 402,-250.75 419.46,-233.63 404.74,-217.86 420,-198.75 449.39,-161.93 468.15,-164.38 510,-142.75 523.05,-136 537.66,-129.5 551.07,-123.93"/>
+<path fill="none" stroke="#63b8ff" d="M371.03,-269.36C382.4,-265.12 393.43,-259.15 402,-250.75 419.46,-233.63 404.74,-217.86 420,-198.75 449.39,-161.93 468.9,-165.78 510,-142.75 526.13,-133.71 544.39,-124.43 559.91,-116.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="369.96,-266.03 361.53,-272.45 372.13,-272.69 369.96,-266.03"/>
 </a>
 </g>
@@ -482,8 +482,8 @@
 <g id="edge27_Node000001_Node000022" class="edge">
 <title>Node22&#45;&gt;Node1</title>
 <g id="a_edge27_Node000001_Node000022"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M682.25,-111.79C729.32,-118.17 786.9,-132.25 829.75,-163 882.25,-200.67 914,-274.47 926.22,-307.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="682.69,-108.32 672.33,-110.55 681.82,-115.26 682.69,-108.32"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M681.79,-107.59C729,-115.48 786.86,-131.29 829.75,-163 881.58,-201.31 913.57,-274.45 926.03,-307.63"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="682.57,-104.17 672.15,-106.08 681.49,-111.09 682.57,-104.17"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="765.62" y="-166.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _graphicsQualitySettings</text>
@@ -491,7 +491,7 @@
 <!-- Node23 -->
 <g id="Node000023" class="node">
 <title>Node23</title>
-<g id="a_Node000023"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, and how Auto picks one for the device.">
+<g id="a_Node000023"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" target="_top" xlink:title="The three qualities&#39; costs, how Auto picks one for the device, and when it gives one up.">
 <polygon fill="white" stroke="#666666" points="385.12,-85.5 237.88,-85.5 237.88,-52 385.12,-52 385.12,-85.5"/>
 <text xml:space="preserve" text-anchor="start" x="245.88" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="311.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualitySettings</text>
@@ -502,8 +502,8 @@
 <g id="edge29_Node000022_Node000023" class="edge">
 <title>Node23&#45;&gt;Node22</title>
 <g id="a_edge29_Node000022_Node000023"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M396.83,-80.06C436.98,-85.45 484.52,-91.83 523.05,-97"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="397.32,-76.6 386.94,-78.74 396.39,-83.54 397.32,-76.6"/>
+<path fill="none" stroke="#63b8ff" d="M396.83,-77.98C436.98,-82.37 484.52,-87.58 523.05,-91.79"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="397.27,-74.51 386.95,-76.9 396.51,-81.47 397.27,-74.51"/>
 </a>
 </g>
 </g>
@@ -511,9 +511,9 @@
 <g id="Node000024" class="node">
 <title>Node24</title>
 <g id="a_Node000024"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" target="_top" xlink:title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto.">
-<polygon fill="white" stroke="#666666" points="184,-85.5 0,-85.5 0,-52 184,-52 184,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
-<text xml:space="preserve" text-anchor="middle" x="92" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityDetectionSettings</text>
+<polygon fill="white" stroke="#666666" points="184,-137.5 0,-137.5 0,-104 184,-104 184,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="92" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityDetectionSettings</text>
 </a>
 </g>
 </g>
@@ -521,47 +521,66 @@
 <g id="edge30_Node000023_Node000024" class="edge">
 <title>Node24&#45;&gt;Node23</title>
 <g id="a_edge30_Node000023_Node000024"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M195.62,-68.75C209.8,-68.75 224.11,-68.75 237.6,-68.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="195.81,-65.25 185.81,-68.75 195.81,-72.25 195.81,-65.25"/>
+<path fill="none" stroke="#63b8ff" d="M176.08,-100.89C196.67,-95.96 218.56,-90.73 238.57,-85.95"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="175.51,-97.43 166.59,-103.16 177.13,-104.23 175.51,-97.43"/>
 </a>
 </g>
 </g>
 <!-- Node25 -->
 <g id="Node000025" class="node">
 <title>Node25</title>
-<g id="a_Node000025"><a xlink:href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html" target="_top" xlink:title=" ">
+<g id="a_Node000025"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html" target="_top" xlink:title="When Auto gives up a quality the device can&#39;t hold (GraphicsQualityWatcher).">
+<polygon fill="white" stroke="#666666" points="175.38,-85.5 8.62,-85.5 8.62,-52 175.38,-52 175.38,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="16.62" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="92" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityWatchSettings</text>
+</a>
+</g>
+</g>
+<!-- Node25&#45;&gt;Node23 -->
+<g id="edge31_Node000023_Node000025" class="edge">
+<title>Node25&#45;&gt;Node23</title>
+<g id="a_edge31_Node000023_Node000025"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M186.89,-68.75C203.83,-68.75 221.26,-68.75 237.49,-68.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="187.36,-65.25 177.36,-68.75 187.36,-72.25 187.36,-65.25"/>
+</a>
+</g>
+</g>
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="387.75,-33.5 235.25,-33.5 235.25,0 387.75,0 387.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="243.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="311.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">GraphicsQualityTierSettings</text>
 </a>
 </g>
 </g>
-<!-- Node25&#45;&gt;Node22 -->
-<g id="edge31_Node000022_Node000025" class="edge">
-<title>Node25&#45;&gt;Node22</title>
-<g id="a_edge31_Node000022_Node000025"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M399.36,-20.57C429.39,-23.88 462.8,-29.85 492,-40.5 523.32,-51.93 554.99,-74.03 574.96,-89.55"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="399.84,-17.1 389.54,-19.58 399.14,-24.06 399.84,-17.1"/>
+<!-- Node26&#45;&gt;Node22 -->
+<g id="edge32_Node000022_Node000026" class="edge">
+<title>Node26&#45;&gt;Node22</title>
+<g id="a_edge32_Node000022_Node000026"><a xlink:title=" ">
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M399.14,-20.01C429.15,-23.02 462.61,-28.53 492,-38.5 522.11,-48.71 553.04,-68.39 573.2,-82.69"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="399.61,-16.54 389.33,-19.11 398.97,-23.51 399.61,-16.54"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="456" y="-69.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _high</text>
-<text xml:space="preserve" text-anchor="middle" x="456" y="-56.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_low</text>
-<text xml:space="preserve" text-anchor="middle" x="456" y="-43.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_medium</text>
+<text xml:space="preserve" text-anchor="middle" x="456" y="-67.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _high</text>
+<text xml:space="preserve" text-anchor="middle" x="456" y="-54.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_low</text>
+<text xml:space="preserve" text-anchor="middle" x="456" y="-41.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_medium</text>
 </g>
-<!-- Node26 -->
-<g id="Node000026" class="node">
-<title>Node26</title>
-<g id="a_Node000026"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html" target="_top" xlink:title="What one quality costs, as shares of the game as it is made (High is 1 everywhere,...">
+<!-- Node27 -->
+<g id="Node000027" class="node">
+<title>Node27</title>
+<g id="a_Node000027"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html" target="_top" xlink:title="What one quality costs, as shares of the game as it is made (High is 1 everywhere,...">
 <polygon fill="white" stroke="#666666" points="165.62,-33.5 18.38,-33.5 18.38,0 165.62,0 165.62,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="26.38" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="92" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQualityTier</text>
 </a>
 </g>
 </g>
-<!-- Node26&#45;&gt;Node25 -->
-<g id="edge32_Node000025_Node000026" class="edge">
-<title>Node26&#45;&gt;Node25</title>
-<g id="a_edge32_Node000025_Node000026"><a xlink:title=" ">
+<!-- Node27&#45;&gt;Node26 -->
+<g id="edge33_Node000026_Node000027" class="edge">
+<title>Node27&#45;&gt;Node26</title>
+<g id="a_edge33_Node000026_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M177.39,-16.75C196.4,-16.75 216.45,-16.75 235.06,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="177.54,-13.25 167.54,-16.75 177.54,-20.25 177.54,-13.25"/>
 </a>

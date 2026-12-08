@@ -1,5 +1,7 @@
 var NAVTREEINDEX38 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#afe36be33dfd9107afa3e5bf40fd1c459":[6,0,0,3,5,27,1],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html":[5,0,0,3,5,28],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html":[6,0,0,3,5,28],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#a03bb8baf0a1d08605cded709ecd448cb":[5,0,0,3,5,28,3],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#a03bb8baf0a1d08605cded709ecd448cb":[6,0,0,3,5,28,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX38 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#a984709fb1c85888968d0b1733f7be9fc":[6,0,0,3,5,32,14],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#aa2a684926703ee8b36e0fdc26cc9b022":[5,0,0,3,5,32,24],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#aa2a684926703ee8b36e0fdc26cc9b022":[6,0,0,3,5,32,24],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#aaeb7eee70c84232cab2cbb3196ab2dc0":[5,0,0,3,5,32,10],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#aaeb7eee70c84232cab2cbb3196ab2dc0":[6,0,0,3,5,32,10],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#ab68e1ef296588903aa75bcc351de0515":[5,0,0,3,5,32,25]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#aaeb7eee70c84232cab2cbb3196ab2dc0":[5,0,0,3,5,32,10]
 };

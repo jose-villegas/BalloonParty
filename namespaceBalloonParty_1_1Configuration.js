@@ -23,6 +23,7 @@ var namespaceBalloonParty_1_1Configuration =
     [ "IGraphicsQualityDetectionSettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings" ],
     [ "IGraphicsQualitySettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings" ],
     [ "IGraphicsQualityTier", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier" ],
+    [ "IGraphicsQualityWatchSettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings" ],
     [ "IItemPreviewConfig", "interfaceBalloonParty_1_1Configuration_1_1IItemPreviewConfig.html", "interfaceBalloonParty_1_1Configuration_1_1IItemPreviewConfig" ],
     [ "IOverflowSettings", "interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings" ],
     [ "IPaintPreviewSettings", "interfaceBalloonParty_1_1Configuration_1_1IPaintPreviewSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IPaintPreviewSettings" ],
