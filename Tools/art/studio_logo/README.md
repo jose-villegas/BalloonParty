@@ -14,6 +14,8 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `refs/` | The reference images: the composed look (`composed_reference.jpg`), the sheet of elements (`sprite_sheet_reference.png`), and the capybara at twice size (`capybara_reference.png`) |
 | `logo.html` | The animation: the scene, where each piece sits, and the timeline (`T`, in ms). `at(ms)` in the console holds it at one moment |
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
+| `sound/closet.wav` | The logo's sound, made by `closet_sound.py`: a closet's doors opening as the window does |
+| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1920×1080 at 60 fps with the sound, the intro's 4.1 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
@@ -21,12 +23,16 @@ python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capyba
 python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
+python -P closet_sound.py        # -> sound/closet.wav
+node bake.js                     # logo_standalone.html + sound/closet.wav -> baked/frames/*.png, baked/studio_logo.mp4
 ```
 
 The Python scripts need Pillow, NumPy, SciPy and vtracer (`pip install vtracer`). `-P` keeps Python
 from importing modules out of the folder it runs in; `-I` would also hide the user's site packages,
 where vtracer installs. To watch the animation, serve the folder (`python -m http.server`) and open
-`logo.html`, or open `logo_standalone.html` directly.
+`logo.html`, or open `logo_standalone.html` directly. `bake.js` needs Chrome (`CHROME` says where, if not in
+Program Files) and ffmpeg; it drives Chrome headless over its DevTools protocol with Node's own WebSocket, so it
+needs no packages. It holds the page at each frame's time with `at(ms)` and captures it.
 
 ## The pieces
 
@@ -87,3 +93,12 @@ shafts are worked out in floating point, their faint ends lifted, and the light 
 colour (its brightest channel is how much it covers), so it shows over the pale wood and page as well as the dark
 window. It is slow (a fifth of a second a frame) because the logo is baked to frames rather than run live;
 `LIGHT` in `logo.html` holds its settings.
+
+## The sound
+
+The window opens from the middle outward like a pair of doors, so the sound is a closet's doors opening, timed to
+it: the catch clicks just before the window moves (650 ms), each door's hinge creaks as it swings, rising in pitch
+and loudness as the window speeds up, the doors swish the air, and they bump against their stops as the window
+reaches its full width (943 ms), with a little rattle after. `closet_sound.py` makes it from numbers alone, pulses
+and noise rung through resonators tuned like wood and a brass hinge, seeded so it comes out the same each time. The
+file runs from the intro's start, so it plays alongside the frames as it is.
