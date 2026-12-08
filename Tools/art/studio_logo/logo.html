@@ -433,7 +433,9 @@ const mips = [1, 2, 3, 4].map(i => canvas(lightOut.width / 2 ** i, lightOut.heig
 const shaftBuf = [0, 1].map(() => canvas(lightOut.width / 2, lightOut.height / 2));
 // The shapes in front, each as a black silhouette made once from its own art.
 const sceneImg = sceneP.el.querySelector("image");
-const occluders = [...world.querySelectorAll("image")].filter(el => el !== sceneImg && !water.contains(el))
+// The view itself, the sea drawn over it and the sun are the light, not in front of it.
+const occluders = [...world.querySelectorAll("image")]
+  .filter(el => el !== sceneImg && !water.contains(el) && !sunSky.contains(el))
   .map(el => ({ el, sil: null }));
 const silhouettes = new Map();
 for (const o of occluders) {
