@@ -232,7 +232,7 @@ namespace BalloonParty.Game
             builder.Register<RetryTracker>(Lifetime.Singleton)
                 .As<IRetryState>().As<IRetryStaging>().As<IRunResumeStaging>().As<IRunResettable>();
             builder.Register<RunSeed>(Lifetime.Singleton).As<IRunSeed>().As<IRunResettable>();
-            builder.Register<IAdService, NoAdService>(Lifetime.Singleton);
+            RegisterAds(builder);
             builder.Register<IFailureOffers, FailureOffers>(Lifetime.Singleton);
             builder.RegisterEntryPoint<RunUpgrades>()
                 .As<IWeaponStats>().As<IShieldsPerBall>().As<IUpgradeDraft>().As<IBonusCardSource>()
@@ -254,6 +254,29 @@ namespace BalloonParty.Game
             // so the guard keeps device builds independent of the debug object.
             builder.RegisterComponentInHierarchy<BalanceGizmos>();
             builder.RegisterComponentInHierarchy<BigScoreFormationGizmos>();
+#endif
+        }
+
+        // Real ads on an Android device. The Editor shows none, and a run that plays itself has no one to close
+        // an ad, so both count every ad as watched.
+        private static void RegisterAds(IContainerBuilder builder)
+        {
+#if UNITY_ANDROID && !UNITY_EDITOR
+            if (!PlaysItself())
+            {
+                builder.RegisterEntryPoint<AdMobAdService>().As<IAdService>();
+                return;
+            }
+#endif
+            builder.Register<IAdService, NoAdService>(Lifetime.Singleton);
+        }
+
+        private static bool PlaysItself()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return !string.IsNullOrWhiteSpace(AutoplayLaunchArgument.Read());
+#else
+            return false;
 #endif
         }
 

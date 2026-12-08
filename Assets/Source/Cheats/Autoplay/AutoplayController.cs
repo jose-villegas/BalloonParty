@@ -35,7 +35,7 @@ namespace BalloonParty.Cheats.Autoplay
         private const float PlayRetapDelay = 10f;
 
         // How long a retry press gets to leave the game-over screen before the next answer down is pressed.
-        // No ad SDK is plugged in, so an ad is watched at once; a real one would need longer than this.
+        // A run that plays itself shows no real ads (NoAdService), so an ad is watched at once.
         private const float LossRetapDelay = 6f;
 
         private readonly AutoplaySettings _settings;

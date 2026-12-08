@@ -29,7 +29,8 @@ namespace BalloonParty.Game.Run
     /// <summary>
     ///     The seam an ad SDK plugs into. The game shows ads only on failure, so the only call is a
     ///     rewarded ad the player chose to watch. It reports what happened; what that costs the player is
-    ///     <see cref="IFailureOffers" />'s call. <see cref="NoAdService" /> stands in until an SDK lands.
+    ///     <see cref="IFailureOffers" />'s call. <see cref="AdMobAdService" /> shows real ads on Android devices;
+    ///     <see cref="NoAdService" /> stands in for it in the Editor and in runs that play themselves.
     /// </summary>
     internal interface IAdService
     {

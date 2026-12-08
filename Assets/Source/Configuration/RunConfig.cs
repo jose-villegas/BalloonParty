@@ -18,8 +18,16 @@ namespace BalloonParty.Configuration
         [SerializeField] private int _maxRetries;
 
         [Tooltip("Free retries per run; each retry after them needs a rewarded ad. 0 = retries never " +
-                 "need an ad. No ad SDK yet: the stand-in counts every ad as watched.")]
+                 "need an ad. In the Editor and self-playing runs the stand-in counts every ad as watched.")]
         [SerializeField] [Min(0)] private int _retriesBeforeAd;
+
+        [Tooltip("The AdMob rewarded ad unit on Android. Empty = Google's test unit, which checked builds " +
+                 "always use.")]
+        [SerializeField] private string _rewardedAdUnitAndroid = "";
+
+        [Tooltip("Unscaled seconds a retry waits for a rewarded ad that hasn't loaded yet; after that it goes on " +
+                 "as if there were no ad.")]
+        [SerializeField] [Min(0f)] private float _adLoadTimeout = 3f;
 
         [Tooltip("Off makes items the only source of shields — the streak stops granting them. " +
             "A balance experiment: leave it on for current behaviour.")]
@@ -57,6 +65,8 @@ namespace BalloonParty.Configuration
         public int LevelUpHeartRefill => _levelUpHeartRefill;
         public int MaxRetries => _maxRetries;
         public int RetriesBeforeAd => Mathf.Max(0, _retriesBeforeAd);
+        public string RewardedAdUnitAndroid => _rewardedAdUnitAndroid;
+        public float AdLoadTimeout => Mathf.Max(0f, _adLoadTimeout);
         public bool StreakGrantsShields => _streakGrantsShields;
         public int DeflectChainShieldEvery => _deflectChainShieldEvery;
         public bool PlanShieldChains => _planShieldChains;

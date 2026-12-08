@@ -19,6 +19,12 @@ namespace BalloonParty.Shared
         /// </summary>
         int RetriesBeforeAd { get; }
 
+        /// <summary>The AdMob rewarded ad unit on Android; empty for Google's test unit.</summary>
+        string RewardedAdUnitAndroid { get; }
+
+        /// <summary>Unscaled seconds a retry waits for a rewarded ad still loading before going on without one.</summary>
+        float AdLoadTimeout { get; }
+
         /// <summary>
         ///     Whether continuing a colour streak grants a projectile shield. Off makes items the only
         ///     source of shields — a balance experiment; see <c>Projectile/README.md</c>.
