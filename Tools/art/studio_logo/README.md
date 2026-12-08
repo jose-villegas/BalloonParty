@@ -2,7 +2,7 @@
 
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
 storefront as it builds itself around him, the window behind him fills with a beach at sunset whose palms
-swing in and settle while the sea keeps moving, he holds up
+swing in and settle while the sun sets and the sea keeps moving, he holds up
 a price tag of 100, and a macaw flies in and perches on the counter. It is meant for the launcher's intro.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -18,7 +18,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 ```bash
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
 python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
-python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png
+python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
 ```
@@ -49,10 +49,13 @@ Some pieces are made from others here:
 - `close_shoulder.py` closes the sleeve opening the generated body has on its right shoulder. It cuts the
   stub back to a rounded shoulder running into the body's side and outlines it again, so the tag arm can
   sit behind the body and come out from under it.
-- `split_palms.py` takes the two palms out of the window's view, so they can swing: whatever the palms'
+- `split_palms.py` takes the two palms and the sun out of the window's view, so the palms can swing and the sun
+  can set: whatever the palms'
   dark outlines enclose is palm, with the grass at their feet, and the view behind them is filled again row
   by row from the sky, sea and sand either side, then widened past its painted edges by mirroring them, so
-  it fills the storefront's opening. The pieces keep where they were in the picture, which
+  it fills the storefront's opening. The sky behind the sun is filled again from the sky either side, mirrored
+  across the sun's edge so its streaks run on, and the sun becomes a whole disc, its hidden part tiled from its
+  own paint. The pieces keep where they were in the picture, which
   `logo.html` places them by.
 - `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
   front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to

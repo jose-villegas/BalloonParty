@@ -1,12 +1,16 @@
-"""Splits the two palm trees out of the window scene, so the logo can swing them.
+"""Splits the two palm trees and the sun out of the window scene, so the logo can swing the palms and set the sun.
 
 The palms are drawn with thick dark outlines over a scene of plain horizontal bands (sky, sea, sand). Everything the
 outlines enclose, with the outlines themselves, is palm; the open scene is what joins up with the picture's border
 without crossing an outline. The scene behind each palm is filled again row by row, blending across from the scene
 on either side, and the palms' fronds where they reach past the scene's edge leave nothing behind.
 
-Reads pieces/window_scene_palms.png; writes pieces/window_scene.png, pieces/palm_left.png and pieces/palm_right.png,
-all the size of the source so they sit on it pixel for pixel.
+The sun is a flat yellow disc with fine horizontal streaks, its bottom under the horizon. The sky behind it is filled
+again from the sky either side, mirrored across the sun's edge so its streaks run on; the sun becomes a whole disc of
+its own, its painted part kept and the rest (under the horizon, and its soft edge) tiled from the paint inside it.
+
+Reads pieces/window_scene_palms.png; writes pieces/window_scene.png, pieces/palm_left.png, pieces/palm_right.png and
+pieces/sun.png, all the size of the source so they sit on it pixel for pixel.
 
     python split_palms.py
 """
@@ -38,6 +42,15 @@ FILL_SOFTEN = 2.5
 # top, bottom), which keeps the sky, sea and sand bands running on.
 EDGE_TRIM = 8
 WIDEN = (90, 40, 30)
+# The sun: its circle (centre x, y and radius, fitted to the painted disc), the first row of sea under it, and a patch
+# well inside the painted disc whose paint is tiled over the parts of the disc that were not painted.
+SUN = (761.2, 539.4, 151.9)
+SEA_ROW = 510
+SUN_PATCH = (680, 430, 840, 505)
+# The sky is filled again a little past the sun's edge, over the soft edge it blended into the sky with.
+SUN_GROW = 4
+# A sky pixel this blue or bluer is a cloud, which the sky behind the sun does not take.
+CLOUD_BLUE = 90
 
 
 def fill_rows(rgb, hole, scene):
@@ -59,6 +72,46 @@ def fill_rows(rgb, hole, scene):
             t = np.linspace(0, 1, x1 - x0 + 3)[1:-1, None]
             out[y, x0:x1 + 1] = a * (1 - t) + b * t
     return out
+
+
+def fill_mirrored(rgb, hole):
+    """Fills the hole in each row from the row either side, mirrored across the hole's edges and blended across it,
+    so the paint's own texture runs on into the hole. Clouds either side are left out."""
+    out = rgb.copy()
+    width = rgb.shape[1]
+    for y in range(rgb.shape[0]):
+        for x0, x1 in runs(hole[y]):
+            xs = np.arange(x0, x1 + 1)
+            left = rgb[y, np.clip(2 * x0 - 1 - xs, 0, width - 1)]
+            right = rgb[y, np.clip(2 * x1 + 1 - xs, 0, width - 1)]
+            t = ((xs - x0 + 1) / (x1 - x0 + 2))[:, None]
+            plain = rgb[y, max(x0 - 1, 0)] * (1 - t) + rgb[y, min(x1 + 1, width - 1)] * t
+            left = np.where(left[:, 2:3] > CLOUD_BLUE, plain, left)
+            right = np.where(right[:, 2:3] > CLOUD_BLUE, plain, right)
+            out[y, x0:x1 + 1] = left * (1 - t) + right * t
+    return out
+
+
+def mirror_into(v, lo, hi):
+    """Folds v back and forth into [lo, hi]."""
+    span = hi - lo
+    v = np.mod(v - lo, 2 * span)
+    return lo + np.where(v > span, 2 * span - v, v)
+
+
+def sun_piece(image):
+    """The sun as a whole disc: the painted part where it is clear of the edge and the horizon, the rest tiled from
+    the patch inside it."""
+    cx, cy, radius = SUN
+    h, w = image.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w]
+    dist = np.hypot(xs - cx, ys - cy)
+    x0, y0, x1, y1 = SUN_PATCH
+    tiled = image[mirror_into(ys, y0, y1), mirror_into(xs, x0, x1)]
+    painted = (dist < radius - SUN_GROW) & (ys < SEA_ROW - 3)
+    piece = np.where(painted[..., None], image, tiled)
+    piece[..., 3] = (np.clip(radius - dist + 0.5, 0, 1) * 255).astype(np.uint8)
+    return piece
 
 
 def runs(mask):
@@ -107,6 +160,11 @@ def main():
     filled = fill_rows(rgb, hole, scene)
     soft = np.dstack([ndimage.gaussian_filter1d(filled[..., c], FILL_SOFTEN, axis=0) for c in range(3)])
     filled = np.where((hole & scene)[..., None], soft, filled)
+    cx, cy, radius = SUN
+    ys_, xs_ = np.mgrid[0:image.shape[0], 0:image.shape[1]]
+    sun_hole = (np.hypot(xs_ - cx, ys_ - cy) < radius + SUN_GROW) & (ys_ < SEA_ROW)
+    filled = fill_mirrored(filled, sun_hole)
+    Image.fromarray(sun_piece(image)).save(HERE / "pieces" / "sun.png")
     top, bottom = rows.min() + EDGE_TRIM, rows.max() - EDGE_TRIM
     left, right = cols.min() + EDGE_TRIM, cols.max() - EDGE_TRIM
     side, above, below = WIDEN

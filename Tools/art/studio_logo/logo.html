@@ -37,7 +37,7 @@ const SRC = {
   counter: [2080, 562], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
   macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
   right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
-  window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815],
+  window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815], sun: [304, 304],
 };
 const NS = "http://www.w3.org/2000/svg";
 const href = name => `svg/${name}.svg`;
@@ -87,6 +87,18 @@ const sceneP = fromScene("window_scene", 27, 82, { parent: windowGroup });
 // The palms sway about the foot of the trunk (picture pixels 235,880 and 1298,880).
 const palmL = fromScene("palm_left", 50, 94, { parent: sceneP.el, pivot: [(235 - 50) / 494, (880 - 94) / 819] });
 const palmR = fromScene("palm_right", 995, 97, { parent: sceneP.el, pivot: [(1298 - 995) / 491, (880 - 97) / 815] });
+// The sun is a piece of its own too (split_palms.py), placed where it was painted, behind the sea and the palms. It
+// sets: it is cut off at the horizon (frame y 452.3, the first row of sea in the picture), so it sinks behind it.
+const skyClip = document.createElementNS(NS, "clipPath");
+skyClip.id = "skyClip";
+skyClip.innerHTML = '<rect x="0" y="0" width="1672" height="452.3"/>';
+document.querySelector("svg defs").appendChild(skyClip);
+const sunSky = group(sceneP.el);
+sunSky.setAttribute("clip-path", "url(#skyClip)");
+sceneP.el.insertBefore(sunSky, palmL.el);
+const sunP = fromScene("sun", 610, 388, { parent: sunSky });
+// How far above where it was painted the sun starts, as the view opens.
+const SUN_HIGH = 150;
 
 const charsP = piece("characters", 750, 248, 320, { parent: windowGroup });
 const capyGroup = group();
@@ -365,7 +377,9 @@ function renderWater(t) {
 
 // The sun's path: its light laid on the water from the horizon to the shore, a soft glow broken into ripples that
 // shimmer and widen towards the viewer. Frame units, like the sea's.
-const SUN = { x: 836, y: 456, r: 70 };
+// The sun's middle where it was painted, and its radius (it is a little taller than wide in the frame); y follows it
+// as it sets.
+const SUN = { x: 836.7, restY: 468.3, y: 468.3, r: 78 };
 {
   const grad = svgEl("linearGradient", { id: "sunPathGlow", gradientUnits: "userSpaceOnUse", x1: 0, x2: 0,
     y1: SEA.horizon, y2: SEA.shore }, defs);
@@ -482,7 +496,8 @@ function drawLight(ctx, k, withGlints) {
   disc.addColorStop(0.75, "rgba(255,232,160,0.9)");
   disc.addColorStop(1, "rgba(255,210,120,0)");
   ctx.fillStyle = disc;
-  ctx.fillRect(SUN.x - SUN.r * 1.2, SUN.y - SUN.r * 1.2, SUN.r * 2.4, SUN.r * 1.2 + 4);
+  const discTop = SUN.y - SUN.r * 1.2;
+  ctx.fillRect(SUN.x - SUN.r * 1.2, discTop, SUN.r * 2.4, Math.min(SUN.y + SUN.r * 1.2, SEA.horizon + 2) - discTop);
   if (withGlints) {
     ctx.fillStyle = "#ffe9a0";
     for (const r of ripples) {
@@ -643,6 +658,10 @@ function render(t) {
     // right one a beat behind the left.
     setT(palmL, { rot: -9 * (1 - spring(seg(t, T.scene + 100, T.end), 2.4, 3.2)) });
     setT(palmR, { rot: 9 * (1 - spring(seg(t, T.scene + 260, T.end), 2.2, 3.2)) });
+    // The sun sets: high in the sky as the view opens, down to where it was painted by the end.
+    const sunDrop = SUN_HIGH * (1 - easeInOut(seg(t, T.scene, T.end)));
+    setT(sunP, { ty: -sunDrop });
+    SUN.y = SUN.restY - sunDrop;
     const c = seg(t, T.chars, T.chars + 550);
     setT(charsP, { ty: lerp(40, 0, spring(c, 1.8, 6)), sx: spring(c, 1.8, 6), sy: spring(c, 1.8, 6), op: c > 0 ? 1 : 0 });
   }
