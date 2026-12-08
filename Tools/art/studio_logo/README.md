@@ -14,7 +14,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `refs/` | The reference images: the composed look (`composed_reference.jpg`), the sheet of elements (`sprite_sheet_reference.png`), and the capybara at twice size (`capybara_reference.png`) |
 | `logo.html` | The animation: the scene, where each piece sits, and the timeline (`T`, in ms). `at(ms)` in the console holds it at one moment |
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
-| `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a closet's door opening as the window does |
+| `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a cupboard door opening in three beats as the window does |
 | `sound/source/` | The recording the sound is cut from (below) |
 | `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1920×1080 at 60 fps with the sound, the intro's 4.1 s. Its frames, `baked/frames/`, are not kept in git |
 
@@ -98,10 +98,11 @@ window. It is slow (a fifth of a second a frame) because the logo is baked to fr
 
 ## The sound
 
-The window opens from the middle outward like a pair of doors, so the sound is a closet's door opening:
-"Closet Door Open; Near" by Shamewap on Freesound ([389675](https://freesound.org/s/389675/), CC0, so it needs no
-credit), its high-quality preview kept in `sound/source/`. A hand works the knob, the latch lets go and the door
-creaks open. `closet_sound.py` puts the latch at 640 ms, just before the window starts to open at 650, so the knob
-turns while the storefront builds and the creak runs on as the view settles, to about 2.1 s. It cuts the room's
-rumble and fades the cut in and out. The file runs from the intro's start, so it plays alongside the frames as it
-is. Needs ffmpeg to decode the MP3.
+The window opens from the middle outward like a pair of doors, so the sound is a cupboard door opening, in three
+beats: "opening-cupboard.wav" by Mickael_Leroi on Freesound ([402141](https://freesound.org/s/402141/), CC0, so it
+needs no credit), its high-quality preview kept in `sound/source/`. Its magnet catch lets go with a click, the door
+creaks open, and it bumps. `closet_sound.py` puts the click at 640 ms, just before the window starts to open at 650,
+and the bump at 943 ms, as the window reaches its full width; the creak between is sped up (1.5 times, keeping its
+pitch) to fit, the hits keeping their own speed. It cuts the room's rumble and fades the cut in and out. The file
+runs from the intro's start, so it plays alongside the frames as it is. Needs ffmpeg to decode the MP3 and speed up
+the creak.
