@@ -104,6 +104,9 @@ const ARM = {
   // The cuff is 355 svg pixels across, so the sleeve's end with its outline (wristR + outline) is half of that, scaled.
   // The sleeve runs on under the cuff by sleeveUnder, so the cuff sits on it with no gap.
   handScale: 0.56, handAttach: [106.5, 883.4], handAxis: -37, sleeveUnder: 14,
+  // The sleeve's rim over the cuff: how far past the cut it meets the sides, how far its middle curves in, and the
+  // half-width of the cuff filled in behind it (inside the cuff's outline).
+  lipOver: 3, lipBow: 9, cuffR: 79,
   // How far the whole arm is turned, clockwise: the tag held low, and held up to show.
   rest: 22, raised: 0,
 };
@@ -124,6 +127,19 @@ arm.hand.setAttribute("href", href("capybara_hand"));
 arm.hand.setAttribute("width", SRC.capybara_hand[0]);
 arm.hand.setAttribute("height", SRC.capybara_hand[1]);
 arm.root.appendChild(arm.hand);
+// The sleeve's end, in front of the cuff: the hand art was cut straight across at the cuff, and the sleeve's opening
+// curves round the wrist, so its rim is drawn over that cut, curving in, with the cuff filled in up to it. The cuff's
+// colours run across it as the art's do: cream, then its shaded side.
+arm.cuffShade = svgEl("linearGradient", { id: "cuffShade", gradientUnits: "userSpaceOnUse" },
+  document.querySelector("svg defs"));
+[[0, "#fbebcc"], [0.69, "#fbebcc"], [0.71, "#f0c999"], [0.9, "#f0c999"], [0.93, "#cca270"], [1, "#cca270"]]
+  .forEach(([o, c]) => svgEl("stop", { offset: o, "stop-color": c }, arm.cuffShade));
+arm.cuff = armPath("url(#cuffShade)");
+arm.lip = armPath(ARM.fill);
+arm.lipInk = armPath("none");
+arm.lipInk.setAttribute("stroke", ARM.ink);
+arm.lipInk.setAttribute("stroke-width", ARM.outline * 0.8);
+arm.lipInk.setAttribute("stroke-linecap", "round");
 
 function along(p, deg, d, side = 0) {
   const r = deg * Math.PI / 180;
@@ -151,6 +167,21 @@ function poseArm(turn, wrist = 0) {
   arm.foreFill.setAttribute("d", tube(e, under, ARM.elbowR, ARM.wristR, true));
   // A light band along the top of the forearm, as the reference's sleeve has.
   arm.light.setAttribute("d", tube(along(e, fd, 90, -ARM.elbowR * 0.5), along(w, fd, -40, -ARM.wristR * 0.5), 13, 10));
+  // The rim meets the sleeve's sides just over the cut and curves in towards the shoulder in the middle; the cuff is
+  // filled in behind it, in the cuff's own colours, out over the cut.
+  const r = ARM.wristR, over = ARM.lipOver, bow = ARM.lipBow;
+  const rim = side => along(w, fd, over, side);
+  const bend = along(w, fd, -2 * bow - over, 0);
+  const cuffR = ARM.cuffR;
+  arm.cuff.setAttribute("d", `M${rim(-cuffR)} Q${bend} ${rim(cuffR)} L${along(w, fd, over + 5, cuffR)} ` +
+    `L${along(w, fd, over + 5, -cuffR)} Z`);
+  const [g1, g2] = [along(w, fd, 0, -r), along(w, fd, 0, r)];
+  arm.cuffShade.setAttribute("x1", g1[0]); arm.cuffShade.setAttribute("y1", g1[1]);
+  arm.cuffShade.setAttribute("x2", g2[0]); arm.cuffShade.setAttribute("y2", g2[1]);
+  arm.lip.setAttribute("d", `M${along(w, fd, -2 * bow - 14, -r)} L${rim(-r)} Q${bend} ${rim(r)} ` +
+    `L${along(w, fd, -2 * bow - 14, r)} Z`);
+  const edge = ARM.outline * 0.4;
+  arm.lipInk.setAttribute("d", `M${rim(-r - edge)} Q${bend} ${rim(r + edge)}`);
   const [ax, ay] = ARM.handAttach;
   arm.hand.setAttribute("transform", `translate(${w[0]} ${w[1]}) rotate(${fd - ARM.handAxis + wrist}) ` +
     `scale(${ARM.handScale}) translate(${-ax} ${-ay})`);
