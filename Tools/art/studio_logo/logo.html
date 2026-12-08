@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bǎiyuándiàn studio logo</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f7f3ea; font-family: system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+  svg { width: min(96vw, 170vh); height: auto; display: block; }
+  button { font: 600 15px system-ui, sans-serif; padding: 8px 22px; border-radius: 999px; border: 2px solid #6b2a16;
+           background: #fbe6c4; color: #6b2a16; cursor: pointer; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1672 941" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <clipPath id="windowClip"><rect x="505" y="236" width="660" height="430" rx="6"/></clipPath>
+    <radialGradient id="shadowGrad"><stop offset="0" stop-color="#5a3a1e" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#5a3a1e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse id="storeShadow" cx="836" cy="872" rx="470" ry="26" fill="url(#shadowGrad)" opacity="0"/>
+  <ellipse id="capyShadow" cx="690" cy="805" rx="115" ry="16" fill="url(#shadowGrad)" opacity="0"/>
+  <g id="world"></g>
+</svg>
+<button id="replay">Replay</button>
+<script>
+// Each piece is its own traced SVG (svg/), placed in the 1672×941 frame. Sizes are [source width, height].
+const SRC = {
+  arch_frame: [2092, 495], capybara_hand: [846, 1026], capybara_body: [783, 1479], characters: [1975, 563],
+  counter: [2080, 562], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
+  macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
+  right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
+  window_scene: [1436, 831],
+};
+const NS = "http://www.w3.org/2000/svg";
+const world = document.getElementById("world");
+
+// A piece: an outer group the animation transforms (about a pivot in frame coordinates) around an image placed at
+// x, y with width w (height from the art's own proportions unless h is given). flip mirrors it in place.
+function piece(name, x, y, w, opts = {}) {
+  const [sw, sh] = SRC[name];
+  const h = opts.h ?? w * sh / sw;
+  const outer = document.createElementNS(NS, "g");
+  const inner = document.createElementNS(NS, "g");
+  const img = document.createElementNS(NS, "image");
+  img.setAttribute("href", `svg/${name}.svg`);
+  img.setAttribute("width", w);
+  img.setAttribute("height", h);
+  img.setAttribute("preserveAspectRatio", opts.par ?? "none");
+  inner.setAttribute("transform", opts.flip
+    ? `translate(${x + w} ${y}) scale(-1 1)` : `translate(${x} ${y})`);
+  inner.appendChild(img);
+  outer.appendChild(inner);
+  (opts.parent ?? world).appendChild(outer);
+  const p = { el: outer, x, y, w, h,
+    // A point given as fractions of the placed box (after the flip), in frame coordinates.
+    at: (fx, fy) => [x + fx * w, y + fy * h] };
+  p.pivot = opts.pivot ? p.at(...opts.pivot) : p.at(0.5, 0.5);
+  return p;
+}
+
+function group(parent = world) {
+  const g = document.createElementNS(NS, "g");
+  parent.appendChild(g);
+  return g;
+}
+
+// Back to front.
+const windowGroup = group();
+windowGroup.setAttribute("clip-path", "url(#windowClip)");
+const sceneP = piece("window_scene", 490, 226, 700, { h: 452, parent: windowGroup });
+const charsP = piece("characters", 750, 248, 320, { parent: windowGroup });
+const capyGroup = group();
+const CAPY_X = 560;
+const CAPY_W = 260;
+const CAPY_Y = 312;
+const capyScale = CAPY_W / SRC.capybara_body[0];
+// The tag arm sits behind the body, coming out from under its right side as the reference's does. It is one rigid
+// piece, already bent, turning about the shoulder: the upper arm down inside the body to an elbow at the counter, the
+// forearm's sleeve out and up from there, broad like the reference's, and the hand cut from the reference (seen from
+// the palm, the thumb up in front of the tag). Everything below is in the body's own pixels.
+const arm = { root: document.createElementNS(NS, "g") };
+arm.root.setAttribute("transform", `translate(${CAPY_X} ${CAPY_Y}) scale(${capyScale})`);
+capyGroup.appendChild(arm.root);
+const capyP = piece("capybara_body", CAPY_X, CAPY_Y, CAPY_W, { parent: capyGroup });
+const ARM = {
+  shoulder: [575, 730], upper: 190, forearm: 270, shoulderR: 90, elbowR: 104, wristR: 83, outline: 16,
+  // The bend, in degrees clockwise from pointing right: the upper arm down, the forearm out and up.
+  upperDeg: 67, forearmDeg: -37,
+  ink: "#3a0e02", fill: "#fc4b08", light: "#ff7a3a",
+  // The hand art: its size here, the middle of the cuff's sleeve edge (svg pixels) and the sleeve's direction there.
+  // The cuff is 355 svg pixels across, so the sleeve's end with its outline (wristR + outline) is half of that, scaled.
+  // The sleeve runs on under the cuff by sleeveUnder, so the cuff sits on it with no gap.
+  handScale: 0.56, handAttach: [106.5, 883.4], handAxis: -37, sleeveUnder: 14,
+  // How far the whole arm is turned, clockwise: the tag held low, and held up to show.
+  rest: 22, raised: 0,
+};
+function armPath(fill) {
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("fill", fill);
+  arm.root.appendChild(p);
+  return p;
+}
+// Both outlines go under both fills, so the elbow has no seam.
+arm.upperInk = armPath(ARM.ink);
+arm.foreInk = armPath(ARM.ink);
+arm.upperFill = armPath(ARM.fill);
+arm.foreFill = armPath(ARM.fill);
+arm.light = armPath(ARM.light);
+arm.hand = document.createElementNS(NS, "image");
+arm.hand.setAttribute("href", "svg/capybara_hand.svg");
+arm.hand.setAttribute("width", SRC.capybara_hand[0]);
+arm.hand.setAttribute("height", SRC.capybara_hand[1]);
+arm.root.appendChild(arm.hand);
+
+function along(p, deg, d, side = 0) {
+  const r = deg * Math.PI / 180;
+  return [p[0] + Math.cos(r) * d - Math.sin(r) * side, p[1] + Math.sin(r) * d + Math.cos(r) * side];
+}
+// A tube from a to b, radius ra at a and rb at b, with a round end at a and a round or flat end at b.
+function tube(a, b, ra, rb, flatEnd = false) {
+  const deg = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+  const a1 = along(a, deg, 0, -ra), a2 = along(a, deg, 0, ra);
+  const b1 = along(b, deg, 0, -rb), b2 = along(b, deg, 0, rb);
+  const end = flatEnd ? `L${b2}` : `A${rb} ${rb} 0 0 1 ${b2}`;
+  return `M${a1} L${b1} ${end} L${a2} A${ra} ${ra} 0 0 1 ${a1} Z`;
+}
+// turn: how far the whole arm is turned; wrist: the hand's own trailing turn, in degrees.
+function poseArm(turn, wrist = 0) {
+  const s = ARM.shoulder;
+  const ud = ARM.upperDeg + turn, fd = ARM.forearmDeg + turn;
+  const e = along(s, ud, ARM.upper);
+  const w = along(e, fd, ARM.forearm);
+  const o = ARM.outline;
+  arm.upperInk.setAttribute("d", tube(s, e, ARM.shoulderR + o, ARM.elbowR + o));
+  const under = along(w, fd, ARM.sleeveUnder);
+  arm.foreInk.setAttribute("d", tube(e, under, ARM.elbowR + o, ARM.wristR + o, true));
+  arm.upperFill.setAttribute("d", tube(s, e, ARM.shoulderR, ARM.elbowR));
+  arm.foreFill.setAttribute("d", tube(e, under, ARM.elbowR, ARM.wristR, true));
+  // A light band along the top of the forearm, as the reference's sleeve has.
+  arm.light.setAttribute("d", tube(along(e, fd, 90, -ARM.elbowR * 0.5), along(w, fd, -40, -ARM.wristR * 0.5), 13, 10));
+  const [ax, ay] = ARM.handAttach;
+  arm.hand.setAttribute("transform", `translate(${w[0]} ${w[1]}) rotate(${fd - ARM.handAxis + wrist}) ` +
+    `scale(${ARM.handScale}) translate(${-ax} ${-ay})`);
+}
+const mangoL = piece("mango", 522, 556, 78);
+const mangoR = piece("mango", 1082, 560, 72);
+const leftCol = piece("left_column", 386, 232, 136, { h: 628 });
+const rightCol = piece("right_column", 1150, 232, 136, { h: 628 });
+const beamP = piece("top_beam", 452, 198, 768, { h: 56 });
+const archP = piece("arch_frame", 382, 48, 908, { pivot: [0.5, 1] });
+const counterP = piece("counter", 382, 622, 908, { h: 248 });
+const leftSign = piece("left_sign", 405, 262, 104, { pivot: [0.5, 0.5] });
+const rightSign = piece("right_sign", 1163, 262, 100, { pivot: [0.5, 0.5] });
+const topSign = piece("top_sign", 598, 40, 476, { pivot: [0.5, 0.03] });
+
+// The macaw: flying parts and the perched bird, all at one scale (the body is as long as the perched bird).
+const BIRD_H = 250;
+const birdScale = BIRD_H / SRC.macaw_perched[1];
+// The wings were drawn far larger than the folded wing on the perched bird; at this scale a spread wing is a little
+// longer than the folded one, so the bird that lands is the bird that flew.
+const WING_SCALE = 0.55;
+const flyGroup = group();
+const wingFarP = piece("macaw_wing_far", 0, 0, SRC.macaw_wing_far[0] * birdScale * WING_SCALE, { parent: flyGroup });
+const birdBodyP = piece("macaw_body", 0, 0, SRC.macaw_body[0] * birdScale, { parent: flyGroup });
+const wingNearP = piece("macaw_wing_near", 0, 0, SRC.macaw_wing_near[0] * birdScale * WING_SCALE, { parent: flyGroup });
+const perchP = piece("macaw_perched", 0, 0, SRC.macaw_perched[0] * birdScale);
+
+// Rig points, as fractions of each placed (mirrored) part: where a wing's root meets the body.
+const SHOULDER = [0.5, 0.33];           // on the body
+const WING_ROOT_NEAR = [0.07, 0.62];    // on the near wing
+const WING_ROOT_FAR = [0.05, 0.7];      // on the far wing
+const PERCH_FEET = [0.45, 0.53];        // the perched bird's talons
+const PERCH_AT = [1018, 636];            // where the talons grip the counter
+
+// ---- easing ----
+const clamp01 = v => Math.min(1, Math.max(0, v));
+const seg = (t, a, b) => clamp01((t - a) / (b - a));
+const easeOut = u => 1 - Math.pow(1 - u, 3);
+const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const backOut = (u, s = 1.9) => 1 + (s + 1) * Math.pow(u - 1, 3) + s * Math.pow(u - 1, 2);
+// A spring settling from 0 to 1: overshoots, then rings down.
+const spring = (u, freq = 2.6, damp = 5.5) => u <= 0 ? 0 : 1 - Math.exp(-damp * u) * Math.cos(freq * 2 * Math.PI * u);
+// A ringing that starts at 1 and dies away (for wobbles and swings).
+const ring = (u, freq = 3, damp = 5) => u <= 0 ? 0 : Math.exp(-damp * u) * Math.sin(freq * 2 * Math.PI * u);
+const lerp = (a, b, u) => a + (b - a) * u;
+
+function setT(p, { tx = 0, ty = 0, rot = 0, sx = 1, sy = 1, op = 1, pivot = p.pivot }) {
+  const [px, py] = pivot;
+  p.el.setAttribute("transform",
+    `translate(${tx + px} ${ty + py}) rotate(${rot}) scale(${sx} ${sy}) translate(${-px} ${-py})`);
+  p.el.setAttribute("opacity", op);
+}
+
+function bezier(p0, p1, p2, p3, u) {
+  const v = 1 - u;
+  return [0, 1].map(i => v * v * v * p0[i] + 3 * v * v * u * p1[i] + 3 * v * u * u * p2[i] + u * u * u * p3[i]);
+}
+
+// ---- the timeline (ms) ----
+const T = {
+  capy: 150,                                               // the capybara, and the storefront with it
+  counter: 150, cols: 300, beam: 550, arch: 650,
+  topSign: 850, sideSigns: 1000, mangoes: 1250,
+  arm: 1750,                                               // the tag, once the storefront has landed
+  scene: 1250, chars: 1700,                                // the window
+  flyIn: 1950, land: 3350, end: 4100,                      // the macaw
+};
+
+function render(t) {
+  // The capybara pops up from its feet with a squash and stretch, then raises the tag.
+  {
+    const u = seg(t, T.capy, T.capy + 650);
+    const grow = spring(u, 1.6, 6);
+    const squash = ring(seg(t, T.capy + 180, T.capy + 900), 2.2, 4.5) * 0.12;
+    const feet = capyP.at(0.5, 1);
+    const s = Math.max(0, grow);
+    const lean = ring(seg(t, T.arm + 150, T.arm + 1200), 1.2, 3.5) * 2.2;
+    setT({ el: capyGroup }, { sx: s * (1 + squash), sy: s * (1 - squash), rot: lean, op: u > 0 ? 1 : 0, pivot: feet });
+    // The arm is there from the start, the tag held low. Once the storefront has landed it dips a little, swings the
+    // tag up past where it stops and settles back; the hand trails the swing and catches up, and the body leans into it.
+    const dip = easeInOut(seg(t, T.arm, T.arm + 200)) * 7;
+    const lift = spring(seg(t, T.arm + 200, T.arm + 1000), 1.4, 4.5);
+    const wrist = -ring(seg(t, T.arm + 180, T.arm + 1300), 1.6, 4) * 16 + dip * 1.2 * (1 - clamp01(lift));
+    poseArm(lerp(ARM.rest + dip, ARM.raised, lift), wrist);
+  }
+
+  // Each shadow arrives with what casts it: the capybara's grows as it pops up and goes once the counter hides its
+  // feet; the storefront's spreads out as the counter and the columns land.
+  {
+    const pop = seg(t, T.capy, T.capy + 650);
+    const hide = seg(t, T.counter + 150, T.counter + 450);
+    const capyShadow = document.getElementById("capyShadow");
+    capyShadow.setAttribute("rx", 115 * Math.max(0, spring(pop, 1.6, 6)));
+    capyShadow.setAttribute("opacity", pop > 0 ? 1 - hide : 0);
+    const land = seg(t, T.counter + 200, T.cols + 650);
+    const storeShadow = document.getElementById("storeShadow");
+    storeShadow.setAttribute("rx", 470 * lerp(0.35, 1, easeOut(land)));
+    storeShadow.setAttribute("opacity", easeOut(land));
+  }
+
+  // The storefront builds around it.
+  {
+    const c = seg(t, T.counter, T.counter + 600);
+    setT(counterP, { ty: lerp(340, 0, spring(c, 1.5, 6.5)), op: c > 0 ? 1 : 0 });
+    for (const [p, delay, dir] of [[leftCol, 0, -1], [rightCol, 90, 1]]) {
+      const u = seg(t, T.cols + delay, T.cols + delay + 550);
+      setT(p, { ty: lerp(-760, 0, spring(u, 1.5, 6.5)), op: u > 0 ? 1 : 0 });
+    }
+    const b = seg(t, T.beam, T.beam + 500);
+    setT(beamP, { ty: lerp(-420, 0, spring(b, 1.5, 6.5)), op: b > 0 ? 1 : 0 });
+    const ar = seg(t, T.arch, T.arch + 550);
+    setT(archP, { sx: lerp(0.6, 1, spring(ar, 1.8, 6)), sy: lerp(0, 1, spring(ar, 1.8, 6)), op: ar > 0 ? 1 : 0 });
+    // The top sign drops in and swings on its hooks until it hangs still.
+    const ts = seg(t, T.topSign, T.topSign + 380);
+    const sw = seg(t, T.topSign + 300, T.topSign + 1800);
+    setT(topSign, { ty: lerp(-300, 0, easeOut(ts)), rot: ts > 0 ? lerp(-22, 0, easeOut(ts)) + ring(sw, 1.6, 3.2) * 9 : 0,
+      op: ts > 0 ? 1 : 0 });
+    // The side signs flip round on their long axis, as if spun on a nail.
+    for (const [p, delay] of [[leftSign, 0], [rightSign, 120]]) {
+      const u = seg(t, T.sideSigns + delay, T.sideSigns + delay + 650);
+      setT(p, { sx: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
+    }
+    for (const [p, delay] of [[mangoL, 0], [mangoR, 110]]) {
+      const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
+      const feet = p.at(0.5, 1);
+      setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), op: u > 0 ? 1 : 0, pivot: feet });
+    }
+  }
+
+  // The view opens through the window, then the characters pop up in it.
+  {
+    const u = seg(t, T.scene, T.scene + 650);
+    const r = easeInOut(u) * 900;
+    const clip = document.getElementById("windowClip").firstElementChild;
+    clip.setAttribute("x", 835 - r); clip.setAttribute("width", Math.min(660, 2 * r));
+    clip.setAttribute("x", Math.max(505, 835 - r));
+    setT(sceneP, { sx: lerp(1.15, 1, easeOut(u)), sy: lerp(1.15, 1, easeOut(u)), op: u > 0 ? 1 : 0 });
+    const c = seg(t, T.chars, T.chars + 550);
+    setT(charsP, { ty: lerp(40, 0, spring(c, 1.8, 6)), sx: spring(c, 1.8, 6), sy: spring(c, 1.8, 6), op: c > 0 ? 1 : 0 });
+  }
+
+  renderBird(t);
+}
+
+function placeAt(p, x, y) {
+  p.el.firstElementChild.setAttribute("transform",
+    `translate(${x} ${y})`);
+  p.x = x; p.y = y;
+}
+
+// The macaw flies in on a curve, beating its wings, glides, flares and lands, then settles on the counter.
+function renderBird(t) {
+  const perchX = PERCH_AT[0] - PERCH_FEET[0] * perchP.w;
+  const perchY = PERCH_AT[1] - PERCH_FEET[1] * perchP.h;
+  const flying = t >= T.flyIn && t < T.land;
+  const perched = t >= T.land;
+  flyGroup.setAttribute("opacity", flying ? 1 : 0);
+  perchP.el.setAttribute("opacity", perched ? 1 : 0);
+
+  if (flying) {
+    const u = seg(t, T.flyIn, T.land);
+    // Fast at first, slowing into the landing.
+    const k = 1 - Math.pow(1 - u, 2.2);
+    const end = [perchX, perchY];
+    const [bx, by] = bezier([2000, 20], [1500, -80], [perchX + 300, perchY - 190], end, k);
+    // Flapping slows and widens as it nears; the last stretch is a flare, wings raised and spread.
+    const flare = seg(u, 0.82, 1);
+    const phase = (t - T.flyIn) / 175 * 2 * Math.PI;
+    const beat = Math.sin(phase) * lerp(1, 0.35, flare);
+    const nearRot = lerp(-beat * 34 + 6, 38, easeInOut(flare));
+    const farRot = lerp(-beat * 26 + 4, 30, easeInOut(flare));
+    // The body rises a little on each downstroke and leans back to brake.
+    const bob = -Math.cos(phase) * 7 * (1 - flare);
+    const lean = lerp(-8, 14, easeInOut(flare));
+
+    placeAt(birdBodyP, bx, by + bob);
+    const shoulder = [bx + SHOULDER[0] * birdBodyP.w, by + bob + SHOULDER[1] * birdBodyP.h];
+    placeAt(wingNearP, shoulder[0] - WING_ROOT_NEAR[0] * wingNearP.w, shoulder[1] - WING_ROOT_NEAR[1] * wingNearP.h);
+    placeAt(wingFarP, shoulder[0] - WING_ROOT_FAR[0] * wingFarP.w - 10, shoulder[1] - WING_ROOT_FAR[1] * wingFarP.h - 6);
+    setT(wingNearP, { rot: nearRot, pivot: shoulder });
+    setT(wingFarP, { rot: farRot, pivot: [shoulder[0] - 10, shoulder[1] - 6], op: 0.95 });
+    setT(birdBodyP, { pivot: shoulder });
+    const center = [bx + birdBodyP.w / 2, by + birdBodyP.h / 2];
+    setT({ el: flyGroup }, { rot: lean, pivot: center });
+  }
+
+  if (perched) {
+    placeAt(perchP, perchX, perchY);
+    // The touch-down: a squash into the counter, then a little bob as it settles its feathers.
+    const s = seg(t, T.land, T.land + 700);
+    const squash = ring(s, 1.8, 5) * 0.14;
+    setT(perchP, { sx: 1 + squash * 0.6, sy: 1 - squash, pivot: PERCH_AT });
+  }
+}
+
+let start = performance.now();
+let seekMode = false;
+function frame(now) {
+  if (!seekMode) {
+    render(Math.min(now - start, T.end));
+  }
+  requestAnimationFrame(frame);
+}
+render(0);
+requestAnimationFrame(frame);
+document.getElementById("replay").onclick = () => { seekMode = false; start = performance.now(); };
+// For checking frames: at(ms) freezes the animation at that time.
+window.at = ms => { seekMode = true; render(ms); return ms; };
+</script>
+</body>
+</html>

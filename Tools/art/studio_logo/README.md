@@ -1,0 +1,55 @@
+# Studio logo
+
+The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
+storefront as it builds itself around him, the window behind him fills with a beach at sunset, he holds up
+a price tag of 100, and a macaw flies in and perches on the counter. It is meant for the launcher's intro.
+
+Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
+
+| Path | What it is |
+|---|---|
+| `pieces/*.png` | The pieces as images with transparent backgrounds, one element each (how they were made is below) |
+| `svg/*.svg` | The pieces traced to vectors by `trace_pieces.py`; what `logo.html` draws |
+| `refs/` | The reference images: the composed look (`composed_reference.jpg`), the sheet of elements (`sprite_sheet_reference.png`), and the capybara at twice size (`capybara_reference.png`) |
+| `logo.html` | The animation: the scene, where each piece sits, and the timeline (`T`, in ms). `at(ms)` in the console holds it at one moment |
+| `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
+
+```bash
+python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
+python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
+python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
+node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
+```
+
+The Python scripts need Pillow, NumPy, SciPy and vtracer (`pip install vtracer`). `-P` keeps Python
+from importing modules out of the folder it runs in; `-I` would also hide the user's site packages,
+where vtracer installs. To watch the animation, serve the folder (`python -m http.server`) and open
+`logo.html`, or open `logo_standalone.html` directly.
+
+## The pieces
+
+The image generator drew each piece on its own, complete, on a transparent background with hard
+edges, with the composed reference as its style guide and the element sheet for what each element is:
+
+- `window_scene`: the window's view only: an orange sunset sky, a low sun, a turquoise sea, pale sand and two palms.
+- `characters`: 百 元 店 in cream with dark red-brown lettering and a thick brown outline.
+- `capybara_body`: the capybara facing right from head to feet, with glasses, the red-orange work shirt, white collar, blank badge, and the near hand resting on his belly; no tag arm.
+- `left_column`, `right_column`, `top_beam`, `arch_frame`: the mint-green storefront's columns, the beam under the arch, and the arched roof frame, with bevels and worn wood grain.
+- `top_sign`: the hanging arched sign reading TODO A 100, with the attachments it swings from.
+- `left_sign`, `right_sign`: the vertical signs reading BǍI and YUÁN.
+- `counter`: the counter and shelf top reading DIÀN.
+- `mango`: one ripe mango with its leaf.
+- `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
+- `macaw_perched`: the macaw perched with its wings folded.
+
+Two pieces are made from others here:
+
+- `close_shoulder.py` closes the sleeve opening the generated body has on its right shoulder. It cuts the
+  stub back to a rounded shoulder running into the body's side and outlines it again, so the tag arm can
+  sit behind the body and come out from under it.
+- `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
+  front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to
+  the right-facing body, and sets "100" on the tag again so it reads the right way round.
+
+The tag arm's sleeve is not a piece: `logo.html` draws it, sized to the cuff, as one rigid bent arm turning
+about the shoulder behind the body.
