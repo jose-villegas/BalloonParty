@@ -18,8 +18,8 @@ OUT = HERE / "svg"
 WORK = HERE / "svg" / ".work"
 
 ALPHA_CUT = 128
-# Sources for other pieces, never drawn themselves (close_shoulder.py makes capybara_body from this one).
-SOURCES = {"capybara_body_open"}
+# Sources for other pieces, never drawn themselves (close_shoulder.py and split_palms.py make pieces from them).
+SOURCES = {"capybara_body_open", "window_scene_palms"}
 # Pieces whose shading is subtler than the rest keep more of their colours.
 FINE = {"capybara_hand": {"color_precision": 8, "layer_difference": 6}}
 

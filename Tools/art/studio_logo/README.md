@@ -1,7 +1,8 @@
 # Studio logo
 
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
-storefront as it builds itself around him, the window behind him fills with a beach at sunset, he holds up
+storefront as it builds itself around him, the window behind him fills with a beach at sunset whose palms
+swing in and settle, he holds up
 a price tag of 100, and a macaw flies in and perches on the counter. It is meant for the launcher's intro.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -17,6 +18,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 ```bash
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
 python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
+python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
 ```
@@ -31,7 +33,7 @@ where vtracer installs. To watch the animation, serve the folder (`python -m htt
 The image generator drew each piece on its own, complete, on a transparent background with hard
 edges, with the composed reference as its style guide and the element sheet for what each element is:
 
-- `window_scene`: the window's view only: an orange sunset sky, a low sun, a turquoise sea, pale sand and two palms.
+- `window_scene_palms`: the window's view only: an orange sunset sky, a low sun, a turquoise sea, pale sand and two palms.
 - `characters`: 百 元 店 in cream with dark red-brown lettering and a thick brown outline.
 - `capybara_body`: the capybara facing right from head to feet, with glasses, the red-orange work shirt, white collar, blank badge, and the near hand resting on his belly; no tag arm.
 - `left_column`, `right_column`, `top_beam`, `arch_frame`: the mint-green storefront's columns, the beam under the arch, and the arched roof frame, with bevels and worn wood grain.
@@ -42,11 +44,15 @@ edges, with the composed reference as its style guide and the element sheet for 
 - `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
 - `macaw_perched`: the macaw perched with its wings folded.
 
-Two pieces are made from others here:
+Some pieces are made from others here:
 
 - `close_shoulder.py` closes the sleeve opening the generated body has on its right shoulder. It cuts the
   stub back to a rounded shoulder running into the body's side and outlines it again, so the tag arm can
   sit behind the body and come out from under it.
+- `split_palms.py` takes the two palms out of the window's view, so they can swing: whatever the palms'
+  dark outlines enclose is palm, with the grass at their feet, and the view behind them is filled again row
+  by row from the sky, sea and sand either side. The pieces keep where they were in the picture, which
+  `logo.html` places them by.
 - `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
   front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to
   the right-facing body, and sets "100" on the tag again so it reads the right way round.
