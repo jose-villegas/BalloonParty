@@ -71,6 +71,11 @@ that come and go, and two lines of foam washing up the wet sand; each drifts wit
 The sun's path runs down the water from the sun to the shore, a soft glow broken into ripples that shimmer
 and widen towards the viewer.
 
+The sun sets over the intro, from high in the sky to where it was painted, and the colours follow it: the sky
+is tinted in colour alone (keeping the paint's light and streaks) from a day blue, turning through the pinks of
+dusk to gold and then to the painted sunset, and the water's sparkle goes from white to warm. `SKY` and `SPARKLE`
+in `logo.html` hold those colours.
+
 The light is drawn again on a canvas over the window, screen-blended so it only brightens: the sun, its path,
 the glints and the speckles, with every shape standing in front of the view (palms, characters, shopkeeper and
 tag, storefront, macaw) cut out of it in black as it stands that frame. Halved four times and laid back up (a
