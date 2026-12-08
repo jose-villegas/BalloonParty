@@ -19,6 +19,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
 python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
 python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
+python -P carve_letters.py       # pieces/<sign>_painted.png -> pieces/<sign>.png (top_sign, left_sign, right_sign, counter)
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
 ```
@@ -57,6 +58,11 @@ Some pieces are made from others here:
   across the sun's edge so its streaks run on, and the sun becomes a whole disc, its hidden part tiled from its
   own paint. The pieces keep where they were in the picture, which
   `logo.html` places them by.
+- `carve_letters.py` cuts the lettering of the four signs into their wood. The painted letters (dark red-brown
+  with a brown outline) are taken off, the wood filled in along its grain, and the letters cut back in: a
+  rounded wall down to a stained floor that keeps the grain, lit from the upper left by the wall's slope, so
+  the upper and left walls fall in shadow and the lower and right ones catch the light. The painted signs are
+  kept as `pieces/<sign>_painted.png`.
 - `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
   front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to
   the right-facing body, and sets "100" on the tag again so it reads the right way round.

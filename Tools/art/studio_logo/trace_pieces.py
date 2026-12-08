@@ -18,10 +18,13 @@ OUT = HERE / "svg"
 WORK = HERE / "svg" / ".work"
 
 ALPHA_CUT = 128
-# Sources for other pieces, never drawn themselves (close_shoulder.py and split_palms.py make pieces from them).
-SOURCES = {"capybara_body_open", "window_scene_palms"}
+# Sources for other pieces, never drawn themselves (close_shoulder.py, split_palms.py and carve_letters.py make
+# pieces from them).
+SOURCES = {"capybara_body_open", "window_scene_palms", "counter_painted", "left_sign_painted", "right_sign_painted",
+           "top_sign_painted"}
 # Pieces whose shading is subtler than the rest keep more of their colours.
-FINE = {"capybara_hand": {"color_precision": 8, "layer_difference": 6}}
+FINE = {name: {"color_precision": 8, "layer_difference": 6}
+        for name in ("capybara_hand", "counter", "left_sign", "right_sign", "top_sign")}
 
 
 def harden(src, dst):
