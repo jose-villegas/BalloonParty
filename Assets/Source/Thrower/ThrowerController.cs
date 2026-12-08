@@ -267,6 +267,14 @@ namespace BalloonParty.Thrower
                 .Take(1)
                 .Subscribe(_ => PlayEntrance())
                 .AddTo(_subscriptions);
+
+            // Quit leaves the run paused behind the launch screen. Shots held mid-flight there would go on drawing
+            // their trails, and the clearing lens they stamp, over it. The launch screen's way out resets the run,
+            // which reloads the thrower.
+            Navigation.Current
+                .Where(state => state == NavigationState.Launch)
+                .Subscribe(_ => PoolShotsInFlight())
+                .AddTo(_subscriptions);
         }
 
         public void Dispose()
@@ -549,6 +557,19 @@ namespace BalloonParty.Thrower
             }
 
             _killBuffer.Clear();
+        }
+
+        // Without a death: nothing pops, scores or counts as a miss. The loaded ball stays.
+        private void PoolShotsInFlight()
+        {
+            ClearPredictionTrace();
+            foreach (var view in _inFlight)
+            {
+                _registry.Retire(view.Model);
+                _poolManager.Return(_projectilePoolKey, view);
+            }
+
+            _inFlight.Clear();
         }
 
         // Scales every shot away and pools it, without loading a replacement (game-over reloads only on
