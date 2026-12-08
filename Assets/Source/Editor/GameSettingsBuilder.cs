@@ -125,7 +125,7 @@ namespace BalloonParty.Editor
                 Object.DestroyImmediate(label.gameObject);
             }
 
-            foreach (var name in new[] { "Cog", "HitArea" })
+            foreach (var name in new[] { "Cog", "BG/Cog", "HitArea" })
             {
                 var old = badge.Find(name);
                 if (old != null)
@@ -139,7 +139,10 @@ namespace BalloonParty.Editor
             var shadow = Vermilion.Face * ShadowShade;
             shadow.a = 1f;
             badge.Find("Shadow").GetComponent<Image>().color = shadow;
-            var icon = Icon(badge, "Cog", cog, Cream, CogSize);
+            // On the circle under its time-of-day highlight, so the highlight goes over the cog and its shine as it
+            // goes over the circle, and softens them with it.
+            var icon = Icon(face.transform, "Cog", cog, Cream, CogSize);
+            icon.transform.SetAsFirstSibling();
 
             // The shine is the circle's colour showing through the cog, turned to the light's side; it takes the
             // circle's time-of-day tint, so it stays the colour of what is behind it.
