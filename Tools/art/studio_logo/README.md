@@ -14,7 +14,8 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `refs/` | The reference images: the composed look (`composed_reference.jpg`), the sheet of elements (`sprite_sheet_reference.png`), and the capybara at twice size (`capybara_reference.png`) |
 | `logo.html` | The animation: the scene, where each piece sits, and the timeline (`T`, in ms). `at(ms)` in the console holds it at one moment |
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
-| `sound/closet.wav` | The logo's sound, made by `closet_sound.py`: a closet's doors opening as the window does |
+| `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a closet's door opening as the window does |
+| `sound/source/` | The recording the sound is cut from (below) |
 | `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1920×1080 at 60 fps with the sound, the intro's 4.1 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
@@ -23,8 +24,9 @@ python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capyba
 python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
-python -P closet_sound.py        # -> sound/closet.wav
+python -P closet_sound.py        # sound/source/*.mp3 -> sound/closet.wav
 node bake.js                     # logo_standalone.html + sound/closet.wav -> baked/frames/*.png, baked/studio_logo.mp4
+node bake.js --mux               # the frames already baked + sound/closet.wav -> baked/studio_logo.mp4
 ```
 
 The Python scripts need Pillow, NumPy, SciPy and vtracer (`pip install vtracer`). `-P` keeps Python
@@ -96,9 +98,10 @@ window. It is slow (a fifth of a second a frame) because the logo is baked to fr
 
 ## The sound
 
-The window opens from the middle outward like a pair of doors, so the sound is a closet's doors opening, timed to
-it: the catch clicks just before the window moves (650 ms), each door's hinge creaks as it swings, rising in pitch
-and loudness as the window speeds up, the doors swish the air, and they bump against their stops as the window
-reaches its full width (943 ms), with a little rattle after. `closet_sound.py` makes it from numbers alone, pulses
-and noise rung through resonators tuned like wood and a brass hinge, seeded so it comes out the same each time. The
-file runs from the intro's start, so it plays alongside the frames as it is.
+The window opens from the middle outward like a pair of doors, so the sound is a closet's door opening:
+"Closet Door Open; Near" by Shamewap on Freesound ([389675](https://freesound.org/s/389675/), CC0, so it needs no
+credit), its high-quality preview kept in `sound/source/`. A hand works the knob, the latch lets go and the door
+creaks open. `closet_sound.py` puts the latch at 640 ms, just before the window starts to open at 650, so the knob
+turns while the storefront builds and the creak runs on as the view settles, to about 2.1 s. It cuts the room's
+rumble and fades the cut in and out. The file runs from the intro's start, so it plays alongside the frames as it
+is. Needs ffmpeg to decode the MP3.

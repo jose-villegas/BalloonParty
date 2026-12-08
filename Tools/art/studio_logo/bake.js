@@ -3,6 +3,7 @@
 // Talks to Chrome over its DevTools protocol with Node's own WebSocket and fetch, so it needs no packages.
 //
 //   node build_standalone.js && node bake.js        # -> baked/frames/*.png, baked/studio_logo.mp4
+//   node bake.js --mux                              # the frames already baked, with the sound again
 //
 // CHROME overrides where Chrome is; FFMPEG where ffmpeg is.
 const { spawn, execFileSync } = require("child_process");
@@ -74,6 +75,13 @@ async function evaluate(send, expression) {
 }
 
 async function main() {
+  if (!process.argv.includes("--mux")) {
+    await bakeFrames();
+  }
+  mux();
+}
+
+async function bakeFrames() {
   const page = path.join(HERE, "logo_standalone.html");
   if (!fs.existsSync(page)) {
     throw new Error("logo_standalone.html is missing: run node build_standalone.js first");
@@ -120,7 +128,9 @@ async function main() {
   } finally {
     chrome.kill();
   }
+}
 
+function mux() {
   const args = ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(FRAMES, "%04d.png")];
   if (fs.existsSync(SOUND)) {
     args.push("-i", SOUND, "-c:a", "aac", "-b:a", "192k", "-shortest");
