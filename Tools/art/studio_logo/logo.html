@@ -30,7 +30,7 @@ const SRC = {
   counter: [2080, 562], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
   macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
   right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
-  window_scene: [1319, 810], palm_left: [494, 819], palm_right: [491, 815],
+  window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815],
 };
 const NS = "http://www.w3.org/2000/svg";
 const world = document.getElementById("world");
@@ -75,7 +75,7 @@ function fromScene(name, x0, y0, opts = {}) {
   const [w, h] = SRC[name];
   return piece(name, 490 + (x0 - 50) * sx, 226 + (y0 - 94) * sy, w * sx, { ...opts, h: h * sy });
 }
-const sceneP = fromScene("window_scene", 109, 114, { parent: windowGroup });
+const sceneP = fromScene("window_scene", 27, 82, { parent: windowGroup });
 // The palms sway about the foot of the trunk (picture pixels 235,880 and 1298,880).
 const palmL = fromScene("palm_left", 50, 94, { parent: sceneP.el, pivot: [(235 - 50) / 494, (880 - 94) / 819] });
 const palmR = fromScene("palm_right", 995, 97, { parent: sceneP.el, pivot: [(1298 - 995) / 491, (880 - 97) / 815] });

@@ -33,6 +33,11 @@ MIN_PIECE = 300
 PALM_REACH = 0.38
 # The filled rows are softened up and down by this much, so the blend reads as paint rather than streaks.
 FILL_SOFTEN = 2.5
+# The view is widened past its painted edges, so it fills the window however wide the storefront's opening is: its
+# rounded corners and edge are trimmed by EDGE_TRIM, and it is mirrored outward from there by WIDEN (left and right,
+# top, bottom), which keeps the sky, sea and sand bands running on.
+EDGE_TRIM = 8
+WIDEN = (90, 40, 30)
 
 
 def fill_rows(rgb, hole, scene):
@@ -102,7 +107,14 @@ def main():
     filled = fill_rows(rgb, hole, scene)
     soft = np.dstack([ndimage.gaussian_filter1d(filled[..., c], FILL_SOFTEN, axis=0) for c in range(3)])
     filled = np.where((hole & scene)[..., None], soft, filled)
-    out = np.dstack([filled, np.where(scene, 255, 0)]).astype(np.uint8)
+    top, bottom = rows.min() + EDGE_TRIM, rows.max() - EDGE_TRIM
+    left, right = cols.min() + EDGE_TRIM, cols.max() - EDGE_TRIM
+    side, above, below = WIDEN
+    view = filled[top:bottom + 1, left:right + 1]
+    view = np.pad(view, ((above, below), (side, side), (0, 0)), mode="symmetric")
+    out = np.zeros_like(image)
+    out[top - above:bottom + 1 + below, left - side:right + 1 + side, :3] = view
+    out[top - above:bottom + 1 + below, left - side:right + 1 + side, 3] = 255
     Image.fromarray(out).save(HERE / "pieces" / "window_scene.png")
     middle = image.shape[1] // 2
     for name, side in (("palm_left", np.arange(image.shape[1]) < middle),

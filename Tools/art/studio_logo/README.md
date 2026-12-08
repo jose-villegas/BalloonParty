@@ -51,7 +51,8 @@ Some pieces are made from others here:
   sit behind the body and come out from under it.
 - `split_palms.py` takes the two palms out of the window's view, so they can swing: whatever the palms'
   dark outlines enclose is palm, with the grass at their feet, and the view behind them is filled again row
-  by row from the sky, sea and sand either side. The pieces keep where they were in the picture, which
+  by row from the sky, sea and sand either side, then widened past its painted edges by mirroring them, so
+  it fills the storefront's opening. The pieces keep where they were in the picture, which
   `logo.html` places them by.
 - `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
   front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to
