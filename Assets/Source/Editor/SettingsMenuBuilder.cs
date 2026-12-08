@@ -263,7 +263,7 @@ namespace BalloonParty.Editor
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = true;
-            Action(row, kit, "RestartLevel", "Restart level", Vermilion, kit.Title, view.RestartLevel);
+            Action(row, kit, "RestartLevel", "Restart", Vermilion, kit.Title, view.RestartLevel);
             Action(row, kit, "Quit", "Quit", Danger, kit.ButtonRed, view.Quit);
         }
 
