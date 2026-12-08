@@ -17,5 +17,6 @@ var searchData=
   ['arm_14',['Arm',['../namespaceBalloonParty_1_1Shared.html#a14d42352d0649735cb4e25a909827511a551c5c03a1a91f2cf90e0d9a9b6dd378',1,'BalloonParty::Shared']]],
   ['armramp_15',['ArmRamp',['../namespaceBalloonParty_1_1Projectile_1_1Model.html#a360a7607028c135b5205293095e7cabda4dfe6d9de5dacfaf857e7c5e77610246',1,'BalloonParty::Projectile::Model']]],
   ['attributionby_16',['AttributionBy',['../namespaceBalloonParty_1_1Audio_1_1Editor.html#aa262f9b9965eb614ed0767c6d5473bcca58e8bfcae326a6afb129a124f76f9639',1,'BalloonParty::Audio::Editor']]],
-  ['axisbucket_17',['AxisBucket',['../namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a77164eaa52cdc11297689e1e352e1a68',1,'BalloonParty::UI::Telemetry']]]
+  ['auto_17',['Auto',['../namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bda06b9281e396db002010bde1de57262eb',1,'BalloonParty::Shared::Quality']]],
+  ['axisbucket_18',['AxisBucket',['../namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a77164eaa52cdc11297689e1e352e1a68',1,'BalloonParty::UI::Telemetry']]]
 ];

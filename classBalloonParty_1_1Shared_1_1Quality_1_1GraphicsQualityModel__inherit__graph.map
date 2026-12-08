@@ -1,0 +1,9 @@
+<map id="BalloonParty.Shared.Quality.GraphicsQualityModel" name="BalloonParty.Shared.Quality.GraphicsQualityModel">
+<area shape="rect" id="Node000001" title="The quality the game draws at (Model)." alt="" coords="105,191,309,235"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="5,98,209,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,151,186,190,180,190,141,156"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,5,209,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="108,63,110,98,104,97,106,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="233,106,384,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="285,143,233,192,230,188,280,145"/>
+</map>

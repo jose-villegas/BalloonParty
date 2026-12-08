@@ -18,6 +18,7 @@ var classBalloonParty_1_1Display_1_1EffectsClearingMaskView =
     [ "_hasLastView", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#aa04eddadcd80a1d753cc6711105a749e", null ],
     [ "_lastView", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#a36582d5e886ea6a46aa7a91dbce9afc6", null ],
     [ "_material", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#a1ec899b28b1f42038f80fde46d4a0b30", null ],
+    [ "_quality", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#a977f0c1017b981c8143c5124130e5d39", null ],
     [ "_remaining", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af82012d8392a6150c20da7366903d8c1", null ],
     [ "_settings", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#a3af9a51ca934d48c586c8c3a7d5c1167", null ],
     [ "_source", "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#ae1f547bb4b012b5d4fd4104711a52c7c", null ],

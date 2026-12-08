@@ -132,6 +132,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a0655fe00ae2e5e4b096f78c136b72e1d" id="r_a0655fe00ae2e5e4b096f78c136b72e1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0655fe00ae2e5e4b096f78c136b72e1d">Show</a> (float effects, float music)</td></tr>
 <tr class="memdesc:a0655fe00ae2e5e4b096f78c136b72e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the menu with its sliders at these levels, without reporting them as moved.  <br /></td></tr>
 <tr class="separator:a0655fe00ae2e5e4b096f78c136b72e1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86197fca88b6af612b89510a9cb74322" id="r_a86197fca88b6af612b89510a9cb74322"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86197fca88b6af612b89510a9cb74322">ShowQuality</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> detected)</td></tr>
+<tr class="memdesc:a86197fca88b6af612b89510a9cb74322"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen graphics button, and names what Auto gives this device.  <br /></td></tr>
+<tr class="separator:a86197fca88b6af612b89510a9cb74322"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -144,6 +147,9 @@ Properties</h2></td></tr>
 <tr class="memitem:ab7d854577d521f67e6272b1954bc28a4" id="r_ab7d854577d521f67e6272b1954bc28a4"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7d854577d521f67e6272b1954bc28a4">MusicChanged</a><code> [get]</code></td></tr>
 <tr class="memdesc:ab7d854577d521f67e6272b1954bc28a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The music slider moved, to a level from 0 to 1.  <br /></td></tr>
 <tr class="separator:ab7d854577d521f67e6272b1954bc28a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a330517f5dd9c942365f1c6f4f883024b" id="r_a330517f5dd9c942365f1c6f4f883024b"><td class="memItemLeft" align="right" valign="top">IObservable&lt; <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a330517f5dd9c942365f1c6f4f883024b">QualityChosen</a><code> [get]</code></td></tr>
+<tr class="memdesc:a330517f5dd9c942365f1c6f4f883024b"><td class="mdescLeft">&#160;</td><td class="mdescRight">One of the graphics buttons was pressed.  <br /></td></tr>
+<tr class="separator:a330517f5dd9c942365f1c6f4f883024b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's settings menu as <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> sees it. </p>
@@ -189,6 +195,31 @@ Properties</h2></td></tr>
 <p>Opens the menu with its sliders at these levels, without reporting them as moved. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html#abd8b6e0b2f1dcbe0d29cf06f547f4e2a">BalloonParty.Game.LaunchSettingsView</a>.</p>
+
+</div>
+</div>
+<a id="a86197fca88b6af612b89510a9cb74322" name="a86197fca88b6af612b89510a9cb74322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86197fca88b6af612b89510a9cb74322">&#9670;&#160;</a></span>ShowQuality()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.ILaunchSettingsView.ShowQuality </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a></td>          <td class="paramname"><span class="paramname"><em>detected</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks the chosen graphics button, and names what Auto gives this device. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html#a91ddfc385e6dd89a655fbede2ad18fa1">BalloonParty.Game.LaunchSettingsView</a>.</p>
 
 </div>
 </div>
@@ -268,6 +299,32 @@ Properties</h2></td></tr>
 <p>The music slider moved, to a level from 0 to 1. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html#a4a96a970636d237b3b35cd9ae17f437d">BalloonParty.Game.LaunchSettingsView</a>.</p>
+
+</div>
+</div>
+<a id="a330517f5dd9c942365f1c6f4f883024b" name="a330517f5dd9c942365f1c6f4f883024b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a330517f5dd9c942365f1c6f4f883024b">&#9670;&#160;</a></span>QualityChosen</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IObservable&lt;<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a>&gt; BalloonParty.Game.ILaunchSettingsView.QualityChosen</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>One of the graphics buttons was pressed. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsView.html#a6a5c2294bc1eb8c798e392b1aa06555e">BalloonParty.Game.LaunchSettingsView</a>.</p>
 
 </div>
 </div>

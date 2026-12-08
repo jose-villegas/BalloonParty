@@ -49,6 +49,7 @@ var classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField =
     [ "_motionSeeded", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a69739eadd29d55a84b5d381ffe17a3c0", null ],
     [ "_palette", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ace9bed5266422795a6ebc246e328b522", null ],
     [ "_pending", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abb10f07267d937862295f8dec12fe1c9", null ],
+    [ "_quality", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a0b69a8a26eb9803669cd531e4ed2062f", null ],
     [ "_ready", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a14d93dc44e5121116d7657c4c06d8dc4", null ],
     [ "_reductionElapsed", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a5b29690682398995884238fd72553fa0", null ],
     [ "_renderMaterial", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac36c81d0d1b06ace6fd7db9e1a446ac8", null ],
@@ -106,5 +107,6 @@ var classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField =
     [ "ThreadGroupSize", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#aadddf4f5dc1a0d317298044aa10ef8ee", null ],
     [ "TimeId", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a4c72f7fd1cf3e6381e603af0fe6556e1", null ],
     [ "TrailLengthId", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe77aafbde083fee4a7969591a8a0be3", null ],
-    [ "TrailMaxId", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a5a11afbc92da929ecac7bf4341d38422", null ]
+    [ "TrailMaxId", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a5a11afbc92da929ecac7bf4341d38422", null ],
+    [ "Capacity", "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#aa48696dd3be33d41a7068110830147a1", null ]
 ];

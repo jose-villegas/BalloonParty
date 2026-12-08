@@ -113,6 +113,7 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRat
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRateSettings-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Shared.Diagnostics.FrameRateSettings Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
@@ -136,6 +137,10 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRat
 Static Package Functions</h2></td></tr>
 <tr class="memitem:ac1947c8c079864e71b5cf48b92adc5da" id="r_ac1947c8c079864e71b5cf48b92adc5da"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1947c8c079864e71b5cf48b92adc5da">ApplyGovernedRate</a> (int fps)</td></tr>
 <tr class="separator:ac1947c8c079864e71b5cf48b92adc5da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad282700a70c1a58af984ca988e000f1c" id="r_ad282700a70c1a58af984ca988e000f1c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad282700a70c1a58af984ca988e000f1c">Cap</a> (int fps)</td></tr>
+<tr class="separator:ad282700a70c1a58af984ca988e000f1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa94c249309cd43b660c0597671bf425d" id="r_aa94c249309cd43b660c0597671bf425d"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa94c249309cd43b660c0597671bf425d">Capped</a> (int voted, int cap)</td></tr>
+<tr class="separator:aa94c249309cd43b660c0597671bf425d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -159,6 +164,10 @@ Private Member Functions</h2></td></tr>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:a37df79c299b3e57c6b867d5d8e11556c" id="r_a37df79c299b3e57c6b867d5d8e11556c"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37df79c299b3e57c6b867d5d8e11556c">GetDisplayRefreshRate</a> ()</td></tr>
 <tr class="separator:a37df79c299b3e57c6b867d5d8e11556c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7828bf758c9930e41e500ddfb953c1d8" id="r_a7828bf758c9930e41e500ddfb953c1d8"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7828bf758c9930e41e500ddfb953c1d8">ResetOnPlay</a> ()</td></tr>
+<tr class="separator:a7828bf758c9930e41e500ddfb953c1d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a601dfa7824d87dac8245b5909f52318e" id="r_a601dfa7824d87dac8245b5909f52318e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a601dfa7824d87dac8245b5909f52318e">Write</a> ()</td></tr>
+<tr class="separator:a601dfa7824d87dac8245b5909f52318e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -166,6 +175,13 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a67777e5605c567846dcaaa6d78bc3dfb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a85a7c00343c938eabc37e7f2c565ac7e" id="r_a85a7c00343c938eabc37e7f2c565ac7e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Diagnostics.html#a5f963220a502f8d8158c5bc0c226698e">FrameRateMode</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a85a7c00343c938eabc37e7f2c565ac7e">_mode</a> = <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Diagnostics.html#a5f963220a502f8d8158c5bc0c226698ea2484212505dd018f28de3b901966464b">FrameRateMode.MatchDisplay</a></td></tr>
 <tr class="separator:a85a7c00343c938eabc37e7f2c565ac7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:a742558c3b0ecf6b910e94499074cf507" id="r_a742558c3b0ecf6b910e94499074cf507"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a742558c3b0ecf6b910e94499074cf507">_cap</a></td></tr>
+<tr class="separator:a742558c3b0ecf6b910e94499074cf507"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8591130427507ca1141a4fe3a4efd5eb" id="r_a8591130427507ca1141a4fe3a4efd5eb"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8591130427507ca1141a4fe3a4efd5eb">_voted</a> = -1</td></tr>
+<tr class="separator:a8591130427507ca1141a4fe3a4efd5eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="ab5e6571a8a5c349a544666972fb14953" name="ab5e6571a8a5c349a544666972fb14953"></a>
@@ -237,6 +253,60 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad282700a70c1a58af984ca988e000f1c" name="ad282700a70c1a58af984ca988e000f1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad282700a70c1a58af984ca988e000f1c">&#9670;&#160;</a></span>Cap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Shared.Diagnostics.FrameRateSettings.Cap </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>fps</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa94c249309cd43b660c0597671bf425d" name="aa94c249309cd43b660c0597671bf425d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa94c249309cd43b660c0597671bf425d">&#9670;&#160;</a></span>Capped()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int BalloonParty.Shared.Diagnostics.FrameRateSettings.Capped </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>voted</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>cap</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -343,7 +413,79 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a7828bf758c9930e41e500ddfb953c1d8" name="a7828bf758c9930e41e500ddfb953c1d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7828bf758c9930e41e500ddfb953c1d8">&#9670;&#160;</a></span>ResetOnPlay()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Shared.Diagnostics.FrameRateSettings.ResetOnPlay </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a601dfa7824d87dac8245b5909f52318e" name="a601dfa7824d87dac8245b5909f52318e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a601dfa7824d87dac8245b5909f52318e">&#9670;&#160;</a></span>Write()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Shared.Diagnostics.FrameRateSettings.Write </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a742558c3b0ecf6b910e94499074cf507" name="a742558c3b0ecf6b910e94499074cf507"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a742558c3b0ecf6b910e94499074cf507">&#9670;&#160;</a></span>_cap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Shared.Diagnostics.FrameRateSettings._cap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a67777e5605c567846dcaaa6d78bc3dfb" name="a67777e5605c567846dcaaa6d78bc3dfb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a67777e5605c567846dcaaa6d78bc3dfb">&#9670;&#160;</a></span>_customFrameRate</h2>
 
@@ -382,6 +524,28 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8591130427507ca1141a4fe3a4efd5eb" name="a8591130427507ca1141a4fe3a4efd5eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8591130427507ca1141a4fe3a4efd5eb">&#9670;&#160;</a></span>_voted</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Shared.Diagnostics.FrameRateSettings._voted = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

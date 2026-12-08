@@ -132,7 +132,7 @@ $(function(){initNavTree('classBalloonParty_1_1Display_1_1SceneCaptureService.ht
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Display_1_1SceneCaptureService__coll__graph.svg" width="568" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Display_1_1SceneCaptureService__coll__graph.svg" width="568" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
@@ -161,6 +161,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a02c5bbb0a86e787e5184ec1b9e6104c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9ca7665bf8254ea3d01286ed2436523a" id="r_a9ca7665bf8254ea3d01286ed2436523a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ca7665bf8254ea3d01286ed2436523a">Awake</a> ()</td></tr>
 <tr class="separator:a9ca7665bf8254ea3d01286ed2436523a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37323b2dc7fa106ecc30d7675faaa5ac" id="r_a37323b2dc7fa106ecc30d7675faaa5ac"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37323b2dc7fa106ecc30d7675faaa5ac">CaptureInterval</a> ()</td></tr>
+<tr class="separator:a37323b2dc7fa106ecc30d7675faaa5ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac00a5f28e9bfcc44da191d4743bdcb60" id="r_ac00a5f28e9bfcc44da191d4743bdcb60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac00a5f28e9bfcc44da191d4743bdcb60">CreateCaptureCamera</a> ()</td></tr>
 <tr class="separator:ac00a5f28e9bfcc44da191d4743bdcb60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac40fba31df12f716aa572fbbd9e4f2c8" id="r_ac40fba31df12f716aa572fbbd9e4f2c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac40fba31df12f716aa572fbbd9e4f2c8">EnsureTexture</a> ()</td></tr>
@@ -188,6 +190,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a5047cbddca6015fe89df5fbc4181f1bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a70145483bddb2bd59971375ad17725ba" id="r_a70145483bddb2bd59971375ad17725ba"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70145483bddb2bd59971375ad17725ba">_matchMainCameraBackground</a> = true</td></tr>
 <tr class="separator:a70145483bddb2bd59971375ad17725ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a8c82c93cc2bf550649f8a44f670c61" id="r_a6a8c82c93cc2bf550649f8a44f670c61"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html">IGraphicsQuality</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a8c82c93cc2bf550649f8a44f670c61">_quality</a></td></tr>
+<tr class="separator:a6a8c82c93cc2bf550649f8a44f670c61"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af0b73e13a9591f3f9d9ba7bad6205d8f" id="r_af0b73e13a9591f3f9d9ba7bad6205d8f"><td class="memItemLeft" align="right" valign="top">RenderTexture&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0b73e13a9591f3f9d9ba7bad6205d8f">_texture</a></td></tr>
 <tr class="separator:af0b73e13a9591f3f9d9ba7bad6205d8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6e11dad94fe46a1aaf2d311306e83156" id="r_a6e11dad94fe46a1aaf2d311306e83156"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e11dad94fe46a1aaf2d311306e83156">_volumesFrozen</a></td></tr>
@@ -292,6 +296,31 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void BalloonParty.Display.SceneCaptureService.Awake </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a37323b2dc7fa106ecc30d7675faaa5ac" name="a37323b2dc7fa106ecc30d7675faaa5ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37323b2dc7fa106ecc30d7675faaa5ac">&#9670;&#160;</a></span>CaptureInterval()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Display.SceneCaptureService.CaptureInterval </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -597,6 +626,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">bool BalloonParty.Display.SceneCaptureService._matchMainCameraBackground = true</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6a8c82c93cc2bf550649f8a44f670c61" name="a6a8c82c93cc2bf550649f8a44f670c61"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a8c82c93cc2bf550649f8a44f670c61">&#9670;&#160;</a></span>_quality</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html">IGraphicsQuality</a> BalloonParty.Display.SceneCaptureService._quality</td>
         </tr>
       </table>
   </td>

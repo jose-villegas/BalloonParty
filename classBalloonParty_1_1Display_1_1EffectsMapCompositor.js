@@ -29,6 +29,7 @@ var classBalloonParty_1_1Display_1_1EffectsMapCompositor =
     [ "_material", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a647616190e005a54cf14bca09a03db7e", null ],
     [ "_quad", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a98e8262a6a81dfb9bdeb4e9ac45ed912", null ],
     [ "_quadTransform", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#aa44a41e3885f340044ce165e69d44e3a", null ],
+    [ "_quality", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#ade0757b7f770f759a1a124de48a447df", null ],
     [ "_rendering", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a641e0c0d5aafffef959354da026a4fe5", null ],
     [ "_settings", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a95b750aea2c6c5ded030d2041a0b83cb", null ],
     [ "_sortingLayerName", "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a489f4009d1405fc9a35bb5cd6840062d", null ],

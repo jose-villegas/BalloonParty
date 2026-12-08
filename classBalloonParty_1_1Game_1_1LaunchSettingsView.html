@@ -117,7 +117,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1LaunchSettingsView.html',
 </div><!--header-->
 <div class="contents">
 
-<p>The launch screen's settings menu: a slider for the sound effects' volume and one for the music's, over a backdrop that closes it.  
+<p>The launch screen's settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High), over a backdrop that closes it.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.LaunchSettingsView:</div>
@@ -136,6 +136,8 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1LaunchSettingsView.html',
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:aac03141580ef66714b550b9df90bec01" id="r_aac03141580ef66714b550b9df90bec01"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aac03141580ef66714b550b9df90bec01">ChooseQuality</a> (int choice)</td></tr>
+<tr class="separator:aac03141580ef66714b550b9df90bec01"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af74fbc9b6a25fbcf3bc352312aab3563" id="r_af74fbc9b6a25fbcf3bc352312aab3563"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af74fbc9b6a25fbcf3bc352312aab3563">Close</a> ()</td></tr>
 <tr class="separator:af74fbc9b6a25fbcf3bc352312aab3563"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33618e1409d61659ade1b7eeedb91525" id="r_a33618e1409d61659ade1b7eeedb91525"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33618e1409d61659ade1b7eeedb91525">EffectsChanged</a> (float level)</td></tr>
@@ -154,6 +156,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a4a96a970636d237b3b35cd9ae17f437d" id="r_a4a96a970636d237b3b35cd9ae17f437d"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt; ILaunchSettingsView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a96a970636d237b3b35cd9ae17f437d">MusicChanged</a><code> [get]</code></td></tr>
 <tr class="memdesc:a4a96a970636d237b3b35cd9ae17f437d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The music slider moved, to a level from 0 to 1.  <br /></td></tr>
 <tr class="separator:a4a96a970636d237b3b35cd9ae17f437d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a5c2294bc1eb8c798e392b1aa06555e" id="r_a6a5c2294bc1eb8c798e392b1aa06555e"><td class="memItemLeft" align="right" valign="top">IObservable&lt; <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> &gt; ILaunchSettingsView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a5c2294bc1eb8c798e392b1aa06555e">QualityChosen</a><code> [get]</code></td></tr>
+<tr class="memdesc:a6a5c2294bc1eb8c798e392b1aa06555e"><td class="mdescLeft">&#160;</td><td class="mdescRight">One of the graphics buttons was pressed.  <br /></td></tr>
+<tr class="separator:a6a5c2294bc1eb8c798e392b1aa06555e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -164,6 +169,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:abd8b6e0b2f1dcbe0d29cf06f547f4e2a" id="r_abd8b6e0b2f1dcbe0d29cf06f547f4e2a"><td class="memItemLeft" align="right" valign="top">void ILaunchSettingsView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd8b6e0b2f1dcbe0d29cf06f547f4e2a">Show</a> (float effects, float music)</td></tr>
 <tr class="memdesc:abd8b6e0b2f1dcbe0d29cf06f547f4e2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the menu with its sliders at these levels, without reporting them as moved.  <br /></td></tr>
 <tr class="separator:abd8b6e0b2f1dcbe0d29cf06f547f4e2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91ddfc385e6dd89a655fbede2ad18fa1" id="r_a91ddfc385e6dd89a655fbede2ad18fa1"><td class="memItemLeft" align="right" valign="top">void ILaunchSettingsView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91ddfc385e6dd89a655fbede2ad18fa1">ShowQuality</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> detected)</td></tr>
+<tr class="memdesc:a91ddfc385e6dd89a655fbede2ad18fa1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen graphics button, and names what Auto gives this device.  <br /></td></tr>
+<tr class="separator:a91ddfc385e6dd89a655fbede2ad18fa1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -177,11 +185,34 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a0665c727b0aeeeae226e886fadd24538"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13c5c0e6d9f930e566bc1c9bbec68624" id="r_a13c5c0e6d9f930e566bc1c9bbec68624"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13c5c0e6d9f930e566bc1c9bbec68624">_musicChanged</a> = new()</td></tr>
 <tr class="separator:a13c5c0e6d9f930e566bc1c9bbec68624"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affa2e755199799042123b01cc9669ac2" id="r_affa2e755199799042123b01cc9669ac2"><td class="memItemLeft" align="right" valign="top">TMP_Text&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affa2e755199799042123b01cc9669ac2">_qualityCaption</a></td></tr>
+<tr class="separator:affa2e755199799042123b01cc9669ac2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a418830c006c43f1990ac37856593af" id="r_a1a418830c006c43f1990ac37856593af"><td class="memItemLeft" align="right" valign="top">GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a418830c006c43f1990ac37856593af">_qualityChosen</a> = Array.Empty&lt;GameObject&gt;()</td></tr>
+<tr class="separator:a1a418830c006c43f1990ac37856593af"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abbab9467c5f2eecf67e38ca69d49759f" id="r_abbab9467c5f2eecf67e38ca69d49759f"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbab9467c5f2eecf67e38ca69d49759f">_qualityPressed</a> = new()</td></tr>
+<tr class="separator:abbab9467c5f2eecf67e38ca69d49759f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The launch screen's settings menu: a slider for the sound effects' volume and one for the music's, over a backdrop that closes it. </p>
-<p>Wire each slider's On Value Changed to <a class="el" href="#a6e6915ad37798490844823065888cd4c" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a> or <a class="el" href="#a4a96a970636d237b3b35cd9ae17f437d" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a>, and Done's and the backdrop's On Click to <a class="el" href="#af74fbc9b6a25fbcf3bc352312aab3563">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> opens it and keeps the volumes. </p>
+<div class="textblock"><p>The launch screen's settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High), over a backdrop that closes it. </p>
+<p>Wire each slider's On Value Changed to <a class="el" href="#a6e6915ad37798490844823065888cd4c" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a> or <a class="el" href="#a4a96a970636d237b3b35cd9ae17f437d" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a>, each graphics button's On Click to <a class="el" href="#aac03141580ef66714b550b9df90bec01">ChooseQuality</a> with its <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd" title="The player&#39;s pick in the settings menu: one of the qualities, or Auto for the one the device gets.">GraphicsQualityChoice</a> as a number, and Done's and the backdrop's On Click to <a class="el" href="#af74fbc9b6a25fbcf3bc352312aab3563">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> opens it and keeps the settings. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aac03141580ef66714b550b9df90bec01" name="aac03141580ef66714b550b9df90bec01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac03141580ef66714b550b9df90bec01">&#9670;&#160;</a></span>ChooseQuality()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.LaunchSettingsView.ChooseQuality </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>choice</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af74fbc9b6a25fbcf3bc352312aab3563" name="af74fbc9b6a25fbcf3bc352312aab3563"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af74fbc9b6a25fbcf3bc352312aab3563">&#9670;&#160;</a></span>Close()</h2>
 
@@ -318,6 +349,39 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a91ddfc385e6dd89a655fbede2ad18fa1" name="a91ddfc385e6dd89a655fbede2ad18fa1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91ddfc385e6dd89a655fbede2ad18fa1">&#9670;&#160;</a></span>ShowQuality()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ILaunchSettingsView. BalloonParty.Game.LaunchSettingsView.ShowQuality </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a></td>          <td class="paramname"><span class="paramname"><em>detected</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the chosen graphics button, and names what Auto gives this device. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html#a86197fca88b6af612b89510a9cb74322">BalloonParty.Game.ILaunchSettingsView</a>.</p>
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a7a08165050277167ce8ac82b01070de3" name="a7a08165050277167ce8ac82b01070de3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7a08165050277167ce8ac82b01070de3">&#9670;&#160;</a></span>_closed</h2>
@@ -429,6 +493,72 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="affa2e755199799042123b01cc9669ac2" name="affa2e755199799042123b01cc9669ac2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affa2e755199799042123b01cc9669ac2">&#9670;&#160;</a></span>_qualityCaption</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TMP_Text BalloonParty.Game.LaunchSettingsView._qualityCaption</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1a418830c006c43f1990ac37856593af" name="a1a418830c006c43f1990ac37856593af"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a418830c006c43f1990ac37856593af">&#9670;&#160;</a></span>_qualityChosen</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GameObject [] BalloonParty.Game.LaunchSettingsView._qualityChosen = Array.Empty&lt;GameObject&gt;()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abbab9467c5f2eecf67e38ca69d49759f" name="abbab9467c5f2eecf67e38ca69d49759f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbab9467c5f2eecf67e38ca69d49759f">&#9670;&#160;</a></span>_qualityPressed</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly Subject&lt;<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a>&gt; BalloonParty.Game.LaunchSettingsView._qualityPressed = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Property Documentation</h2>
 <a id="a9aa666f050f229922d78ef77a04fbe98" name="a9aa666f050f229922d78ef77a04fbe98"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9aa666f050f229922d78ef77a04fbe98">&#9670;&#160;</a></span>Closed</h2>
@@ -505,6 +635,32 @@ Private Attributes</h2></td></tr>
 <p>The music slider moved, to a level from 0 to 1. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html#ab7d854577d521f67e6272b1954bc28a4">BalloonParty.Game.ILaunchSettingsView</a>.</p>
+
+</div>
+</div>
+<a id="a6a5c2294bc1eb8c798e392b1aa06555e" name="a6a5c2294bc1eb8c798e392b1aa06555e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a5c2294bc1eb8c798e392b1aa06555e">&#9670;&#160;</a></span>QualityChosen</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IObservable&lt;<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a>&gt; ILaunchSettingsView. BalloonParty.Game.LaunchSettingsView.QualityChosen</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>One of the graphics buttons was pressed. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchSettingsView.html#a330517f5dd9c942365f1c6f4f883024b">BalloonParty.Game.ILaunchSettingsView</a>.</p>
 
 </div>
 </div>

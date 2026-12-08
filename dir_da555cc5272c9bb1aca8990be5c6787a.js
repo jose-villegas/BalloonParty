@@ -10,6 +10,7 @@ var dir_da555cc5272c9bb1aca8990be5c6787a =
     [ "Messages", "dir_c46868fe3e223da89641514498b57a94.html", "dir_c46868fe3e223da89641514498b57a94" ],
     [ "Pause", "dir_ad441a6ad404e0649389646f68cd818d.html", "dir_ad441a6ad404e0649389646f68cd818d" ],
     [ "Pool", "dir_4563255b505542449f783ad1a2c29c21.html", "dir_4563255b505542449f783ad1a2c29c21" ],
+    [ "Quality", "dir_00c002f6d4864c769ad71d7368af9112.html", "dir_00c002f6d4864c769ad71d7368af9112" ],
     [ "Rendering", "dir_f3dc499ad4b8b10510430f2112edaed8.html", "dir_f3dc499ad4b8b10510430f2112edaed8" ],
     [ "SceneLight", "dir_67ca636446834eb5455409db158e8bf0.html", "dir_67ca636446834eb5455409db158e8bf0" ],
     [ "Thermal", "dir_89521fc31666724186ae76e14a2445b9.html", "dir_89521fc31666724186ae76e14a2445b9" ],

@@ -1,49 +1,60 @@
 <map id="BalloonParty.Game.AppLifetimeScope" name="BalloonParty.Game.AppLifetimeScope">
-<area shape="rect" id="Node000001" title="The persistent app root: the single VContainer scope that lives for the whole session (DontDestroyOnL..." alt="" coords="841,445,1068,490"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="449,162,564,190"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="578,180,635,190,698,206,761,231,819,266,863,308,900,358,928,405,946,446,941,444,923,408,895,361,859,312,815,270,759,236,696,211,634,195,580,185"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration.html" title=" " alt="" coords="408,416,604,461"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="620,443,843,459,838,461,620,448"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="62,494,190,522"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="204,491,410,454,406,458,206,496"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html" title=" " alt="" coords="394,213,618,258"/>
-<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="204,498,226,489,245,476,255,463,258,449,260,434,268,417,314,366,366,321,418,284,466,257,462,260,421,289,369,325,318,370,273,420,265,436,263,450,260,465,248,480,228,494,207,502"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html" title=" " alt="" coords="391,347,622,391"/>
-<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="204,491,245,476,257,467,269,457,328,426,390,401,427,390,422,393,392,406,330,430,272,462,261,472,248,481,207,496"/>
-<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html" title="Authored tuning for the shared cloud field; assign the blit material + resolution here and wire the a..." alt="" coords="391,485,622,530"/>
-<area shape="poly" id="edge16_Node000014_Node000004" title=" " alt="" coords="205,505,393,506,389,510,206,510"/>
-<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1SkyScatterSettings.html" title="Authored tuning for the sky&#45;scatter backdrop; assign the display material here and wire the asset int..." alt="" coords="408,555,604,599"/>
-<area shape="poly" id="edge19_Node000016_Node000004" title=" " alt="" coords="205,519,410,557,406,561,206,525"/>
-<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html" title=" " alt="" coords="408,624,604,669"/>
-<area shape="poly" id="edge22_Node000018_Node000004" title=" " alt="" coords="205,519,248,535,261,544,272,553,330,585,392,609,427,623,422,624,390,614,328,590,269,558,257,548,245,539,206,524"/>
-<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html" title="Authored tuning for the effects clearing; wired into AppLifetimeScope." alt="" coords="396,693,616,738"/>
-<area shape="poly" id="edge25_Node000020_Node000004" title=" " alt="" coords="205,512,229,521,249,535,260,553,263,571,264,588,273,606,300,634,325,651,392,679,423,693,418,693,390,683,323,655,296,638,268,609,259,590,257,571,255,555,245,539,226,526,206,518"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="26,421,226,466"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="241,439,410,438,406,441,242,445"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="586,261,698,307,818,367,878,405,928,445,923,445,875,410,816,371,696,312,586,267"/>
-<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html" title="Read&#45;only tuning for the scene&#45;light field (see Milestone 3)." alt="" coords="12,144,240,189"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="255,187,396,214,392,217,256,192"/>
-<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html" title="Read&#45;only tuning for the screen&#45;space GI approximation (see Screen&#45;Space Light (2D GI))." alt="" coords="5,213,247,258"/>
-<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="261,233,396,234,392,237,263,238"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html" title="Read&#45;only ambient/main scene&#45;light configuration — direction, colour, intensity." alt="" coords="27,5,225,50"/>
-<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="230,53,248,60,315,92,341,111,369,141,378,157,380,172,383,186,393,199,409,212,404,213,389,203,378,188,375,173,372,159,364,144,337,115,312,96,246,65,232,58"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html" title="Read&#45;only tuning for the night&#45;mode time&#45;of&#45;day cycle." alt="" coords="26,75,226,119"/>
-<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="224,122,248,129,309,151,368,180,392,199,420,212,415,214,389,203,365,185,307,156,246,134,226,127"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="637,386,818,422,888,444,883,445,816,428,638,391"/>
-<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IDisturbanceFieldSettings.html" title=" " alt="" coords="8,352,244,397"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="258,370,393,369,388,372,260,375"/>
-<area shape="rect" id="Node000013" href="$structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html" title=" " alt="" coords="28,283,224,327"/>
-<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="239,321,392,348,388,351,240,327"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="636,494,817,478,843,478,838,479,817,483,637,499"/>
-<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html" title="Read&#45;only tuning for the shared cloud field (see BackgroundFieldService)." alt="" coords="9,549,243,594"/>
-<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="258,547,393,525,389,529,260,552"/>
-<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="620,558,716,539,816,515,900,490,895,491,818,521,717,545,621,563"/>
-<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings.html" title="Read&#45;only tuning for the sky&#45;scatter backdrop (see SkyScatterService)." alt="" coords="28,619,224,663"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="239,619,410,592,406,595,240,625"/>
-<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="620,631,717,610,768,594,816,574,849,555,880,533,929,492,934,489,883,537,852,560,818,579,770,599,719,615,621,636"/>
-<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Shared_1_1IProjectileFlightConfig.html" title="Read&#45;only projectile flight configuration: physics, cruise, sweep, pierce, and doom tuning." alt="" coords="16,688,236,733"/>
-<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="250,687,410,662,406,664,252,692"/>
-<area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="631,707,678,699,725,687,772,671,816,648,859,612,894,568,922,525,941,492,945,489,927,527,899,571,862,615,818,652,774,675,727,693,679,705,632,712"/>
-<area shape="rect" id="Node000021" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IEffectsClearingSettings.html" title="Read&#45;only tuning for the effects clearing (see Effects Layer Clearing): how wide a clearing each ball..." alt="" coords="14,757,238,802"/>
-<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="253,756,398,734,393,735,254,761"/>
+<area shape="rect" id="Node000001" title="The persistent app root: the single VContainer scope that lives for the whole session (DontDestroyOnL..." alt="" coords="1136,499,1363,543"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="744,162,858,190"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="873,178,930,187,993,203,1057,229,1086,246,1113,266,1140,292,1164,322,1202,387,1229,449,1244,499,1239,497,1224,451,1197,390,1160,325,1136,296,1110,270,1083,250,1054,233,992,208,929,192,874,183"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration.html" title=" " alt="" coords="703,429,899,474"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="914,466,1112,496,1138,502,1133,502,1111,501,915,471"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="356,567,485,595"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="493,560,540,545,612,515,684,484,722,473,718,476,686,489,614,520,542,550,495,565"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html" title=" " alt="" coords="689,213,913,258"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="498,570,521,560,539,546,548,534,553,522,554,499,553,473,563,444,608,384,661,331,714,288,764,257,760,260,718,292,664,335,612,387,568,446,559,474,559,499,558,524,553,536,543,550,523,565,501,575"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html" title=" " alt="" coords="685,360,917,405"/>
+<area shape="poly" id="edge12_Node000011_Node000004" title=" " alt="" coords="498,567,520,558,540,546,548,535,552,523,555,511,563,497,592,467,618,448,684,415,716,404,711,407,686,419,621,452,595,471,567,500,560,513,557,525,553,537,543,550,523,563,501,572"/>
+<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html" title="Authored tuning for the shared cloud field; assign the blit material + resolution here and wire the a..." alt="" coords="686,499,916,543"/>
+<area shape="poly" id="edge16_Node000014_Node000004" title=" " alt="" coords="499,566,688,538,683,540,501,571"/>
+<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1SkyScatterSettings.html" title="Authored tuning for the sky&#45;scatter backdrop; assign the display material here and wire the asset int..." alt="" coords="703,568,899,613"/>
+<area shape="poly" id="edge19_Node000016_Node000004" title=" " alt="" coords="500,580,705,587,700,589,501,586"/>
+<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html" title=" " alt="" coords="703,637,899,682"/>
+<area shape="poly" id="edge22_Node000018_Node000004" title=" " alt="" coords="500,595,705,638,700,640,500,600"/>
+<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html" title="Authored tuning for the effects clearing; wired into AppLifetimeScope." alt="" coords="691,707,911,751"/>
+<area shape="poly" id="edge25_Node000020_Node000004" title=" " alt="" coords="491,597,543,617,567,633,625,666,686,692,721,706,716,706,684,697,623,670,564,638,540,622,492,603"/>
+<area shape="rect" id="Node000022" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html" title=" " alt="" coords="703,789,899,834"/>
+<area shape="poly" id="edge28_Node000022_Node000004" title=" " alt="" coords="500,592,523,603,543,618,555,636,557,653,559,670,568,687,594,715,620,732,686,761,743,789,737,789,684,766,618,736,591,719,563,691,554,671,552,654,550,637,539,621,521,607,500,598"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="320,421,521,466"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="536,444,705,448,700,451,537,449"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="880,261,994,312,1055,344,1113,381,1149,410,1181,441,1232,499,1227,498,1177,444,1145,414,1110,386,1053,349,992,317,880,267"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html" title="Read&#45;only tuning for the scene&#45;light field (see Milestone 3)." alt="" coords="306,5,535,50"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="525,53,542,60,609,92,635,111,664,141,672,157,675,172,678,186,687,199,704,212,699,213,683,203,673,188,670,173,667,159,659,144,632,115,607,96,540,65,527,58"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html" title="Read&#45;only tuning for the screen&#45;space GI approximation (see Screen&#45;Space Light (2D GI))." alt="" coords="300,75,541,119"/>
+<area shape="poly" id="edge8_Node000006_Node000008" title=" " alt="" coords="519,122,542,129,604,151,663,180,687,199,715,212,710,213,684,203,660,185,602,156,540,134,520,127"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html" title="Read&#45;only ambient/main scene&#45;light configuration — direction, colour, intensity." alt="" coords="322,144,519,189"/>
+<area shape="poly" id="edge9_Node000006_Node000009" title=" " alt="" coords="534,184,691,214,686,216,535,190"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html" title="Read&#45;only tuning for the night&#45;mode time&#45;of&#45;day cycle." alt="" coords="320,213,521,258"/>
+<area shape="poly" id="edge10_Node000006_Node000010" title=" " alt="" coords="535,233,691,234,686,237,537,238"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="932,400,1022,420,1113,448,1165,471,1213,498,1208,498,1163,476,1111,453,1021,426,932,406"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IDisturbanceFieldSettings.html" title=" " alt="" coords="303,352,538,397"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="553,375,688,379,683,381,555,380"/>
+<area shape="rect" id="Node000013" href="$structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html" title=" " alt="" coords="322,283,519,327"/>
+<area shape="poly" id="edge14_Node000011_Node000013" title=" " alt="" coords="533,325,690,358,685,360,535,331"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="931,518,1138,520,1133,522,932,524"/>
+<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html" title="Read&#45;only tuning for the shared cloud field (see BackgroundFieldService)." alt="" coords="304,491,538,535"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="553,513,688,518,683,520,554,518"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="914,571,1111,541,1138,539,1133,540,1112,546,915,576"/>
+<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings.html" title="Read&#45;only tuning for the sky&#45;scatter backdrop (see SkyScatterService)." alt="" coords="322,632,519,677"/>
+<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="533,633,705,606,700,608,535,638"/>
+<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="914,640,1011,619,1111,589,1163,566,1208,545,1213,543,1165,571,1113,594,1012,624,915,645"/>
+<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Shared_1_1IProjectileFlightConfig.html" title="Read&#45;only projectile flight configuration: physics, cruise, sweep, pierce, and doom tuning." alt="" coords="311,701,530,746"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="545,700,705,675,700,677,546,705"/>
+<area shape="poly" id="edge24_Node000001_Node000020" title=" " alt="" coords="926,714,1019,693,1066,677,1110,656,1147,630,1181,600,1230,545,1234,542,1185,604,1151,634,1113,660,1068,681,1021,698,927,719"/>
+<area shape="rect" id="Node000021" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IEffectsClearingSettings.html" title="Read&#45;only tuning for the effects clearing (see Effects Layer Clearing): how wide a clearing each ball..." alt="" coords="308,771,533,815"/>
+<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="547,769,693,747,688,748,549,774"/>
+<area shape="poly" id="edge27_Node000001_Node000022" title=" " alt="" coords="915,802,964,794,1015,780,1065,761,1110,734,1135,714,1157,690,1194,637,1221,584,1238,545,1242,542,1226,587,1198,639,1161,693,1138,718,1113,739,1067,766,1016,786,965,799,915,808"/>
+<area shape="rect" id="Node000023" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, and how Auto picks one for the device." alt="" coords="322,840,519,885"/>
+<area shape="poly" id="edge29_Node000022_Node000023" title=" " alt="" coords="534,845,705,824,700,825,535,850"/>
+<area shape="rect" id="Node000024" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="5,840,251,885"/>
+<area shape="poly" id="edge30_Node000023_Node000024" title=" " alt="" coords="266,860,325,862,320,863,266,865"/>
+<area shape="rect" id="Node000025" href="$classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html" title=" " alt="" coords="319,909,522,954"/>
+<area shape="poly" id="edge31_Node000022_Node000025" title=" " alt="" coords="538,924,599,914,660,898,721,867,769,835,774,834,724,872,662,902,601,920,538,929"/>
+<area shape="rect" id="Node000026" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html" title="What one quality costs, as shares of the game as it is made (High is 1 everywhere,..." alt="" coords="30,909,226,954"/>
+<area shape="poly" id="edge32_Node000025_Node000026" title=" " alt="" coords="242,929,321,931,316,932,242,934"/>
 </map>

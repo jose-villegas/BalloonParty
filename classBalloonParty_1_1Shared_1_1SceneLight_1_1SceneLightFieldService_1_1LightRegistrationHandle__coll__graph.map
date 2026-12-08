@@ -1,26 +1,28 @@
 <map id="BalloonParty.Shared.SceneLight.SceneLightFieldService.LightRegistrationHandle" name="BalloonParty.Shared.SceneLight.SceneLightFieldService.LightRegistrationHandle">
-<area shape="rect" id="Node000001" title="Lightweight disposable that calls Unregister directly — avoids the closure + AnonymousDisposable allo..." alt="" coords="702,187,945,249"/>
+<area shape="rect" id="Node000001" title="Lightweight disposable that calls Unregister directly — avoids the closure + AnonymousDisposable allo..." alt="" coords="702,222,945,283"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="48,5,199,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,30,365,61,468,90,570,123,744,186,739,187,568,128,467,95,364,66,215,35"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie..." alt="" coords="389,196,596,240"/>
-<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="213,35,243,43,307,70,366,106,424,151,471,195,466,195,420,155,363,111,304,75,241,48,215,40"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="611,215,704,217,699,219,612,220"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="213,30,289,44,365,63,475,100,583,142,760,220,755,222,581,147,473,105,364,68,288,49,215,35"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie..." alt="" coords="389,230,596,275"/>
+<area shape="poly" id="edge5_Node000003_Node000002" title=" " alt="" coords="213,34,243,43,308,71,366,110,400,140,430,172,477,230,472,230,426,175,396,144,363,115,305,75,241,48,215,39"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="611,250,704,252,699,253,612,255"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="81,57,166,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="180,79,242,95,305,118,366,146,455,194,450,196,363,151,303,123,241,100,182,84"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="180,79,243,95,306,120,366,154,421,192,467,230,462,230,417,196,363,159,304,125,241,100,182,84"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="84,109,163,137"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="177,132,242,146,415,194,411,196,241,151,179,137"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="177,130,242,146,352,186,446,229,441,230,350,191,241,151,179,135"/>
 <area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer." alt="" coords="16,161,231,206"/>
-<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="245,192,390,207,386,210,247,197"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="245,203,390,232,386,234,247,209"/>
 <area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="23,230,224,275"/>
-<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="238,239,391,226,387,229,240,244"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="238,250,391,251,387,254,240,255"/>
 <area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="25,300,222,344"/>
-<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="234,293,364,258,426,239,421,242,365,263,236,298"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="236,298,390,270,386,274,238,303"/>
 <area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html" title="Read&#45;only tuning for the scene&#45;light field (see Milestone 3)." alt="" coords="9,369,238,414"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="251,368,311,344,338,328,363,308,371,294,374,280,377,266,387,251,407,239,403,242,391,254,382,268,379,281,376,296,367,311,341,332,313,349,254,372"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="10,438,237,483"/>
-<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="251,446,282,436,312,424,339,407,363,385,373,369,377,353,374,320,371,286,375,269,387,251,400,242,404,239,391,254,380,271,377,287,379,320,382,353,378,371,367,389,342,411,314,428,284,441,253,451"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldCoordinates.html" title="Converts world positions/radii to the normalised UV space the stamp shaders expect." alt="" coords="5,508,242,552"/>
-<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="256,520,286,512,314,500,340,484,363,464,379,438,384,412,381,386,375,360,369,334,366,307,371,279,387,251,399,242,403,239,391,254,376,281,371,307,374,333,380,359,386,385,389,412,384,440,367,467,344,489,317,505,288,517,257,525"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html" title="One light a caller owns and toggles on/off in SceneLightFieldService (see Milestone 3)." alt="" coords="396,265,589,310"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="603,261,704,242,699,244,605,266"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="216,362,241,354,305,339,332,331,363,314,375,300,387,285,412,274,407,277,390,289,379,303,366,318,334,336,307,345,242,359,219,366"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="22,438,225,483"/>
+<area shape="poly" id="edge10_Node000003_Node000010" title=" " alt="" coords="220,431,241,423,278,413,309,406,335,394,363,371,373,350,374,329,375,308,387,285,405,274,401,277,391,289,380,309,379,329,378,351,367,374,338,399,310,411,280,418,242,428,223,435"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="10,508,237,552"/>
+<area shape="poly" id="edge11_Node000003_Node000011" title=" " alt="" coords="250,508,282,497,312,482,340,462,363,439,373,419,377,400,373,363,369,325,374,306,387,285,399,277,403,274,391,289,379,308,375,326,378,363,382,401,378,421,367,442,343,466,315,486,284,502,252,513"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldCoordinates.html" title="Converts world positions/radii to the normalised UV space the stamp shaders expect." alt="" coords="5,577,242,622"/>
+<area shape="poly" id="edge12_Node000003_Node000012" title=" " alt="" coords="256,585,286,576,315,563,341,547,363,525,380,495,385,466,382,437,375,408,367,378,364,348,369,317,387,286,399,277,403,273,391,289,374,319,369,348,372,378,380,407,387,436,390,466,385,497,367,528,344,551,317,568,288,581,258,590"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html" title="One light a caller owns and toggles on/off in SceneLightFieldService (see Milestone 3)." alt="" coords="396,300,589,344"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="603,296,704,277,699,279,605,301"/>
 </map>

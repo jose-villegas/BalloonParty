@@ -1,0 +1,9 @@
+<map id="BalloonParty.Configuration.GraphicsQualitySettings" name="BalloonParty.Configuration.GraphicsQualitySettings">
+<area shape="rect" id="Node000001" title=" " alt="" coords="65,191,261,235"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,106,134,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,142,143,189,138,191,93,147"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html" title="The three qualities&#39; costs, and how Auto picks one for the device." alt="" coords="158,98,354,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,152,186,193,183,188,221,154"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html" title="How GraphicsQualityDetection picks a phone&#39;s quality for Auto." alt="" coords="134,5,379,50"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="258,63,259,99,254,97,255,68"/>
+</map>

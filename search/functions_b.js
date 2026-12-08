@@ -18,7 +18,7 @@ var searchData=
   ['launched_15',['Launched',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#a31b166eb7df124f11f4414989ba7e4ca',1,'BalloonParty::Item::Snipe::SnipeLanceTrace']]],
   ['launchformation_16',['LaunchFormation',['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker.html#a1845eee893251097e4ab1043914fce83',1,'BalloonParty::Game::Score::Behaviours::ShapeFormationTicker']]],
   ['launchheart_17',['LaunchHeart',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html#a745295d155606c86badba6a573807333',1,'BalloonParty::Balloon::Spawner::RejectedBalloonEffect']]],
-  ['launchsettingscontroller_18',['LaunchSettingsController',['../classBalloonParty_1_1Game_1_1LaunchSettingsController.html#abe29f88156288852dafc91c57f94e0bc',1,'BalloonParty::Game::LaunchSettingsController']]],
+  ['launchsettingscontroller_18',['LaunchSettingsController',['../classBalloonParty_1_1Game_1_1LaunchSettingsController.html#a9d60ef00bc56324d2c448c497cb3154f',1,'BalloonParty::Game::LaunchSettingsController']]],
   ['lay_19',['Lay',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html#ac4e0765a951d1fc56bc5b649b2b5a57b',1,'BalloonParty::UI::ClothRibbon::RibbonCloth']]],
   ['layer_20',['Layer',['../classBalloonParty_1_1Editor_1_1UiTheme.html#ac6df4d38274f972d80873d6b583b901d',1,'BalloonParty::Editor::UiTheme']]],
   ['layers_21',['Layers',['../classBalloonParty_1_1Editor_1_1UiTheme.html#af741195d15f8462212553c1db7db3810',1,'BalloonParty::Editor::UiTheme']]],
@@ -95,7 +95,8 @@ var searchData=
   ['look_92',['Look',['../classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a60f7edc0bf1463291fc4077a63d72d9a',1,'BalloonParty::Configuration::HeadsUp::HeadsUpSettings']]],
   ['loopof_93',['LoopOf',['../structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a16c433c5f9779c825efcb524d406976c',1,'BalloonParty::Balloon::Controller::BalloonSwayPlayback']]],
   ['lossforecast_94',['LossForecast',['../classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a46065db2ef8fab46d3928d8b26e1958a',1,'BalloonParty::Game::Health::LossForecast']]],
-  ['lowestblockingrow_95',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
-  ['lowestlayer_96',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
-  ['lowestpriorityslot_97',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]]
+  ['lower_95',['Lower',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#a102efbfb91d91104ec438b611b3a730e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]],
+  ['lowestblockingrow_96',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
+  ['lowestlayer_97',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
+  ['lowestpriorityslot_98',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]]
 ];

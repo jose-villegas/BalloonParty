@@ -1,20 +1,23 @@
 <map id="BalloonParty.Display.EffectsMapCompositor" name="BalloonParty.Display.EffectsMapCompositor">
-<area shape="rect" id="Node000001" title="An effects map (Effects Layer Clearing) for the camera it sits on." alt="" coords="707,81,907,126"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="65,63,188,91"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,77,708,97,705,102,204,83"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html" title="The clearing mask (Effects Layer Clearing): a small two&#45;channel target, bound globally as _EffectsCle..." alt="" coords="366,169,566,214"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="203,88,248,100,339,133,419,168,414,169,337,138,247,105,204,93"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Display_1_1CameraCullingMask.html" title="The one writer of a camera&#39;s culling mask: a base mask (navigation&#39;s, or the camera&#39;s own) less the l..." alt="" coords="363,5,570,50"/>
-<area shape="poly" id="edge10_Node000008_Node000002" title=" " alt="" coords="202,63,364,41,360,45,204,68"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IEffectsClearingSettings.html" title="Read&#45;only tuning for the effects clearing (see Effects Layer Clearing): how wide a clearing each ball..." alt="" coords="14,313,239,358"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,310,338,293,456,273,506,262,569,241,628,214,684,183,772,127,777,125,687,187,630,219,571,246,508,267,457,279,339,298,254,315"/>
-<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="222,306,338,262,386,238,428,215,433,213,388,242,340,267,224,311"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="569,162,720,126,715,127,571,168"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Display_1_1EffectsClearingStamps.html" title="One frame&#39;s stamps for the clearing mask, as the shader takes them: each a capsule in mask UV (xy the..." alt="" coords="26,115,227,159"/>
-<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="242,153,368,174,363,177,243,158"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource.html" title="Where the clearing mask gets its stamps from." alt="" coords="24,184,229,229"/>
-<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="244,205,339,202,368,202,363,203,339,207,245,210"/>
-<area shape="rect" id="Node000007" href="$structBalloonParty_1_1Display_1_1ClearingView.html" title="What the camera frames this frame, for turning world positions into clearing&#45;mask UV." alt="" coords="5,252,248,280"/>
-<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="235,247,338,226,394,214,389,215,339,231,237,252"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="585,46,684,66,731,81,726,81,682,72,586,51"/>
+<area shape="rect" id="Node000001" title="An effects map (Effects Layer Clearing) for the camera it sits on." alt="" coords="707,132,907,177"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="65,74,188,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="203,91,420,108,683,134,709,139,704,140,683,140,419,113,204,96"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html" title="The clearing mask (Effects Layer Clearing): a small two&#45;channel target, bound globally as _EffectsCle..." alt="" coords="366,284,566,329"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="202,104,249,123,300,150,320,166,341,192,350,212,352,230,354,246,365,263,390,284,384,283,361,267,349,248,347,230,345,213,336,194,316,170,297,154,247,127,203,109"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Display_1_1CameraCullingMask.html" title="The one writer of a camera&#39;s culling mask: a base mask (navigation&#39;s, or the camera&#39;s own) less the l..." alt="" coords="363,5,570,50"/>
+<area shape="poly" id="edge12_Node000009_Node000002" title=" " alt="" coords="202,72,364,44,360,48,204,77"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IEffectsClearingSettings.html" title="Read&#45;only tuning for the effects clearing (see Effects Layer Clearing): how wide a clearing each ball..." alt="" coords="14,137,239,182"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,156,708,153,705,157,255,161"/>
+<area shape="poly" id="edge5_Node000004_Node000003" title=" " alt="" coords="205,185,249,203,295,223,340,247,364,263,405,283,400,284,361,267,337,251,293,228,247,207,206,191"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="581,298,633,287,682,269,714,249,743,224,787,178,791,176,747,228,717,253,684,274,634,292,582,303"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="25,217,228,262"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="243,225,338,214,708,166,705,171,339,220,244,230"/>
+<area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="243,263,272,269,368,288,363,290,271,274,244,268"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Display_1_1EffectsClearingStamps.html" title="One frame&#39;s stamps for the clearing mask, as the shader takes them: each a capsule in mask UV (xy the..." alt="" coords="26,295,227,339"/>
+<area shape="poly" id="edge7_Node000004_Node000006" title=" " alt="" coords="242,318,339,317,368,317,363,318,339,322,243,323"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource.html" title="Where the clearing mask gets its stamps from." alt="" coords="24,364,229,409"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="243,362,338,341,393,328,388,330,339,346,245,367"/>
+<area shape="rect" id="Node000008" href="$structBalloonParty_1_1Display_1_1ClearingView.html" title="What the camera frames this frame, for turning world positions into clearing&#45;mask UV." alt="" coords="5,432,248,460"/>
+<area shape="poly" id="edge9_Node000004_Node000008" title=" " alt="" coords="222,426,247,418,298,399,348,374,428,330,433,328,351,379,301,403,249,424,223,431"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="585,38,636,50,684,67,738,96,783,132,777,131,735,101,682,71,634,55,586,44"/>
 </map>

@@ -9,7 +9,7 @@ var indexSectionsWithContent =
   6: "dlor",
   7: "abcdefghilmnopqrstu",
   8: "abcdefghilmnoprstuvw",
-  9: "abcdefghijklmnoprstuvwz",
+  9: "abcdefghijklmnopqrstuvwz",
   10: "238abcdefghilmnprstuvw—"
 };
 

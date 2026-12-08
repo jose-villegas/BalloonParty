@@ -409,8 +409,14 @@ var annotated_dup =
         [ "AssistSettings", "classBalloonParty_1_1Configuration_1_1AssistSettings.html", "classBalloonParty_1_1Configuration_1_1AssistSettings" ],
         [ "BigScoreFormationSettings", "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html", "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings" ],
         [ "GameDisplayConfiguration", "classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration.html", "classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration" ],
+        [ "GpuQualityRule", "classBalloonParty_1_1Configuration_1_1GpuQualityRule.html", "classBalloonParty_1_1Configuration_1_1GpuQualityRule" ],
+        [ "GraphicsQualitySettings", "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html", "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings" ],
+        [ "GraphicsQualityTierSettings", "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html", "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings" ],
         [ "IBombPreviewSettings", "interfaceBalloonParty_1_1Configuration_1_1IBombPreviewSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IBombPreviewSettings" ],
         [ "IGameDisplayConfiguration", "interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html", "interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration" ],
+        [ "IGraphicsQualityDetectionSettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings" ],
+        [ "IGraphicsQualitySettings", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings" ],
+        [ "IGraphicsQualityTier", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier" ],
         [ "IItemPreviewConfig", "interfaceBalloonParty_1_1Configuration_1_1IItemPreviewConfig.html", "interfaceBalloonParty_1_1Configuration_1_1IItemPreviewConfig" ],
         [ "IOverflowSettings", "interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings" ],
         [ "IPaintPreviewSettings", "interfaceBalloonParty_1_1Configuration_1_1IPaintPreviewSettings.html", "interfaceBalloonParty_1_1Configuration_1_1IPaintPreviewSettings" ],
@@ -1149,6 +1155,17 @@ var annotated_dup =
           [ "TrailFlightRegistry< TId >", "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html", "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g" ],
           [ "TrailSpawner", "classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html", "classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner" ],
           [ "TransformTrailEndpoint", "classBalloonParty_1_1Shared_1_1Pool_1_1TransformTrailEndpoint.html", "classBalloonParty_1_1Shared_1_1Pool_1_1TransformTrailEndpoint" ]
+        ] ],
+        [ "Quality", "namespaceBalloonParty_1_1Shared_1_1Quality.html", [
+          [ "DeviceProfile", "structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html", "structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile" ],
+          [ "GraphicsQualityController", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController" ],
+          [ "GraphicsQualityDetection", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection" ],
+          [ "GraphicsQualityModel", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel" ],
+          [ "IGraphicsQuality", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality" ],
+          [ "IGraphicsQualitySelection", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection" ],
+          [ "IGraphicsQualityStore", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore.html", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualityStore" ],
+          [ "PlayerPrefsGraphicsQualityStore", "classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html", "classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore" ],
+          [ "ScreenBuffer", "classBalloonParty_1_1Shared_1_1Quality_1_1ScreenBuffer.html", "classBalloonParty_1_1Shared_1_1Quality_1_1ScreenBuffer" ]
         ] ],
         [ "Rendering", "namespaceBalloonParty_1_1Shared_1_1Rendering.html", [
           [ "CameraVolumes", "classBalloonParty_1_1Shared_1_1Rendering_1_1CameraVolumes.html", "classBalloonParty_1_1Shared_1_1Rendering_1_1CameraVolumes" ],

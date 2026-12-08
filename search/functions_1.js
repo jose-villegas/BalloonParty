@@ -246,5 +246,6 @@ var searchData=
   ['bushrenderdata_243',['BushRenderData',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushRenderData.html#ab11ce991142e82efd6c66a8db40dbbe3',1,'BalloonParty::Slots::Actor::Archetype::BushRenderData']]],
   ['bushrenderdatabuilder_244',['BushRenderDataBuilder',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushRenderDataBuilder.html#a5a93ee694a0c3dfc88e7af6131376c9f',1,'BalloonParty::Slots::Actor::Archetype::BushRenderDataBuilder']]],
   ['bushrustlecontroller_245',['BushRustleController',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushRustleController.html#ae0115f18f1522a75372e908143c887c6',1,'BalloonParty::Slots::Actor::Archetype::BushRustleController']]],
-  ['bushviewcontroller_246',['BushViewController',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushViewController.html#ad72dcbd3c90d3c91ef0bf5ec88e95405',1,'BalloonParty::Slots::Actor::Archetype::BushViewController']]]
+  ['bushviewcontroller_246',['BushViewController',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushViewController.html#ad72dcbd3c90d3c91ef0bf5ec88e95405',1,'BalloonParty::Slots::Actor::Archetype::BushViewController']]],
+  ['bygpu_247',['ByGpu',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#ac383506f1d2b8e7dda5789f2a8f7690e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]]
 ];
