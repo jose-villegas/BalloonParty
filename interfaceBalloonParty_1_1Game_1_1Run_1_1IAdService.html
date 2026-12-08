@@ -121,7 +121,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.htm
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService__inherit__graph.svg" width="210" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService__inherit__graph.svg" width="424" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -131,7 +131,7 @@ Public Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The seam an ad SDK plugs into. </p>
-<p>The game shows ads only on failure, so the only call is a rewarded ad the player chose to watch. It reports what happened; what that costs the player is <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html" title="Decides what a loss offers the player: a plain retry, one gated behind an ad, and a retry with a bonu...">IFailureOffers</a>'s call. <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="No ad SDK yet: every ad counts as watched, so a gated retry goes straight through.">NoAdService</a> stands in until an SDK lands. </p>
+<p>The game shows ads only on failure, so the only call is a rewarded ad the player chose to watch. It reports what happened; what that costs the player is <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html" title="Decides what a loss offers the player: a plain retry, one gated behind an ad, and a retry with a bonu...">IFailureOffers</a>'s call. <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" title="Rewarded ads through Google Mobile Ads (AdMob).">AdMobAdService</a> shows real ads on Android devices; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="Where no ad is shown (the Editor, a run that plays itself): every ad counts as watched,...">NoAdService</a> stands in for it in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and in runs that play themselves. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a8e61c49f87e7a73a3c6d158481cebfae" name="a8e61c49f87e7a73a3c6d158481cebfae"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8e61c49f87e7a73a3c6d158481cebfae">&#9670;&#160;</a></span>ShowRewardedAsync()</h2>
@@ -152,7 +152,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html#a636c66241eb6e8899be51430a43b62ea">BalloonParty.Game.Run.NoAdService</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#a419f5d6bd1bdfa02817b0ae994087def">BalloonParty.Game.Run.AdMobAdService</a>, and <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html#a636c66241eb6e8899be51430a43b62ea">BalloonParty.Game.Run.NoAdService</a>.</p>
 
 </div>
 </div>

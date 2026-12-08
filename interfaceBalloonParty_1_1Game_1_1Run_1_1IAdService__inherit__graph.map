@@ -1,5 +1,7 @@
 <map id="BalloonParty.Game.Run.IAdService" name="BalloonParty.Game.Run.IAdService">
-<area shape="rect" id="Node000001" title="The seam an ad SDK plugs into." alt="" coords="5,5,204,50"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="No ad SDK yet: every ad counts as watched, so a gated retry goes straight through." alt="" coords="7,98,202,143"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="106,64,107,99,102,97,103,68"/>
+<area shape="rect" id="Node000001" title="The seam an ad SDK plugs into." alt="" coords="113,5,311,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" title="Rewarded ads through Google Mobile Ads (AdMob)." alt="" coords="5,98,200,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="177,59,130,100,127,95,172,61"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="Where no ad is shown (the Editor, a run that plays itself): every ad counts as watched,..." alt="" coords="224,98,419,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="250,57,298,98,292,97,248,62"/>
 </map>

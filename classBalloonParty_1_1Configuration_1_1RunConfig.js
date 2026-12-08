@@ -1,5 +1,6 @@
 var classBalloonParty_1_1Configuration_1_1RunConfig =
 [
+    [ "_adLoadTimeout", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a7a8dfd7d1a88f8bbf819d19fa6208d38", null ],
     [ "_assist", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a88ae9412a671f8528fd3e44c4ef9317e", null ],
     [ "_deflectChainShieldEvery", "classBalloonParty_1_1Configuration_1_1RunConfig.html#ade885c1cf15ff4287166f1daedc2bc75", null ],
     [ "_levelCompleteFlightGrace", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a81c0733284f770883adfb7301a989498", null ],
@@ -9,10 +10,12 @@ var classBalloonParty_1_1Configuration_1_1RunConfig =
     [ "_maxRetries", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a6775e28253dde78cdc98eb824d93df26", null ],
     [ "_planShieldChains", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a21f5cd21d0f79df92aac2335fa3c6c4b", null ],
     [ "_retriesBeforeAd", "classBalloonParty_1_1Configuration_1_1RunConfig.html#aa4015844e08520a0689b0b7d61edbba2", null ],
+    [ "_rewardedAdUnitAndroid", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a201c003ca60789670a4b67b12ef0cdb7", null ],
     [ "_shieldChain", "classBalloonParty_1_1Configuration_1_1RunConfig.html#af08f6b81da67e57dc0492f77ae4e7f07", null ],
     [ "_startingHitPoints", "classBalloonParty_1_1Configuration_1_1RunConfig.html#af7543729b240eb6945c720ed60d3c7f9", null ],
     [ "_streakGrantsShields", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a4e3fc3f305c7909e51035a8305a48b37", null ],
     [ "_upgrades", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a8186322911107e64ce022bbc20b48dce", null ],
+    [ "AdLoadTimeout", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a3896f5865548bcd5fc65128301ebf752", null ],
     [ "Assist", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a13fb8fd9929d99649c76578b210eba1b", null ],
     [ "DeflectChainShieldEvery", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a7239d9778a56909153ecea410725e7e5", null ],
     [ "LevelCompleteFlightGrace", "classBalloonParty_1_1Configuration_1_1RunConfig.html#ac4df57b1ea374fd488694d091c521576", null ],
@@ -22,6 +25,7 @@ var classBalloonParty_1_1Configuration_1_1RunConfig =
     [ "MaxRetries", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a978c69652a6c2acc182bcc1a91e63c5b", null ],
     [ "PlanShieldChains", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a75b18b28468f1525e7992c521a12a095", null ],
     [ "RetriesBeforeAd", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a00b23f79bdf559143f4d79ed1bd7015d", null ],
+    [ "RewardedAdUnitAndroid", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a05b6dc2a27ed01b2be914f24a9ef2b5e", null ],
     [ "ShieldChain", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a5b1be499fa794c0593c9832cb7c123da", null ],
     [ "StartingHitPoints", "classBalloonParty_1_1Configuration_1_1RunConfig.html#addac5244db6c7a4bf4b1db1a0f74b9d3", null ],
     [ "StreakGrantsShields", "classBalloonParty_1_1Configuration_1_1RunConfig.html#a20619052d65e82bbe6393341d202a7f4", null ],

@@ -5,6 +5,7 @@ var NAVTREEINDEX0 =
 "ActiveScenario_8cs.html":[7,0,13,1],
 "ActorHitMessageExtensions_8cs.html":[7,0,14,4,0],
 "ActorHitMessage_8cs.html":[7,0,14,7,0],
+"AdMobAdService_8cs.html":[7,0,7,8,0],
 "AddShieldCheat_8cs.html":[7,0,2,1],
 "AimAngleGrid_8cs.html":[7,0,14,14],
 "AimDirectionHistory_8cs.html":[7,0,17,0],
@@ -91,7 +92,7 @@ var NAVTREEINDEX0 =
 "BigScoreFormationGizmos_8cs.html":[7,0,7,9,0,0],
 "BigScoreTrailBehaviour_8cs.html":[7,0,7,9,0,1],
 "BlockLevelUpCheat_8cs.html":[7,0,2,4],
-"BoardClearController_8cs.html":[7,0,7,8,0],
+"BoardClearController_8cs.html":[7,0,7,8,1],
 "BoardClearMessage_8cs.html":[7,0,14,7,3],
 "BoardDepletedMessage_8cs.html":[7,0,14,7,4],
 "BoardDisc_8cs.html":[7,0,1,3,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
 "DisturbanceTweenExtensions_8cs.html":[7,0,14,4,8],
 "EditModeTestRunner_8cs.html":[7,0,6,10,0],
-"EditorGridHelper_8cs.html":[7,0,6,1,1],
-"EditorNavigationBootstrap_8cs.html":[7,0,14,5,5]
+"EditorGridHelper_8cs.html":[7,0,6,1,1]
 };

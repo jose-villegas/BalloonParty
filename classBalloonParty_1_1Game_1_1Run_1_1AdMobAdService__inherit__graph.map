@@ -1,0 +1,9 @@
+<map id="BalloonParty.Game.Run.AdMobAdService" name="BalloonParty.Game.Run.AdMobAdService">
+<area shape="rect" id="Node000001" title="Rewarded ads through Google Mobile Ads (AdMob)." alt="" coords="173,98,367,143"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html" title="The seam an ad SDK plugs into." alt="" coords="5,5,204,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="158,55,233,97,228,98,157,60"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="228,14,312,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="272,55,272,99,268,96,268,59"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="336,14,433,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="359,50,299,100,296,95,354,52"/>
+</map>

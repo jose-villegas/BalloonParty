@@ -1,5 +1,6 @@
 var NAVTREEINDEX34 =
 {
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83d012ff6fecff22d7fd54eb2f0f01ef":[6,0,0,3,2,0,119],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83f20eab18c0bbd19eb5cd3c2eaa9569":[5,0,0,3,2,0,51],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83f20eab18c0bbd19eb5cd3c2eaa9569":[6,0,0,3,2,0,51],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a88b9df8e3af5e16f40c6fd75a604a739":[5,0,0,3,2,0,46],
@@ -248,6 +249,5 @@ var NAVTREEINDEX34 =
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a1a4f061bf5a87ed56f46f3817e5d58ed":[6,0,0,3,3,6,1],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[5,0,0,3,3,6,0],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[6,0,0,3,3,6,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html":[5,0,0,3,4,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html":[6,0,0,3,4,0]
+"classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html":[5,0,0,3,4,0]
 };
