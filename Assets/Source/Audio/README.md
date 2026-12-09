@@ -442,6 +442,24 @@ It is imported as the other short one-shots are (ADPCM, decompressed on load; it
 priority 120, no loop, no pitch or volume range of its own (`MushroomSoundRouter` sets the note and the
 volume). `ShippedMushroomSoundsTests` pins it.
 
+### A clip made here: the unbreakable's deflect
+
+`Assets/Audio/Gameplay/agogo-deflect.wav` (`GameSoundId.BalloonDeflectUnbreakable`) is a struck agogo bell: a
+short, hard two-tone clank, so a shot glancing off an unbreakable balloon sounds like metal and like an
+instrument. It was made for the game by arithmetic alone, so it has no licence and no attribution to record.
+The owner chose it of three made for it; a gamelan kettle gong and a gamelan bronze bar were the others.
+
+The recipe: four decaying sines on D5 (587.33 Hz) at 1, 1.49, 2.43 and 3.62 times that pitch, with amplitudes
+1, 0.65, 0.25 and 0.12 and time constants of 110, 80, 50 and 25 ms, each starting at a random phase, under a
+1.5 ms raised-cosine onset; a mallet click over them, 8 ms of white noise through a second-order band-pass of
+2.5 to 7 kHz, dying away with a time constant of 1.8 ms, peaking at 0.4 (on the scale where the first sine starts at 1). It is 350 ms long with a
+20 ms fade at its end, normalized to a peak of 0.89, mono, 44.1 kHz, 16 bit. The script that made it is not in
+the project.
+
+It is imported as the mushroom's bump is. Its entry plays it at 0.2 to 0.3 of full volume, with eight
+voices, priority 150, and the climb (`CombatSoundRouter` steps it a semitone up for each unbreakable the ball
+has deflected off this flight).
+
 ## Deferred / not yet live
 
 - **The `AudioMixer` asset itself is not yet authored.** The router and its config type

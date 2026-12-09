@@ -870,7 +870,7 @@ MonoBehaviour:
     _fetchPrompt: glitch short
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
+    - {fileID: 8300000, guid: c1304791ec9c4af6ba0bbb5adbf6672d, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
@@ -891,7 +891,7 @@ MonoBehaviour:
     _melodicSkipSteps: 2
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: glass ding
+    _fetchPrompt: A short hard agogo-bell knock, a clipped two-tone clank around D5.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: d5456b01d9667446c8f9818a7d6fa348, type: 3}
