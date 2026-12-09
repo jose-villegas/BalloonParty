@@ -127,8 +127,8 @@ def capture(burst):
         print((RAW / MOMENTS).read_text().rstrip())
 
 
-def film():
-    drive(FILM_RAW, "RunFilm", "", FILM_SECONDS)
+def film(only):
+    drive(FILM_RAW, "RunFilm", f", \"{only}\"", FILM_SECONDS)
     print("Filmed:")
     print((FILM_RAW / MOMENTS).read_text().rstrip())
 
@@ -211,10 +211,11 @@ def main():
     parser.add_argument("--raw", type=Path, help="compose the raw shots in this folder (default: Logs/readme_shots)")
     parser.add_argument("--film", action="store_true", help="film the README's video instead of the pictures")
     parser.add_argument("--encode", action="store_true", help="with --film, only encode the last film")
+    parser.add_argument("--only", help="with --film, only these highlights (a comma list of names)")
     args = parser.parse_args()
     if args.film:
         if not args.encode:
-            film()
+            film(args.only or "")
         encode()
         return
     if args.raw:

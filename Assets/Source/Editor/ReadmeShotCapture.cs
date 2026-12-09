@@ -245,6 +245,8 @@ namespace BalloonParty.Editor
         private static bool _happened;
         private static ISlotActor _target;
         private static string _filmOutcome;
+        private static string _only;
+        private static string _why;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -259,10 +261,12 @@ namespace BalloonParty.Editor
         /// <summary>
         ///     Starts the README's film into <paramref name="outDir" />, as <see cref="Run" /> starts the shots: its
         ///     frames as <c>film_NNNNN.png</c>, one a physics step, and its sound as raw 32-bit floats in
-        ///     <see cref="SoundFile" />, with the rate and the channels in <see cref="SoundFormatFile" />.
+        ///     <see cref="SoundFile" />, with the rate and the channels in <see cref="SoundFormatFile" />. With
+        ///     <paramref name="only" />, a comma list of highlights' names, only those.
         /// </summary>
-        internal static string RunFilm(string outDir)
+        internal static string RunFilm(string outDir, string only)
         {
+            _only = only ?? "";
             return Start(outDir, PlanFilm);
         }
 
@@ -637,7 +641,10 @@ namespace BalloonParty.Editor
             {
                 foreach (var highlight in Highlights)
                 {
-                    await FilmHighlight(highlight);
+                    if (_only.Length == 0 || Array.IndexOf(_only.Split(','), highlight.Name) >= 0)
+                    {
+                        await FilmHighlight(highlight);
+                    }
                 }
 
                 _filmOutcome = "";
@@ -660,12 +667,14 @@ namespace BalloonParty.Editor
                 await Seconds(BoardSettleSeconds);
                 if (!await Dress(highlight))
                 {
+                    Missed(highlight, attempt, _why);
                     continue;
                 }
 
                 var angle = Aim(highlight);
                 if (float.IsNaN(angle))
                 {
+                    Missed(highlight, attempt, "no angle does it");
                     continue;
                 }
 
@@ -676,10 +685,16 @@ namespace BalloonParty.Editor
                 }
 
                 DropClip();
+                Missed(highlight, attempt, FormattableString.Invariant($"the shot at {angle:0.#} degrees didn't do it"));
             }
 
             Moments.AppendLine(FormattableString.Invariant(
                 $"{highlight.Name}: no shot came off in {HighlightAttempts} deals"));
+        }
+
+        private static void Missed(Highlight highlight, int attempt, string why)
+        {
+            Moments.AppendLine(FormattableString.Invariant($"{highlight.Name}, deal {attempt + 1}: {why}"));
         }
 
         // Puts on the board what the highlight is about: its gift, its item on a balloon the cannon can reach, a
@@ -699,6 +714,7 @@ namespace BalloonParty.Editor
                 PlaceUnbreakables();
                 if (!await WaitUntil(InFormation, FormationSeconds))
                 {
+                    _why = "no formation formed";
                     return false;
                 }
             }
@@ -709,14 +725,10 @@ namespace BalloonParty.Editor
                     return await HostItem(highlight.Item);
                 case HighlightShot.Cluster:
                     _target = Find(actor => actor is BubbleClusterModel);
-                    if (_target == null)
-                    {
-                        return false;
-                    }
-
                     var cluster = SlotOf(_target);
                     if (cluster == null)
                     {
+                        _why = "no bubble cluster on the board";
                         return false;
                     }
 
@@ -724,6 +736,7 @@ namespace BalloonParty.Editor
                     await Seconds(ItemAppearSeconds);
                     return true;
                 default:
+                    _why = "the gift isn't on the board";
                     return highlight.Shot != HighlightShot.Gift || _target != null;
             }
         }
@@ -746,6 +759,7 @@ namespace BalloonParty.Editor
                 holder.Item.Value = ItemType.None;
             }
 
+            _why = FormattableString.Invariant($"no angle pops any of {Math.Min(candidates.Count, HostCandidates)} hosts");
             return false;
         }
 
