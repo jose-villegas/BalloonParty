@@ -1030,16 +1030,7 @@ namespace BalloonParty.Editor.Staging
                 popping += scores[i] >= 0 ? 1 : 0;
             }
 
-            margin = Mathf.Max(0, margin);
-            var best = -1;
-            for (var i = margin; i < samples - margin; i++)
-            {
-                if ((best < 0 || scores[i] > scores[best]) && PopsAround(scores, i, margin))
-                {
-                    best = i;
-                }
-            }
-
+            var best = Best(scores, Mathf.Max(0, margin));
             if (best < 0)
             {
                 return $"error: no angle of {samples} pops the {then} with {margin} neighbours ({popping} pop it at all)";
@@ -1074,30 +1065,69 @@ namespace BalloonParty.Editor.Staging
             var workingSet = new ShotBalloonState[board.Count];
             var flight = Fly(context, board, emptyBoard, workingSet, angle);
             score = flight.RawScore;
-            if (flight.Mushrooms.LancesArmed > 0)
-            {
-                kinds.Add("chain");
-            }
-
-            foreach (var gift in ChainRewards)
-            {
-                if (Pops(flight, gift))
-                {
-                    kinds.Add(gift);
-                }
-            }
-
-            var standing = board.Count - flight.Pops;
-            foreach (var balloon in board)
-            {
-                var item = balloon.Item?.Type ?? ItemType.None;
-                if ((item != ItemType.None || balloon.Ripe) && !OnBoard(workingSet, standing, balloon.SlotCenter))
-                {
-                    kinds.Add(item != ItemType.None ? item.ToString().ToLowerInvariant() : "bubbles");
-                }
-            }
-
+            SetOff(flight, board, workingSet, kinds);
             return kinds;
+        }
+
+        /// <summary>
+        ///     Where to aim for a combination: the angle whose flight sets off every one of <paramref name="kinds" />
+        ///     (a comma list, named as <see cref="Foresee" /> names them: <c>snipe,golden</c>, <c>chain,nuke</c>,
+        ///     <c>bomb,laser</c>) and scores the most, of those whose <paramref name="margin" /> neighbours on each
+        ///     side do too, passing over any whose flight sets off one of <paramref name="spare" /> (a comma list
+        ///     too). With no kinds, the best-scoring angle that spares them. With <paramref name="lance" /> the loaded
+        ///     ball is armed as a lance first. An error when no angle does it.
+        /// </summary>
+        public static string BestCombo(string kinds, bool lance = false, string spare = "", int margin = 1)
+        {
+            var wanted = Names(kinds);
+            var spared = Names(spare);
+            var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
+            var thrower = Object.FindAnyObjectByType<ThrowerView>();
+            if (scope == null || thrower == null)
+            {
+                return "error: no thrower in the scene";
+            }
+
+            var container = scope.Container;
+            if (lance && container.Resolve<IProjectileRegistry>().Loaded is IWriteableProjectileModel loaded &&
+                !loaded.IsPiercing.Value)
+            {
+                container.Resolve<ISnipeArmer>().Arm(loaded);
+            }
+
+            var config = container.Resolve<IProjectileFlightConfig>();
+            var context = GatherShot(container, thrower, out var board, out var emptyBoard);
+            var workingSet = new ShotBalloonState[board.Count];
+            const int continuousSamples = 1024;
+            var samples = AimAngleGrid.ResolveSweepSampleCount(
+                config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees, continuousSamples);
+            var scores = new int[samples];
+            var setOff = new HashSet<string>();
+            var doing = 0;
+            for (var i = 0; i < samples; i++)
+            {
+                var angle = AimAngleGrid.ResolveSweepAngle(
+                    i, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
+                    continuousSamples);
+                var flight = Fly(context, board, emptyBoard, workingSet, angle);
+                setOff.Clear();
+                SetOff(flight, board, workingSet, setOff);
+                var does = setOff.IsSupersetOf(wanted) && !setOff.Overlaps(spared);
+                scores[i] = does ? flight.RawScore : -1;
+                doing += does ? 1 : 0;
+            }
+
+            var best = Best(scores, Mathf.Max(0, margin));
+            if (best < 0)
+            {
+                return $"error: no angle of {samples} sets off {kinds} sparing {spare} with {margin} neighbours ({doing} do at all)";
+            }
+
+            var bestAngle = AimAngleGrid.ResolveSweepAngle(
+                best, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
+                continuousSamples);
+            return FormattableString.Invariant(
+                $"angle {bestAngle:0.###} (scoring {scores[best]}; {doing} of {samples} angles set off {kinds})");
         }
 
         /// <summary>
@@ -1409,6 +1439,66 @@ namespace BalloonParty.Editor.Staging
                 rainbowColorId: context.RainbowColorId, seed: context.LoadedSeed,
                 items: emptyBoard ? null : context.Items, streakGrantsShields: context.StreakGrantsShields,
                 rippleRadius: context.RippleRadius, bumpers: context.Bumpers);
+        }
+
+        // The highest-scoring angle whose margin neighbours on each side score too (a score below 0 is an angle
+        // that doesn't do what was asked), or -1.
+        private static int Best(IReadOnlyList<int> scores, int margin)
+        {
+            var best = -1;
+            for (var i = margin; i < scores.Count - margin; i++)
+            {
+                if ((best < 0 || scores[i] > scores[best]) && PopsAround(scores, i, margin))
+                {
+                    best = i;
+                }
+            }
+
+            return best;
+        }
+
+        private static HashSet<string> Names(string list)
+        {
+            var names = new HashSet<string>();
+            foreach (var name in (list ?? "").Split(','))
+            {
+                if (name.Trim().Length > 0)
+                {
+                    names.Add(name.Trim().ToLowerInvariant());
+                }
+            }
+
+            return names;
+        }
+
+        // What a flight set off, named as Foresee names it: the lance off the mushrooms, the gifts it popped, the
+        // items whose balloons it popped and the ripe clusters it burst.
+        private static void SetOff(
+            in ShotSimulationResult flight, IReadOnlyList<ShotBalloonSnapshot> board,
+            IReadOnlyList<ShotBalloonState> flown, ISet<string> kinds)
+        {
+            if (flight.Mushrooms.LancesArmed > 0)
+            {
+                kinds.Add("chain");
+            }
+
+            foreach (var gift in ChainRewards)
+            {
+                if (Pops(flight, gift))
+                {
+                    kinds.Add(gift);
+                }
+            }
+
+            var standing = board.Count - flight.Pops;
+            foreach (var balloon in board)
+            {
+                var item = balloon.Item?.Type ?? ItemType.None;
+                if ((item != ItemType.None || balloon.Ripe) && !OnBoard(flown, standing, balloon.SlotCenter))
+                {
+                    kinds.Add(item != ItemType.None ? item.ToString().ToLowerInvariant() : "bubbles");
+                }
+            }
         }
 
         private static bool PopsAround(IReadOnlyList<int> scores, int index, int margin)

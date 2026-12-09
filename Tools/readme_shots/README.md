@@ -2,8 +2,7 @@
 
 Retakes the pictures on the front page (`README.md`): each scenario and the bonus level in play, at morning
 and at night; each item at the moment its effect is fullest; and each gift balloon at night, as a looping GIF.
-It films the front page's video too (`video.mp4`): a reel of highlights cut from the bot's play, with the
-game's sound.
+It films the front page's video too (`video.mp4`): a reel of combination shots, with the game's sound.
 Every picture is a file of its own with no label in it: the README lays them out in Markdown tables, so each
 opens at its full size. Nothing is chosen by hand on a run; the script plays the same steps every time, so
 after a visual change you rerun it and commit the new pictures.
@@ -58,40 +57,45 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` films a reel of highlights cut from the bot's own play. The bot plays a run from the first level on
-a fixed seed, with the dice and the day running as in any run, through whatever maps and formations the run
-deals. A lost run is restarted from the first level on the next seed. The reel wants one clip of each of
-these (the driver's `Wanted`), and the run's best-scoring shot:
+`--film` films a reel of combinations, listed in the driver's `Highlights` table: shots that set off several
+things at once, or arm the ball for the next shot, aimed for the most they can score.
 
-| Highlight | What shows it |
-|---|---|
-| `chain` | A ball that earns the lance off the meadow's mushrooms |
-| `bomb`, `laser`, `lightning`, `paint`, `shield`, `snipe` | A popped balloon carrying that item; a shield's or a snipe's clip goes on to the armed ball's shot |
-| `heart`, `golden`, `disco` | That gift popped |
-| `nuke` | A nuke lit and its blast |
-| `bubbles` | A ripe bubble cluster burst whole |
-| `score` | The shot that scores the most of the run's, past its first 15 |
+| Combination | Map | Time | Also on the board |
+|---|---|---|---|
+| The mushrooms' chain earns the lance, which lights the nuke; on to its blast | Meadow | Dusk | An unbreakable snake |
+| A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
+| A snipe, then its lance through a golden | Water | Dusk | The level's bubbles |
+| Lightning and paint in one shot | Bonus level | Day | |
+| A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
+| A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
+| A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
+| The mushrooms' lance through a disco ball | Meadow | Night | |
+| Bomb, lightning and laser in one shot | Sky | Day | |
 
-Where the board has something the reel still lacks (a gift, a balloon with an item, the mushrooms, a ripe
-cluster), the bot goes for it if some angle gets it (`SceneStage.BestShot`, `SceneStage.Chain`), as a player
-would; otherwise it takes its best shot. Before each shot the solver foresees what it sets off
-(`SceneStage.Foresee`). A shot that would show something the reel lacks, or score more than any shot before
-it, is filmed: the aim line held for 0.6 s, the shot, and the board until the last ball has landed and it has
-settled for 1.2 s. A nuke lit by any shot, filmed or not, is filmed on through its count to its blast. What
-the clip really showed is read from the game's own messages (a pop, a lance, a ripe burst, a blast), and a clip
-that showed nothing the reel lacked is thrown away; a later best score takes that place over. Every frame lasts
-a physics step (50 a second), so the clips play at the game's own pace. The bot stops once the reel has all
-it wants, or after 110 minutes with what it has. The clips follow one another in the order they were played,
-with plain cuts; `moments.txt` lists what each shows, its length, and where in the play it came from (level,
-run, shot and the time of day), and what the reel still lacks, if anything. `--only NAMES` (a comma list)
-hunts just those highlights.
+For each one the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
+take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
+then dresses it: the formation's unbreakables first (their shape pinned through `CheatState.FormationShapes`),
+then the gifts, the items and the ripe cluster on the plain balloons round the one nearest the middle. It asks
+the solver for the angle whose flight sets off the whole combination and scores the most
+(`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
+one angle sets off).
+
+The clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the combination
+standing. It then holds the combination's aim line for 0.6 s, fires, and stays on the flight until the game
+has set off what the shot was aimed for and a second more (a nuke's clip runs on through its count and blast;
+a snipe's or a shield's on to the armed ball's shot). It cuts out on a ball still in flight, or else half a
+second into the bot's next shot. Every frame lasts a physics step (50 a second), so the video plays at the
+game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
+blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and
+one that does is thrown away and the board dealt again on the next seed, up to five times. The clips follow
+one another with plain cuts; `moments.txt` lists each one's length and the deal it came from, and why each
+failed deal failed. `--only NAMES` (a comma list) films just those.
 
 The sound is the game's own mix, taken frame by frame with Unity's `AudioRenderer` rather than played, so it
 keeps time with the pictures however long each takes to write; the speakers are silent while a clip is
 filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a clip is filmed and
 set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
-(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each; a clip being judged is in a
-`clip_*` folder there.
+(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
 
 ## Output
 
