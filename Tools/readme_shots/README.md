@@ -80,7 +80,8 @@ each map's own dynamics and each kind of formation are in the shots that have th
 
 For each one the driver deals a fresh board on a fixed seed with the clock held at the shot's time of day,
 puts the gift on the balloon nearest the middle, or the item on the nearest plain balloon some angle pops
-(`SceneStage.BestShot` aimed at its slot), or fills a bubble cluster to ripe. For a formation it puts four
+(`SceneStage.BestShot` aimed at its slot), or fills a bubble cluster to ripe (one is put in a plain
+balloon's place if the board has none a shot can reach). For a formation it puts four
 unbreakables on the board and lets them gather, the shape pinned through `CheatState.FormationShapes`. It then
 asks the solver where to aim, holds the aim line for 0.6 s, fires, and films until the last ball has landed
 and the board has settled for 1.2 s (a nuke's clip runs on through its count and blast; a shield's or a

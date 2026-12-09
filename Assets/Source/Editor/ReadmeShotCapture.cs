@@ -727,17 +727,7 @@ namespace BalloonParty.Editor
                 case HighlightShot.Item:
                     return await HostItem(highlight.Item);
                 case HighlightShot.Cluster:
-                    _target = Find(actor => actor is BubbleClusterModel);
-                    var cluster = SlotOf(_target);
-                    if (cluster == null)
-                    {
-                        _why = "no bubble cluster on the board";
-                        return false;
-                    }
-
-                    ((BubbleClusterModel)_target).SetBubbles(Resolve<IBalloonsConfiguration>().BubbleMergeMax);
-                    await Seconds(ItemAppearSeconds);
-                    return true;
+                    return await HostCluster();
                 default:
                     _why = "the gift isn't on the board";
                     return highlight.Shot != HighlightShot.Gift || _target != null;
@@ -764,6 +754,40 @@ namespace BalloonParty.Editor
 
             _why = FormattableString.Invariant($"no angle pops any of {Math.Min(candidates.Count, HostCandidates)} hosts");
             return false;
+        }
+
+        // A ripe bubble cluster some angle pops: the board's own cluster if it has one, else one put in the place
+        // of the plain balloon nearest the middle that some angle pops.
+        private static async Awaitable<bool> HostCluster()
+        {
+            _target = Find(actor => actor is BubbleClusterModel);
+            if (_target == null || float.IsNaN(AimAt(_target)))
+            {
+                var candidates = PlainBalloonsByMiddle();
+                _target = null;
+                for (var i = 0; i < candidates.Count && i < HostCandidates && _target == null; i++)
+                {
+                    if (float.IsNaN(AimAt(candidates[i].Actor)))
+                    {
+                        continue;
+                    }
+
+                    var slot = candidates[i].Slot;
+                    Expect(SceneStage.Place(nameof(BalloonType.BubbleCluster), slot.x, slot.y, nameof(ItemType.None), true));
+                    await Seconds(ItemAppearSeconds);
+                    _target = Resolve<SlotGrid>().At(slot) as BubbleClusterModel;
+                }
+            }
+
+            if (_target is not BubbleClusterModel cluster)
+            {
+                _why = "no place for a bubble cluster that a shot can reach";
+                return false;
+            }
+
+            cluster.SetBubbles(Resolve<IBalloonsConfiguration>().BubbleMergeMax);
+            await Seconds(ItemAppearSeconds);
+            return true;
         }
 
         // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
@@ -1024,6 +1048,11 @@ namespace BalloonParty.Editor
         // Where the balloon stands now, or null once it has left the board.
         private static Vector2Int? SlotOf(ISlotActor target)
         {
+            if (target == null)
+            {
+                return null;
+            }
+
             var grid = Resolve<SlotGrid>();
             for (var col = 0; col < grid.Columns; col++)
             {
