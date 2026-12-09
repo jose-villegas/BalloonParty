@@ -61,7 +61,8 @@ GIFT_COLOURS = 256
 
 # The film: a frame a physics step (0.02 s), so it plays at the game's own pace.
 FILM_RATE = 50
-FILM_CRF = 23
+FILM_WIDTH = 720
+FILM_CRF = 26
 FILM_SOUND_BITRATE = "160k"
 
 
@@ -143,6 +144,7 @@ def encode():
     subprocess.run(["ffmpeg", "-y", "-v", "error",
                     "-framerate", str(FILM_RATE), "-i", str(FILM_RAW / "film_%05d.png"),
                     "-f", "f32le", "-ar", rate, "-ac", channels, "-i", str(FILM_RAW / SOUND),
+                    "-vf", f"scale={FILM_WIDTH}:-2:flags=lanczos",
                     "-c:v", "libx264", "-preset", "slow", "-crf", str(FILM_CRF), "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-ac", "2", "-b:a", FILM_SOUND_BITRATE, "-shortest", "-movflags", "+faststart",
                     str(FILM_OUT)], check=True)

@@ -181,6 +181,7 @@ namespace BalloonParty.Editor
         private static int _channels;
         private static int _filmFrame;
         private static bool _hearing;
+        private static bool _wasMuted;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -595,7 +596,11 @@ namespace BalloonParty.Editor
         {
             if (!_hearing)
             {
+                // The Game view's Mute Audio silences the taken mix as well; while it is taken, nothing reaches
+                // the speakers anyway.
                 _hearing = true;
+                _wasMuted = EditorUtility.audioMasterMute;
+                EditorUtility.audioMasterMute = false;
                 AudioRenderer.Start();
             }
 
@@ -642,6 +647,7 @@ namespace BalloonParty.Editor
 
             _hearing = false;
             AudioRenderer.Stop();
+            EditorUtility.audioMasterMute = _wasMuted;
         }
 
         private static void StepHold()

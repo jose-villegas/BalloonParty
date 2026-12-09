@@ -66,8 +66,9 @@ only the stills hold it. The parts follow one another with plain cuts.
 
 The sound is the game's own mix, taken frame by frame with Unity's `AudioRenderer` rather than played, so it
 keeps time with the pictures however long each takes to write; the speakers are silent while a part is
-filmed. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
-(H.264, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
+filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a part is filmed and
+set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
+(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
 
 ## Output
 
@@ -77,7 +78,7 @@ filmed. `capture.py` encodes the frames and the sound into `video.mp4` at the re
 | `Docs/readme/scene_<scenario>_<morning\|night>.jpg` | A scenario's still at the Game view's size |
 | `Docs/readme/item_<name>.jpg` | An item's still at the Game view's size |
 | `Logs/readme_film/` (git-ignored) | The film's frames, `film_NNNNN.png`, its sound as raw 32-bit floats (`sound.f32`, with the rate and the channels in `sound.txt`), and `moments.txt`: how long each level's part ran, and on which level |
-| `video.mp4` | The film, at the Game view's size |
+| `video.mp4` | The film, 720 pixels wide |
 | `Docs/readme/gift_<name>.gif` | A gift balloon, 280 pixels square, 2.4 s on a loop: the film's last pictures melt into its first, so the loop has no jump. One palette for its frames and no dithering, which keeps each near 1.4 MB |
 
 To retune an item, run `--burst`, look at its shots in `Logs/readme_shots/`, and set its moment in the
