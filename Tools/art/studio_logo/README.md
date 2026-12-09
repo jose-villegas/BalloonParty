@@ -94,7 +94,9 @@ chain), it glows round the glints and the sun; the sun alone, each point averagi
 makes shafts in the air that pass between those shapes, are broken by them, and run on past the storefront. The
 shafts are worked out in floating point, their faint ends lifted, and the light is laid on as a haze of its own
 colour (its brightest channel is how much it covers), so it shows over the pale wood and the charcoal page as well
-as the dark window. It fades out before the page's edges, so it never ends in a line, whatever the page's shape. It is slow (a fifth of a second a frame) because the logo is baked to frames rather than run live;
+as the dark window. It stays near the logo: it is laid on through the logo's own shape as it stands that frame,
+scaled up a little and blurred (`LIGHT.mask`), so it ends in a soft border a little larger than the logo, and it fades
+out before the page's edges, so it never ends in a line, whatever the page's shape. It is slow (a fifth of a second a frame) because the logo is baked to frames rather than run live;
 `LIGHT` in `logo.html` holds its settings.
 
 ## The sound

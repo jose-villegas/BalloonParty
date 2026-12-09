@@ -473,8 +473,12 @@ function renderSunPath(t) {
 // that the light passes between the shapes in front and they break. It covers the whole page, so the shafts run on out
 // of the window, over the storefront and past it, and fades out before the page's edges (fade, a share of the page's
 // width and of its height), so it never ends in a line; and it is laid on as a haze of its own colour, so it shows over
-// the pale wood as well as the dark window. x, y, w and h are the page in the frame's units, set by layoutLight.
+// the pale wood as well as the dark window. It stays near the logo: it is laid on through the logo's own shape, every
+// shape in front of the view and the window as they stand that frame, scaled up about the storefront's middle and
+// blurred (mask: scale, and blur in the frame's units), so it ends in a soft border a little larger than the logo.
+// x, y, w and h are the page in the frame's units, set by layoutLight.
 const LIGHT = { x: 0, y: 0, w: 1672, h: 941, scale: 1, fade: [0.15, 0.2],
+  mask: { x: 836, y: 455, scale: 1.08, blur: 40 },
   bloom: [0.6, 0.55, 0.45, 0.35],             // each smaller copy's share of the glow
   // The shafts: each point gathers this many samples on its way to the sun, the last this many times nearer it; their
   // strength, and the power their brightness is raised to, which lifts their faint far ends past the storefront.
@@ -487,7 +491,7 @@ function canvas(w, h) {
   c.height = Math.max(1, Math.round(h));
   return c;
 }
-let lightSrc, mips, shaftSrc, shaftSrcCtx, shafts;
+let lightSrc, mips, shaftSrc, shaftSrcCtx, shafts, maskSharp, mask;
 // The light's canvases, sized to the page as it is laid out now; again whenever the page changes size.
 function layoutLight() {
   const box = document.getElementById("frame").getBoundingClientRect();
@@ -503,6 +507,8 @@ function layoutLight() {
   shaftSrc = canvas(lightSrc.width / 4, lightSrc.height / 4);
   shaftSrcCtx = shaftSrc.getContext("2d", { willReadFrequently: true });
   shafts = new Float32Array(shaftSrc.width * shaftSrc.height * 3);
+  maskSharp = canvas(lightOut.width, lightOut.height);
+  mask = canvas(lightOut.width, lightOut.height);
 }
 layoutLight();
 addEventListener("resize", layoutLight);
@@ -608,6 +614,13 @@ function drawLight(ctx, k, withGlints) {
   }
   ctx.restore();
   // Whatever stands in front puts the light out where it stands.
+  drawShapes(ctx, toCanvas);
+}
+
+// Every shape standing in front of the view, in black, as it stands this frame, through toCanvas.
+function drawShapes(ctx, toCanvas) {
+  const toFrame = svgRoot.getScreenCTM().inverse();
+  const frameOf = el => toFrame.multiply(el.getScreenCTM());
   ctx.fillStyle = "black";
   for (const o of occluders) {
     const op = o.sil.canvas && opacityOf(o.el);
@@ -624,6 +637,29 @@ function drawLight(ctx, k, withGlints) {
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
+}
+
+// The logo's shape, scaled up and blurred, into mask: its alpha is how much of the light shows at each pixel.
+function drawMask() {
+  const k = lightOut.width / LIGHT.w, c = LIGHT.mask;
+  const toMask = new DOMMatrix([k, 0, 0, k, -LIGHT.x * k, -LIGHT.y * k])
+    .translate(c.x, c.y).scale(c.scale).translate(-c.x, -c.y);
+  const sharp = maskSharp.getContext("2d");
+  sharp.setTransform(1, 0, 0, 1, 0, 0);
+  sharp.clearRect(0, 0, maskSharp.width, maskSharp.height);
+  const clip = document.getElementById("windowClip").firstElementChild;
+  sharp.setTransform(toMask);
+  sharp.fillStyle = "black";
+  sharp.fillRect(+clip.getAttribute("x"), +clip.getAttribute("y"), +clip.getAttribute("width"),
+    +clip.getAttribute("height"));
+  drawShapes(sharp, toMask);
+  const soft = mask.getContext("2d", { willReadFrequently: true });
+  soft.globalCompositeOperation = "copy";
+  soft.filter = `blur(${c.blur * k}px)`;
+  soft.drawImage(maskSharp, 0, 0);
+  soft.filter = "none";
+  soft.globalCompositeOperation = "source-over";
+  return soft.getImageData(0, 0, mask.width, mask.height).data;
 }
 
 function renderLight() {
@@ -677,6 +713,7 @@ function renderLight() {
   const px = image.data;
   const ow = lightOut.width, oh = lightOut.height, toShaft = sw / ow;
   const edge = (d, n, share) => { const u = Math.min(1, d / (n * share)); return u * u * (3 - 2 * u); };
+  const shape = drawMask();
   for (let y = 0, i = 0; y < oh; y++) {
     const fadeY = edge(Math.min(y, oh - 1 - y), oh, LIGHT.fade[1]);
     // The shafts at this pixel, read between their four nearest samples.
@@ -689,7 +726,8 @@ function renderLight() {
       const s = Math.max(rgb[0], rgb[1], rgb[2]);
       const gain = s > 0 ? LIGHT.shafts * Math.pow(s, LIGHT.lift) / s : 0;
       const r = px[i] / 255 + rgb[0] * gain, g = px[i + 1] / 255 + rgb[1] * gain, bl = px[i + 2] / 255 + rgb[2] * gain;
-      const m = Math.min(1, Math.max(r, g, bl)) * fadeY * edge(Math.min(x, ow - 1 - x), ow, LIGHT.fade[0]);
+      const m = Math.min(1, Math.max(r, g, bl)) * fadeY * edge(Math.min(x, ow - 1 - x), ow, LIGHT.fade[0]) *
+        shape[i + 3] / 255;
       if (m > 0) {
         px[i] = 255 * Math.min(1, r / m);
         px[i + 1] = 255 * Math.min(1, g / m);
