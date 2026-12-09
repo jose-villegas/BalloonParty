@@ -22,7 +22,7 @@ SOURCE = HERE / "sound" / "source" / "402141__mickael-leroi__opening-cupboard.mp
 OUT = HERE / "sound" / "closet.wav"
 
 RATE = 48000
-LENGTH = 4.2                  # s; the intro is 4.1 s, the video trims the rest
+LENGTH = 3.1                  # s; the intro is 3 s, the video trims the rest
 CLICK_IN_SOURCE = 0.131       # s, the catch letting go in the recording
 CREAK_FROM = 0.16             # s, where the click has died and the creak takes over
 BUMP_IN_SOURCE = 0.5705       # s, the door's bump

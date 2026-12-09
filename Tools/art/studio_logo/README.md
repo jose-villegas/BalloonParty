@@ -17,7 +17,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
 | `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a cupboard door opening in three beats as the window does |
 | `sound/source/` | The recording the sound is cut from (below) |
-| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the charcoal page) with the sound, the intro's 4.1 s. Its frames, `baked/frames/`, are not kept in git |
+| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the charcoal page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
