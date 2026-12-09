@@ -25,77 +25,77 @@
 var NAVTREE =
 [
   [ "BalloonParty", "index.html", [
-    [ "BalloonParty", "index.html#autotoc_md312", [
-      [ "Documentation", "index.html#autotoc_md314", null ],
-      [ "Architecture at a Glance", "index.html#autotoc_md316", null ],
-      [ "Quick Links", "index.html#autotoc_md318", null ]
+    [ "BalloonParty", "index.html#autotoc_md313", [
+      [ "Documentation", "index.html#autotoc_md315", null ],
+      [ "Architecture at a Glance", "index.html#autotoc_md317", null ],
+      [ "Quick Links", "index.html#autotoc_md319", null ]
     ] ],
     [ "Code Style Guide", "style_guide.html", [
-      [ "Code Style Guide", "style_guide.html#autotoc_md1076", [
-        [ "Architecture — MVC", "style_guide.html#autotoc_md1078", null ],
-        [ "Stack", "style_guide.html#autotoc_md1080", null ],
-        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1082", [
-          [ "Scopes", "style_guide.html#autotoc_md1083", null ],
-          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1084", null ],
-          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1085", null ],
-          [ "Injection timing", "style_guide.html#autotoc_md1086", null ]
+      [ "Code Style Guide", "style_guide.html#autotoc_md1077", [
+        [ "Architecture — MVC", "style_guide.html#autotoc_md1079", null ],
+        [ "Stack", "style_guide.html#autotoc_md1081", null ],
+        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1083", [
+          [ "Scopes", "style_guide.html#autotoc_md1084", null ],
+          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1085", null ],
+          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1086", null ],
+          [ "Injection timing", "style_guide.html#autotoc_md1087", null ]
         ] ],
-        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1088", null ],
-        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1090", [
-          [ "Message design rules", "style_guide.html#autotoc_md1091", null ]
+        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1089", null ],
+        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1091", [
+          [ "Message design rules", "style_guide.html#autotoc_md1092", null ]
         ] ],
-        [ "Async — UniTask", "style_guide.html#autotoc_md1093", null ],
-        [ "Navigation State", "style_guide.html#autotoc_md1095", [
-          [ "States", "style_guide.html#autotoc_md1096", null ],
-          [ "Scene preloading flow", "style_guide.html#autotoc_md1097", null ],
-          [ "Editor standalone play", "style_guide.html#autotoc_md1098", null ]
+        [ "Async — UniTask", "style_guide.html#autotoc_md1094", null ],
+        [ "Navigation State", "style_guide.html#autotoc_md1096", [
+          [ "States", "style_guide.html#autotoc_md1097", null ],
+          [ "Scene preloading flow", "style_guide.html#autotoc_md1098", null ],
+          [ "Editor standalone play", "style_guide.html#autotoc_md1099", null ]
         ] ],
-        [ "Cinematic State", "style_guide.html#autotoc_md1099", [
-          [ "States", "style_guide.html#autotoc_md1100", null ],
-          [ "Pause Integration", "style_guide.html#autotoc_md1101", null ]
+        [ "Cinematic State", "style_guide.html#autotoc_md1100", [
+          [ "States", "style_guide.html#autotoc_md1101", null ],
+          [ "Pause Integration", "style_guide.html#autotoc_md1102", null ]
         ] ],
-        [ "Object Pooling", "style_guide.html#autotoc_md1103", null ],
-        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1105", null ],
-        [ "Animation", "style_guide.html#autotoc_md1107", null ],
-        [ "Unity Project Settings", "style_guide.html#autotoc_md1109", null ],
-        [ "Code Quality Constraints", "style_guide.html#autotoc_md1111", [
-          [ "Comments", "style_guide.html#autotoc_md1112", null ],
-          [ "Naming & Readability", "style_guide.html#autotoc_md1113", null ],
-          [ "Visibility", "style_guide.html#autotoc_md1114", null ],
-          [ "Architecture & Reuse", "style_guide.html#autotoc_md1115", null ],
-          [ "Formatting", "style_guide.html#autotoc_md1116", null ]
+        [ "Object Pooling", "style_guide.html#autotoc_md1104", null ],
+        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1106", null ],
+        [ "Animation", "style_guide.html#autotoc_md1108", null ],
+        [ "Unity Project Settings", "style_guide.html#autotoc_md1110", null ],
+        [ "Code Quality Constraints", "style_guide.html#autotoc_md1112", [
+          [ "Comments", "style_guide.html#autotoc_md1113", null ],
+          [ "Naming & Readability", "style_guide.html#autotoc_md1114", null ],
+          [ "Visibility", "style_guide.html#autotoc_md1115", null ],
+          [ "Architecture & Reuse", "style_guide.html#autotoc_md1116", null ],
+          [ "Formatting", "style_guide.html#autotoc_md1117", null ]
         ] ],
-        [ "Member Ordering", "style_guide.html#autotoc_md1118", [
-          [ "Fields & Properties", "style_guide.html#autotoc_md1119", null ],
-          [ "Methods", "style_guide.html#autotoc_md1120", null ],
-          [ "Canonical Example", "style_guide.html#autotoc_md1121", null ]
+        [ "Member Ordering", "style_guide.html#autotoc_md1119", [
+          [ "Fields & Properties", "style_guide.html#autotoc_md1120", null ],
+          [ "Methods", "style_guide.html#autotoc_md1121", null ],
+          [ "Canonical Example", "style_guide.html#autotoc_md1122", null ]
         ] ],
-        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1123", null ],
-        [ "UI Scope Architecture", "style_guide.html#autotoc_md1125", [
-          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1126", null ]
+        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1124", null ],
+        [ "UI Scope Architecture", "style_guide.html#autotoc_md1126", [
+          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1127", null ]
         ] ],
-        [ "Cheat Console", "style_guide.html#autotoc_md1128", null ],
-        [ "Logging", "style_guide.html#autotoc_md1130", null ],
-        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1132", [
-          [ "Build-stripping rules", "style_guide.html#autotoc_md1133", null ]
+        [ "Cheat Console", "style_guide.html#autotoc_md1129", null ],
+        [ "Logging", "style_guide.html#autotoc_md1131", null ],
+        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1133", [
+          [ "Build-stripping rules", "style_guide.html#autotoc_md1134", null ]
         ] ],
-        [ "Living Documentation", "style_guide.html#autotoc_md1135", null ],
-        [ "Enforcement Tooling", "style_guide.html#autotoc_md1137", [
-          [ "Quick reference", "style_guide.html#autotoc_md1138", null ]
+        [ "Living Documentation", "style_guide.html#autotoc_md1136", null ],
+        [ "Enforcement Tooling", "style_guide.html#autotoc_md1138", [
+          [ "Quick reference", "style_guide.html#autotoc_md1139", null ]
         ] ]
       ] ]
     ] ],
     [ "Architecture Diagrams", "architecture.html", "architecture" ],
     [ "Plans", "plans.html", "plans" ],
     [ "Bush Baking Tools", "editor_bush.html", [
-      [ "Bush Baking Tools", "editor_bush.html#autotoc_md144", [
-        [ "Contents", "editor_bush.html#autotoc_md145", null ],
-        [ "Shaders (in Assets/Shaders/BalloonParty/Grid/Editor/)", "editor_bush.html#autotoc_md146", null ],
-        [ "Pipeline", "editor_bush.html#autotoc_md147", [
-          [ "Branch Map + Variant Export", "editor_bush.html#autotoc_md148", null ],
-          [ "Leaf Atlas", "editor_bush.html#autotoc_md149", null ]
+      [ "Bush Baking Tools", "editor_bush.html#autotoc_md145", [
+        [ "Contents", "editor_bush.html#autotoc_md146", null ],
+        [ "Shaders (in Assets/Shaders/BalloonParty/Grid/Editor/)", "editor_bush.html#autotoc_md147", null ],
+        [ "Pipeline", "editor_bush.html#autotoc_md148", [
+          [ "Branch Map + Variant Export", "editor_bush.html#autotoc_md149", null ],
+          [ "Leaf Atlas", "editor_bush.html#autotoc_md150", null ]
         ] ],
-        [ "Dependencies", "editor_bush.html#autotoc_md150", null ]
+        [ "Dependencies", "editor_bush.html#autotoc_md151", null ]
       ] ]
     ] ],
     [ "Packages", "namespaces.html", [
@@ -271,8 +271,8 @@ var NAVTREEINDEX =
 "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a88620468b3e22a3eb2368781ec9db89c",
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a634f9537c09ea241a0544abc34bd93bcac5301693c4e792bcd5a479ef38fb8f8d",
 "namespaceBalloonParty_1_1Slots.html",
-"plan_fast_paced.html#autotoc_md519",
-"plan_meadow_mushrooms.html#autotoc_md814",
+"plan_fast_paced.html#autotoc_md520",
+"plan_meadow_mushrooms.html#autotoc_md815",
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxFetchRequest.html#a9798518e99b8c1d67f9775fd1e1b8ce5",
 "structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html",
 "structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#a0b33883f04902467de9bc8a56649d31a",
