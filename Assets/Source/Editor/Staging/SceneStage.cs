@@ -66,6 +66,9 @@ namespace BalloonParty.Editor.Staging
         // How many Editor updates a step waits for the Editor's pause before giving up.
         private const int StepPauseTicks = 2000;
 
+        // Two slot centres this close (squared, in world units) are one slot.
+        private const float SameSlotSqr = 0.0001f;
+
         private static readonly string[] ChainRewards = { "nuke", "golden", "disco", "heart" };
         private static readonly Regex RelativeInclude = new("#include\\s+\"((?:\\.\\./|\\./)[^\"]+)\"");
 
@@ -970,16 +973,11 @@ namespace BalloonParty.Editor.Staging
         /// </summary>
         public static string BestShot(string then, bool lance = false, string spare = "", int margin = 1)
         {
-            var target = ParseSlot(then ?? "");
-            if (target == null && Array.IndexOf(ChainRewards, (then ?? "").ToLowerInvariant()) < 0)
-            {
-                return $"error: no such reward balloon or slot to aim for: {then}";
-            }
-
             spare ??= "";
-            if (spare.Length > 0 && Array.IndexOf(ChainRewards, spare.ToLowerInvariant()) < 0)
+            var refused = RefuseAim(then, spare, out var target);
+            if (refused != null)
             {
-                return $"error: no such reward balloon to spare: {spare}";
+                return refused;
             }
 
             var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
@@ -1005,6 +1003,13 @@ namespace BalloonParty.Editor.Staging
 
             var config = container.Resolve<IProjectileFlightConfig>();
             var context = GatherShot(container, thrower, out var board, out var emptyBoard);
+            // A balloon is known by its slot's centre: the solver keeps no slot for a balloon that moves.
+            var centre = target.HasValue ? (Vector2)Resolve<SlotGrid>().IndexToWorldPosition(target.Value) : default;
+            if (target.HasValue && !OnBoard(board, centre))
+            {
+                return $"error: no balloon at {then} for the solver to aim at";
+            }
+
             var workingSet = new ShotBalloonState[board.Count];
             const int continuousSamples = 1024;
             var samples = AimAngleGrid.ResolveSweepSampleCount(
@@ -1018,7 +1023,9 @@ namespace BalloonParty.Editor.Staging
                     continuousSamples);
                 var flight = Fly(context, board, emptyBoard, workingSet, angle);
                 var spared = spare.Length == 0 || !Pops(flight, spare);
-                var hits = target.HasValue ? PopsSlot(workingSet, target.Value) : Pops(flight, then);
+                var hits = target.HasValue
+                    ? !OnBoard(workingSet, board.Count - flight.Pops, centre)
+                    : Pops(flight, then);
                 scores[i] = spared && hits ? flight.RawScore : -1;
                 popping += scores[i] >= 0 ? 1 : 0;
             }
@@ -1369,14 +1376,43 @@ namespace BalloonParty.Editor.Staging
             return true;
         }
 
-        // Whether the flight left the balloon that stood in the slot popped.
-        private static bool PopsSlot(IReadOnlyList<ShotBalloonState> flown, Vector2Int slot)
+        // What BestShot can't aim for, or null: then is a reward balloon or a slot, spare a reward balloon or empty.
+        private static string RefuseAim(string then, string spare, out Vector2Int? target)
         {
-            foreach (var balloon in flown)
+            target = ParseSlot(then ?? "");
+            if (target == null && Array.IndexOf(ChainRewards, (then ?? "").ToLowerInvariant()) < 0)
             {
-                if (balloon.SlotIndex == slot)
+                return $"error: no such reward balloon or slot to aim for: {then}";
+            }
+
+            return spare.Length > 0 && Array.IndexOf(ChainRewards, spare.ToLowerInvariant()) < 0
+                ? $"error: no such reward balloon to spare: {spare}"
+                : null;
+        }
+
+        private static bool OnBoard(IReadOnlyList<ShotBalloonSnapshot> board, Vector2 slotCentre)
+        {
+            foreach (var balloon in board)
+            {
+                if ((balloon.SlotCenter - slotCentre).sqrMagnitude < SameSlotSqr)
                 {
-                    return balloon.HitsRemaining <= 0;
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // Whether a balloon from the slot still stands after a flight. The simulator writes the last standing
+        // balloon over each one it pops, so the standing ones are the first count of the set, one for each balloon
+        // on the board less one for each pop, and what lies past them is left over.
+        private static bool OnBoard(IReadOnlyList<ShotBalloonState> flown, int standing, Vector2 slotCentre)
+        {
+            for (var i = 0; i < standing && i < flown.Count; i++)
+            {
+                if ((flown[i].SlotCenter - slotCentre).sqrMagnitude < SameSlotSqr)
+                {
+                    return true;
                 }
             }
 

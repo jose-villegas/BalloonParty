@@ -9,6 +9,7 @@ using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Cheats;
 using BalloonParty.Cheats.Autoplay;
+using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Level;
 using BalloonParty.Editor.Staging;
@@ -134,8 +135,10 @@ namespace BalloonParty.Editor
         private const int SettleFrames = 60;
         private const int FlightFrames = 400;
 
-        // A nuke's count of three and its blast, after the lance that lights it has landed.
-        private const int NukeFrames = 260;
+        // The longest a nuke's fuse may take to set it off after the lance that lights it has landed, and its
+        // blast after.
+        private const int NukeFrames = 400;
+        private const int BlastFrames = 90;
 
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
         private const int HighlightAttempts = 5;
@@ -732,7 +735,7 @@ namespace BalloonParty.Editor
                         return false;
                     }
 
-                    Expect(SceneStage.Bubbles(cluster.Value.x, cluster.Value.y));
+                    ((BubbleClusterModel)_target).SetBubbles(Resolve<IBalloonsConfiguration>().BubbleMergeMax);
                     await Seconds(ItemAppearSeconds);
                     return true;
                 default:
@@ -809,12 +812,21 @@ namespace BalloonParty.Editor
         private static async Awaitable<bool> FilmShot(Highlight highlight, float angle)
         {
             _happened = highlight.Shot == HighlightShot.Score;
+            var nuke = highlight.Shot == HighlightShot.Gift && highlight.Gift == BalloonType.Nuke;
+            if (nuke)
+            {
+                _target = null;
+            }
             using var hits = Resolve<ISubscriber<ActorHitMessage>>().Subscribe(OnHit);
+
+            // A nuke leaves the board by its own blast, not by a hit that pops it.
+            using var blasts = Resolve<ISubscriber<NukeDetonatedMessage>>().Subscribe(_ => _happened = nuke);
             BeginClip();
             await FilmShotAt(angle, highlight.Shot == HighlightShot.Chain);
-            if (highlight.Shot == HighlightShot.Gift && highlight.Gift == BalloonType.Nuke)
+            if (nuke)
             {
-                await FilmFrames(NukeFrames);
+                await FilmUntil(() => _happened, NukeFrames);
+                await FilmFrames(BlastFrames);
             }
 
             if (_happened && highlight.ArmsTheBall)
