@@ -1,5 +1,15 @@
 var NAVTREEINDEX63 =
 {
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#ae75ed21f5c38d95b1b6b3fb0407d8fb5":[6,0,0,6,0,1,7],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#af233dfaabe1aec8eb1159322aa4cd369":[5,0,0,6,0,1,12],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#af233dfaabe1aec8eb1159322aa4cd369":[6,0,0,6,0,1,12],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#afc673f9f94a7a59c442a2ebb22f31bb1":[5,0,0,6,0,1,3],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#afc673f9f94a7a59c442a2ebb22f31bb1":[6,0,0,6,0,1,3],
+"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html":[5,0,0,6,0,5],
+"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html":[6,0,0,6,0,5],
+"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a22ec535bf6302f881a084a1198e3e506":[5,0,0,6,0,5,6],
+"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a22ec535bf6302f881a084a1198e3e506":[6,0,0,6,0,5,6],
+"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a344b16e9801b96192c2ae3df9cda34c2":[5,0,0,6,0,5,1],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a344b16e9801b96192c2ae3df9cda34c2":[6,0,0,6,0,5,1],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a3e3aa9a23bff6d94479be02bf1c59ee8":[5,0,0,6,0,5,3],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a3e3aa9a23bff6d94479be02bf1c59ee8":[6,0,0,6,0,5,3],
@@ -239,15 +249,5 @@ var NAVTREEINDEX63 =
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html":[6,0,0,6,2,0],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[5,0,0,6,2,0,0],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[6,0,0,6,2,0,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[5,0,0,6,2,0,4],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[6,0,0,6,2,0,4],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a4bb50bbe64453581ba7f36e1515ce0cc":[5,0,0,6,2,0,2],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a4bb50bbe64453581ba7f36e1515ce0cc":[6,0,0,6,2,0,2],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a5cb2044afb68045ba46e42e943b80a8a":[5,0,0,6,2,0,1],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a5cb2044afb68045ba46e42e943b80a8a":[6,0,0,6,2,0,1],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a6c51829762e9fab51b26dca47d2d552d":[5,0,0,6,2,0,6],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a6c51829762e9fab51b26dca47d2d552d":[6,0,0,6,2,0,6],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a81e2526c784a44aaa7ce5b7f33146c81":[5,0,0,6,2,0,7],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a81e2526c784a44aaa7ce5b7f33146c81":[6,0,0,6,2,0,7],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a867217bb3c671c449d6717535814e4ac":[5,0,0,6,2,0,8]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[5,0,0,6,2,0,4]
 };

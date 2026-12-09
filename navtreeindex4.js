@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"RunSeed_8cs.html":[7,0,7,8,27],
+"RunSnapshot_8cs.html":[7,0,7,8,28],
 "RunUpgrades_8cs.html":[7,0,7,11,5],
 "ScaleDownButton_8cs.html":[7,0,18,21],
 "ScenarioContentRoot_8cs.html":[7,0,15,0,31],
@@ -71,7 +73,7 @@ var NAVTREEINDEX4 =
 "ShapeInkRamp_8cs.html":[7,0,7,9,0,14],
 "ShapeInkSettings_8cs.html":[7,0,3,33],
 "ShapeInkView_8cs.html":[7,0,18,8,9],
-"SharpshooterSnipeGift_8cs.html":[7,0,8,7,7],
+"SharpshooterSnipeGift_8cs.html":[7,0,8,7,8],
 "ShieldChainPlanner_8cs.html":[7,0,8,6,0],
 "ShieldChainSettings_8cs.html":[7,0,3,34],
 "ShieldChainWindow_8cs.html":[7,0,6,6,0],
@@ -135,14 +137,14 @@ var NAVTREEINDEX4 =
 "SmokeFieldView_8cs.html":[7,0,13,0,4],
 "SnakeBody_8cs.html":[7,0,1,1,10],
 "SnakeWalk_8cs.html":[7,0,1,1,11],
-"SnipeChanceRoll_8cs.html":[7,0,8,7,8],
-"SnipeDischargeBloom_8cs.html":[7,0,8,7,9],
-"SnipeItemHandler_8cs.html":[7,0,8,7,10],
-"SnipeLanceLinePrefab_8cs.html":[7,0,8,7,11],
-"SnipeLanceLineView_8cs.html":[7,0,8,7,13],
-"SnipeLanceLines_8cs.html":[7,0,8,7,12],
-"SnipeLanceStroke_8cs.html":[7,0,8,7,14],
-"SnipeLanceTrace_8cs.html":[7,0,8,7,15],
+"SnipeChanceRoll_8cs.html":[7,0,8,7,9],
+"SnipeDischargeBloom_8cs.html":[7,0,8,7,10],
+"SnipeItemHandler_8cs.html":[7,0,8,7,11],
+"SnipeLanceLinePrefab_8cs.html":[7,0,8,7,12],
+"SnipeLanceLineView_8cs.html":[7,0,8,7,14],
+"SnipeLanceLines_8cs.html":[7,0,8,7,13],
+"SnipeLanceStroke_8cs.html":[7,0,8,7,15],
+"SnipeLanceTrace_8cs.html":[7,0,8,7,16],
 "SnipeRangePreview_8cs.html":[7,0,8,5,15],
 "SnipeWhirlwindView_8cs.html":[7,0,17,1],
 "SoapBubbleClusterVariant_8cs.html":[7,0,1,5,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX4 =
 "TrailEndpointKeys_8cs.html":[7,0,14,9,12],
 "TrailEndpointRegistry_8cs.html":[7,0,14,9,13],
 "TrailFlightRegistry_8cs.html":[7,0,14,9,15],
-"TrailFlight_8cs.html":[7,0,14,9,14],
-"TrailId_8cs.html":[7,0,7,9,6],
-"TrailMotion_8cs.html":[7,0,18,8,10]
+"TrailFlight_8cs.html":[7,0,14,9,14]
 };

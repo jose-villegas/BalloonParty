@@ -36,6 +36,7 @@ var classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService =
     [ "_purpleHeartOwed", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a2c1e1cc079819ec95f80bee8a4a7e5e6", null ],
     [ "_settings", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a2231ffbfa5ed73b71115fc772ade5ba9", null ],
     [ "_weapon", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a80606d69e2b6c368f298134fc0d4bfe0", null ],
+    [ "AnyOnBoard", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a505cfa5a11928f632fc3f6f7f6337fce", null ],
     [ "LevelNumber", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a30507a7b350d104c22eb021ad23a091e", null ],
     [ "Odds", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a872ca71934b86eb663bdc08340e8ad6f", null ],
     [ "Random01", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#afefb190136bac91ad6c7ce0e50aef0ed", null ],

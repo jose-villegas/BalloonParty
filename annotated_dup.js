@@ -132,6 +132,7 @@ var annotated_dup =
           [ "DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave" ],
           [ "INukeDetonator", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeDetonator.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeDetonator" ],
           [ "INukeOdds", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeOdds.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeOdds" ],
+          [ "IPlatedRewardsOnBoard", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IPlatedRewardsOnBoard.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IPlatedRewardsOnBoard" ],
           [ "IRainbowLines", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines" ],
           [ "IRewardBalloonRequests", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests" ],
           [ "NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast" ],
@@ -849,6 +850,7 @@ var annotated_dup =
           [ "ShieldSlotPreference", "classBalloonParty_1_1Item_1_1Shield_1_1ShieldSlotPreference.html", "classBalloonParty_1_1Item_1_1Shield_1_1ShieldSlotPreference" ]
         ] ],
         [ "Snipe", "namespaceBalloonParty_1_1Item_1_1Snipe.html", [
+          [ "BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift" ],
           [ "GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift" ],
           [ "INukeAftermath", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath" ],
           [ "ISnipeArmer", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeArmer.html", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeArmer" ],

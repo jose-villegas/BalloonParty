@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"EditorGridHelper_8cs.html":[7,0,6,1,1],
 "EditorNavigationBootstrap_8cs.html":[7,0,14,5,5],
 "Editor_2AssemblyInfo_8cs.html":[7,0,6,11],
 "EffectCadenceCoordinator_8cs.html":[7,0,14,1,0],
@@ -80,7 +81,7 @@ var NAVTREEINDEX1 =
 "GodRaysLook_8cs.html":[7,0,1,5,3],
 "GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d":[7,0,1,5,3,1],
 "GoldenBalloonModel_8cs.html":[7,0,1,2,8],
-"GoldenSnipeGift_8cs.html":[7,0,8,7,0],
+"GoldenSnipeGift_8cs.html":[7,0,8,7,1],
 "GpuQualityRule_8cs.html":[7,0,3,14],
 "GradientTextureDrawer_8cs.html":[7,0,6,25],
 "GradientTextureHelper_8cs.html":[7,0,14,11,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "IHostsSpinningItem_8cs.html":[7,0,8,14],
 "IItemConfiguration_8cs.html":[7,0,3,8,0],
 "IItemPreviewConfig_8cs.html":[7,0,3,22],
-"IItemRangePreview_8cs.html":[7,0,8,5,2],
-"IItemView_8cs.html":[7,0,8,16]
+"IItemRangePreview_8cs.html":[7,0,8,5,2]
 };

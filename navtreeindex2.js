@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IItemView_8cs.html":[7,0,8,16],
 "IItem_8cs.html":[7,0,8,15],
 "ILaunchAscent_8cs.html":[7,0,7,21],
 "ILaunchChoiceView_8cs.html":[7,0,7,22],
@@ -33,6 +34,7 @@ var NAVTREEINDEX2 =
 "IPassThrough_8cs.html":[7,0,15,1,14],
 "IPierceItemField_8cs.html":[7,0,14,31],
 "IPitySettings_8cs.html":[7,0,14,32],
+"IPlatedRewardsOnBoard_8cs.html":[7,0,1,3,4],
 "IPlayerHealing_8cs.html":[7,0,7,6,2],
 "IPlayerHealth_8cs.html":[7,0,7,6,3],
 "IPlayerNeed_8cs.html":[7,0,7,0,4],
@@ -51,14 +53,14 @@ var NAVTREEINDEX2 =
 "IProjectileRegistry_8cs.html":[7,0,12,5],
 "IProjectileVisualConfig_8cs.html":[7,0,3,5,11],
 "IPuffCloudSettings_8cs.html":[7,0,3,5,12],
-"IRainbowLines_8cs.html":[7,0,1,3,4],
+"IRainbowLines_8cs.html":[7,0,1,3,5],
 "IReactiveBindable_8cs.html":[7,0,18,0,1],
 "IReadOnlyMetricSet_8cs.html":[7,0,7,10,10],
 "IReadyGate_8cs.html":[7,0,14,35],
 "IResistsPaint_8cs.html":[7,0,15,1,16],
 "IRetryStaging_8cs.html":[7,0,7,8,9],
 "IRetryState_8cs.html":[7,0,7,8,10],
-"IRewardBalloonRequests_8cs.html":[7,0,1,3,5],
+"IRewardBalloonRequests_8cs.html":[7,0,1,3,6],
 "IRewardBalloonSettings_8cs.html":[7,0,3,0,19],
 "IRipeBubbleSettings_8cs.html":[7,0,3,0,20],
 "IRipeSpin_8cs.html":[7,0,1,6,20],
@@ -97,9 +99,9 @@ var NAVTREEINDEX2 =
 "ISlotGridConfig_8cs.html":[7,0,14,40],
 "ISlotSelectionStrategy_8cs.html":[7,0,15,0,14],
 "ISmokeFieldSettings_8cs.html":[7,0,3,5,19],
-"ISnipeArmer_8cs.html":[7,0,8,7,1],
-"ISnipeGuarantee_8cs.html":[7,0,8,7,2],
-"ISnipeLanceArming_8cs.html":[7,0,8,7,3],
+"ISnipeArmer_8cs.html":[7,0,8,7,2],
+"ISnipeGuarantee_8cs.html":[7,0,8,7,3],
+"ISnipeLanceArming_8cs.html":[7,0,8,7,4],
 "ISoundBankConfiguration_8cs.html":[7,0,0,0,5],
 "ISoundPlayer_8cs.html":[7,0,0,14],
 "ISpawnClockSettings_8cs.html":[7,0,3,9,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "MetricCatalog_8cs.html":[7,0,7,10,17],
 "MetricId_8cs.html":[7,0,7,10,18],
 "MetricLabelBinder_8cs.html":[7,0,18,10,3],
-"MetricLabelRegistration_8cs.html":[7,0,18,10,4],
-"MetricLabel_8cs.html":[7,0,18,10,2],
-"MetricScopeKind_8cs.html":[7,0,7,10,20]
+"MetricLabelRegistration_8cs.html":[7,0,18,10,4]
 };

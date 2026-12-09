@@ -21,5 +21,6 @@ var classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule =
     [ "_placedThisLevel", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#ae010db3a8e00baf8695bdb3fcc1d6a5a", null ],
     [ "_placement", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#aa53b99ea27e5c0b5d80cc64f9c26cf1c", null ],
     [ "_random01", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#afd5a714968789c23745bd6038893a50a", null ],
-    [ "_rollLines", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#aa5f4609547bcc00a52bd7e2af90647cf", null ]
+    [ "_rollLines", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#aa5f4609547bcc00a52bd7e2af90647cf", null ],
+    [ "OnBoard", "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a0be8eb0725645355ba4ca1a115d9ee48", null ]
 ];

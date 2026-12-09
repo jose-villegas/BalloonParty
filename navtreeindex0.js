@@ -105,6 +105,7 @@ var NAVTREEINDEX0 =
 "BombRangePreview_8cs.html":[7,0,8,5,0],
 "BonusCardDealtMessage_8cs.html":[7,0,14,7,5],
 "BonusLevelCue_8cs.html":[7,0,7,7,0],
+"BonusSnipeGift_8cs.html":[7,0,8,7,0],
 "BounceHeadsUpRouter_8cs.html":[7,0,7,5,0,0],
 "BubbleClusterModel_8cs.html":[7,0,1,2,4],
 "BubbleMergeCueSettings_8cs.html":[7,0,3,0,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DisturbancePulseExtensions_8cs.html":[7,0,14,4,7],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
 "DisturbanceTweenExtensions_8cs.html":[7,0,14,4,8],
-"EditModeTestRunner_8cs.html":[7,0,6,10,0],
-"EditorGridHelper_8cs.html":[7,0,6,1,1]
+"EditModeTestRunner_8cs.html":[7,0,6,10,0]
 };

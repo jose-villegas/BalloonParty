@@ -4,6 +4,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Reward =
     [ "DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave" ],
     [ "INukeDetonator", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeDetonator.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeDetonator" ],
     [ "INukeOdds", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeOdds.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeOdds" ],
+    [ "IPlatedRewardsOnBoard", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IPlatedRewardsOnBoard.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IPlatedRewardsOnBoard" ],
     [ "IRainbowLines", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines" ],
     [ "IRewardBalloonRequests", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests.html", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests" ],
     [ "NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast" ],

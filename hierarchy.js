@@ -569,6 +569,7 @@ var hierarchy =
       [ "BalloonParty.Item.Laser.LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html", null ],
       [ "BalloonParty.Item.Preview.ItemPreviewTicker", "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html", null ],
       [ "BalloonParty.Item.Preview.ItemRangePreviewController", "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html", null ],
+      [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.MushroomChainController", "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html", null ],
       [ "BalloonParty.Item.Snipe.NukeAftermath", "classBalloonParty_1_1Item_1_1Snipe_1_1NukeAftermath.html", null ],
@@ -943,6 +944,9 @@ var hierarchy =
     [ "BalloonParty.Shared.IPitySettings", "interfaceBalloonParty_1_1Shared_1_1IPitySettings.html", [
       [ "BalloonParty.Configuration.PitySettings", "classBalloonParty_1_1Configuration_1_1PitySettings.html", null ]
     ] ],
+    [ "BalloonParty.Balloon.Reward.IPlatedRewardsOnBoard", "interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IPlatedRewardsOnBoard.html", [
+      [ "BalloonParty.Balloon.Reward.RewardBalloonService", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html", null ]
+    ] ],
     [ "BalloonParty.Game.Health.IPlayerHealing", "interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealing.html", [
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ]
     ] ],
@@ -1114,6 +1118,7 @@ var hierarchy =
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ],
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ],
       [ "BalloonParty.Item.ItemAssigner", "classBalloonParty_1_1Item_1_1ItemAssigner.html", null ],
+      [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.NukeAftermath", "classBalloonParty_1_1Item_1_1Snipe_1_1NukeAftermath.html", null ],
       [ "BalloonParty.Item.Snipe.SharpshooterSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html", null ],
@@ -1358,6 +1363,7 @@ var hierarchy =
       [ "BalloonParty.Item.Laser.LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html", null ],
       [ "BalloonParty.Item.Preview.ItemPreviewPoolBootstrap", "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewPoolBootstrap.html", null ],
       [ "BalloonParty.Item.Preview.ItemRangePreviewController", "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html", null ],
+      [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.MushroomChainController", "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html", null ],
       [ "BalloonParty.Item.Snipe.NukeAftermath", "classBalloonParty_1_1Item_1_1Snipe_1_1NukeAftermath.html", null ],
@@ -1436,6 +1442,7 @@ var hierarchy =
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
+      [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.MushroomRegrowController", "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html", null ],
       [ "BalloonParty.Item.Snipe.SnipeLanceLines", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html", null ],
       [ "BalloonParty.Projectile.Controller.ProjectileDoomedTimeScaleController", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileDoomedTimeScaleController.html", null ],

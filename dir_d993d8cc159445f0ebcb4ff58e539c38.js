@@ -4,6 +4,7 @@ var dir_d993d8cc159445f0ebcb4ff58e539c38 =
     [ "DiscoWave.cs", "DiscoWave_8cs.html", "DiscoWave_8cs" ],
     [ "INukeDetonator.cs", "INukeDetonator_8cs.html", "INukeDetonator_8cs" ],
     [ "INukeOdds.cs", "INukeOdds_8cs.html", "INukeOdds_8cs" ],
+    [ "IPlatedRewardsOnBoard.cs", "IPlatedRewardsOnBoard_8cs.html", "IPlatedRewardsOnBoard_8cs" ],
     [ "IRainbowLines.cs", "IRainbowLines_8cs.html", "IRainbowLines_8cs" ],
     [ "IRewardBalloonRequests.cs", "IRewardBalloonRequests_8cs.html", "IRewardBalloonRequests_8cs" ],
     [ "NukeBlast.cs", "NukeBlast_8cs.html", "NukeBlast_8cs" ],

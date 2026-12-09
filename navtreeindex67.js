@@ -1,5 +1,15 @@
 var NAVTREEINDEX67 =
 {
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[6,0,0,6,5,5,2],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[5,0,0,6,5,5,6],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[6,0,0,6,5,5,6],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[5,0,0,6,5,5,15],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[6,0,0,6,5,5,15],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a5f1dc31e637c91beb17fcfe03ae6fe13":[5,0,0,6,5,5,17],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a5f1dc31e637c91beb17fcfe03ae6fe13":[6,0,0,6,5,5,17],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a70972d70cc7946413f690ee60a32da6e":[5,0,0,6,5,5,4],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a70972d70cc7946413f690ee60a32da6e":[6,0,0,6,5,5,4],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a76ecc74c7120c2bb34d7ac7627242a17":[5,0,0,6,5,5,12],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a76ecc74c7120c2bb34d7ac7627242a17":[6,0,0,6,5,5,12],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a806424a3f3fd02ab04c9d6109fb7a9c6":[5,0,0,6,5,5,5],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a806424a3f3fd02ab04c9d6109fb7a9c6":[6,0,0,6,5,5,5],
@@ -239,15 +249,5 @@ var NAVTREEINDEX67 =
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[6,0,0,6,6,5,17],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#afb7259a5b5727a6cac4a5246bf836e9c":[5,0,0,6,6,5,5],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#afb7259a5b5727a6cac4a5246bf836e9c":[6,0,0,6,6,5,5],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html":[5,0,0,6,6,7],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html":[6,0,0,6,6,7],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html#af2f922dd59a8926fbd5ce65ac3b16e20":[5,0,0,6,6,7,0],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html#af2f922dd59a8926fbd5ce65ac3b16e20":[6,0,0,6,6,7,0],
-"classBalloonParty_1_1Game_1_1HitPipeline.html":[5,0,0,6,20],
-"classBalloonParty_1_1Game_1_1HitPipeline.html":[6,0,0,6,20],
-"classBalloonParty_1_1Game_1_1HitPipeline.html#a19b27fbe89c6988af050e81baf798dc5":[5,0,0,6,20,3],
-"classBalloonParty_1_1Game_1_1HitPipeline.html#a19b27fbe89c6988af050e81baf798dc5":[6,0,0,6,20,3],
-"classBalloonParty_1_1Game_1_1HitPipeline.html#a43937e8daff38f9c6e10a49bfa114160":[5,0,0,6,20,5],
-"classBalloonParty_1_1Game_1_1HitPipeline.html#a43937e8daff38f9c6e10a49bfa114160":[6,0,0,6,20,5],
-"classBalloonParty_1_1Game_1_1HitPipeline.html#a4a11afad5be3cacd406025c97b9ae64e":[5,0,0,6,20,0]
+"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html":[5,0,0,6,6,7]
 };

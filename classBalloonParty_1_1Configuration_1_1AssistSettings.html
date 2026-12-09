@@ -155,6 +155,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a46d35c410009d8b5cc6528432f33fecf" id="r_a46d35c410009d8b5cc6528432f33fecf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a46d35c410009d8b5cc6528432f33fecf">DangerNeedWeight</a><code> [get]</code></td></tr>
 <tr class="memdesc:a46d35c410009d8b5cc6528432f33fecf"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much the danger signal counts toward need, 0 to 1: at 1, a board one line from a lost heart is as much need as the last heart.  <br /></td></tr>
 <tr class="separator:a46d35c410009d8b5cc6528432f33fecf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0b662a995ad19c05387bf45561acc34" id="r_ae0b662a995ad19c05387bf45561acc34"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0b662a995ad19c05387bf45561acc34">FirstBonusSnipeAtCompletion</a><code> [get]</code></td></tr>
+<tr class="memdesc:ae0b662a995ad19c05387bf45561acc34"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first bonus level's hard pity: how much of the run's first bonus (purple) level is done when, if the player hasn't popped a golden balloon or disco ball on it and one stands on the board, the next pen loaded is a Snipe lance whatever the Sharpshooter roll, so the level doesn't end with them out of reach.  <br /></td></tr>
+<tr class="separator:ae0b662a995ad19c05387bf45561acc34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad62001e9e1f8dda53a90ff9139af2a3a" id="r_ad62001e9e1f8dda53a90ff9139af2a3a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad62001e9e1f8dda53a90ff9139af2a3a">FirstGoldenSnipeAfterDeflects</a><code> [get]</code></td></tr>
 <tr class="memdesc:ad62001e9e1f8dda53a90ff9139af2a3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounces off the run's first golden balloon after which the next ball loaded is a Snipe lance, whatever the Sharpshooter roll, so the player learns what pops it.  <br /></td></tr>
 <tr class="separator:ad62001e9e1f8dda53a90ff9139af2a3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -187,6 +190,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ad01be09d67592d54f072d0483d59c513"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a90e740951207c951998c6b983f2664aa" id="r_a90e740951207c951998c6b983f2664aa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90e740951207c951998c6b983f2664aa">_dangerNeedWeight</a> = 1f</td></tr>
 <tr class="separator:a90e740951207c951998c6b983f2664aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e579669c38c7d956b4e1befc4e29898" id="r_a3e579669c38c7d956b4e1befc4e29898"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3e579669c38c7d956b4e1befc4e29898">_firstBonusSnipeAtCompletion</a> = 0.8f</td></tr>
+<tr class="separator:a3e579669c38c7d956b4e1befc4e29898"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7e8817a52cf91dcc53c790d5e462b87" id="r_ac7e8817a52cf91dcc53c790d5e462b87"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7e8817a52cf91dcc53c790d5e462b87">_firstGoldenSnipeAfterDeflects</a> = 3</td></tr>
 <tr class="separator:ac7e8817a52cf91dcc53c790d5e462b87"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8b4976648fae43845427f05900531296" id="r_a8b4976648fae43845427f05900531296"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Configuration_1_1PitySettings.html">PitySettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b4976648fae43845427f05900531296">_heartPity</a> = new(0.5f, 0.5f)</td></tr>
@@ -344,6 +349,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.Configuration.AssistSettings._dangerNeedWeight = 1f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3e579669c38c7d956b4e1befc4e29898" name="a3e579669c38c7d956b4e1befc4e29898"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e579669c38c7d956b4e1befc4e29898">&#9670;&#160;</a></span>_firstBonusSnipeAtCompletion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.AssistSettings._firstBonusSnipeAtCompletion = 0.8f</td>
         </tr>
       </table>
   </td>
@@ -648,6 +675,33 @@ Private Attributes</h2></td></tr>
 <p>Need is the larger of the hearts' and the danger's. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a631339a39903fbbd938a84b89af71314">BalloonParty.Shared.IAssistSettings</a>.</p>
+
+</div>
+</div>
+<a id="ae0b662a995ad19c05387bf45561acc34" name="ae0b662a995ad19c05387bf45561acc34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0b662a995ad19c05387bf45561acc34">&#9670;&#160;</a></span>FirstBonusSnipeAtCompletion</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.AssistSettings.FirstBonusSnipeAtCompletion</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The first bonus level's hard pity: how much of the run's first bonus (purple) level is done when, if the player hasn't popped a golden balloon or disco ball on it and one stands on the board, the next pen loaded is a Snipe lance whatever the Sharpshooter roll, so the level doesn't end with them out of reach. </p>
+<p>0 = never. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a7711dc60e0f6a9d1368f708fd20afe9c">BalloonParty.Shared.IAssistSettings</a>.</p>
 
 </div>
 </div>

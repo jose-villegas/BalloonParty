@@ -7,6 +7,7 @@ var interfaceBalloonParty_1_1Shared_1_1IAssistSettings =
     [ "CoveredBombNeedWeight", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#ac6601f202a8765f69a8985c48b3c8b43", null ],
     [ "CoveredBombSecondsForFull", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a28f299d6532cab8617c3029f8a281fe3", null ],
     [ "DangerNeedWeight", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a631339a39903fbbd938a84b89af71314", null ],
+    [ "FirstBonusSnipeAtCompletion", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a7711dc60e0f6a9d1368f708fd20afe9c", null ],
     [ "FirstGoldenSnipeAfterDeflects", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#af595570fad902e64dbcbbf0365c3b8b9", null ],
     [ "HeartPity", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a5ea2f30e7ba9e3e9a648629236f6d66b", null ],
     [ "ItemPity", "interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html#a29f4a3ccdfd1473363b966e2fa44ed81", null ],

@@ -1,5 +1,15 @@
 var NAVTREEINDEX66 =
 {
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#adeb53fdb6518950a67009a0b4364a1b0":[6,0,0,6,3,1,14],
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#af53e461a4f92fe676bfaff8f849af699":[5,0,0,6,3,1,1],
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#af53e461a4f92fe676bfaff8f849af699":[6,0,0,6,3,1,1],
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#afd8b8d4938c92780ea68b9c6af308268":[5,0,0,6,3,1,8],
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#afd8b8d4938c92780ea68b9c6af308268":[6,0,0,6,3,1,8],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[5,0,0,6,4,0],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[6,0,0,6,4,0],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[5,0,0,6,4,0,13],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[6,0,0,6,4,0,13],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[5,0,0,6,4,0,2],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[6,0,0,6,4,0,2],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a04bef9c58fa49ca3ca3d223749715c83":[5,0,0,6,4,0,11],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a04bef9c58fa49ca3ca3d223749715c83":[6,0,0,6,4,0,11],
@@ -239,15 +249,5 @@ var NAVTREEINDEX66 =
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a019bf480b27923515b8c9e354a9e4c81":[6,0,0,6,5,5,1],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[5,0,0,6,5,5,10],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[6,0,0,6,5,5,10],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[5,0,0,6,5,5,2],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[6,0,0,6,5,5,2],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[5,0,0,6,5,5,6],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[6,0,0,6,5,5,6],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[5,0,0,6,5,5,15],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[6,0,0,6,5,5,15],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a5f1dc31e637c91beb17fcfe03ae6fe13":[5,0,0,6,5,5,17],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a5f1dc31e637c91beb17fcfe03ae6fe13":[6,0,0,6,5,5,17],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a70972d70cc7946413f690ee60a32da6e":[5,0,0,6,5,5,4],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a70972d70cc7946413f690ee60a32da6e":[6,0,0,6,5,5,4],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a76ecc74c7120c2bb34d7ac7627242a17":[5,0,0,6,5,5,12]
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[5,0,0,6,5,5,2]
 };

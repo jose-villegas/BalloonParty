@@ -1,5 +1,6 @@
 var namespaceBalloonParty_1_1Item_1_1Snipe =
 [
+    [ "BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift" ],
     [ "GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift" ],
     [ "INukeAftermath", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath" ],
     [ "ISnipeArmer", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeArmer.html", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeArmer" ],
