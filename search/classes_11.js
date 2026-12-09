@@ -221,5 +221,7 @@ var searchData=
   ['strikethrougharrivedmessage_218',['StrikethroughArrivedMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1StrikethroughArrivedMessage.html',1,'BalloonParty::Shared::Messages']]],
   ['stringformatextensions_219',['StringFormatExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1StringFormatExtensions.html',1,'BalloonParty::Shared::Extensions']]],
   ['stroke_220',['Stroke',['../structBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines_1_1Stroke.html',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
-  ['stubthermalsource_221',['StubThermalSource',['../classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html',1,'BalloonParty::Shared::Thermal']]]
+  ['stubthermalsource_221',['StubThermalSource',['../classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html',1,'BalloonParty::Shared::Thermal']]],
+  ['studiointrobuilder_222',['StudioIntroBuilder',['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html',1,'BalloonParty::Editor']]],
+  ['studiointroview_223',['StudioIntroView',['../classBalloonParty_1_1Game_1_1StudioIntroView.html',1,'BalloonParty::Game']]]
 ];

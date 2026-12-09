@@ -56,6 +56,7 @@ var namespaceBalloonParty_1_1Editor =
     [ "SettingsMenuBuilder", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder" ],
     [ "ShowIfEnumDrawer", "classBalloonParty_1_1Editor_1_1ShowIfEnumDrawer.html", "classBalloonParty_1_1Editor_1_1ShowIfEnumDrawer" ],
     [ "SortingLayerNameDrawer", "classBalloonParty_1_1Editor_1_1SortingLayerNameDrawer.html", "classBalloonParty_1_1Editor_1_1SortingLayerNameDrawer" ],
+    [ "StudioIntroBuilder", "classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html", "classBalloonParty_1_1Editor_1_1StudioIntroBuilder" ],
     [ "TelemetryLogMenu", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu.html", "classBalloonParty_1_1Editor_1_1TelemetryLogMenu" ],
     [ "TextureAuditWindow", "classBalloonParty_1_1Editor_1_1TextureAuditWindow.html", "classBalloonParty_1_1Editor_1_1TextureAuditWindow" ],
     [ "TexturePreviewBox", "classBalloonParty_1_1Editor_1_1TexturePreviewBox.html", "classBalloonParty_1_1Editor_1_1TexturePreviewBox" ],

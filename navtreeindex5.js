@@ -1,5 +1,7 @@
 var NAVTREEINDEX5 =
 {
+"TrailSpawner_8cs.html":[7,0,14,9,16],
+"TransformCapturedMessage_8cs.html":[7,0,14,7,66],
 "TransformExtensions_8cs.html":[7,0,14,4,21],
 "TransformTrailEndpoint_8cs.html":[7,0,14,9,17],
 "TriggerLevelUpCheat_8cs.html":[7,0,2,27],
@@ -7,7 +9,7 @@ var NAVTREEINDEX5 =
 "TweenOscillator_8cs.html":[7,0,14,0,2],
 "TweenTracker_8cs.html":[7,0,14,0,3],
 "UiSfxEmitter_8cs.html":[7,0,0,3,1],
-"UiTheme_8cs.html":[7,0,6,58],
+"UiTheme_8cs.html":[7,0,6,59],
 "UnbreakableBalloonModel_8cs.html":[7,0,1,2,20],
 "UnbreakableBalloonVariant_8cs.html":[7,0,1,5,11],
 "UnbreakableFormationLook_8cs.html":[7,0,1,5,12],
@@ -15,10 +17,10 @@ var NAVTREEINDEX5 =
 "UnbreakableFormationService_8cs.html#a832e8f52fca5a678819ec96269dcb532":[7,0,1,1,13,1],
 "UnbreakableFormationSettings_8cs.html":[7,0,3,0,30],
 "UnitCircleAttribute_8cs.html":[7,0,14,52],
-"UnitCircleDrawer_8cs.html":[7,0,6,59],
-"UnusedAssetsWindow_8cs.html":[7,0,6,60],
+"UnitCircleDrawer_8cs.html":[7,0,6,60],
+"UnusedAssetsWindow_8cs.html":[7,0,6,61],
 "UpgradeCardHeldMessage_8cs.html":[7,0,14,7,67],
-"UpgradeCardSlotBuilder_8cs.html":[7,0,6,61],
+"UpgradeCardSlotBuilder_8cs.html":[7,0,6,62],
 "UpgradeCardText_8cs.html":[7,0,14,53],
 "UpgradeCardView_8cs.html":[7,0,18,7,2],
 "UpgradeSettings_8cs.html":[7,0,3,37],
@@ -247,7 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a2fe1dd168100fe656f89827ee48f0ae3":[6,0,0,0,0,3,20],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a319dd22608234db2a5dab1173a03a472":[5,0,0,0,0,3,21],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a319dd22608234db2a5dab1173a03a472":[6,0,0,0,0,3,21],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a31a1df334b0ca100035eec52978eb612":[5,0,0,0,0,3,17],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a31a1df334b0ca100035eec52978eb612":[6,0,0,0,0,3,17],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a3687bbf9b9c25e40dfe23768ad0fbbce":[5,0,0,0,0,3,44]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a31a1df334b0ca100035eec52978eb612":[5,0,0,0,0,3,17]
 };

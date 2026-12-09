@@ -1,5 +1,7 @@
 var NAVTREEINDEX40 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionSettings.html#aeef1de62b29b3be47ae5f62e3225bd60":[6,0,0,3,5,39,7],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionSettings.html#aef789a52ecc94c22c0ee058993cb1efd":[5,0,0,3,5,39,12],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionSettings.html#aef789a52ecc94c22c0ee058993cb1efd":[6,0,0,3,5,39,12],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionSettings.html#afb7363c693968495e39ab02221783d26":[5,0,0,3,5,39,10],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionSettings.html#afb7363c693968495e39ab02221783d26":[6,0,0,3,5,39,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX40 =
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a84887a4e37e077ed5c8dad35a6704566":[6,0,0,3,7,0,12],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a91f40c606f95e201c5a2f140d6273d42":[5,0,0,3,7,0,8],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a91f40c606f95e201c5a2f140d6273d42":[6,0,0,3,7,0,8],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#aa196b70c8fbc17a4b2daf8dadf288fe7":[5,0,0,3,7,0,14],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#aa196b70c8fbc17a4b2daf8dadf288fe7":[6,0,0,3,7,0,14],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#aa3bebe321d279de13e39be01d7f3d751":[5,0,0,3,7,0,10]
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#aa196b70c8fbc17a4b2daf8dadf288fe7":[5,0,0,3,7,0,14]
 };

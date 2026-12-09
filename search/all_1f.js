@@ -55,7 +55,7 @@ var searchData=
   ['underlinewidth_52',['UnderlineWidth',['../classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#ab6ef12b1c1a4fcb9d65eb7cd40c757a4',1,'BalloonParty::Editor::HeadsUpBuilder']]],
   ['undersideclear_53',['UndersideClear',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#aae23738a43fbf25aa1b3ed656ef7f649',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
   ['undersiderise_54',['UndersideRise',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a2f79f8bcf89e252b0e98b93bd66f4da7',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
-  ['undoname_55',['UndoName',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#ae2a03c822ba8e768122beedab15d4d04',1,'BalloonParty::Editor::LaunchBalloonsBuilder']]],
+  ['undoname_55',['UndoName',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#ae2a03c822ba8e768122beedab15d4d04',1,'BalloonParty.Editor.LaunchBalloonsBuilder.UndoName'],['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#a853f3d8a7ae3638f922496c7b92149ff',1,'BalloonParty.Editor.StudioIntroBuilder.UndoName']]],
   ['unduckedvolumedb_56',['UnduckedVolumeDb',['../classBalloonParty_1_1Audio_1_1AudioMixerRouter.html#a25241fb39bd4cef4d0595639e16df3d6',1,'BalloonParty::Audio::AudioMixerRouter']]],
   ['unfireifneverflown_57',['UnfireIfNeverFlown',['../classBalloonParty_1_1Thrower_1_1ThrowerController.html#ad75d38a66eaf45d2924f739390cfa39d',1,'BalloonParty::Thrower::ThrowerController']]],
   ['unirx_58',['Reactive Programming — UniRx',['../style_guide.html#autotoc_md1087',1,'']]],
