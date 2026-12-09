@@ -2297,7 +2297,7 @@ MonoBehaviour:
       _maxGroundStretch: 5
       _minSkyStretch: 2
       _maxSkyStretch: 4
-      _skyAfterFirstMeadow: 2
+      _skyAfterFirstMeadow: 1
       _waterShare: 0.5
       _waterAfterFirstMeadow: 1
       _salt: 7919

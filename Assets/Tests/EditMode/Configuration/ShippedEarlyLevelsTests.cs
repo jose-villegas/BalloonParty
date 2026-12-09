@@ -129,8 +129,8 @@ namespace BalloonParty.Tests.Configuration
             {
                 ScenarioKind.Sky, ScenarioKind.Sky, ScenarioKind.Sky,
                 ScenarioKind.Ground, ScenarioKind.Ground, ScenarioKind.Ground,
-                ScenarioKind.Paper, ScenarioKind.Sky,
-                ScenarioKind.Water, ScenarioKind.Water,
+                ScenarioKind.Paper,
+                ScenarioKind.Water, ScenarioKind.Water, ScenarioKind.Water,
             };
 
             for (var level = 1; level <= expected.Length; level++)
@@ -145,17 +145,24 @@ namespace BalloonParty.Tests.Configuration
             Assert.IsTrue(_pacing.ParametersForLevel(4, 0).GridActorGates.Any(g => g.Type == GridActorType.Bush));
         }
 
-        // Tough and Tougher stay off the meadow and the water, so Tougher arrives on the sky after the bonus level.
+        // Tough and Tougher stay off the meadow and the water, so Tougher arrives on the sky after the first water.
         [Test]
-        public void TougherArrives_OnTheSkyAfterTheFirstBonus()
+        public void TougherArrives_OnTheSkyAfterTheFirstWater()
         {
-            for (var level = 1; level < 8; level++)
+            var firstSky = 8;
+            while (_pacing.ScenarioForLevel(firstSky, 0) != ScenarioKind.Sky)
+            {
+                firstSky++;
+            }
+
+            for (var level = 1; level < firstSky; level++)
             {
                 Assert.IsFalse(_pacing.ParametersForLevel(level, 0).BalloonWeights.Any(w => w.Type == BalloonType.Tougher),
                     $"level {level}");
             }
 
-            Assert.IsTrue(_pacing.ParametersForLevel(8, 0).BalloonWeights.Any(w => w.Type == BalloonType.Tougher));
+            Assert.IsTrue(_pacing.ParametersForLevel(firstSky, 0).BalloonWeights.Any(w => w.Type == BalloonType.Tougher),
+                $"level {firstSky}");
         }
 
         [Test]
