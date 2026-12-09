@@ -24,6 +24,7 @@ using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Solver;
 using BalloonParty.Thrower;
+using Unity.Collections;
 using UnityEditor;
 using UnityEngine;
 using VContainer;
@@ -45,6 +46,11 @@ namespace BalloonParty.Editor
     ///         real frame took (<c>Time.captureDeltaTime</c>), so the game runs at its own pace however long a
     ///         picture takes to write. The run's seed is fixed (<see cref="PlaySeed" />), so every retake plays the
     ///         same levels; the play itself still differs a little from one retake to the next.
+    ///     </para>
+    ///     <para>
+    ///         The README's film (<see cref="RunFilm" />) is the same bot's play on the same four levels, each
+    ///         frame of it written as a picture from the end of the level's deal, with the sound each frame made
+    ///         taken from the game's own mix (<c>AudioRenderer</c>) rather than played.
     ///     </para>
     /// </summary>
     internal static class ReadmeShotCapture
@@ -111,6 +117,11 @@ namespace BalloonParty.Editor
         private const int GiftPictures = 48;
         private const int GiftEveryFrames = 3;
 
+        // The film: this many frames of each scenario's level, one physics step each (15 s at 50 a second).
+        private const int FilmFrames = 750;
+        private const string SoundFile = "sound.f32";
+        private const string SoundFormatFile = "sound.txt";
+
         private static readonly (ScenarioKind Kind, string Name)[] Scenarios =
         {
             (ScenarioKind.Sky, "sky"), (ScenarioKind.Ground, "meadow"), (ScenarioKind.Water, "water"),
@@ -166,6 +177,10 @@ namespace BalloonParty.Editor
         private static int _pendingGlory;
         private static int _takeAt;
         private static double _holdStepAt;
+        private static FileStream _sound;
+        private static int _channels;
+        private static int _filmFrame;
+        private static bool _hearing;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -173,6 +188,21 @@ namespace BalloonParty.Editor
         ///     choose those moments by.
         /// </summary>
         internal static string Run(string outDir, bool burst)
+        {
+            return Start(outDir, () => Plan(burst));
+        }
+
+        /// <summary>
+        ///     Starts the README's film into <paramref name="outDir" />, as <see cref="Run" /> starts the shots: its
+        ///     frames as <c>film_NNNNN.png</c>, one a physics step, and its sound as raw 32-bit floats in
+        ///     <see cref="SoundFile" />, with the rate and the channels in <see cref="SoundFormatFile" />.
+        /// </summary>
+        internal static string RunFilm(string outDir)
+        {
+            return Start(outDir, PlanFilm);
+        }
+
+        private static string Start(string outDir, Action plan)
         {
             if (!EditorApplication.isPlaying)
             {
@@ -185,7 +215,7 @@ namespace BalloonParty.Editor
             Steps.Clear();
             Hold.Clear();
             Moments.Clear();
-            Plan(burst);
+            plan();
             _index = 0;
             _frame = 0;
             _stepStartedAt = EditorApplication.timeSinceStartup;
@@ -200,14 +230,18 @@ namespace BalloonParty.Editor
             return $"started, {Steps.Count} steps";
         }
 
-        private static void Plan(bool burst)
+        private static void PlanLaunch()
         {
             Until(() => Navigation.Current.Value == NavigationState.Launch, LaunchTimeout);
             Wait(1.5f);
             Until(() => AutoplayTap.LaunchNewRun(), LaunchTimeout);
             Until(() => Navigation.Current.Value == NavigationState.Game, LaunchTimeout);
             Do(Prepare);
+        }
 
+        private static void Plan(bool burst)
+        {
+            PlanLaunch();
             foreach (var (item, seconds, fires) in Items)
             {
                 PlanItem(item, fires, burst ? BurstSeconds : new[] { seconds });
@@ -221,6 +255,26 @@ namespace BalloonParty.Editor
             foreach (var (kind, name) in Scenarios)
             {
                 PlanScenario(kind, name);
+            }
+
+            Do(Unfreeze);
+        }
+
+        private static void PlanFilm()
+        {
+            PlanLaunch();
+
+            // The day goes on through the film as it does in play; only the stills hold it.
+            Do(() =>
+            {
+                CheatState.TimeOfDaySpeedScale = 1f;
+                OpenSound();
+            });
+            foreach (var (kind, name) in Scenarios)
+            {
+                Do(() => BeginPlay(kind));
+                Until(() => FilmOn(name), PlayTimeout);
+                Do(EndFilm);
             }
 
             Do(Unfreeze);
@@ -451,10 +505,15 @@ namespace BalloonParty.Editor
         // its dice start from the seed.
         private static void StartPlay(ScenarioKind kind)
         {
+            BeginPlay(kind);
+            SetAngle(MorningAngle);
+        }
+
+        private static void BeginPlay(ScenarioKind kind)
+        {
             Unfreeze();
             CheatState.BlockLevelUp = false;
             JumpTo(kind);
-            SetAngle(MorningAngle);
             UnityEngine.Random.InitState(PlaySeed);
             Time.captureDeltaTime = Time.fixedDeltaTime;
             Hold.Clear();
@@ -500,6 +559,89 @@ namespace BalloonParty.Editor
             WatchForGlory(name, Glory());
             _playFrame++;
             return false;
+        }
+
+        // One frame of the bot's play on the scenario's level, filmed from the end of its deal; true once its part
+        // of the film is over: all its frames, or the level or the run ended first.
+        private static bool FilmOn(string name)
+        {
+            var progress = Resolve<ILevelProgress>();
+            var inPlay = progress.Phase.Value == LevelUpPhase.Playing;
+            var filmed = _playFrame - DealFrames;
+            if (filmed >= FilmFrames || Navigation.Current.Value != NavigationState.Game ||
+                !inPlay && _playFrame > DealFrames)
+            {
+                Moments.AppendLine(FormattableString.Invariant(
+                    $"{name}: {Math.Max(0, filmed) * Time.fixedDeltaTime:0.0} s on level {progress.Level.Value}"));
+                return true;
+            }
+
+            if (inPlay)
+            {
+                Shoot();
+            }
+
+            if (filmed >= 0)
+            {
+                FilmFrame();
+            }
+
+            _playFrame++;
+            return false;
+        }
+
+        // One frame of the film: the screen as this frame draws it, and the sound this frame made.
+        private static void FilmFrame()
+        {
+            if (!_hearing)
+            {
+                _hearing = true;
+                AudioRenderer.Start();
+            }
+
+            ScreenCapture.CaptureScreenshot(Path.Combine(_outDir,
+                FormattableString.Invariant($"film_{_filmFrame:00000}.png")));
+            _filmFrame++;
+            var samples = new NativeArray<float>(AudioRenderer.GetSampleCountForCaptureFrame() * _channels,
+                Allocator.Temp);
+            AudioRenderer.Render(samples);
+            _sound.Write(samples.Reinterpret<byte>(sizeof(float)).ToArray());
+            samples.Dispose();
+        }
+
+        private static void OpenSound()
+        {
+            _channels = AudioSettings.GetConfiguration().speakerMode switch
+            {
+                AudioSpeakerMode.Mono => 1,
+                AudioSpeakerMode.Quad => 4,
+                AudioSpeakerMode.Surround => 5,
+                AudioSpeakerMode.Mode5point1 => 6,
+                AudioSpeakerMode.Mode7point1 => 8,
+                _ => 2
+            };
+            _sound = File.Create(Path.Combine(_outDir, SoundFile));
+            _filmFrame = 0;
+            File.WriteAllText(Path.Combine(_outDir, SoundFormatFile),
+                FormattableString.Invariant($"{AudioSettings.outputSampleRate} {_channels}"));
+        }
+
+        private static void EndFilm()
+        {
+            StopHearing();
+            EndPlay();
+        }
+
+        // The game's sound goes back to the speakers between the film's levels.
+        private static void StopHearing()
+        {
+            if (!_hearing)
+            {
+                return;
+            }
+
+            _hearing = false;
+            AudioRenderer.Stop();
         }
 
         private static void StepHold()
@@ -706,6 +848,9 @@ namespace BalloonParty.Editor
             Object.Destroy(runner);
             _throwerScope = null;
             Time.captureDeltaTime = 0f;
+            StopHearing();
+            _sound?.Dispose();
+            _sound = null;
 
             // Edit-mode tests run in this same domain and read the cheats as they are left.
             CheatState.PinnedRunSeed = 0;

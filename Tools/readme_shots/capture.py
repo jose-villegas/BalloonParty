@@ -4,6 +4,8 @@
     python3 Tools/readme_shots/capture.py            # capture, then compose into Docs/readme/
     python3 Tools/readme_shots/capture.py --compose  # compose the last capture again, no Editor needed
     python3 Tools/readme_shots/capture.py --burst    # items at a run of moments, to retune their timings
+    python3 Tools/readme_shots/capture.py --film     # film the README's video into video.mp4
+    python3 Tools/readme_shots/capture.py --film --encode  # encode the last film again, no Editor needed
 
 The Editor must be open on this project (the main checkout: it only sees committed, merged code) and not
 in Play mode; the script enters Play mode itself and leaves it when done. The raw shots land in
@@ -13,6 +15,9 @@ A scenario's still is the best moment of a level a bot plays, the one with the m
 once; the driver lists the moments it took in moments.txt, beside the raw shots. Each gift balloon is filmed
 for a few seconds at night and written as a looping GIF of its own. No picture carries a label or shares a
 file with another: the README lays them out in Markdown tables, so each opens at its full size.
+
+The film is the same bot's play on the same four levels, every frame of it from the end of each level's deal,
+with the game's own sound; its frames and sound land in Logs/readme_film/ and are encoded into video.mp4.
 """
 import argparse
 import json
@@ -29,6 +34,10 @@ OUT = ROOT / "Docs" / "readme"
 DONE = "done.txt"
 MOMENTS = "moments.txt"
 DRIVER = "BalloonParty.Editor.ReadmeShotCapture, BalloonParty.Editor"
+FILM_RAW = ROOT / "Logs" / "readme_film"
+FILM_OUT = ROOT / "video.mp4"
+SOUND = "sound.f32"
+SOUND_FORMAT = "sound.txt"
 
 SCENARIOS = (("sky", "Sky"), ("meadow", "Meadow"), ("water", "Water"), ("bonus", "Bonus level"))
 TIMES = (("morning", "Morning"), ("night", "Night"))
@@ -40,6 +49,7 @@ GIFTS = (("golden", "Golden"), ("heart", "Heart"), ("disco", "Disco ball"), ("nu
 QUALITY = 86
 LAUNCH_SECONDS = 180
 CAPTURE_SECONDS = 1800
+FILM_SECONDS = 3600
 
 # A gift's GIF: the driver films a picture every 0.06 s of game time (3 physics steps), and the last
 # GIFT_FADE of them melt into the first ones, so the loop has no jump.
@@ -48,6 +58,11 @@ GIFT_TILE = (280, 280)
 GIFT_FRAME_MS = 60
 GIFT_FADE = 8
 GIFT_COLOURS = 256
+
+# The film: a frame a physics step (0.02 s), so it plays at the game's own pace.
+FILM_RATE = 50
+FILM_CRF = 23
+FILM_SOUND_BITRATE = "160k"
 
 
 def unity(code):
@@ -72,14 +87,16 @@ def wait_for(check, seconds, what):
     sys.exit(f"Gave up waiting for {what} after {seconds} s")
 
 
-def capture(burst):
+def drive(raw, method, args, seconds):
+    """Plays one of the driver's scripts in Play mode into raw: method is its name, args its C# arguments after
+    the folder."""
     if str(unity("return UnityEditor.EditorApplication.isPlaying.ToString();")) == "True":
         sys.exit("The Editor is in Play mode; stop it first (this script won't interrupt a session).")
-    RAW.mkdir(parents=True, exist_ok=True)
-    for old in RAW.glob("*.png"):
+    raw.mkdir(parents=True, exist_ok=True)
+    for old in raw.glob("*.png"):
         old.unlink()
-    (RAW / DONE).unlink(missing_ok=True)
-    (RAW / MOMENTS).unlink(missing_ok=True)
+    for name in (DONE, MOMENTS, SOUND, SOUND_FORMAT):
+        (raw / name).unlink(missing_ok=True)
 
     unity("UnityEditor.EditorApplication.isPlaying = true; return \"on\";")
     # The driver waits for the launch screen itself and taps Play: the game scene loads only after that. In the
@@ -87,22 +104,49 @@ def capture(burst):
     wait_for(lambda: str(unity("UnityEngine.Application.runInBackground = true; "
                                "return UnityEditor.EditorApplication.isPlaying.ToString();")) == "True",
              LAUNCH_SECONDS, "Play mode")
-    raw = str(RAW).replace("\\", "/")
-    started = unity(f"return System.Type.GetType(\"{DRIVER}\").GetMethod(\"Run\", "
+    folder = str(raw).replace("\\", "/")
+    started = unity(f"return System.Type.GetType(\"{DRIVER}\").GetMethod(\"{method}\", "
                     "System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic)"
-                    f".Invoke(null, new object[] {{ \"{raw}\", {str(burst).lower()} }});")
+                    f".Invoke(null, new object[] {{ \"{folder}\"{args} }});")
     print(f"Capturing: {started}")
     try:
-        wait_for(lambda: (RAW / DONE).exists(), CAPTURE_SECONDS, "the shots")
+        wait_for(lambda: (raw / DONE).exists(), seconds, "the capture")
     finally:
         unity("UnityEditor.EditorApplication.isPlaying = false; return \"off\";")
-    outcome = (RAW / DONE).read_text().strip()
+    outcome = (raw / DONE).read_text().strip()
     if outcome != "ok":
         sys.exit(f"The capture stopped: {outcome}")
-    print(f"{len(list(RAW.glob('*.png')))} shots in {RAW}")
+    print(f"{len(list(raw.glob('*.png')))} pictures in {raw}")
+
+
+def capture(burst):
+    drive(RAW, "Run", f", {str(burst).lower()}", CAPTURE_SECONDS)
     if (RAW / MOMENTS).exists():
         print("The stills the bot's play gave, the last of each level kept:")
         print((RAW / MOMENTS).read_text().rstrip())
+
+
+def film():
+    drive(FILM_RAW, "RunFilm", "", FILM_SECONDS)
+    print("Filmed:")
+    print((FILM_RAW / MOMENTS).read_text().rstrip())
+
+
+def encode():
+    """The film's frames and sound as one H.264/AAC video."""
+    frames = len(list(FILM_RAW.glob("film_*.png")))
+    if frames == 0 or not (FILM_RAW / SOUND_FORMAT).exists():
+        sys.exit(f"No film in {FILM_RAW} (film first)")
+    rate, channels = (FILM_RAW / SOUND_FORMAT).read_text().split()
+    sound_seconds = (FILM_RAW / SOUND).stat().st_size / 4 / int(channels) / int(rate)
+    print(f"{frames} frames, {frames / FILM_RATE:.1f} s; {sound_seconds:.1f} s of sound at {rate} Hz, {channels} channels")
+    subprocess.run(["ffmpeg", "-y", "-v", "error",
+                    "-framerate", str(FILM_RATE), "-i", str(FILM_RAW / "film_%05d.png"),
+                    "-f", "f32le", "-ar", rate, "-ac", channels, "-i", str(FILM_RAW / SOUND),
+                    "-c:v", "libx264", "-preset", "slow", "-crf", str(FILM_CRF), "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-ac", "2", "-b:a", FILM_SOUND_BITRATE, "-shortest", "-movflags", "+faststart",
+                    str(FILM_OUT)], check=True)
+    print(f"{FILM_OUT.relative_to(ROOT)}: {FILM_OUT.stat().st_size / (1024 * 1024):.1f} MB")
 
 
 def still(name):
@@ -163,7 +207,14 @@ def main():
     parser.add_argument("--compose", action="store_true", help="only compose the last capture")
     parser.add_argument("--burst", action="store_true", help="items at a run of moments; no compose")
     parser.add_argument("--raw", type=Path, help="compose the raw shots in this folder (default: Logs/readme_shots)")
+    parser.add_argument("--film", action="store_true", help="film the README's video instead of the pictures")
+    parser.add_argument("--encode", action="store_true", help="with --film, only encode the last film")
     args = parser.parse_args()
+    if args.film:
+        if not args.encode:
+            film()
+        encode()
+        return
     if args.raw:
         global RAW
         RAW = args.raw

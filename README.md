@@ -57,8 +57,9 @@ Four balloons belong to no level's mix: each comes rarely and is worth going for
 - **The nuke** is a rescue, likelier the more trouble you are in: three hits arm it, and after a count of
   three it goes off.
 
-These pictures are retaken by a script ([`Tools/readme_shots/`](Tools/readme_shots)): a bot plays each
-scenario, and its still is the moment with the most balloons popping at once.
+These pictures and the video at the top are retaken by a script ([`Tools/readme_shots/`](Tools/readme_shots)):
+a bot plays each scenario, its still is the moment with the most balloons popping at once, and the video is
+its play with the game's sound.
 
 ## How a frame is made
 

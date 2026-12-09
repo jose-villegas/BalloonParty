@@ -2,6 +2,8 @@
 
 Retakes the pictures on the front page (`README.md`): each scenario and the bonus level in play, at morning
 and at night; each item at the moment its effect is fullest; and each gift balloon at night, as a looping GIF.
+It films the front page's video too (`video.mp4`): the same bot's play on the same four levels, with the
+game's sound.
 Every picture is a file of its own with no label in it: the README lays them out in Markdown tables, so each
 opens at its full size. Nothing is chosen by hand on a run; the script plays the same steps every time, so
 after a visual change you rerun it and commit the new pictures.
@@ -11,16 +13,19 @@ python3 Tools/readme_shots/capture.py            # capture, then compose into Do
 python3 Tools/readme_shots/capture.py --compose  # compose the last capture again, no Editor needed
 python3 Tools/readme_shots/capture.py --compose --raw DIR  # the same, from raw shots in another folder
 python3 Tools/readme_shots/capture.py --burst    # each item at a run of moments, to retune its timing
+python3 Tools/readme_shots/capture.py --film     # film the video, then encode it into video.mp4
+python3 Tools/readme_shots/capture.py --film --encode  # encode the last film again, no Editor needed
 ```
 
 The Unity Editor must be open on the main checkout (it only sees committed, merged code), on the Launcher
 scene and out of Play mode. The script enters Play mode itself, waits for the driver to finish, and leaves
-Play mode. A capture takes about seven minutes. It needs the Unity CLI (`com.unity.pipeline`) and Pillow.
+Play mode. A capture takes about seven minutes. It needs the Unity CLI (`com.unity.pipeline`) and Pillow, and
+the film needs `ffmpeg`.
 
 | Part | Does |
 |---|---|
 | `Assets/Source/Editor/ReadmeShotCapture.cs` | The driver, run in Play mode. Taps Play on the launch screen and stops the clock, then takes the items, films the gifts and plays the scenarios (below). Holds time through `ITimeScaleClaims` (`TimeScaleSource.Capture`). Writes `moments.txt`, then `done.txt` with `ok` or the error |
-| `capture.py` | Starts the driver through the CLI, waits on `done.txt` with a deadline, prints the moments the stills were taken at, and composes the pictures |
+| `capture.py` | Starts the driver through the CLI, waits on `done.txt` with a deadline, prints the moments the stills were taken at, and composes the pictures; with `--film`, starts the film instead and encodes it |
 
 What the driver takes:
 
@@ -51,6 +56,19 @@ the game runs at its own pace while a still is written. The run's seed is fixed,
 same levels, but the play is not the same game twice: with the seed, the step and the bot's timing all
 fixed, two runs still came out different (measured 2026-11-20), so each retake picks its own moments.
 
+## The film
+
+`--film` plays the same four levels the scenario stills come from, in the same order, each from the
+jump to it: the bot plays as it does for the stills, and from the end of the level's deal 15 seconds of its
+play are filmed, every frame a physics step (50 a second), so the video plays at the game's own pace. A
+level that ends sooner, completed or lost, ends its part there. The day goes on through the film as in play;
+only the stills hold it. The parts follow one another with plain cuts.
+
+The sound is the game's own mix, taken frame by frame with Unity's `AudioRenderer` rather than played, so it
+keeps time with the pictures however long each takes to write; the speakers are silent while a part is
+filmed. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
+(H.264, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
+
 ## Output
 
 | Where | What |
@@ -58,6 +76,8 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 | `Logs/readme_shots/` (git-ignored) | The raw shots: `scene_<sky\|meadow\|water\|bonus>_<morning\|night>.png` and `item_<name>.png` (`item_<name>_<seconds>.png` with `--burst`) at the Game view's size, `gift_<golden\|heart\|disco\|nuke>_night_<NN>.png`, and `moments.txt`: each still taken, with its glory and when in the level |
 | `Docs/readme/scene_<scenario>_<morning\|night>.jpg` | A scenario's still at the Game view's size |
 | `Docs/readme/item_<name>.jpg` | An item's still at the Game view's size |
+| `Logs/readme_film/` (git-ignored) | The film's frames, `film_NNNNN.png`, its sound as raw 32-bit floats (`sound.f32`, with the rate and the channels in `sound.txt`), and `moments.txt`: how long each level's part ran, and on which level |
+| `video.mp4` | The film, at the Game view's size |
 | `Docs/readme/gift_<name>.gif` | A gift balloon, 280 pixels square, 2.4 s on a loop: the film's last pictures melt into its first, so the loop has no jump. One palette for its frames and no dithering, which keeps each near 1.4 MB |
 
 To retune an item, run `--burst`, look at its shots in `Logs/readme_shots/`, and set its moment in the
