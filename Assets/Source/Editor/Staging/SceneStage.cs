@@ -1053,6 +1053,54 @@ namespace BalloonParty.Editor.Staging
         }
 
         /// <summary>
+        ///     What the loaded ball's flight at <paramref name="angle" /> sets off, by the shot solver's reckoning,
+        ///     named as the README film names its highlights: <c>chain</c> for a lance earned off the mushrooms,
+        ///     <c>nuke</c>, <c>golden</c>, <c>disco</c> and <c>heart</c> for the gifts it pops, an item's name for
+        ///     each item whose balloon it pops, and <c>bubbles</c> for a ripe cluster it bursts. And what it scores.
+        ///     Empty with no thrower in the scene.
+        /// </summary>
+        internal static HashSet<string> Foresee(float angle, out int score)
+        {
+            var kinds = new HashSet<string>();
+            score = 0;
+            var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
+            var thrower = Object.FindAnyObjectByType<ThrowerView>();
+            if (scope == null || thrower == null)
+            {
+                return kinds;
+            }
+
+            var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
+            var workingSet = new ShotBalloonState[board.Count];
+            var flight = Fly(context, board, emptyBoard, workingSet, angle);
+            score = flight.RawScore;
+            if (flight.Mushrooms.LancesArmed > 0)
+            {
+                kinds.Add("chain");
+            }
+
+            foreach (var gift in ChainRewards)
+            {
+                if (Pops(flight, gift))
+                {
+                    kinds.Add(gift);
+                }
+            }
+
+            var standing = board.Count - flight.Pops;
+            foreach (var balloon in board)
+            {
+                var item = balloon.Item?.Type ?? ItemType.None;
+                if ((item != ItemType.None || balloon.Ripe) && !OnBoard(workingSet, standing, balloon.SlotCenter))
+                {
+                    kinds.Add(item != ItemType.None ? item.ToString().ToLowerInvariant() : "bubbles");
+                }
+            }
+
+            return kinds;
+        }
+
+        /// <summary>
         ///     Fills the bubble cluster in a slot with <paramref name="count" /> bubbles, or with 0 up to the merge
         ///     cap, where the board ripens it on its next tick and its fuse starts: a full cluster, as merges make one.
         /// </summary>

@@ -4,12 +4,10 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Cheats;
 using BalloonParty.Cheats.Autoplay;
-using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Level;
 using BalloonParty.Editor.Staging;
@@ -27,6 +25,7 @@ using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Solver;
 using BalloonParty.Thrower;
+using BalloonParty.UI.GameOver;
 using MessagePipe;
 using Unity.Collections;
 using UnityEditor;
@@ -52,12 +51,15 @@ namespace BalloonParty.Editor
     ///         same levels; the play itself still differs a little from one retake to the next.
     ///     </para>
     ///     <para>
-    ///         The README's film (<see cref="RunFilm" />) is a reel of highlights, one shot each
-    ///         (<see cref="Highlights" />): a board dealt in the highlight's map at its time of day, dressed with
-    ///         what it is about (a gift, an item, a ripe bubble cluster, a formation of unbreakables), and the
-    ///         solver's shot at it, filmed from the aim line to the board settling, every frame a picture and the
-    ///         sound each frame made taken from the game's own mix (<c>AudioRenderer</c>) rather than played. A
-    ///         shot that misses on the real board is thrown away and the board dealt again.
+    ///         The README's film (<see cref="RunFilm" />) is a reel of highlights cut from the bot's own play: a run
+    ///         from the first level, the dice and the day running as in any run. Where the board offers something
+    ///         the reel still lacks (<see cref="Wanted" />: a gift, an item's balloon, the mushrooms' lance, a ripe
+    ///         cluster) the bot goes for it if some angle gets it, and otherwise takes its best shot. Before each
+    ///         shot the solver foresees what it pops; one that would show something the reel lacks, or score more
+    ///         than any before it, is filmed from the aim line to the board settling, every frame a picture and the
+    ///         sound each frame made taken from the game's own mix (<c>AudioRenderer</c>) rather than played, and a
+    ///         nuke lit along the way is filmed on to its blast. A filmed shot that didn't show what it was filmed
+    ///         for is thrown away. The clips follow one another in the order they were played.
     ///     </para>
     /// </summary>
     internal static class ReadmeShotCapture
@@ -125,9 +127,6 @@ namespace BalloonParty.Editor
         private const int GiftEveryFrames = 3;
 
         // The film's other times of day, as Tools/stage names them.
-        private const float DawnAngle = 45f;
-        private const float DayAngle = 135f;
-        private const float DuskAngle = 225f;
 
         // A highlight's clip, in frames of one physics step (0.02 s): the aim line held before each shot, the
         // board left to settle after the last ball lands, and the longest a shot may take to land.
@@ -141,17 +140,15 @@ namespace BalloonParty.Editor
         private const int BlastFrames = 90;
 
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
-        private const int HighlightAttempts = 5;
+        // A shot only counts as the run's best score past its first few, which score little.
+        private const int RecordAfterShots = 15;
 
-        // The plain balloons nearest the board's middle tried as an item's host, nearest first.
-        private const int HostCandidates = 8;
+        // How many of the board's item balloons the bot weighs going for on a shot.
+        private const int ItemHostsWeighed = 3;
 
-        // Unbreakables put on the board for a formation to gather, and how long it may take them: the run's first
-        // reshape, then their walk into the shape.
-        private const int FormationMembers = 4;
-        private const float FormationSeconds = 8f;
+        // Real seconds the bot plays for the reel; past them the reel is cut from what it has.
+        private const float HuntSeconds = 6600f;
 
-        // Real seconds the whole film may take.
         private const float FilmTimeout = 7200f;
 
         private const string SoundFile = "sound.f32";
@@ -185,29 +182,24 @@ namespace BalloonParty.Editor
 
         private static readonly float[] BurstSeconds = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.8f, 1f, 1.2f };
 
-        // The film, in order: one shot of each, every map at more than one time of day, and each map's own
-        // dynamics (the meadow's mushrooms, the sky's tied toughs, the water's bubbles) and a formation of each
-        // kind in the shots that have them.
-        private static readonly Highlight[] Highlights =
+        // What the reel shows, one clip each at least, besides the run's best-scoring shot: the mushrooms'
+        // chain that earns the lance, the six items, the four gifts, and a ripe bubble cluster burst whole.
+        private static readonly string[] Wanted =
         {
-            new("chain", "meadow", 4, DayAngle, HighlightShot.Chain),
-            new("bomb", "sky", 9, DawnAngle, HighlightShot.Item, ItemType.Bomb),
-            new("laser", "meadow", 4, DuskAngle, HighlightShot.Item, ItemType.Laser),
-            new("lightning", "water", 8, NightAngle, HighlightShot.Item, ItemType.Lightning),
-            new("paint", "paper", 7, DayAngle, HighlightShot.Item, ItemType.Paint),
-            new("shield", "sky", 9, NightAngle, HighlightShot.Item, ItemType.Shield,
-                formation: FormationShapes.Horizontal),
-            new("snipe", "water", 8, DuskAngle, HighlightShot.Item, ItemType.Snipe),
-            new("heart", "meadow", 4, NightAngle, HighlightShot.Gift, gift: BalloonType.Heart),
-            new("golden", "paper", 7, NightAngle, HighlightShot.Gift, gift: BalloonType.Golden,
-                formation: FormationShapes.ItemCover),
-            new("disco", "water", 8, DawnAngle, HighlightShot.Gift, gift: BalloonType.Disco,
-                formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
-            new("nuke", "sky", 9, DuskAngle, HighlightShot.Gift, gift: BalloonType.Nuke,
-                formation: FormationShapes.Snake),
-            new("bubbles", "water", 8, DayAngle, HighlightShot.Cluster),
-            new("score", "sky", 9, DayAngle, HighlightShot.Score)
+            "chain", "bomb", "laser", "lightning", "paint", "shield", "snipe", "heart", "golden", "disco", "nuke",
+            "bubbles"
         };
+
+        // The gifts the bot aims for: each pays when popped. A nuke is lit by any hit and goes off by itself.
+        private static readonly BalloonType[] AimedGifts = { BalloonType.Heart, BalloonType.Golden, BalloonType.Disco };
+
+        private static readonly List<Clip> Clips = new();
+
+        // What the clips kept so far show.
+        private static readonly HashSet<string> Shown = new();
+
+        // What the clip being filmed has shown so far.
+        private static readonly HashSet<string> Seen = new();
 
         // The sound of the clip being filmed, a frame's worth each, kept only if its shot comes off.
         private static readonly List<byte[]> ClipSound = new();
@@ -239,17 +231,20 @@ namespace BalloonParty.Editor
         private static int _pendingGlory;
         private static int _takeAt;
         private static double _holdStepAt;
-        private static FileStream _sound;
         private static int _channels;
         private static int _filmFrame;
         private static bool _hearing;
         private static bool _wasMuted;
-        private static int _clipFrom;
-        private static bool _happened;
-        private static ISlotActor _target;
+        private static string _clipDir;
+        private static int _clipFrames;
         private static string _filmOutcome;
         private static string _only;
-        private static string _why;
+        private static int _shots;
+        private static int _bestForeseen;
+        private static int _runs;
+        private static Clip _scoreClip;
+        private static bool _nukeLit;
+        private static bool _nukeBlown;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -264,8 +259,9 @@ namespace BalloonParty.Editor
         /// <summary>
         ///     Starts the README's film into <paramref name="outDir" />, as <see cref="Run" /> starts the shots: its
         ///     frames as <c>film_NNNNN.png</c>, one a physics step, and its sound as raw 32-bit floats in
-        ///     <see cref="SoundFile" />, with the rate and the channels in <see cref="SoundFormatFile" />. With
-        ///     <paramref name="only" />, a comma list of highlights' names, only those.
+        ///     <see cref="SoundFile" />, with the rate and the channels in <see cref="SoundFormatFile" />, and what
+        ///     each clip shows in <see cref="MomentsFile" />. With <paramref name="only" />, a comma list of
+        ///     <see cref="Wanted" />'s names, the bot hunts only those.
         /// </summary>
         internal static string RunFilm(string outDir, string only)
         {
@@ -343,7 +339,7 @@ namespace BalloonParty.Editor
         {
             OpenSound();
             _filmOutcome = null;
-            _ = FilmHighlights();
+            _ = FilmPlay();
         }
 
         private static void EndFilm()
@@ -637,19 +633,39 @@ namespace BalloonParty.Editor
             return false;
         }
 
-        // Every highlight in turn. What went wrong, if anything, is left in _filmOutcome for the step list.
-        private static async Awaitable FilmHighlights()
+        // The bot plays the run until the reel has all it wants or the time is up, and the reel is put together
+        // from the clips kept. What went wrong, if anything, is left in _filmOutcome for the step list.
+        private static async Awaitable FilmPlay()
         {
             try
             {
-                foreach (var highlight in Highlights)
+                using var hits = Resolve<ISubscriber<ActorHitMessage>>().Subscribe(OnHit);
+                using var lances = Resolve<ISubscriber<MushroomLanceMessage>>().Subscribe(_ => Seen.Add("chain"));
+                using var bursts = Resolve<ISubscriber<RipeBubbleBurstMessage>>().Subscribe(OnBurst);
+                using var lit = Resolve<ISubscriber<NukeArmedMessage>>().Subscribe(_ => _nukeLit = true);
+                using var blown = Resolve<ISubscriber<NukeDetonatedMessage>>().Subscribe(OnBlast);
+                StartRun();
+                var until = EditorApplication.timeSinceStartup + HuntSeconds;
+                while (EditorApplication.timeSinceStartup < until && Lacking().Count > 0)
                 {
-                    if (_only.Length == 0 || Array.IndexOf(_only.Split(','), highlight.Name) >= 0)
+                    await Awaitable.NextFrameAsync();
+                    _playFrame++;
+                    _nukeLit &= Lacking().Contains("nuke");
+                    if (_nukeLit)
                     {
-                        await FilmHighlight(highlight);
+                        // Lit by a shot that wasn't filmed: its count and its blast are still to come.
+                        BeginClip();
+                        await FilmNuke();
+                        EndClip();
+                        Judge(false);
+                    }
+                    else if (ReadyToShoot())
+                    {
+                        await PlayShot();
                     }
                 }
 
+                Assemble();
                 _filmOutcome = "";
             }
             catch (Exception e)
@@ -658,168 +674,264 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Deals the highlight's board, dresses it and films its shot. A shot that misses on the real board, which
-        // moves on while the solver's picture of it doesn't, is thrown away and the board dealt again.
-        private static async Awaitable FilmHighlight(Highlight highlight)
+        // A run from the first level on the reel's seed, the day running from morning as in play.
+        private static void StartRun()
         {
-            for (var attempt = 0; attempt < HighlightAttempts; attempt++)
+            foreach (var dir in Directory.GetDirectories(_outDir, "clip_*"))
             {
-                CheatState.FormationShapes = highlight.Formation;
-                Expect(SceneStage.Deal(highlight.Scenario, highlight.FromLevel, PlaySeed + attempt));
-                SetAngle(highlight.Angle);
-                await Seconds(BoardSettleSeconds);
-                if (!await Dress(highlight))
-                {
-                    Missed(highlight, attempt, _why);
-                    continue;
-                }
-
-                var angle = Aim(highlight);
-                if (float.IsNaN(angle))
-                {
-                    Missed(highlight, attempt, "no angle does it");
-                    continue;
-                }
-
-                if (await FilmShot(highlight, angle))
-                {
-                    KeepClip(highlight, attempt);
-                    return;
-                }
-
-                DropClip();
-                Missed(highlight, attempt, FormattableString.Invariant($"the shot at {angle:0.#} degrees didn't do it"));
+                Directory.Delete(dir, true);
             }
 
-            Moments.AppendLine(FormattableString.Invariant(
-                $"{highlight.Name}: no shot came off in {HighlightAttempts} deals"));
+            Clips.Clear();
+            Shown.Clear();
+            _scoreClip = null;
+            _shots = 0;
+            _bestForeseen = 0;
+            _runs = 0;
+            _nukeLit = false;
+            Unfreeze();
+            CheatState.BlockLevelUp = false;
+            CheatState.TimeOfDaySpeedScale = 1f;
+            CheatState.StartLevel = 1;
+            CheatState.PinnedRunSeed = PlaySeed;
+            CheatState.ForcedRunSeed = PlaySeed;
+            Resolve<RunController>().RestartRun();
+            SetAngle(MorningAngle);
+            UnityEngine.Random.InitState(PlaySeed);
+            Time.captureDeltaTime = Time.fixedDeltaTime;
+            _playFrame = 0;
+            _nextShotFrame = DealFrames;
         }
 
-        private static void Missed(Highlight highlight, int attempt, string why)
+        // Whether the bot fires now: in play, the cannon ready, and no sooner than a player would fire again. A
+        // lost run is restarted from the first level on the next seed, as a player would press Restart.
+        private static bool ReadyToShoot()
         {
-            Moments.AppendLine(FormattableString.Invariant($"{highlight.Name}, deal {attempt + 1}: {why}"));
-        }
-
-        // Puts on the board what the highlight is about: its gift, its item on a balloon the cannon can reach, a
-        // ripe bubble cluster, and its formation's unbreakables. False when the board has no place for them.
-        private static async Awaitable<bool> Dress(Highlight highlight)
-        {
-            _target = null;
-            if (highlight.Shot == HighlightShot.Gift)
+            if (Navigation.Current.Value == NavigationState.GameOver)
             {
-                PlaceGift(highlight.Gift);
-                await Seconds(GiftSettleSeconds);
-                _target = Find(actor => actor is IBalloonModel balloon && balloon.TypeName == highlight.Gift);
-            }
-
-            if (highlight.Formation != FormationShapes.None)
-            {
-                PlaceUnbreakables();
-                if (!await WaitUntil(InFormation, FormationSeconds))
+                CheatState.PinnedRunSeed = PlaySeed + _runs + 1;
+                if (AutoplayTap.ButtonThatCalls<GameOverScreen>(nameof(GameOverScreen.OnRestartPressed)))
                 {
-                    _why = "no formation formed";
-                    return false;
-                }
-            }
-
-            switch (highlight.Shot)
-            {
-                case HighlightShot.Item:
-                    return await HostItem(highlight.Item);
-                case HighlightShot.Cluster:
-                    return await HostCluster();
-                default:
-                    _why = "the gift isn't on the board";
-                    return highlight.Shot != HighlightShot.Gift || _target != null;
-            }
-        }
-
-        // The item on the plain balloon nearest the middle that some angle pops, nearest first.
-        private static async Awaitable<bool> HostItem(ItemType item)
-        {
-            var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < HostCandidates; i++)
-            {
-                var holder = (IHasWriteableItemSlot)candidates[i].Actor;
-                holder.Item.Value = item;
-                await Seconds(ItemAppearSeconds);
-                if (!float.IsNaN(AimAt(candidates[i].Actor)))
-                {
-                    _target = candidates[i].Actor;
-                    return true;
+                    _runs++;
+                    _nextShotFrame = _playFrame + DealFrames;
                 }
 
-                holder.Item.Value = ItemType.None;
-            }
-
-            _why = FormattableString.Invariant($"no angle pops any of {Math.Min(candidates.Count, HostCandidates)} hosts");
-            return false;
-        }
-
-        // A ripe bubble cluster some angle pops: the board's own cluster if it has one, else one put in the place
-        // of the plain balloon nearest the middle that some angle pops.
-        private static async Awaitable<bool> HostCluster()
-        {
-            _target = Find(actor => actor is BubbleClusterModel);
-            if (_target == null || float.IsNaN(AimAt(_target)))
-            {
-                var candidates = PlainBalloonsByMiddle();
-                _target = null;
-                for (var i = 0; i < candidates.Count && i < HostCandidates && _target == null; i++)
-                {
-                    if (float.IsNaN(AimAt(candidates[i].Actor)))
-                    {
-                        continue;
-                    }
-
-                    var slot = candidates[i].Slot;
-                    Expect(SceneStage.Place(nameof(BalloonType.BubbleCluster), slot.x, slot.y, nameof(ItemType.None), true));
-                    await Seconds(ItemAppearSeconds);
-                    _target = Resolve<SlotGrid>().At(slot) as BubbleClusterModel;
-                }
-            }
-
-            if (_target is not BubbleClusterModel cluster)
-            {
-                _why = "no place for a bubble cluster that a shot can reach";
                 return false;
             }
 
-            cluster.SetBubbles(Resolve<IBalloonsConfiguration>().BubbleMergeMax);
-            await Seconds(ItemAppearSeconds);
-            return true;
+            var thrower = Thrower();
+            return Navigation.Current.Value == NavigationState.Game &&
+                Resolve<ILevelProgress>().Phase.Value == LevelUpPhase.Playing && _playFrame >= _nextShotFrame &&
+                thrower != null && thrower.IsReadyToFire();
         }
 
-        // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
-        private static void PlaceUnbreakables()
+        // One shot of the bot's, filmed when the solver foresees it showing what the reel lacks or beating the
+        // run's best score so far.
+        private static async Awaitable PlayShot()
         {
-            var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < FormationMembers; i++)
+            _nextShotFrame = _playFrame + ShotGapFrames;
+            var angle = PickAngle();
+            if (float.IsNaN(angle))
             {
-                Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), candidates[i].Slot.x, candidates[i].Slot.y,
-                    nameof(ItemType.None), true));
+                return;
+            }
+
+            var foreseen = SceneStage.Foresee(angle, out var score);
+            foreseen.IntersectWith(Lacking());
+            _shots++;
+            var record = _shots > RecordAfterShots && score > _bestForeseen;
+            _bestForeseen = Math.Max(_bestForeseen, score);
+            if (foreseen.Count == 0 && !record)
+            {
+                Expect(SceneStage.Fire(angle));
+                return;
+            }
+
+            BeginClip();
+            await FilmShotAt(angle);
+            if (_nukeLit && Lacking().Contains("nuke"))
+            {
+                await FilmNuke();
+            }
+
+            // A shield or a snipe arms the next ball, so its clip goes on to that ball's shot.
+            if (Seen.Contains("shield") || Seen.Contains("snipe"))
+            {
+                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+                if (Solver().TryFindBestAngle(out var armed))
+                {
+                    await FilmShotAt(armed);
+                }
+            }
+
+            EndClip();
+            Judge(record);
+            _nextShotFrame = _playFrame + ShotGapFrames;
+        }
+
+        // Where the bot aims: at what the reel lacks if the board has it and some angle gets it, as a player goes
+        // for a gift or an item, else its best shot.
+        private static float PickAngle()
+        {
+            var lacking = Lacking();
+            var angle = AimForGift(lacking);
+            if (float.IsNaN(angle))
+            {
+                angle = AimForHost(lacking);
+            }
+
+            if (float.IsNaN(angle) && lacking.Contains("chain"))
+            {
+                angle = AngleOf(SceneStage.Chain());
+            }
+
+            return float.IsNaN(angle) && Solver().TryFindBestAngle(out var best) ? best : angle;
+        }
+
+        // The best shot that pops a gift the reel lacks, if the board has one; NaN if not.
+        private static float AimForGift(HashSet<string> lacking)
+        {
+            foreach (var gift in AimedGifts)
+            {
+                var name = gift.ToString().ToLowerInvariant();
+                if (lacking.Contains(name) && Find(actor => actor is IBalloonModel balloon && balloon.TypeName == gift) != null)
+                {
+                    var angle = AngleOf(SceneStage.BestShot(name));
+                    if (!float.IsNaN(angle))
+                    {
+                        return angle;
+                    }
+                }
+            }
+
+            return float.NaN;
+        }
+
+        // The best shot that pops one of the first few balloons whose item (or ripe cluster) the reel lacks.
+        private static float AimForHost(HashSet<string> lacking)
+        {
+            var hosts = Hosts(lacking);
+            for (var i = 0; i < hosts.Count && i < ItemHostsWeighed; i++)
+            {
+                var angle = AimAt(hosts[i]);
+                if (!float.IsNaN(angle))
+                {
+                    return angle;
+                }
+            }
+
+            return float.NaN;
+        }
+
+        // The board's balloons that carry an item the reel lacks, or are a ripe cluster when it lacks one.
+        private static List<ISlotActor> Hosts(HashSet<string> lacking)
+        {
+            var hosts = new List<ISlotActor>();
+            var grid = Resolve<SlotGrid>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var actor = grid.At(new Vector2Int(col, row));
+                    var item = actor is IHasItemSlot holder ? holder.Item.Value : ItemType.None;
+                    var ripe = actor is BubbleClusterModel cluster && cluster.Ripe.Value;
+                    if (item != ItemType.None && lacking.Contains(Lower(item)) || ripe && lacking.Contains("bubbles"))
+                    {
+                        hosts.Add(actor);
+                    }
+                }
+            }
+
+            return hosts;
+        }
+
+        // What the reel still lacks: of Wanted (or of the names asked for), what no kept clip shows yet.
+        private static HashSet<string> Lacking()
+        {
+            var lacking = new HashSet<string>();
+            var only = _only.Length == 0 ? Wanted : _only.Split(',');
+            foreach (var kind in Wanted)
+            {
+                if (!Shown.Contains(kind) && Array.IndexOf(only, kind) >= 0)
+                {
+                    lacking.Add(kind);
+                }
+            }
+
+            return lacking;
+        }
+
+        // A popped balloon shows its item, or itself when it is a gift.
+        private static void OnHit(ActorHitMessage hit)
+        {
+            if (hit.Outcome != HitOutcome.Pop)
+            {
+                return;
+            }
+
+            if (hit.Actor is IHasItemSlot holder && holder.Item.Value != ItemType.None)
+            {
+                Seen.Add(Lower(holder.Item.Value));
+            }
+
+            if (hit.Actor is IBalloonModel balloon && Array.IndexOf(AimedGifts, balloon.TypeName) >= 0)
+            {
+                Seen.Add(balloon.TypeName.ToString().ToLowerInvariant());
             }
         }
 
-        private static bool InFormation()
+        private static void OnBurst(RipeBubbleBurstMessage burst)
         {
-            return Find(actor => actor is IFormationMember { InFormation: { Value: true } }) != null;
+            if (burst.Kind == RipeBurstKind.Ripple)
+            {
+                Seen.Add("bubbles");
+            }
         }
 
-        // Where the shot goes, from the board as it stands now; NaN when no angle does what the highlight is for.
-        private static float Aim(Highlight highlight)
+        private static void OnBlast(NukeDetonatedMessage blast)
         {
-            switch (highlight.Shot)
+            _nukeBlown = true;
+            Seen.Add("nuke");
+        }
+
+        // The clip just filmed is kept if it showed something the reel lacked, or if it is the run's best score
+        // yet, which takes that over from the clip that had it.
+        private static void Judge(bool record)
+        {
+            var shows = new HashSet<string>(Seen);
+            shows.IntersectWith(Lacking());
+            if (shows.Count == 0 && !record)
             {
-                case HighlightShot.Chain:
-                    return AngleOf(SceneStage.Chain());
-                case HighlightShot.Gift:
-                    return AngleOf(SceneStage.BestShot(highlight.Gift.ToString(), highlight.Gift != BalloonType.Heart));
-                case HighlightShot.Score:
-                    return Solver().TryFindBestAngle(out var best) ? best : float.NaN;
-                default:
-                    return AimAt(_target);
+                DropClip();
+                return;
             }
+
+            if (record)
+            {
+                if (_scoreClip != null)
+                {
+                    _scoreClip.Shows.Remove("score");
+                    if (_scoreClip.Shows.Count == 0)
+                    {
+                        Directory.Delete(_scoreClip.Dir, true);
+                        Clips.Remove(_scoreClip);
+                    }
+                }
+
+                shows.Add("score");
+            }
+
+            var clip = KeepClip(shows);
+            _scoreClip = record ? clip : _scoreClip;
+            Shown.UnionWith(shows);
+        }
+
+        // The lit nuke's count and its blast, and the board a moment after.
+        private static async Awaitable FilmNuke()
+        {
+            _nukeLit = false;
+            await FilmUntil(() => _nukeBlown, NukeFrames);
+            await FilmFrames(BlastFrames);
         }
 
         // The solver's best shot that pops this balloon, wherever it stands now; NaN if none does or it is gone.
@@ -831,52 +943,8 @@ namespace BalloonParty.Editor
                 : AngleOf(SceneStage.BestShot(FormattableString.Invariant($"{slot.Value.x},{slot.Value.y}")));
         }
 
-        // The clip: the aim line held, the shot, and the board until it settles; for an item that arms the ball,
-        // the armed ball's own best shot after it. True when the shot did what the highlight is for.
-        private static async Awaitable<bool> FilmShot(Highlight highlight, float angle)
-        {
-            _happened = highlight.Shot == HighlightShot.Score;
-            var nuke = highlight.Shot == HighlightShot.Gift && highlight.Gift == BalloonType.Nuke;
-            if (nuke)
-            {
-                _target = null;
-            }
-            using var hits = Resolve<ISubscriber<ActorHitMessage>>().Subscribe(OnHit);
-
-            // A nuke leaves the board by its own blast, not by a hit that pops it.
-            using var blasts = Resolve<ISubscriber<NukeDetonatedMessage>>().Subscribe(_ => _happened = nuke);
-            BeginClip();
-            await FilmShotAt(angle, highlight.Shot == HighlightShot.Chain);
-            if (nuke)
-            {
-                await FilmUntil(() => _happened, NukeFrames);
-                await FilmFrames(BlastFrames);
-            }
-
-            if (_happened && highlight.ArmsTheBall)
-            {
-                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
-                if (Solver().TryFindBestAngle(out var armed))
-                {
-                    await FilmShotAt(armed, false);
-                }
-            }
-
-            EndClip();
-            return _happened;
-        }
-
-        private static void OnHit(ActorHitMessage hit)
-        {
-            if (_target != null && hit.Outcome == HitOutcome.Pop && ReferenceEquals(hit.Actor, _target))
-            {
-                _happened = true;
-            }
-        }
-
         // One shot: the aim line held, the ball fired, and the board until the last ball has landed and settled.
-        // For a mushroom chain, the shot came off if the ball turned into a lance on the way.
-        private static async Awaitable FilmShotAt(float angle, bool chain)
+        private static async Awaitable FilmShotAt(float angle)
         {
             Expect(SceneStage.Aim(angle));
             await FilmFrames(AimFrames);
@@ -884,13 +952,7 @@ namespace BalloonParty.Editor
             var quiet = 0;
             for (var frame = 0; frame < FlightFrames && quiet < SettleFrames; frame++)
             {
-                var registry = Resolve<IProjectileRegistry>();
-                quiet = registry.InFlightCount == 0 ? quiet + 1 : 0;
-                if (chain && registry.InFlightCount > 0 && registry.InFlightAt(0).IsPiercing.Value)
-                {
-                    _happened = true;
-                }
-
+                quiet = Resolve<IProjectileRegistry>().InFlightCount == 0 ? quiet + 1 : 0;
                 FilmFrame();
                 await Awaitable.NextFrameAsync();
             }
@@ -914,13 +976,16 @@ namespace BalloonParty.Editor
             }
         }
 
-        // From here each frame lasts one physics step whatever the real frame took, and its sound is taken from
-        // the game's mix rather than played.
+        // From here the sound each frame makes is taken from the game's mix rather than played, and the frames
+        // go to a folder of the clip's own until it is judged.
         private static void BeginClip()
         {
-            _clipFrom = _filmFrame;
+            _clipDir = Path.Combine(_outDir, FormattableString.Invariant($"clip_{Clips.Count + 1:000}_{_shots:0000}"));
+            Directory.CreateDirectory(_clipDir);
+            _clipFrames = 0;
             ClipSound.Clear();
-            Time.captureDeltaTime = Time.fixedDeltaTime;
+            Seen.Clear();
+            _nukeBlown = false;
 
             // The Game view's Mute Audio silences the taken mix as well; while it is taken, nothing reaches the
             // speakers anyway.
@@ -933,15 +998,14 @@ namespace BalloonParty.Editor
         private static void EndClip()
         {
             StopHearing();
-            Time.captureDeltaTime = 0f;
         }
 
         // One frame of the clip: the screen as this frame draws it, and the sound this frame made.
         private static void FilmFrame()
         {
-            ScreenCapture.CaptureScreenshot(Path.Combine(_outDir,
-                FormattableString.Invariant($"film_{_filmFrame:00000}.png")));
-            _filmFrame++;
+            ScreenCapture.CaptureScreenshot(Path.Combine(_clipDir,
+                FormattableString.Invariant($"f_{_clipFrames:00000}.png")));
+            _clipFrames++;
             var samples = new NativeArray<float>(AudioRenderer.GetSampleCountForCaptureFrame() * _channels,
                 Allocator.Temp);
             AudioRenderer.Render(samples);
@@ -949,27 +1013,57 @@ namespace BalloonParty.Editor
             samples.Dispose();
         }
 
-        private static void KeepClip(Highlight highlight, int attempt)
+        private static Clip KeepClip(HashSet<string> shows)
         {
-            foreach (var chunk in ClipSound)
+            using (var sound = File.Create(Path.Combine(_clipDir, SoundFile)))
             {
-                _sound.Write(chunk, 0, chunk.Length);
+                foreach (var chunk in ClipSound)
+                {
+                    sound.Write(chunk, 0, chunk.Length);
+                }
             }
 
-            Moments.AppendLine(FormattableString.Invariant(
-                $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}"));
+            var note = FormattableString.Invariant(
+                $"level {Resolve<ILevelProgress>().Level.Value}, run {_runs + 1}, shot {_shots}, the day at {Resolve<TimeOfDayClock>().CurrentAngleDegrees:0} degrees");
+            var clip = new Clip(_clipDir, _clipFrames, shows, note);
+            Clips.Add(clip);
+            return clip;
         }
 
         // The last frame was written at the end of the frame it was taken in, before this one began.
         private static void DropClip()
         {
-            for (var frame = _clipFrom; frame < _filmFrame; frame++)
+            Directory.Delete(_clipDir, true);
+            ClipSound.Clear();
+        }
+
+        // The kept clips in the order they were played, as one run of frames and one sound.
+        private static void Assemble()
+        {
+            using (var sound = File.Create(Path.Combine(_outDir, SoundFile)))
             {
-                File.Delete(Path.Combine(_outDir, FormattableString.Invariant($"film_{frame:00000}.png")));
+                foreach (var clip in Clips)
+                {
+                    for (var frame = 0; frame < clip.Frames; frame++)
+                    {
+                        File.Move(Path.Combine(clip.Dir, FormattableString.Invariant($"f_{frame:00000}.png")),
+                            Path.Combine(_outDir, FormattableString.Invariant($"film_{_filmFrame:00000}.png")));
+                        _filmFrame++;
+                    }
+
+                    var bytes = File.ReadAllBytes(Path.Combine(clip.Dir, SoundFile));
+                    sound.Write(bytes, 0, bytes.Length);
+                    Directory.Delete(clip.Dir, true);
+                    Moments.AppendLine(FormattableString.Invariant(
+                        $"{string.Join(", ", clip.Shows)}: {clip.Frames * Time.fixedDeltaTime:0.0} s, {clip.Note}"));
+                }
             }
 
-            _filmFrame = _clipFrom;
-            ClipSound.Clear();
+            var lacking = Lacking();
+            if (lacking.Count > 0)
+            {
+                Moments.AppendLine($"not in the reel: {string.Join(", ", lacking)}");
+            }
         }
 
         private static void OpenSound()
@@ -983,7 +1077,6 @@ namespace BalloonParty.Editor
                 AudioSpeakerMode.Mode7point1 => 8,
                 _ => 2
             };
-            _sound = File.Create(Path.Combine(_outDir, SoundFile));
             _filmFrame = 0;
             File.WriteAllText(Path.Combine(_outDir, SoundFormatFile),
                 FormattableString.Invariant($"{AudioSettings.outputSampleRate} {_channels}"));
@@ -999,32 +1092,6 @@ namespace BalloonParty.Editor
             _hearing = false;
             AudioRenderer.Stop();
             EditorUtility.audioMasterMute = _wasMuted;
-        }
-
-        // Real seconds while the game runs at its own pace between clips.
-        private static async Awaitable Seconds(float seconds)
-        {
-            var until = EditorApplication.timeSinceStartup + seconds;
-            while (EditorApplication.timeSinceStartup < until)
-            {
-                await Awaitable.NextFrameAsync();
-            }
-        }
-
-        private static async Awaitable<bool> WaitUntil(Func<bool> done, float seconds)
-        {
-            var until = EditorApplication.timeSinceStartup + seconds;
-            while (!done())
-            {
-                if (EditorApplication.timeSinceStartup >= until)
-                {
-                    return false;
-                }
-
-                await Awaitable.NextFrameAsync();
-            }
-
-            return true;
         }
 
         private static ISlotActor Find(Func<ISlotActor, bool> match)
@@ -1297,9 +1364,6 @@ namespace BalloonParty.Editor
             _throwerScope = null;
             Time.captureDeltaTime = 0f;
             StopHearing();
-            _sound?.Dispose();
-            _sound = null;
-            CheatState.FormationShapes = FormationShapes.None;
 
             // Edit-mode tests run in this same domain and read the cheats as they are left.
             CheatState.PinnedRunSeed = 0;
@@ -1376,50 +1440,20 @@ namespace BalloonParty.Editor
             }
         }
 
-        private enum HighlightShot
+        // One kept clip: its frames and its sound in a folder of their own until the reel is put together.
+        private sealed class Clip
         {
-            // A shot that pops the balloon carrying the highlight's item.
-            Item,
+            internal readonly string Dir;
+            internal readonly int Frames;
+            internal readonly HashSet<string> Shows;
+            internal readonly string Note;
 
-            // A shot that pops the highlight's gift balloon: a lance for the plated ones and the nuke.
-            Gift,
-
-            // A shot off the meadow's mushrooms that earns the lance.
-            Chain,
-
-            // A shot that bursts a ripe bubble cluster.
-            Cluster,
-
-            // The best-scoring shot the solver finds.
-            Score
-        }
-
-        private readonly struct Highlight
-        {
-            internal readonly string Name;
-            internal readonly string Scenario;
-            internal readonly int FromLevel;
-            internal readonly float Angle;
-            internal readonly HighlightShot Shot;
-            internal readonly ItemType Item;
-            internal readonly BalloonType Gift;
-            internal readonly FormationShapes Formation;
-
-            // A shield or a snipe pays the next ball, so its clip goes on to that ball's shot.
-            internal bool ArmsTheBall => Shot == HighlightShot.Item && Item is ItemType.Shield or ItemType.Snipe;
-
-            internal Highlight(string name, string scenario, int fromLevel, float angle, HighlightShot shot,
-                ItemType item = ItemType.None, BalloonType gift = BalloonType.Simple,
-                FormationShapes formation = FormationShapes.None)
+            internal Clip(string dir, int frames, HashSet<string> shows, string note)
             {
-                Name = name;
-                Scenario = scenario;
-                FromLevel = fromLevel;
-                Angle = angle;
-                Shot = shot;
-                Item = item;
-                Gift = gift;
-                Formation = formation;
+                Dir = dir;
+                Frames = frames;
+                Shows = shows;
+                Note = note;
             }
         }
     }

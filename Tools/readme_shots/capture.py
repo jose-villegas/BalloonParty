@@ -211,7 +211,7 @@ def main():
     parser.add_argument("--raw", type=Path, help="compose the raw shots in this folder (default: Logs/readme_shots)")
     parser.add_argument("--film", action="store_true", help="film the README's video instead of the pictures")
     parser.add_argument("--encode", action="store_true", help="with --film, only encode the last film")
-    parser.add_argument("--only", help="with --film, only these highlights (a comma list of names)")
+    parser.add_argument("--only", help="with --film, hunt only these highlights (a comma list of names)")
     args = parser.parse_args()
     if args.film:
         if not args.encode:

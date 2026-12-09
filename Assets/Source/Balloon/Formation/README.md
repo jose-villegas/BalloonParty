@@ -116,8 +116,6 @@ A level says which shapes its unbreakables may form: `IActiveLevelParameters.Cur
 and on the water (`Plans/PLAN-MeadowMushrooms.md`). So no ring and no spinner forms on the meadow. `FormationShapes.All` holds both.
 The service reads it at the start of each shape plan, and a
 shape that is not allowed weighs 0 (`WeightOf`): it is never picked, and never kept as the last resort.
-Where the cheats compile in, `CheatState.FormationShapes`, when set, stands in for the level's set: the
-README film (`Editor/ReadmeShotCapture`) pins each formation shot's shape with it.
 
 What follows on a snake-only level, with no other change to the rules:
 

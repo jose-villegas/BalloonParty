@@ -2,8 +2,8 @@
 
 Retakes the pictures on the front page (`README.md`): each scenario and the bonus level in play, at morning
 and at night; each item at the moment its effect is fullest; and each gift balloon at night, as a looping GIF.
-It films the front page's video too (`video.mp4`): a reel of highlights, one shot of each, with the game's
-sound.
+It films the front page's video too (`video.mp4`): a reel of highlights cut from the bot's play, with the
+game's sound.
 Every picture is a file of its own with no label in it: the README lays them out in Markdown tables, so each
 opens at its full size. Nothing is chosen by hand on a run; the script plays the same steps every time, so
 after a visual change you rerun it and commit the new pictures.
@@ -58,44 +58,40 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` films a reel of highlights, one shot each, listed in the driver's `Highlights` table: what the shot
-is about, the map it is dealt in, and its time of day. Every map comes up at more than one time of day, and
-each map's own dynamics and each kind of formation are in the shots that have them.
+`--film` films a reel of highlights cut from the bot's own play. The bot plays a run from the first level on
+a fixed seed, with the dice and the day running as in any run, through whatever maps and formations the run
+deals. A lost run is restarted from the first level on the next seed. The reel wants one clip of each of
+these (the driver's `Wanted`), and the run's best-scoring shot:
 
-| Shot | Map | Time | What the board is dressed with |
-|---|---|---|---|
-| A mushroom chain that earns the lance | Meadow | Day | The level's mushrooms |
-| Bomb | Sky | Dawn | The level's tied toughs |
-| Laser | Meadow | Dusk | |
-| Lightning | Water | Night | The level's bubbles |
-| Paint | Bonus level | Day | |
-| Shield, then the shielded ball | Sky | Night | A line of unbreakables |
-| Snipe, then the lance | Water | Dusk | |
-| Heart | Meadow | Night | |
-| Golden, by a lance | Bonus level | Night | Unbreakables covering it |
-| Disco ball, by a lance | Water | Dawn | A diagonal of unbreakables |
-| Nuke: the lance that lights it, its count and its blast | Sky | Dusk | An unbreakable snake |
-| A ripe bubble cluster burst whole | Water | Day | |
-| The best-scoring shot the solver finds | Sky | Day | |
+| Highlight | What shows it |
+|---|---|
+| `chain` | A ball that earns the lance off the meadow's mushrooms |
+| `bomb`, `laser`, `lightning`, `paint`, `shield`, `snipe` | A popped balloon carrying that item; a shield's or a snipe's clip goes on to the armed ball's shot |
+| `heart`, `golden`, `disco` | That gift popped |
+| `nuke` | A nuke lit and its blast |
+| `bubbles` | A ripe bubble cluster burst whole |
+| `score` | The shot that scores the most of the run's, past its first 15 |
 
-For each one the driver deals a fresh board on a fixed seed with the clock held at the shot's time of day,
-puts the gift on the balloon nearest the middle, or the item on the nearest plain balloon some angle pops
-(`SceneStage.BestShot` aimed at its slot), or fills a bubble cluster to ripe (one is put in a plain
-balloon's place if the board has none a shot can reach). For a formation it puts four
-unbreakables on the board and lets them gather, the shape pinned through `CheatState.FormationShapes`. It then
-asks the solver where to aim, holds the aim line for 0.6 s, fires, and films until the last ball has landed
-and the board has settled for 1.2 s (a nuke's clip runs on through its count and blast; a shield's or a
-snipe's on to the armed ball's own best shot). Every frame lasts a physics step (50 a second), so the video
-plays at the game's own pace. The real board keeps moving while the solver's picture of it doesn't, so a
-shot can miss: one that doesn't pop what it is about (or, for the chain, doesn't turn into a lance) is thrown
-away and the board dealt again on the next seed, up to five times. The clips follow one another with plain
-cuts; `moments.txt` lists each one's length and the deal it came from.
+Where the board has something the reel still lacks (a gift, a balloon with an item, the mushrooms, a ripe
+cluster), the bot goes for it if some angle gets it (`SceneStage.BestShot`, `SceneStage.Chain`), as a player
+would; otherwise it takes its best shot. Before each shot the solver foresees what it sets off
+(`SceneStage.Foresee`). A shot that would show something the reel lacks, or score more than any shot before
+it, is filmed: the aim line held for 0.6 s, the shot, and the board until the last ball has landed and it has
+settled for 1.2 s. A nuke lit by any shot, filmed or not, is filmed on through its count to its blast. What
+the clip really showed is read from the game's own messages (a pop, a lance, a ripe burst, a blast), and a clip
+that showed nothing the reel lacked is thrown away; a later best score takes that place over. Every frame lasts
+a physics step (50 a second), so the clips play at the game's own pace. The bot stops once the reel has all
+it wants, or after 110 minutes with what it has. The clips follow one another in the order they were played,
+with plain cuts; `moments.txt` lists what each shows, its length, and where in the play it came from (level,
+run, shot and the time of day), and what the reel still lacks, if anything. `--only NAMES` (a comma list)
+hunts just those highlights.
 
 The sound is the game's own mix, taken frame by frame with Unity's `AudioRenderer` rather than played, so it
 keeps time with the pictures however long each takes to write; the speakers are silent while a clip is
 filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a clip is filmed and
 set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
-(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
+(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each; a clip being judged is in a
+`clip_*` folder there.
 
 ## Output
 

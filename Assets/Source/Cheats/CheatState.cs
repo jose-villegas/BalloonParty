@@ -1,6 +1,5 @@
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
 
-using BalloonParty.Balloon.Formation;
 using UnityEngine;
 
 namespace BalloonParty.Cheats
@@ -90,11 +89,6 @@ namespace BalloonParty.Cheats
         /// put on it. The level's obstacles still come. Set by the scene stage (<c>Editor/Staging</c>) for its
         /// still scenes.</summary>
         public static bool EmptyBoard;
-
-        /// <summary>When not <see cref="FormationShapes.None" />, the unbreakables form only these shapes, whatever
-        /// the level allows, so a filmed shot shows the formation it is about. Set by the README film
-        /// (<c>Editor/ReadmeShotCapture</c>); read by <c>UnbreakableFormationService</c>.</summary>
-        public static FormationShapes FormationShapes;
 
         /// <summary>Speed multiplier for the Realtime time-of-day clock (see <c>TimeOfDayClock</c>):
         /// 1 = the authored <c>SecondsPerCycle</c>, 0 = frozen, higher = faster. Set by
