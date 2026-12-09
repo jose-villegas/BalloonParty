@@ -29,7 +29,9 @@ applies, and loads inside it neither roll nor build pity.
 
 One Snipe needs no roll at all: once the run's first golden balloon has turned away
 `FirstGoldenSnipeAfterDeflects` (3) hits, the next ball loaded is a lance (`Item/Snipe/GoldenSnipeGift`, see
-`Game/Upgrades/README.md`'s Sharpshooter).
+`Game/Upgrades/README.md`'s Sharpshooter). Nor does the first bonus level's hard pity: once
+`FirstBonusSnipeAtCompletion` (0.8) of the run's first bonus level is done, if the player hasn't popped a golden
+balloon or disco ball on it and one still stands, the next ball loaded is a lance (`Item/Snipe/BonusSnipeGift`).
 
 ## Other help that follows the need
 

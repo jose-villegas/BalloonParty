@@ -18,7 +18,8 @@ ball's pop paints the board rainbow (see The disco ball's wave).
 | File | What it does |
 |---|---|
 | `IRewardBalloonRequests` | What `BalloonSpawner` asks. `TryTakeDue` once per clock line: whether this line brings one, and which. `Placed` once it is on the board: returns the callback to call when it leaves |
-| `RewardBalloonService` | The rules behind the answer. Registered as `IRewardBalloonRequests` and `IRunResettable` |
+| `RewardBalloonService` | The rules behind the answer. Registered as `IRewardBalloonRequests`, `IPlatedRewardsOnBoard` and `IRunResettable` |
+| `IPlatedRewardsOnBoard` | Whether a golden balloon or disco ball stands on the board (`AnyOnBoard`, from each `PlatedRewardSchedule`'s `OnBoard`). `Item/Snipe/BonusSnipeGift` reads it |
 | `NukeSchedule` | When the nuke is due, and whether one is on the board: its gates (`FromLevel`, `PerLevel`, `CooldownLines`), the sure level (`SureLevel`) and the roll against `INukeOdds.Chance`. The service asks it first on a line |
 | `INukeOdds`, `NukeOdds` | The nuke's chance on a line: a tiny base raised by the trouble the player is in (board fill, spawn-clock pressure, low hearts, hearts lost in succession, read from `WaveDamageMessage` and fading each line). Registered as an entry point and `IRunResettable` |
 | `NukeFuse` | The armed nuke's fuse: a second while the counter's heart flashes (`HeartSeconds`), then the three-second countdown. Publishes `NukeArmedMessage` at the arming hit and a `NukeCountdownMessage` each second of the count, pulls the nearby balloons in, then calls `INukeDetonator.Detonate`. Stops with no blast on a level change, game over or run reset. Registered as an entry point and `IRunResettable` |

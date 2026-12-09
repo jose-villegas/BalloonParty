@@ -51,6 +51,8 @@ namespace BalloonParty.Balloon.Reward
         // reset) must not clear the flag of the balloon on the board now.
         private int _placement;
 
+        internal bool OnBoard => _alive;
+
         internal PlatedRewardSchedule(Func<float> random01)
         {
             _random01 = random01;

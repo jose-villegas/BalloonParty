@@ -37,7 +37,8 @@ namespace BalloonParty.Balloon.Reward
     ///     loses the line stays due for the next. The Party Favors card (<see cref="IWeaponStats.RewardBalloonOdds" />)
     ///     raises every roll's chance, the nuke's too: that one still only rises with trouble.
     /// </summary>
-    internal sealed class RewardBalloonService : IRewardBalloonRequests, IStartable, IRunResettable, IDisposable
+    internal sealed class RewardBalloonService : IRewardBalloonRequests, IPlatedRewardsOnBoard, IStartable,
+        IRunResettable, IDisposable
     {
         private readonly IRewardBalloonSettings _settings;
         private readonly ILevelProgress _levelProgress;
@@ -68,6 +69,7 @@ namespace BalloonParty.Balloon.Reward
         private int _heartPlacement;
 
         public int ResetOrder => RunResetOrder.Counters;
+        public bool AnyOnBoard => _golden.OnBoard || _disco.OnBoard;
 
         // Party Favors' multiplier on every reward roll, read live so a card picked mid-run applies at once.
         private float Odds => 1f + Math.Max(0f, _weapon.RewardBalloonOdds);

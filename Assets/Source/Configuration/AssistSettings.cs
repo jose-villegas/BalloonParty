@@ -50,6 +50,12 @@ namespace BalloonParty.Configuration
             "whatever the Sharpshooter roll, so the player learns what pops it. Once a run. 0 = never.")]
         [SerializeField] [Min(0)] private int _firstGoldenSnipeAfterDeflects = 3;
 
+        [Tooltip("The first bonus level's hard pity: how much of the run's first bonus (purple) level is done when, " +
+            "if the player hasn't popped a golden balloon or disco ball on it and one stands on the board, the next " +
+            "pen loaded is a Snipe lance, whatever the Sharpshooter roll, so the level doesn't end with them out of " +
+            "reach. Waits for one to stand if none does. 0 = never.")]
+        [SerializeField] [Range(0f, 1f)] private float _firstBonusSnipeAtCompletion = 0.8f;
+
         [Tooltip("The heart balloon's roll on an ordinary level: each line rolled without one while in need raises " +
             "the next line's chance. Its base chance already grows with the hearts missing, so its growth is gentler.")]
         [SerializeField] private PitySettings _heartPity = new(0.5f, 0.5f);
@@ -73,6 +79,7 @@ namespace BalloonParty.Configuration
         public float CoveredBombSecondsForFull => _coveredBombSecondsForFull;
         public int CoveredBombMinCover => _coveredBombMinCover;
         public int FirstGoldenSnipeAfterDeflects => _firstGoldenSnipeAfterDeflects;
+        public float FirstBonusSnipeAtCompletion => _firstBonusSnipeAtCompletion;
         public IPitySettings HeartPity => _heartPity;
         public IPitySettings ItemPity => _itemPity;
         public float ThreatEaseAtFullNeed => Mathf.Clamp01(_threatEaseAtFullNeed);

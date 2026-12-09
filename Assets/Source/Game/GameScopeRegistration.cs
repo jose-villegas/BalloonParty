@@ -314,7 +314,8 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<UnbreakableFormationService>().AsSelf().As<IRunResettable>()
                 .As<IFormationReinforcements>().As<IToughSnakeBody>().As<ICoveredHosts>();
             builder.RegisterEntryPoint<NukeOdds>().As<INukeOdds>().As<IRunResettable>();
-            builder.RegisterEntryPoint<RewardBalloonService>().As<IRewardBalloonRequests>().As<IRunResettable>();
+            builder.RegisterEntryPoint<RewardBalloonService>().As<IRewardBalloonRequests>().As<IPlatedRewardsOnBoard>()
+                .As<IRunResettable>();
             builder.RegisterEntryPoint<RewardBalloonPayout>();
             builder.RegisterEntryPoint<DiscoWave>().As<IRunResettable>();
             builder.RegisterEntryPoint<RainbowLines>().As<IRainbowLines>().As<IRunResettable>().AsSelf();
@@ -421,6 +422,7 @@ namespace BalloonParty.Game
             builder.Register<SnipeChanceRoll>(Lifetime.Singleton).As<ISnipeChanceRoll>().As<ISnipeGuarantee>()
                 .As<IRunResettable>();
             builder.RegisterEntryPoint<GoldenSnipeGift>().As<IRunResettable>();
+            builder.RegisterEntryPoint<BonusSnipeGift>().As<IRunResettable>();
             builder.RegisterEntryPoint<SharpshooterSnipeGift>().As<IRunResettable>();
             builder.RegisterEntryPoint<SnipeDischargeBloom>();
 

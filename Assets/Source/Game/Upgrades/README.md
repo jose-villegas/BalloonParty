@@ -55,6 +55,11 @@ lance whatever the card's chance, with no cooldown in the way (`Item/Snipe/Golde
 `ISnipeGuarantee.GuaranteeNext` on `SnipeChanceRoll`). The player sees the lance pop what bounced their
 shots. It counts only that first golden balloon, comes once a run, and a retry keeps it given.
 
+The run's first bonus level has a hard pity: once `IAssistSettings.FirstBonusSnipeAtCompletion` (0.8) of the
+level is done, if the player hasn't popped a golden balloon or disco ball on it (only piercing pops either) and one
+still stands, the next ball loaded is a Snipe lance the same way (`Item/Snipe/BonusSnipeGift`), so the level
+doesn't end with them out of reach. Once that level; a retry plays it again and can give it again.
+
 Winning the card shows it too: the first time the run gets Sharpshooter (a level-up's pick or a golden
 balloon's free card, so an `UpgradeCardHeldMessage`), the next ball loaded is a Snipe lance the same way
 (`Item/Snipe/SharpshooterSnipeGift`). The card an ad lends for one retry isn't won and doesn't count. Once a

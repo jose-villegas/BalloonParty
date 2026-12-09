@@ -48,6 +48,14 @@ namespace BalloonParty.Shared
         /// </summary>
         int FirstGoldenSnipeAfterDeflects { get; }
 
+        /// <summary>
+        ///     The first bonus level's hard pity: how much of the run's first bonus (purple) level is done when, if the
+        ///     player hasn't popped a golden balloon or disco ball on it and one stands on the board, the next pen
+        ///     loaded is a Snipe lance whatever the Sharpshooter roll, so the level doesn't end with them out of reach.
+        ///     0 = never.
+        /// </summary>
+        float FirstBonusSnipeAtCompletion { get; }
+
         /// <summary>The heart balloon's roll on an ordinary level.</summary>
         IPitySettings HeartPity { get; }
 
