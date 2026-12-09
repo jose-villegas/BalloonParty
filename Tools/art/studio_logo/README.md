@@ -17,7 +17,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
 | `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a cupboard door opening in three beats as the window does |
 | `sound/source/` | The recording the sound is cut from (below) |
-| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the charcoal page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
+| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the black page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
@@ -93,7 +93,7 @@ storefront, macaw) cut out of it in black as it stands that frame. Halved four t
 chain), it glows round the glints and the sun; the sun alone, each point averaging the light on its way to the sun,
 makes shafts in the air that pass between those shapes, are broken by them, and run on past the storefront. The
 shafts are worked out in floating point, their faint ends lifted, and the light is laid on as a haze of its own
-colour (its brightest channel is how much it covers), so it shows over the pale wood and the charcoal page as well
+colour (its brightest channel is how much it covers), so it shows over the pale wood and the black page as well
 as the dark window. It stays near the logo: it is laid on through the logo's own shape as it stands that frame,
 scaled up a little and blurred (`LIGHT.mask`), so it ends in a soft border a little larger than the logo, and it fades
 out before the page's edges, so it never ends in a line, whatever the page's shape. It is slow (a fifth of a second a frame) because the logo is baked to frames rather than run live;
