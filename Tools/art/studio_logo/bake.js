@@ -13,8 +13,8 @@ const path = require("path");
 const { pathToFileURL } = require("url");
 
 const FPS = 60;
-const WIDTH = 1920;                  // the 1672×941 frame drawn 1920 wide, cropped to 1080 high for the video
-const HEIGHT = 1080;
+const WIDTH = 1080;                  // a phone held upright: the 1672×941 frame across it, in the middle of the page
+const HEIGHT = 1920;
 const PORT = 9333;
 const HERE = __dirname;
 const OUT = path.join(HERE, "baked");
@@ -95,7 +95,7 @@ async function bakeFrames() {
   try {
     const { opened, send, close } = session(await devtools());
     await opened;
-    await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: 1200, deviceScaleFactor: 1, mobile: false });
+    await send("Emulation.setDeviceMetricsOverride", { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false });
     await send("Page.enable");
     await send("Page.navigate", { url: pathToFileURL(page).href });
     await evaluate(send, `new Promise(r => document.readyState === "complete" ? r() : addEventListener("load", r))`);
@@ -105,19 +105,15 @@ async function bakeFrames() {
       new Promise(r => setTimeout(r, 500)))`);
     const end = await evaluate(send, `(() => {
       document.getElementById("replay").style.display = "none";
-      document.body.style.cssText += "display:block;margin:0;";
-      const f = document.getElementById("frame");
-      f.style.cssText += "width:${WIDTH}px;margin:0;";
+      document.getElementById("frame").style.cssText += "width:${WIDTH}px;";
+      layoutLight();
       return T.end; })()`);
-    const box = await evaluate(send, `(() => { const r = document.getElementById("frame").getBoundingClientRect();
-      return { x: r.x, y: r.y, w: r.width, h: r.height }; })()`);
-    const top = box.y + Math.floor((box.h - HEIGHT) / 2);
     const count = Math.round(end / 1000 * FPS) + 1;
     for (let i = 0; i < count; i++) {
       const ms = i * 1000 / FPS;
       await evaluate(send, `at(${ms})`);
       const shot = await send("Page.captureScreenshot",
-        { format: "png", clip: { x: box.x, y: top, width: WIDTH, height: HEIGHT, scale: 1 } });
+        { format: "png", clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT, scale: 1 } });
       fs.writeFileSync(path.join(FRAMES, `${String(i).padStart(4, "0")}.png`), Buffer.from(shot.data, "base64"));
       if (i % 30 === 0) {
         process.stdout.write(`frame ${i + 1}/${count}\r`);

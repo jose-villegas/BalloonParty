@@ -25,7 +25,7 @@ namespace BalloonParty.Editor
         private const int SortingOrder = 5000;
 
         // logo.html's page colour, which the video's edges are.
-        private static readonly Color Background = new(0.969f, 0.953f, 0.918f, 1f);
+        private static readonly Color Background = new(0.137f, 0.122f, 0.125f, 1f);
 
         [MenuItem("Tools/BalloonParty/Launch/Build Studio Intro")]
         internal static void Build()
