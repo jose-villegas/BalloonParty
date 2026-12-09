@@ -917,7 +917,7 @@ Tests `SpawnClockSettings.IntervalForLevel`: level 1 is the first interval, late
 
 ### Level generation (`LevelGeneratorTests`, `LevelGenerationSettingsTests`, `ShippedEarlyLevelsTests`, plus the updated pacing and resolver tests) — roughly 40 tests
 
-Tests the generated-level pipeline: the same level and seed give the same mix, staples and featured pieces are always in, budgets bound the optional picks, weight ramps and unlock levels behave, the catalogue validates itself, and the resolver rolls counts from a level-seeded rng. A level leaves out what its scenario doesn't allow (`IContentPiece.AllowedOn`): bushes off the sky, clouds, bushes and shot bouncers off the water, toughs off the meadow; the meadow's own additions are under *Meadow mushrooms, generation* above. `ShippedEarlyLevelsTests` pins levels 1–3 of the real asset (the 12 guaranteed Shields and Tough balloons of level 1). `LevelPacingValidatorTests` and `LevelPacingConfigurationTests` cover the debug presets only.
+Tests the generated-level pipeline: the same level and seed give the same mix, staples and featured pieces are always in, budgets bound the optional picks, weight ramps and unlock levels behave, the catalogue validates itself, and the resolver rolls counts from a level-seeded rng. A level leaves out what its scenario doesn't allow (`IContentPiece.AllowedOn`): bushes off the sky, clouds, bushes and shot bouncers off the water, toughs off the meadow; the meadow's own additions are under *Meadow mushrooms, generation* above. `ShippedEarlyLevelsTests` pins levels 1–3 of the real asset (the 12 guaranteed Shields and Tough balloons of level 1), the first ten levels' backdrops under four run seeds (sky 1–3, meadow 4–6, the first bonus level on paper at 7, water 8–10), and Tougher balloons first showing on the sky after that water. `LevelPacingValidatorTests` and `LevelPacingConfigurationTests` cover the debug presets only.
 
 ### `BalloonBalancerTests` — 3 tests
 
@@ -1298,6 +1298,20 @@ Pins the baked idle sway (`BalloonsConfiguration`'s Idle Sway block) to the Anim
 | `AsPlayed` leaves a curve with no weighted keys as drawn, and turns a weighted stretch into a key a frame joined by straight lines, the rest as drawn | 2 | The baker resamples what the Animator plays as drawn, or the reverse |
 | Every prefab the ticker sways has the clips' child as its sway pivot, level in the prefab | 1 | The ticker turns a different child than the Animator did |
 | Every prefab that keeps its Animator plays a controller the baker refuses | 1 | A variant pays for an Animator that only sways |
+
+### `BonusSnipeGiftTests` — 12 tests
+
+The hard pity on the run's first bonus level (`Item/Snipe/BonusSnipeGift`): once `FirstBonusSnipeAtCompletion` of it is done, with no golden balloon or disco ball popped on it and one still standing, the next ball loaded is a Snipe lance. Substitutes stand in for the level, its progress, the board's plated rewards and `ISnipeGuarantee`; the gift is ticked by hand.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Past the completion with one standing, the next ball is guaranteed a lance | 1 | The pity never fires |
+| None standing: it waits, and fires once one stands | 1 | A lance for a level with nothing left to pierce, or none once a reward comes |
+| A golden balloon or disco ball popped on the level gives none; a heart doesn't count | 3 | The pity fires after the player already got one, or a heart pop takes it away |
+| A pop on an earlier level doesn't count | 1 | A golden popped before the bonus level spends the pity |
+| Given once, no more that level | 1 | Every ball after the completion is a lance |
+| A later bonus level, an ordinary level, outside play, or the setting at 0 give none | 4 | The pity spreads past the first bonus level, or can't be turned off |
+| A retry gives it again, even after a pop | 1 | A run reset leaves the pity spent |
 
 ### `ShippedGiftBalloonShineTests` — 10 tests
 
