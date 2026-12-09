@@ -846,11 +846,11 @@ MonoBehaviour:
     _fetchPrompt: 
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 6e0cff43fed924b66b3e8cae39081886, type: 3}
+    - {fileID: 8300000, guid: 3dc46b9a0eea413584f22bf0fc091795, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.6, y: 0.6}
     _cooldownSeconds: 0
     _maxConcurrentVoices: 4
     _priority: 150
@@ -867,7 +867,7 @@ MonoBehaviour:
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: glitch short
+    _fetchPrompt: A deep gamelan hanging gong (kempul) struck once on G3, slowly beating, ringing about a second.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: c1304791ec9c4af6ba0bbb5adbf6672d, type: 3}

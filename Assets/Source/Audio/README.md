@@ -460,6 +460,29 @@ It is imported as the mushroom's bump is. Its entry plays it at 0.2 to 0.3 of fu
 voices, priority 150, and the climb (`CombatSoundRouter` steps it a semitone up for each unbreakable the ball
 has deflected off this flight).
 
+### A clip made here: the unbreakable's pop
+
+`Assets/Audio/Gameplay/kempul-pop.wav` (`GameSoundId.BalloonPopUnbreakable`) is a kempul, a gamelan hanging
+gong, struck once on G3: deep, slowly beating, ringing for about a second. An unbreakable balloon going is a
+rare and heavy moment, and the gong sits a fifth under the agogo's D5, so a flight that clanks off unbreakables
+and then breaks one is heard in one key. Like the deflect it was made for the game by arithmetic alone, so it
+has no licence and no attribution to record. The owner chose it of four gamelan sounds made for it; a pair of
+kettle gongs, a falling run of bronze bars, and this gong struck with a kettle gong were the others.
+
+The recipe: six decaying sines on G3 (196 Hz) at 1, 1.006, 2.02, 2.87, 4.13 and 5.6 times that pitch, with
+amplitudes 1, 0.7, 0.3, 0.28, 0.15 and 0.08 and time constants of 550, 550, 250, 120, 50 and 25 ms, each
+starting at a random phase; the first two are a doublet a little over a hertz apart, which is the gong's slow
+beat. Every partial starts 1.2% sharp and settles onto its pitch with a time constant of 30 ms, as a bossed
+gong sags under the strike. A 3 ms raised-cosine onset, and a mallet thud under it: 30 ms of white noise
+through a second-order band-pass of 80 to 600 Hz, dying away with a time constant of 10 ms, peaking at 0.35
+(on the scale where the first sine starts at 1). It is 1 s long with a 40 ms fade at its end, normalized to
+a peak of 0.89, mono, 44.1 kHz, 16 bit. The script that made it is not in the project.
+
+It is imported as the mushroom's bump is. Its entry plays it at 0.6 of full volume, the level the owner
+picked it at, with four voices, priority 150, and the type climb
+(`CombatSoundRouter` steps it a whole tone up for each unbreakable the ball has popped this flight, up to an
+octave).
+
 ## Deferred / not yet live
 
 - **The `AudioMixer` asset itself is not yet authored.** The router and its config type
