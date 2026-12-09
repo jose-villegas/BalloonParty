@@ -58,8 +58,9 @@ Four balloons belong to no level's mix: each comes rarely and is worth going for
   three it goes off.
 
 These pictures and the video at the top are retaken by a script ([`Tools/readme_shots/`](Tools/readme_shots)):
-a bot plays each scenario, its still is the moment with the most balloons popping at once, and the video is
-its play with the game's sound.
+a bot plays each scenario, and its still is the moment with the most balloons popping at once. The video is a
+reel of staged highlights with the game's sound, one shot each: a mushroom chain, the six items, the four gifts, a
+ripe bubble cluster and the best-scoring shot, across the maps and the times of day.
 
 ## How a frame is made
 
