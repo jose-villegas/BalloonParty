@@ -16,12 +16,20 @@ namespace BalloonParty.Game
         [Tooltip("The settings menu the top balloon opens.")]
         [SerializeField] private SettingsMenuView _settingsView;
 
+        [Tooltip("The studio's logo, played over the launch screen as the app opens.")]
+        [SerializeField] private StudioIntroView _introView;
+
         // AppLifetimeScope (the persistent project root) owns the display config, the ambient time-of-day, the
         // single shared camera pipeline, the run save and the player's volumes, all resolved from the parent. The
         // begin-screen's live clouds are driven by the app scope's fields and by static hand-offs; the balloons'
         // choice and the settings menu are the launch controls with injected logic of their own.
         protected override void Configure(IContainerBuilder builder)
         {
+            if (_introView != null)
+            {
+                builder.RegisterComponent(_introView);
+            }
+
             if (_choiceView == null)
             {
                 Log.Error("Launch", "LaunchLifetimeScope has no LaunchChoiceView: the launch balloons do nothing.", this);
