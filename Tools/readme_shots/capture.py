@@ -49,7 +49,7 @@ GIFTS = (("golden", "Golden"), ("heart", "Heart"), ("disco", "Disco ball"), ("nu
 QUALITY = 86
 LAUNCH_SECONDS = 180
 CAPTURE_SECONDS = 1800
-FILM_SECONDS = 3600
+FILM_SECONDS = 7500
 
 # A gift's GIF: the driver films a picture every 0.06 s of game time (3 physics steps), and the last
 # GIFT_FADE of them melt into the first ones, so the loop has no jump.

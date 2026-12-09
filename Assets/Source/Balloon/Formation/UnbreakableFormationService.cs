@@ -1553,6 +1553,12 @@ namespace BalloonParty.Balloon.Formation
             _unbreakablesOnBoard = CountUnbreakables();
             _snakesAtCap = _settings.MaxUnbreakableSnakes > 0 && CountUnbreakableSnakes(own) >= _settings.MaxUnbreakableSnakes;
             _allowedShapes = _level?.Current?.AllowedFormationShapes ?? FormationShapes.All;
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            if (BalloonParty.Cheats.CheatState.FormationShapes != FormationShapes.None)
+            {
+                _allowedShapes = BalloonParty.Cheats.CheatState.FormationShapes;
+            }
+#endif
 
             // A snake done walking leans toward a ring and coils into it from its head.
             _planningAfterSnake = lastShape == FormationShape.Snake && own != null;

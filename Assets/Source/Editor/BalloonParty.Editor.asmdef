@@ -9,7 +9,9 @@
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.TextMeshPro",
         "Unity.TextMeshPro.Editor",
+        "MessagePipe",
         "VContainer",
+        "UniTask",
         "UniRx",
         "com.balloonparty.editorui.Editor"
     ],

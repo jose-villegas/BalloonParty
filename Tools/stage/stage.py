@@ -446,8 +446,8 @@ def main():
     chain = sub.add_parser("chain", help="the angle that arms the lance off this board's mushroom walls, for fire")
     chain.add_argument("--then", default="", choices=("", "nuke", "golden", "disco", "heart"),
                        help="only angles whose flight also pops a balloon of this kind")
-    best = sub.add_parser("best-shot", help="the angle that pops a reward balloon and scores the most, for fire")
-    best.add_argument("then", choices=("nuke", "golden", "disco", "heart"))
+    best = sub.add_parser("best-shot", help="the angle that pops a reward balloon (or a slot's) and scores the most, for fire")
+    best.add_argument("then", help="nuke, golden, disco, heart, or a slot as COL,ROW")
     best.add_argument("--lance", action="store_true", help="arm the loaded ball as a lance first")
     best.add_argument("--spare", default="", choices=("", "nuke", "golden", "disco", "heart"),
                       help="pass over the angles whose flight pops a balloon of this kind")

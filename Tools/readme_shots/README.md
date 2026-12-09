@@ -2,8 +2,8 @@
 
 Retakes the pictures on the front page (`README.md`): each scenario and the bonus level in play, at morning
 and at night; each item at the moment its effect is fullest; and each gift balloon at night, as a looping GIF.
-It films the front page's video too (`video.mp4`): the same bot's play on the same four levels, with the
-game's sound.
+It films the front page's video too (`video.mp4`): a reel of highlights, one shot of each, with the game's
+sound.
 Every picture is a file of its own with no label in it: the README lays them out in Markdown tables, so each
 opens at its full size. Nothing is chosen by hand on a run; the script plays the same steps every time, so
 after a visual change you rerun it and commit the new pictures.
@@ -58,15 +58,41 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` plays the same four levels the scenario stills come from, in the same order, each from the
-jump to it: the bot plays as it does for the stills, and from the end of the level's deal 15 seconds of its
-play are filmed, every frame a physics step (50 a second), so the video plays at the game's own pace. A
-level that ends sooner, completed or lost, ends its part there. The day goes on through the film as in play;
-only the stills hold it. The parts follow one another with plain cuts.
+`--film` films a reel of highlights, one shot each, listed in the driver's `Highlights` table: what the shot
+is about, the map it is dealt in, and its time of day. Every map comes up at more than one time of day, and
+each map's own dynamics and each kind of formation are in the shots that have them.
+
+| Shot | Map | Time | What the board is dressed with |
+|---|---|---|---|
+| A mushroom chain that earns the lance | Meadow | Day | The level's mushrooms |
+| Bomb | Sky | Dawn | The level's tied toughs |
+| Laser | Meadow | Dusk | |
+| Lightning | Water | Night | The level's bubbles |
+| Paint | Bonus level | Day | |
+| Shield, then the shielded ball | Sky | Night | A line of unbreakables |
+| Snipe, then the lance | Water | Dusk | |
+| Heart | Meadow | Night | |
+| Golden, by a lance | Bonus level | Night | Unbreakables covering it |
+| Disco ball, by a lance | Water | Dawn | A diagonal of unbreakables |
+| Nuke: the lance that lights it, its count and its blast | Sky | Dusk | An unbreakable snake |
+| A ripe bubble cluster burst whole | Water | Day | |
+| The best-scoring shot the solver finds | Sky | Day | |
+
+For each one the driver deals a fresh board on a fixed seed with the clock held at the shot's time of day,
+puts the gift on the balloon nearest the middle, or the item on the nearest plain balloon some angle pops
+(`SceneStage.BestShot` aimed at its slot), or fills a bubble cluster to ripe. For a formation it puts four
+unbreakables on the board and lets them gather, the shape pinned through `CheatState.FormationShapes`. It then
+asks the solver where to aim, holds the aim line for 0.6 s, fires, and films until the last ball has landed
+and the board has settled for 1.2 s (a nuke's clip runs on through its count and blast; a shield's or a
+snipe's on to the armed ball's own best shot). Every frame lasts a physics step (50 a second), so the video
+plays at the game's own pace. The real board keeps moving while the solver's picture of it doesn't, so a
+shot can miss: one that doesn't pop what it is about (or, for the chain, doesn't turn into a lance) is thrown
+away and the board dealt again on the next seed, up to five times. The clips follow one another with plain
+cuts; `moments.txt` lists each one's length and the deal it came from.
 
 The sound is the game's own mix, taken frame by frame with Unity's `AudioRenderer` rather than played, so it
-keeps time with the pictures however long each takes to write; the speakers are silent while a part is
-filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a part is filmed and
+keeps time with the pictures however long each takes to write; the speakers are silent while a clip is
+filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a clip is filmed and
 set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
 (H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
 
@@ -77,7 +103,7 @@ set back after. `capture.py` encodes the frames and the sound into `video.mp4` a
 | `Logs/readme_shots/` (git-ignored) | The raw shots: `scene_<sky\|meadow\|water\|bonus>_<morning\|night>.png` and `item_<name>.png` (`item_<name>_<seconds>.png` with `--burst`) at the Game view's size, `gift_<golden\|heart\|disco\|nuke>_night_<NN>.png`, and `moments.txt`: each still taken, with its glory and when in the level |
 | `Docs/readme/scene_<scenario>_<morning\|night>.jpg` | A scenario's still at the Game view's size |
 | `Docs/readme/item_<name>.jpg` | An item's still at the Game view's size |
-| `Logs/readme_film/` (git-ignored) | The film's frames, `film_NNNNN.png`, its sound as raw 32-bit floats (`sound.f32`, with the rate and the channels in `sound.txt`), and `moments.txt`: how long each level's part ran, and on which level |
+| `Logs/readme_film/` (git-ignored) | The film's frames, `film_NNNNN.png`, its sound as raw 32-bit floats (`sound.f32`, with the rate and the channels in `sound.txt`), and `moments.txt`: each clip's length, map, time of day and deal |
 | `video.mp4` | The film, 720 pixels wide |
 | `Docs/readme/gift_<name>.gif` | A gift balloon, 280 pixels square, 2.4 s on a loop: the film's last pictures melt into its first, so the loop has no jump. One palette for its frames and no dithering, which keeps each near 1.4 MB |
 

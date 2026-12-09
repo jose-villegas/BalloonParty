@@ -961,7 +961,8 @@ namespace BalloonParty.Editor.Staging
         ///     Where to aim on a board with no mushrooms to earn the lance off: the shot solver flies every angle the
         ///     thrower can aim at, the loaded ball as it is (armed as a lance first with <paramref name="lance" />),
         ///     and the answer is the angle whose flight pops a balloon of the kind <paramref name="then" /> names
-        ///     (<c>nuke</c>, <c>golden</c>, <c>disco</c> or <c>heart</c>) and scores the most on its way, of those
+        ///     (<c>nuke</c>, <c>golden</c>, <c>disco</c> or <c>heart</c>), or the balloon in the slot it names as
+        ///     <c>col,row</c> (one carrying an item, say), and scores the most on its way, of those
         ///     whose <paramref name="margin" /> neighbours on each side pop it too: a lone angle is the likeliest for
         ///     the real flight to part from, and a board whose balloons float on after the first pops needs a wider
         ///     run. An angle whose flight also pops a balloon of the kind <paramref name="spare" /> names is passed
@@ -969,9 +970,10 @@ namespace BalloonParty.Editor.Staging
         /// </summary>
         public static string BestShot(string then, bool lance = false, string spare = "", int margin = 1)
         {
-            if (Array.IndexOf(ChainRewards, (then ?? "").ToLowerInvariant()) < 0)
+            var target = ParseSlot(then ?? "");
+            if (target == null && Array.IndexOf(ChainRewards, (then ?? "").ToLowerInvariant()) < 0)
             {
-                return $"error: no such reward balloon to aim for: {then}";
+                return $"error: no such reward balloon or slot to aim for: {then}";
             }
 
             spare ??= "";
@@ -1016,7 +1018,8 @@ namespace BalloonParty.Editor.Staging
                     continuousSamples);
                 var flight = Fly(context, board, emptyBoard, workingSet, angle);
                 var spared = spare.Length == 0 || !Pops(flight, spare);
-                scores[i] = spared && Pops(flight, then) ? flight.RawScore : -1;
+                var hits = target.HasValue ? PopsSlot(workingSet, target.Value) : Pops(flight, then);
+                scores[i] = spared && hits ? flight.RawScore : -1;
                 popping += scores[i] >= 0 ? 1 : 0;
             }
 
@@ -1364,6 +1367,20 @@ namespace BalloonParty.Editor.Staging
             }
 
             return true;
+        }
+
+        // Whether the flight left the balloon that stood in the slot popped.
+        private static bool PopsSlot(IReadOnlyList<ShotBalloonState> flown, Vector2Int slot)
+        {
+            foreach (var balloon in flown)
+            {
+                if (balloon.SlotIndex == slot)
+                {
+                    return balloon.HitsRemaining <= 0;
+                }
+            }
+
+            return false;
         }
 
         private static bool Pops(in ShotSimulationResult flight, string kind)
