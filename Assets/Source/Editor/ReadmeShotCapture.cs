@@ -228,7 +228,7 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain", "meadow", 4, NightAngle, "chain"),
-            new("snipe-bomb", "water", 8, DayAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
+            new("snipe-bomb", "water", 8, NightAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
                 formation: FormationShapes.ItemCover, cover: ItemType.Bomb)
         };
 
