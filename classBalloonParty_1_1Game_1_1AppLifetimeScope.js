@@ -9,6 +9,7 @@ var classBalloonParty_1_1Game_1_1AppLifetimeScope =
     [ "_disturbanceFieldSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a4a33be68d2d4343e593ba5b2d4e0ffae", null ],
     [ "_effectsClearingSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a21dc7b02f40b8dcb9b5ecc6188003a70", null ],
     [ "_graphicsQualitySettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a8b1f7756b041fa211fbc09bb758a588e", null ],
+    [ "_leaderboardSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a119a142166d2c5e885b4189f0d0de8fe", null ],
     [ "_localizationSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a8079e8a56dc710e07f410031adc95df1", null ],
     [ "_projectileFlightConfig", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a230305700c5f8ae5c6ed7cde6a983c4d", null ],
     [ "_sceneLightFieldSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a560bbc0d8e30ba1895182085b2a4cabd", null ],

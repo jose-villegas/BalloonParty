@@ -1,5 +1,10 @@
 var NAVTREEINDEX5 =
 {
+"ThreatEase_8cs.html":[7,0,7,0,7],
+"ThrowerController_8cs.html":[7,0,18,2],
+"ThrowerLifetimeScope_8cs.html":[7,0,18,3],
+"ThrowerOriginProvider_8cs.html":[7,0,18,4],
+"ThrowerReadyMessage_8cs.html":[7,0,15,7,64],
 "ThrowerReload_8cs.html":[7,0,18,5],
 "ThrowerSettings_8cs.html":[7,0,18,6],
 "ThrowerView_8cs.html":[7,0,18,7],
@@ -60,7 +65,7 @@ var NAVTREEINDEX5 =
 "UpgradeCardSlotBuilder_8cs.html":[7,0,6,62],
 "UpgradeCardText_8cs.html":[7,0,15,53],
 "UpgradeCardView_8cs.html":[7,0,19,7,2],
-"UpgradeSettings_8cs.html":[7,0,3,38],
+"UpgradeSettings_8cs.html":[7,0,3,39],
 "VariationPicker_8cs.html":[7,0,0,23],
 "VectorExtensions_8cs.html":[7,0,15,4,22],
 "VectorMathExtensions_8cs.html":[7,0,15,4,23],
@@ -244,10 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a25f9237417532414cc17ffcd5ffca042":[6,0,0,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a74e02d91abef00ce1b07d7c04c92f037":[5,0,0,0,0,0,6],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a74e02d91abef00ce1b07d7c04c92f037":[6,0,0,0,0,0,6],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7ad92d3d0d64f65d2ee44cac8ff735fb":[5,0,0,0,0,0,4],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7ad92d3d0d64f65d2ee44cac8ff735fb":[6,0,0,0,0,0,4],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4":[5,0,0,0,0,0,3],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4":[6,0,0,0,0,0,3],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#aa235a5b7743eb998bb2e580241944464":[5,0,0,0,0,0,1],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#aa235a5b7743eb998bb2e580241944464":[6,0,0,0,0,0,1]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7ad92d3d0d64f65d2ee44cac8ff735fb":[5,0,0,0,0,0,4]
 };

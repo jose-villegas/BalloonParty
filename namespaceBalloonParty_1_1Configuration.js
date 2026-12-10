@@ -9,6 +9,7 @@ var namespaceBalloonParty_1_1Configuration =
     [ "GridActors", "namespaceBalloonParty_1_1Configuration_1_1GridActors.html", "namespaceBalloonParty_1_1Configuration_1_1GridActors" ],
     [ "HeadsUp", "namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html", "namespaceBalloonParty_1_1Configuration_1_1HeadsUp" ],
     [ "Items", "namespaceBalloonParty_1_1Configuration_1_1Items.html", "namespaceBalloonParty_1_1Configuration_1_1Items" ],
+    [ "Leaderboard", "namespaceBalloonParty_1_1Configuration_1_1Leaderboard.html", "namespaceBalloonParty_1_1Configuration_1_1Leaderboard" ],
     [ "Level", "namespaceBalloonParty_1_1Configuration_1_1Level.html", "namespaceBalloonParty_1_1Configuration_1_1Level" ],
     [ "Localization", "namespaceBalloonParty_1_1Configuration_1_1Localization.html", "namespaceBalloonParty_1_1Configuration_1_1Localization" ],
     [ "Palette", "namespaceBalloonParty_1_1Configuration_1_1Palette.html", "namespaceBalloonParty_1_1Configuration_1_1Palette" ],

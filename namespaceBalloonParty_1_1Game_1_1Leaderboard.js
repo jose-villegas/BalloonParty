@@ -2,7 +2,9 @@ var namespaceBalloonParty_1_1Game_1_1Leaderboard =
 [
     [ "ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService" ],
     [ "IUnsentScoreStore", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore" ],
+    [ "LeaderboardBoards", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards" ],
     [ "LeaderboardEntry", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry" ],
+    [ "LeaderboardRegistration", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration" ],
     [ "LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter" ],
     [ "NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService" ],
     [ "PlayerPrefsUnsentScoreStore", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore" ],

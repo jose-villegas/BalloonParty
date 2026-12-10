@@ -109,6 +109,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeade
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#properties">Properties</a> &#124;
 <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Leaderboard.ILeaderboardService Interface Reference</div></div>
 </div><!--header-->
@@ -126,14 +127,44 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeade
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a852818709c84a823152c769b26cb95ab" id="r_a852818709c84a823152c769b26cb95ab"><td class="memItemLeft" align="right" valign="top">UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a852818709c84a823152c769b26cb95ab">SignInAsync</a> (CancellationToken ct)</td></tr>
+<tr class="memdesc:a852818709c84a823152c769b26cb95ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sign-in the player asks for; true once signed in.  <br /></td></tr>
+<tr class="separator:a852818709c84a823152c769b26cb95ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4e47ea03c88e8bb637f693712bbaab77" id="r_a4e47ea03c88e8bb637f693712bbaab77"><td class="memItemLeft" align="right" valign="top">UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4e47ea03c88e8bb637f693712bbaab77">SubmitAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, long value, CancellationToken ct)</td></tr>
 <tr class="memdesc:a4e47ea03c88e8bb637f693712bbaab77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a packed <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>.  <br /></td></tr>
 <tr class="separator:a4e47ea03c88e8bb637f693712bbaab77"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
+Properties</h2></td></tr>
+<tr class="memitem:a3a7f03cb4842e2ec8a7ec06cb68c6b29" id="r_a3a7f03cb4842e2ec8a7ec06cb68c6b29"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a7f03cb4842e2ec8a7ec06cb68c6b29">SignedIn</a><code> [get]</code></td></tr>
+<tr class="memdesc:a3a7f03cb4842e2ec8a7ec06cb68c6b29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the player is signed in to the service, which scores can only be sent while they are.  <br /></td></tr>
+<tr class="separator:a3a7f03cb4842e2ec8a7ec06cb68c6b29"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The seam a leaderboard service (Google Play Games) plugs into. </p>
-<p>The service keeps each player's best, so a score lower than one already there changes nothing. <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself): a score goes nowhere and counts ...">NoLeaderboardService</a> stands in for it in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and in runs that play themselves. </p>
+<p>The service keeps each player's best, so a score lower than one already there changes nothing. <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): n...">NoLeaderboardService</a> stands in for it in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and in runs that play themselves. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a852818709c84a823152c769b26cb95ab" name="a852818709c84a823152c769b26cb95ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a852818709c84a823152c769b26cb95ab">&#9670;&#160;</a></span>SignInAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UniTask&lt; bool &gt; BalloonParty.Game.Leaderboard.ILeaderboardService.SignInAsync </td>
+          <td>(</td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The sign-in the player asks for; true once signed in. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html#a66f17d6a6532f2cefd1a551f5cf71a13">BalloonParty.Game.Leaderboard.NoLeaderboardService</a>.</p>
+
+</div>
+</div>
 <a id="a4e47ea03c88e8bb637f693712bbaab77" name="a4e47ea03c88e8bb637f693712bbaab77"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4e47ea03c88e8bb637f693712bbaab77">&#9670;&#160;</a></span>SubmitAsync()</h2>
 
@@ -162,6 +193,33 @@ Public Member Functions</h2></td></tr>
 <p>True once the service has it; false when it couldn't be sent (offline, not signed in), for the caller to send again later. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html#a3c7e5e5f3d74d1a6f447c8d1cc3719d1">BalloonParty.Game.Leaderboard.NoLeaderboardService</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Property Documentation</h2>
+<a id="a3a7f03cb4842e2ec8a7ec06cb68c6b29" name="a3a7f03cb4842e2ec8a7ec06cb68c6b29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a7f03cb4842e2ec8a7ec06cb68c6b29">&#9670;&#160;</a></span>SignedIn</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IReadOnlyReactiveProperty&lt;bool&gt; BalloonParty.Game.Leaderboard.ILeaderboardService.SignedIn</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the player is signed in to the service, which scores can only be sent while they are. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html#ac2f53ef9324e25d9253567631b47e8f9">BalloonParty.Game.Leaderboard.NoLeaderboardService</a>.</p>
 
 </div>
 </div>

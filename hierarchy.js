@@ -878,6 +878,9 @@ var hierarchy =
     [ "BalloonParty.Game.Leaderboard.ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", [
       [ "BalloonParty.Game.Leaderboard.NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", null ]
     ] ],
+    [ "BalloonParty.Configuration.Leaderboard.ILeaderboardSettings", "interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html", [
+      [ "BalloonParty.Configuration.Leaderboard.LeaderboardSettings", "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html", null ]
+    ] ],
     [ "BalloonParty.Game.Telemetry.ILevelMetricsView", "interfaceBalloonParty_1_1Game_1_1Telemetry_1_1ILevelMetricsView.html", [
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ]
     ] ],
@@ -1571,7 +1574,9 @@ var hierarchy =
     [ "BalloonParty.Shared.GameState.LaunchAscend", "classBalloonParty_1_1Shared_1_1GameState_1_1LaunchAscend.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html", null ],
     [ "BalloonParty.Shared.Rendering.LayerPresence", "classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html", null ],
+    [ "BalloonParty.Game.Leaderboard.LeaderboardBoards", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html", null ],
     [ "BalloonParty.Game.Leaderboard.LeaderboardEntry", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html", null ],
+    [ "BalloonParty.Game.Leaderboard.LeaderboardRegistration", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html", null ],
     [ "BalloonParty.Editor.Bush.LeafAtlasPacker", "classBalloonParty_1_1Editor_1_1Bush_1_1LeafAtlasPacker.html", null ],
     [ "BalloonParty.Slots.Actor.Archetype.LeafBatch", "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1LeafBatch.html", null ],
     [ "BalloonParty.Editor.Bush.BushLeafExtractor.LeafSlot", "structBalloonParty_1_1Editor_1_1Bush_1_1BushLeafExtractor_1_1LeafSlot.html", null ],
@@ -2022,6 +2027,7 @@ var hierarchy =
       [ "BalloonParty.Configuration.HeadsUp.HeadsUpSettings", "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html", null ],
       [ "BalloonParty.Configuration.ItemPreviewConfig", "classBalloonParty_1_1Configuration_1_1ItemPreviewConfig.html", null ],
       [ "BalloonParty.Configuration.Items.ItemConfiguration", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemConfiguration.html", null ],
+      [ "BalloonParty.Configuration.Leaderboard.LeaderboardSettings", "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html", null ],
       [ "BalloonParty.Configuration.Level.LevelPacingConfiguration", "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html", null ],
       [ "BalloonParty.Configuration.Localization.LocalizationSettings", "classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings.html", null ],
       [ "BalloonParty.Configuration.OverflowSettings", "classBalloonParty_1_1Configuration_1_1OverflowSettings.html", null ],

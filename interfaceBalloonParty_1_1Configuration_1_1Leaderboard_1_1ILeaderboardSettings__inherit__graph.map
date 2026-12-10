@@ -1,0 +1,5 @@
+<map id="BalloonParty.Configuration.Leaderboard.ILeaderboardSettings" name="BalloonParty.Configuration.Leaderboard.ILeaderboardSettings">
+<area shape="rect" id="Node000001" title="The leaderboards&#39; ids from the Play Console (see Game/Leaderboard/README.md)." alt="" coords="5,5,250,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html" title="Inspector&#45;authored ILeaderboardSettings." alt="" coords="7,98,248,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="129,64,130,99,125,97,126,68"/>
+</map>

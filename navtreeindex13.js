@@ -1,5 +1,10 @@
 var NAVTREEINDEX13 =
 {
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ac1a31bc51ef5b0a098fe165a7d430350":[6,0,0,1,0,17,6],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ad3d584cf4c132be366033971219b2509":[5,0,0,1,0,17,12],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ad3d584cf4c132be366033971219b2509":[6,0,0,1,0,17,12],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ad7f2063293f3439b782a3a62a54f944b":[5,0,0,1,0,17,13],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ad7f2063293f3439b782a3a62a54f944b":[6,0,0,1,0,17,13],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#adc85e31c9a648f18d5f3052a57c73447":[5,0,0,1,0,17,23],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#adc85e31c9a648f18d5f3052a57c73447":[6,0,0,1,0,17,23],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#adcdc1bb2afcb17ac2cc4d47dffbf8282":[5,0,0,1,0,17,4],
@@ -244,10 +249,5 @@ var NAVTREEINDEX13 =
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a7d9eef2c87bbcba185621b39c1a9855f":[6,0,0,1,1,2,8],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a7f5ff03bc7f9cf0e2a19b99b2befcc1d":[5,0,0,1,1,2,20],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a7f5ff03bc7f9cf0e2a19b99b2befcc1d":[6,0,0,1,1,2,20],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a87e635f536bc75a14ed0e6a6fbbcd13a":[5,0,0,1,1,2,16],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a87e635f536bc75a14ed0e6a6fbbcd13a":[6,0,0,1,1,2,16],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a8eff9a950c14391ce288f62d05de5d4b":[5,0,0,1,1,2,37],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a8eff9a950c14391ce288f62d05de5d4b":[6,0,0,1,1,2,37],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a9b89b8a3b7db96daff1bb10d9c4e7500":[5,0,0,1,1,2,24],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a9b89b8a3b7db96daff1bb10d9c4e7500":[6,0,0,1,1,2,24]
+"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a87e635f536bc75a14ed0e6a6fbbcd13a":[5,0,0,1,1,2,16]
 };

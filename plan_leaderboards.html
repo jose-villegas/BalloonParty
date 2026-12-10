@@ -115,7 +115,7 @@ Leaderboards</h1>
 <blockquote class="doxtable">
 <p>Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console. </p>
 </blockquote>
-<p><b>Status:</b> steps 1 and 2 built: the run clock (<code>Game/Run/RunClock</code>) and the ranked value with its sending (<code>Game/Leaderboard/</code>, see each folder's README), against <code>NoLeaderboardService</code> until Play Games is in. Steps 3 to 5 to come.</p>
+<p><b>Status:</b> steps 1 to 3 built: the run clock (<code>Game/Run/RunClock</code>), the ranked value with its sending, and Play Games (<code>Game/Leaderboard/</code>, see each folder's README), which an Android build uses once the owner's setup (§6) has put the board ids in <code>LeaderboardSettings</code>. Steps 4 and 5 to come.</p>
 <h2><a class="anchor" id="autotoc_md799"></a>
 1. What is ranked</h2>
 <p>One board: <b>the level a run reached, and how fast it got there.</b> A higher level always ranks above a lower one; between two players on the same level, the one who reached it sooner ranks higher. Score is not ranked: two runs rarely end on the same score, so a time beside it would never decide anything, while the same level is common and the time tells those players apart.</p>
@@ -142,10 +142,10 @@ Saved with the run</h3>
 <p>The board is set up in the Play Console as numeric, larger is better, with tamper protection on and limits that reject impossible values (a level below 2, a time shorter than the level's fastest possible clear). Scores are sent by the client, as on every board without a server; the console lets the owner remove a cheater's scores.</p>
 <h3><a class="anchor" id="autotoc_md803"></a>
 The seam</h3>
-<p><code>ILeaderboardService</code> (<code>Game/Leaderboard/</code>), like <code>IAdService</code>, registered in the app scope so the launch screen reads the same service the game sends to. It has <code>SubmitAsync(board, value)</code> (step 2); step 3 adds <code>SignedIn</code> (reactive) and <code>SignInAsync()</code>, and step 4 <code>LoadAsync(span, around, count)</code>, which returns rows (rank, player name, value, whether it's the player). Behind it:</p>
+<p><code>ILeaderboardService</code> (<code>Game/Leaderboard/</code>), like <code>IAdService</code>, registered in the app scope so the launch screen reads the same service the game sends to. It has <code>SubmitAsync(board, value)</code>, <code>SignedIn</code> (reactive) and <code>SignInAsync()</code>; step 4 adds <code>LoadAsync(span, around, count)</code>, which returns rows (rank, player name, value, whether it's the player). Behind it:</p>
 <ul>
-<li><code>PlayGamesLeaderboardService</code> on an Android device (the Play Games plugin for Unity, <code>com.google.play.games</code>; its exact load and sign-in calls are checked against the version installed).</li>
-<li><code>NoLeaderboardService</code> in the Editor and in a run that plays itself (<code>PlaysItself()</code>, the autoplay): it submits nothing and serves a fixed page of rows, so the screen can be built and tested without a device.</li>
+<li><code>PlayGamesLeaderboardService</code> on an Android device when the build's board has an id (the Play Games plugin for Unity v2.3.0, <code>com.google.play.games</code>, in <code>Assets/GooglePlayGames/</code>).</li>
+<li><code>NoLeaderboardService</code> in the Editor, in a run that plays itself (<code>PlaysItself()</code>, the autoplay) and in a build whose board has no id: it submits nothing and, from step 4, serves a fixed page of rows, so the screen can be built and tested without a device.</li>
 </ul>
 <p><code>ILeaderboardSettings</code> (read-only interface on a <code>LeaderboardSettings</code> asset, per the configuration rule) holds the leaderboard ids: the live board, and a test board for builds with cheats (<code>UNITY_ENABLE_CHECKS</code> or <code>CHEATS_IN_RELEASE</code>). A cheat build submits only to the test board, so the whole path can be tried on a device without a cheat run ever reaching the live board.</p>
 <h3><a class="anchor" id="autotoc_md804"></a>
@@ -171,20 +171,27 @@ When a run submits</h3>
 <ol type="1">
 <li>In the Play Console, set up Play Games Services for the game and link the app.</li>
 <li>Create the OAuth credentials with the SHA-1 of the upload key and of Play App Signing's key.</li>
-<li>Create the two leaderboards (live and test) as in §3, and put their ids in <code>LeaderboardSettings</code>.</li>
-<li>Add the testers' accounts, and publish the game services configuration once the board is ready.</li>
-<li>Update the store listing's Data safety form: the player's Play Games name and their best level and time are shown to other players.</li>
+<li>Create the two leaderboards (live and test) as in §3, and put their ids in <code>Assets/Configuration/LeaderboardSettings.asset</code> (already on the <code>AppLifetimeScope</code> prefab). Until the build's board has an id, the build has no online leaderboard.</li>
+<li>In the Editor, <b>Window &gt; Google Play Games &gt; Setup &gt; Android setup</b>, with the resources XML the Play Console gives under the leaderboards (Get resources). It writes <code>Assets/Plugins/Android/GooglePlayGamesManifest.androidlib</code>, which carries the app id Play Games v2 needs; until then each Android build ends with the plugin's "Google Play Games not configured!" dialog.</li>
+<li>Let the External Dependency Manager resolve the Android dependencies (<b>Assets &gt; External Dependency Manager <blockquote class="doxtable">
+<p>Android Resolver &gt; Resolve): Play Games' <code>play-services-games-v2</code> beside Google Mobile Ads'. </p>
+</blockquote>
+</b></li>
+<li><b>Add the testers' accounts, and publish the game services configuration once the board is ready.</b></li>
+<li><b>Update the store listing's Data safety form: the player's Play Games name and their best level and time are shown to other players.</b></li>
 </ol>
-<p>The Play Games plugin is a download, asked for when it is installed.</p>
+<p><b></b></p>
 <h2><a class="anchor" id="autotoc_md808"></a>
-7. Steps</h2>
-<ol type="1">
+<b>7. Steps</b></h2>
+<p><b></b></p>
+<p><b></p><ol type="1">
 <li><b>Run clock</b>: <code>IRunClock</code>, its pauses, retry and restart keeping it, the snapshot's <code>RunSeconds</code> and <code>Clocked</code>, the pause-time write and resume. EditMode tests for each.</li>
 <li><b>The ranked value</b>: <code>LeaderboardEntry</code> pack and unpack, its clamp and ordering, with tests; the submission policy (from level 2, unsent best kept and resent, cheat builds to the test board, autoplay never) against <code>NoLeaderboardService</code>, with tests.</li>
-<li><b>Play Games</b>: the plugin (after the owner approves the download), <code>PlayGamesLeaderboardService</code>, <code>LeaderboardSettings</code>, sign-in at launch. Its Gradle dependencies have to resolve beside Google Mobile Ads'.</li>
+<li><b>Play Games</b>: the plugin, <code>PlayGamesLeaderboardService</code>, <code>LeaderboardSettings</code>, sign-in at launch, and a kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§6).</li>
 <li><b>The balloon and the screen</b>: the fourth balloon and its fit, the scoreboard screen and its builder, the localized keys, the READMEs (<code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>, <code><a class="el" href="Game_2Run_2README_8md.html">Game/Run/README.md</a></code>, the Localization README).</li>
 <li><b>On a device</b>: the owner's Play Console setup (§6), then a checked build on the internal test track submits to the test board and shows it. The look of the balloon and the screen is the owner's call. </li>
 </ol>
+<p></b></p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

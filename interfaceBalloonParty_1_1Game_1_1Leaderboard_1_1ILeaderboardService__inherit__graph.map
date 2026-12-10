@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.Leaderboard.ILeaderboardService" name="BalloonParty.Game.Leaderboard.ILeaderboardService">
 <area shape="rect" id="Node000001" title="The seam a leaderboard service (Google Play Games) plugs into." alt="" coords="5,5,239,50"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself): a score goes nowhere and counts ..." alt="" coords="5,98,239,143"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): n..." alt="" coords="5,98,239,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,64,124,99,120,97,120,68"/>
 </map>
