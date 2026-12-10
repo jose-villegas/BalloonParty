@@ -169,7 +169,7 @@ namespace BalloonParty.Editor
         // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
         // line is held along it before the turn back onto it.
         private const float LineTolerance = 0.35f;
-        private const int AlignFrames = 510;
+        private const int AlignFrames = 900;
         private const int LineLeadFrames = 25;
 
         // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
@@ -1120,6 +1120,16 @@ namespace BalloonParty.Editor
                 LineMembers.Add(grid.At(slot));
             }
 
+            // A spinner can't turn into a tough or an unbreakable (SnakeWalk.IsOpen): those in its round give way
+            // to plain balloons.
+            foreach (var slot in Round(best[FormationSpinner.Reach]))
+            {
+                if (!Line.Contains(slot) && !SnakeWalk.IsOpen(grid, slot))
+                {
+                    Expect(SceneStage.Place(nameof(BalloonType.Simple), slot.x, slot.y, nameof(ItemType.None), true));
+                }
+            }
+
             // The way out of the cannon: along the line, its side turned once for each wall it comes off.
             _lineCentre = best[FormationSpinner.Reach];
             var along = (Vector2)grid.IndexToWorldPosition(_lineCentre) - from.At;
@@ -1145,7 +1155,8 @@ namespace BalloonParty.Editor
         }
 
         // How far the cannon is from the line of the diagonal through centre along axis, the line's slots left in
-        // line; clear when the line may take the place of everything on it.
+        // line; clear when the line may take the place of everything on it, and the rest of its round lets it turn
+        // or may give way to a balloon that does.
         private static float LineOffset(SlotGrid grid, Vector2Int centre, int axis, Vector2 cannon,
             Vector2Int[] line, out bool clear)
         {
@@ -1159,11 +1170,28 @@ namespace BalloonParty.Editor
                 clear &= MayGiveWay(grid.At(line[i]));
             }
 
+            foreach (var slot in Round(centre))
+            {
+                clear &= SnakeWalk.IsOpen(grid, slot) || MayGiveWay(grid.At(slot));
+            }
+
             Vector2 from = grid.IndexToWorldPosition(line[0]);
             Vector2 to = grid.IndexToWorldPosition(line[^1]);
             var along = (to - from).normalized;
             var toCannon = cannon - from;
             return Mathf.Abs(along.x * toCannon.y - along.y * toCannon.x);
+        }
+
+        // Every slot a spinner turning round centre passes through.
+        private static IEnumerable<Vector2Int> Round(Vector2Int centre)
+        {
+            for (var direction = 0; direction < HexCoordinates.Directions; direction++)
+            {
+                for (var distance = 1; distance <= FormationSpinner.Reach; distance++)
+                {
+                    yield return FormationSpinner.Out(centre, direction, distance);
+                }
+            }
         }
 
         // Nothing, or a balloon that carries no item and is no reward: the spinner's line may take its place.
