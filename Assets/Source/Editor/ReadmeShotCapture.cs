@@ -845,12 +845,12 @@ namespace BalloonParty.Editor
             }
 
             Seen.Clear();
-            await FilmShotAt(angle, highlight.Shot);
+            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
                 var then = Aim(highlight.Then);
-                await FilmShotAt(float.IsNaN(then) ? Aim("") : then, highlight.Then);
+                await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
             }
 
             await FilmLeadOut();
@@ -859,11 +859,18 @@ namespace BalloonParty.Editor
         }
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
-        // moment more, or until the last ball lands. A nuke goes on to its blast.
-        private static async Awaitable FilmShotAt(float angle, string kinds)
+        // moment more, or until the last ball lands. A nuke goes on to its blast. The board moves while the aim line
+        // is held, so the ball goes at the angle aimed again as it leaves, when there is one.
+        private static async Awaitable FilmShotAt(float angle, Func<float> aimAgain, string kinds)
         {
             Expect(SceneStage.Aim(angle));
             await FilmFrames(AimFrames);
+            var again = aimAgain();
+            if (!float.IsNaN(again))
+            {
+                angle = again;
+            }
+
             Expect(SceneStage.Fire(angle));
             var wanted = new HashSet<string>(kinds.Split(','));
             wanted.Remove("");

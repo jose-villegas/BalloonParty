@@ -81,7 +81,8 @@ the solver for the angle whose flight sets off the whole combination and scores 
 one angle sets off).
 
 The clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the combination
-standing. It then holds the combination's aim line for 0.6 s, fires, and stays on the flight until the game
+standing. It then holds the combination's aim line for 0.6 s, aims again for the board as it has moved since,
+fires, and stays on the flight until the game
 has set off what the shot was aimed for and a second more (a nuke's clip runs on through its count and blast;
 a shield's on to the armed ball's shot). It cuts out on a ball still in flight, or else half a
 second into the bot's next shot. Every frame from the board's deal on lasts a physics step (50 a second), so
