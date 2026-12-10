@@ -833,8 +833,9 @@ namespace BalloonParty.Editor
         {
             Seen.Clear();
             Time.captureDeltaTime = Time.fixedDeltaTime;
+            await WaitUntil(() => Thrower()?.IsReadyToFire() == true, ShotSeconds);
             var leadIn = Aim("", false, highlight.Spare);
-            if (!float.IsNaN(leadIn))
+            if (!float.IsNaN(leadIn) && Thrower()?.IsReadyToFire() == true)
             {
                 Expect(SceneStage.Fire(leadIn));
                 await PassFrames(LeadInFrames);
