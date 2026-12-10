@@ -160,9 +160,9 @@ namespace BalloonParty.Editor
 
         // A clip that plays out stays on after its shot's tail until the ball has landed, at most PlayOutLongest,
         // and PlayOutFrames at least, so a blast plays out too; then PlayOutLanded more.
-        private const int PlayOutFrames = 100;
-        private const int PlayOutLongestFrames = 125;
-        private const int PlayOutLandedFrames = 25;
+        private const int PlayOutFrames = 60;
+        private const int PlayOutLongestFrames = 75;
+        private const int PlayOutLandedFrames = 10;
 
         // The longest a clip waits, cut out, for a spinner's turn that lines its members up with a shot: four beats.
         private const int AlignFrames = 340;
