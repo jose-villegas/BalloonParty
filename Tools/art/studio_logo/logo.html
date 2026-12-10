@@ -147,6 +147,9 @@ const DOORS = {
   openDeg: 88,                                             // how far they swing, short of flat against the wall
   // They reach the wall on the sound's bump (closet_sound.py's BUMP_AT, 943 ms) and give back a little from it.
   swing: 293, rebound: 7, reboundMs: 500,
+  // They come in once both columns stand either side of them (the right one lands about 480 ms in), shut until
+  // T.scene.
+  appear: 500, appearMs: 120,
 };
 const doorClip = document.createElementNS(NS, "clipPath");
 doorClip.id = "doorClip";
@@ -902,14 +905,18 @@ function render(t) {
     }
   }
 
-  // The back doors are there with the capybara, and swing open onto the view; the characters pop up in it after.
+  // The back doors come in between the columns, and swing open onto the view; the characters pop up in it after.
   // The window shows only the gap between the leaves, so the light through it widens as they open.
   {
-    const there = seg(t, T.capy, T.capy + 250);
+    const there = seg(t, DOORS.appear, DOORS.appear + DOORS.appearMs);
     const u = seg(t, T.scene, T.scene + 650);
     const hit = seg(t, T.scene, T.scene + DOORS.swing);
     const back = seg(t, T.scene + DOORS.swing, T.scene + DOORS.swing + DOORS.reboundMs);
-    const turn = (DOORS.openDeg * easeInOut(hit) - DOORS.rebound * Math.abs(ring(back, 1.5, 5))) * Math.PI / 180;
+    // Seen face on, a turning door shows little gap until it is well round, so the gap is what is timed: it
+    // widens evenly through the creak and stops on the bump. Then they give back a little from the wall.
+    const open = DOORS.openDeg * Math.PI / 180;
+    const turn = hit < 1 ? Math.acos(1 - hit * (1 - Math.cos(open)))
+      : open - DOORS.rebound * Math.abs(ring(back, 1.5, 5)) * Math.PI / 180;
     const across = Math.cos(turn);
     for (const door of doors) {
       setT(door, { sx: across, op: there });
