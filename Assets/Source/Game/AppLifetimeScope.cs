@@ -143,6 +143,11 @@ namespace BalloonParty.Game
             builder.Register<Run.IRunSave, Run.PlayerPrefsRunSave>(Lifetime.Singleton);
             builder.Register<Run.IRunResumeRequest, Run.RunResumeRequest>(Lifetime.Singleton);
 
+            // The leaderboard: the game sends to it, and the launch screen's scoreboard reads it.
+            builder.Register<Leaderboard.ILeaderboardService, Leaderboard.NoLeaderboardService>(Lifetime.Singleton);
+            builder.Register<Leaderboard.IUnsentScoreStore, Leaderboard.PlayerPrefsUnsentScoreStore>(
+                Lifetime.Singleton);
+
             // The player's volumes: set on the launch screen, laid on the mixer by the audio core below, which
             // registers without them when audio is off.
             builder.RegisterInstance<Audio.IAudioVolumeStore>(new Audio.PlayerPrefsAudioVolumeStore());

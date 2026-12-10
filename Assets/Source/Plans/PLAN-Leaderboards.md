@@ -5,7 +5,9 @@
 > Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of
 > our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
 
-**Status:** step 1, the run clock, built (`Game/Run/RunClock`, see that folder's README); steps 2 to 5 to come.
+**Status:** steps 1 and 2 built: the run clock (`Game/Run/RunClock`) and the ranked value with its sending
+(`Game/Leaderboard/`, see each folder's README), against `NoLeaderboardService` until Play Games is in. Steps 3
+to 5 to come.
 
 ## 1. What is ranked
 
@@ -71,9 +73,10 @@ sent by the client, as on every board without a server; the console lets the own
 
 ### The seam
 
-`ILeaderboardService`, like `IAdService`: `SignedIn` (reactive), `SignInAsync()`, `Submit(long value)` and
-`LoadAsync(span, around, count)`, which returns rows (rank, player name, value, whether it's the player). Behind
-it:
+`ILeaderboardService` (`Game/Leaderboard/`), like `IAdService`, registered in the app scope so the launch
+screen reads the same service the game sends to. It has `SubmitAsync(board, value)` (step 2); step 3 adds
+`SignedIn` (reactive) and `SignInAsync()`, and step 4 `LoadAsync(span, around, count)`, which returns rows (rank,
+player name, value, whether it's the player). Behind it:
 
 - `PlayGamesLeaderboardService` on an Android device (the Play Games plugin for Unity, `com.google.play.games`;
   its exact load and sign-in calls are checked against the version installed).

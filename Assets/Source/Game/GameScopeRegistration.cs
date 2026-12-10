@@ -24,6 +24,7 @@ using BalloonParty.Game.Flight;
 using BalloonParty.Game.HeadsUp;
 using BalloonParty.Game.HeadsUp.Routing;
 using BalloonParty.Game.Health;
+using BalloonParty.Game.Leaderboard;
 using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Game.Score;
@@ -375,6 +376,12 @@ namespace BalloonParty.Game
             builder.Register<IRunClockStore, PlayerPrefsRunClockStore>(Lifetime.Singleton);
             builder.RegisterEntryPoint<RunClock>().As<IRunClock>().As<IRunResettable>();
             builder.RegisterEntryPoint<RunSaveRecorder>().As<IRunResettable>();
+            // A run that plays itself ranks nothing: the leaderboard is for players.
+            if (!PlaysItself())
+            {
+                builder.RegisterEntryPoint<LeaderboardSubmitter>();
+            }
+
             builder.RegisterEntryPoint<RunResumeController>().As<ILevelRestart>();
             builder.Register<BoardClearController>(Lifetime.Singleton).As<IRunResettable>();
             builder.RegisterEntryPoint<PlayerHealthController>().AsSelf().As<IRunResettable>().As<IPlayerHealth>()
