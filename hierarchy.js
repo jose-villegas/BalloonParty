@@ -550,6 +550,7 @@ var hierarchy =
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
       [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
       [ "BalloonParty.Game.LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", null ],
+      [ "BalloonParty.Game.Leaderboard.LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -873,6 +874,9 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Game.ILaunchReturn", "interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html", [
       [ "BalloonParty.Game.LaunchReturnView", "classBalloonParty_1_1Game_1_1LaunchReturnView.html", null ]
+    ] ],
+    [ "BalloonParty.Game.Leaderboard.ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", [
+      [ "BalloonParty.Game.Leaderboard.NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", null ]
     ] ],
     [ "BalloonParty.Game.Telemetry.ILevelMetricsView", "interfaceBalloonParty_1_1Game_1_1Telemetry_1_1ILevelMetricsView.html", [
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ]
@@ -1382,6 +1386,7 @@ var hierarchy =
       [ "BalloonParty.Game.Health.PlayerHealthController", "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html", null ],
       [ "BalloonParty.Game.LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", null ],
       [ "BalloonParty.Game.LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", null ],
+      [ "BalloonParty.Game.Leaderboard.LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", null ],
       [ "BalloonParty.Game.Level.BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.LevelDifficultyResolver", "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html", null ],
@@ -1528,6 +1533,9 @@ var hierarchy =
     [ "BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html", [
       [ "BalloonParty.Configuration.Balloons.UnbreakableFormationSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html", null ]
     ] ],
+    [ "BalloonParty.Game.Leaderboard.IUnsentScoreStore", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html", [
+      [ "BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html", null ]
+    ] ],
     [ "BalloonParty.Shared.IUpgradeCardSettings", "interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html", [
       [ "BalloonParty.Configuration.UpgradeCardSettings", "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html", null ]
     ] ],
@@ -1563,6 +1571,7 @@ var hierarchy =
     [ "BalloonParty.Shared.GameState.LaunchAscend", "classBalloonParty_1_1Shared_1_1GameState_1_1LaunchAscend.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html", null ],
     [ "BalloonParty.Shared.Rendering.LayerPresence", "classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html", null ],
+    [ "BalloonParty.Game.Leaderboard.LeaderboardEntry", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html", null ],
     [ "BalloonParty.Editor.Bush.LeafAtlasPacker", "classBalloonParty_1_1Editor_1_1Bush_1_1LeafAtlasPacker.html", null ],
     [ "BalloonParty.Slots.Actor.Archetype.LeafBatch", "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1LeafBatch.html", null ],
     [ "BalloonParty.Editor.Bush.BushLeafExtractor.LeafSlot", "structBalloonParty_1_1Editor_1_1Bush_1_1BushLeafExtractor_1_1LeafSlot.html", null ],

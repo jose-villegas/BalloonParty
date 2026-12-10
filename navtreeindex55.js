@@ -1,5 +1,11 @@
 var NAVTREEINDEX55 =
 {
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a12bb836c4ee1ea6543fcbc239a9c2a34":[5,0,0,5,24,24],
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a12bb836c4ee1ea6543fcbc239a9c2a34":[6,0,0,5,24,24],
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a13b47390ec04a25ec7c99a23a15d18bd":[5,0,0,5,24,16],
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a13b47390ec04a25ec7c99a23a15d18bd":[6,0,0,5,24,16],
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a1a5cd14a5b57792ee924f32ad7a04469":[5,0,0,5,24,28],
+"classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a1a5cd14a5b57792ee924f32ad7a04469":[6,0,0,5,24,28],
 "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a1d0744fa7d4a7d0c93d999df22b8273e":[5,0,0,5,24,27],
 "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a1d0744fa7d4a7d0c93d999df22b8273e":[6,0,0,5,24,27],
 "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#a293cd3ed42b6266aa3143a26252c39b0":[5,0,0,5,24,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX55 =
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a560654e4df609aff1d942f423d8875fa":[5,0,0,5,28,20],
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a560654e4df609aff1d942f423d8875fa":[6,0,0,5,28,20],
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a5eab68e5ec7a29fa619378c626236f97":[5,0,0,5,28,5],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a5eab68e5ec7a29fa619378c626236f97":[6,0,0,5,28,5],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a65730c6ef156f6eeb8caaf687d8a144d":[5,0,0,5,28,3],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a65730c6ef156f6eeb8caaf687d8a144d":[6,0,0,5,28,3],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a67dfd9afaebda39b93393fc920d09db1":[5,0,0,5,28,23],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a67dfd9afaebda39b93393fc920d09db1":[6,0,0,5,28,23],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a75b3eb06f8f1355dc13b49bd98f6d38c":[5,0,0,5,28,6],
-"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a75b3eb06f8f1355dc13b49bd98f6d38c":[6,0,0,5,28,6]
+"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a5eab68e5ec7a29fa619378c626236f97":[6,0,0,5,28,5]
 };

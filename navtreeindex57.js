@@ -1,5 +1,11 @@
 var NAVTREEINDEX57 =
 {
+"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#afd9ed2ef35564f90c9387346b6838d68":[5,0,0,5,30,36],
+"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#afd9ed2ef35564f90c9387346b6838d68":[6,0,0,5,30,36],
+"classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html":[5,0,0,5,31],
+"classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html":[6,0,0,5,31],
+"classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html#a5a9f18eb3a0151498be99c803b3eba6c":[5,0,0,5,31,0],
+"classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html#a5a9f18eb3a0151498be99c803b3eba6c":[6,0,0,5,31,0],
 "classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html#aca69f3aef5dcbd711258ec53df56736f":[5,0,0,5,31,1],
 "classBalloonParty_1_1Editor_1_1LevelRangeEntryDrawer.html#aca69f3aef5dcbd711258ec53df56736f":[6,0,0,5,31,1],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html":[5,0,0,5,3,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX57 =
 "classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#a7f281d3bc075f889a7aff46bc30dc4b0":[5,0,0,5,36,27],
 "classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#a7f281d3bc075f889a7aff46bc30dc4b0":[6,0,0,5,36,27],
 "classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#a843b03786a854c2f2eef65555786c011":[5,0,0,5,36,25],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#a843b03786a854c2f2eef65555786c011":[6,0,0,5,36,25],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#aa990c534ca8fb55dc9674badf74bea5e":[5,0,0,5,36,20],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#aa990c534ca8fb55dc9674badf74bea5e":[6,0,0,5,36,20],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#ac96b92be6916d5a15d4f4debc318de5f":[5,0,0,5,36,17],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#ac96b92be6916d5a15d4f4debc318de5f":[6,0,0,5,36,17],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#acfdfe40305eacd4250e2d8224c382435":[5,0,0,5,36,19],
-"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#acfdfe40305eacd4250e2d8224c382435":[6,0,0,5,36,19]
+"classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#a843b03786a854c2f2eef65555786c011":[6,0,0,5,36,25]
 };

@@ -199,7 +199,7 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ko</code>   </td><td class="markdownTableBodyNone">한국어   </td><td class="markdownTableBodyNone">none   </td><td class="markdownTableBodyNone">jua   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md314"></a>
+<h1><a class="anchor" id="autotoc_md316"></a>
 Where the text lives</h1>
 <p>The tables are <code>Assets/Configuration/Localization/&lt;code&gt;.txt</code>, listed in the <code>LocalizationSettings</code> asset (<code>Configuration/Localization/</code>, read as <code>ILocalizationSettings</code>) with the script fonts. The first table listed is the source, English: it has every key, and every other table falls back to it. A table starts with a header that says which language it is, then gives <code>key = value</code> lines:</p>
 <div class="fragment"><div class="line">@code = pt-BR</div>
@@ -233,10 +233,10 @@ Where the text lives</h1>
 <li>A counted key has a form per category its language's rule reads: <code>.one</code> and <code>.other</code> in English, <code>.one</code>, <code>.few</code> and <code>.many</code> in Russian and Polish (and <code>.other</code>, which no whole number reaches but costs nothing). A table may give the plain key alone for every count, as Chinese and Turkish do. <code>ILocalizer.Plural</code> fills <code>{count}</code>.</li>
 <li><code>\n</code> in a value is a line break; rich text (<code>&lt;i&gt;</code>) is part of the wording.</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md315"></a>
+<h1><a class="anchor" id="autotoc_md317"></a>
 Keys</h1>
 <p>A key is <code>feature.thing</code> in lower snake case, its first part the screen or feature that writes it, as the folders name them: <code>launch.</code> (the launch ribbons), <code>settings.</code>, <code>gameover.</code>, <code>popup.</code>, <code>levelup.</code>, <code>tooltip.</code>, <code>cards.&lt;kind&gt;.name</code> / <code>.description</code>, <code>headsup.&lt;style&gt;</code> (and <code>.detail</code>), <code>palette.&lt;colour id&gt;</code>. <code>LocalizationKeys</code> is their catalogue, one nested class per feature (<code>LocalizationKeys.GameOver.Retry</code>); code names a key only from there, never as a literal. Keys that follow a game id are mapped one by one (<code>Cards.Name(UpgradeKind)</code>, <code>HeadsUp.Line(HeadsUpStyleId)</code>, <code>Settings.Quality(GraphicsQuality)</code>), so a new id fails the tests until it has its keys. Config assets hold no player-facing text: a card's <code>Title</code> in <code>RunConfig</code> is only its id in saved runs.</p>
-<h1><a class="anchor" id="autotoc_md316"></a>
+<h1><a class="anchor" id="autotoc_md318"></a>
 Labels</h1>
 <p>Every TMP label in a scene or prefab carries one <code>View/LocalizedText</code>, which says where its text comes from:</p>
 <table class="markdownTable">
@@ -250,10 +250,10 @@ Labels</h1>
 <td class="markdownTableBodyNone">Verbatim   </td><td class="markdownTableBodyNone">Holds no words: a number, a mark   </td><td class="markdownTableBodyNone">the score, the hearts' count, the game-over <code>?</code>   </td></tr>
 </table>
 <p>A keyed label in a prefab may leave its key empty for each instance to set as an override (the popup's title, the level-up stat names). Out of play the authored English shows. A worded label shrinks to fit its box (TMP auto-size, down to <code>_minScale</code> of its authored size), so a long word in Finnish or German never spills or cuts; a label whose size a script sets (the heads-up line) turns it off. The editor builders tag each label they make (<code>UiTheme.Localize</code>, <code>WrittenByCode</code>, <code>Verbatim</code>).</p>
-<h1><a class="anchor" id="autotoc_md317"></a>
+<h1><a class="anchor" id="autotoc_md319"></a>
 Adding a language</h1>
 <p>Add one table to <code>Assets/Configuration/Localization/</code> and list it in <code>LocalizationSettings</code>: no code changes. Give it the header, every key the source has (or <code>@inherits</code> a table that has them), the plural forms its rule reads, and the source's placeholder names. If it writes a script the game's fonts lack, name a script font in <code>@fonts</code>, and run <code>Tools/fonts/subset_fonts.py</code> so the subsets take its characters (see <code>Tools/fonts/README.md</code>). The EditMode tests fail until all of that holds. Scripts that need shaping or right-to-left layout (Arabic, Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro does here; the plan says why.</p>
-<h1><a class="anchor" id="autotoc_md318"></a>
+<h1><a class="anchor" id="autotoc_md320"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -289,13 +289,13 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>View/LocalizedText</code>, <code>View/LabelSource</code>   </td><td class="markdownTableBodyNone">The one component on every TMP label, as above   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md319"></a>
+<h1><a class="anchor" id="autotoc_md321"></a>
 Text the code writes</h1>
 <p>Views and controllers take <code>ILocalizer</code> by injection and write from it: the game-over lines (<code>GameOverScreen</code>), the tooltip (<code>LevelUpPopUp</code>, <code>TooltipBanner</code>), the cards (<code>Shared/UpgradeCardText</code>, <code>CardRevealView</code>), the heads-ups (<code>HeadsUpLayer</code>), the launch ribbons (<code>LaunchChoiceController</code>) and the settings captions and language list (<code>SettingsMenuView</code>). What can be on screen while the language changes is written again on the change; the heads-up layer drops its cached lines.</p>
-<h1><a class="anchor" id="autotoc_md320"></a>
+<h1><a class="anchor" id="autotoc_md322"></a>
 Fonts</h1>
 <p>Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana, Han and Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by <code>Tools/fonts/subset_fonts.py</code> (<code>Assets/Fonts/Scripts/</code>, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese, ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on <code>LocalizationSettings</code>.</p>
-<h1><a class="anchor" id="autotoc_md321"></a>
+<h1><a class="anchor" id="autotoc_md323"></a>
 Tests</h1>
 <p><code>Tests/EditMode/Localization/</code>: table and header parsing, locale matching, lookup through inherited tables and the source, plural rules per language, named placeholders and number cultures, the device locale and the kept choice; and the shipped tables (<code>ShippedStringTablesTests</code>): every table in the folder listed and readable, every source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a <code>LocalizedText</code> on every TMP label in the scenes and prefabs, and every script character, the language's name's too, in its language's fonts. </p>
 </div><!-- contents -->

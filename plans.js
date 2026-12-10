@@ -1,757 +1,757 @@
 var plans =
 [
-    [ "Plans", "plans.html#autotoc_md1073", null ],
+    [ "Plans", "plans.html#autotoc_md1075", null ],
     [ "Unbreakable Formations", "plan_unbreakable_formations.html", [
-      [ "Unbreakable Formations", "plan_unbreakable_formations.html#autotoc_md1025", [
-        [ "Goals", "plan_unbreakable_formations.html#autotoc_md1027", null ],
-        [ "How unbreakables move today", "plan_unbreakable_formations.html#autotoc_md1029", null ],
-        [ "What makes an unbreakable red", "plan_unbreakable_formations.html#autotoc_md1031", null ],
-        [ "The glitter effect", "plan_unbreakable_formations.html#autotoc_md1033", null ],
-        [ "Design", "plan_unbreakable_formations.html#autotoc_md1035", [
-          [ "Rules", "plan_unbreakable_formations.html#autotoc_md1036", null ],
-          [ "Shapes on the hex grid", "plan_unbreakable_formations.html#autotoc_md1037", null ],
-          [ "Architecture", "plan_unbreakable_formations.html#autotoc_md1038", null ],
-          [ "Settings (IUnbreakableFormationSettings)", "plan_unbreakable_formations.html#autotoc_md1039", null ]
+      [ "Unbreakable Formations", "plan_unbreakable_formations.html#autotoc_md1027", [
+        [ "Goals", "plan_unbreakable_formations.html#autotoc_md1029", null ],
+        [ "How unbreakables move today", "plan_unbreakable_formations.html#autotoc_md1031", null ],
+        [ "What makes an unbreakable red", "plan_unbreakable_formations.html#autotoc_md1033", null ],
+        [ "The glitter effect", "plan_unbreakable_formations.html#autotoc_md1035", null ],
+        [ "Design", "plan_unbreakable_formations.html#autotoc_md1037", [
+          [ "Rules", "plan_unbreakable_formations.html#autotoc_md1038", null ],
+          [ "Shapes on the hex grid", "plan_unbreakable_formations.html#autotoc_md1039", null ],
+          [ "Architecture", "plan_unbreakable_formations.html#autotoc_md1040", null ],
+          [ "Settings (IUnbreakableFormationSettings)", "plan_unbreakable_formations.html#autotoc_md1041", null ]
         ] ],
-        [ "Open questions", "plan_unbreakable_formations.html#autotoc_md1041", null ],
-        [ "Decisions", "plan_unbreakable_formations.html#autotoc_md1042", null ],
-        [ "As built", "plan_unbreakable_formations.html#autotoc_md1044", [
-          [ "Second pass: several formations and reinforcements (2026-11-13)", "plan_unbreakable_formations.html#autotoc_md1045", null ]
+        [ "Open questions", "plan_unbreakable_formations.html#autotoc_md1043", null ],
+        [ "Decisions", "plan_unbreakable_formations.html#autotoc_md1044", null ],
+        [ "As built", "plan_unbreakable_formations.html#autotoc_md1046", [
+          [ "Second pass: several formations and reinforcements (2026-11-13)", "plan_unbreakable_formations.html#autotoc_md1047", null ]
         ] ],
-        [ "Phases", "plan_unbreakable_formations.html#autotoc_md1046", [
-          [ "Phase 1: Formation logic", "plan_unbreakable_formations.html#autotoc_md1047", null ],
-          [ "Phase 2: Visuals", "plan_unbreakable_formations.html#autotoc_md1048", null ],
-          [ "Phase 3: Docs and playtest", "plan_unbreakable_formations.html#autotoc_md1049", null ]
+        [ "Phases", "plan_unbreakable_formations.html#autotoc_md1048", [
+          [ "Phase 1: Formation logic", "plan_unbreakable_formations.html#autotoc_md1049", null ],
+          [ "Phase 2: Visuals", "plan_unbreakable_formations.html#autotoc_md1050", null ],
+          [ "Phase 3: Docs and playtest", "plan_unbreakable_formations.html#autotoc_md1051", null ]
         ] ],
-        [ "Risks", "plan_unbreakable_formations.html#autotoc_md1051", null ]
+        [ "Risks", "plan_unbreakable_formations.html#autotoc_md1053", null ]
       ] ]
     ] ],
     [ "Bubble Cluster Hit Feedback", "plan_bubble_cluster_hit_feedback.html", [
-      [ "Bubble Cluster Hit Feedback", "plan_bubble_cluster_hit_feedback.html#autotoc_md375", [
-        [ "Goals", "plan_bubble_cluster_hit_feedback.html#autotoc_md377", null ],
-        [ "Root cause of the existing laser rotation bug", "plan_bubble_cluster_hit_feedback.html#autotoc_md379", null ],
-        [ "New interface — IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md381", null ],
-        [ "Discovery and caching", "plan_bubble_cluster_hit_feedback.html#autotoc_md383", [
-          [ "Root components — cache at Bind() time", "plan_bubble_cluster_hit_feedback.html#autotoc_md384", null ],
-          [ "Item visual components — register via ItemDisplayService", "plan_bubble_cluster_hit_feedback.html#autotoc_md385", null ],
-          [ "What goes away", "plan_bubble_cluster_hit_feedback.html#autotoc_md386", null ]
+      [ "Bubble Cluster Hit Feedback", "plan_bubble_cluster_hit_feedback.html#autotoc_md377", [
+        [ "Goals", "plan_bubble_cluster_hit_feedback.html#autotoc_md379", null ],
+        [ "Root cause of the existing laser rotation bug", "plan_bubble_cluster_hit_feedback.html#autotoc_md381", null ],
+        [ "New interface — IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md383", null ],
+        [ "Discovery and caching", "plan_bubble_cluster_hit_feedback.html#autotoc_md385", [
+          [ "Root components — cache at Bind() time", "plan_bubble_cluster_hit_feedback.html#autotoc_md386", null ],
+          [ "Item visual components — register via ItemDisplayService", "plan_bubble_cluster_hit_feedback.html#autotoc_md387", null ],
+          [ "What goes away", "plan_bubble_cluster_hit_feedback.html#autotoc_md388", null ]
         ] ],
-        [ "BalloonView changes", "plan_bubble_cluster_hit_feedback.html#autotoc_md388", [
-          [ "New methods", "plan_bubble_cluster_hit_feedback.html#autotoc_md389", null ],
-          [ "Removed", "plan_bubble_cluster_hit_feedback.html#autotoc_md390", null ],
-          [ "Internal", "plan_bubble_cluster_hit_feedback.html#autotoc_md391", null ]
+        [ "BalloonView changes", "plan_bubble_cluster_hit_feedback.html#autotoc_md390", [
+          [ "New methods", "plan_bubble_cluster_hit_feedback.html#autotoc_md391", null ],
+          [ "Removed", "plan_bubble_cluster_hit_feedback.html#autotoc_md392", null ],
+          [ "Internal", "plan_bubble_cluster_hit_feedback.html#autotoc_md393", null ]
         ] ],
-        [ "BalloonController changes", "plan_bubble_cluster_hit_feedback.html#autotoc_md393", null ],
-        [ "SoapBubbleClusterVariant — implements IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md395", [
-          [ "C# mirror of shader bubble layouts", "plan_bubble_cluster_hit_feedback.html#autotoc_md396", null ],
-          [ "GetVfxWorldPosition", "plan_bubble_cluster_hit_feedback.html#autotoc_md397", null ],
-          [ "OnHit — spin impulse", "plan_bubble_cluster_hit_feedback.html#autotoc_md398", null ],
-          [ "OnPrePop", "plan_bubble_cluster_hit_feedback.html#autotoc_md399", null ]
+        [ "BalloonController changes", "plan_bubble_cluster_hit_feedback.html#autotoc_md395", null ],
+        [ "SoapBubbleClusterVariant — implements IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md397", [
+          [ "C# mirror of shader bubble layouts", "plan_bubble_cluster_hit_feedback.html#autotoc_md398", null ],
+          [ "GetVfxWorldPosition", "plan_bubble_cluster_hit_feedback.html#autotoc_md399", null ],
+          [ "OnHit — spin impulse", "plan_bubble_cluster_hit_feedback.html#autotoc_md400", null ],
+          [ "OnPrePop", "plan_bubble_cluster_hit_feedback.html#autotoc_md401", null ]
         ] ],
-        [ "LaserItemRotation — migrates to IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md401", null ],
-        [ "File summary", "plan_bubble_cluster_hit_feedback.html#autotoc_md403", null ],
-        [ "Open questions", "plan_bubble_cluster_hit_feedback.html#autotoc_md405", null ]
+        [ "LaserItemRotation — migrates to IBalloonHitHandler", "plan_bubble_cluster_hit_feedback.html#autotoc_md403", null ],
+        [ "File summary", "plan_bubble_cluster_hit_feedback.html#autotoc_md405", null ],
+        [ "Open questions", "plan_bubble_cluster_hit_feedback.html#autotoc_md407", null ]
       ] ]
     ] ],
     [ "Grid Actor Expansion — Phase 8+", "plan_grid_actor_expansion.html", [
-      [ "Grid Actor Expansion — Phase 8+", "plan_grid_actor_expansion.html#autotoc_md663", [
-        [ "Orientation", "plan_grid_actor_expansion.html#autotoc_md665", null ],
-        [ "Actor Vocabulary — Design Reference", "plan_grid_actor_expansion.html#autotoc_md667", [
-          [ "Balloon archetypes", "plan_grid_actor_expansion.html#autotoc_md668", null ],
-          [ "Grid actor archetypes", "plan_grid_actor_expansion.html#autotoc_md669", null ],
-          [ "Hit controller pattern for non-balloon actors", "plan_grid_actor_expansion.html#autotoc_md670", null ]
+      [ "Grid Actor Expansion — Phase 8+", "plan_grid_actor_expansion.html#autotoc_md665", [
+        [ "Orientation", "plan_grid_actor_expansion.html#autotoc_md667", null ],
+        [ "Actor Vocabulary — Design Reference", "plan_grid_actor_expansion.html#autotoc_md669", [
+          [ "Balloon archetypes", "plan_grid_actor_expansion.html#autotoc_md670", null ],
+          [ "Grid actor archetypes", "plan_grid_actor_expansion.html#autotoc_md671", null ],
+          [ "Hit controller pattern for non-balloon actors", "plan_grid_actor_expansion.html#autotoc_md672", null ]
         ] ],
-        [ "Phases", "plan_grid_actor_expansion.html#autotoc_md672", [
-          [ "✅ Phase 8.0 — Spawner Coordination", "plan_grid_actor_expansion.html#autotoc_md674", [
-            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md675", null ]
+        [ "Phases", "plan_grid_actor_expansion.html#autotoc_md674", [
+          [ "✅ Phase 8.0 — Spawner Coordination", "plan_grid_actor_expansion.html#autotoc_md676", [
+            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md677", null ]
           ] ],
-          [ "✅ Phase 8.1a — Absorb Routing", "plan_grid_actor_expansion.html#autotoc_md677", [
-            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md678", null ]
+          [ "✅ Phase 8.1a — Absorb Routing", "plan_grid_actor_expansion.html#autotoc_md679", [
+            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md680", null ]
           ] ],
-          [ "✅ Phase 8.1b — DamageContext API Migration", "plan_grid_actor_expansion.html#autotoc_md680", [
-            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md681", null ]
+          [ "✅ Phase 8.1b — DamageContext API Migration", "plan_grid_actor_expansion.html#autotoc_md682", [
+            [ "What was built", "plan_grid_actor_expansion.html#autotoc_md683", null ]
           ] ],
-          [ "Phase 8.1c — UnbreakableBalloonModel + BalloonModelBase Cleanup", "plan_grid_actor_expansion.html#autotoc_md683", [
-            [ "UnbreakableBalloonModel", "plan_grid_actor_expansion.html#autotoc_md684", null ],
-            [ "ScoreValue on BalloonModelBase", "plan_grid_actor_expansion.html#autotoc_md685", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md686", null ]
+          [ "Phase 8.1c — UnbreakableBalloonModel + BalloonModelBase Cleanup", "plan_grid_actor_expansion.html#autotoc_md685", [
+            [ "UnbreakableBalloonModel", "plan_grid_actor_expansion.html#autotoc_md686", null ],
+            [ "ScoreValue on BalloonModelBase", "plan_grid_actor_expansion.html#autotoc_md687", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md688", null ]
           ] ],
-          [ "Phase 8.2a — Structural Actors (Puff + Bush)", "plan_grid_actor_expansion.html#autotoc_md688", [
-            [ "Folder structure", "plan_grid_actor_expansion.html#autotoc_md689", null ],
-            [ "Files", "plan_grid_actor_expansion.html#autotoc_md690", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md691", null ]
+          [ "Phase 8.2a — Structural Actors (Puff + Bush)", "plan_grid_actor_expansion.html#autotoc_md690", [
+            [ "Folder structure", "plan_grid_actor_expansion.html#autotoc_md691", null ],
+            [ "Files", "plan_grid_actor_expansion.html#autotoc_md692", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md693", null ]
           ] ],
-          [ "Phase 8.2b — Indestructible Hitable Actors (Deflector + Absorber)", "plan_grid_actor_expansion.html#autotoc_md693", [
-            [ "Files", "plan_grid_actor_expansion.html#autotoc_md694", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md695", null ]
+          [ "Phase 8.2b — Indestructible Hitable Actors (Deflector + Absorber)", "plan_grid_actor_expansion.html#autotoc_md695", [
+            [ "Files", "plan_grid_actor_expansion.html#autotoc_md696", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md697", null ]
           ] ],
-          [ "Phase 8.2c — Gatekeeper + GridActorHitController", "plan_grid_actor_expansion.html#autotoc_md697", [
-            [ "Files", "plan_grid_actor_expansion.html#autotoc_md698", null ],
-            [ "GatekeeperActorModel", "plan_grid_actor_expansion.html#autotoc_md699", null ],
-            [ "GridActorHitController", "plan_grid_actor_expansion.html#autotoc_md700", null ],
-            [ "NudgeOverrides cleanup on BalloonModelBase", "plan_grid_actor_expansion.html#autotoc_md701", null ],
-            [ "NudgeService decoupling (done alongside 8.2c)", "plan_grid_actor_expansion.html#autotoc_md702", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md703", null ]
+          [ "Phase 8.2c — Gatekeeper + GridActorHitController", "plan_grid_actor_expansion.html#autotoc_md699", [
+            [ "Files", "plan_grid_actor_expansion.html#autotoc_md700", null ],
+            [ "GatekeeperActorModel", "plan_grid_actor_expansion.html#autotoc_md701", null ],
+            [ "GridActorHitController", "plan_grid_actor_expansion.html#autotoc_md702", null ],
+            [ "NudgeOverrides cleanup on BalloonModelBase", "plan_grid_actor_expansion.html#autotoc_md703", null ],
+            [ "NudgeService decoupling (done alongside 8.2c)", "plan_grid_actor_expansion.html#autotoc_md704", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md705", null ]
           ] ],
-          [ "Phase 8.3 — Procedural Placement Engine", "plan_grid_actor_expansion.html#autotoc_md705", [
-            [ "Design", "plan_grid_actor_expansion.html#autotoc_md706", null ],
-            [ "Migration path", "plan_grid_actor_expansion.html#autotoc_md707", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md708", null ]
+          [ "Phase 8.3 — Procedural Placement Engine", "plan_grid_actor_expansion.html#autotoc_md707", [
+            [ "Design", "plan_grid_actor_expansion.html#autotoc_md708", null ],
+            [ "Migration path", "plan_grid_actor_expansion.html#autotoc_md709", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md710", null ]
           ] ],
-          [ "Phase 8.4 — Difficulty + Level Coupling", "plan_grid_actor_expansion.html#autotoc_md710", [
-            [ "Design", "plan_grid_actor_expansion.html#autotoc_md711", null ],
-            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md712", null ]
+          [ "Phase 8.4 — Difficulty + Level Coupling", "plan_grid_actor_expansion.html#autotoc_md712", [
+            [ "Design", "plan_grid_actor_expansion.html#autotoc_md713", null ],
+            [ "Failing tests", "plan_grid_actor_expansion.html#autotoc_md714", null ]
           ] ]
         ] ],
-        [ "Open Questions", "plan_grid_actor_expansion.html#autotoc_md714", null ],
-        [ "Current State", "plan_grid_actor_expansion.html#autotoc_md716", null ]
+        [ "Open Questions", "plan_grid_actor_expansion.html#autotoc_md716", null ],
+        [ "Current State", "plan_grid_actor_expansion.html#autotoc_md718", null ]
       ] ]
     ] ],
     [ "Content Production Plan — Pre-8.3 Assets", "plan_content_production.html", [
-      [ "Content Production Plan — Pre-8.3 Assets", "plan_content_production.html#autotoc_md445", [
-        [ "Context", "plan_content_production.html#autotoc_md447", null ],
-        [ "Asset status overview", "plan_content_production.html#autotoc_md449", null ],
-        [ "Shared infrastructure needed", "plan_content_production.html#autotoc_md451", [
-          [ "IHasScoreColor — score attribution ✅ Complete", "plan_content_production.html#autotoc_md452", null ],
-          [ "GridActorConfiguration ScriptableObject", "plan_content_production.html#autotoc_md454", null ],
-          [ "GridActorView prefab root pattern", "plan_content_production.html#autotoc_md455", null ]
+      [ "Content Production Plan — Pre-8.3 Assets", "plan_content_production.html#autotoc_md447", [
+        [ "Context", "plan_content_production.html#autotoc_md449", null ],
+        [ "Asset status overview", "plan_content_production.html#autotoc_md451", null ],
+        [ "Shared infrastructure needed", "plan_content_production.html#autotoc_md453", [
+          [ "IHasScoreColor — score attribution ✅ Complete", "plan_content_production.html#autotoc_md454", null ],
+          [ "GridActorConfiguration ScriptableObject", "plan_content_production.html#autotoc_md456", null ],
+          [ "GridActorView prefab root pattern", "plan_content_production.html#autotoc_md457", null ]
         ] ],
-        [ "Per-actor detail", "plan_content_production.html#autotoc_md457", [
-          [ "Soap Cluster ✅ Done", "plan_content_production.html#autotoc_md459", null ],
-          [ "Puff ✅ Done", "plan_content_production.html#autotoc_md461", null ],
-          [ "Bush ✅ Done", "plan_content_production.html#autotoc_md463", null ],
-          [ "Deflector", "plan_content_production.html#autotoc_md465", null ],
-          [ "Absorber", "plan_content_production.html#autotoc_md467", null ],
-          [ "Gatekeeper", "plan_content_production.html#autotoc_md469", null ]
+        [ "Per-actor detail", "plan_content_production.html#autotoc_md459", [
+          [ "Soap Cluster ✅ Done", "plan_content_production.html#autotoc_md461", null ],
+          [ "Puff ✅ Done", "plan_content_production.html#autotoc_md463", null ],
+          [ "Bush ✅ Done", "plan_content_production.html#autotoc_md465", null ],
+          [ "Deflector", "plan_content_production.html#autotoc_md467", null ],
+          [ "Absorber", "plan_content_production.html#autotoc_md469", null ],
+          [ "Gatekeeper", "plan_content_production.html#autotoc_md471", null ]
         ] ],
-        [ "Suggested production order", "plan_content_production.html#autotoc_md471", null ],
-        [ "Asset folder conventions", "plan_content_production.html#autotoc_md473", null ],
-        [ "Open questions for art direction", "plan_content_production.html#autotoc_md475", null ]
+        [ "Suggested production order", "plan_content_production.html#autotoc_md473", null ],
+        [ "Asset folder conventions", "plan_content_production.html#autotoc_md475", null ],
+        [ "Open questions for art direction", "plan_content_production.html#autotoc_md477", null ]
       ] ]
     ] ],
     [ "Future Ideas & Improvements", "plan_future_ideas.html", [
-      [ "Future Ideas & Improvements", "plan_future_ideas.html#autotoc_md531", [
-        [ "1 — VFX Improvements", "plan_future_ideas.html#autotoc_md533", [
-          [ "1.1 Unbreakable Pop VFX — Falling Debris", "plan_future_ideas.html#autotoc_md534", null ],
-          [ "1.2 Soap Cluster Pop VFX", "plan_future_ideas.html#autotoc_md535", null ],
-          [ "1.3 Deflector Bounce VFX", "plan_future_ideas.html#autotoc_md536", null ],
-          [ "1.4 Absorber Consume VFX", "plan_future_ideas.html#autotoc_md537", null ],
-          [ "1.5 Gatekeeper Hit + Break VFX", "plan_future_ideas.html#autotoc_md538", null ]
+      [ "Future Ideas & Improvements", "plan_future_ideas.html#autotoc_md533", [
+        [ "1 — VFX Improvements", "plan_future_ideas.html#autotoc_md535", [
+          [ "1.1 Unbreakable Pop VFX — Falling Debris", "plan_future_ideas.html#autotoc_md536", null ],
+          [ "1.2 Soap Cluster Pop VFX", "plan_future_ideas.html#autotoc_md537", null ],
+          [ "1.3 Deflector Bounce VFX", "plan_future_ideas.html#autotoc_md538", null ],
+          [ "1.4 Absorber Consume VFX", "plan_future_ideas.html#autotoc_md539", null ],
+          [ "1.5 Gatekeeper Hit + Break VFX", "plan_future_ideas.html#autotoc_md540", null ]
         ] ],
-        [ "2 — Spawn Weights, Pity System & Streak Balancing", "plan_future_ideas.html#autotoc_md540", [
-          [ "2.1 Per-Level Balloon & Item Weights", "plan_future_ideas.html#autotoc_md541", null ],
-          [ "2.2 Pity System for Weight Randoms", "plan_future_ideas.html#autotoc_md542", null ],
-          [ "2.3 Color Streak Balancing", "plan_future_ideas.html#autotoc_md543", null ],
-          [ "2.4 Full Grid Clear-Out Calculation", "plan_future_ideas.html#autotoc_md544", null ]
+        [ "2 — Spawn Weights, Pity System & Streak Balancing", "plan_future_ideas.html#autotoc_md542", [
+          [ "2.1 Per-Level Balloon & Item Weights", "plan_future_ideas.html#autotoc_md543", null ],
+          [ "2.2 Pity System for Weight Randoms", "plan_future_ideas.html#autotoc_md544", null ],
+          [ "2.3 Color Streak Balancing", "plan_future_ideas.html#autotoc_md545", null ],
+          [ "2.4 Full Grid Clear-Out Calculation", "plan_future_ideas.html#autotoc_md546", null ]
         ] ],
-        [ "3 — Custom Level Editor", "plan_future_ideas.html#autotoc_md546", [
-          [ "3.1 Level Sequence Model", "plan_future_ideas.html#autotoc_md547", null ],
-          [ "3.2 LevelDefinition ScriptableObject", "plan_future_ideas.html#autotoc_md548", null ],
-          [ "3.3 Custom Level Editor Window (Unity Editor)", "plan_future_ideas.html#autotoc_md549", null ],
-          [ "3.4 Level Sequence Integration", "plan_future_ideas.html#autotoc_md550", null ]
+        [ "3 — Custom Level Editor", "plan_future_ideas.html#autotoc_md548", [
+          [ "3.1 Level Sequence Model", "plan_future_ideas.html#autotoc_md549", null ],
+          [ "3.2 LevelDefinition ScriptableObject", "plan_future_ideas.html#autotoc_md550", null ],
+          [ "3.3 Custom Level Editor Window (Unity Editor)", "plan_future_ideas.html#autotoc_md551", null ],
+          [ "3.4 Level Sequence Integration", "plan_future_ideas.html#autotoc_md552", null ]
         ] ],
-        [ "4 — Tutorial System & Pacing", "plan_future_ideas.html#autotoc_md552", [
-          [ "4.1 Tutorial Trigger System", "plan_future_ideas.html#autotoc_md553", null ],
-          [ "4.2 Tutorial Sequence Definition", "plan_future_ideas.html#autotoc_md554", null ],
-          [ "4.3 Pacing — Suggested Actor Introduction Order", "plan_future_ideas.html#autotoc_md555", null ],
-          [ "4.4 Tutorial UI", "plan_future_ideas.html#autotoc_md556", null ],
-          [ "4.5 Persistence", "plan_future_ideas.html#autotoc_md557", null ]
+        [ "4 — Tutorial System & Pacing", "plan_future_ideas.html#autotoc_md554", [
+          [ "4.1 Tutorial Trigger System", "plan_future_ideas.html#autotoc_md555", null ],
+          [ "4.2 Tutorial Sequence Definition", "plan_future_ideas.html#autotoc_md556", null ],
+          [ "4.3 Pacing — Suggested Actor Introduction Order", "plan_future_ideas.html#autotoc_md557", null ],
+          [ "4.4 Tutorial UI", "plan_future_ideas.html#autotoc_md558", null ],
+          [ "4.5 Persistence", "plan_future_ideas.html#autotoc_md559", null ]
         ] ],
-        [ "5 — Relocated Future Ideas", "plan_future_ideas.html#autotoc_md559", [
-          [ "5.1 Soap Cluster Merge (from PLAN-ContentProduction + PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md560", null ],
-          [ "5.2 Unbreakable Roam (from PLAN-ContentProduction) — ✅ SHIPPED 2026-07-12", "plan_future_ideas.html#autotoc_md561", null ],
-          [ "5.3 New Balloon Archetypes (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md562", null ],
-          [ "5.4 New Grid Actor Archetypes (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md563", null ],
-          [ "5.5 IPassThrough Behaviour Extensions (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md564", null ],
-          [ "5.6 Spider Web Obstacle (from PLAN-SpiderWeb)", "plan_future_ideas.html#autotoc_md565", null ]
+        [ "5 — Relocated Future Ideas", "plan_future_ideas.html#autotoc_md561", [
+          [ "5.1 Soap Cluster Merge (from PLAN-ContentProduction + PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md562", null ],
+          [ "5.2 Unbreakable Roam (from PLAN-ContentProduction) — ✅ SHIPPED 2026-07-12", "plan_future_ideas.html#autotoc_md563", null ],
+          [ "5.3 New Balloon Archetypes (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md564", null ],
+          [ "5.4 New Grid Actor Archetypes (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md565", null ],
+          [ "5.5 IPassThrough Behaviour Extensions (from PLAN-GridActorExpansion)", "plan_future_ideas.html#autotoc_md566", null ],
+          [ "5.6 Spider Web Obstacle (from PLAN-SpiderWeb)", "plan_future_ideas.html#autotoc_md567", null ]
         ] ],
-        [ "6 — Puff Cloud Polish & Performance", "plan_future_ideas.html#autotoc_md567", [
-          [ "6.1 Visual Polish", "plan_future_ideas.html#autotoc_md568", null ],
-          [ "6.2 Performance & Device Scaling", "plan_future_ideas.html#autotoc_md569", null ],
-          [ "6.3 Edge Cases", "plan_future_ideas.html#autotoc_md570", null ]
+        [ "6 — Puff Cloud Polish & Performance", "plan_future_ideas.html#autotoc_md569", [
+          [ "6.1 Visual Polish", "plan_future_ideas.html#autotoc_md570", null ],
+          [ "6.2 Performance & Device Scaling", "plan_future_ideas.html#autotoc_md571", null ],
+          [ "6.3 Edge Cases", "plan_future_ideas.html#autotoc_md572", null ]
         ] ],
-        [ "7 — Vertical Cloud Drift", "plan_future_ideas.html#autotoc_md572", null ],
-        [ "8 — Timed Release: Balloon Pass-Through Delay", "plan_future_ideas.html#autotoc_md574", [
-          [ "8.1 Current Behaviour", "plan_future_ideas.html#autotoc_md575", null ],
-          [ "8.2 Proposed Flow", "plan_future_ideas.html#autotoc_md576", null ],
-          [ "8.3 Model Sketch", "plan_future_ideas.html#autotoc_md577", null ],
-          [ "8.4 Balancer Changes", "plan_future_ideas.html#autotoc_md578", null ],
-          [ "8.5 Visual Feedback", "plan_future_ideas.html#autotoc_md579", null ],
-          [ "8.6 Relationship to Existing Pass-Through Ideas", "plan_future_ideas.html#autotoc_md580", null ],
-          [ "8.7 Open Questions", "plan_future_ideas.html#autotoc_md581", null ]
+        [ "7 — Vertical Cloud Drift", "plan_future_ideas.html#autotoc_md574", null ],
+        [ "8 — Timed Release: Balloon Pass-Through Delay", "plan_future_ideas.html#autotoc_md576", [
+          [ "8.1 Current Behaviour", "plan_future_ideas.html#autotoc_md577", null ],
+          [ "8.2 Proposed Flow", "plan_future_ideas.html#autotoc_md578", null ],
+          [ "8.3 Model Sketch", "plan_future_ideas.html#autotoc_md579", null ],
+          [ "8.4 Balancer Changes", "plan_future_ideas.html#autotoc_md580", null ],
+          [ "8.5 Visual Feedback", "plan_future_ideas.html#autotoc_md581", null ],
+          [ "8.6 Relationship to Existing Pass-Through Ideas", "plan_future_ideas.html#autotoc_md582", null ],
+          [ "8.7 Open Questions", "plan_future_ideas.html#autotoc_md583", null ]
         ] ],
-        [ "Open Questions", "plan_future_ideas.html#autotoc_md583", null ],
-        [ "9 — Quality Settings System", "plan_future_ideas.html#autotoc_md585", [
-          [ "9.1 Architecture", "plan_future_ideas.html#autotoc_md586", null ],
-          [ "9.2 Parameter Inventory", "plan_future_ideas.html#autotoc_md587", [
-            [ "Shader Keywords (GPU cost)", "plan_future_ideas.html#autotoc_md588", null ],
-            [ "Disturbance Field (GPU + memory)", "plan_future_ideas.html#autotoc_md589", null ],
-            [ "Unbreakable Balloon GrabPass (GPU — single highest-cost operation)", "plan_future_ideas.html#autotoc_md590", null ],
-            [ "Particle VFX (GPU fill rate + CPU simulation)", "plan_future_ideas.html#autotoc_md591", null ],
-            [ "Projectile Trail (GPU fill rate)", "plan_future_ideas.html#autotoc_md592", null ],
-            [ "Procedural Shader Octave Count", "plan_future_ideas.html#autotoc_md593", null ],
-            [ "Animation Quality", "plan_future_ideas.html#autotoc_md594", null ],
-            [ "Pool Sizes", "plan_future_ideas.html#autotoc_md595", null ]
+        [ "Open Questions", "plan_future_ideas.html#autotoc_md585", null ],
+        [ "9 — Quality Settings System", "plan_future_ideas.html#autotoc_md587", [
+          [ "9.1 Architecture", "plan_future_ideas.html#autotoc_md588", null ],
+          [ "9.2 Parameter Inventory", "plan_future_ideas.html#autotoc_md589", [
+            [ "Shader Keywords (GPU cost)", "plan_future_ideas.html#autotoc_md590", null ],
+            [ "Disturbance Field (GPU + memory)", "plan_future_ideas.html#autotoc_md591", null ],
+            [ "Unbreakable Balloon GrabPass (GPU — single highest-cost operation)", "plan_future_ideas.html#autotoc_md592", null ],
+            [ "Particle VFX (GPU fill rate + CPU simulation)", "plan_future_ideas.html#autotoc_md593", null ],
+            [ "Projectile Trail (GPU fill rate)", "plan_future_ideas.html#autotoc_md594", null ],
+            [ "Procedural Shader Octave Count", "plan_future_ideas.html#autotoc_md595", null ],
+            [ "Animation Quality", "plan_future_ideas.html#autotoc_md596", null ],
+            [ "Pool Sizes", "plan_future_ideas.html#autotoc_md597", null ]
           ] ],
-          [ "9.3 Suggested Tier Thresholds", "plan_future_ideas.html#autotoc_md596", null ],
-          [ "9.4 Implementation Priorities", "plan_future_ideas.html#autotoc_md597", null ],
-          [ "9.5 Open Questions", "plan_future_ideas.html#autotoc_md598", null ]
+          [ "9.3 Suggested Tier Thresholds", "plan_future_ideas.html#autotoc_md598", null ],
+          [ "9.4 Implementation Priorities", "plan_future_ideas.html#autotoc_md599", null ],
+          [ "9.5 Open Questions", "plan_future_ideas.html#autotoc_md600", null ]
         ] ],
-        [ "10 — Baked Noise Texture for Puff Clouds", "plan_future_ideas.html#autotoc_md600", null ],
-        [ "11 — Runtime Bush Baking at Preload", "plan_future_ideas.html#autotoc_md602", null ],
-        [ "12 — Losing Conditions", "plan_future_ideas.html#autotoc_md604", [
-          [ "12.1 Grid encroachment — the natural fit (Puzzle Bobble lineage)", "plan_future_ideas.html#autotoc_md605", null ],
-          [ "12.2 Resource economy — make the existing Shield item matter", "plan_future_ideas.html#autotoc_md606", null ],
-          [ "12.3 Clock / turn pressure — score-attack flavor", "plan_future_ideas.html#autotoc_md607", null ],
-          [ "12.4 Lockout / soft-lock (safety net, not a headline mechanic)", "plan_future_ideas.html#autotoc_md608", null ],
-          [ "12.5 How these compose", "plan_future_ideas.html#autotoc_md609", null ]
+        [ "10 — Baked Noise Texture for Puff Clouds", "plan_future_ideas.html#autotoc_md602", null ],
+        [ "11 — Runtime Bush Baking at Preload", "plan_future_ideas.html#autotoc_md604", null ],
+        [ "12 — Losing Conditions", "plan_future_ideas.html#autotoc_md606", [
+          [ "12.1 Grid encroachment — the natural fit (Puzzle Bobble lineage)", "plan_future_ideas.html#autotoc_md607", null ],
+          [ "12.2 Resource economy — make the existing Shield item matter", "plan_future_ideas.html#autotoc_md608", null ],
+          [ "12.3 Clock / turn pressure — score-attack flavor", "plan_future_ideas.html#autotoc_md609", null ],
+          [ "12.4 Lockout / soft-lock (safety net, not a headline mechanic)", "plan_future_ideas.html#autotoc_md610", null ],
+          [ "12.5 How these compose", "plan_future_ideas.html#autotoc_md611", null ]
         ] ],
-        [ "13 — Roguelike Run Modifiers (Unlockables)", "plan_future_ideas.html#autotoc_md611", [
-          [ "13.1 Concept", "plan_future_ideas.html#autotoc_md612", null ],
-          [ "13.2 When unlocks are offered", "plan_future_ideas.html#autotoc_md613", null ],
-          [ "13.3 Model sketch", "plan_future_ideas.html#autotoc_md614", null ],
-          [ "13.4 Passive modifier ideas", "plan_future_ideas.html#autotoc_md615", null ],
-          [ "13.5 Active \"spawn now\" + grid-effect ideas", "plan_future_ideas.html#autotoc_md616", null ],
-          [ "13.6 Integration points (existing systems)", "plan_future_ideas.html#autotoc_md617", null ],
-          [ "13.7 Card presentation (the open visual question)", "plan_future_ideas.html#autotoc_md618", null ],
-          [ "13.8 Open questions", "plan_future_ideas.html#autotoc_md619", null ]
+        [ "13 — Roguelike Run Modifiers (Unlockables)", "plan_future_ideas.html#autotoc_md613", [
+          [ "13.1 Concept", "plan_future_ideas.html#autotoc_md614", null ],
+          [ "13.2 When unlocks are offered", "plan_future_ideas.html#autotoc_md615", null ],
+          [ "13.3 Model sketch", "plan_future_ideas.html#autotoc_md616", null ],
+          [ "13.4 Passive modifier ideas", "plan_future_ideas.html#autotoc_md617", null ],
+          [ "13.5 Active \"spawn now\" + grid-effect ideas", "plan_future_ideas.html#autotoc_md618", null ],
+          [ "13.6 Integration points (existing systems)", "plan_future_ideas.html#autotoc_md619", null ],
+          [ "13.7 Card presentation (the open visual question)", "plan_future_ideas.html#autotoc_md620", null ],
+          [ "13.8 Open questions", "plan_future_ideas.html#autotoc_md621", null ]
         ] ],
-        [ "14 — Level Pacing Follow-ups (post-ship)", "plan_future_ideas.html#autotoc_md621", [
-          [ "14.1 Jump-to-level cheat — ✅ SHIPPED", "plan_future_ideas.html#autotoc_md622", null ],
-          [ "14.2 Extract a shared LevelPacingValidator — ✅ SHIPPED", "plan_future_ideas.html#autotoc_md623", null ],
-          [ "14.3 Escalate LevelDifficultyResolver.FallbackParameters to a hard failure", "plan_future_ideas.html#autotoc_md624", null ]
+        [ "14 — Level Pacing Follow-ups (post-ship)", "plan_future_ideas.html#autotoc_md623", [
+          [ "14.1 Jump-to-level cheat — ✅ SHIPPED", "plan_future_ideas.html#autotoc_md624", null ],
+          [ "14.2 Extract a shared LevelPacingValidator — ✅ SHIPPED", "plan_future_ideas.html#autotoc_md625", null ],
+          [ "14.3 Escalate LevelDifficultyResolver.FallbackParameters to a hard failure", "plan_future_ideas.html#autotoc_md626", null ]
         ] ],
-        [ "15 — Level-Up Point Carry-Over (2026-07-18)", "plan_future_ideas.html#autotoc_md625", null ],
-        [ "16 — Grand Antiprism: the 100 denomination (2026-07-19)", "plan_future_ideas.html#autotoc_md626", null ],
-        [ "Bush Visual Polish", "plan_future_ideas.html#autotoc_md628", null ]
+        [ "15 — Level-Up Point Carry-Over (2026-07-18)", "plan_future_ideas.html#autotoc_md627", null ],
+        [ "16 — Grand Antiprism: the 100 denomination (2026-07-19)", "plan_future_ideas.html#autotoc_md628", null ],
+        [ "Bush Visual Polish", "plan_future_ideas.html#autotoc_md630", null ]
       ] ]
     ] ],
     [ "HDR Rendering", "plan_hdr.html", [
-      [ "HDR rendering — where the range goes, and how to switch it on", "plan_hdr.html#autotoc_md717", [
-        [ "What HDR buys this game", "plan_hdr.html#autotoc_md719", null ],
-        [ "The pipeline today (verified 2026-11-10)", "plan_hdr.html#autotoc_md721", [
-          [ "Offscreen cameras and render targets", "plan_hdr.html#autotoc_md722", null ]
+      [ "HDR rendering — where the range goes, and how to switch it on", "plan_hdr.html#autotoc_md719", [
+        [ "What HDR buys this game", "plan_hdr.html#autotoc_md721", null ],
+        [ "The pipeline today (verified 2026-11-10)", "plan_hdr.html#autotoc_md723", [
+          [ "Offscreen cameras and render targets", "plan_hdr.html#autotoc_md724", null ]
         ] ],
-        [ "Where the range goes — the asset sweep", "plan_hdr.html#autotoc_md724", [
-          [ "Tier 1 — large payoff, little or no new authoring", "plan_hdr.html#autotoc_md725", null ],
-          [ "Tier 2 — good payoff, needs authoring or a small shader change", "plan_hdr.html#autotoc_md726", null ],
-          [ "Tier 3 — leave alone, or watch for damage", "plan_hdr.html#autotoc_md727", null ]
+        [ "Where the range goes — the asset sweep", "plan_hdr.html#autotoc_md726", [
+          [ "Tier 1 — large payoff, little or no new authoring", "plan_hdr.html#autotoc_md727", null ],
+          [ "Tier 2 — good payoff, needs authoring or a small shader change", "plan_hdr.html#autotoc_md728", null ],
+          [ "Tier 3 — leave alone, or watch for damage", "plan_hdr.html#autotoc_md729", null ]
         ] ],
-        [ "Cost and trade-offs", "plan_hdr.html#autotoc_md729", [
-          [ "Format", "plan_hdr.html#autotoc_md730", null ],
-          [ "Fixed cost of HDR", "plan_hdr.html#autotoc_md731", null ],
-          [ "Bloom", "plan_hdr.html#autotoc_md732", null ],
-          [ "On-tile post-processing", "plan_hdr.html#autotoc_md733", null ],
-          [ "Platforms", "plan_hdr.html#autotoc_md734", null ],
-          [ "Gamma colour space", "plan_hdr.html#autotoc_md735", null ],
-          [ "What happens to the scenario grade", "plan_hdr.html#autotoc_md736", null ]
+        [ "Cost and trade-offs", "plan_hdr.html#autotoc_md731", [
+          [ "Format", "plan_hdr.html#autotoc_md732", null ],
+          [ "Fixed cost of HDR", "plan_hdr.html#autotoc_md733", null ],
+          [ "Bloom", "plan_hdr.html#autotoc_md734", null ],
+          [ "On-tile post-processing", "plan_hdr.html#autotoc_md735", null ],
+          [ "Platforms", "plan_hdr.html#autotoc_md736", null ],
+          [ "Gamma colour space", "plan_hdr.html#autotoc_md737", null ],
+          [ "What happens to the scenario grade", "plan_hdr.html#autotoc_md738", null ]
         ] ],
-        [ "Phases", "plan_hdr.html#autotoc_md738", [
-          [ "Phase 0 — prep that changes nothing on screen", "plan_hdr.html#autotoc_md739", null ],
-          [ "Phase 1 — switch the pipeline (Editor, with the user)", "plan_hdr.html#autotoc_md740", [
-            [ "Findings from the Editor (2026-11-11)", "plan_hdr.html#autotoc_md741", null ]
+        [ "Phases", "plan_hdr.html#autotoc_md740", [
+          [ "Phase 0 — prep that changes nothing on screen", "plan_hdr.html#autotoc_md741", null ],
+          [ "Phase 1 — switch the pipeline (Editor, with the user)", "plan_hdr.html#autotoc_md742", [
+            [ "Findings from the Editor (2026-11-11)", "plan_hdr.html#autotoc_md743", null ]
           ] ],
-          [ "Phase 2 — the effects that should glow", "plan_hdr.html#autotoc_md742", null ],
-          [ "Phase 3 — bloom on device", "plan_hdr.html#autotoc_md743", null ],
-          [ "Phase 4 — optional follow-ups", "plan_hdr.html#autotoc_md744", null ]
+          [ "Phase 2 — the effects that should glow", "plan_hdr.html#autotoc_md744", null ],
+          [ "Phase 3 — bloom on device", "plan_hdr.html#autotoc_md745", null ],
+          [ "Phase 4 — optional follow-ups", "plan_hdr.html#autotoc_md746", null ]
         ] ],
-        [ "Decisions (2026-11-10)", "plan_hdr.html#autotoc_md746", [
-          [ "What ACES meant for this plan (superseded by Neutral)", "plan_hdr.html#autotoc_md747", null ]
+        [ "Decisions (2026-11-10)", "plan_hdr.html#autotoc_md748", [
+          [ "What ACES meant for this plan (superseded by Neutral)", "plan_hdr.html#autotoc_md749", null ]
         ] ]
       ] ]
     ] ],
     [ "Colour Balance", "plan_color_balance.html", [
-      [ "Colour balance — crisp gameplay colours over every scene", "plan_color_balance.html#autotoc_md428", [
-        [ "The eight colours", "plan_color_balance.html#autotoc_md430", null ],
-        [ "What the research says", "plan_color_balance.html#autotoc_md432", null ],
-        [ "Targets", "plan_color_balance.html#autotoc_md434", null ],
-        [ "Phases", "plan_color_balance.html#autotoc_md436", [
-          [ "Phase 1 — a hue-preserving tonemapper, and no lift · done", "plan_color_balance.html#autotoc_md437", null ],
-          [ "Phase 2 — night darkens the backdrop, not the balloons · balloon body done", "plan_color_balance.html#autotoc_md438", null ],
-          [ "Phase 3 — palette · red done", "plan_color_balance.html#autotoc_md439", null ],
-          [ "Phase 4 — glow only on emitters", "plan_color_balance.html#autotoc_md440", null ]
+      [ "Colour balance — crisp gameplay colours over every scene", "plan_color_balance.html#autotoc_md430", [
+        [ "The eight colours", "plan_color_balance.html#autotoc_md432", null ],
+        [ "What the research says", "plan_color_balance.html#autotoc_md434", null ],
+        [ "Targets", "plan_color_balance.html#autotoc_md436", null ],
+        [ "Phases", "plan_color_balance.html#autotoc_md438", [
+          [ "Phase 1 — a hue-preserving tonemapper, and no lift · done", "plan_color_balance.html#autotoc_md439", null ],
+          [ "Phase 2 — night darkens the backdrop, not the balloons · balloon body done", "plan_color_balance.html#autotoc_md440", null ],
+          [ "Phase 3 — palette · red done", "plan_color_balance.html#autotoc_md441", null ],
+          [ "Phase 4 — glow only on emitters", "plan_color_balance.html#autotoc_md442", null ]
         ] ],
-        [ "Measurements", "plan_color_balance.html#autotoc_md442", null ],
-        [ "References", "plan_color_balance.html#autotoc_md444", null ]
+        [ "Measurements", "plan_color_balance.html#autotoc_md444", null ],
+        [ "References", "plan_color_balance.html#autotoc_md446", null ]
       ] ]
     ] ],
     [ "HDR Color Pipeline", "plan_hdr_color_pipeline.html", [
-      [ "HDR Color Pipeline — migration plan", "plan_hdr_color_pipeline.html#autotoc_md748", [
-        [ "Decision & scope", "plan_hdr_color_pipeline.html#autotoc_md750", null ],
-        [ "Verified inventory (2026-07-11)", "plan_hdr_color_pipeline.html#autotoc_md751", null ],
-        [ "Task plan", "plan_hdr_color_pipeline.html#autotoc_md752", [
-          [ "Dependency graph", "plan_hdr_color_pipeline.html#autotoc_md753", null ],
-          [ "Wave A — Linear color space (the foundation, and the cost gate)", "plan_hdr_color_pipeline.html#autotoc_md754", [
-            [ "A0 — Baseline captures · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md755", null ],
-            [ "A1 — Flip to Linear · P0 · S (mechanical) — do NOT merge without A2", "plan_hdr_color_pipeline.html#autotoc_md756", null ],
-            [ "A2 — Look re-tune · P0 · L — art-driven, art-led", "plan_hdr_color_pipeline.html#autotoc_md757", null ],
-            [ "A-gate — parity/quality sign-off + perf sanity", "plan_hdr_color_pipeline.html#autotoc_md758", null ]
+      [ "HDR Color Pipeline — migration plan", "plan_hdr_color_pipeline.html#autotoc_md750", [
+        [ "Decision & scope", "plan_hdr_color_pipeline.html#autotoc_md752", null ],
+        [ "Verified inventory (2026-07-11)", "plan_hdr_color_pipeline.html#autotoc_md753", null ],
+        [ "Task plan", "plan_hdr_color_pipeline.html#autotoc_md754", [
+          [ "Dependency graph", "plan_hdr_color_pipeline.html#autotoc_md755", null ],
+          [ "Wave A — Linear color space (the foundation, and the cost gate)", "plan_hdr_color_pipeline.html#autotoc_md756", [
+            [ "A0 — Baseline captures · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md757", null ],
+            [ "A1 — Flip to Linear · P0 · S (mechanical) — do NOT merge without A2", "plan_hdr_color_pipeline.html#autotoc_md758", null ],
+            [ "A2 — Look re-tune · P0 · L — art-driven, art-led", "plan_hdr_color_pipeline.html#autotoc_md759", null ],
+            [ "A-gate — parity/quality sign-off + perf sanity", "plan_hdr_color_pipeline.html#autotoc_md760", null ]
           ] ],
-          [ "Wave B — HDR rendering + post + bloom", "plan_hdr_color_pipeline.html#autotoc_md759", [
-            [ "B1 — HDR target + post scaffold · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md760", null ],
-            [ "B2 — Tonemapping · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md761", null ],
-            [ "B3 — Emissive authoring path · P1 · M", "plan_hdr_color_pipeline.html#autotoc_md762", null ],
-            [ "B4 — Bloom · P1 · S–M", "plan_hdr_color_pipeline.html#autotoc_md763", null ],
-            [ "B5 — Tooling: Render Maps HDR view · P2 · S (parallel after B1)", "plan_hdr_color_pipeline.html#autotoc_md764", null ],
-            [ "B6 — GI/capture chain under HDR · P1 · M", "plan_hdr_color_pipeline.html#autotoc_md765", null ],
-            [ "B-gate — device sign-off", "plan_hdr_color_pipeline.html#autotoc_md766", null ]
+          [ "Wave B — HDR rendering + post + bloom", "plan_hdr_color_pipeline.html#autotoc_md761", [
+            [ "B1 — HDR target + post scaffold · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md762", null ],
+            [ "B2 — Tonemapping · P0 · S", "plan_hdr_color_pipeline.html#autotoc_md763", null ],
+            [ "B3 — Emissive authoring path · P1 · M", "plan_hdr_color_pipeline.html#autotoc_md764", null ],
+            [ "B4 — Bloom · P1 · S–M", "plan_hdr_color_pipeline.html#autotoc_md765", null ],
+            [ "B5 — Tooling: Render Maps HDR view · P2 · S (parallel after B1)", "plan_hdr_color_pipeline.html#autotoc_md766", null ],
+            [ "B6 — GI/capture chain under HDR · P1 · M", "plan_hdr_color_pipeline.html#autotoc_md767", null ],
+            [ "B-gate — device sign-off", "plan_hdr_color_pipeline.html#autotoc_md768", null ]
           ] ],
-          [ "Wave C — HDR display output · deferred, own trigger", "plan_hdr_color_pipeline.html#autotoc_md767", null ]
+          [ "Wave C — HDR display output · deferred, own trigger", "plan_hdr_color_pipeline.html#autotoc_md769", null ]
         ] ],
-        [ "Open questions (answer at execution time)", "plan_hdr_color_pipeline.html#autotoc_md768", null ]
+        [ "Open questions (answer at execution time)", "plan_hdr_color_pipeline.html#autotoc_md770", null ]
       ] ]
     ] ],
     [ "Terrain & Biomes", "plan_terrain_biomes.html", [
-      [ "Terrain & Biomes: sky and ground scenarios", "plan_terrain_biomes.html#autotoc_md1008", [
-        [ "Why now", "plan_terrain_biomes.html#autotoc_md1010", null ],
-        [ "Verified inventory (2026-11-08)", "plan_terrain_biomes.html#autotoc_md1011", null ],
-        [ "The smallest version", "plan_terrain_biomes.html#autotoc_md1012", [
-          [ "Which levels are ground", "plan_terrain_biomes.html#autotoc_md1013", null ],
-          [ "How it looks", "plan_terrain_biomes.html#autotoc_md1014", null ],
-          [ "Performance (mobile, 120 Hz = 8.33 ms frame)", "plan_terrain_biomes.html#autotoc_md1015", null ],
-          [ "What it reuses", "plan_terrain_biomes.html#autotoc_md1016", null ],
-          [ "Shape (MVC)", "plan_terrain_biomes.html#autotoc_md1017", null ],
-          [ "Phases", "plan_terrain_biomes.html#autotoc_md1018", null ]
+      [ "Terrain & Biomes: sky and ground scenarios", "plan_terrain_biomes.html#autotoc_md1010", [
+        [ "Why now", "plan_terrain_biomes.html#autotoc_md1012", null ],
+        [ "Verified inventory (2026-11-08)", "plan_terrain_biomes.html#autotoc_md1013", null ],
+        [ "The smallest version", "plan_terrain_biomes.html#autotoc_md1014", [
+          [ "Which levels are ground", "plan_terrain_biomes.html#autotoc_md1015", null ],
+          [ "How it looks", "plan_terrain_biomes.html#autotoc_md1016", null ],
+          [ "Performance (mobile, 120 Hz = 8.33 ms frame)", "plan_terrain_biomes.html#autotoc_md1017", null ],
+          [ "What it reuses", "plan_terrain_biomes.html#autotoc_md1018", null ],
+          [ "Shape (MVC)", "plan_terrain_biomes.html#autotoc_md1019", null ],
+          [ "Phases", "plan_terrain_biomes.html#autotoc_md1020", null ]
         ] ],
-        [ "Decisions (signed off 2026-11-08)", "plan_terrain_biomes.html#autotoc_md1019", null ],
-        [ "In-editor checks for phase 1", "plan_terrain_biomes.html#autotoc_md1020", null ],
-        [ "In-editor checks for phase 2", "plan_terrain_biomes.html#autotoc_md1021", null ],
-        [ "Follow-ups from the phase 1 optimizer review", "plan_terrain_biomes.html#autotoc_md1022", null ],
-        [ "Later: the full biome system (unscheduled)", "plan_terrain_biomes.html#autotoc_md1024", null ]
+        [ "Decisions (signed off 2026-11-08)", "plan_terrain_biomes.html#autotoc_md1021", null ],
+        [ "In-editor checks for phase 1", "plan_terrain_biomes.html#autotoc_md1022", null ],
+        [ "In-editor checks for phase 2", "plan_terrain_biomes.html#autotoc_md1023", null ],
+        [ "Follow-ups from the phase 1 optimizer review", "plan_terrain_biomes.html#autotoc_md1024", null ],
+        [ "Later: the full biome system (unscheduled)", "plan_terrain_biomes.html#autotoc_md1026", null ]
       ] ]
     ] ],
     [ "Water Scenario & Bubble Merge", "plan_water_scenario.html", [
-      [ "Water scenario, rising bubbles and the bubble merge", "plan_water_scenario.html#autotoc_md1052", [
-        [ "Owner direction (2026-11-10)", "plan_water_scenario.html#autotoc_md1054", null ],
-        [ "What exists (verified 2026-11-10)", "plan_water_scenario.html#autotoc_md1055", null ],
-        [ "Design", "plan_water_scenario.html#autotoc_md1056", [
-          [ "Water in the schedule", "plan_water_scenario.html#autotoc_md1057", null ],
-          [ "The water backdrop", "plan_water_scenario.html#autotoc_md1058", [
-            [ "Blasts dig craters (2026-11-18)", "plan_water_scenario.html#autotoc_md1059", null ]
+      [ "Water scenario, rising bubbles and the bubble merge", "plan_water_scenario.html#autotoc_md1054", [
+        [ "Owner direction (2026-11-10)", "plan_water_scenario.html#autotoc_md1056", null ],
+        [ "What exists (verified 2026-11-10)", "plan_water_scenario.html#autotoc_md1057", null ],
+        [ "Design", "plan_water_scenario.html#autotoc_md1058", [
+          [ "Water in the schedule", "plan_water_scenario.html#autotoc_md1059", null ],
+          [ "The water backdrop", "plan_water_scenario.html#autotoc_md1060", [
+            [ "Blasts dig craters (2026-11-18)", "plan_water_scenario.html#autotoc_md1061", null ]
           ] ],
-          [ "Bubbles that build up on water", "plan_water_scenario.html#autotoc_md1060", null ],
-          [ "The merge", "plan_water_scenario.html#autotoc_md1061", null ]
+          [ "Bubbles that build up on water", "plan_water_scenario.html#autotoc_md1062", null ],
+          [ "The merge", "plan_water_scenario.html#autotoc_md1063", null ]
         ] ],
-        [ "Owner decisions (2026-11-10)", "plan_water_scenario.html#autotoc_md1062", null ],
-        [ "Phases", "plan_water_scenario.html#autotoc_md1063", null ]
+        [ "Owner decisions (2026-11-10)", "plan_water_scenario.html#autotoc_md1064", null ],
+        [ "Phases", "plan_water_scenario.html#autotoc_md1065", null ]
       ] ]
     ] ],
     [ "Ripe Bubble Cluster", "plan_ripe_bubble_cluster.html", [
-      [ "The ripe bubble cluster: a full cluster is a bomb with a fuse", "plan_ripe_bubble_cluster.html#autotoc_md965", [
-        [ "Owner direction (2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md967", null ],
-        [ "What exists (verified 2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md968", null ],
-        [ "The mechanic", "plan_ripe_bubble_cluster.html#autotoc_md969", [
-          [ "Ripening and the fuse", "plan_ripe_bubble_cluster.html#autotoc_md970", null ],
-          [ "Merging on the beat", "plan_ripe_bubble_cluster.html#autotoc_md971", null ],
-          [ "Room for full clusters", "plan_ripe_bubble_cluster.html#autotoc_md972", null ],
-          [ "Popped in time: the ripple", "plan_ripe_bubble_cluster.html#autotoc_md973", null ],
-          [ "Fuse runs out: the foam", "plan_ripe_bubble_cluster.html#autotoc_md974", null ]
+      [ "The ripe bubble cluster: a full cluster is a bomb with a fuse", "plan_ripe_bubble_cluster.html#autotoc_md967", [
+        [ "Owner direction (2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md969", null ],
+        [ "What exists (verified 2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md970", null ],
+        [ "The mechanic", "plan_ripe_bubble_cluster.html#autotoc_md971", [
+          [ "Ripening and the fuse", "plan_ripe_bubble_cluster.html#autotoc_md972", null ],
+          [ "Merging on the beat", "plan_ripe_bubble_cluster.html#autotoc_md973", null ],
+          [ "Room for full clusters", "plan_ripe_bubble_cluster.html#autotoc_md974", null ],
+          [ "Popped in time: the ripple", "plan_ripe_bubble_cluster.html#autotoc_md975", null ],
+          [ "Fuse runs out: the foam", "plan_ripe_bubble_cluster.html#autotoc_md976", null ]
         ] ],
-        [ "Architecture", "plan_ripe_bubble_cluster.html#autotoc_md975", [
-          [ "The coat: why it is state on the balloon", "plan_ripe_bubble_cluster.html#autotoc_md976", null ]
+        [ "Architecture", "plan_ripe_bubble_cluster.html#autotoc_md977", [
+          [ "The coat: why it is state on the balloon", "plan_ripe_bubble_cluster.html#autotoc_md978", null ]
         ] ],
-        [ "Presentation", "plan_ripe_bubble_cluster.html#autotoc_md977", null ],
-        [ "Settings", "plan_ripe_bubble_cluster.html#autotoc_md978", null ],
-        [ "Owner decisions (2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md979", null ],
-        [ "Phases", "plan_ripe_bubble_cluster.html#autotoc_md980", null ],
-        [ "Tests", "plan_ripe_bubble_cluster.html#autotoc_md981", null ],
-        [ "What to watch", "plan_ripe_bubble_cluster.html#autotoc_md982", null ]
+        [ "Presentation", "plan_ripe_bubble_cluster.html#autotoc_md979", null ],
+        [ "Settings", "plan_ripe_bubble_cluster.html#autotoc_md980", null ],
+        [ "Owner decisions (2026-11-18)", "plan_ripe_bubble_cluster.html#autotoc_md981", null ],
+        [ "Phases", "plan_ripe_bubble_cluster.html#autotoc_md982", null ],
+        [ "Tests", "plan_ripe_bubble_cluster.html#autotoc_md983", null ],
+        [ "What to watch", "plan_ripe_bubble_cluster.html#autotoc_md984", null ]
       ] ]
     ] ],
     [ "Meadow Mushrooms", "plan_meadow_mushrooms.html", [
-      [ "Meadow mushrooms: bumpers that earn a lance", "plan_meadow_mushrooms.html#autotoc_md832", [
-        [ "The owner's direction (verbatim)", "plan_meadow_mushrooms.html#autotoc_md833", null ],
-        [ "The rules", "plan_meadow_mushrooms.html#autotoc_md834", null ],
-        [ "Decisions A to G", "plan_meadow_mushrooms.html#autotoc_md835", [
-          [ "Decision H, taken for the owner: the kick looks one mushroom ahead", "plan_meadow_mushrooms.html#autotoc_md836", null ],
-          [ "Decision I, chosen by the owner: walls with a kick", "plan_meadow_mushrooms.html#autotoc_md837", null ],
-          [ "Decision J, chosen by the owner: the lance cuts caps", "plan_meadow_mushrooms.html#autotoc_md838", null ],
-          [ "Decision K, chosen by the owner: every cap a lance cuts banks a charge", "plan_meadow_mushrooms.html#autotoc_md839", null ],
-          [ "Open for the owner: what was decided for him in the bank", "plan_meadow_mushrooms.html#autotoc_md840", null ],
-          [ "Open for the owner: what was decided for him in the lance's cut", "plan_meadow_mushrooms.html#autotoc_md841", null ],
-          [ "Open for the owner: what was decided for him in the blasts", "plan_meadow_mushrooms.html#autotoc_md842", null ],
-          [ "Open for the owner: what was chosen for him in walls with a kick", "plan_meadow_mushrooms.html#autotoc_md843", null ],
-          [ "Open for the owner: the cannon's room", "plan_meadow_mushrooms.html#autotoc_md844", null ],
-          [ "Open for the owner: a mushroom bounce and the cruise pierce", "plan_meadow_mushrooms.html#autotoc_md845", null ],
-          [ "Open for the owner: a lance spent at a wall can be armed again", "plan_meadow_mushrooms.html#autotoc_md846", null ],
-          [ "Closed by decision J: the Snipe corridor counted its chain from the host", "plan_meadow_mushrooms.html#autotoc_md847", null ],
-          [ "Open for the owner: how far apart the walls stand", "plan_meadow_mushrooms.html#autotoc_md848", null ]
+      [ "Meadow mushrooms: bumpers that earn a lance", "plan_meadow_mushrooms.html#autotoc_md834", [
+        [ "The owner's direction (verbatim)", "plan_meadow_mushrooms.html#autotoc_md835", null ],
+        [ "The rules", "plan_meadow_mushrooms.html#autotoc_md836", null ],
+        [ "Decisions A to G", "plan_meadow_mushrooms.html#autotoc_md837", [
+          [ "Decision H, taken for the owner: the kick looks one mushroom ahead", "plan_meadow_mushrooms.html#autotoc_md838", null ],
+          [ "Decision I, chosen by the owner: walls with a kick", "plan_meadow_mushrooms.html#autotoc_md839", null ],
+          [ "Decision J, chosen by the owner: the lance cuts caps", "plan_meadow_mushrooms.html#autotoc_md840", null ],
+          [ "Decision K, chosen by the owner: every cap a lance cuts banks a charge", "plan_meadow_mushrooms.html#autotoc_md841", null ],
+          [ "Open for the owner: what was decided for him in the bank", "plan_meadow_mushrooms.html#autotoc_md842", null ],
+          [ "Open for the owner: what was decided for him in the lance's cut", "plan_meadow_mushrooms.html#autotoc_md843", null ],
+          [ "Open for the owner: what was decided for him in the blasts", "plan_meadow_mushrooms.html#autotoc_md844", null ],
+          [ "Open for the owner: what was chosen for him in walls with a kick", "plan_meadow_mushrooms.html#autotoc_md845", null ],
+          [ "Open for the owner: the cannon's room", "plan_meadow_mushrooms.html#autotoc_md846", null ],
+          [ "Open for the owner: a mushroom bounce and the cruise pierce", "plan_meadow_mushrooms.html#autotoc_md847", null ],
+          [ "Open for the owner: a lance spent at a wall can be armed again", "plan_meadow_mushrooms.html#autotoc_md848", null ],
+          [ "Closed by decision J: the Snipe corridor counted its chain from the host", "plan_meadow_mushrooms.html#autotoc_md849", null ],
+          [ "Open for the owner: how far apart the walls stand", "plan_meadow_mushrooms.html#autotoc_md850", null ]
         ] ],
-        [ "Design", "plan_meadow_mushrooms.html#autotoc_md849", [
-          [ "Contact is worked out, not left to physics", "plan_meadow_mushrooms.html#autotoc_md850", null ],
-          [ "Types", "plan_meadow_mushrooms.html#autotoc_md851", null ],
-          [ "The forgiving kick", "plan_meadow_mushrooms.html#autotoc_md852", null ],
-          [ "Placement", "plan_meadow_mushrooms.html#autotoc_md853", null ],
-          [ "The mirror and the aim line", "plan_meadow_mushrooms.html#autotoc_md854", null ],
-          [ "Art and the cap's reaction", "plan_meadow_mushrooms.html#autotoc_md855", null ]
+        [ "Design", "plan_meadow_mushrooms.html#autotoc_md851", [
+          [ "Contact is worked out, not left to physics", "plan_meadow_mushrooms.html#autotoc_md852", null ],
+          [ "Types", "plan_meadow_mushrooms.html#autotoc_md853", null ],
+          [ "The forgiving kick", "plan_meadow_mushrooms.html#autotoc_md854", null ],
+          [ "Placement", "plan_meadow_mushrooms.html#autotoc_md855", null ],
+          [ "The mirror and the aim line", "plan_meadow_mushrooms.html#autotoc_md856", null ],
+          [ "Art and the cap's reaction", "plan_meadow_mushrooms.html#autotoc_md857", null ]
         ] ],
-        [ "Diagrams", "plan_meadow_mushrooms.html#autotoc_md856", null ],
-        [ "Risks", "plan_meadow_mushrooms.html#autotoc_md857", null ],
-        [ "Phases", "plan_meadow_mushrooms.html#autotoc_md858", [
-          [ "Phase 1 as built", "plan_meadow_mushrooms.html#autotoc_md859", null ],
-          [ "Notes for the later phases", "plan_meadow_mushrooms.html#autotoc_md860", null ],
-          [ "Phase 2 as built", "plan_meadow_mushrooms.html#autotoc_md861", null ],
-          [ "Phase 3 as built", "plan_meadow_mushrooms.html#autotoc_md862", null ],
-          [ "Phase 4 as built", "plan_meadow_mushrooms.html#autotoc_md863", null ],
-          [ "Phase 4, after its review", "plan_meadow_mushrooms.html#autotoc_md864", null ],
-          [ "Phase 5 as built", "plan_meadow_mushrooms.html#autotoc_md865", null ],
-          [ "Phase 5, after its review", "plan_meadow_mushrooms.html#autotoc_md866", null ],
-          [ "Phase 6 as built", "plan_meadow_mushrooms.html#autotoc_md867", null ],
-          [ "Phase 6, after its review", "plan_meadow_mushrooms.html#autotoc_md868", null ],
-          [ "Phase 6, the top view", "plan_meadow_mushrooms.html#autotoc_md869", null ],
-          [ "Spacing as built", "plan_meadow_mushrooms.html#autotoc_md870", null ],
-          [ "Walls with a kick as built", "plan_meadow_mushrooms.html#autotoc_md871", null ],
-          [ "Walls with a kick, after its review", "plan_meadow_mushrooms.html#autotoc_md872", null ],
-          [ "The lance cuts caps: the rule as built", "plan_meadow_mushrooms.html#autotoc_md873", null ],
-          [ "The lance cuts caps: the rule, after its review", "plan_meadow_mushrooms.html#autotoc_md874", null ],
-          [ "The lance cuts caps: the view", "plan_meadow_mushrooms.html#autotoc_md875", null ],
-          [ "The lance cuts caps: the stem and its roots", "plan_meadow_mushrooms.html#autotoc_md876", null ],
-          [ "Blasts take caps off: the rule as built", "plan_meadow_mushrooms.html#autotoc_md877", null ],
-          [ "The hit's own sound", "plan_meadow_mushrooms.html#autotoc_md878", null ],
-          [ "Blasts take caps off: the view", "plan_meadow_mushrooms.html#autotoc_md879", null ],
-          [ "The warts glow at night", "plan_meadow_mushrooms.html#autotoc_md880", null ],
-          [ "The bank, as built", "plan_meadow_mushrooms.html#autotoc_md881", null ],
-          [ "A puff of spores", "plan_meadow_mushrooms.html#autotoc_md882", null ],
-          [ "Bigger spores", "plan_meadow_mushrooms.html#autotoc_md883", null ],
-          [ "An idle cap", "plan_meadow_mushrooms.html#autotoc_md884", null ],
-          [ "The view, after its cost and correctness reviews", "plan_meadow_mushrooms.html#autotoc_md885", null ]
+        [ "Diagrams", "plan_meadow_mushrooms.html#autotoc_md858", null ],
+        [ "Risks", "plan_meadow_mushrooms.html#autotoc_md859", null ],
+        [ "Phases", "plan_meadow_mushrooms.html#autotoc_md860", [
+          [ "Phase 1 as built", "plan_meadow_mushrooms.html#autotoc_md861", null ],
+          [ "Notes for the later phases", "plan_meadow_mushrooms.html#autotoc_md862", null ],
+          [ "Phase 2 as built", "plan_meadow_mushrooms.html#autotoc_md863", null ],
+          [ "Phase 3 as built", "plan_meadow_mushrooms.html#autotoc_md864", null ],
+          [ "Phase 4 as built", "plan_meadow_mushrooms.html#autotoc_md865", null ],
+          [ "Phase 4, after its review", "plan_meadow_mushrooms.html#autotoc_md866", null ],
+          [ "Phase 5 as built", "plan_meadow_mushrooms.html#autotoc_md867", null ],
+          [ "Phase 5, after its review", "plan_meadow_mushrooms.html#autotoc_md868", null ],
+          [ "Phase 6 as built", "plan_meadow_mushrooms.html#autotoc_md869", null ],
+          [ "Phase 6, after its review", "plan_meadow_mushrooms.html#autotoc_md870", null ],
+          [ "Phase 6, the top view", "plan_meadow_mushrooms.html#autotoc_md871", null ],
+          [ "Spacing as built", "plan_meadow_mushrooms.html#autotoc_md872", null ],
+          [ "Walls with a kick as built", "plan_meadow_mushrooms.html#autotoc_md873", null ],
+          [ "Walls with a kick, after its review", "plan_meadow_mushrooms.html#autotoc_md874", null ],
+          [ "The lance cuts caps: the rule as built", "plan_meadow_mushrooms.html#autotoc_md875", null ],
+          [ "The lance cuts caps: the rule, after its review", "plan_meadow_mushrooms.html#autotoc_md876", null ],
+          [ "The lance cuts caps: the view", "plan_meadow_mushrooms.html#autotoc_md877", null ],
+          [ "The lance cuts caps: the stem and its roots", "plan_meadow_mushrooms.html#autotoc_md878", null ],
+          [ "Blasts take caps off: the rule as built", "plan_meadow_mushrooms.html#autotoc_md879", null ],
+          [ "The hit's own sound", "plan_meadow_mushrooms.html#autotoc_md880", null ],
+          [ "Blasts take caps off: the view", "plan_meadow_mushrooms.html#autotoc_md881", null ],
+          [ "The warts glow at night", "plan_meadow_mushrooms.html#autotoc_md882", null ],
+          [ "The bank, as built", "plan_meadow_mushrooms.html#autotoc_md883", null ],
+          [ "A puff of spores", "plan_meadow_mushrooms.html#autotoc_md884", null ],
+          [ "Bigger spores", "plan_meadow_mushrooms.html#autotoc_md885", null ],
+          [ "An idle cap", "plan_meadow_mushrooms.html#autotoc_md886", null ],
+          [ "The view, after its cost and correctness reviews", "plan_meadow_mushrooms.html#autotoc_md887", null ]
         ] ],
-        [ "Not in scope", "plan_meadow_mushrooms.html#autotoc_md886", null ]
+        [ "Not in scope", "plan_meadow_mushrooms.html#autotoc_md888", null ]
       ] ]
     ] ],
     [ "Gameplay Telemetry", "plan_gameplay_telemetry.html", [
-      [ "Gameplay Metrics & Telemetry", "plan_gameplay_telemetry.html#autotoc_md629", [
-        [ "Status", "plan_gameplay_telemetry.html#autotoc_md631", [
-          [ "Where the JSON goes", "plan_gameplay_telemetry.html#autotoc_md632", null ]
+      [ "Gameplay Metrics & Telemetry", "plan_gameplay_telemetry.html#autotoc_md631", [
+        [ "Status", "plan_gameplay_telemetry.html#autotoc_md633", [
+          [ "Where the JSON goes", "plan_gameplay_telemetry.html#autotoc_md634", null ]
         ] ],
-        [ "Goals", "plan_gameplay_telemetry.html#autotoc_md634", null ],
-        [ "Requirements", "plan_gameplay_telemetry.html#autotoc_md636", [
-          [ "Scopes and boundaries", "plan_gameplay_telemetry.html#autotoc_md637", null ],
-          [ "Vocabulary", "plan_gameplay_telemetry.html#autotoc_md638", null ],
-          [ "State machine", "plan_gameplay_telemetry.html#autotoc_md639", null ],
-          [ "Fields and derivation", "plan_gameplay_telemetry.html#autotoc_md640", null ],
-          [ "Read model (in-game consumption)", "plan_gameplay_telemetry.html#autotoc_md641", null ],
-          [ "Lifecycle and registration", "plan_gameplay_telemetry.html#autotoc_md642", null ],
-          [ "Export", "plan_gameplay_telemetry.html#autotoc_md643", null ],
-          [ "Performance", "plan_gameplay_telemetry.html#autotoc_md644", null ]
+        [ "Goals", "plan_gameplay_telemetry.html#autotoc_md636", null ],
+        [ "Requirements", "plan_gameplay_telemetry.html#autotoc_md638", [
+          [ "Scopes and boundaries", "plan_gameplay_telemetry.html#autotoc_md639", null ],
+          [ "Vocabulary", "plan_gameplay_telemetry.html#autotoc_md640", null ],
+          [ "State machine", "plan_gameplay_telemetry.html#autotoc_md641", null ],
+          [ "Fields and derivation", "plan_gameplay_telemetry.html#autotoc_md642", null ],
+          [ "Read model (in-game consumption)", "plan_gameplay_telemetry.html#autotoc_md643", null ],
+          [ "Lifecycle and registration", "plan_gameplay_telemetry.html#autotoc_md644", null ],
+          [ "Export", "plan_gameplay_telemetry.html#autotoc_md645", null ],
+          [ "Performance", "plan_gameplay_telemetry.html#autotoc_md646", null ]
         ] ],
-        [ "Separability — this becomes an external library", "plan_gameplay_telemetry.html#autotoc_md647", [
-          [ "What the library owns", "plan_gameplay_telemetry.html#autotoc_md648", null ],
-          [ "What the game supplies", "plan_gameplay_telemetry.html#autotoc_md649", null ],
-          [ "What extraction actually costs", "plan_gameplay_telemetry.html#autotoc_md650", null ],
-          [ "Why the JSON stays hand-rolled", "plan_gameplay_telemetry.html#autotoc_md651", null ]
+        [ "Separability — this becomes an external library", "plan_gameplay_telemetry.html#autotoc_md649", [
+          [ "What the library owns", "plan_gameplay_telemetry.html#autotoc_md650", null ],
+          [ "What the game supplies", "plan_gameplay_telemetry.html#autotoc_md651", null ],
+          [ "What extraction actually costs", "plan_gameplay_telemetry.html#autotoc_md652", null ],
+          [ "Why the JSON stays hand-rolled", "plan_gameplay_telemetry.html#autotoc_md653", null ]
         ] ],
-        [ "Risk register", "plan_gameplay_telemetry.html#autotoc_md653", null ],
-        [ "Not built", "plan_gameplay_telemetry.html#autotoc_md656", [
-          [ "Export decorators", "plan_gameplay_telemetry.html#autotoc_md657", [
-            [ "Cadence: one queue, many triggers", "plan_gameplay_telemetry.html#autotoc_md658", null ],
-            [ "Offline is a queue problem, not a timestamp problem", "plan_gameplay_telemetry.html#autotoc_md659", null ]
+        [ "Risk register", "plan_gameplay_telemetry.html#autotoc_md655", null ],
+        [ "Not built", "plan_gameplay_telemetry.html#autotoc_md658", [
+          [ "Export decorators", "plan_gameplay_telemetry.html#autotoc_md659", [
+            [ "Cadence: one queue, many triggers", "plan_gameplay_telemetry.html#autotoc_md660", null ],
+            [ "Offline is a queue problem, not a timestamp problem", "plan_gameplay_telemetry.html#autotoc_md661", null ]
           ] ],
-          [ "HTTP analytics sink", "plan_gameplay_telemetry.html#autotoc_md660", null ]
+          [ "HTTP analytics sink", "plan_gameplay_telemetry.html#autotoc_md662", null ]
         ] ],
-        [ "Deferred, deliberately", "plan_gameplay_telemetry.html#autotoc_md662", null ]
+        [ "Deferred, deliberately", "plan_gameplay_telemetry.html#autotoc_md664", null ]
       ] ]
     ] ],
     [ "Performance Recovery", "plan_performance_recovery.html", [
-      [ "Performance Recovery Plan — BalloonParty (Phase 2, revised 2026-07-23)", "plan_performance_recovery.html#autotoc_md899", [
-        [ "Execution model & delegation matrix", "plan_performance_recovery.html#autotoc_md901", null ],
-        [ "Phase 1 — Completed ✅ (spot-checked 2026-07-23: all commits exist and match)", "plan_performance_recovery.html#autotoc_md903", null ],
-        [ "Step 0: Diagnose before optimizing (mandatory, do first)", "plan_performance_recovery.html#autotoc_md905", [
-          [ "Preconditions — record backend and build type", "plan_performance_recovery.html#autotoc_md906", null ],
-          [ "Pacing / ARR check", "plan_performance_recovery.html#autotoc_md907", null ],
-          [ "CPU vs GPU classification", "plan_performance_recovery.html#autotoc_md908", null ],
-          [ "Overdraw look (editor)", "plan_performance_recovery.html#autotoc_md909", null ],
-          [ "AGI — Mali fragment vs bandwidth", "plan_performance_recovery.html#autotoc_md910", null ],
-          [ "Thermal baseline", "plan_performance_recovery.html#autotoc_md911", null ],
-          [ "Findings — first pass, 2026-07-23 (cool device, release build, live gameplay)", "plan_performance_recovery.html#autotoc_md912", null ],
-          [ "Findings — second pass, 2026-07-23 evening (90s perfetto capture during live play)", "plan_performance_recovery.html#autotoc_md913", null ],
-          [ "Findings — third pass, 2026-07-23 night (20-min longitudinal monitor, 15s cadence)", "plan_performance_recovery.html#autotoc_md914", null ],
-          [ "Findings — fourth pass, 2026-07-23 night (simpleperf callstacks, dev build)", "plan_performance_recovery.html#autotoc_md915", null ],
-          [ "Decision tree", "plan_performance_recovery.html#autotoc_md916", null ]
+      [ "Performance Recovery Plan — BalloonParty (Phase 2, revised 2026-07-23)", "plan_performance_recovery.html#autotoc_md901", [
+        [ "Execution model & delegation matrix", "plan_performance_recovery.html#autotoc_md903", null ],
+        [ "Phase 1 — Completed ✅ (spot-checked 2026-07-23: all commits exist and match)", "plan_performance_recovery.html#autotoc_md905", null ],
+        [ "Step 0: Diagnose before optimizing (mandatory, do first)", "plan_performance_recovery.html#autotoc_md907", [
+          [ "Preconditions — record backend and build type", "plan_performance_recovery.html#autotoc_md908", null ],
+          [ "Pacing / ARR check", "plan_performance_recovery.html#autotoc_md909", null ],
+          [ "CPU vs GPU classification", "plan_performance_recovery.html#autotoc_md910", null ],
+          [ "Overdraw look (editor)", "plan_performance_recovery.html#autotoc_md911", null ],
+          [ "AGI — Mali fragment vs bandwidth", "plan_performance_recovery.html#autotoc_md912", null ],
+          [ "Thermal baseline", "plan_performance_recovery.html#autotoc_md913", null ],
+          [ "Findings — first pass, 2026-07-23 (cool device, release build, live gameplay)", "plan_performance_recovery.html#autotoc_md914", null ],
+          [ "Findings — second pass, 2026-07-23 evening (90s perfetto capture during live play)", "plan_performance_recovery.html#autotoc_md915", null ],
+          [ "Findings — third pass, 2026-07-23 night (20-min longitudinal monitor, 15s cadence)", "plan_performance_recovery.html#autotoc_md916", null ],
+          [ "Findings — fourth pass, 2026-07-23 night (simpleperf callstacks, dev build)", "plan_performance_recovery.html#autotoc_md917", null ],
+          [ "Decision tree", "plan_performance_recovery.html#autotoc_md918", null ]
         ] ],
-        [ "November 2026 pass (after HDR, the effects lens, formations and springs)", "plan_performance_recovery.html#autotoc_md918", [
-          [ "How it is measured now", "plan_performance_recovery.html#autotoc_md919", null ],
-          [ "What the profile showed (Editor, bot play, per frame)", "plan_performance_recovery.html#autotoc_md920", null ],
-          [ "Done in this pass", "plan_performance_recovery.html#autotoc_md921", null ],
-          [ "What each part costs on a device", "plan_performance_recovery.html#autotoc_md922", null ],
-          [ "Changes after the measurements", "plan_performance_recovery.html#autotoc_md923", null ],
-          [ "Candidates, by expected size", "plan_performance_recovery.html#autotoc_md924", null ],
-          [ "The scene capture inside the main camera's frame (A2, tried and removed)", "plan_performance_recovery.html#autotoc_md925", null ]
+        [ "November 2026 pass (after HDR, the effects lens, formations and springs)", "plan_performance_recovery.html#autotoc_md920", [
+          [ "How it is measured now", "plan_performance_recovery.html#autotoc_md921", null ],
+          [ "What the profile showed (Editor, bot play, per frame)", "plan_performance_recovery.html#autotoc_md922", null ],
+          [ "Done in this pass", "plan_performance_recovery.html#autotoc_md923", null ],
+          [ "What each part costs on a device", "plan_performance_recovery.html#autotoc_md924", null ],
+          [ "Changes after the measurements", "plan_performance_recovery.html#autotoc_md925", null ],
+          [ "Candidates, by expected size", "plan_performance_recovery.html#autotoc_md926", null ],
+          [ "The scene capture inside the main camera's frame (A2, tried and removed)", "plan_performance_recovery.html#autotoc_md927", null ]
         ] ],
-        [ "Tier 0: Free / Near-Free Wins", "plan_performance_recovery.html#autotoc_md926", [
-          [ "F2 — Remove the shrink Array.Resize in TransformRibbon · sonnet · ✅ DONE (a4581825)", "plan_performance_recovery.html#autotoc_md927", null ],
-          [ "F3 — SetCharArray in RollingTextAnimator · haiku · ✅ DONE (a4581825)", "plan_performance_recovery.html#autotoc_md928", null ],
-          [ "F4 — Shader variant warmup · sonnet (capture = José)", "plan_performance_recovery.html#autotoc_md929", null ],
-          [ "C1 + C3 — Projectile cleanups · sonnet, one session (same file)", "plan_performance_recovery.html#autotoc_md930", null ]
+        [ "Tier 0: Free / Near-Free Wins", "plan_performance_recovery.html#autotoc_md928", [
+          [ "F2 — Remove the shrink Array.Resize in TransformRibbon · sonnet · ✅ DONE (a4581825)", "plan_performance_recovery.html#autotoc_md929", null ],
+          [ "F3 — SetCharArray in RollingTextAnimator · haiku · ✅ DONE (a4581825)", "plan_performance_recovery.html#autotoc_md930", null ],
+          [ "F4 — Shader variant warmup · sonnet (capture = José)", "plan_performance_recovery.html#autotoc_md931", null ],
+          [ "C1 + C3 — Projectile cleanups · sonnet, one session (same file)", "plan_performance_recovery.html#autotoc_md932", null ]
         ] ],
-        [ "Tier 1: UI arrival storm — RESOLVED 2026-07-23: U1 reverted, U2 kept", "plan_performance_recovery.html#autotoc_md932", [
-          [ "U1 — De-Animator the progress-bar hit pulse · opus", "plan_performance_recovery.html#autotoc_md933", null ],
-          [ "U2 — Eliminate ProgressNotice reparenting · sonnet (+ mandatory fable review of pool consumers)", "plan_performance_recovery.html#autotoc_md934", null ]
+        [ "Tier 1: UI arrival storm — RESOLVED 2026-07-23: U1 reverted, U2 kept", "plan_performance_recovery.html#autotoc_md934", [
+          [ "U1 — De-Animator the progress-bar hit pulse · opus", "plan_performance_recovery.html#autotoc_md935", null ],
+          [ "U2 — Eliminate ProgressNotice reparenting · sonnet (+ mandatory fable review of pool consumers)", "plan_performance_recovery.html#autotoc_md936", null ]
         ] ],
-        [ "Tier 2: GPU / Shader (re-prioritized for Mali-G715)", "plan_performance_recovery.html#autotoc_md936", [
-          [ "G6 — fp16 in ScreenSpaceLightSmear.shader · opus, same session as G3", "plan_performance_recovery.html#autotoc_md937", null ],
-          [ "G3 — 4-tap bilinear blur (Pass 1) · with G6", "plan_performance_recovery.html#autotoc_md938", null ],
-          [ "G4 — BackgroundField bake fine-octave skip · SHIPPED THEN REVERTED 2026-07-23", "plan_performance_recovery.html#autotoc_md939", null ],
-          [ "G1 — Blit budget controller · opus, after Step 0 confirms spikes matter", "plan_performance_recovery.html#autotoc_md940", null ],
-          [ "G5 — Gradient-skip · DEFERRED — riskier than it looks (opus if ever done)", "plan_performance_recovery.html#autotoc_md941", null ]
+        [ "Tier 2: GPU / Shader (re-prioritized for Mali-G715)", "plan_performance_recovery.html#autotoc_md938", [
+          [ "G6 — fp16 in ScreenSpaceLightSmear.shader · opus, same session as G3", "plan_performance_recovery.html#autotoc_md939", null ],
+          [ "G3 — 4-tap bilinear blur (Pass 1) · with G6", "plan_performance_recovery.html#autotoc_md940", null ],
+          [ "G4 — BackgroundField bake fine-octave skip · SHIPPED THEN REVERTED 2026-07-23", "plan_performance_recovery.html#autotoc_md941", null ],
+          [ "G1 — Blit budget controller · opus, after Step 0 confirms spikes matter", "plan_performance_recovery.html#autotoc_md942", null ],
+          [ "G5 — Gradient-skip · DEFERRED — riskier than it looks (opus if ever done)", "plan_performance_recovery.html#autotoc_md943", null ]
         ] ],
-        [ "Tier 3: Architectural (gated on Step 0 evidence)", "plan_performance_recovery.html#autotoc_md943", [
-          [ "A4 — Quality tiers + ADPF · opus — required for ship, promoted earlier", "plan_performance_recovery.html#autotoc_md944", null ],
-          [ "A1 — Render Graph prototype · opus — go/no-go, only on Step-0 GPU evidence", "plan_performance_recovery.html#autotoc_md945", null ],
-          [ "A2 — SceneCapture → Renderer Feature · tried and removed (November pass)", "plan_performance_recovery.html#autotoc_md946", null ]
+        [ "Tier 3: Architectural (gated on Step 0 evidence)", "plan_performance_recovery.html#autotoc_md945", [
+          [ "A4 — Quality tiers + ADPF · opus — required for ship, promoted earlier", "plan_performance_recovery.html#autotoc_md946", null ],
+          [ "A1 — Render Graph prototype · opus — go/no-go, only on Step-0 GPU evidence", "plan_performance_recovery.html#autotoc_md947", null ],
+          [ "A2 — SceneCapture → Renderer Feature · tried and removed (November pass)", "plan_performance_recovery.html#autotoc_md948", null ]
         ] ],
-        [ "Quality vetoes — 2026-07-23 device pass (José)", "plan_performance_recovery.html#autotoc_md948", null ],
-        [ "Dropped in the 2026-07-23 revision", "plan_performance_recovery.html#autotoc_md949", null ],
-        [ "Investigated and Skipped (carried over)", "plan_performance_recovery.html#autotoc_md950", null ],
-        [ "Dependency map & execution waves", "plan_performance_recovery.html#autotoc_md952", null ],
-        [ "Verification Protocol", "plan_performance_recovery.html#autotoc_md954", null ]
+        [ "Quality vetoes — 2026-07-23 device pass (José)", "plan_performance_recovery.html#autotoc_md950", null ],
+        [ "Dropped in the 2026-07-23 revision", "plan_performance_recovery.html#autotoc_md951", null ],
+        [ "Investigated and Skipped (carried over)", "plan_performance_recovery.html#autotoc_md952", null ],
+        [ "Dependency map & execution waves", "plan_performance_recovery.html#autotoc_md954", null ],
+        [ "Verification Protocol", "plan_performance_recovery.html#autotoc_md956", null ]
       ] ]
     ] ],
     [ "Audio / SFX", "plan_audio.html", [
-      [ "Audio / SFX", "plan_audio.html#autotoc_md340", [
-        [ "Principles", "plan_audio.html#autotoc_md342", null ],
-        [ "Architecture", "plan_audio.html#autotoc_md344", [
-          [ "Folder structure", "plan_audio.html#autotoc_md345", null ],
-          [ "Class diagram", "plan_audio.html#autotoc_md346", null ],
-          [ "Sequence diagram — event to sound", "plan_audio.html#autotoc_md347", null ],
-          [ "Dependency graph — VContainer wiring", "plan_audio.html#autotoc_md348", null ],
-          [ "Voice lifecycle", "plan_audio.html#autotoc_md349", null ],
-          [ "Responsibility map", "plan_audio.html#autotoc_md350", null ]
+      [ "Audio / SFX", "plan_audio.html#autotoc_md342", [
+        [ "Principles", "plan_audio.html#autotoc_md344", null ],
+        [ "Architecture", "plan_audio.html#autotoc_md346", [
+          [ "Folder structure", "plan_audio.html#autotoc_md347", null ],
+          [ "Class diagram", "plan_audio.html#autotoc_md348", null ],
+          [ "Sequence diagram — event to sound", "plan_audio.html#autotoc_md349", null ],
+          [ "Dependency graph — VContainer wiring", "plan_audio.html#autotoc_md350", null ],
+          [ "Voice lifecycle", "plan_audio.html#autotoc_md351", null ],
+          [ "Responsibility map", "plan_audio.html#autotoc_md352", null ]
         ] ],
-        [ "Channels (the pause / context answer)", "plan_audio.html#autotoc_md352", null ],
-        [ "Spatialization", "plan_audio.html#autotoc_md354", null ],
-        [ "SFX moment inventory", "plan_audio.html#autotoc_md356", null ],
-        [ "Melodic pops (streak-driven scale)", "plan_audio.html#autotoc_md358", null ],
-        [ "Phase 1 — Core loop, no message changes — SHIPPED (Steps 1-6)", "plan_audio.html#autotoc_md360", [
-          [ "First-pass sounds to author", "plan_audio.html#autotoc_md361", null ],
-          [ "Voice management", "plan_audio.html#autotoc_md362", null ],
-          [ "Return scheduling", "plan_audio.html#autotoc_md363", null ],
-          [ "Teardown", "plan_audio.html#autotoc_md364", null ],
-          [ "Clip import settings (device)", "plan_audio.html#autotoc_md365", null ],
-          [ "GC / hot-path", "plan_audio.html#autotoc_md366", null ]
+        [ "Channels (the pause / context answer)", "plan_audio.html#autotoc_md354", null ],
+        [ "Spatialization", "plan_audio.html#autotoc_md356", null ],
+        [ "SFX moment inventory", "plan_audio.html#autotoc_md358", null ],
+        [ "Melodic pops (streak-driven scale)", "plan_audio.html#autotoc_md360", null ],
+        [ "Phase 1 — Core loop, no message changes — SHIPPED (Steps 1-6)", "plan_audio.html#autotoc_md362", [
+          [ "First-pass sounds to author", "plan_audio.html#autotoc_md363", null ],
+          [ "Voice management", "plan_audio.html#autotoc_md364", null ],
+          [ "Return scheduling", "plan_audio.html#autotoc_md365", null ],
+          [ "Teardown", "plan_audio.html#autotoc_md366", null ],
+          [ "Clip import settings (device)", "plan_audio.html#autotoc_md367", null ],
+          [ "GC / hot-path", "plan_audio.html#autotoc_md368", null ]
         ] ],
-        [ "Phase 2 — Fill-out + optional signals", "plan_audio.html#autotoc_md368", null ],
-        [ "Phase 3 — Deferred", "plan_audio.html#autotoc_md370", null ],
-        [ "Test strategy", "plan_audio.html#autotoc_md372", null ],
-        [ "Open questions", "plan_audio.html#autotoc_md374", null ]
+        [ "Phase 2 — Fill-out + optional signals", "plan_audio.html#autotoc_md370", null ],
+        [ "Phase 3 — Deferred", "plan_audio.html#autotoc_md372", null ],
+        [ "Test strategy", "plan_audio.html#autotoc_md374", null ],
+        [ "Open questions", "plan_audio.html#autotoc_md376", null ]
       ] ]
     ] ],
     [ "Shot Solver Accuracy", "plan_shot_solver_accuracy.html", [
-      [ "Shot Solver Accuracy", "plan_shot_solver_accuracy.html#autotoc_md983", [
-        [ "Diagnostic", "plan_shot_solver_accuracy.html#autotoc_md985", null ],
-        [ "Goals & non-goals", "plan_shot_solver_accuracy.html#autotoc_md986", null ],
-        [ "Architecture decisions (settled)", "plan_shot_solver_accuracy.html#autotoc_md987", null ],
-        [ "Phases", "plan_shot_solver_accuracy.html#autotoc_md988", [
-          [ "Phase 0 — Prerequisite refactors (no behavior change; the existing 22-test suite stays green)", "plan_shot_solver_accuracy.html#autotoc_md989", null ],
-          [ "Phase A — Interactive static geometry (G1) — depends on 0b", "plan_shot_solver_accuracy.html#autotoc_md990", null ],
-          [ "Phase B — Weight-system fidelity (G2) — depends on 0b; parallel to A", "plan_shot_solver_accuracy.html#autotoc_md991", null ],
-          [ "Phase D-core — Rainbow scoring + in-sim buff state (G4-scoring, G8) — depends on 0a", "plan_shot_solver_accuracy.html#autotoc_md992", null ],
-          [ "✅ Phase C — Item carriers (G3) — depends on B + D-core", "plan_shot_solver_accuracy.html#autotoc_md993", null ],
-          [ "Phase E — Flight residuals (G5, G6, G7 + E4) — depends on 0a; E2 folds C6", "plan_shot_solver_accuracy.html#autotoc_md994", null ],
-          [ "Phase F — Nondeterminism policy + instrumentation (G9) — last", "plan_shot_solver_accuracy.html#autotoc_md995", null ],
-          [ "Phase G — Headless level diagnostics (follow-up tier; scoped 2026-07-25)", "plan_shot_solver_accuracy.html#autotoc_md996", null ]
+      [ "Shot Solver Accuracy", "plan_shot_solver_accuracy.html#autotoc_md985", [
+        [ "Diagnostic", "plan_shot_solver_accuracy.html#autotoc_md987", null ],
+        [ "Goals & non-goals", "plan_shot_solver_accuracy.html#autotoc_md988", null ],
+        [ "Architecture decisions (settled)", "plan_shot_solver_accuracy.html#autotoc_md989", null ],
+        [ "Phases", "plan_shot_solver_accuracy.html#autotoc_md990", [
+          [ "Phase 0 — Prerequisite refactors (no behavior change; the existing 22-test suite stays green)", "plan_shot_solver_accuracy.html#autotoc_md991", null ],
+          [ "Phase A — Interactive static geometry (G1) — depends on 0b", "plan_shot_solver_accuracy.html#autotoc_md992", null ],
+          [ "Phase B — Weight-system fidelity (G2) — depends on 0b; parallel to A", "plan_shot_solver_accuracy.html#autotoc_md993", null ],
+          [ "Phase D-core — Rainbow scoring + in-sim buff state (G4-scoring, G8) — depends on 0a", "plan_shot_solver_accuracy.html#autotoc_md994", null ],
+          [ "✅ Phase C — Item carriers (G3) — depends on B + D-core", "plan_shot_solver_accuracy.html#autotoc_md995", null ],
+          [ "Phase E — Flight residuals (G5, G6, G7 + E4) — depends on 0a; E2 folds C6", "plan_shot_solver_accuracy.html#autotoc_md996", null ],
+          [ "Phase F — Nondeterminism policy + instrumentation (G9) — last", "plan_shot_solver_accuracy.html#autotoc_md997", null ],
+          [ "Phase G — Headless level diagnostics (follow-up tier; scoped 2026-07-25)", "plan_shot_solver_accuracy.html#autotoc_md998", null ]
         ] ],
-        [ "Test plan (per test-everything; full detail in the review transcript)", "plan_shot_solver_accuracy.html#autotoc_md997", null ],
-        [ "Verification workflow", "plan_shot_solver_accuracy.html#autotoc_md998", null ],
-        [ "Open decisions", "plan_shot_solver_accuracy.html#autotoc_md999", null ],
-        [ "Remaining work — detailed status (2026-07-26)", "plan_shot_solver_accuracy.html#autotoc_md1000", [
-          [ "E — flight residuals (next; ONE architect memo for all four, they interact)", "plan_shot_solver_accuracy.html#autotoc_md1001", null ],
-          [ "F — instrumentation + acceptance (after E)", "plan_shot_solver_accuracy.html#autotoc_md1002", null ],
-          [ "Live repoint track (any time; separable commits)", "plan_shot_solver_accuracy.html#autotoc_md1003", null ],
-          [ "José's gates (accumulated)", "plan_shot_solver_accuracy.html#autotoc_md1004", null ],
-          [ "Deferred code follow-ups (small, none blocking)", "plan_shot_solver_accuracy.html#autotoc_md1005", null ],
-          [ "G — headless level diagnostics (follow-up tier; unchanged spec in §4 Phase G)", "plan_shot_solver_accuracy.html#autotoc_md1006", null ],
-          [ "Design questions parked for José", "plan_shot_solver_accuracy.html#autotoc_md1007", null ]
+        [ "Test plan (per test-everything; full detail in the review transcript)", "plan_shot_solver_accuracy.html#autotoc_md999", null ],
+        [ "Verification workflow", "plan_shot_solver_accuracy.html#autotoc_md1000", null ],
+        [ "Open decisions", "plan_shot_solver_accuracy.html#autotoc_md1001", null ],
+        [ "Remaining work — detailed status (2026-07-26)", "plan_shot_solver_accuracy.html#autotoc_md1002", [
+          [ "E — flight residuals (next; ONE architect memo for all four, they interact)", "plan_shot_solver_accuracy.html#autotoc_md1003", null ],
+          [ "F — instrumentation + acceptance (after E)", "plan_shot_solver_accuracy.html#autotoc_md1004", null ],
+          [ "Live repoint track (any time; separable commits)", "plan_shot_solver_accuracy.html#autotoc_md1005", null ],
+          [ "José's gates (accumulated)", "plan_shot_solver_accuracy.html#autotoc_md1006", null ],
+          [ "Deferred code follow-ups (small, none blocking)", "plan_shot_solver_accuracy.html#autotoc_md1007", null ],
+          [ "G — headless level diagnostics (follow-up tier; unchanged spec in §4 Phase G)", "plan_shot_solver_accuracy.html#autotoc_md1008", null ],
+          [ "Design questions parked for José", "plan_shot_solver_accuracy.html#autotoc_md1009", null ]
         ] ]
       ] ]
     ] ],
     [ "Web Demo Hosting", "plan_web_demo_hosting.html", [
-      [ "Web Demo Hosting", "plan_web_demo_hosting.html#autotoc_md1064", [
-        [ "Why keep it", "plan_web_demo_hosting.html#autotoc_md1066", null ],
-        [ "What survived", "plan_web_demo_hosting.html#autotoc_md1067", null ],
-        [ "The recipe, if resumed", "plan_web_demo_hosting.html#autotoc_md1068", null ],
-        [ "The blocker", "plan_web_demo_hosting.html#autotoc_md1069", null ],
-        [ "Residue from the attempt", "plan_web_demo_hosting.html#autotoc_md1070", null ],
-        [ "If web stays dead", "plan_web_demo_hosting.html#autotoc_md1071", null ],
-        [ "Decision log", "plan_web_demo_hosting.html#autotoc_md1072", null ]
+      [ "Web Demo Hosting", "plan_web_demo_hosting.html#autotoc_md1066", [
+        [ "Why keep it", "plan_web_demo_hosting.html#autotoc_md1068", null ],
+        [ "What survived", "plan_web_demo_hosting.html#autotoc_md1069", null ],
+        [ "The recipe, if resumed", "plan_web_demo_hosting.html#autotoc_md1070", null ],
+        [ "The blocker", "plan_web_demo_hosting.html#autotoc_md1071", null ],
+        [ "Residue from the attempt", "plan_web_demo_hosting.html#autotoc_md1072", null ],
+        [ "If web stays dead", "plan_web_demo_hosting.html#autotoc_md1073", null ],
+        [ "Decision log", "plan_web_demo_hosting.html#autotoc_md1074", null ]
       ] ]
     ] ],
     [ "Level-Up Timing", "plan_level_up_timing.html", [
-      [ "Level-Up Timing", "plan_level_up_timing.html#autotoc_md807", [
-        [ "The bug this fixes", "plan_level_up_timing.html#autotoc_md809", null ],
-        [ "The model", "plan_level_up_timing.html#autotoc_md810", null ],
-        [ "2.1 The signals, by name", "plan_level_up_timing.html#autotoc_md811", null ],
-        [ "What this deletes", "plan_level_up_timing.html#autotoc_md812", null ],
-        [ "Detect on projected progress; keep tipping identity as presentation", "plan_level_up_timing.html#autotoc_md813", null ],
-        [ "The orchestrator IS the existing phase machine", "plan_level_up_timing.html#autotoc_md814", null ],
-        [ "The edits", "plan_level_up_timing.html#autotoc_md815", [
-          [ "6.1 TimeScaleService — exclusivity", "plan_level_up_timing.html#autotoc_md816", null ],
-          [ "6.2 The two windows", "plan_level_up_timing.html#autotoc_md817", null ],
-          [ "6.3 LevelController — the exact edits", "plan_level_up_timing.html#autotoc_md818", null ],
-          [ "6.4 New message: LevelUpAbandonedMessage", "plan_level_up_timing.html#autotoc_md819", null ],
-          [ "6.5 The holds — predicate is Phase != Playing, NEVER == Completing", "plan_level_up_timing.html#autotoc_md820", null ],
-          [ "6.6 ColorProgressBar must keep drawing during Completing", "plan_level_up_timing.html#autotoc_md821", null ],
-          [ "6.7 The pan-in stops pausing; the camera follows the shot", "plan_level_up_timing.html#autotoc_md822", null ]
+      [ "Level-Up Timing", "plan_level_up_timing.html#autotoc_md809", [
+        [ "The bug this fixes", "plan_level_up_timing.html#autotoc_md811", null ],
+        [ "The model", "plan_level_up_timing.html#autotoc_md812", null ],
+        [ "2.1 The signals, by name", "plan_level_up_timing.html#autotoc_md813", null ],
+        [ "What this deletes", "plan_level_up_timing.html#autotoc_md814", null ],
+        [ "Detect on projected progress; keep tipping identity as presentation", "plan_level_up_timing.html#autotoc_md815", null ],
+        [ "The orchestrator IS the existing phase machine", "plan_level_up_timing.html#autotoc_md816", null ],
+        [ "The edits", "plan_level_up_timing.html#autotoc_md817", [
+          [ "6.1 TimeScaleService — exclusivity", "plan_level_up_timing.html#autotoc_md818", null ],
+          [ "6.2 The two windows", "plan_level_up_timing.html#autotoc_md819", null ],
+          [ "6.3 LevelController — the exact edits", "plan_level_up_timing.html#autotoc_md820", null ],
+          [ "6.4 New message: LevelUpAbandonedMessage", "plan_level_up_timing.html#autotoc_md821", null ],
+          [ "6.5 The holds — predicate is Phase != Playing, NEVER == Completing", "plan_level_up_timing.html#autotoc_md822", null ],
+          [ "6.6 ColorProgressBar must keep drawing during Completing", "plan_level_up_timing.html#autotoc_md823", null ],
+          [ "6.7 The pan-in stops pausing; the camera follows the shot", "plan_level_up_timing.html#autotoc_md824", null ]
         ] ],
-        [ "Tests", "plan_level_up_timing.html#autotoc_md823", null ],
-        [ "Sequencing", "plan_level_up_timing.html#autotoc_md824", null ],
-        [ "Risks — playtest, not compile", "plan_level_up_timing.html#autotoc_md825", null ],
-        [ "Known residual (scoped, cosmetic)", "plan_level_up_timing.html#autotoc_md826", null ],
-        [ "Keep the watchdog regardless", "plan_level_up_timing.html#autotoc_md827", null ]
+        [ "Tests", "plan_level_up_timing.html#autotoc_md825", null ],
+        [ "Sequencing", "plan_level_up_timing.html#autotoc_md826", null ],
+        [ "Risks — playtest, not compile", "plan_level_up_timing.html#autotoc_md827", null ],
+        [ "Known residual (scoped, cosmetic)", "plan_level_up_timing.html#autotoc_md828", null ],
+        [ "Keep the watchdog regardless", "plan_level_up_timing.html#autotoc_md829", null ]
       ] ]
     ] ],
     [ "Item Range Preview", "plan_item_range_preview.html", [
-      [ "Item Range Preview", "plan_item_range_preview.html#autotoc_md783", [
-        [ "Orientation", "plan_item_range_preview.html#autotoc_md785", null ],
-        [ "The seam", "plan_item_range_preview.html#autotoc_md787", null ],
-        [ "Driving the pens", "plan_item_range_preview.html#autotoc_md789", null ],
-        [ "Where the trigger lives", "plan_item_range_preview.html#autotoc_md791", null ],
-        [ "Phases", "plan_item_range_preview.html#autotoc_md793", null ],
-        [ "Open questions", "plan_item_range_preview.html#autotoc_md795", null ]
+      [ "Item Range Preview", "plan_item_range_preview.html#autotoc_md785", [
+        [ "Orientation", "plan_item_range_preview.html#autotoc_md787", null ],
+        [ "The seam", "plan_item_range_preview.html#autotoc_md789", null ],
+        [ "Driving the pens", "plan_item_range_preview.html#autotoc_md791", null ],
+        [ "Where the trigger lives", "plan_item_range_preview.html#autotoc_md793", null ],
+        [ "Phases", "plan_item_range_preview.html#autotoc_md795", null ],
+        [ "Open questions", "plan_item_range_preview.html#autotoc_md797", null ]
       ] ]
     ] ],
     [ "Fast-Paced Endless Mode", "plan_fast_paced.html", [
-      [ "Fast-Paced Endless Mode", "plan_fast_paced.html#autotoc_md513", [
-        [ "Why", "plan_fast_paced.html#autotoc_md515", null ],
-        [ "The game after this plan", "plan_fast_paced.html#autotoc_md516", null ],
-        [ "Phases", "plan_fast_paced.html#autotoc_md517", null ],
-        [ "Phase 1: projectile identity (no behaviour change)", "plan_fast_paced.html#autotoc_md519", null ],
-        [ "Phase 2: rapid fire", "plan_fast_paced.html#autotoc_md521", null ],
-        [ "Phase 3: spawn clock", "plan_fast_paced.html#autotoc_md523", null ],
-        [ "Phase 4: generated levels", "plan_fast_paced.html#autotoc_md525", null ],
-        [ "Phase 5: checkpoint and upgrades", "plan_fast_paced.html#autotoc_md527", null ],
-        [ "Risks", "plan_fast_paced.html#autotoc_md529", null ],
-        [ "Open questions", "plan_fast_paced.html#autotoc_md530", null ]
+      [ "Fast-Paced Endless Mode", "plan_fast_paced.html#autotoc_md515", [
+        [ "Why", "plan_fast_paced.html#autotoc_md517", null ],
+        [ "The game after this plan", "plan_fast_paced.html#autotoc_md518", null ],
+        [ "Phases", "plan_fast_paced.html#autotoc_md519", null ],
+        [ "Phase 1: projectile identity (no behaviour change)", "plan_fast_paced.html#autotoc_md521", null ],
+        [ "Phase 2: rapid fire", "plan_fast_paced.html#autotoc_md523", null ],
+        [ "Phase 3: spawn clock", "plan_fast_paced.html#autotoc_md525", null ],
+        [ "Phase 4: generated levels", "plan_fast_paced.html#autotoc_md527", null ],
+        [ "Phase 5: checkpoint and upgrades", "plan_fast_paced.html#autotoc_md529", null ],
+        [ "Risks", "plan_fast_paced.html#autotoc_md531", null ],
+        [ "Open questions", "plan_fast_paced.html#autotoc_md532", null ]
       ] ]
     ] ],
     [ "Handwritten Heads-Ups", "plan_headsup.html", [
-      [ "Handwritten Heads-Ups", "plan_headsup.html#autotoc_md769", [
-        [ "Why", "plan_headsup.html#autotoc_md771", null ],
-        [ "What the player sees", "plan_headsup.html#autotoc_md772", null ],
-        [ "Architecture", "plan_headsup.html#autotoc_md773", null ],
-        [ "Rendering", "plan_headsup.html#autotoc_md774", [
-          [ "4.1 Write-on text", "plan_headsup.html#autotoc_md775", null ],
-          [ "4.2 Pencil lines", "plan_headsup.html#autotoc_md776", null ]
+      [ "Handwritten Heads-Ups", "plan_headsup.html#autotoc_md771", [
+        [ "Why", "plan_headsup.html#autotoc_md773", null ],
+        [ "What the player sees", "plan_headsup.html#autotoc_md774", null ],
+        [ "Architecture", "plan_headsup.html#autotoc_md775", null ],
+        [ "Rendering", "plan_headsup.html#autotoc_md776", [
+          [ "4.1 Write-on text", "plan_headsup.html#autotoc_md777", null ],
+          [ "4.2 Pencil lines", "plan_headsup.html#autotoc_md778", null ]
         ] ],
-        [ "New signals", "plan_headsup.html#autotoc_md777", null ],
-        [ "What gets a heads-up", "plan_headsup.html#autotoc_md778", null ],
-        [ "Phases", "plan_headsup.html#autotoc_md779", null ],
-        [ "Tests", "plan_headsup.html#autotoc_md780", null ],
-        [ "Risks", "plan_headsup.html#autotoc_md781", null ],
-        [ "Open questions", "plan_headsup.html#autotoc_md782", null ]
+        [ "New signals", "plan_headsup.html#autotoc_md779", null ],
+        [ "What gets a heads-up", "plan_headsup.html#autotoc_md780", null ],
+        [ "Phases", "plan_headsup.html#autotoc_md781", null ],
+        [ "Tests", "plan_headsup.html#autotoc_md782", null ],
+        [ "Risks", "plan_headsup.html#autotoc_md783", null ],
+        [ "Open questions", "plan_headsup.html#autotoc_md784", null ]
       ] ]
     ] ],
     [ "Coins and the Card Shop", "plan_coins.html", [
-      [ "Coins and the Card Shop", "plan_coins.html#autotoc_md416", [
-        [ "Why", "plan_coins.html#autotoc_md418", null ],
-        [ "The loop", "plan_coins.html#autotoc_md419", null ],
-        [ "Rules", "plan_coins.html#autotoc_md420", null ],
-        [ "Architecture", "plan_coins.html#autotoc_md421", null ],
-        [ "Phases", "plan_coins.html#autotoc_md422", null ],
-        [ "Edge cases", "plan_coins.html#autotoc_md423", null ],
-        [ "Assets", "plan_coins.html#autotoc_md424", null ],
-        [ "Tuning targets", "plan_coins.html#autotoc_md425", null ],
-        [ "Open questions", "plan_coins.html#autotoc_md426", null ],
-        [ "Luck levels (proposal, after phase 2)", "plan_coins.html#autotoc_md427", null ]
+      [ "Coins and the Card Shop", "plan_coins.html#autotoc_md418", [
+        [ "Why", "plan_coins.html#autotoc_md420", null ],
+        [ "The loop", "plan_coins.html#autotoc_md421", null ],
+        [ "Rules", "plan_coins.html#autotoc_md422", null ],
+        [ "Architecture", "plan_coins.html#autotoc_md423", null ],
+        [ "Phases", "plan_coins.html#autotoc_md424", null ],
+        [ "Edge cases", "plan_coins.html#autotoc_md425", null ],
+        [ "Assets", "plan_coins.html#autotoc_md426", null ],
+        [ "Tuning targets", "plan_coins.html#autotoc_md427", null ],
+        [ "Open questions", "plan_coins.html#autotoc_md428", null ],
+        [ "Luck levels (proposal, after phase 2)", "plan_coins.html#autotoc_md429", null ]
       ] ]
     ] ],
     [ "The Card Reveal", "plan_card_reveal.html", [
-      [ "The Card Reveal", "plan_card_reveal.html#autotoc_md406", [
-        [ "Why", "plan_card_reveal.html#autotoc_md408", null ],
-        [ "What the player sees", "plan_card_reveal.html#autotoc_md409", null ],
-        [ "Rules", "plan_card_reveal.html#autotoc_md410", null ],
-        [ "Architecture", "plan_card_reveal.html#autotoc_md411", null ],
-        [ "How the pops are made", "plan_card_reveal.html#autotoc_md412", null ],
-        [ "Assets", "plan_card_reveal.html#autotoc_md413", null ],
-        [ "Phases", "plan_card_reveal.html#autotoc_md414", null ],
-        [ "Open questions", "plan_card_reveal.html#autotoc_md415", null ]
+      [ "The Card Reveal", "plan_card_reveal.html#autotoc_md408", [
+        [ "Why", "plan_card_reveal.html#autotoc_md410", null ],
+        [ "What the player sees", "plan_card_reveal.html#autotoc_md411", null ],
+        [ "Rules", "plan_card_reveal.html#autotoc_md412", null ],
+        [ "Architecture", "plan_card_reveal.html#autotoc_md413", null ],
+        [ "How the pops are made", "plan_card_reveal.html#autotoc_md414", null ],
+        [ "Assets", "plan_card_reveal.html#autotoc_md415", null ],
+        [ "Phases", "plan_card_reveal.html#autotoc_md416", null ],
+        [ "Open questions", "plan_card_reveal.html#autotoc_md417", null ]
       ] ]
     ] ],
     [ "Reward Balloons", "plan_reward_balloons.html", [
-      [ "Reward Balloons", "plan_reward_balloons.html#autotoc_md955", [
-        [ "Goals", "plan_reward_balloons.html#autotoc_md957", null ],
-        [ "How it fits", "plan_reward_balloons.html#autotoc_md958", null ],
-        [ "Tuning (IRewardBalloonSettings)", "plan_reward_balloons.html#autotoc_md959", null ],
-        [ "The looks", "plan_reward_balloons.html#autotoc_md960", null ],
-        [ "The highlight is the body's own", "plan_reward_balloons.html#autotoc_md961", null ],
-        [ "Phases", "plan_reward_balloons.html#autotoc_md962", null ],
-        [ "Measured", "plan_reward_balloons.html#autotoc_md963", null ],
-        [ "Open", "plan_reward_balloons.html#autotoc_md964", null ]
+      [ "Reward Balloons", "plan_reward_balloons.html#autotoc_md957", [
+        [ "Goals", "plan_reward_balloons.html#autotoc_md959", null ],
+        [ "How it fits", "plan_reward_balloons.html#autotoc_md960", null ],
+        [ "Tuning (IRewardBalloonSettings)", "plan_reward_balloons.html#autotoc_md961", null ],
+        [ "The looks", "plan_reward_balloons.html#autotoc_md962", null ],
+        [ "The highlight is the body's own", "plan_reward_balloons.html#autotoc_md963", null ],
+        [ "Phases", "plan_reward_balloons.html#autotoc_md964", null ],
+        [ "Measured", "plan_reward_balloons.html#autotoc_md965", null ],
+        [ "Open", "plan_reward_balloons.html#autotoc_md966", null ]
       ] ]
     ] ],
     [ "Disco Balloon", "plan_disco_balloon.html", [
-      [ "Disco Balloon", "plan_disco_balloon.html#autotoc_md476", [
-        [ "Goals", "plan_disco_balloon.html#autotoc_md478", null ],
-        [ "How it fits", "plan_disco_balloon.html#autotoc_md479", null ],
-        [ "When it comes", "plan_disco_balloon.html#autotoc_md480", null ],
-        [ "Breaking it", "plan_disco_balloon.html#autotoc_md481", null ],
-        [ "The wave", "plan_disco_balloon.html#autotoc_md482", null ],
-        [ "Self-feeding check (the rainbow multiplier trap)", "plan_disco_balloon.html#autotoc_md483", null ],
-        [ "The look", "plan_disco_balloon.html#autotoc_md484", null ],
-        [ "Open questions", "plan_disco_balloon.html#autotoc_md485", null ],
-        [ "Phases", "plan_disco_balloon.html#autotoc_md486", null ],
-        [ "Measured", "plan_disco_balloon.html#autotoc_md487", null ]
+      [ "Disco Balloon", "plan_disco_balloon.html#autotoc_md478", [
+        [ "Goals", "plan_disco_balloon.html#autotoc_md480", null ],
+        [ "How it fits", "plan_disco_balloon.html#autotoc_md481", null ],
+        [ "When it comes", "plan_disco_balloon.html#autotoc_md482", null ],
+        [ "Breaking it", "plan_disco_balloon.html#autotoc_md483", null ],
+        [ "The wave", "plan_disco_balloon.html#autotoc_md484", null ],
+        [ "Self-feeding check (the rainbow multiplier trap)", "plan_disco_balloon.html#autotoc_md485", null ],
+        [ "The look", "plan_disco_balloon.html#autotoc_md486", null ],
+        [ "Open questions", "plan_disco_balloon.html#autotoc_md487", null ],
+        [ "Phases", "plan_disco_balloon.html#autotoc_md488", null ],
+        [ "Measured", "plan_disco_balloon.html#autotoc_md489", null ]
       ] ]
     ] ],
     [ "Nuke Balloon", "plan_nuke_balloon.html", [
-      [ "Nuke Balloon", "plan_nuke_balloon.html#autotoc_md887", [
-        [ "Goals", "plan_nuke_balloon.html#autotoc_md889", null ],
-        [ "Decisions", "plan_nuke_balloon.html#autotoc_md890", null ],
-        [ "How it fits", "plan_nuke_balloon.html#autotoc_md891", null ],
-        [ "When it comes", "plan_nuke_balloon.html#autotoc_md892", null ],
-        [ "Arming it", "plan_nuke_balloon.html#autotoc_md893", null ],
-        [ "The fuse", "plan_nuke_balloon.html#autotoc_md894", null ],
-        [ "The blast", "plan_nuke_balloon.html#autotoc_md895", null ],
-        [ "The look", "plan_nuke_balloon.html#autotoc_md896", null ],
-        [ "Open questions", "plan_nuke_balloon.html#autotoc_md897", null ],
-        [ "Phases", "plan_nuke_balloon.html#autotoc_md898", null ]
+      [ "Nuke Balloon", "plan_nuke_balloon.html#autotoc_md889", [
+        [ "Goals", "plan_nuke_balloon.html#autotoc_md891", null ],
+        [ "Decisions", "plan_nuke_balloon.html#autotoc_md892", null ],
+        [ "How it fits", "plan_nuke_balloon.html#autotoc_md893", null ],
+        [ "When it comes", "plan_nuke_balloon.html#autotoc_md894", null ],
+        [ "Arming it", "plan_nuke_balloon.html#autotoc_md895", null ],
+        [ "The fuse", "plan_nuke_balloon.html#autotoc_md896", null ],
+        [ "The blast", "plan_nuke_balloon.html#autotoc_md897", null ],
+        [ "The look", "plan_nuke_balloon.html#autotoc_md898", null ],
+        [ "Open questions", "plan_nuke_balloon.html#autotoc_md899", null ],
+        [ "Phases", "plan_nuke_balloon.html#autotoc_md900", null ]
       ] ]
     ] ],
     [ "Effects Layer Clearing", "plan_effects_layer_clearing.html", [
-      [ "Effects Layer Clearing", "plan_effects_layer_clearing.html#autotoc_md488", [
-        [ "Orientation", "plan_effects_layer_clearing.html#autotoc_md490", null ],
-        [ "The layer split", "plan_effects_layer_clearing.html#autotoc_md492", [
-          [ "HUD effects map (phase 2)", "plan_effects_layer_clearing.html#autotoc_md493", null ],
-          [ "Main effects map (phase 3, in part)", "plan_effects_layer_clearing.html#autotoc_md494", null ]
+      [ "Effects Layer Clearing", "plan_effects_layer_clearing.html#autotoc_md490", [
+        [ "Orientation", "plan_effects_layer_clearing.html#autotoc_md492", null ],
+        [ "The layer split", "plan_effects_layer_clearing.html#autotoc_md494", [
+          [ "HUD effects map (phase 2)", "plan_effects_layer_clearing.html#autotoc_md495", null ],
+          [ "Main effects map (phase 3, in part)", "plan_effects_layer_clearing.html#autotoc_md496", null ]
         ] ],
-        [ "The clearing mask", "plan_effects_layer_clearing.html#autotoc_md496", [
-          [ "The glass", "plan_effects_layer_clearing.html#autotoc_md497", null ]
+        [ "The clearing mask", "plan_effects_layer_clearing.html#autotoc_md498", [
+          [ "The glass", "plan_effects_layer_clearing.html#autotoc_md499", null ]
         ] ],
-        [ "Compositing", "plan_effects_layer_clearing.html#autotoc_md499", [
-          [ "Idle", "plan_effects_layer_clearing.html#autotoc_md500", null ]
+        [ "Compositing", "plan_effects_layer_clearing.html#autotoc_md501", [
+          [ "Idle", "plan_effects_layer_clearing.html#autotoc_md502", null ]
         ] ],
-        [ "Mobile cost", "plan_effects_layer_clearing.html#autotoc_md502", null ],
-        [ "Phases", "plan_effects_layer_clearing.html#autotoc_md504", [
-          [ "Phase 1: the clearing mask", "plan_effects_layer_clearing.html#autotoc_md505", null ],
-          [ "Phase 2: the HUD effects map", "plan_effects_layer_clearing.html#autotoc_md506", null ],
-          [ "As built (phases 1 and 2)", "plan_effects_layer_clearing.html#autotoc_md507", null ],
-          [ "Phase 3: the main effects map (in part)", "plan_effects_layer_clearing.html#autotoc_md508", null ]
+        [ "Mobile cost", "plan_effects_layer_clearing.html#autotoc_md504", null ],
+        [ "Phases", "plan_effects_layer_clearing.html#autotoc_md506", [
+          [ "Phase 1: the clearing mask", "plan_effects_layer_clearing.html#autotoc_md507", null ],
+          [ "Phase 2: the HUD effects map", "plan_effects_layer_clearing.html#autotoc_md508", null ],
+          [ "As built (phases 1 and 2)", "plan_effects_layer_clearing.html#autotoc_md509", null ],
+          [ "Phase 3: the main effects map (in part)", "plan_effects_layer_clearing.html#autotoc_md510", null ]
         ] ],
-        [ "Out of scope", "plan_effects_layer_clearing.html#autotoc_md510", null ],
-        [ "Open questions for the owner", "plan_effects_layer_clearing.html#autotoc_md512", null ]
+        [ "Out of scope", "plan_effects_layer_clearing.html#autotoc_md512", null ],
+        [ "Open questions for the owner", "plan_effects_layer_clearing.html#autotoc_md514", null ]
       ] ]
     ] ],
     [ "Localization", "plan_localization.html", [
-      [ "Localization", "plan_localization.html#autotoc_md828", [
-        [ "What the game writes", "plan_localization.html#autotoc_md829", null ],
-        [ "First: text organised so any language maps onto it", "plan_localization.html#autotoc_md830", null ],
-        [ "Approach: a string-table service of the game's own", "plan_localization.html#autotoc_md831", null ]
+      [ "Localization", "plan_localization.html#autotoc_md830", [
+        [ "What the game writes", "plan_localization.html#autotoc_md831", null ],
+        [ "First: text organised so any language maps onto it", "plan_localization.html#autotoc_md832", null ],
+        [ "Approach: a string-table service of the game's own", "plan_localization.html#autotoc_md833", null ]
       ] ]
     ] ],
     [ "Leaderboards", "plan_leaderboards.html", [
-      [ "Leaderboards", "plan_leaderboards.html#autotoc_md796", [
-        [ "What is ranked", "plan_leaderboards.html#autotoc_md797", null ],
-        [ "The run clock", "plan_leaderboards.html#autotoc_md798", [
-          [ "Saved with the run", "plan_leaderboards.html#autotoc_md799", null ]
+      [ "Leaderboards", "plan_leaderboards.html#autotoc_md798", [
+        [ "What is ranked", "plan_leaderboards.html#autotoc_md799", null ],
+        [ "The run clock", "plan_leaderboards.html#autotoc_md800", [
+          [ "Saved with the run", "plan_leaderboards.html#autotoc_md801", null ]
         ] ],
-        [ "Where the scores live: Google Play Games Services", "plan_leaderboards.html#autotoc_md800", [
-          [ "The seam", "plan_leaderboards.html#autotoc_md801", null ],
-          [ "When a run submits", "plan_leaderboards.html#autotoc_md802", null ]
+        [ "Where the scores live: Google Play Games Services", "plan_leaderboards.html#autotoc_md802", [
+          [ "The seam", "plan_leaderboards.html#autotoc_md803", null ],
+          [ "When a run submits", "plan_leaderboards.html#autotoc_md804", null ]
         ] ],
-        [ "Signing in", "plan_leaderboards.html#autotoc_md803", null ],
-        [ "The scoreboard balloon and screen", "plan_leaderboards.html#autotoc_md804", null ],
-        [ "What the owner does", "plan_leaderboards.html#autotoc_md805", null ],
-        [ "Steps", "plan_leaderboards.html#autotoc_md806", null ]
+        [ "Signing in", "plan_leaderboards.html#autotoc_md805", null ],
+        [ "The scoreboard balloon and screen", "plan_leaderboards.html#autotoc_md806", null ],
+        [ "What the owner does", "plan_leaderboards.html#autotoc_md807", null ],
+        [ "Steps", "plan_leaderboards.html#autotoc_md808", null ]
       ] ]
     ] ]
 ];

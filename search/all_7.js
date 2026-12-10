@@ -1,13 +1,13 @@
 var searchData=
 [
-  ['7_20—_20vertical_20cloud_20drift_0',['7 — Vertical Cloud Drift',['../plan_future_ideas.html#autotoc_md572',1,'']]],
-  ['7_20assets_1',['7. Assets',['../plan_coins.html#autotoc_md424',1,'']]],
-  ['7_20card_20presentation_20the_20open_20visual_20question_2',['13.7 Card presentation (the open visual question)',['../plan_future_ideas.html#autotoc_md618',1,'']]],
-  ['7_20open_20decisions_3',['7. Open decisions',['../plan_shot_solver_accuracy.html#autotoc_md999',1,'']]],
-  ['7_20open_20questions_4',['8.7 Open Questions',['../plan_future_ideas.html#autotoc_md581',1,'']]],
-  ['7_20phase_204_3a_20generated_20levels_5',['7. Phase 4: generated levels',['../plan_fast_paced.html#autotoc_md525',1,'']]],
-  ['7_20phases_6',['7 Phases',['../plan_card_reveal.html#autotoc_md414',1,'7. Phases'],['../plan_headsup.html#autotoc_md779',1,'7. Phases']]],
-  ['7_20steps_7',['7. Steps',['../plan_leaderboards.html#autotoc_md806',1,'']]],
-  ['7_20tests_8',['7. Tests',['../plan_level_up_timing.html#autotoc_md823',1,'']]],
-  ['7_20the_20pan_20in_20stops_20pausing_20the_20camera_20follows_20the_20shot_9',['6.7 The pan-in stops pausing; the camera follows the shot',['../plan_level_up_timing.html#autotoc_md822',1,'']]]
+  ['7_20—_20vertical_20cloud_20drift_0',['7 — Vertical Cloud Drift',['../plan_future_ideas.html#autotoc_md574',1,'']]],
+  ['7_20assets_1',['7. Assets',['../plan_coins.html#autotoc_md426',1,'']]],
+  ['7_20card_20presentation_20the_20open_20visual_20question_2',['13.7 Card presentation (the open visual question)',['../plan_future_ideas.html#autotoc_md620',1,'']]],
+  ['7_20open_20decisions_3',['7. Open decisions',['../plan_shot_solver_accuracy.html#autotoc_md1001',1,'']]],
+  ['7_20open_20questions_4',['8.7 Open Questions',['../plan_future_ideas.html#autotoc_md583',1,'']]],
+  ['7_20phase_204_3a_20generated_20levels_5',['7. Phase 4: generated levels',['../plan_fast_paced.html#autotoc_md527',1,'']]],
+  ['7_20phases_6',['7 Phases',['../plan_card_reveal.html#autotoc_md416',1,'7. Phases'],['../plan_headsup.html#autotoc_md781',1,'7. Phases']]],
+  ['7_20steps_7',['7. Steps',['../plan_leaderboards.html#autotoc_md808',1,'']]],
+  ['7_20tests_8',['7. Tests',['../plan_level_up_timing.html#autotoc_md825',1,'']]],
+  ['7_20the_20pan_20in_20stops_20pausing_20the_20camera_20follows_20the_20shot_9',['6.7 The pan-in stops pausing; the camera follows the shot',['../plan_level_up_timing.html#autotoc_md824',1,'']]]
 ];

@@ -646,6 +646,14 @@ var annotated_dup =
           [ "WaveDeficit", "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html", "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit" ],
           [ "WaveDeficitCalculator", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator" ]
         ] ],
+        [ "Leaderboard", "namespaceBalloonParty_1_1Game_1_1Leaderboard.html", [
+          [ "ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService" ],
+          [ "IUnsentScoreStore", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore" ],
+          [ "LeaderboardEntry", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry" ],
+          [ "LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter" ],
+          [ "NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService" ],
+          [ "PlayerPrefsUnsentScoreStore", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore" ]
+        ] ],
         [ "Level", "namespaceBalloonParty_1_1Game_1_1Level.html", [
           [ "BonusLevelCue", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html", "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue" ],
           [ "IActiveLevelParameters", "interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html", "interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters" ],

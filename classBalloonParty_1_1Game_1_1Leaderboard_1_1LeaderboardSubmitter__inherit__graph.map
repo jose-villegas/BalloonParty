@@ -1,0 +1,7 @@
+<map id="BalloonParty.Game.Leaderboard.LeaderboardSubmitter" name="BalloonParty.Game.Leaderboard.LeaderboardSubmitter">
+<area shape="rect" id="Node000001" title="Sends the run&#39;s place to the leaderboard as each level from the second on begins: the level and the r..." alt="" coords="5,81,239,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="22,5,107,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="84,44,109,80,104,81,81,48"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="131,5,228,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,45,139,82,135,78,159,47"/>
+</map>

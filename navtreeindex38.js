@@ -1,5 +1,11 @@
 var NAVTREEINDEX38 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5786402b3125eec65b05d6ac4bd64c62":[5,0,0,3,5,27,19],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5786402b3125eec65b05d6ac4bd64c62":[6,0,0,3,5,27,19],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a58a3307474da181c18c9605b08be4baf":[5,0,0,3,5,27,9],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a58a3307474da181c18c9605b08be4baf":[6,0,0,3,5,27,9],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5eb84a3dfef3336f49540e96a2fffd33":[5,0,0,3,5,27,3],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5eb84a3dfef3336f49540e96a2fffd33":[6,0,0,3,5,27,3],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[5,0,0,3,5,27,32],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[6,0,0,3,5,27,32],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a80bd5e87b286e4259b119b4731be921d":[5,0,0,3,5,27,40],
@@ -243,11 +249,5 @@ var NAVTREEINDEX38 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af357afe9d825bb780e4ca57b4b4793be":[5,0,0,3,5,31,30],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af357afe9d825bb780e4ca57b4b4793be":[6,0,0,3,5,31,30],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af7972965ec7ac4e9f22b72cd2e30e40d":[5,0,0,3,5,31,40],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af7972965ec7ac4e9f22b72cd2e30e40d":[6,0,0,3,5,31,40],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af79840a89b0d5c81110f86d5e75ceddf":[5,0,0,3,5,31,8],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af79840a89b0d5c81110f86d5e75ceddf":[6,0,0,3,5,31,8],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#afae6f1e77c558cef1cfedda0e56929b7":[5,0,0,3,5,31,70],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#afae6f1e77c558cef1cfedda0e56929b7":[6,0,0,3,5,31,70],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html":[5,0,0,3,5,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html":[6,0,0,3,5,32]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#af7972965ec7ac4e9f22b72cd2e30e40d":[6,0,0,3,5,31,40]
 };

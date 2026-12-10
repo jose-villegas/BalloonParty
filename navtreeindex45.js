@@ -1,5 +1,11 @@
 var NAVTREEINDEX45 =
 {
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a12faa55ede98a8df67e7db5cf337f6bc":[5,0,0,3,9,33,40],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a12faa55ede98a8df67e7db5cf337f6bc":[6,0,0,3,9,33,40],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1c7080dbc36603b8731f85e0e5ab259a":[5,0,0,3,9,33,42],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1c7080dbc36603b8731f85e0e5ab259a":[6,0,0,3,9,33,42],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1ce6c9a3d0a0dd706cdb04695532e475":[5,0,0,3,9,33,6],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1ce6c9a3d0a0dd706cdb04695532e475":[6,0,0,3,9,33,6],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[5,0,0,3,9,33,19],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[6,0,0,3,9,33,19],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c":[5,0,0,3,9,33,20],
@@ -243,11 +249,5 @@ var NAVTREEINDEX45 =
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteColorNameAttribute.html":[5,0,0,3,11,7],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteColorNameAttribute.html":[6,0,0,3,11,7],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html":[5,0,0,3,11,8],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html":[6,0,0,3,11,8],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a76fea612ee9d1b2234ea6dc25b1f4107":[5,0,0,3,11,8,0],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a76fea612ee9d1b2234ea6dc25b1f4107":[6,0,0,3,11,8,0],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[5,0,0,3,11,8,1],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[6,0,0,3,11,8,1],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[5,0,0,3,11,8,5],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[6,0,0,3,11,8,5]
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html":[6,0,0,3,11,8]
 };

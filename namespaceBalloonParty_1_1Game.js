@@ -7,6 +7,7 @@ var namespaceBalloonParty_1_1Game =
     [ "Flight", "namespaceBalloonParty_1_1Game_1_1Flight.html", "namespaceBalloonParty_1_1Game_1_1Flight" ],
     [ "HeadsUp", "namespaceBalloonParty_1_1Game_1_1HeadsUp.html", "namespaceBalloonParty_1_1Game_1_1HeadsUp" ],
     [ "Health", "namespaceBalloonParty_1_1Game_1_1Health.html", "namespaceBalloonParty_1_1Game_1_1Health" ],
+    [ "Leaderboard", "namespaceBalloonParty_1_1Game_1_1Leaderboard.html", "namespaceBalloonParty_1_1Game_1_1Leaderboard" ],
     [ "Level", "namespaceBalloonParty_1_1Game_1_1Level.html", "namespaceBalloonParty_1_1Game_1_1Level" ],
     [ "Run", "namespaceBalloonParty_1_1Game_1_1Run.html", "namespaceBalloonParty_1_1Game_1_1Run" ],
     [ "Score", "namespaceBalloonParty_1_1Game_1_1Score.html", "namespaceBalloonParty_1_1Game_1_1Score" ],

@@ -1,5 +1,11 @@
 var NAVTREEINDEX46 =
 {
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a76fea612ee9d1b2234ea6dc25b1f4107":[5,0,0,3,11,8,0],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a76fea612ee9d1b2234ea6dc25b1f4107":[6,0,0,3,11,8,0],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[5,0,0,3,11,8,1],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[6,0,0,3,11,8,1],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[5,0,0,3,11,8,5],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[6,0,0,3,11,8,5],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a93e5f2baf663d1b63e74fb700a6bc358":[5,0,0,3,11,8,2],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a93e5f2baf663d1b63e74fb700a6bc358":[6,0,0,3,11,8,2],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a9cca9788a3bcf2a11e9b1981f4367da9":[5,0,0,3,11,8,4],
@@ -243,11 +249,5 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a88ae9412a671f8528fd3e44c4ef9317e":[5,0,0,3,36,1],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a88ae9412a671f8528fd3e44c4ef9317e":[6,0,0,3,36,1],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a978c69652a6c2acc182bcc1a91e63c5b":[5,0,0,3,36,22],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#a978c69652a6c2acc182bcc1a91e63c5b":[6,0,0,3,36,22],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#a9790d7253d70d56dcb22239ce843acd8":[5,0,0,3,36,19],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#a9790d7253d70d56dcb22239ce843acd8":[6,0,0,3,36,19],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#aa4015844e08520a0689b0b7d61edbba2":[5,0,0,3,36,9],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#aa4015844e08520a0689b0b7d61edbba2":[6,0,0,3,36,9],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#ac4df57b1ea374fd488694d091c521576":[5,0,0,3,36,18],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#ac4df57b1ea374fd488694d091c521576":[6,0,0,3,36,18]
+"classBalloonParty_1_1Configuration_1_1RunConfig.html#a978c69652a6c2acc182bcc1a91e63c5b":[6,0,0,3,36,22]
 };

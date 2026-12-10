@@ -1,5 +1,11 @@
 var NAVTREEINDEX8 =
 {
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#aefb6e346759e88ce45383fc465a13680":[5,0,0,0,2,0,29],
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#aefb6e346759e88ce45383fc465a13680":[6,0,0,0,2,0,29],
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af00bfecbfa3aa3598cea78407719bbe2":[5,0,0,0,2,0,61],
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af00bfecbfa3aa3598cea78407719bbe2":[6,0,0,0,2,0,61],
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af062c53bbcdc975b0f8b0c86935ddc7b":[5,0,0,0,2,0,40],
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af062c53bbcdc975b0f8b0c86935ddc7b":[6,0,0,0,2,0,40],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af1442ee0d9d920823c2c4ec789548310":[5,0,0,0,2,0,62],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af1442ee0d9d920823c2c4ec789548310":[6,0,0,0,2,0,62],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af5dd0038b4e023887ff9885ff89ab02d":[5,0,0,0,2,0,24],
@@ -243,11 +249,5 @@ var NAVTREEINDEX8 =
 "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html":[5,0,0,0,2,8],
 "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html":[6,0,0,0,2,8],
 "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a056162cc05e2015af62108e5069ef435":[5,0,0,0,2,8,0],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a056162cc05e2015af62108e5069ef435":[6,0,0,0,2,8,0],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a05979cfbd41ab9bc07550024647dda70":[5,0,0,0,2,8,34],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a05979cfbd41ab9bc07550024647dda70":[6,0,0,0,2,8,34],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a07116138bd140b47864df40008b49c45":[5,0,0,0,2,8,5],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a07116138bd140b47864df40008b49c45":[6,0,0,0,2,8,5],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a09df4c5a0802ab255b83741cd60f276c":[5,0,0,0,2,8,26],
-"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a09df4c5a0802ab255b83741cd60f276c":[6,0,0,0,2,8,26]
+"classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a056162cc05e2015af62108e5069ef435":[6,0,0,0,2,8,0]
 };

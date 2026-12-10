@@ -1,5 +1,11 @@
 var NAVTREEINDEX60 =
 {
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#acf5a9fa787ae4f594b28392911d0d2c9":[5,0,0,5,53,24],
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#acf5a9fa787ae4f594b28392911d0d2c9":[6,0,0,5,53,24],
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#acfb6e46b7f1bd509684061fc1d23f514":[5,0,0,5,53,15],
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#acfb6e46b7f1bd509684061fc1d23f514":[6,0,0,5,53,15],
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad02f4e1bf705496f9712c5c0e4a304c8":[5,0,0,5,53,11],
+"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad02f4e1bf705496f9712c5c0e4a304c8":[6,0,0,5,53,11],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad0474464d0f644edec664ed1a363a0af":[5,0,0,5,53,7],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad0474464d0f644edec664ed1a363a0af":[6,0,0,5,53,7],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad0bd5b0c79d80b30add212c074b5e743":[5,0,0,5,53,46],
@@ -243,11 +249,5 @@ var NAVTREEINDEX60 =
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad86dc94c1e216b96554d05a4026235df":[5,0,0,5,7,0,49],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad86dc94c1e216b96554d05a4026235df":[6,0,0,5,7,0,49],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad94a626c96461ff6866c14a3407b4b13":[5,0,0,5,7,0,15],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad94a626c96461ff6866c14a3407b4b13":[6,0,0,5,7,0,15],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#adbf8f85b7c62178740dc47ea10c7908a":[5,0,0,5,7,0,2],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#adbf8f85b7c62178740dc47ea10c7908a":[6,0,0,5,7,0,2],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#adf0b35e672fcd4e46c7abbd1ce3bdbfe":[5,0,0,5,7,0,13],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#adf0b35e672fcd4e46c7abbd1ce3bdbfe":[6,0,0,5,7,0,13],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ae048f2f0003c352428d270ff8e6ee604":[5,0,0,5,7,0,25],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ae048f2f0003c352428d270ff8e6ee604":[6,0,0,5,7,0,25]
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad94a626c96461ff6866c14a3407b4b13":[6,0,0,5,7,0,15]
 };
