@@ -7,6 +7,7 @@ using BalloonParty.Game.Upgrades;
 using BalloonParty.Shared;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
+using BalloonParty.Shared.Pause;
 using MessagePipe;
 using NSubstitute;
 using NUnit.Framework;
@@ -17,7 +18,8 @@ namespace BalloonParty.Tests.Game
     /// <summary>
     ///     Resuming an interrupted run across launches: the run is saved by <see cref="RunSaveRecorder" /> in one
     ///     launch and picked up by <see cref="RunResumeController" /> in the next, each launch with its own
-    ///     retry tracker, seed and run controller and only the save carried over, as a kill leaves things.
+    ///     retry tracker, seed, clock and run controller and only the save and the clock's store carried over, as
+    ///     a kill leaves things.
     /// </summary>
     [TestFixture]
     public class RunResumeTests
@@ -25,17 +27,125 @@ namespace BalloonParty.Tests.Game
         private const int FreeRetries = 3;
 
         private MemoryRunSave _save;
+        private MemoryRunClockStore _clocks;
 
         [SetUp]
         public void SetUp()
         {
             _save = new MemoryRunSave();
+            _clocks = new MemoryRunClockStore();
+        }
+
+        [Test]
+        public void ALevelStart_IsSavedWithTheRunsTime()
+        {
+            var launch = new Launch(_save, _clocks);
+            launch.Play();
+            launch.PlayFor(40d);
+
+            launch.ReachLevel(2, levelStartScore: 300, hearts: 3);
+
+            Assert.IsTrue(_save.TryLoad(out var saved));
+            Assert.AreEqual(40d, saved.RunSeconds, 1e-4);
+            Assert.IsTrue(saved.Clocked);
+        }
+
+        [Test]
+        public void KilledMidLevel_Continue_KeepsTheTimeTheAttemptTook()
+        {
+            var first = new Launch(_save, _clocks);
+            first.Play();
+            first.PlayFor(40d);
+            first.ReachLevel(2, levelStartScore: 300, hearts: 3);
+            first.PlayFor(25d);
+
+            var next = new Launch(_save, _clocks);
+            next.Continue();
+
+            Assert.AreEqual(65d, next.Clock.Seconds, 1e-4, "the level's start was at 40 s, the kill at 65 s");
+            Assert.IsTrue(next.Clock.Ranked);
+        }
+
+        [Test]
+        public void RestartLevel_KeepsTheTimeTheAttemptTook()
+        {
+            var launch = new Launch(_save, _clocks);
+            launch.Play();
+            launch.PlayFor(40d);
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.PlayFor(10.5d);
+
+            launch.Resume.RestartLevel();
+
+            Assert.AreEqual(50.5d, launch.Clock.Seconds, 1e-4);
+        }
+
+        [Test]
+        public void ARetry_KeepsTheTimeTheFailedAttemptTook_AndSavesIt()
+        {
+            var launch = new Launch(_save, _clocks);
+            launch.Play();
+            launch.PlayFor(40d);
+            launch.ReachLevel(3, levelStartScore: 300, hearts: 2);
+            launch.PlayFor(20d);
+            launch.Lose();
+            launch.PlayFor(30d);
+
+            launch.Retry();
+
+            Assert.AreEqual(60d, launch.Clock.Seconds, 1e-4, "the game-over screen doesn't count");
+            Assert.IsTrue(_save.TryLoad(out var saved));
+            Assert.AreEqual(60d, saved.RunSeconds, 1e-4);
+        }
+
+        [Test]
+        public void ANewRun_StartsTheClockAtZero_AndRanked()
+        {
+            var launch = new Launch(_save, _clocks);
+            _save.Write(new RunSnapshot { Level = 4, Hearts = 2 });
+            launch.Continue();
+            launch.Show();
+            launch.PlayFor(30d);
+            launch.Lose();
+
+            launch.Controller.RestartRun();
+
+            Assert.AreEqual(0d, launch.Clock.Seconds);
+            Assert.IsTrue(launch.Clock.Ranked);
+            Assert.IsFalse(_clocks.TryLoad(launch.Seed.Value, out _), "the store holds no time for the new run yet");
+        }
+
+        [Test]
+        public void ASaveFromBeforeTheClock_ResumesUnranked_AndStaysSo()
+        {
+            _save.Write(new RunSnapshot { Level = 4, Seed = 77, Hearts = 2 });
+
+            var launch = new Launch(_save, _clocks);
+            launch.Continue();
+            launch.Show();
+            launch.ReachLevel(5, levelStartScore: 900, hearts: 2);
+
+            Assert.IsFalse(launch.Clock.Ranked, "its time before the save is unknown");
+            Assert.IsTrue(_save.TryLoad(out var saved));
+            Assert.IsFalse(saved.Clocked);
+        }
+
+        [Test]
+        public void AnotherRunsStoredTime_IsNotTaken()
+        {
+            _save.Write(new RunSnapshot { Level = 4, Seed = 77, Hearts = 2, RunSeconds = 120d, Clocked = true });
+            _clocks.Write(78, 999d);
+
+            var launch = new Launch(_save, _clocks);
+            launch.Continue();
+
+            Assert.AreEqual(120d, launch.Clock.Seconds, 1e-4);
         }
 
         [Test]
         public void ALevelStart_IsSavedWithWhatTheLevelBeganWith()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
 
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
@@ -51,13 +161,13 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void Resume_PicksUpTheSavedLevelWithItsSeedAndRetries()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             first.Lose();
             first.Retry();
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
 
             Assert.AreEqual(5, next.LevelSetUp, "the reset sets the saved level up, as its retry would");
@@ -69,12 +179,12 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void Resume_SpendsNoRetry()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(3, levelStartScore: 300, hearts: 3);
             var before = first.Offers.Current;
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
             var after = next.Offers.Current;
 
@@ -86,7 +196,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void RetriesUsed_SurviveAResume_AndTheNextRetryCountsOnFromThem()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(4, levelStartScore: 500, hearts: 2);
             first.Lose();
@@ -94,7 +204,7 @@ namespace BalloonParty.Tests.Game
             first.Lose();
             first.Retry();
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
             Assert.AreEqual(2, next.Tracker.RetriesUsed);
 
@@ -110,7 +220,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void KilledOnTheGameOverScreen_ComesBackToItWithTheSameOffer()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(6, levelStartScore: 900, hearts: 1);
             for (var i = 0; i < FreeRetries; i++)
@@ -123,7 +233,7 @@ namespace BalloonParty.Tests.Game
             var offered = first.Offers.Current;
             Assert.IsTrue(offered.RetryNeedsAd, "the free retries are used: the next one costs an ad");
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
             next.Show();
             next.Resume.Tick();
@@ -144,12 +254,12 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void TheGameOverScreen_WaitsForTheGameToShow()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(2, levelStartScore: 100, hearts: 3);
             first.Lose(finalScore: 150);
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
             next.Resume.Tick();
 
@@ -160,12 +270,12 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void ARestoredGameOver_StaysTheSave_UntilTheScreenIsLeft()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(2, levelStartScore: 100, hearts: 3);
             first.Lose(finalScore: 150);
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Continue();
 
             Assert.IsTrue(_save.TryLoad(out var saved));
@@ -175,11 +285,11 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void PlayInsteadOfContinue_DropsTheSave()
         {
-            var first = new Launch(_save);
+            var first = new Launch(_save, _clocks);
             first.Play();
             first.ReachLevel(4, levelStartScore: 500, hearts: 2);
 
-            var next = new Launch(_save);
+            var next = new Launch(_save, _clocks);
             next.Play();
 
             Assert.IsFalse(_save.TryLoad(out _));
@@ -189,7 +299,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void AFreshRestart_ClearsTheSave_AndARetryKeepsOne()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(4, levelStartScore: 500, hearts: 2);
             launch.Lose();
@@ -205,7 +315,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void ALevelUpAfterTheLoss_DoesNotOverwriteTheGameOverSave()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(4, levelStartScore: 500, hearts: 2);
 
@@ -221,7 +331,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void Continue_WithTheSaveGone_StartsANewRun()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Continue();
 
             Assert.AreEqual(0, launch.Resets, "nothing to resume, so the run already set up stands");
@@ -230,7 +340,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void FirstBoot_PlayWithoutContinue_StartsNothingNew()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
 
             launch.Play();
 
@@ -240,7 +350,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void RestartLevel_WithALevelStartSaved_BeginsThatLevelAgain_SpendingNoRetry()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             launch.ReachLevel(6, levelStartScore: 2000, hearts: 1);
@@ -260,7 +370,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void RestartLevel_WithNothingSaved_StartsANewRun()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
 
             launch.Resume.RestartLevel();
@@ -273,7 +383,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void RestartLevel_WithAGameOverSave_StartsANewRun_NotThatLevel()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(4, levelStartScore: 500, hearts: 2);
             launch.Lose(finalScore: 700);
@@ -287,7 +397,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void QuitThenContinue_ResumesTheSavedLevel_AndSwapsTheBoardTheRunLeft()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             launch.ReturnToLaunch();
@@ -308,7 +418,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void QuitThenPlay_StartsANewRunInPlaceOfTheOneLeft_AndDropsTheSave()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             launch.ReturnToLaunch();
@@ -323,7 +433,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void QuitAgainAfterAContinue_TakesTheChoiceAgain()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             launch.ReturnToLaunch();
@@ -341,7 +451,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void ReturningToLaunch_Alone_ChangesNothing()
         {
-            var launch = new Launch(_save);
+            var launch = new Launch(_save, _clocks);
             launch.Play();
             launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
 
@@ -371,7 +481,33 @@ namespace BalloonParty.Tests.Game
             }
         }
 
-        /// <summary>One app launch: its own run services, the save shared with the launches before and after.</summary>
+        private sealed class MemoryRunClockStore : IRunClockStore
+        {
+            private int _seed;
+            private double? _seconds;
+
+            public bool TryLoad(int runSeed, out double seconds)
+            {
+                seconds = _seconds ?? 0d;
+                return _seconds.HasValue && _seed == runSeed;
+            }
+
+            public void Write(int runSeed, double seconds)
+            {
+                _seed = runSeed;
+                _seconds = seconds;
+            }
+
+            public void Clear()
+            {
+                _seconds = null;
+            }
+        }
+
+        /// <summary>
+        ///     One app launch: its own run services, the save and the clock's store shared with the launches before
+        ///     and after.
+        /// </summary>
         private sealed class Launch
         {
             internal readonly ReactiveProperty<NavigationState> Navigation = new(NavigationState.Launch);
@@ -379,6 +515,7 @@ namespace BalloonParty.Tests.Game
             internal readonly IRunMeta RunMeta = Substitute.For<IRunMeta>();
             internal readonly RetryTracker Tracker;
             internal readonly RunSeed Seed;
+            internal readonly RunClock Clock;
             internal readonly FailureOffers Offers;
             internal readonly RunController Controller;
             internal readonly RunResumeController Resume;
@@ -398,7 +535,7 @@ namespace BalloonParty.Tests.Game
             internal int Resets { get; private set; }
             internal int BoardResets { get; private set; }
 
-            internal Launch(IRunSave save)
+            internal Launch(IRunSave save, IRunClockStore clocks)
             {
                 var config = Substitute.For<IRunConfig>();
                 config.MaxRetries.Returns(0);
@@ -420,8 +557,12 @@ namespace BalloonParty.Tests.Game
                 navigation.When(n => n.TransitionTo(Arg.Any<NavigationState>()))
                     .Do(call => Navigation.Value = call.Arg<NavigationState>());
 
+                var pause = new PauseService(Substitute.For<IPublisher<PausedMessage>>(),
+                    Substitute.For<IPublisher<ResumedMessage>>());
+                Clock = new RunClock(navigation, pause, Seed, Tracker, clocks);
+
                 var recorder = new RunSaveRecorder(save, Tracker, levelProgress, _score, health, Seed,
-                    Substitute.For<IHeldCards>(), Subscriber<RunResetMessage>(h => _onReset = h),
+                    Substitute.For<IHeldCards>(), Clock, Subscriber<RunResetMessage>(h => _onReset = h),
                     Subscriber<LevelTransitionCompletedMessage>(h => _onTransition = h),
                     Subscriber<GameOverMessage>(h => _onGameOver = h));
                 recorder.Start();
@@ -443,11 +584,23 @@ namespace BalloonParty.Tests.Game
                 var cinematic = Substitute.For<ICinematicState>();
                 Controller = new RunController(navigation, cinematic, RunMeta, _score, levelProgress,
                     gameOverPublisher, resetPublisher, Substitute.For<ISubscriber<EndRunRequestedMessage>>(),
-                    new IRunResettable[] { Tracker, Seed, recorder, levelReader, new BoardReader(() => BoardResets++) });
+                    new IRunResettable[]
+                    {
+                        Tracker, Seed, Clock, recorder, levelReader, new BoardReader(() => BoardResets++)
+                    });
                 Controller.Start();
 
                 Resume = new RunResumeController(_request, Tracker, save, Controller, navigation);
                 Resume.Start();
+            }
+
+            // Frames a second long, as the clock's store is written once a second of play.
+            internal void PlayFor(double seconds)
+            {
+                for (var left = seconds; left > 0d; left -= 1d)
+                {
+                    Clock.Advance((float)Math.Min(1d, left));
+                }
             }
 
             internal void Play()

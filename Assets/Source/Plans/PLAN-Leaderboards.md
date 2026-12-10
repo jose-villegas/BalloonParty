@@ -5,7 +5,7 @@
 > Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of
 > our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
 
-**Status:** planned, nothing built.
+**Status:** step 1, the run clock, built (`Game/Run/RunClock`, see that folder's README); steps 2 to 5 to come.
 
 ## 1. What is ranked
 
@@ -34,15 +34,17 @@ A run carries a clock of play time, `IRunClock` (plain C#, `Game/Run/`):
 
 ### Saved with the run
 
-`RunSnapshot` gains `RunSeconds`, the clock as the saved level began, and `Clocked`, true for every snapshot
-written once the clock exists. A save from before has neither (`JsonUtility` reads them as 0 and false), and
-`CurrentVersion` stays 1 so that save still resumes; a run resumed from it is unranked, since its time is
-unknown, and submits nothing.
+`RunSnapshot` holds `RunSeconds`, the clock as the saved level began, and `Clocked`, whether the run's time is
+known from its start. A save from before the clock has neither (`JsonUtility` reads them as 0 and false), and
+`CurrentVersion` stays 1 so that save still resumes; a run resumed from it is unranked (`IRunClock.Ranked`
+false), stays so through its later saves, and submits nothing.
 
 Closing the app mid-level must not erase a bad attempt's time, which a resume from the level's start would.
-So the clock is also written on `OnApplicationPause(true)` (Android calls it before the process can be
-killed) to its own `PlayerPrefs` key, and a resume takes the larger of that and the snapshot's. A crash with no
-pause callback loses the attempt's time; that is rare and not worth more.
+So each second of play the clock is also written, tagged with the run's seed, to its own `PlayerPrefs` key
+(`IRunClockStore`), which goes to disk when the app loses focus, before the OS can kill it; a resume of the same
+run takes the larger of that and the snapshot's. Restart level, in the same launch, takes the clock as it
+stands. A crash loses at most the attempt's time since the app last lost focus; that is rare and not worth
+more.
 
 ## 3. Where the scores live: Google Play Games Services
 

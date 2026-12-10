@@ -19,7 +19,9 @@ namespace BalloonParty.Tests.Game
                 OnGameOver = true,
                 FinalScore = 1310,
                 FreeCardsDealt = 1,
-                BonusCard = "Shield"
+                BonusCard = "Shield",
+                RunSeconds = 754.3d,
+                Clocked = true
             };
             saved.Cards.Add(new HeldCardRecord("Faster Reload", 2));
 
@@ -37,6 +39,27 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(1, loaded.Cards.Count);
             Assert.AreEqual("Faster Reload", loaded.Cards[0].Title);
             Assert.AreEqual(2, loaded.Cards[0].Stacks);
+            Assert.AreEqual(754.3d, loaded.RunSeconds, 1e-9);
+            Assert.IsTrue(loaded.Clocked);
+        }
+
+        [Test]
+        public void TryParse_ASaveFromBeforeTheClock_ResumesUnclocked()
+        {
+            const string json = "{\"Version\":1,\"Level\":4,\"Seed\":9,\"LevelStartScore\":300,\"Hearts\":2}";
+
+            Assert.IsTrue(RunSnapshot.TryParse(json, out var loaded));
+
+            Assert.AreEqual(0d, loaded.RunSeconds);
+            Assert.IsFalse(loaded.Clocked);
+        }
+
+        [Test]
+        public void TryParse_ANegativeRunTime_IsDiscarded()
+        {
+            var json = new RunSnapshot { Level = 3, Hearts = 2, RunSeconds = -1d }.ToJson();
+
+            Assert.IsFalse(RunSnapshot.TryParse(json, out _));
         }
 
         [TestCase(null)]

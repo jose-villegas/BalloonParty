@@ -372,6 +372,8 @@ namespace BalloonParty.Game
             builder.Register<HitPipeline>(Lifetime.Singleton).As<IHitDispatcher>();
             builder.RegisterEntryPoint<RunController>().AsSelf();
             // IRunSave and IRunResumeRequest come from AppLifetimeScope, so the launch screen shares them.
+            builder.Register<IRunClockStore, PlayerPrefsRunClockStore>(Lifetime.Singleton);
+            builder.RegisterEntryPoint<RunClock>().As<IRunClock>().As<IRunResettable>();
             builder.RegisterEntryPoint<RunSaveRecorder>().As<IRunResettable>();
             builder.RegisterEntryPoint<RunResumeController>().As<ILevelRestart>();
             builder.Register<BoardClearController>(Lifetime.Singleton).As<IRunResettable>();

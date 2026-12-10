@@ -24,6 +24,7 @@ namespace BalloonParty.Game.Run
         private readonly IPlayerHealth _health;
         private readonly IRunSeed _seed;
         private readonly IHeldCards _cards;
+        private readonly IRunClock _clock;
         private readonly ISubscriber<RunResetMessage> _resetSubscriber;
         private readonly ISubscriber<LevelTransitionCompletedMessage> _transitionSubscriber;
         private readonly ISubscriber<GameOverMessage> _gameOverSubscriber;
@@ -44,6 +45,7 @@ namespace BalloonParty.Game.Run
             IPlayerHealth health,
             IRunSeed seed,
             IHeldCards cards,
+            IRunClock clock,
             ISubscriber<RunResetMessage> resetSubscriber,
             ISubscriber<LevelTransitionCompletedMessage> transitionSubscriber,
             ISubscriber<GameOverMessage> gameOverSubscriber)
@@ -55,6 +57,7 @@ namespace BalloonParty.Game.Run
             _health = health;
             _seed = seed;
             _cards = cards;
+            _clock = clock;
             _resetSubscriber = resetSubscriber;
             _transitionSubscriber = transitionSubscriber;
             _gameOverSubscriber = gameOverSubscriber;
@@ -139,7 +142,9 @@ namespace BalloonParty.Game.Run
                 Seed = _seed.Value,
                 LevelStartScore = _score.LevelStartScore,
                 Hearts = _health.Current.Value,
-                RetriesUsed = _retryState.RetriesUsed
+                RetriesUsed = _retryState.RetriesUsed,
+                RunSeconds = _clock.Seconds,
+                Clocked = _clock.Ranked
             };
         }
 

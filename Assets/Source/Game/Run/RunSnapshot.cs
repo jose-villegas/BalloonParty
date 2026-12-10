@@ -29,6 +29,11 @@ namespace BalloonParty.Game.Run
         public int FreeCardsDealt;
         public string BonusCard;
 
+        // The run clock as the level began (or at the loss, on the game-over screen). A save from before the clock
+        // reads 0 and false: it still resumes, unranked.
+        public double RunSeconds;
+        public bool Clocked;
+
         /// <summary>
         ///     Reads a save written by <see cref="ToJson" />. A corrupt save, or one of another version, gives
         ///     false with a warning: it's dropped rather than half-restored.
@@ -76,7 +81,8 @@ namespace BalloonParty.Game.Run
         // Hearts at zero only on the game-over screen: a level can't begin with none.
         private bool IsValid()
         {
-            if (Level < 1 || LevelStartScore < 0 || Hearts < 0 || RetriesUsed < 0 || FreeCardsDealt < 0)
+            if (Level < 1 || LevelStartScore < 0 || Hearts < 0 || RetriesUsed < 0 || FreeCardsDealt < 0
+                || !(RunSeconds >= 0d))
             {
                 return false;
             }
