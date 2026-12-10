@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Text;
+using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
@@ -302,6 +303,7 @@ namespace BalloonParty.Editor
 
         // The angle that fires along the spinner's line.
         private static float _lineAngle;
+        private static Vector2Int _lineCentre;
 
         // The lit nuke's count as its counter shows it (0 before one is lit), and the frame it last changed on.
         private static int _fuseLeft;
@@ -1115,7 +1117,8 @@ namespace BalloonParty.Editor
             }
 
             // The way out of the cannon: along the line, its side turned once for each wall it comes off.
-            var along = (Vector2)grid.IndexToWorldPosition(best[FormationSpinner.Reach]) - from.At;
+            _lineCentre = best[FormationSpinner.Reach];
+            var along = (Vector2)grid.IndexToWorldPosition(_lineCentre) - from.At;
             _lineAngle = Mathf.Atan2(along.y, from.Mirrored ? -along.x : along.x) * Mathf.Rad2Deg;
             return true;
         }
@@ -1204,38 +1207,73 @@ namespace BalloonParty.Editor
             return Line.SetEquals(LineSlots());
         }
 
-        // Waits, cut out, until the spinner is a moment from turning back onto its line. It turns a third of the way
-        // round on every beat, so a turn from one slant off the line to the other puts it back on the line on the
-        // next beat. False when no such turn comes within AlignFrames.
+        // Waits, cut out, until the spinner is LineLeadFrames from the beat whose turn takes it onto its line. On
+        // each off-beat that long before a beat (the board's own clock, IBoardBeat), the turn about to come is
+        // planned as the game plans it (FormationSpinner.TryTurn), the way the last turn went or back the other way
+        // when that way is barred. False when none comes within AlignFrames.
         private static async Awaitable<bool> SkipToTheLine()
         {
-            var beat = Mathf.RoundToInt(
-                Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds / Time.fixedDeltaTime);
+            var beat = Resolve<IBoardBeat>();
+            var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
+            var share = 1f - (LineLeadFrames * Time.fixedDeltaTime / beatSeconds);
+            var offBeats = beat.OffBeats(share);
             var before = LineSlots();
-            var frames = 0;
-            var due = -1;
+            bool? clockwise = null;
+            var due = false;
             await SkipUntil(() =>
             {
-                frames++;
-                if (due >= 0)
-                {
-                    return frames >= due;
-                }
-
                 var now = LineSlots();
                 if (!now.SetEquals(before))
                 {
-                    if (!before.SetEquals(Line) && !now.SetEquals(Line))
-                    {
-                        due = frames + beat - LineLeadFrames;
-                    }
-
+                    clockwise = Turned(before, true).SetEquals(now);
                     before = now;
                 }
 
-                return false;
+                var count = beat.OffBeats(share);
+                if (count == offBeats)
+                {
+                    return false;
+                }
+
+                offBeats = count;
+                due = clockwise != null && !now.SetEquals(Line) && Turned(now, TurnsClockwise(clockwise.Value))
+                    .SetEquals(Line);
+                return due;
             }, AlignFrames);
-            return due >= 0 && frames >= due;
+            return due;
+        }
+
+        // Which way the spinner's next turn goes: clockwise, the way it went last, unless that turn is barred.
+        private static bool TurnsClockwise(bool clockwise)
+        {
+            var members = new List<IWriteableFormationMember>();
+            foreach (var member in LineMembers)
+            {
+                if (member is IWriteableFormationMember formationMember)
+                {
+                    members.Add(formationMember);
+                }
+            }
+
+            var moves = new List<SlotMove>();
+            return FormationSpinner.TryTurn(Resolve<SlotGrid>(), _lineCentre, members, clockwise, null, moves)
+                ? clockwise
+                : !clockwise;
+        }
+
+        // The line's slots one turn round its centre.
+        private static HashSet<Vector2Int> Turned(HashSet<Vector2Int> slots, bool clockwise)
+        {
+            var turned = new HashSet<Vector2Int>();
+            foreach (var slot in slots)
+            {
+                turned.Add(FormationSpinner.TryLocate(_lineCentre, slot, FormationSpinner.Reach, out var direction,
+                    out var distance)
+                    ? FormationSpinner.Out(_lineCentre, direction + (clockwise ? 1 : -1), distance)
+                    : slot);
+            }
+
+            return turned;
         }
 
         // The lance along the spinner's line: the aim line held along it as the spinner turns back onto it, then
