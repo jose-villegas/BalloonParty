@@ -55,8 +55,9 @@ edges, with the composed reference as its style guide and the element sheet for 
 - `counter_dian`: the counter and shelf top reading DIÀN.
 - `mango`: one ripe mango with its leaf.
 - `pineapple`, `bananas`, `papaya` (cut in half), `coconut`, `passion_fruit` (one whole, one cut open), `guava` (one
-  whole, one cut): the fruit on the counter's ledge, in the mango's style (`FRUIT` in `logo.html` places each). The
-  pineapple stands at the left end and the rest lie low under the shopkeeper's badge, clear of the macaw's perch.
+  whole, one cut): the fruit on the counter's ledge, in the mango's style. `FRUIT` in `logo.html` heaps them, with
+  mangoes and repeats (some flipped or turned), in overlapping lumps between the pillars' signs and either side of
+  the macaw's perch, low under the shopkeeper's badge.
 - `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
 - `macaw_perched`: the macaw perched with its wings folded.
 

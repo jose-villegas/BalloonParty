@@ -499,14 +499,23 @@ const counterSign = piece("counter_sign", 382 + (341 - 45) * 908 / 2080, 622 + (
 const leftSign = piece("left_sign", 405, 262, 104, { pivot: [0.5, 0.5] });
 const rightSign = piece("right_sign", 1163, 262, 100, { pivot: [0.5, 0.5] });
 const topSign = piece("top_sign", 598, 40, 476, { pivot: [0.5, 0.03] });
-// Fruit set out along the counter's ledge (its top runs from y 630 to 662), in front of the counter and the side
-// signs and behind the macaw: each is [name, left x, width, where its bottom rests]. The pineapple stands at the left
-// end; the rest lie low, under the shopkeeper's badge, and leave the macaw's perch clear.
+// Fruit heaped along the counter's ledge (its top runs from y 630 to 662), in front of the counter and behind the
+// macaw, in lumps between the pillars (clear of the BǍI and YUÁN signs) and either side of the macaw's perch: each is
+// [name, left x, width, where its bottom rests, flipped, turned (degrees)], back to front, so the ones further back
+// rest higher on the ledge and the nearer ones overlap them. The lumps stay low under the shopkeeper's badge.
 const FRUIT = [
-  ["pineapple", 452, 80, 652], ["bananas", 536, 104, 656], ["papaya", 648, 140, 658], ["passion_fruit", 800, 92, 656],
-  ["guava", 1078, 86, 656], ["coconut", 1168, 66, 652],
+  ["coconut", 566, 58, 644, false, -6], ["pineapple", 518, 76, 650, false, -4],
+  ["bananas", 528, 96, 661, false, 3], ["guava", 598, 62, 660, true, -8],
+  ["guava", 700, 70, 645, false, 6], ["mango", 754, 54, 646, true, -14], ["papaya", 640, 124, 661, false, -3],
+  ["passion_fruit", 748, 80, 659, true, 4],
+  ["passion_fruit", 846, 78, 648, false, -7], ["mango", 898, 52, 650, true, 10], ["guava", 820, 70, 661, false, 0],
+  ["coconut", 1092, 58, 646, true, 5], ["guava", 1100, 56, 659, true, 10], ["bananas", 1062, 88, 661, true, -2],
 ];
-const fruit = FRUIT.map(([name, x, w, bottom]) => piece(name, x, bottom - w * SRC[name][1] / SRC[name][0], w));
+const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
+  const p = piece(name, x, bottom - w * SRC[name][1] / SRC[name][0], w, { flip });
+  p.rot = rot;
+  return p;
+});
 
 // The macaw: flying parts and the perched bird, all at one scale (the body is as long as the perched bird).
 const BIRD_H = 250;
@@ -1064,11 +1073,11 @@ function render(t) {
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
     // The fruit pops up after them along the ledge, left to right, each from where it rests.
-    const fruitIn = fruit.map((p, i) => [p, 160 + i * 80]);
+    const fruitIn = fruit.map(p => [p, 160 + (p.at(0.5, 1)[0] - 452) * 0.7]);
     for (const [p, delay] of [[mangoL, 0], [mangoR, 110], ...fruitIn]) {
       const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
       const feet = p.at(0.5, 1);
-      setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), op: u > 0 ? 1 : 0, pivot: feet });
+      setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), rot: p.rot ?? 0, op: u > 0 ? 1 : 0, pivot: feet });
     }
   }
 
