@@ -93,7 +93,10 @@ was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast
 of its count, a few frames before that second's beep. A shield's goes on to the armed ball's shot,
 the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The closing
 clip's lance is the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as
-the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it. What a clip cuts
+the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it. That clip ends the
+film, so it stays on 2 s more, until the bomb's blast has played out, with level-ups held from its shot on
+(`CheatState.BlockLevelUp`, which holds the score too) so a blast that wins the level doesn't hand the screen to
+the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a

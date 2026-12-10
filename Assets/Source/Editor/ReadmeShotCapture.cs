@@ -157,6 +157,9 @@ namespace BalloonParty.Editor
         private const int NukeFrames = 400;
         private const int BlastFrames = 60;
 
+        // How long the closing clip stays on after its shot's tail, so the film ends once its blast has played out.
+        private const int PlayOutFrames = 100;
+
         // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
         // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
         private const int FuseKeptSeconds = 1;
@@ -232,7 +235,7 @@ namespace BalloonParty.Editor
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain", "meadow", 4, NightAngle, "chain"),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
-                cover: ItemType.Bomb, granted: true)
+                cover: ItemType.Bomb, granted: true, playOut: true)
         };
 
         // What the clip being filmed has set off, named as the highlights name it.
@@ -1033,12 +1036,21 @@ namespace BalloonParty.Editor
             }
 
             Seen.Clear();
+
+            // A blast that wins the level would hand the screen to the level-up before it has played out. The lock
+            // holds the score too, so it comes on only with the shot.
+            CheatState.BlockLevelUp = highlight.PlayOut;
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
                 var then = Aim(highlight.Then);
                 await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
+            }
+
+            if (highlight.PlayOut)
+            {
+                await FilmFrames(PlayOutFrames);
             }
 
             EndClip();
@@ -1639,6 +1651,9 @@ namespace BalloonParty.Editor
             // The ball loaded as a lance, and whether the Sharpshooter grants it rather than the clip arming it.
             internal readonly bool Lance;
             internal readonly bool Granted;
+
+            // The closing clip: it stays on until its blast has played out, with level-ups held from its shot on.
+            internal readonly bool PlayOut;
             internal readonly BalloonType[] Gifts;
             internal readonly ItemType[] Items;
             internal readonly bool Ripe;
@@ -1686,7 +1701,7 @@ namespace BalloonParty.Editor
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
-                bool granted = false, string setup = "")
+                bool granted = false, bool playOut = false, string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1696,6 +1711,7 @@ namespace BalloonParty.Editor
                 Then = then;
                 Lance = lance;
                 Granted = granted;
+                PlayOut = playOut;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;
