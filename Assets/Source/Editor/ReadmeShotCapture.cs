@@ -276,7 +276,8 @@ namespace BalloonParty.Editor
         private static readonly HashSet<IWriteableSlotActor> LineMembers = new();
 
         // What the spinner did while the clip waited for it: '.' an off-beat, 'c' or 'a' a turn clockwise or
-        // not off the line, 'L' one onto it.
+        // not off the line, 'L' one onto it, '?' any other change of its slots, and how many of its members it
+        // stands on when that is not all of them.
         private static readonly StringBuilder Turns = new();
 
         private static string _outDir;
@@ -1299,7 +1300,8 @@ namespace BalloonParty.Editor
         // Waits, cut out, until the spinner is LineLeadFrames from the beat whose turn takes it onto its line. On
         // each off-beat that long before a beat (the board's own clock, IBoardBeat), the turn about to come is
         // planned as the game plans it (FormationSpinner.TryTurn), the way the last turn went or back the other way
-        // when that way is barred. False when none comes within AlignFrames.
+        // when that way is barred; or, when a turn the plan missed takes it there, as it lands, its members only
+        // setting off along their arcs. False when none comes within AlignFrames.
         private static async Awaitable<bool> SkipToTheLine()
         {
             var beat = Resolve<IBoardBeat>();
@@ -1315,9 +1317,27 @@ namespace BalloonParty.Editor
                 var now = LineSlots();
                 if (!now.SetEquals(before))
                 {
-                    clockwise = Turned(before, true).SetEquals(now);
-                    Turns.Append(now.SetEquals(Line) ? "L" : clockwise.Value ? "c" : "a");
+                    var turnedClockwise = Turned(before, true).SetEquals(now);
+                    var turnedBack = Turned(before, false).SetEquals(now);
+                    if (turnedClockwise || turnedBack)
+                    {
+                        clockwise = turnedClockwise;
+                    }
+
+                    Turns.Append(now.SetEquals(Line) ? "L" : turnedClockwise ? "c" : turnedBack ? "a" : "?");
+                    if (now.Count != Line.Count)
+                    {
+                        Turns.Append(now.Count);
+                    }
+
                     before = now;
+
+                    // Landing on the line, the spinner's members are only setting off along their arcs.
+                    if (now.SetEquals(Line))
+                    {
+                        due = true;
+                        return true;
+                    }
                 }
 
                 var count = beat.OffBeats(share);

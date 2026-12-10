@@ -101,7 +101,8 @@ taken as a mirror), so a lance fired along it takes the whole line in one pass;
 the spinner forms where they stand, and in the round it turns through the toughs give way to plain balloons and
 the clouds are taken away (a spinner can't turn into either). The clip cuts in half a second before a beat whose turn brings it back onto
 that line (on the board's own beat, each turn planned as the game plans it, a barred turn going back the other
-way), the aim line already along the line as the spinner swings onto it, and fires 0.4 s later. It is kept
+way; when the plan misses, as it lands there), the aim line already along the line as the spinner swings onto
+it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
