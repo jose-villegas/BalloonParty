@@ -913,7 +913,6 @@ namespace BalloonParty.Editor
                 }
                 else if (!PlaceLine())
                 {
-                    _why = "no diagonal through plain balloons and empty slots points at the cannon";
                     return false;
                 }
 
@@ -1051,8 +1050,8 @@ namespace BalloonParty.Editor
         // passes nearest the cannon, straight or off the side walls (at most two bounces: a lance bounces off a wall
         // until it has plowed something), so a lance fired along it takes the whole line in one pass. The spinner
         // forms where its members already stand, so it forms on that line, and comes back onto it every third
-        // beat. False when no diagonal through plain balloons and empty slots passes within LineTolerance of the
-        // cannon.
+        // beat. Its slots may hold anything that carries no item and is no reward, which the line takes the
+        // place of. False when no such diagonal passes within LineTolerance of the cannon, and why in _why.
         private static bool PlaceLine()
         {
             var grid = Resolve<SlotGrid>();
@@ -1060,15 +1059,10 @@ namespace BalloonParty.Editor
             var lastRow = grid.Rows - 1 - settings.BottomClearance;
             var lastFlatRow = grid.Rows - 1 - settings.HorizontalBottomClearance;
             var cannons = CannonImages();
-            var plain = new HashSet<Vector2Int>();
-            foreach (var balloon in PlainBalloonsByMiddle())
-            {
-                plain.Add(balloon.Slot);
-            }
-
             var width = Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
                 grid.IndexToWorldPosition(Vector2Int.right));
             var nearest = LineTolerance * width;
+            var nearestAny = float.PositiveInfinity;
             var line = new Vector2Int[FormationSpinner.MostMembers];
             var best = Array.Empty<Vector2Int>();
             var from = cannons[0];
@@ -1087,8 +1081,9 @@ namespace BalloonParty.Editor
                     {
                         foreach (var cannon in cannons)
                         {
-                            var off = LineOffset(grid, centre, axis, cannon.At, line, plain);
-                            if (off < nearest)
+                            var off = LineOffset(grid, centre, axis, cannon.At, line, out var clear);
+                            nearestAny = Mathf.Min(nearestAny, off);
+                            if (clear && off < nearest)
                             {
                                 nearest = off;
                                 best = (Vector2Int[])line.Clone();
@@ -1101,6 +1096,8 @@ namespace BalloonParty.Editor
 
             if (best.Length == 0)
             {
+                _why = FormattableString.Invariant(
+                    $"no diagonal clear for the line points at the cannon (the nearest, clear or not, passes {nearestAny / width:0.00} slots off)");
                 return false;
             }
 
@@ -1141,20 +1138,18 @@ namespace BalloonParty.Editor
         }
 
         // How far the cannon is from the line of the diagonal through centre along axis, the line's slots left in
-        // line; infinite when a slot on it holds anything but a plain balloon or nothing.
+        // line; clear when the line may take the place of everything on it.
         private static float LineOffset(SlotGrid grid, Vector2Int centre, int axis, Vector2 cannon,
-            Vector2Int[] line, HashSet<Vector2Int> plain)
+            Vector2Int[] line, out bool clear)
         {
             var reach = FormationSpinner.Reach;
+            clear = true;
             for (var i = 0; i < line.Length; i++)
             {
                 line[i] = i < reach
                     ? FormationSpinner.Out(centre, axis, reach - i)
                     : FormationSpinner.Out(centre, axis + HexCoordinates.Directions / 2, i - reach);
-                if (grid.At(line[i]) != null && !plain.Contains(line[i]))
-                {
-                    return float.PositiveInfinity;
-                }
+                clear &= MayGiveWay(grid.At(line[i]));
             }
 
             Vector2 from = grid.IndexToWorldPosition(line[0]);
@@ -1162,6 +1157,26 @@ namespace BalloonParty.Editor
             var along = (to - from).normalized;
             var toCannon = cannon - from;
             return Mathf.Abs(along.x * toCannon.y - along.y * toCannon.x);
+        }
+
+        // Nothing, or a balloon that carries no item and is no reward: the spinner's line may take its place.
+        private static bool MayGiveWay(IWriteableSlotActor actor)
+        {
+            if (actor == null)
+            {
+                return true;
+            }
+
+            if (actor is IHasItemSlot holder && holder.Item.Value != ItemType.None)
+            {
+                return false;
+            }
+
+            return actor is IBalloonModel
+            {
+                TypeName: BalloonType.Simple or BalloonType.SimpleSilver or BalloonType.SimpleGold
+                or BalloonType.Rainbow or BalloonType.Tough or BalloonType.Tougher or BalloonType.Unbreakable
+            };
         }
 
         // Where the line's unbreakables stand now.
