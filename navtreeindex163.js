@@ -1,5 +1,17 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a1a9cfc67fe4bff3b14005ed6a33da6fa":[6,0,0,14,0,25,7],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a38f771594f37562d9a71a6e0089baded":[5,0,0,14,0,25,4],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a38f771594f37562d9a71a6e0089baded":[6,0,0,14,0,25,4],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a998c4754042d78ef7f876d37fbb7cc8a":[5,0,0,14,0,25,6],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a998c4754042d78ef7f876d37fbb7cc8a":[6,0,0,14,0,25,6],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[5,0,0,14,0,25,1],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[6,0,0,14,0,25,1],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[5,0,0,14,0,25,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[6,0,0,14,0,25,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[5,0,0,14,0,26],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[6,0,0,14,0,26],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[5,0,0,14,0,26,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[6,0,0,14,0,26,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a71cbd3768c728eb57438862faaa436cc":[5,0,0,14,0,26,1],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a71cbd3768c728eb57438862faaa436cc":[6,0,0,14,0,26,1],
@@ -237,17 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a06110aa3d7951e09a38645c0157d964d":[6,0,0,15,0,1],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a09b697dd2b9df3ce446113190ad85d2c":[5,0,0,15,0,5],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a09b697dd2b9df3ce446113190ad85d2c":[6,0,0,15,0,5],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a19d19f7a0aa762628adef4b597e9570e":[5,0,0,15,0,11],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a19d19f7a0aa762628adef4b597e9570e":[6,0,0,15,0,11],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a1ba295c9ca35a3363a45126c43227fc1":[5,0,0,15,0,6],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a1ba295c9ca35a3363a45126c43227fc1":[6,0,0,15,0,6],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a5bc782bc30b57819f858e8228a461666":[5,0,0,15,0,9],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a5bc782bc30b57819f858e8228a461666":[6,0,0,15,0,9],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d0fae0353346c2eedbd40504caed632":[5,0,0,15,0,8],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d0fae0353346c2eedbd40504caed632":[6,0,0,15,0,8],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d975419640dff5db7340fa4ebd9e8ec":[5,0,0,15,0,0],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d975419640dff5db7340fa4ebd9e8ec":[6,0,0,15,0,0],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a90f37c50898ec7470c80e8d9274a5527":[5,0,0,15,0,10],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a90f37c50898ec7470c80e8d9274a5527":[6,0,0,15,0,10],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a9ddecc5d1f2bfca0cd3e578116db6089":[5,0,0,15,0,4]
+"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a19d19f7a0aa762628adef4b597e9570e":[5,0,0,15,0,11]
 };

@@ -1,14 +1,14 @@
 var searchData=
 [
-  ['j_20chosen_20by_20the_20owner_3a_20the_20lance_20cuts_20caps_0',['Decision J, chosen by the owner: the lance cuts caps',['../plan_meadow_mushrooms.html#autotoc_md827',1,'']]],
-  ['j_3a_20the_20snipe_20corridor_20counted_20its_20chain_20from_20the_20host_1',['Closed by decision J: the Snipe corridor counted its chain from the host',['../plan_meadow_mushrooms.html#autotoc_md836',1,'']]],
+  ['j_20chosen_20by_20the_20owner_3a_20the_20lance_20cuts_20caps_0',['Decision J, chosen by the owner: the lance cuts caps',['../plan_meadow_mushrooms.html#autotoc_md838',1,'']]],
+  ['j_3a_20the_20snipe_20corridor_20counted_20its_20chain_20from_20the_20host_1',['Closed by decision J: the Snipe corridor counted its chain from the host',['../plan_meadow_mushrooms.html#autotoc_md847',1,'']]],
   ['joinasnakestail_2',['JoinASnakesTail',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a655ae9686aea32f0347cec7060ab8f8b',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
   ['joindistance_3',['JoinDistance',['../classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html#aa583ff51768db75355e5beb7ee3d7a86',1,'BalloonParty::Balloon::View::FormationGlowField']]],
   ['joinextension_4',['JoinExtension',['../classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a58530c710179dbf857360b7b7f891ef4',1,'BalloonParty::Prediction::PredictionTraceView']]],
   ['joinonce_5',['JoinOnce',['../classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowBeams.html#aa950ce2c63b7ccddc884482b28ab3cb5',1,'BalloonParty::Balloon::View::FormationGlowBeams']]],
   ['joinsnakechance_6',['JoinSnakeChance',['../interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#ae52b6e1a710126525f63a4d8ab40cfe0',1,'BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.JoinSnakeChance'],['../classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a54b257c309ca06e84eae8aebeaff85bc',1,'BalloonParty.Configuration.Balloons.UnbreakableFormationSettings.JoinSnakeChance']]],
-  ['josé_7',['José',['../plan_shot_solver_accuracy.html#autotoc_md996',1,'Design questions parked for José'],['../plan_performance_recovery.html#autotoc_md918',1,'F4 — Shader variant warmup · &lt;strong&gt;sonnet&lt;/strong&gt; (capture = José)'],['../plan_performance_recovery.html#autotoc_md937',1,'Quality vetoes — 2026-07-23 device pass (José)']]],
-  ['josé_20s_20gates_20accumulated_8',['José&apos;s gates (accumulated)',['../plan_shot_solver_accuracy.html#autotoc_md993',1,'']]],
+  ['josé_7',['José',['../plan_shot_solver_accuracy.html#autotoc_md1007',1,'Design questions parked for José'],['../plan_performance_recovery.html#autotoc_md929',1,'F4 — Shader variant warmup · &lt;strong&gt;sonnet&lt;/strong&gt; (capture = José)'],['../plan_performance_recovery.html#autotoc_md948',1,'Quality vetoes — 2026-07-23 device pass (José)']]],
+  ['josé_20s_20gates_20accumulated_8',['José&apos;s gates (accumulated)',['../plan_shot_solver_accuracy.html#autotoc_md1004',1,'']]],
   ['json_20goes_9',['Where the JSON goes',['../plan_gameplay_telemetry.html#autotoc_md632',1,'']]],
   ['json_20stays_20hand_20rolled_10',['Why the JSON stays hand-rolled',['../plan_gameplay_telemetry.html#autotoc_md651',1,'']]],
   ['jsonlinestelemetrysink_2ecs_11',['JsonLinesTelemetrySink.cs',['../JsonLinesTelemetrySink_8cs.html',1,'']]],
