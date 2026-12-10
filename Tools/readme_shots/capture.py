@@ -101,10 +101,13 @@ def drive(raw, method, args, seconds):
     for name in (DONE, MOMENTS, SOUND, SOUND_FORMAT):
         (raw / name).unlink(missing_ok=True)
 
-    unity("UnityEditor.EditorApplication.isPlaying = true; return \"on\";")
+    # Unpaused too: an Editor left with its Pause button down enters Play mode on frame 1 and stays there.
+    unity("UnityEditor.EditorApplication.isPaused = false; UnityEditor.EditorApplication.isPlaying = true; "
+          "return \"on\";")
     # The driver waits for the launch screen itself and taps Play: the game scene loads only after that. In the
     # background an Editor plays no frames until told to, so no frame count can be waited on here.
     wait_for(lambda: str(unity("UnityEngine.Application.runInBackground = true; "
+                               "UnityEditor.EditorApplication.isPaused = false; "
                                "return UnityEditor.EditorApplication.isPlaying.ToString();")) == "True",
              LAUNCH_SECONDS, "Play mode")
     folder = str(raw).replace("\\", "/")

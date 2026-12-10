@@ -60,7 +60,8 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 `--film` films a reel of about 30 seconds, listed in the driver's `Highlights` table. It opens on the frame
 page's shot (`Tools/frame/glory.json`, see `Tools/frame/README.md`): the meadow at dusk on level 4, its board as
 the setup writes it, built as `frame_doc.py` builds it, and the lance it fires through the silver greens into the
-nuke. Its clip has no lead-in shot: it starts on the board standing, the aim line drawn. Then come
+nuke. As on the frame page, no balloons come on their own (`CheatState.EmptyBoard`), so the board is the
+setup's. Its clip has no lead-in shot: it starts on the board standing, the aim line drawn. Then come
 combinations: shots that set off several things at once, or arm the ball for the next shot, aimed for the most
 they can score.
 

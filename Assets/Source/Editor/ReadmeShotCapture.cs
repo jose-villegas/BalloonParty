@@ -745,8 +745,23 @@ namespace BalloonParty.Editor
         }
 
         // The frame page's shot: the setup's board as it writes it, then its shot, with no lead-in, from the board
-        // standing. One that doesn't come off is built again.
+        // standing. One that doesn't come off is built again. As on the frame page, no balloons come on their own
+        // (CheatState.EmptyBoard, as the scene stage sets it): the deal brings only the level's obstacles and the
+        // board is the setup's, and no new line comes in during the clip.
         private static async Awaitable FilmWritten(Highlight written)
+        {
+            CheatState.EmptyBoard = true;
+            try
+            {
+                await FilmWrittenBoard(written);
+            }
+            finally
+            {
+                CheatState.EmptyBoard = false;
+            }
+        }
+
+        private static async Awaitable FilmWrittenBoard(Highlight written)
         {
             var board = WrittenBoard.Load(Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,
                 written.Setup));
@@ -1488,6 +1503,7 @@ namespace BalloonParty.Editor
             _sound?.Dispose();
             _sound = null;
             CheatState.FormationShapes = FormationShapes.None;
+            CheatState.EmptyBoard = false;
 
             // Edit-mode tests run in this same domain and read the cheats as they are left.
             CheatState.PinnedRunSeed = 0;
