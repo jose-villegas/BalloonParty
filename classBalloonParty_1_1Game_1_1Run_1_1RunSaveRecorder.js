@@ -5,7 +5,7 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder =
       [ "Retry", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a3e2609c703417153c657e4da5bb74d3fa6327b4e59f58137083214a1fec358855", null ],
       [ "Resume", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a3e2609c703417153c657e4da5bb74d3faf1cefec9e2196c672a622347f1fbc325", null ]
     ] ],
-    [ "RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a0b4dbe4aec78a8d788129831b187fcd2", null ],
+    [ "RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#abdd331585b230da1c13902a4985be2ad", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#aa37f3ce873461a4c259fbe44cc34560f", null ],
     [ "OnGameOver", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a332d3f98d5f929b093ba000195b57f0e", null ],
     [ "OnRunReset", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a850541757016ee875e6608b87fac2997", null ],
@@ -14,6 +14,7 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder =
     [ "Snapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a2b4af93313be6e5cc152e56aa6befd30", null ],
     [ "Start", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a86fe77449340ed41bd8e04e7a0b78f7a", null ],
     [ "_cards", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#ab07b8e63675133e137348628e7977710", null ],
+    [ "_clock", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#af6b3aa69405f118590207efcea7c29e0", null ],
     [ "_gameOverSubscriber", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a4c20b64b5501c3fe111b968195676c72", null ],
     [ "_health", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#adc9c45e224d15e345fced7d3e8755c9c", null ],
     [ "_lastReset", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a1f6d01eee194c15570e3ff8f4319ca5b", null ],

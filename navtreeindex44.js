@@ -1,5 +1,9 @@
 var NAVTREEINDEX44 =
 {
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a3ed30f80cdbe93ab9092eb8062068aa4":[5,0,0,3,9,21,16],
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a3ed30f80cdbe93ab9092eb8062068aa4":[6,0,0,3,9,21,16],
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a4e6388a5e4a651adde617b6fc8797a9a":[5,0,0,3,9,21,35],
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a4e6388a5e4a651adde617b6fc8797a9a":[6,0,0,3,9,21,35],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a4e97b2969509440bc4f20570d6a5d1ba":[5,0,0,3,9,21,30],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a4e97b2969509440bc4f20570d6a5d1ba":[6,0,0,3,9,21,30],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a5c20579427e7cbb656783d28894b38b2":[5,0,0,3,9,21,17],
@@ -245,9 +249,5 @@ var NAVTREEINDEX44 =
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1c7080dbc36603b8731f85e0e5ab259a":[5,0,0,3,9,33,42],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1c7080dbc36603b8731f85e0e5ab259a":[6,0,0,3,9,33,42],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1ce6c9a3d0a0dd706cdb04695532e475":[5,0,0,3,9,33,6],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1ce6c9a3d0a0dd706cdb04695532e475":[6,0,0,3,9,33,6],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[5,0,0,3,9,33,19],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[6,0,0,3,9,33,19],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c":[5,0,0,3,9,33,20],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c":[6,0,0,3,9,33,20]
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1ce6c9a3d0a0dd706cdb04695532e475":[6,0,0,3,9,33,6]
 };

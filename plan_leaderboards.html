@@ -115,7 +115,7 @@ Leaderboards</h1>
 <blockquote class="doxtable">
 <p>Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console. </p>
 </blockquote>
-<p><b>Status:</b> planned, nothing built.</p>
+<p><b>Status:</b> step 1, the run clock, built (<code>Game/Run/RunClock</code>, see that folder's README); steps 2 to 5 to come.</p>
 <h2><a class="anchor" id="autotoc_md797"></a>
 1. What is ranked</h2>
 <p>One board: <b>the level a run reached, and how fast it got there.</b> A higher level always ranks above a lower one; between two players on the same level, the one who reached it sooner ranks higher. Score is not ranked: two runs rarely end on the same score, so a time beside it would never decide anything, while the same level is common and the time tells those players apart.</p>
@@ -131,8 +131,8 @@ Leaderboards</h1>
 </ul>
 <h3><a class="anchor" id="autotoc_md799"></a>
 Saved with the run</h3>
-<p><code>RunSnapshot</code> gains <code>RunSeconds</code>, the clock as the saved level began, and <code>Clocked</code>, true for every snapshot written once the clock exists. A save from before has neither (<code>JsonUtility</code> reads them as 0 and false), and <code>CurrentVersion</code> stays 1 so that save still resumes; a run resumed from it is unranked, since its time is unknown, and submits nothing.</p>
-<p>Closing the app mid-level must not erase a bad attempt's time, which a resume from the level's start would. So the clock is also written on <code>OnApplicationPause(true)</code> (Android calls it before the process can be killed) to its own <code>PlayerPrefs</code> key, and a resume takes the larger of that and the snapshot's. A crash with no pause callback loses the attempt's time; that is rare and not worth more.</p>
+<p><code>RunSnapshot</code> holds <code>RunSeconds</code>, the clock as the saved level began, and <code>Clocked</code>, whether the run's time is known from its start. A save from before the clock has neither (<code>JsonUtility</code> reads them as 0 and false), and <code>CurrentVersion</code> stays 1 so that save still resumes; a run resumed from it is unranked (<code>IRunClock.Ranked</code> false), stays so through its later saves, and submits nothing.</p>
+<p>Closing the app mid-level must not erase a bad attempt's time, which a resume from the level's start would. So each second of play the clock is also written, tagged with the run's seed, to its own <code>PlayerPrefs</code> key (<code>IRunClockStore</code>), which goes to disk when the app loses focus, before the OS can kill it; a resume of the same run takes the larger of that and the snapshot's. Restart level, in the same launch, takes the clock as it stands. A crash loses at most the attempt's time since the app last lost focus; that is rare and not worth more.</p>
 <h2><a class="anchor" id="autotoc_md800"></a>
 3. Where the scores live: Google Play Games Services</h2>
 <p>The game has no server, and doesn't get one. <b>Google Play Games Services leaderboards</b> keep the scores, rank them, and keep each player's best: free, hosted by Google, with players signed in automatically on Android (Play Games v2). The game already uses Google's ads (AdMob), so it is the same account and console. Apple's Game Center would do the same on iOS behind the same seam, if the game goes there.</p>

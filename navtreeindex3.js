@@ -1,5 +1,7 @@
 var NAVTREEINDEX3 =
 {
+"LightningRangePreview_8cs.html":[7,0,8,5,12],
+"ListExtensions_8cs.html":[7,0,15,4,12],
 "LocalizationArgs_8cs.html":[7,0,9,9],
 "LocalizationKeys_8cs.html":[7,0,9,10],
 "LocalizationRegistration_8cs.html":[7,0,9,11],
@@ -77,7 +79,7 @@ var NAVTREEINDEX3 =
 "NavigationTrigger_8cs.html":[7,0,15,5,13],
 "Navigation_8cs.html":[7,0,15,5,9],
 "NearLevelUpCheat_8cs.html":[7,0,2,18],
-"NoAdService_8cs.html":[7,0,7,8,18],
+"NoAdService_8cs.html":[7,0,7,8,20],
 "NudgeMessage_8cs.html":[7,0,10,2],
 "NudgeOverrideDrawer_8cs.html":[7,0,10,0,0],
 "NudgeOverrideResolver_8cs.html":[7,0,10,4],
@@ -152,7 +154,8 @@ var NAVTREEINDEX3 =
 "PlayerPrefsAudioVolumeStore_8cs.html":[7,0,0,17],
 "PlayerPrefsGraphicsQualityStore_8cs.html":[7,0,15,10,10],
 "PlayerPrefsLanguageStore_8cs.html":[7,0,9,15],
-"PlayerPrefsRunSave_8cs.html":[7,0,7,8,19],
+"PlayerPrefsRunClockStore_8cs.html":[7,0,7,8,21],
+"PlayerPrefsRunSave_8cs.html":[7,0,7,8,22],
 "PluralRule_8cs.html":[7,0,9,16],
 "PointFocus_8cs.html":[7,0,7,2,16],
 "PoolChannel_8cs.html":[7,0,15,9,9],
@@ -239,15 +242,12 @@ var NAVTREEINDEX3 =
 "ResolvedGridActorGate_8cs.html":[7,0,3,6,6],
 "RestartRiseStartedMessage_8cs.html":[7,0,15,7,47],
 "ResumedMessage_8cs.html":[7,0,15,8,4],
-"RetryTracker_8cs.html":[7,0,7,8,20],
+"RetryTracker_8cs.html":[7,0,7,8,23],
 "RevealCardCheat_8cs.html":[7,0,2,19],
 "RevealedCard_8cs.html":[7,0,7,1,3],
 "RewardBalloonPayout_8cs.html":[7,0,1,3,14],
 "RewardBalloonPop_8cs.html":[7,0,1,3,15],
 "RewardBalloonService_8cs.html":[7,0,1,3,16],
 "RewardBalloonSettings_8cs.html":[7,0,3,0,27],
-"RibbonClothSettings_8cs.html":[7,0,19,2,4],
-"RibbonCloth_8cs.html":[7,0,19,2,3],
-"RibbonGraphic_8cs.html":[7,0,19,1,2],
-"RibbonPiece_8cs.html":[7,0,19,1,3]
+"RibbonClothSettings_8cs.html":[7,0,19,2,4]
 };

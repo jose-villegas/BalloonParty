@@ -153,5 +153,6 @@ var searchData=
   ['rowsidemargin_150',['RowSideMargin',['../classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html#a8d65351b7e775ff81027341ae5e23ce4',1,'BalloonParty::Editor::UpgradeCardSlotBuilder']]],
   ['rubber_151',['Rubber',['../structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a54cdeb28806c4c58aaa1188386ccc143',1,'BalloonParty::Editor::CardRevealBuilder::Materials']]],
   ['rules_152',['Rules',['../classBalloonParty_1_1Localization_1_1PluralRule.html#a9e6bf302bf52910fc12a0fcb99b52560',1,'BalloonParty::Localization::PluralRule']]],
-  ['runtimesuppliedbucketcount_153',['RuntimeSuppliedBucketCount',['../structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlotInfo.html#acc23d999013b3e393d2bd4fba4d5def9',1,'BalloonParty::Game::Telemetry::AxisSlotInfo']]]
+  ['runseconds_153',['RunSeconds',['../classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#af13c8c3ec2c01c1498654dce2de2386c',1,'BalloonParty::Game::Run::RunSnapshot']]],
+  ['runtimesuppliedbucketcount_154',['RuntimeSuppliedBucketCount',['../structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlotInfo.html#acc23d999013b3e393d2bd4fba4d5def9',1,'BalloonParty::Game::Telemetry::AxisSlotInfo']]]
 ];

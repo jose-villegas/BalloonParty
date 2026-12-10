@@ -557,6 +557,7 @@ var hierarchy =
       [ "BalloonParty.Game.Level.ScenarioController", "classBalloonParty_1_1Game_1_1Level_1_1ScenarioController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
       [ "BalloonParty.Game.Run.AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", null ],
+      [ "BalloonParty.Game.Run.PlayerPrefsRunClockStore", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html", null ],
       [ "BalloonParty.Game.Run.RunController", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
       [ "BalloonParty.Game.Run.RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html", null ]
@@ -1101,6 +1102,12 @@ var hierarchy =
     [ "BalloonParty.Balloon.View.IRipeSpin", "interfaceBalloonParty_1_1Balloon_1_1View_1_1IRipeSpin.html", [
       [ "BalloonParty.Balloon.Type.SoapBubbleClusterVariant", "classBalloonParty_1_1Balloon_1_1Type_1_1SoapBubbleClusterVariant.html", null ]
     ] ],
+    [ "BalloonParty.Game.Run.IRunClock", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClock.html", [
+      [ "BalloonParty.Game.Run.RunClock", "classBalloonParty_1_1Game_1_1Run_1_1RunClock.html", null ]
+    ] ],
+    [ "BalloonParty.Game.Run.IRunClockStore", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClockStore.html", [
+      [ "BalloonParty.Game.Run.PlayerPrefsRunClockStore", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html", null ]
+    ] ],
     [ "BalloonParty.Shared.IRunConfig", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html", [
       [ "BalloonParty.Configuration.RunConfig", "classBalloonParty_1_1Configuration_1_1RunConfig.html", null ]
     ] ],
@@ -1138,6 +1145,7 @@ var hierarchy =
         [ "BalloonParty.Slots.Spawner.GridSpawnerCoordinator", "classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html", null ]
       ] ],
       [ "BalloonParty.Game.Run.RetryTracker", "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html", null ],
+      [ "BalloonParty.Game.Run.RunClock", "classBalloonParty_1_1Game_1_1Run_1_1RunClock.html", null ],
       [ "BalloonParty.Game.Run.RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html", null ],
       [ "BalloonParty.Game.Run.RunSeed", "classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html", null ],
       [ "BalloonParty.Game.Score.ScoreController", "classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html", null ],
@@ -1471,6 +1479,7 @@ var hierarchy =
       [ "BalloonParty.Game.LaunchDisturbanceStamp", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
+      [ "BalloonParty.Game.Run.RunClock", "classBalloonParty_1_1Game_1_1Run_1_1RunClock.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
       [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.MushroomRegrowController", "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html", null ],

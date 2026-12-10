@@ -1,0 +1,9 @@
+<map id="BalloonParty.Game.Run.RunClock" name="BalloonParty.Game.Run.RunClock">
+<area shape="rect" id="Node000001" title="The run&#39;s play time." alt="" coords="238,98,440,143"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClock.html" title="The run&#39;s play time, what the leaderboard ranks a level&#39;s reaching by (PLAN&#45;Leaderboards)." alt="" coords="5,5,212,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,53,286,97,281,98,177,59"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="236,5,442,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="341,64,341,99,337,96,337,68"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="466,14,546,42"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="471,49,380,100,378,95,466,50"/>
+</map>

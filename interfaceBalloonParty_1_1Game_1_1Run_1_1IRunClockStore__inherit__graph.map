@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Run.IRunClockStore" name="BalloonParty.Game.Run.IRunClockStore">
+<area shape="rect" id="Node000001" title="Where the run clock is kept during a level, between the run&#39;s level&#45;boundary saves,..." alt="" coords="11,5,218,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html" title="IRunClockStore as one PlayerPrefs string, seed:seconds." alt="" coords="5,98,224,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,64,117,99,112,97,113,68"/>
+</map>

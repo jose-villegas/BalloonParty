@@ -1,5 +1,9 @@
 var NAVTREEINDEX38 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[5,0,0,3,5,27,32],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[6,0,0,3,5,27,32],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a80bd5e87b286e4259b119b4731be921d":[5,0,0,3,5,27,40],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a80bd5e87b286e4259b119b4731be921d":[6,0,0,3,5,27,40],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a8137ee3de9bc5a92e8f85dbff00bb8ab":[5,0,0,3,5,27,41],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a8137ee3de9bc5a92e8f85dbff00bb8ab":[6,0,0,3,5,27,41],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a96c29ce43b191182578cddf3e2c37e34":[5,0,0,3,5,27,17],
@@ -245,9 +249,5 @@ var NAVTREEINDEX38 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#afae6f1e77c558cef1cfedda0e56929b7":[5,0,0,3,5,31,70],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#afae6f1e77c558cef1cfedda0e56929b7":[6,0,0,3,5,31,70],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html":[5,0,0,3,5,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html":[6,0,0,3,5,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#a02fbd8675710886bd794e6f7118bb6de":[5,0,0,3,5,32,22],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#a02fbd8675710886bd794e6f7118bb6de":[6,0,0,3,5,32,22],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#a04e1644c3e2b8384bb992c046eea5f21":[5,0,0,3,5,32,1],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html#a04e1644c3e2b8384bb992c046eea5f21":[6,0,0,3,5,32,1]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ShieldFieldSettings.html":[6,0,0,3,5,32]
 };

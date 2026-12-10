@@ -1,5 +1,9 @@
 var NAVTREEINDEX45 =
 {
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[5,0,0,3,9,33,19],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f":[6,0,0,3,9,33,19],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c":[5,0,0,3,9,33,20],
+"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c":[6,0,0,3,9,33,20],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2f0a6c4f44ff972540932b187959d032":[5,0,0,3,9,33,9],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2f0a6c4f44ff972540932b187959d032":[6,0,0,3,9,33,9],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a30ff9d50280401ef4c70ac9632fa9df1":[5,0,0,3,9,33,8],
@@ -245,9 +249,5 @@ var NAVTREEINDEX45 =
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[5,0,0,3,11,8,1],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a8f328dc0ab90cfb9afaa760c313bf961":[6,0,0,3,11,8,1],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[5,0,0,3,11,8,5],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[6,0,0,3,11,8,5],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a93e5f2baf663d1b63e74fb700a6bc358":[5,0,0,3,11,8,2],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a93e5f2baf663d1b63e74fb700a6bc358":[6,0,0,3,11,8,2],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a9cca9788a3bcf2a11e9b1981f4367da9":[5,0,0,3,11,8,4],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a9cca9788a3bcf2a11e9b1981f4367da9":[6,0,0,3,11,8,4]
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html#a92eff46b3cdf11cb8d2560351a40bdab":[6,0,0,3,11,8,5]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX37 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#afe1109a47c6945fc6092ead095b96049":[5,0,0,3,5,3,26],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#afe1109a47c6945fc6092ead095b96049":[6,0,0,3,5,3,26],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#afe2951d58287fb8ded63269050f8c391":[5,0,0,3,5,3,14],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#afe2951d58287fb8ded63269050f8c391":[6,0,0,3,5,3,14],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html":[5,0,0,3,5,4],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html":[6,0,0,3,5,4],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#a056f2fb9845e4c4c11be00b545f0315c":[5,0,0,3,5,4,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX37 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a58a3307474da181c18c9605b08be4baf":[5,0,0,3,5,27,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a58a3307474da181c18c9605b08be4baf":[6,0,0,3,5,27,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5eb84a3dfef3336f49540e96a2fffd33":[5,0,0,3,5,27,3],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5eb84a3dfef3336f49540e96a2fffd33":[6,0,0,3,5,27,3],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[5,0,0,3,5,27,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a6398e8dca20adcb7ee5648617e22017b":[6,0,0,3,5,27,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a80bd5e87b286e4259b119b4731be921d":[5,0,0,3,5,27,40],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a80bd5e87b286e4259b119b4731be921d":[6,0,0,3,5,27,40]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ProjectileVisualConfig.html#a5eb84a3dfef3336f49540e96a2fffd33":[6,0,0,3,5,27,3]
 };
