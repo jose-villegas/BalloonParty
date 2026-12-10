@@ -274,6 +274,10 @@ namespace BalloonParty.Editor
         private static readonly HashSet<Vector2Int> Line = new();
         private static readonly HashSet<IWriteableSlotActor> LineMembers = new();
 
+        // What the spinner did while the clip waited for it: '.' an off-beat, 'c' or 'a' a turn clockwise or
+        // not off the line, 'L' one onto it.
+        private static readonly StringBuilder Turns = new();
+
         private static string _outDir;
         private static int _index;
         private static double _stepStartedAt;
@@ -1220,12 +1224,14 @@ namespace BalloonParty.Editor
             var before = LineSlots();
             bool? clockwise = null;
             var due = false;
+            Turns.Clear();
             await SkipUntil(() =>
             {
                 var now = LineSlots();
                 if (!now.SetEquals(before))
                 {
                     clockwise = Turned(before, true).SetEquals(now);
+                    Turns.Append(now.SetEquals(Line) ? "L" : clockwise.Value ? "c" : "a");
                     before = now;
                 }
 
@@ -1236,6 +1242,7 @@ namespace BalloonParty.Editor
                 }
 
                 offBeats = count;
+                Turns.Append('.');
                 due = clockwise != null && !now.SetEquals(Line) && Turned(now, TurnsClockwise(clockwise.Value))
                     .SetEquals(Line);
                 return due;
@@ -1282,7 +1289,7 @@ namespace BalloonParty.Editor
         {
             if (!await SkipToTheLine())
             {
-                _why = "the spinner didn't come round to its line";
+                _why = $"the spinner didn't come round to its line (beats and turns: {Turns})";
                 return false;
             }
 
