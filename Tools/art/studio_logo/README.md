@@ -1,9 +1,10 @@
 # Studio logo
 
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
-storefront as it builds itself around him, the window behind him fills with a beach at sunset whose palms
-swing in and settle while the sun sets and the sea keeps moving, he holds up
-a price tag of 100, and a macaw flies in and perches on the counter. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
+storefront as it builds itself around him, the shop's back doors behind him swing open onto a beach at sunset
+whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
+round one after another, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
+glasses, and a macaw flies in and perches on the counter. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
 `Assets/Art/StudioLogo/StudioLogo.mp4`.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -23,6 +24,7 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
 python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
 python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
+python -P split_counter.py       # pieces/counter_dian.png -> pieces/counter.png, counter_sign.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
 python -P closet_sound.py        # sound/source/*.mp3 -> sound/closet.wav
@@ -48,7 +50,7 @@ edges, with the composed reference as its style guide and the element sheet for 
 - `left_column`, `right_column`, `top_beam`, `arch_frame`: the mint-green storefront's columns, the beam under the arch, and the arched roof frame, with bevels and worn wood grain.
 - `top_sign`: the hanging arched sign reading TODO A 100, with the attachments it swings from.
 - `left_sign`, `right_sign`: the vertical signs reading BǍI and YUÁN.
-- `counter`: the counter and shelf top reading DIÀN.
+- `counter_dian`: the counter and shelf top reading DIÀN.
 - `mango`: one ripe mango with its leaf.
 - `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
 - `macaw_perched`: the macaw perched with its wings folded.
@@ -66,12 +68,18 @@ Some pieces are made from others here:
   across the sun's edge so its streaks run on, and the sun becomes a whole disc, its hidden part tiled from its
   own paint. The pieces keep where they were in the picture, which
   `logo.html` places them by.
+- `split_counter.py` takes the DIÀN panel off the counter as a sign of its own (`counter_sign`), so it can flip
+  in after the side signs, and leaves the counter's panel blank (`counter`): the band the letters stand in is
+  filled from the grain of the same rows to either side of it, feathered at its edges.
 - `make_hand.py` cuts the tag hand out of the reference: the hand seen from the palm with the thumb up in
   front of the tag, its cuff, and the tag. It trims the cut back to the cuff's edge, mirrors the cutout to
   the right-facing body, and sets "100" on the tag again so it reads the right way round.
 
 The tag arm's sleeve is not a piece: `logo.html` draws it, sized to the cuff, as one rigid bent arm turning
-about the shoulder behind the body.
+about the shoulder behind the body. Nor are the shop's back doors, which `logo.html` draws in the storefront's wood
+(green stiles, cream panels with their corners cut in, the dark outline) and shades dark, being inside, behind him;
+the window shows only the gap between them as they open. Nor is the glint on the glasses: a short stroke that runs
+once round each frame's rim, the near lens and then the far one, as the tag reaches the top of its lift.
 
 The sea moves, drawn by `logo.html` over the window's view and running on after the rest has settled.
 Three bands of the painted sea, from the horizon to the shore, sway side to side, the nearer ones farther,
@@ -101,11 +109,11 @@ out before the page's edges, so it never ends in a line, whatever the page's sha
 
 ## The sound
 
-The window opens from the middle outward like a pair of doors, so the sound is a cupboard door opening, in three
+The window opens as the shop's back doors swing apart, so the sound is a cupboard door opening, in three
 beats: "opening-cupboard.wav" by Mickael_Leroi on Freesound ([402141](https://freesound.org/s/402141/), CC0, so it
 needs no credit), its high-quality preview kept in `sound/source/`. Its magnet catch lets go with a click, the door
-creaks open, and it bumps. `closet_sound.py` puts the click at 640 ms, just before the window starts to open at 650,
-and the bump at 943 ms, as the window reaches its full width; the creak between is sped up (1.5 times, keeping its
+creaks open, and it bumps. `closet_sound.py` puts the click at 640 ms, just before the doors start to open at 650,
+and the bump at 943 ms, as they reach the wall (`DOORS.swing` in `logo.html`); the creak between is sped up (1.5 times, keeping its
 pitch) to fit, the hits keeping their own speed. It cuts the room's rumble and fades the cut in and out. The file
 runs from the intro's start, so it plays alongside the frames as it is. Needs ffmpeg to decode the MP3 and speed up
 the creak.

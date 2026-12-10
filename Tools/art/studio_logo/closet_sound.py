@@ -1,9 +1,9 @@
-"""Makes the logo's sound, a cupboard door opening in three beats, timed to the window opening in logo.html.
+"""Makes the logo's sound, a cupboard door opening in three beats, timed to the doors opening in logo.html.
 
 The recording is "opening-cupboard.wav" by Mickael_Leroi on Freesound (https://freesound.org/s/402141/, CC0), its
 high-quality preview kept as sound/source/. Its three beats: the magnet catch lets go with a click (loudest at
-0.131 s), the door creaks open, and it bumps (from 0.5705 s). The window opens from T.scene (650 ms) until it is
-fully open at about 943 ms, so the click goes just before it moves, at 640 ms, and the bump on 943; the creak
+0.131 s), the door creaks open, and it bumps (from 0.5705 s). The shop's doors open from T.scene (650 ms) until
+they reach the wall at 943 ms, so the click goes just before they move, at 640 ms, and the bump on 943; the creak
 between is sped up, keeping its pitch, to fit. Both hits keep their own speed.
 
     python -P closet_sound.py      # sound/source/*.mp3 -> sound/closet.wav, the whole intro's length from its start

@@ -34,7 +34,7 @@
 // Each piece is its own traced SVG (svg/), placed in the 1672×941 frame. Sizes are [source width, height].
 const SRC = {
   arch_frame: [2092, 495], capybara_hand: [846, 1026], capybara_body: [783, 1479], characters: [1975, 563],
-  counter: [2080, 562], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
+  counter: [2080, 562], counter_sign: [1486, 345], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
   macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
   right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
   window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815], sun: [304, 304],
@@ -136,6 +136,64 @@ function keysAt(keys, day) {
 const sparkle = kind => mix(SPARKLE[kind][1], SPARKLE[kind][0], SUN.day);
 
 const charsP = piece("characters", 750, 248, 320, { parent: windowGroup });
+// The shop's back doors, shut behind the capybara until they swing open onto the beach: two leaves filling the
+// window, hinged at its sides, in the storefront's wood (green stiles, cream panels, the dark outline), shaded dark
+// as being inside, behind him. Drawn in a leaf's own pixels, the left leaf; the right one is its mirror.
+const DOORS = {
+  x: 505, y: 236, w: 330, h: 430,
+  ink: "#581a01", green: "#7cbb6a", greenGrain: "#5c9a4e", cream: "#fde89a", creamGrain: "#a9cf7f", trim: "#e0a63a",
+  panels: [[44, 40, 286, 262], [44, 300, 286, 392]], notch: 22,
+  shade: "#1c0a02", shut: 0.42, turned: 0.3,               // the shade over them, and how much more as they turn away
+  openDeg: 88,                                             // how far they swing, short of flat against the wall
+  // They reach the wall on the sound's bump (closet_sound.py's BUMP_AT, 943 ms) and give back a little from it.
+  swing: 293, rebound: 7, reboundMs: 500,
+};
+const doorClip = document.createElementNS(NS, "clipPath");
+doorClip.id = "doorClip";
+doorClip.innerHTML = `<rect x="${DOORS.x}" y="${DOORS.y}" width="${2 * DOORS.w}" height="${DOORS.h}"/>`;
+document.querySelector("svg defs").appendChild(doorClip);
+const doorGroup = group();
+doorGroup.setAttribute("clip-path", "url(#doorClip)");
+// A panel with its corners cut in, as the columns' and the counter's are.
+function notched([x0, y0, x1, y1], c) {
+  return `M${x0 + c} ${y0}H${x1 - c}A${c} ${c} 0 0 0 ${x1} ${y0 + c}V${y1 - c}A${c} ${c} 0 0 0 ${x1 - c} ${y1}` +
+    `H${x0 + c}A${c} ${c} 0 0 0 ${x0} ${y1 - c}V${y0 + c}A${c} ${c} 0 0 0 ${x0 + c} ${y0}Z`;
+}
+// Streaks of grain running down the wood, thin at both ends; the same streaks every time.
+function grain(parent, [x0, y0, x1, y1], colour, count, seed) {
+  let s = seed;
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  let d = "";
+  for (let i = 0; i < count; i++) {
+    const x = x0 + rand() * (x1 - x0), top = y0 + rand() * (y1 - y0) * 0.7;
+    const bottom = Math.min(y1, top + 30 + rand() * (y1 - y0) * 0.5), half = 1.2 + rand() * 1.8;
+    const mid = (top + bottom) / 2;
+    d += `M${x} ${top}Q${x + half} ${mid} ${x} ${bottom}Q${x - half} ${mid} ${x} ${top}Z`;
+  }
+  svgEl("path", { d, fill: colour, opacity: 0.7 }, parent);
+}
+const doors = [0, 1].map(side => {
+  const p = { el: group(doorGroup) };
+  const leaf = svgEl("g", { transform: side
+    ? `translate(${DOORS.x + 2 * DOORS.w} ${DOORS.y}) scale(-1 1)` : `translate(${DOORS.x} ${DOORS.y})` }, p.el);
+  const { w, h, notch } = DOORS;
+  svgEl("rect", { width: w, height: h, fill: DOORS.ink }, leaf);
+  svgEl("rect", { x: 9, y: 9, width: w - 18, height: h - 18, rx: 4, fill: DOORS.green }, leaf);
+  grain(leaf, [14, 14, w - 14, h - 14], DOORS.greenGrain, 34, 7 + side * 31);
+  for (const [i, box] of DOORS.panels.entries()) {
+    const [x0, y0, x1, y1] = box;
+    svgEl("path", { d: notched([x0 - 8, y0 - 8, x1 + 8, y1 + 8], notch + 8), fill: DOORS.ink }, leaf);
+    svgEl("path", { d: notched([x0 - 3, y0 - 3, x1 + 3, y1 + 3], notch + 3), fill: DOORS.trim }, leaf);
+    svgEl("path", { d: notched(box, notch), fill: DOORS.cream }, leaf);
+    grain(leaf, [x0 + 6, y0 + 6, x1 - 6, y1 - 6], DOORS.creamGrain, 14, 101 + i * 13 + side * 57);
+  }
+  // The handle, by the edge where the leaves meet.
+  svgEl("rect", { x: w - 34, y: 270, width: 14, height: 40, rx: 7, fill: DOORS.trim, stroke: DOORS.ink,
+    "stroke-width": 5 }, leaf);
+  p.shade = svgEl("rect", { width: w, height: h, fill: DOORS.shade, opacity: DOORS.shut }, leaf);
+  p.pivot = [side ? DOORS.x + 2 * DOORS.w : DOORS.x, DOORS.y + DOORS.h / 2];
+  return p;
+});
 const capyGroup = group();
 const CAPY_X = 560;
 const CAPY_W = 260;
@@ -149,6 +207,35 @@ const arm = { root: document.createElementNS(NS, "g") };
 arm.root.setAttribute("transform", `translate(${CAPY_X} ${CAPY_Y}) scale(${capyScale})`);
 capyGroup.appendChild(arm.root);
 const capyP = piece("capybara_body", CAPY_X, CAPY_Y, CAPY_W, { parent: capyGroup });
+// The glasses catch the light once the tag is up to show: a glint runs once round each frame, the near lens and then
+// the far one past the bridge. The rims are the middle of each frame's outline, in the body's own pixels; the times
+// are after T.arm.
+const GLARE = {
+  rims: [{ x: 301, y: 146, w: 210, h: 138, r: 45, delay: 0 }, { x: 596, y: 124, w: 104, h: 62, r: 24, delay: 90 }],
+  start: 650, sweep: 450,
+  length: 22,                                              // how much of the rim the glint covers, in hundredths
+  colour: "#fff8e6", width: 6, glow: 18,
+};
+const glareRoot = document.createElementNS(NS, "g");
+glareRoot.setAttribute("transform", `translate(${CAPY_X} ${CAPY_Y}) scale(${capyScale})`);
+capyGroup.appendChild(glareRoot);
+const glareBlur = document.createElementNS(NS, "filter");
+glareBlur.id = "glareBlur";
+glareBlur.innerHTML = '<feGaussianBlur stdDeviation="6"/>';
+document.querySelector("svg defs").appendChild(glareBlur);
+const glareRims = GLARE.rims.map(rim => {
+  const stroke = (width, extra = {}) => {
+    const el = document.createElementNS(NS, "rect");
+    for (const [k, v] of Object.entries({ x: rim.x, y: rim.y, width: rim.w, height: rim.h, rx: rim.r,
+      pathLength: 100, fill: "none", stroke: GLARE.colour, "stroke-width": width, "stroke-linecap": "round",
+      "stroke-dasharray": `${GLARE.length} ${100 - GLARE.length}`, opacity: 0, ...extra })) {
+      el.setAttribute(k, v);
+    }
+    glareRoot.appendChild(el);
+    return el;
+  };
+  return { ...rim, glow: stroke(GLARE.glow, { filter: "url(#glareBlur)" }), line: stroke(GLARE.width) };
+});
 const ARM = {
   shoulder: [575, 730], upper: 190, forearm: 270, shoulderR: 90, elbowR: 104, wristR: 83, outline: 16,
   // The bend, in degrees clockwise from pointing right: the upper arm down, the forearm out and up.
@@ -247,6 +334,10 @@ const rightCol = piece("right_column", 1150, 232, 136, { h: 628 });
 const beamP = piece("top_beam", 452, 198, 768, { h: 56 });
 const archP = piece("arch_frame", 382, 48, 908, { pivot: [0.5, 1] });
 const counterP = piece("counter", 382, 622, 908, { h: 248 });
+// The DIÀN panel is a sign of its own (split_counter.py), riding on the counter where it was cut from: the counter's
+// traced crop starts at 45,83 of its picture and the panel's at 341,239.
+const counterSign = piece("counter_sign", 382 + (341 - 45) * 908 / 2080, 622 + (239 - 83) * 248 / 562,
+  SRC.counter_sign[0] * 908 / 2080, { h: SRC.counter_sign[1] * 248 / 562, parent: counterP.el });
 const leftSign = piece("left_sign", 405, 262, 104, { pivot: [0.5, 0.5] });
 const rightSign = piece("right_sign", 1163, 262, 100, { pivot: [0.5, 0.5] });
 const topSign = piece("top_sign", 598, 40, 476, { pivot: [0.5, 0.03] });
@@ -298,8 +389,9 @@ function bezier(p0, p1, p2, p3, u) {
 const T = {
   capy: 150,                                               // the capybara, and the storefront with it
   counter: 150, cols: 300, beam: 550, arch: 650,
-  topSign: 850, sideSigns: 1000, mangoes: 1250,
+  signs: 950, mangoes: 1250,                               // BǍI, YUÁN and DIÀN, one after another
   arm: 1450,                                               // the tag, once the storefront has landed
+  topSign: 1650,                                           // TODO A 100 falls as the tag goes up
   scene: 650, chars: 1700,                                 // the window, open before the tag is lifted
   flyIn: 1250, land: 2300, end: 3000,                      // the macaw
 };
@@ -756,6 +848,14 @@ function render(t) {
     const lift = spring(seg(t, T.arm + 200, T.arm + 1000), 1.4, 4.5);
     const wrist = -ring(seg(t, T.arm + 180, T.arm + 1300), 1.6, 4) * 16 + dip * 1.2 * (1 - clamp01(lift));
     poseArm(lerp(ARM.rest + dip, ARM.raised, lift), wrist);
+    for (const rim of glareRims) {
+      const g = seg(t, T.arm + GLARE.start + rim.delay, T.arm + GLARE.start + rim.delay + GLARE.sweep);
+      const shine = Math.sin(Math.PI * g);
+      for (const [el, strength] of [[rim.glow, 0.7], [rim.line, 1]]) {
+        el.setAttribute("stroke-dashoffset", -100 * easeInOut(g));
+        el.setAttribute("opacity", shine * strength);
+      }
+    }
   }
 
   // Each shadow arrives with what casts it: the capybara's grows as it pops up and goes once the counter hides its
@@ -784,15 +884,16 @@ function render(t) {
     setT(beamP, { ty: lerp(-420, 0, spring(b, 1.5, 6.5)), op: b > 0 ? 1 : 0 });
     const ar = seg(t, T.arch, T.arch + 550);
     setT(archP, { sx: lerp(0.6, 1, spring(ar, 1.8, 6)), sy: lerp(0, 1, spring(ar, 1.8, 6)), op: ar > 0 ? 1 : 0 });
-    // The top sign drops in and swings on its hooks until it hangs still.
+    // The top sign drops in and swings on its hooks until it hangs still, by the end.
     const ts = seg(t, T.topSign, T.topSign + 380);
-    const sw = seg(t, T.topSign + 300, T.topSign + 1800);
+    const sw = seg(t, T.topSign + 300, T.end);
     setT(topSign, { ty: lerp(-300, 0, easeOut(ts)), rot: ts > 0 ? lerp(-22, 0, easeOut(ts)) + ring(sw, 1.6, 3.2) * 9 : 0,
       op: ts > 0 ? 1 : 0 });
-    // The side signs flip round on their long axis, as if spun on a nail.
-    for (const [p, delay] of [[leftSign, 0], [rightSign, 120]]) {
-      const u = seg(t, T.sideSigns + delay, T.sideSigns + delay + 650);
-      setT(p, { sx: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
+    // The signs flip round one after another, BǍI, YUÁN, then DIÀN, as if spun on a nail: the side signs on their
+    // long axis, the counter's across its own.
+    for (const [p, delay, axis] of [[leftSign, 0, "sx"], [rightSign, 250, "sx"], [counterSign, 500, "sy"]]) {
+      const u = seg(t, T.signs + delay, T.signs + delay + 650);
+      setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
     for (const [p, delay] of [[mangoL, 0], [mangoR, 110]]) {
       const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
@@ -801,13 +902,22 @@ function render(t) {
     }
   }
 
-  // The view opens through the window, then the characters pop up in it.
+  // The back doors are there with the capybara, and swing open onto the view; the characters pop up in it after.
+  // The window shows only the gap between the leaves, so the light through it widens as they open.
   {
+    const there = seg(t, T.capy, T.capy + 250);
     const u = seg(t, T.scene, T.scene + 650);
-    const r = easeInOut(u) * 900;
+    const hit = seg(t, T.scene, T.scene + DOORS.swing);
+    const back = seg(t, T.scene + DOORS.swing, T.scene + DOORS.swing + DOORS.reboundMs);
+    const turn = (DOORS.openDeg * easeInOut(hit) - DOORS.rebound * Math.abs(ring(back, 1.5, 5))) * Math.PI / 180;
+    const across = Math.cos(turn);
+    for (const door of doors) {
+      setT(door, { sx: across, op: there });
+      door.shade.setAttribute("opacity", DOORS.shut + DOORS.turned * Math.sin(turn));
+    }
     const clip = document.getElementById("windowClip").firstElementChild;
-    clip.setAttribute("x", 835 - r); clip.setAttribute("width", Math.min(660, 2 * r));
-    clip.setAttribute("x", Math.max(505, 835 - r));
+    clip.setAttribute("x", DOORS.x + DOORS.w * across);
+    clip.setAttribute("width", 2 * DOORS.w * (1 - across));
     setT(sceneP, { sx: lerp(1.15, 1, easeOut(u)), sy: lerp(1.15, 1, easeOut(u)), op: u > 0 ? 1 : 0, pivot: [840, 452] });
     // The palms come in leaning out, as if a gust had caught them, and swing back and forth until they settle; the
     // right one a beat behind the left.
