@@ -1120,7 +1120,10 @@ namespace BalloonParty.Editor
             foreach (var slot in best)
             {
                 Line.Add(slot);
-                Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), slot.x, slot.y, nameof(ItemType.None), true));
+                if (!Stands(BalloonType.Unbreakable, slot))
+                {
+                    return false;
+                }
             }
 
             LineMembers.Clear();
@@ -1133,9 +1136,9 @@ namespace BalloonParty.Editor
             // to plain balloons.
             foreach (var slot in Round(best[FormationSpinner.Reach]))
             {
-                if (!Line.Contains(slot) && !SnakeWalk.IsOpen(grid, slot))
+                if (!Line.Contains(slot) && !SnakeWalk.IsOpen(grid, slot) && !Stands(BalloonType.Simple, slot))
                 {
-                    Expect(SceneStage.Place(nameof(BalloonType.Simple), slot.x, slot.y, nameof(ItemType.None), true));
+                    return false;
                 }
             }
 
@@ -1143,6 +1146,20 @@ namespace BalloonParty.Editor
             _lineCentre = best[FormationSpinner.Reach];
             var along = (Vector2)grid.IndexToWorldPosition(_lineCentre) - from.At;
             _lineAngle = Mathf.Atan2(along.y, from.Mirrored ? -along.x : along.x) * Mathf.Rad2Deg;
+            return true;
+        }
+
+        // A balloon of type put in slot in place of what is there. False, and why in _why, when what is there
+        // doesn't go: a pop only cracks some balloons.
+        private static bool Stands(BalloonType type, Vector2Int slot)
+        {
+            var reply = SceneStage.Place(type.ToString(), slot.x, slot.y, nameof(ItemType.None), true);
+            if (reply.StartsWith("error", StringComparison.Ordinal))
+            {
+                _why = $"no {type} could stand at {slot.x},{slot.y} ({reply})";
+                return false;
+            }
+
             return true;
         }
 
@@ -1251,8 +1268,8 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Nothing, a cloud (ClearCloudsFrom takes it away), or a balloon that carries no item and is no reward: the
-        // spinner's line may take its place.
+        // Nothing, a cloud (ClearCloudsFrom takes it away), or a balloon that carries no item and is no reward, and
+        // that a pop takes away (not an unbreakable): the spinner's line may take its place.
         private static bool MayGiveWay(IWriteableSlotActor actor)
         {
             if (actor is null or PuffObstacleModel)
@@ -1268,7 +1285,7 @@ namespace BalloonParty.Editor
             return actor is IBalloonModel
             {
                 TypeName: BalloonType.Simple or BalloonType.SimpleSilver or BalloonType.SimpleGold
-                or BalloonType.Rainbow or BalloonType.Tough or BalloonType.Tougher or BalloonType.Unbreakable
+                or BalloonType.Rainbow or BalloonType.Tough or BalloonType.Tougher
             };
         }
 
