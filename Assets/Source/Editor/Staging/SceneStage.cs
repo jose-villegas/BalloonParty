@@ -1477,7 +1477,8 @@ namespace BalloonParty.Editor.Staging
         }
 
         // What a flight set off, named as Foresee names it: the lance off the mushrooms, the gifts it popped, the
-        // items whose balloons it popped and the ripe clusters it burst.
+        // items whose balloons it popped, the ripe clusters it burst, and unbreakablesN for every N up to how many
+        // unbreakables it shattered (a lance's discharge, a blast), so a combination can ask for at least N.
         private static void SetOff(
             in ShotSimulationResult flight, IReadOnlyList<ShotBalloonSnapshot> board,
             IReadOnlyList<ShotBalloonState> flown, ISet<string> kinds)
@@ -1496,6 +1497,7 @@ namespace BalloonParty.Editor.Staging
             }
 
             var standing = board.Count - flight.Pops;
+            var shattered = 0;
             foreach (var balloon in board)
             {
                 var item = balloon.Item?.Type ?? ItemType.None;
@@ -1503,7 +1505,25 @@ namespace BalloonParty.Editor.Staging
                 {
                     kinds.Add(item != ItemType.None ? item.ToString().ToLowerInvariant() : "bubbles");
                 }
+
+                if (IsUnbreakable(balloon) && !OnBoard(flown, standing, balloon.SlotCenter))
+                {
+                    shattered++;
+                }
             }
+
+            for (var n = 1; n <= shattered; n++)
+            {
+                kinds.Add("unbreakables" + n);
+            }
+        }
+
+        // Deflects every ordinary hit forever, as an unbreakable does; a plated reward balloon does too, but is a
+        // reward.
+        private static bool IsUnbreakable(ShotBalloonSnapshot balloon)
+        {
+            return balloon.HitsRemaining == int.MaxValue && balloon.Reward == ShotRewardKind.None
+                && balloon.ContactKind == ShotContactKind.Poppable;
         }
 
         private static bool PopsAround(IReadOnlyList<int> scores, int index, int margin)

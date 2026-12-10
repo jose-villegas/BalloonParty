@@ -70,8 +70,8 @@ they can score.
 | The frame page's lance into the nuke; on to its blast | Meadow | Dusk | The setup's board |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
-| A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
-| A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
+| The Sharpshooter's lance through a spinner of five unbreakables, fired as its line lines up | Sky | Dusk | The spinner |
+| A snipe, then its lance through a disco ball, on through the board it turns rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' chain, for the most its lance can score | Meadow | Night | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
@@ -90,13 +90,16 @@ A combination's clip cuts in half a second into the flight of a lead-in shot, th
 combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
 again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
 was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast, cut from there to the last second
-of its count, a few frames before that second's beep. A shield's goes on to the armed ball's shot,
-the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The closing
-clip's lance is the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as
-the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it. That clip ends the
-film, so it stays on 2 s more, until the bomb's blast has played out, with level-ups held from its shot on
-(`CheatState.BlockLevelUp`, which holds the score too) so a blast that wins the level doesn't hand the screen to
-the level-up. What a clip cuts
+of its count, a few frames before that second's beep. A snipe's goes on to the armed ball's shot,
+the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The spinner's
+and the closing clip's lances are the Sharpshooter card's, granted to the ball loaded after the lead-in shot
+(`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
+The solver doesn't foresee a spinner's turn, so the spinner's clip asks it again each time a member moves and
+fires on the first turn that lines all five up with a shot (`unbreakables5`: the solver names how many
+unbreakables a flight shatters), the wait before that turn cut out. The disco's clip and the closing one play out:
+they stay on until the ball has landed (at most 2.5 s) and at least 2 s, so the disco's rainbow board and the
+bomb's blast are seen through, with level-ups held from the shot on (`CheatState.BlockLevelUp`, which holds the
+score too) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a

@@ -157,8 +157,14 @@ namespace BalloonParty.Editor
         private const int NukeFrames = 400;
         private const int BlastFrames = 60;
 
-        // How long the closing clip stays on after its shot's tail, so the film ends once its blast has played out.
+        // A clip that plays out stays on after its shot's tail until the ball has landed, at most PlayOutLongest,
+        // and PlayOutFrames at least, so a blast plays out too; then PlayOutLanded more.
         private const int PlayOutFrames = 100;
+        private const int PlayOutLongestFrames = 125;
+        private const int PlayOutLandedFrames = 25;
+
+        // The longest a clip waits, cut out, for a spinner's turn that lines its members up with a shot: four beats.
+        private const int AlignFrames = 340;
 
         // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
         // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
@@ -216,21 +222,21 @@ namespace BalloonParty.Editor
 
         // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
-        // them every item but the snipe, every gift, the mushrooms' lance and a ripe bubble cluster; every map at
-        // more than one time of day, and a formation of each kind. The film closes on a bomb under a formation's
-        // cover and the Snipe lance the Sharpshooter card grants for it. The mushrooms' chain goes alone: the
-        // solver's picture of a long flight round the walls drifts too far from the real one to aim a chain on into
-        // a gift.
+        // them every item but the shield, a disco ball, the mushrooms' lance and a ripe bubble cluster; every map
+        // at more than one time of day, and formations that hold still, walk, turn and cover. Two lances are the
+        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, and the closing
+        // one through a formation's cover into a bomb. The mushrooms' chain goes alone: the solver's picture of a
+        // long flight round the walls drifts too far from the real one to aim a chain on into a gift.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
-            new("shield-heart", "sky", 9, NightAngle, "shield", "heart", gifts: new[] { BalloonType.Heart },
-                items: new[] { ItemType.Shield }, formation: FormationShapes.Horizontal),
-            new("lance-golden-disco", "paper", 7, NightAngle, "golden,disco", lance: true,
-                gifts: new[] { BalloonType.Golden, BalloonType.Disco }, formation: FormationShapes.ItemCover),
+            new("spinner-lance", "sky", 9, DuskAngle, "unbreakables5", lance: true,
+                formation: FormationShapes.Spinner, members: 5, granted: true, aligned: true),
+            new("snipe-disco", "paper", 7, NightAngle, "snipe", "disco", gifts: new[] { BalloonType.Disco },
+                items: new[] { ItemType.Snipe }, playOut: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain", "meadow", 4, NightAngle, "chain"),
@@ -883,7 +889,7 @@ namespace BalloonParty.Editor
 
             if (highlight.Formation != FormationShapes.None)
             {
-                PlaceUnbreakables();
+                PlaceUnbreakables(highlight.Members);
                 if (!await WaitUntil(InFormation, FormationSeconds))
                 {
                     _why = "no formation formed";
@@ -945,11 +951,11 @@ namespace BalloonParty.Editor
             return places;
         }
 
-        // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
-        private static void PlaceUnbreakables()
+        // Unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
+        private static void PlaceUnbreakables(int count)
         {
             var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < FormationMembers; i++)
+            for (var i = 0; i < candidates.Count && i < count; i++)
             {
                 Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), candidates[i].Slot.x, candidates[i].Slot.y,
                     nameof(ItemType.None), true));
@@ -972,6 +978,46 @@ namespace BalloonParty.Editor
         private static bool InFormation()
         {
             return Find(actor => actor is IFormationMember { InFormation: { Value: true } }) != null;
+        }
+
+        // Where the formations' members stand, as one string that changes when any of them moves.
+        private static string MemberSlots()
+        {
+            var grid = Resolve<SlotGrid>();
+            var slots = new StringBuilder();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IFormationMember { InFormation: { Value: true } })
+                    {
+                        slots.Append(col).Append(',').Append(row).Append(';');
+                    }
+                }
+            }
+
+            return slots.ToString();
+        }
+
+        // Waits, cut out, for a turn that lines the formation up with a shot that sets off what the clip is for.
+        // The solver doesn't foresee a turn, so it is asked again each time a member moves. NaN when no turn does.
+        private static async Awaitable<float> SkipToAlignment(Highlight highlight)
+        {
+            var angle = float.NaN;
+            var members = MemberSlots();
+            await SkipUntil(() =>
+            {
+                var now = MemberSlots();
+                if (now == members)
+                {
+                    return false;
+                }
+
+                members = now;
+                angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
+                return !float.IsNaN(angle);
+            }, AlignFrames);
+            return angle;
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
@@ -1028,6 +1074,11 @@ namespace BalloonParty.Editor
             }
 
             var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
+            if (float.IsNaN(angle) && highlight.Aligned)
+            {
+                angle = await SkipToAlignment(highlight);
+            }
+
             if (float.IsNaN(angle))
             {
                 EndClip();
@@ -1050,7 +1101,9 @@ namespace BalloonParty.Editor
 
             if (highlight.PlayOut)
             {
-                await FilmFrames(PlayOutFrames);
+                var from = _filmFrame;
+                await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0, PlayOutLongestFrames);
+                await FilmFrames(Math.Max(PlayOutLandedFrames, PlayOutFrames - (_filmFrame - from)));
             }
 
             EndClip();
@@ -1116,6 +1169,18 @@ namespace BalloonParty.Editor
                     or BalloonType.Disco)
             {
                 Seen.Add(balloon.TypeName.ToString().ToLowerInvariant());
+            }
+
+            // Counted as the solver names them: unbreakablesN for every N up to how many went.
+            if (hit.Actor is IBalloonModel { TypeName: BalloonType.Unbreakable })
+            {
+                var n = 1;
+                while (Seen.Contains("unbreakables" + n))
+                {
+                    n++;
+                }
+
+                Seen.Add("unbreakables" + n);
             }
         }
 
@@ -1652,8 +1717,14 @@ namespace BalloonParty.Editor
             internal readonly bool Lance;
             internal readonly bool Granted;
 
-            // The closing clip: it stays on until its blast has played out, with level-ups held from its shot on.
+            // It stays on until its ball has landed and a blast has played out, with level-ups held from its shot
+            // on.
             internal readonly bool PlayOut;
+
+            // How many unbreakables it puts down for its formation, and whether its shot waits for the formation's
+            // turn that lines it up.
+            internal readonly int Members;
+            internal readonly bool Aligned;
             internal readonly BalloonType[] Gifts;
             internal readonly ItemType[] Items;
             internal readonly bool Ripe;
@@ -1701,7 +1772,8 @@ namespace BalloonParty.Editor
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
-                bool granted = false, bool playOut = false, string setup = "")
+                bool granted = false, bool playOut = false, int members = FormationMembers, bool aligned = false,
+                string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1712,6 +1784,8 @@ namespace BalloonParty.Editor
                 Lance = lance;
                 Granted = granted;
                 PlayOut = playOut;
+                Members = members;
+                Aligned = aligned;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;
