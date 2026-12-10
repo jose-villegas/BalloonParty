@@ -26,6 +26,7 @@ var dir_c33286056d2acf479cd8641ef845fec1 =
     [ "ILaunchReturn.cs", "ILaunchReturn_8cs.html", "ILaunchReturn_8cs" ],
     [ "ISettingsButtonView.cs", "ISettingsButtonView_8cs.html", "ISettingsButtonView_8cs" ],
     [ "ISettingsMenuView.cs", "ISettingsMenuView_8cs.html", "ISettingsMenuView_8cs" ],
+    [ "LanguageOptionView.cs", "LanguageOptionView_8cs.html", "LanguageOptionView_8cs" ],
     [ "LaunchBalloonView.cs", "LaunchBalloonView_8cs.html", "LaunchBalloonView_8cs" ],
     [ "LaunchChoiceController.cs", "LaunchChoiceController_8cs.html", "LaunchChoiceController_8cs" ],
     [ "LaunchChoiceView.cs", "LaunchChoiceView_8cs.html", "LaunchChoiceView_8cs" ],

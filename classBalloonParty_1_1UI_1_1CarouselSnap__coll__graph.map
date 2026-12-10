@@ -1,0 +1,9 @@
+<map id="BalloonParty.UI.CarouselSnap" name="BalloonParty.UI.CarouselSnap">
+<area shape="rect" id="Node000001" title="Settles a vertical ScrollRect&#39;s list with a row across the middle of its viewport,..." alt="" coords="118,81,330,109"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,37,199,79,194,82,108,42"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="152,5,296,33"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,47,227,82,222,79,222,51"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="320,5,451,33"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="346,39,254,83,252,78,341,40"/>
+</map>

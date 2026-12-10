@@ -5,6 +5,7 @@ var namespaceBalloonParty_1_1Localization =
     [ "ILanguageSelection", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection" ],
     [ "ILanguageStore", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore" ],
     [ "ILocalizer", "interfaceBalloonParty_1_1Localization_1_1ILocalizer.html", "interfaceBalloonParty_1_1Localization_1_1ILocalizer" ],
+    [ "IScriptFonts", "interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html", "interfaceBalloonParty_1_1Localization_1_1IScriptFonts" ],
     [ "Language", "classBalloonParty_1_1Localization_1_1Language.html", "classBalloonParty_1_1Localization_1_1Language" ],
     [ "LanguageSelection", "classBalloonParty_1_1Localization_1_1LanguageSelection.html", "classBalloonParty_1_1Localization_1_1LanguageSelection" ],
     [ "LanguageSet", "classBalloonParty_1_1Localization_1_1LanguageSet.html", "classBalloonParty_1_1Localization_1_1LanguageSet" ],

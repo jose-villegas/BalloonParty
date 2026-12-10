@@ -1,0 +1,7 @@
+<map id="BalloonParty.Game.LanguageOptionView" name="BalloonParty.Game.LanguageOptionView">
+<area shape="rect" id="Node000001" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="57,132,269,177"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,51,149,131,144,132,85,56"/>
+<area shape="rect" id="Node000003" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="153,5,365,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="235,62,181,134,178,130,230,64"/>
+</map>

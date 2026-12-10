@@ -188,6 +188,7 @@ var hierarchy =
     [ "BalloonParty.Projectile.Buffs.ProjectileBuffService.Entry", "structBalloonParty_1_1Projectile_1_1Buffs_1_1ProjectileBuffService_1_1Entry.html", null ],
     [ "BalloonParty.Projectile.ProjectileRegistry.Entry", "structBalloonParty_1_1Projectile_1_1ProjectileRegistry_1_1Entry.html", null ],
     [ "BalloonParty.Configuration.Level.ExtraColorLevelSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1ExtraColorLevelSettings.html", null ],
+    [ "BalloonParty.Game.LanguageOptionView.Face", "structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html", null ],
     [ "BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Face", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html", null ],
     [ "BalloonParty.Display.EffectsClearingStamper.Fade", "structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html", null ],
     [ "BalloonParty.Game.Run.FailureOffer", "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html", null ],
@@ -353,6 +354,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Type.ToughBalloonVariant", "classBalloonParty_1_1Balloon_1_1Type_1_1ToughBalloonVariant.html", null ],
       [ "BalloonParty.Balloon.Type.UnbreakableBalloonVariant", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableBalloonVariant.html", null ],
       [ "BalloonParty.Balloon.Type.UnbreakableFormationLook", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html", null ]
+    ] ],
+    [ "IBeginDragHandler", null, [
+      [ "BalloonParty.UI.CarouselSnap", "classBalloonParty_1_1UI_1_1CarouselSnap.html", null ]
     ] ],
     [ "BalloonParty.Balloon.Controller.IBoardBeat", "interfaceBalloonParty_1_1Balloon_1_1Controller_1_1IBoardBeat.html", [
       [ "BalloonParty.Balloon.Controller.BalloonBalancer", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html", null ]
@@ -655,6 +659,9 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Display.IEffectsClearingSource", "interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource.html", [
       [ "BalloonParty.Display.EffectsClearingController", "classBalloonParty_1_1Display_1_1EffectsClearingController.html", null ]
+    ] ],
+    [ "IEndDragHandler", null, [
+      [ "BalloonParty.UI.CarouselSnap", "classBalloonParty_1_1UI_1_1CarouselSnap.html", null ]
     ] ],
     [ "IEquatable", null, [
       [ "BalloonParty.Audio.SoundHandle", "structBalloonParty_1_1Audio_1_1SoundHandle.html", null ],
@@ -1194,6 +1201,9 @@ var hierarchy =
     [ "BalloonParty.Configuration.Effects.IScreenSpaceLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html", [
       [ "BalloonParty.Configuration.Effects.SceneLightFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html", null ]
     ] ],
+    [ "BalloonParty.Localization.IScriptFonts", "interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html", [
+      [ "BalloonParty.Localization.ScriptFontFallback", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html", null ]
+    ] ],
     [ "ISelectable", null, [
       [ "BalloonParty.Editor.TextureAuditWindow.Entry", "classBalloonParty_1_1Editor_1_1TextureAuditWindow_1_1Entry.html", null ]
     ] ],
@@ -1534,6 +1544,7 @@ var hierarchy =
     [ "BalloonParty.UI.ClothRibbon.KeepOut", "structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html", null ],
     [ "BalloonParty.Editor.UiTheme.Kit", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html", null ],
     [ "BalloonParty.Localization.Language", "classBalloonParty_1_1Localization_1_1Language.html", null ],
+    [ "BalloonParty.Editor.SettingsMenuBuilder.LanguageListParts", "structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1LanguageListParts.html", null ],
     [ "BalloonParty.Localization.LanguageSet", "classBalloonParty_1_1Localization_1_1LanguageSet.html", null ],
     [ "BalloonParty.Item.Laser.LaserCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserCross.html", null ],
     [ "BalloonParty.Item.Laser.LaserCrossParams", "structBalloonParty_1_1Item_1_1Laser_1_1LaserCrossParams.html", null ],
@@ -1654,6 +1665,7 @@ var hierarchy =
       [ "BalloonParty.Display.SceneCaptureService", "classBalloonParty_1_1Display_1_1SceneCaptureService.html", null ],
       [ "BalloonParty.Display.ScreenSpaceLightService", "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicCameraView", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraView.html", null ],
+      [ "BalloonParty.Game.LanguageOptionView", "classBalloonParty_1_1Game_1_1LanguageOptionView.html", null ],
       [ "BalloonParty.Game.LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", null ],
       [ "BalloonParty.Game.LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", null ],
       [ "BalloonParty.Game.LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", null ],
@@ -1719,6 +1731,7 @@ var hierarchy =
       [ "BalloonParty.UI.CanvasCameraBinder", "classBalloonParty_1_1UI_1_1CanvasCameraBinder.html", null ],
       [ "BalloonParty.UI.CardReveal.CardRevealView", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html", null ],
       [ "BalloonParty.UI.CardReveal.RibbonPiece", "classBalloonParty_1_1UI_1_1CardReveal_1_1RibbonPiece.html", null ],
+      [ "BalloonParty.UI.CarouselSnap", "classBalloonParty_1_1UI_1_1CarouselSnap.html", null ],
       [ "BalloonParty.UI.ClothRibbon.ClothRibbonWriting", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html", null ],
       [ "BalloonParty.UI.Danger.DangerGradientView", "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html", null ],
       [ "BalloonParty.UI.Danger.DangerHeartLossView", "classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html", null ],

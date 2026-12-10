@@ -6,7 +6,8 @@ var searchData=
   ['velocity_3',['Velocity',['../classBalloonParty_1_1Game_1_1BalloonWander.html#a3b68367a9ed669de3e36276a6d4ebf72',1,'BalloonParty::Game::BalloonWander']]],
   ['version_4',['Version',['../classBalloonParty_1_1Prediction_1_1PredictionTraceProvider.html#aaab5caefa4d93be6b867e73921dcabfb',1,'BalloonParty.Prediction.PredictionTraceProvider.Version'],['../classBalloonParty_1_1Shared_1_1Diagnostics_1_1BuildInfo.html#ac4346252fda89f614e41a851cf4eff53',1,'BalloonParty.Shared.Diagnostics.BuildInfo.Version']]],
   ['view_5',['View',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect_1_1OverflowBalloon.html#a94823976f4d5667926cae9265c710d28',1,'BalloonParty::Balloon::Spawner::RejectedBalloonEffect::OverflowBalloon']]],
-  ['visualprefab_6',['VisualPrefab',['../classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#ae7340b8c676b75d5b85fbd9991a06994',1,'BalloonParty::Configuration::Items::ItemSettings']]],
-  ['voiceid_7',['VoiceId',['../structBalloonParty_1_1Audio_1_1SoundHandle.html#afa83540b5dac8e5a0800685ea1435985',1,'BalloonParty::Audio::SoundHandle']]],
-  ['volumerange_8',['VolumeRange',['../classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a3687bbf9b9c25e40dfe23768ad0fbbce',1,'BalloonParty.Audio.Configuration.SfxEntry.VolumeRange'],['../classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#a03cecc02b282be5535a164c6881d47ad',1,'BalloonParty.Audio.Configuration.SfxLayerEntry.VolumeRange']]]
+  ['viewportheight_6',['ViewportHeight',['../classBalloonParty_1_1UI_1_1CarouselSnap.html#ac61800a079880895787cd3e1c73c9232',1,'BalloonParty::UI::CarouselSnap']]],
+  ['visualprefab_7',['VisualPrefab',['../classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#ae7340b8c676b75d5b85fbd9991a06994',1,'BalloonParty::Configuration::Items::ItemSettings']]],
+  ['voiceid_8',['VoiceId',['../structBalloonParty_1_1Audio_1_1SoundHandle.html#afa83540b5dac8e5a0800685ea1435985',1,'BalloonParty::Audio::SoundHandle']]],
+  ['volumerange_9',['VolumeRange',['../classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a3687bbf9b9c25e40dfe23768ad0fbbce',1,'BalloonParty.Audio.Configuration.SfxEntry.VolumeRange'],['../classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#a03cecc02b282be5535a164c6881d47ad',1,'BalloonParty.Audio.Configuration.SfxLayerEntry.VolumeRange']]]
 ];

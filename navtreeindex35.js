@@ -1,5 +1,8 @@
 var NAVTREEINDEX35 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#a94193e100c30af316c9f6dacbdd2e426":[5,0,0,3,3,5,5],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#a94193e100c30af316c9f6dacbdd2e426":[6,0,0,3,3,5,5],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#aad3469cfd85697f34794aca104a0c764":[5,0,0,3,3,5,12],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#aad3469cfd85697f34794aca104a0c764":[6,0,0,3,3,5,12],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#ab60561269f1782afe82743faec00b6b0":[5,0,0,3,3,5,2],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#ab60561269f1782afe82743faec00b6b0":[6,0,0,3,3,5,2],
@@ -246,8 +249,5 @@ var NAVTREEINDEX35 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a6e559aadb225e0941cd2e9f611d3a829":[5,0,0,3,5,0,0],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a6e559aadb225e0941cd2e9f611d3a829":[6,0,0,3,5,0,0],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a73071f1f8976c21f65ec7e0f50817a6a":[5,0,0,3,5,0,7],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a73071f1f8976c21f65ec7e0f50817a6a":[6,0,0,3,5,0,7],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a96dfee6b62b033dae439ab40e7eba8f2":[5,0,0,3,5,0,5],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a96dfee6b62b033dae439ab40e7eba8f2":[6,0,0,3,5,0,5],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#ab2b44b90afd13340ffa6c7d6df226230":[5,0,0,3,5,0,4]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1BackgroundFieldSettings.html#a73071f1f8976c21f65ec7e0f50817a6a":[6,0,0,3,5,0,7]
 };

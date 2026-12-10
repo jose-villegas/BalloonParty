@@ -126,6 +126,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ILocalizer_8cs.html">ILocalizer.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IScriptFonts_8cs.html">IScriptFonts.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="Language_8cs.html">Language.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LanguageSelection_8cs.html">LanguageSelection.cs</a></td></tr>
@@ -216,7 +218,7 @@ Where the text lives</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>@code</code>   </td><td class="markdownTableBodyNone">The language's code, by BCP 47 (<code>fr</code>, <code>pt-BR</code>, <code>zh-Hant</code>). The player's choice is kept by it    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>@name</code>   </td><td class="markdownTableBodyNone">The language's name for itself, which the language stepper shows, so a player finds theirs in any language    </td></tr>
+<td class="markdownTableBodyNone"><code>@name</code>   </td><td class="markdownTableBodyNone">The language's name for itself, which the language list shows in its own script's font, so a player finds theirs in any language    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>@matches</code>   </td><td class="markdownTableBodyNone">The device locales it is picked for on Auto, space-separated (<code>pt pt-PT</code>; its code is always among them). A pattern matches a locale whose language is the pattern's and which has each of its other parts (script, region); the most specific match wins, the earlier table on a tie. <code>pt-BR</code> takes a Brazilian device and <code>pt</code> every other Portuguese one    </td></tr>
 <tr class="markdownTableRowEven">
@@ -245,7 +247,7 @@ Labels</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Code   </td><td class="markdownTableBodyNone">Is written by a script from the tables   </td><td class="markdownTableBodyNone">the game-over lines, the tooltip, the launch ribbons, the heads-ups    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Verbatim   </td><td class="markdownTableBodyNone">Holds no words: a number, a mark   </td><td class="markdownTableBodyNone">the score, the hearts' count, the stepper's arrows   </td></tr>
+<td class="markdownTableBodyNone">Verbatim   </td><td class="markdownTableBodyNone">Holds no words: a number, a mark   </td><td class="markdownTableBodyNone">the score, the hearts' count, the game-over <code>?</code>   </td></tr>
 </table>
 <p>A keyed label in a prefab may leave its key empty for each instance to set as an override (the popup's title, the level-up stat names). Out of play the authored English shows. A worded label shrinks to fit its box (TMP auto-size, down to <code>_minScale</code> of its authored size), so a long word in Finnish or German never spills or cuts; a label whose size a script sets (the heads-up line) turns it off. The editor builders tag each label they make (<code>UiTheme.Localize</code>, <code>WrittenByCode</code>, <code>Verbatim</code>).</p>
 <h1><a class="anchor" id="autotoc_md317"></a>
@@ -277,23 +279,25 @@ Contents</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>ILanguageStore</code> / <code>PlayerPrefsLanguageStore</code>   </td><td class="markdownTableBodyNone">Keeps the chosen language's code between launches, in <code>PlayerPrefs</code> under <code>Language</code>; empty is Auto    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>ScriptFontFallback</code>   </td><td class="markdownTableBodyNone">Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Restores the list when disposed    </td></tr>
+<td class="markdownTableBodyNone"><code>IScriptFonts</code>   </td><td class="markdownTableBodyNone">A language's first script font as a TMP font, for the language list, which draws each language's name in its own    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>LocalizerHost</code>   </td><td class="markdownTableBodyNone">The app's localizer, for the labels: they sit in prefabs and scenes no scope injects    </td></tr>
+<td class="markdownTableBodyNone"><code>ScriptFontFallback</code>   </td><td class="markdownTableBodyNone">Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Every language's name goes into its own fonts at install. Restores the list when disposed    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>LocalizationRegistration</code>   </td><td class="markdownTableBodyNone"><code>RegisterLocalization</code>, called from <code>AppLifetimeScope</code>: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills <code>LocalizerHost</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>LocalizerHost</code>   </td><td class="markdownTableBodyNone">The app's localizer, for the labels: they sit in prefabs and scenes no scope injects    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>LocalizationRegistration</code>   </td><td class="markdownTableBodyNone"><code>RegisterLocalization</code>, called from <code>AppLifetimeScope</code>: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills <code>LocalizerHost</code>    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>View/LocalizedText</code>, <code>View/LabelSource</code>   </td><td class="markdownTableBodyNone">The one component on every TMP label, as above   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md319"></a>
 Text the code writes</h1>
-<p>Views and controllers take <code>ILocalizer</code> by injection and write from it: the game-over lines (<code>GameOverScreen</code>), the tooltip (<code>LevelUpPopUp</code>, <code>TooltipBanner</code>), the cards (<code>Shared/UpgradeCardText</code>, <code>CardRevealView</code>), the heads-ups (<code>HeadsUpLayer</code>), the launch ribbons (<code>LaunchChoiceController</code>) and the settings captions and language stepper (<code>SettingsMenuView</code>). What can be on screen while the language changes is written again on the change; the heads-up layer drops its cached lines.</p>
+<p>Views and controllers take <code>ILocalizer</code> by injection and write from it: the game-over lines (<code>GameOverScreen</code>), the tooltip (<code>LevelUpPopUp</code>, <code>TooltipBanner</code>), the cards (<code>Shared/UpgradeCardText</code>, <code>CardRevealView</code>), the heads-ups (<code>HeadsUpLayer</code>), the launch ribbons (<code>LaunchChoiceController</code>) and the settings captions and language list (<code>SettingsMenuView</code>). What can be on screen while the language changes is written again on the change; the heads-up layer drops its cached lines.</p>
 <h1><a class="anchor" id="autotoc_md320"></a>
 Fonts</h1>
 <p>Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana, Han and Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by <code>Tools/fonts/subset_fonts.py</code> (<code>Assets/Fonts/Scripts/</code>, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese, ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on <code>LocalizationSettings</code>.</p>
 <h1><a class="anchor" id="autotoc_md321"></a>
 Tests</h1>
-<p><code>Tests/EditMode/Localization/</code>: table and header parsing, locale matching, lookup through inherited tables and the source, plural rules per language, named placeholders and number cultures, the device locale and the kept choice; and the shipped tables (<code>ShippedStringTablesTests</code>): every table in the folder listed and readable, every source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a <code>LocalizedText</code> on every TMP label in the scenes and prefabs, and every script character in its language's fonts. </p>
+<p><code>Tests/EditMode/Localization/</code>: table and header parsing, locale matching, lookup through inherited tables and the source, plural rules per language, named placeholders and number cultures, the device locale and the kept choice; and the shipped tables (<code>ShippedStringTablesTests</code>): every table in the folder listed and readable, every source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a <code>LocalizedText</code> on every TMP label in the scenes and prefabs, and every script character, the language's name's too, in its language's fonts. </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

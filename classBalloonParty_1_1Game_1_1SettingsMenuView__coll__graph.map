@@ -1,9 +1,23 @@
 <map id="BalloonParty.Game.SettingsMenuView" name="BalloonParty.Game.SettingsMenuView">
-<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="325,57,526,102"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="46,5,170,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,31,327,59,322,62,185,36"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="5,57,211,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,77,327,78,322,80,226,82"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="14,126,202,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,122,322,102,327,101,217,127"/>
+<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="739,117,940,161"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="49,21,173,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,20,266,11,360,4,462,4,563,14,642,33,716,65,763,89,806,117,801,116,761,94,714,70,640,38,563,19,462,9,361,10,267,16,189,25"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1CarouselSnap.html" title="Settles a vertical ScrollRect&#39;s list with a row across the middle of its viewport,..." alt="" coords="351,97,563,125"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="187,25,258,29,294,37,328,52,337,59,341,68,345,76,352,84,375,96,369,97,349,88,341,79,337,70,333,63,325,56,293,42,257,34,189,30"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="351,149,562,193"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="177,52,218,66,285,100,352,134,384,148,379,149,350,139,283,105,216,71,178,57"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="354,29,560,73"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="575,67,716,97,776,116,770,116,714,102,575,72"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="578,117,741,131,736,132,579,123"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="39,80,183,108"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="198,96,353,104,349,107,199,101"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="45,132,177,160"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="191,135,352,120,348,124,193,140"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="577,160,715,149,741,149,736,150,715,155,578,166"/>
+<area shape="rect" id="Node000008" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="5,183,217,228"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="232,191,353,180,348,183,233,196"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="363,218,550,263"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="565,218,714,182,778,163,783,161,716,187,566,223"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html" title="The script fonts as TMP fonts, for text that names a language in its own words whatever the current l..." alt="" coords="363,287,550,332"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="565,287,639,266,714,235,770,198,813,163,818,161,773,203,716,240,641,271,566,292"/>
 </map>

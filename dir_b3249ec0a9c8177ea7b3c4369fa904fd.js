@@ -5,6 +5,7 @@ var dir_b3249ec0a9c8177ea7b3c4369fa904fd =
     [ "ILanguageSelection.cs", "ILanguageSelection_8cs.html", "ILanguageSelection_8cs" ],
     [ "ILanguageStore.cs", "ILanguageStore_8cs.html", "ILanguageStore_8cs" ],
     [ "ILocalizer.cs", "ILocalizer_8cs.html", "ILocalizer_8cs" ],
+    [ "IScriptFonts.cs", "IScriptFonts_8cs.html", "IScriptFonts_8cs" ],
     [ "Language.cs", "Language_8cs.html", "Language_8cs" ],
     [ "LanguageSelection.cs", "LanguageSelection_8cs.html", "LanguageSelection_8cs" ],
     [ "LanguageSet.cs", "LanguageSet_8cs.html", "LanguageSet_8cs" ],

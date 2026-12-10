@@ -2,11 +2,11 @@ var interfaceBalloonParty_1_1Game_1_1ISettingsMenuView =
 [
     [ "Hide", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ad74089d0f4015ff9a15d62e213438daf", null ],
     [ "Show", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#aa2e8821aeedaa6793337e6dddc781ea2", null ],
-    [ "ShowLanguage", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a16602f61e808c79f8eeb10c38ebfc2e4", null ],
+    [ "ShowLanguages", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#aa687539db15c63b150aa1c3a365c7003", null ],
     [ "ShowQuality", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#abc6f6858f24a90d935f63847b60f073c", null ],
     [ "Closed", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a9010b1a9ffcf71cf202a8ba83d7a2e2e", null ],
     [ "EffectsChanged", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a1250f1475a1da9bbf0053d9661d340a8", null ],
-    [ "LanguageStepped", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ad9e46ea219c58f62595a39fc717ad142", null ],
+    [ "LanguagePicked", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a9109b6ad7817f8b63d3761e8d0a22cfd", null ],
     [ "MusicChanged", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ab40843d89b51985e4d53cfe32fefe15c", null ],
     [ "QualityChosen", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#add09d1ccf68976d789b067de2c715b50", null ],
     [ "QuitPressed", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ab266a3bd8fbc867b9aecca0a3190a704", null ],

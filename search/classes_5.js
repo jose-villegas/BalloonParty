@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['face_0',['Face',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html',1,'BalloonParty::UI::ClothRibbon::ClothRibbonWriting']]],
+  ['face_0',['Face',['../structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html',1,'BalloonParty.Game.LanguageOptionView.Face'],['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html',1,'BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Face']]],
   ['fade_1',['Fade',['../structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html',1,'BalloonParty::Display::EffectsClearingStamper']]],
   ['fadeimage_2',['FadeImage',['../classBalloonParty_1_1UI_1_1FadeImage.html',1,'BalloonParty::UI']]],
   ['failureoffer_3',['FailureOffer',['../structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html',1,'BalloonParty::Game::Run']]],

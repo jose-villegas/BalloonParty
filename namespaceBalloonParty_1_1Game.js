@@ -26,6 +26,7 @@ var namespaceBalloonParty_1_1Game =
     [ "ILaunchReturn", "interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html", "interfaceBalloonParty_1_1Game_1_1ILaunchReturn" ],
     [ "ISettingsButtonView", "interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html", "interfaceBalloonParty_1_1Game_1_1ISettingsButtonView" ],
     [ "ISettingsMenuView", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html", "interfaceBalloonParty_1_1Game_1_1ISettingsMenuView" ],
+    [ "LanguageOptionView", "classBalloonParty_1_1Game_1_1LanguageOptionView.html", "classBalloonParty_1_1Game_1_1LanguageOptionView" ],
     [ "LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", "classBalloonParty_1_1Game_1_1LaunchBalloonView" ],
     [ "LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html", "classBalloonParty_1_1Game_1_1LaunchChoiceController" ],
     [ "LaunchChoiceView", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html", "classBalloonParty_1_1Game_1_1LaunchChoiceView" ],
