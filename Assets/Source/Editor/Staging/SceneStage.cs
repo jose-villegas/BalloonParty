@@ -968,13 +968,14 @@ namespace BalloonParty.Editor.Staging
         ///     <c>col,row</c> (one carrying an item, say), and scores the most on its way, of those
         ///     whose <paramref name="margin" /> neighbours on each side pop it too: a lone angle is the likeliest for
         ///     the real flight to part from, and a board whose balloons float on after the first pops needs a wider
-        ///     run. An angle whose flight also pops a balloon of the kind <paramref name="spare" /> names is passed
-        ///     over. For <see cref="Fire" />, without arming the ball again. An error when no angle pops it.
+        ///     run. An angle whose flight also pops a balloon of a kind <paramref name="spare" /> names (a comma
+        ///     list) is passed over. For <see cref="Fire" />, without arming the ball again. An error when no angle pops it.
         /// </summary>
         public static string BestShot(string then, bool lance = false, string spare = "", int margin = 1)
         {
             spare ??= "";
             var refused = RefuseAim(then, spare, out var target);
+            var spares = Names(spare);
             if (refused != null)
             {
                 return refused;
@@ -1022,7 +1023,11 @@ namespace BalloonParty.Editor.Staging
                     i, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
                     continuousSamples);
                 var flight = Fly(context, board, emptyBoard, workingSet, angle);
-                var spared = spare.Length == 0 || !Pops(flight, spare);
+                var spared = true;
+                foreach (var kind in spares)
+                {
+                    spared &= !Pops(flight, kind);
+                }
                 var hits = target.HasValue
                     ? !OnBoard(workingSet, board.Count - flight.Pops, centre)
                     : Pops(flight, then);
@@ -1514,7 +1519,8 @@ namespace BalloonParty.Editor.Staging
             return true;
         }
 
-        // What BestShot can't aim for, or null: then is a reward balloon or a slot, spare a reward balloon or empty.
+        // What BestShot can't aim for, or null: then is a reward balloon or a slot, spare a comma list of reward
+        // balloons or empty.
         private static string RefuseAim(string then, string spare, out Vector2Int? target)
         {
             target = ParseSlot(then ?? "");
@@ -1523,9 +1529,15 @@ namespace BalloonParty.Editor.Staging
                 return $"error: no such reward balloon or slot to aim for: {then}";
             }
 
-            return spare.Length > 0 && Array.IndexOf(ChainRewards, spare.ToLowerInvariant()) < 0
-                ? $"error: no such reward balloon to spare: {spare}"
-                : null;
+            foreach (var kind in Names(spare))
+            {
+                if (Array.IndexOf(ChainRewards, kind) < 0)
+                {
+                    return $"error: no such reward balloon to spare: {kind}";
+                }
+            }
+
+            return null;
         }
 
         private static bool OnBoard(IReadOnlyList<ShotBalloonSnapshot> board, Vector2 slotCentre)

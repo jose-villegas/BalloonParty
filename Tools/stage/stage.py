@@ -449,8 +449,8 @@ def main():
     best = sub.add_parser("best-shot", help="the angle that pops a reward balloon (or a slot's) and scores the most, for fire")
     best.add_argument("then", help="nuke, golden, disco, heart, or a slot as COL,ROW")
     best.add_argument("--lance", action="store_true", help="arm the loaded ball as a lance first")
-    best.add_argument("--spare", default="", choices=("", "nuke", "golden", "disco", "heart"),
-                      help="pass over the angles whose flight pops a balloon of this kind")
+    best.add_argument("--spare", default="",
+                      help="pass over the angles whose flight pops a balloon of these kinds (a comma list)")
     best.add_argument("--margin", type=int, default=1,
                       help="how many angles on each side must pop the balloon too")
     cut = sub.add_parser("cut", help="cut the cap off a mushroom as a lance does: a ball then flies through")
