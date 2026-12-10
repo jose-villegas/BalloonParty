@@ -31,11 +31,14 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 4a7a2b3af18c46e08b70bdc9559fafb8, type: 3}
   - {fileID: 4900000, guid: 36ea8df485dc4c01bf90bae03b99bfa2, type: 3}
   - {fileID: 4900000, guid: 4879c56589fd4bfabab43654a7c721b4, type: 3}
+  - {fileID: 4900000, guid: 9e251b3d63e749b2bef9f6d97dd08918, type: 3}
   _fonts:
   - _id: lxgw-bright
     _font: {fileID: 12800000, guid: 8d6dbca70805466b8f0064a3975987fc, type: 3}
   - _id: zcool-kuaile
     _font: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
+  - _id: jua
+    _font: {fileID: 12800000, guid: 617d68d8e5b94d4698d17ea1f0e32a74, type: 3}
   _samplingPointSize: 72
   _atlasPadding: 7
   _atlasSize: 1024

@@ -30,11 +30,16 @@ VIETNAMESE = range(0x1E00, 0x1F00)
 # whose shapes match the Latin around them.
 CJK = [range(0x3000, 0x3040), range(0x3400, 0xA000), range(0xF900, 0xFB00), range(0xFF00, 0xFFF0)]
 
+# Hangul syllables and jamo: what Jua draws.
+HANGUL = [range(0x1100, 0x1200), range(0x3130, 0x3190), range(0xA960, 0xA980), range(0xAC00, 0xD7B0),
+          range(0xD7B0, 0xD800)]
+
 # id (a table's @fonts names it), source file, subset file, family name the subset is renamed to, the code
 # points it may take (None: every script character it has).
 FONTS = [
     ("lxgw-bright", "LXGWBright-Regular.ttf", "LXGWBright-Subset.ttf", "LXGW Bright BalloonParty", None),
     ("zcool-kuaile", "ZCOOLKuaiLe-Regular.ttf", "ZCOOLKuaiLe-Subset.ttf", "ZCOOL KuaiLe BalloonParty", CJK),
+    ("jua", "Jua-Regular.ttf", "Jua-Subset.ttf", "Jua BalloonParty", HANGUL),
 ]
 
 
@@ -72,7 +77,7 @@ def wanted(tables, allowed):
 
 
 def write_subset(source, target, family, chars):
-    font = TTFont(source)
+    font = TTFont(source, recalcTimestamp=False)  # the source's date, so a rerun writes the same bytes
     cmap = font.getBestCmap()
     chars = sorted(c for c in chars if c in cmap)
     options = subset.Options()

@@ -77,9 +77,8 @@ English (the source); Spanish as written in Spain, and Latin American Spanish, w
 gives only what differs (Configuración, Elevar el nivel); Brazilian Portuguese and European Portuguese as two full
 tables, each in its own usage (você/tu, "Configurações"/"Definições", quicadas/ressaltos, Bônus/Bónus, the
 Brazilian rule that reads 0 as singular); French, German, Italian, Dutch, Polish, Russian, Turkish, Finnish,
-Indonesian, Vietnamese, Japanese, and Chinese in Simplified and Traditional characters. Korean is the one
-standard language not yet in: Hangul draws fine in TextMesh Pro, but no font on hand has it, and adding one
-(Jua, OFL, from Google Fonts) is a download waiting for the owner's approval. With the font, Korean is one table.
+Indonesian, Vietnamese, Japanese, Korean, and Chinese in Simplified and Traditional characters. Hangul is laid
+out a syllable at a time, as Han is, so TextMesh Pro draws Korean without shaping.
 
 **Choosing.** The choice is Auto (follow the device) or a language. Auto reads the device's locale tag (on
 Android `Locale.getDefault()`, which carries the region and script; elsewhere the .NET culture where it agrees
@@ -88,14 +87,14 @@ Brazilian device gets `pt-BR`, any other Portuguese one `pt-PT`; Mexico and the 
 Spain `es`; mainland China, Singapore and a bare `zh` Simplified Chinese, Taiwan, Hong Kong and Macao
 Traditional. A locale no table fits reads English. The settings menu's language control is a stepper, the
 language's name for itself between a back and a forward arrow, Auto first ("Auto: Español (España)"); a list of
-buttons could not hold eighteen languages. A step switches at once; closing the menu keeps the choice in
+buttons could not hold nineteen languages. A step switches at once; closing the menu keeps the choice in
 `PlayerPrefs` by code, and a kept code no table has any more reads as Auto.
 
 ## 5. Plurals and text built from parts
 
 A counted key has a form per CLDR category its language reads (`key.one`, `key.few`, `key.many`, `key.other`);
 `Localizer.Plural(key, count)` picks the form by the table's rule and fills `{count}`. The rules are `none`
-(Japanese, Chinese, Indonesian, Vietnamese), `one` (1 alone: English, Spanish, German, Italian, Dutch, Finnish,
+(Japanese, Korean, Chinese, Indonesian, Vietnamese), `one` (1 alone: English, Spanish, German, Italian, Dutch, Finnish,
 Turkish, European Portuguese), `zero-one` (0 and 1: French, Brazilian Portuguese), `east-slavic` (Russian: 1, 21
 one; 2-4, 22-24 few; the rest many) and `polish` (1 one; 2-4, 22-24 few; the rest many). A table may give one
 text for every count (Turkish keeps a noun after a number singular). Numbers in text are written in the
@@ -122,13 +121,14 @@ so a long word shows whole; the in-editor look (§11) finds those.
 
 ## 8. Fonts
 
-| Font | Used for | Latin and accents | Vietnamese | Cyrillic | Kana and Han |
-|---|---|---|---|---|---|
-| Patrick Hand SDF (dynamic) | heads-ups, tooltip, card ribbons, launch ribbons, the best line | yes | yes | no | no |
-| Rounds Black SDF (static, 96 glyphs) | menus, buttons, HUD numbers, game-over titles | ASCII only | no | no | no |
-| Liberation Sans SDF | TMP's default, the last fallback | yes | yes | yes | no |
-| LXGW Bright (subset) | script fallback | | | yes | yes |
-| ZCOOL KuaiLe (subset) | script fallback | | | | Han (GB2312) |
+| Font | Used for | Latin and accents | Vietnamese | Cyrillic | Kana and Han | Hangul |
+|---|---|---|---|---|---|---|
+| Patrick Hand SDF (dynamic) | heads-ups, tooltip, card ribbons, launch ribbons, the best line | yes | yes | no | no | no |
+| Rounds Black SDF (static, 96 glyphs) | menus, buttons, HUD numbers, game-over titles | ASCII only | no | no | no | no |
+| Liberation Sans SDF | TMP's default, the last fallback | yes | yes | yes | no | no |
+| LXGW Bright (subset) | script fallback | | | yes | yes | |
+| ZCOOL KuaiLe (subset) | script fallback | | | | Han (GB2312) | |
+| Jua (subset) | script fallback | | | | | yes |
 
 The fallback chain is TMP's: a character a label's font lacks is looked up in the global fallback list, then in
 TMP's default font. `ScriptFontFallback` puts the script fonts at the end of the global list, the current
@@ -137,16 +137,17 @@ ZCOOL KuaiLe, with LXGW Bright behind it for anything outside GB2312. Accented L
 to Liberation Sans: readable, but thinner than the letters around it; a Rounds Black with Latin Extended, or
 another rounded heavy face with it, would fix that, and it is the owner's call (§11).
 
-**Licences.** Both script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold app;
-neither declares a Reserved Font Name, and each subset still goes under its own family name (`… BalloonParty`)
+**Licences.** The three script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold
+app; none declares a Reserved Font Name, and each subset still goes under its own family name (`… BalloonParty`)
 and keeps the copyright and licence records, as the licence asks of a changed font. The licences ship beside the
 fonts (`Assets/Fonts/Scripts/`). LXGW Bright is LXGW WenKai's Han and kana with Ysabeau's Latin and Cyrillic
-and Klee's Japanese forms. System fonts (Windows, Android) are not redistributable, and MiSans' licence is
+and Klee's Japanese forms. Jua, a rounded Korean face by The Jua Project Authors, is from Google Fonts. System
+fonts (Windows, Android) are not redistributable, and MiSans' licence is
 unclear, so neither is used.
 
-**Size.** The full fonts are megabytes (LXGW Bright 13.5 MB, ZCOOL KuaiLe 3.2 MB). The game ships subsets cut
+**Size.** The full fonts are megabytes (LXGW Bright 13.5 MB, ZCOOL KuaiLe 3.2 MB, Jua 2.1 MB). The game ships subsets cut
 to the characters the tables write, by `Tools/fonts/subset_fonts.py`, which keeps the full fonts in
-`Tools/fonts/source/` outside the build: about 125 KB and 55 KB. The TMP font assets are dynamic, made at
+`Tools/fonts/source/` outside the build: about 125 KB, 55 KB and 85 KB. The TMP font assets are dynamic, made at
 startup from the subsets, so no static atlas of thousands of glyphs ships either; when a language is first used
 its table's characters are rendered into the atlas at once, so its first line has no hitch. A test fails while a
 table writes a character none of its fonts has; rerunning the subset tool fixes it.
@@ -192,9 +193,9 @@ These need eyes:
    still fits small screens.
 3. Every language on every screen, for fit: the shrink-to-fit labels at their smallest (Finnish, German,
    French, Russian), and any that still overflow; the launch ribbons and the card ribbons in long languages.
-4. LXGW Bright and ZCOOL KuaiLe beside Patrick Hand and Rounds Black: size, baseline, and in the pencil
+4. LXGW Bright, ZCOOL KuaiLe and Jua beside Patrick Hand and Rounds Black: size, baseline, and in the pencil
    write-on and the cloth ribbons; Cyrillic in LXGW Bright among Latin digits.
 5. Accented Latin and Vietnamese in Rounds Black text (§8): whether the Liberation Sans letters are acceptable.
 6. On a device: that the device locale picks the language on a fresh install (a Brazilian and a Portuguese
-   locale, a Taiwanese one, a Latin American Spanish one), and a chosen language survives a restart. On iOS the
+   locale, a Taiwanese one, a Latin American Spanish one, a Korean one), and a chosen language survives a restart. On iOS the
    locale comes from the .NET culture, which is untested there.

@@ -1,6 +1,6 @@
 # Localization
 
-The game's text in eighteen languages. Every string a player sees comes from a string table, one plain-text file
+The game's text in nineteen languages. Every string a player sees comes from a string table, one plain-text file
 per language; the player picks a language in the settings menu or leaves it on Auto, which follows the device.
 The design and its reasons are in `Plans/PLAN-Localization.md`.
 
@@ -24,6 +24,7 @@ The design and its reasons are in `Plans/PLAN-Localization.md`.
 | `ja` | 日本語 | none | lxgw-bright |
 | `zh-Hans` | 简体中文 | none | zcool-kuaile, lxgw-bright |
 | `zh-Hant` | 繁體中文 | none | lxgw-bright |
+| `ko` | 한국어 | none | jua |
 
 ## Where the text lives
 
@@ -129,10 +130,10 @@ the heads-up layer drops its cached lines.
 ## Fonts
 
 Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented
-letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana and Han
-come from the script fonts, OFL-licensed subsets cut to the tables' characters by `Tools/fonts/subset_fonts.py`
+letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana, Han and
+Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by `Tools/fonts/subset_fonts.py`
 (`Assets/Fonts/Scripts/`, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese,
-ZCOOL KuaiLe for Simplified Chinese. The atlas size, padding and sampling size are on `LocalizationSettings`.
+ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on `LocalizationSettings`.
 
 ## Tests
 

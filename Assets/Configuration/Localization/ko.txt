@@ -1,0 +1,95 @@
+# Korean: no plural forms.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = ko
+@name = 한국어
+@matches = ko
+@plural = none
+@fonts = jua
+
+# Launch screen ribbons
+launch.play = 플레이
+launch.continue = 이어하기
+launch.start_over = 처음부터
+launch.settings = 설정
+
+# Settings menu
+settings.title = 설정
+settings.effects = 효과음
+settings.music = 음악
+settings.graphics_auto = 그래픽 (자동: {quality})
+settings.language = 언어
+settings.language_auto = 자동: {language}
+settings.auto = 자동
+settings.done = 완료
+settings.restart = 다시 시작
+settings.quit = 나가기
+settings.quality.low = 낮음
+settings.quality.medium = 중간
+settings.quality.high = 높음
+
+# Game over
+gameover.title = 게임 오버
+gameover.level = 레벨 {level}
+gameover.points = {count:N0}점
+gameover.best = 최고: 레벨 {level}, {points:N0}점
+gameover.retry = 레벨 {level} 다시 도전
+gameover.start_over = 처음부터
+gameover.restart = 다시 시작
+gameover.boost = 부스트
+gameover.ad = 광고
+
+# Popups
+popup.continue = 계속
+
+# Level up
+levelup.title = 레벨 업!
+levelup.stats.deflects = 튕겨냄:
+levelup.stats.shields = 방패:
+levelup.stats.shots = 던진 수:
+levelup.stats.time = 시간:
+levelup.stats.bounces = 바운스:
+
+# Tooltip
+tooltip.level = 레벨 {level}
+tooltip.level_card = 레벨 {level}: {card}
+tooltip.bonus_card = 보너스: {card}
+
+# Cards
+cards.capped = 최대
+cards.bonus_ribbon = 보너스
+cards.ball_cap.name = 펜 추가
+cards.ball_cap.description = 날아가는 펜 +1
+cards.faster_reload.name = 빠른 손
+cards.faster_reload.description = 재장전 15% 빠르게
+cards.shield.name = 두꺼운 피부
+cards.shield.description = 모든 펜에 방패 +1
+cards.item_odds.name = 행운의 발견
+cards.item_odds.description = 보드 위 아이템 증가
+cards.raise_limits.name = 한계 돌파
+cards.raise_limits.description = 모든 보너스 한도 +1
+cards.snipe_chance.name = 명사수
+cards.snipe_chance.description = 저격 확률 증가
+cards.reward_odds.name = 파티 선물
+cards.reward_odds.description = 선물 풍선 확률 증가
+
+# Heads-ups
+headsup.ready = 준비
+headsup.bounce_pickup = +{count} <i>바운스</i>
+headsup.bounce_wall = -1 <i>바운스</i>
+headsup.bounce_wall_last = -1 <i>바운스</i>
+headsup.ricochet = x{count} <i>도탄</i>
+headsup.ricochet.detail = +{count} <i>바운스</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>탭!</i>
+headsup.pierce = <i>관통!</i>
+headsup.shattered = x{count} <i>박살!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>완료!</i>
+headsup.rainbow = <i>아무 색이나!</i>
+headsup.snipe_ready = <i>저격!</i>
+
+# Balloon colours, by palette id
+palette.green = 초록
+palette.red = 빨강
+palette.blue = 파랑
+palette.purple = 보라
