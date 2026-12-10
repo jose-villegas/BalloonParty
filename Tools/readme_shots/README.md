@@ -69,7 +69,7 @@ they can score.
 |---|---|---|---|
 | The frame page's lance into the nuke; on to its blast | Meadow | Dusk | The setup's board |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
-| Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
+| Lightning and paint in one shot | Bonus level | Day | |
 | The Sharpshooter's lance through a spinner of five unbreakables, fired as its line lines up | Sky | Dusk | The spinner |
 | A snipe, then its lance through a disco ball, on through the board it turns rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |

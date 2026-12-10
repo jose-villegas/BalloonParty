@@ -225,14 +225,15 @@ namespace BalloonParty.Editor
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
         // them every item but the shield, a disco ball, a golden balloon and the free card it deals, the
         // mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations that
-        // hold still, walk, turn and cover. Two lances are the Sharpshooter card's: one through a spinner the
-        // moment its line lines up with the shot, and the closing one through a formation's cover into a bomb.
+        // hold still, turn and cover, none on the bonus level, which has no threats. Two lances are the
+        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, and the closing
+        // one through a formation's cover into a bomb.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
-                items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
+                items: new[] { ItemType.Lightning, ItemType.Paint }),
             new("spinner-lance", "sky", 9, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, members: 5, granted: true, aligned: true),
             new("snipe-disco", "paper", 7, NightAngle, "snipe", "disco", gifts: new[] { BalloonType.Disco },
