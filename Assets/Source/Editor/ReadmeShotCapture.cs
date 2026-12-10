@@ -199,7 +199,7 @@ namespace BalloonParty.Editor
             new("chain-nuke", "meadow", 4, DuskAngle, "chain,nuke", gifts: new[] { BalloonType.Nuke },
                 formation: FormationShapes.Snake),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
-            new("snipe-golden", "water", 8, DuskAngle, "snipe", "golden", gifts: new[] { BalloonType.Golden },
+            new("snipe-golden", "water", 8, DuskAngle, "snipe,golden", gifts: new[] { BalloonType.Golden },
                 items: new[] { ItemType.Snipe }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }),
@@ -817,7 +817,7 @@ namespace BalloonParty.Editor
         }
 
         // The clip: it cuts in on the flight of a lead-in shot that spares the combination, then the combination's
-        // aim line and its shot (and, after a snipe or a shield, the armed ball's), and cuts out on the flight
+        // aim line and its shot (and, after a shield, the armed ball's), and cuts out on the flight
         // after it. True when the game set off everything the combination is for.
         private static async Awaitable<bool> FilmCombination(Highlight highlight)
         {
@@ -1389,7 +1389,7 @@ namespace BalloonParty.Editor
             internal readonly float Angle;
 
             // What its shot sets off (a comma list, as SceneStage.BestCombo takes it), and what the next ball's
-            // shot sets off after a snipe or a shield has armed it.
+            // shot sets off after a shield has armed it.
             internal readonly string Shot;
             internal readonly string Then;
 
