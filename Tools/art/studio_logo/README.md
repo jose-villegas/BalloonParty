@@ -4,7 +4,7 @@ The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper po
 storefront as it builds itself around him, the shop's back doors behind him swing open onto a beach at sunset
 whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
 round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
-glasses, and a macaw flies in and perches on the counter. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
+glasses, fruit pops up along the counter's ledge, and a macaw flies in and perches on it. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
 `Assets/Art/StudioLogo/StudioLogo.mp4`.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -54,6 +54,9 @@ edges, with the composed reference as its style guide and the element sheet for 
 - `left_sign`, `right_sign`: the vertical signs reading BǍI and YUÁN.
 - `counter_dian`: the counter and shelf top reading DIÀN.
 - `mango`: one ripe mango with its leaf.
+- `pineapple`, `bananas`, `papaya` (cut in half), `coconut`, `passion_fruit` (one whole, one cut open), `guava` (one
+  whole, one cut): the fruit on the counter's ledge, in the mango's style (`FRUIT` in `logo.html` places each). The
+  pineapple stands at the left end and the rest lie low under the shopkeeper's badge, clear of the macaw's perch.
 - `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
 - `macaw_perched`: the macaw perched with its wings folded.
 

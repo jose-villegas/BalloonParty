@@ -39,6 +39,8 @@ const SRC = {
   macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
   right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
   window_scene: [1483, 864], palm_left: [494, 819], palm_right: [491, 815], sun: [304, 304],
+  pineapple: [591, 1005], bananas: [1089, 838], papaya: [1465, 716], coconut: [782, 920], passion_fruit: [1101, 906],
+  guava: [1030, 879],
 };
 const NS = "http://www.w3.org/2000/svg";
 const href = name => `svg/${name}.svg`;
@@ -497,6 +499,14 @@ const counterSign = piece("counter_sign", 382 + (341 - 45) * 908 / 2080, 622 + (
 const leftSign = piece("left_sign", 405, 262, 104, { pivot: [0.5, 0.5] });
 const rightSign = piece("right_sign", 1163, 262, 100, { pivot: [0.5, 0.5] });
 const topSign = piece("top_sign", 598, 40, 476, { pivot: [0.5, 0.03] });
+// Fruit set out along the counter's ledge (its top runs from y 630 to 662), in front of the counter and the side
+// signs and behind the macaw: each is [name, left x, width, where its bottom rests]. The pineapple stands at the left
+// end; the rest lie low, under the shopkeeper's badge, and leave the macaw's perch clear.
+const FRUIT = [
+  ["pineapple", 452, 80, 652], ["bananas", 536, 104, 656], ["papaya", 648, 140, 658], ["passion_fruit", 800, 92, 656],
+  ["guava", 1078, 86, 656], ["coconut", 1168, 66, 652],
+];
+const fruit = FRUIT.map(([name, x, w, bottom]) => piece(name, x, bottom - w * SRC[name][1] / SRC[name][0], w));
 
 // The macaw: flying parts and the perched bird, all at one scale (the body is as long as the perched bird).
 const BIRD_H = 250;
@@ -1053,7 +1063,9 @@ function render(t) {
       const u = seg(t, T.signs + i * T.syllable, T.signs + i * T.syllable + 650);
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
-    for (const [p, delay] of [[mangoL, 0], [mangoR, 110]]) {
+    // The fruit pops up after them along the ledge, left to right, each from where it rests.
+    const fruitIn = fruit.map((p, i) => [p, 160 + i * 80]);
+    for (const [p, delay] of [[mangoL, 0], [mangoR, 110], ...fruitIn]) {
       const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
       const feet = p.at(0.5, 1);
       setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), op: u > 0 ? 1 : 0, pivot: feet });
