@@ -913,7 +913,7 @@ namespace BalloonParty.Editor
                 }
                 else if (!PlaceLine())
                 {
-                    _why = "no diagonal through plain balloons points at the cannon";
+                    _why = "no diagonal through plain balloons and empty slots points at the cannon";
                     return false;
                 }
 
@@ -1051,7 +1051,8 @@ namespace BalloonParty.Editor
         // passes nearest the cannon, straight or off the side walls (at most two bounces: a lance bounces off a wall
         // until it has plowed something), so a lance fired along it takes the whole line in one pass. The spinner
         // forms where its members already stand, so it forms on that line, and comes back onto it every third
-        // beat. False when no diagonal through plain balloons passes within LineTolerance of the cannon.
+        // beat. False when no diagonal through plain balloons and empty slots passes within LineTolerance of the
+        // cannon.
         private static bool PlaceLine()
         {
             var grid = Resolve<SlotGrid>();
@@ -1140,7 +1141,7 @@ namespace BalloonParty.Editor
         }
 
         // How far the cannon is from the line of the diagonal through centre along axis, the line's slots left in
-        // line; infinite when a slot on it holds anything but a plain balloon.
+        // line; infinite when a slot on it holds anything but a plain balloon or nothing.
         private static float LineOffset(SlotGrid grid, Vector2Int centre, int axis, Vector2 cannon,
             Vector2Int[] line, HashSet<Vector2Int> plain)
         {
@@ -1150,7 +1151,7 @@ namespace BalloonParty.Editor
                 line[i] = i < reach
                     ? FormationSpinner.Out(centre, axis, reach - i)
                     : FormationSpinner.Out(centre, axis + HexCoordinates.Directions / 2, i - reach);
-                if (!plain.Contains(line[i]))
+                if (grid.At(line[i]) != null && !plain.Contains(line[i]))
                 {
                     return float.PositiveInfinity;
                 }
