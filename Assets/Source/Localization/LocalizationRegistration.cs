@@ -15,7 +15,7 @@ namespace BalloonParty.Localization
             builder.RegisterInstance<ILanguageStore>(new PlayerPrefsLanguageStore());
             builder.Register<ILanguageSelection>(resolver => new LanguageSelection(resolver.Resolve<Localizer>(),
                 resolver.Resolve<ILanguageStore>(), DeviceLocale.Tag()), Lifetime.Singleton);
-            builder.Register<ScriptFontFallback>(Lifetime.Singleton);
+            builder.Register<ScriptFontFallback>(Lifetime.Singleton).AsSelf().As<IScriptFonts>();
             builder.RegisterBuildCallback(Install);
         }
 

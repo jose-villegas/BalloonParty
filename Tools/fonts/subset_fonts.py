@@ -104,17 +104,16 @@ def write_subset(source, target, family, chars):
 
 
 def check(tables):
-    """Every script character a table writes is in one of its own fonts; a language's name, in any font."""
+    """Every script character a table writes, its language's name among them, is in one of its own fonts."""
     cmaps = {}
     for font_id, _, target, _, _ in FONTS:
         path = os.path.join(OUT, target)
         cmaps[font_id] = set(TTFont(path, lazy=True).getBestCmap()) if os.path.exists(path) else set()
     every_font = set().union(*cmaps.values())
     missing = 0
-    for code, fonts, name, chars in tables:
+    for code, fonts, _, chars in tables:
         own = set().union(*(cmaps.get(font_id, set()) for font_id in fonts)) if fonts else every_font
-        name_chars = {ord(c) for c in name}
-        lacking = sorted(c for c in chars if c not in (every_font if c in name_chars else own))
+        lacking = sorted(c for c in chars if c not in own)
         if lacking:
             missing += len(lacking)
             print(f"{code}: no font for " + "".join(chr(c) for c in lacking))

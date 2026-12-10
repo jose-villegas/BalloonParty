@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using UniRx;
@@ -17,8 +18,8 @@ namespace BalloonParty.Game
         /// <summary>One of the graphics buttons was pressed.</summary>
         IObservable<GraphicsQualityChoice> QualityChosen { get; }
 
-        /// <summary>The language stepper moved: -1 back, 1 forward.</summary>
-        IObservable<int> LanguageStepped { get; }
+        /// <summary>A row of the language list was picked: 0 is Auto, then each language as last shown.</summary>
+        IObservable<int> LanguagePicked { get; }
 
         /// <summary>Restart level was pressed. Only the game's menu has the button.</summary>
         IObservable<Unit> RestartPressed { get; }
@@ -35,8 +36,11 @@ namespace BalloonParty.Game
         /// <summary>Marks the chosen graphics button, and names what Auto gives this device.</summary>
         void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected);
 
-        /// <summary>Shows the chosen language's name, or for Auto (null) the language Auto gives this device.</summary>
-        void ShowLanguage(Language choice, Language detected);
+        /// <summary>
+        ///     Shows the chosen language's name, or for Auto (null) the language Auto gives this device, and lists Auto
+        ///     and these languages to pick from, the choice marked.
+        /// </summary>
+        void ShowLanguages(IReadOnlyList<Language> languages, Language choice, Language detected);
 
         void Hide();
     }

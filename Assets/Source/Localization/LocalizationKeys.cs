@@ -35,7 +35,7 @@ namespace BalloonParty.Localization
 
             internal const string Language = "settings.language";
 
-            /// <summary>The language stepper on Auto: the device's language, as <see cref="LocalizationArgs.Language" />.</summary>
+            /// <summary>The language on Auto: the device's language, as <see cref="LocalizationArgs.Language" />.</summary>
             internal const string LanguageAuto = "settings.language_auto";
 
             internal const string Auto = "settings.auto";

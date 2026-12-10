@@ -17,7 +17,7 @@ writes it:
 | Where | Text | Written by |
 |---|---|---|
 | Launch screen ribbons | play, continue, start over, settings | `LaunchChoiceController` (`launch.*`) |
-| Settings menu (launch and game) | Settings, Sound effects, Music, Graphics (Auto: …), Auto/Low/Medium/High, Language, the language stepper, Done, Restart, Quit | keyed labels in `Launcher.unity` and `GameCanvas.prefab`; the graphics caption and the stepper by `SettingsMenuView` |
+| Settings menu (launch and game) | Settings, Sound effects, Music, Graphics (Auto: …), Auto/Low/Medium/High, Language, the language list, Done, Restart, Quit | keyed labels in `Launcher.unity` and `GameCanvas.prefab`; the graphics caption and the language list by `SettingsMenuView` |
 | Game over | Game Over, Level {level}, {count} points, best: level {level}, {points} points, Retry level {level}, Start over, Boost, AD | `GameOverScreen` for the lines with numbers; keyed labels in `GameOver.prefab` |
 | Level up | Level up!, Continue, Deflects:/Shields:/Shots:/Time:/Bounces: | keyed labels in `Popup.prefab` and `StatEntry.prefab`, their keys set by overrides in `LevelUp.prefab` |
 | Tooltip | Level {level}, Level {level}: {card}, Bonus: {card} | `LevelUpPopUp` and `TooltipBanner` |
@@ -85,9 +85,11 @@ Android `Locale.getDefault()`, which carries the region and script; elsewhere th
 with `Application.systemLanguage`) and picks the table whose `@matches` pattern fits it most specifically: a
 Brazilian device gets `pt-BR`, any other Portuguese one `pt-PT`; Mexico and the rest of Latin America `es-419`,
 Spain `es`; mainland China, Singapore and a bare `zh` Simplified Chinese, Taiwan, Hong Kong and Macao
-Traditional. A locale no table fits reads English. The settings menu's language control is a stepper, the
-language's name for itself between a back and a forward arrow, Auto first ("Auto: Español (España)"); a list of
-buttons could not hold nineteen languages. A step switches at once; closing the menu keeps the choice in
+Traditional. A locale no table fits reads English. The settings menu shows the chosen language's name for itself
+(or "Auto: Español (España)"); pressing it opens a list over the menu of Auto and every language, each in its own
+words and its own script's font, so a player stuck in a language they can't read finds theirs at a glance. The
+list opens with the choice across its middle, scrolls, and settles a row across the middle like a carousel; one
+tap picks a row, switches at once and closes the list; closing the menu keeps the choice in
 `PlayerPrefs` by code, and a kept code no table has any more reads as Auto.
 
 ## 5. Plurals and text built from parts
@@ -177,7 +179,7 @@ English.
   `HeadsUpBuilder`, `LaunchBalloonsBuilder`, `UpgradeCardSlotBuilder`) tag every label they make, so a rebuild
   keeps them.
 - **Text the code writes** takes it from `ILocalizer` (injected): the game-over lines, the tooltip, the cards,
-  the heads-ups, the launch ribbons, the settings captions and stepper. Text that can be on screen while the
+  the heads-ups, the launch ribbons, the settings captions and language list. Text that can be on screen while the
   language changes is written again on the change; the heads-up layer drops its cached lines.
 - `LocalizedText` finds the localizer through `LocalizerHost`, which `AppLifetimeScope` fills when it builds:
   these labels sit in many prefabs and scenes that no scope injects, and the language is app-wide state, as
@@ -189,8 +191,9 @@ English.
 These need eyes:
 
 1. Run the EditMode tests in the Editor (`Tests/EditMode/Localization/`, the settings menu tests).
-2. The language stepper in both settings menus: its layout in the card, the arrows' size, and that the card
-   still fits small screens.
+2. The language list in both settings menus: the box's size and place over the card, how it scrolls and
+   settles (`CarouselSnap`'s speed and time), that a tap on a row picks it and a drag doesn't, each row's name in
+   its own font beside the menu's, and the language tab in the card on small screens.
 3. Every language on every screen, for fit: the shrink-to-fit labels at their smallest (Finnish, German,
    French, Russian), and any that still overflow; the launch ribbons and the card ribbons in long languages.
 4. LXGW Bright, ZCOOL KuaiLe and Jua beside Patrick Hand and Rounds Black: size, baseline, and in the pencil

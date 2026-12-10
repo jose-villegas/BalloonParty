@@ -16,10 +16,12 @@ namespace BalloonParty.Localization
     ///     fallback list, the current language's (its table's <c>@fonts</c>) first, so Japanese kanji are drawn in the
     ///     Japanese font and not in the Simplified Chinese one. When a language is first used it renders its table's
     ///     characters into the atlases at once, so its first line costs no hitch, and logs any character no font has.
+    ///     Every language's name goes into its own fonts as it installs, for the language list, which names each
+    ///     language in its own script's font (<see cref="IScriptFonts" />).
     ///     The global list is swapped for a copy, never edited, and put back on dispose, so play in the Editor never
     ///     leaves a runtime font in TMP's settings asset.
     /// </summary>
-    internal sealed class ScriptFontFallback : IDisposable
+    internal sealed class ScriptFontFallback : IScriptFonts, IDisposable
     {
         private const string LogTag = "Localization";
 
@@ -41,6 +43,20 @@ namespace BalloonParty.Localization
         {
             _settings = settings;
             _localizer = localizer;
+        }
+
+        public TMP_FontAsset FontOf(Language language)
+        {
+            foreach (var id in language.Fonts)
+            {
+                var font = FontFor(id);
+                if (font != null)
+                {
+                    return font;
+                }
+            }
+
+            return null;
         }
 
         public void Dispose()
@@ -87,6 +103,11 @@ namespace BalloonParty.Localization
 
             _originalFallbacks = TMP_Settings.fallbackFontAssets;
             _installed = true;
+            foreach (var language in _localizer.Languages)
+            {
+                AddCharacters(language, ScriptCharacters(language.Name));
+            }
+
             _localizer.Language.Subscribe(Use).AddTo(_subscriptions);
         }
 
@@ -126,10 +147,22 @@ namespace BalloonParty.Localization
             }
         }
 
-        // Each character goes into the first of the language's fonts that has it, as TMP would look it up.
         private void Fill(Language language)
         {
-            var missing = ScriptCharacters(language.Table);
+            var characters = new StringBuilder();
+            foreach (var key in language.Table.Keys)
+            {
+                language.Table.TryGet(key, out var text);
+                characters.Append(text);
+            }
+
+            AddCharacters(language, ScriptCharacters(characters.ToString()));
+        }
+
+        // Each character goes into the first of the language's fonts that has it, as TMP would look it up.
+        private void AddCharacters(Language language, string characters)
+        {
+            var missing = characters;
             foreach (var id in language.Fonts)
             {
                 var font = FontFor(id);
@@ -161,19 +194,15 @@ namespace BalloonParty.Localization
             return null;
         }
 
-        private static string ScriptCharacters(StringTable table)
+        private static string ScriptCharacters(string text)
         {
             var seen = new HashSet<char>();
             var characters = new StringBuilder();
-            foreach (var key in table.Keys)
+            foreach (var character in text)
             {
-                table.TryGet(key, out var text);
-                foreach (var character in text)
+                if (IsScriptCharacter(character) && seen.Add(character))
                 {
-                    if (IsScriptCharacter(character) && seen.Add(character))
-                    {
-                        characters.Append(character);
-                    }
+                    characters.Append(character);
                 }
             }
 

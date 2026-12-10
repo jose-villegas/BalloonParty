@@ -19,7 +19,7 @@ and goes under its own family name (`... BalloonParty`), as the SIL Open Font Li
 
 | Id (a table's `@fonts`) | Font | Draws | Languages | Licence |
 |---|---|---|---|---|
-| `lxgw-bright` | LXGW Bright (Ysabeau, LXGW WenKai, Klee) | Cyrillic, kana, Han (Japanese and Traditional forms) | ja, zh-Hant, ru, and any language name | SIL OFL 1.1 |
+| `lxgw-bright` | LXGW Bright (Ysabeau, LXGW WenKai, Klee) | Cyrillic, kana, Han (Japanese and Traditional forms) | ja, zh-Hant, ru | SIL OFL 1.1 |
 | `zcool-kuaile` | ZCOOL KuaiLe | Han in GB2312, CJK punctuation | zh-Hans (LXGW Bright behind it) | SIL OFL 1.1 |
 | `jua` | Jua (The Jua Project Authors) | Hangul: 2,367 common syllables, not all 11,172 | ko | SIL OFL 1.1 |
 

@@ -20,7 +20,7 @@ namespace BalloonParty.Tests.Game
         internal readonly Subject<float> Music = new();
         internal readonly Subject<Unit> Closed = new();
         internal readonly Subject<GraphicsQualityChoice> Quality = new();
-        internal readonly Subject<int> LanguageSteps = new();
+        internal readonly Subject<int> LanguagePicks = new();
         internal readonly Subject<Unit> Restart = new();
         internal readonly Subject<Unit> Quit = new();
 
@@ -32,6 +32,7 @@ namespace BalloonParty.Tests.Game
         internal bool LanguageShown { get; private set; }
         internal Language ShownLanguage { get; private set; }
         internal Language ShownDetectedLanguage { get; private set; }
+        internal IReadOnlyList<Language> ListedLanguages { get; private set; }
         internal int QualityShows { get; set; }
 
         IObservable<float> ISettingsMenuView.EffectsChanged => Effects;
@@ -40,7 +41,7 @@ namespace BalloonParty.Tests.Game
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => Quality;
 
-        IObservable<int> ISettingsMenuView.LanguageStepped => LanguageSteps;
+        IObservable<int> ISettingsMenuView.LanguagePicked => LanguagePicks;
 
         IObservable<Unit> ISettingsMenuView.RestartPressed => Restart;
 
@@ -62,9 +63,10 @@ namespace BalloonParty.Tests.Game
             QualityShows++;
         }
 
-        public void ShowLanguage(Language choice, Language detected)
+        public void ShowLanguages(IReadOnlyList<Language> languages, Language choice, Language detected)
         {
             LanguageShown = true;
+            ListedLanguages = languages;
             ShownLanguage = choice;
             ShownDetectedLanguage = detected;
         }

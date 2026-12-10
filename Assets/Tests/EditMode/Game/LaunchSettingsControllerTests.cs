@@ -159,49 +159,52 @@ namespace BalloonParty.Tests.Game
 
             Assert.That(_menu.ShownLanguage, Is.SameAs(_language.Find("es")));
             Assert.That(_menu.ShownDetectedLanguage, Is.SameAs(_language.Find("zh-Hans")));
+            Assert.That(_menu.ListedLanguages, Is.EqualTo(_language.Languages), "every language is listed");
         }
 
         [Test]
-        public void SteppingForward_FromAuto_ChoosesTheFirstLanguage_AndRewritesBothCaptions()
+        public void PickingARow_ChoosesItsLanguage_AndRewritesBothCaptions()
         {
             _choice.Settings.OnNext(Unit.Default);
             _menu.QualityShows = 0;
 
-            _menu.LanguageSteps.OnNext(1);
+            _menu.LanguagePicks.OnNext(3);
 
-            Assert.That(_language.Choice, Is.SameAs(_language.Find("en")));
-            Assert.That(_menu.ShownLanguage, Is.SameAs(_language.Find("en")));
+            Assert.That(_language.Choice, Is.SameAs(_language.Languages[2]), "row 0 is Auto, so row 3 is the third");
+            Assert.That(_menu.ShownLanguage, Is.SameAs(_language.Languages[2]));
             Assert.That(_menu.QualityShows, Is.EqualTo(1), "the graphics caption is written in the new language");
         }
 
         [Test]
-        public void SteppingBack_FromAuto_WrapsToTheLastLanguage()
+        public void PickingTheFirstRow_ChoosesAuto()
         {
+            _language.Choice = _language.Find("es");
             _choice.Settings.OnNext(Unit.Default);
 
-            _menu.LanguageSteps.OnNext(-1);
+            _menu.LanguagePicks.OnNext(0);
 
-            Assert.That(_language.Choice, Is.SameAs(_language.Find("zh-Hans")));
+            Assert.That(_language.Choice, Is.Null);
+            Assert.That(_menu.ShownLanguage, Is.Null, "Auto shows as no choice, with the language it gives");
+            Assert.That(_menu.ShownDetectedLanguage, Is.SameAs(_language.Find("zh-Hans")));
         }
 
         [Test]
-        public void SteppingForward_FromTheLastLanguage_ComesRoundToAuto()
+        public void PickingARowPastTheList_ChangesNothing()
         {
-            _language.Choice = _language.Find("zh-Hans");
+            _language.Choice = _language.Find("es");
             _choice.Settings.OnNext(Unit.Default);
 
-            _menu.LanguageSteps.OnNext(1);
+            _menu.LanguagePicks.OnNext(_language.Languages.Count + 1);
+            _menu.LanguagePicks.OnNext(-1);
 
-            Assert.That(_language.Choice, Is.Null);
-            Assert.That(_menu.LanguageShown, Is.True);
-            Assert.That(_menu.ShownLanguage, Is.Null, "Auto shows as no choice, with the language it gives");
+            Assert.That(_language.Choice, Is.SameAs(_language.Find("es")));
         }
 
         [Test]
         public void Closing_KeepsTheLanguageChoice()
         {
             _choice.Settings.OnNext(Unit.Default);
-            _menu.LanguageSteps.OnNext(1);
+            _menu.LanguagePicks.OnNext(1);
 
             _menu.Closed.OnNext(Unit.Default);
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BalloonParty.Game;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using BalloonParty.UI;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -18,11 +19,14 @@ namespace BalloonParty.Editor
     ///     same pieces as the game-over screen (<see cref="UiTheme" />): the theme's dim over the screen, a card
     ///     with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics
     ///     in a second well (its name over Auto, with Low, Medium and High in a row under it), the language in a
-    ///     third (Auto over English, Español and 中文, each language in its own words) and Done as the card's one
-    ///     green button. A slider is a groove in the well's edge colour filled in the theme's blue, with a small
+    ///     third (its name over the chosen language, in its own words, as a chosen tab) and Done as the card's one
+    ///     green button. Pressing the language opens a list over the menu: a cream box, as a well is, of tabs for
+    ///     Auto and every language, five rows tall, that scrolls and settles a row across its middle; the view makes
+    ///     the rows from one hidden template. A slider is a groove in the well's edge colour filled in the theme's blue, with a small
     ///     green knob made as the buttons are; a choice's button is a pale blue tab, the chosen one green and made as
     ///     the buttons are. The dim and Done close the menu. With the run's actions, a row over Done holds Restart
-    ///     level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden.
+    ///     level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden, and
+    ///     so does the language list.
     ///     Every fixed label gets its string-table key (<see cref="UiTheme.Localize" />).
     ///     <see cref="LaunchBalloonsBuilder" /> calls it for the launch screen, as the launch canvas's last child,
     ///     and <see cref="GameSettingsBuilder" /> for the game's, with the run's actions.
@@ -55,8 +59,15 @@ namespace BalloonParty.Editor
         private const float ActionLip = 2.5f;
         private const float ActionTextSize = 10f;
 
-        // The language stepper's arrows: square, as tall as a choice.
-        private const float StepperArrowWidth = ChoiceHeight;
+        // The language list: a well's width, five rows tall, its rows inset from its edge. The content is padded so
+        // its first and last rows can come to the middle.
+        private const float ListWidth = PanelWidth - 28f;
+        private const int ListRows = 5;
+        private const float ListInset = 6f;
+        private const float ListSidePad = 4f;
+        private const float ListFade = 8f;
+        private const float ListViewportHeight = ListRows * ChoiceHeight + (ListRows - 1) * ChoiceGap;
+        private const float ListEndPad = (ListViewportHeight - ChoiceHeight) * 0.5f;
 
         internal static SettingsMenuView Build(Transform canvas, Kit kit, bool withRunActions)
         {
@@ -74,6 +85,7 @@ namespace BalloonParty.Editor
             var music = Setting(well, kit, "Music", "Music", LocalizationKeys.Settings.Music, view.MusicChanged);
             var graphics = ChoiceWell(panel, kit, "Graphics", "Quality", QualityChoices(), view.ChooseQuality);
             var languageLabels = LanguageWell(panel, kit, view);
+            var languageList = LanguageList(root, kit, view);
             if (withRunActions)
             {
                 RunActions(panel, kit, view);
@@ -93,6 +105,10 @@ namespace BalloonParty.Editor
             {
                 labelsField.GetArrayElementAtIndex(i).objectReferenceValue = languageLabels[i];
             }
+
+            fields.FindProperty("_languageList").objectReferenceValue = languageList.List;
+            fields.FindProperty("_languageCarousel").objectReferenceValue = languageList.Carousel;
+            fields.FindProperty("_languageOption").objectReferenceValue = languageList.Option;
             fields.ApplyModifiedPropertiesWithoutUndo();
 
             root.gameObject.SetActive(false);
@@ -254,9 +270,8 @@ namespace BalloonParty.Editor
             return parts.Chosen;
         }
 
-        // The language's name, as the chosen tab, between a back and a forward arrow under the well's name: as many
-        // languages as the tables hold fit one row. Pressing the name steps forward too. Returns the name's labels,
-        // which the view writes.
+        // The language's name as the chosen tab under the well's name; pressing it opens the list. Returns the name's
+        // labels, which the view writes.
         private static TMP_Text[] LanguageWell(Transform panel, Kit kit, SettingsMenuView view)
         {
             var well = Well(panel, kit, "Language");
@@ -264,28 +279,87 @@ namespace BalloonParty.Editor
             var caption = Label(well, "LanguageLabel", "Language", kit.TitleFont, kit.Plain, WellTextSize, Blue);
             Localize(caption, LocalizationKeys.Settings.Language);
 
-            var row = ChoiceRow(ChoiceColumn(well, "Language"), "LanguageStepper");
-            row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
-            StepperArrow(row, kit, "Previous", "<", -1, view);
-            var current = Tab(row, kit, "Current", "Auto (English)");
-            UnityEventTools.AddIntPersistentListener(current.Button.onClick, view.StepLanguage, 1);
+            var row = ChoiceRow(ChoiceColumn(well, "Language"), "LanguagePicker");
+            var current = Tab(row, kit, "Current", "Auto: English");
+            UnityEventTools.AddPersistentListener(current.Button.onClick, view.OpenLanguages);
             WrittenByCode(current.Label);
             WrittenByCode(current.ChosenLabel);
             current.Chosen.SetActive(true);
-            StepperArrow(row, kit, "Next", ">", 1, view);
             return new[] { current.Label, current.ChosenLabel };
         }
 
-        private static void StepperArrow(Transform row, Kit kit, string name, string arrow, int step,
-            SettingsMenuView view)
+        // Over the whole menu: the theme's dim, which closes the list, under a cream box in the screen's middle whose
+        // viewport scrolls a column of tabs, one per choice, settling a row across its middle. The column holds one
+        // hidden tab, the template the view copies.
+        private static LanguageListParts LanguageList(Transform root, Kit kit, SettingsMenuView view)
         {
-            var parts = Tab(row, kit, name, arrow);
-            var element = parts.Button.GetComponent<LayoutElement>();
-            element.flexibleWidth = 0f;
-            element.preferredWidth = StepperArrowWidth;
-            UnityEventTools.AddIntPersistentListener(parts.Button.onClick, view.StepLanguage, step);
-            Verbatim(parts.Label);
-            Verbatim(parts.ChosenLabel);
+            var list = Node("LanguageList", root);
+            Stretch((RectTransform)list, 0f);
+            var dim = Node("Backdrop", list);
+            Stretch((RectTransform)dim, 0f);
+            var dimImage = dim.gameObject.AddComponent<Image>();
+            dimImage.color = Dim;
+            var dimButton = dim.gameObject.AddComponent<Button>();
+            dimButton.targetGraphic = dimImage;
+            dimButton.transition = Selectable.Transition.None;
+            UnityEventTools.AddPersistentListener(dimButton.onClick, view.CloseLanguages);
+
+            var box = (RectTransform)Node("Box", list);
+            box.anchorMin = box.anchorMax = new Vector2(0.5f, 0.5f);
+            box.pivot = new Vector2(0.5f, 0.5f);
+            box.anchoredPosition = Vector2.zero;
+            box.sizeDelta = new Vector2(ListWidth, ListViewportHeight + ListInset * 2f);
+            Layer(box, "Face", kit.Flat, Cream, WellCorner, 0f, default, 1.5f);
+            Layer(box, "Edge", kit.Flat, WellEdge, WellCorner, 0f);
+
+            var viewport = (RectTransform)Node("Viewport", box);
+            Stretch(viewport, ListInset);
+
+            // Clear, it only takes the drags between rows.
+            viewport.gameObject.AddComponent<Image>().color = Color.clear;
+            viewport.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(0, (int)ListFade);
+
+            var content = (RectTransform)Node("Content", viewport);
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = Vector2.one;
+            content.pivot = new Vector2(0.5f, 1f);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = Vector2.zero;
+            var column = content.gameObject.AddComponent<VerticalLayoutGroup>();
+            var sidePad = (int)ListSidePad;
+            var endPad = Mathf.RoundToInt(ListEndPad);
+            column.padding = new RectOffset(sidePad, sidePad, endPad, endPad);
+            column.spacing = ChoiceGap;
+            Column(column, TextAnchor.UpperCenter);
+            column.childForceExpandWidth = true;
+            content.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var tab = Tab(content, kit, "Option", "English");
+            Size(tab.Button.gameObject, -1f, ChoiceHeight);
+            WrittenByCode(tab.Label);
+            WrittenByCode(tab.ChosenLabel);
+            var option = tab.Button.gameObject.AddComponent<LanguageOptionView>();
+            var optionFields = new SerializedObject(option);
+            optionFields.FindProperty("_button").objectReferenceValue = tab.Button;
+            optionFields.FindProperty("_label").objectReferenceValue = tab.Label;
+            optionFields.FindProperty("_chosen").objectReferenceValue = tab.Chosen;
+            optionFields.FindProperty("_chosenLabel").objectReferenceValue = tab.ChosenLabel;
+            optionFields.ApplyModifiedPropertiesWithoutUndo();
+            tab.Button.gameObject.SetActive(false);
+
+            var scroll = box.gameObject.AddComponent<ScrollRect>();
+            scroll.content = content;
+            scroll.viewport = viewport;
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            var carousel = box.gameObject.AddComponent<CarouselSnap>();
+            var carouselFields = new SerializedObject(carousel);
+            carouselFields.FindProperty("_scroll").objectReferenceValue = scroll;
+            carouselFields.ApplyModifiedPropertiesWithoutUndo();
+
+            list.gameObject.SetActive(false);
+            return new LanguageListParts(list.gameObject, carousel, option);
         }
 
         // A pale tab with its text in the well's blue, and its chosen look over it, hidden: the green of the buttons
@@ -428,6 +502,21 @@ namespace BalloonParty.Editor
                 Label = label;
                 Chosen = chosen;
                 ChosenLabel = chosenLabel;
+            }
+        }
+
+        // What the language list gives the view: the list to show, its carousel and its template row.
+        private readonly struct LanguageListParts
+        {
+            internal readonly GameObject List;
+            internal readonly CarouselSnap Carousel;
+            internal readonly LanguageOptionView Option;
+
+            internal LanguageListParts(GameObject list, CarouselSnap carousel, LanguageOptionView option)
+            {
+                List = list;
+                Carousel = carousel;
+                Option = option;
             }
         }
 

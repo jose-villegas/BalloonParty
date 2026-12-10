@@ -49,7 +49,7 @@ headsup.ricochet = x{count} <i>ricochete</i>
 | Header | Means |
 |---|---|
 | `@code` | The language's code, by BCP 47 (`fr`, `pt-BR`, `zh-Hant`). The player's choice is kept by it |
-| `@name` | The language's name for itself, which the language stepper shows, so a player finds theirs in any language |
+| `@name` | The language's name for itself, which the language list shows in its own script's font, so a player finds theirs in any language |
 | `@matches` | The device locales it is picked for on Auto, space-separated (`pt pt-PT`; its code is always among them). A pattern matches a locale whose language is the pattern's and which has each of its other parts (script, region); the most specific match wins, the earlier table on a tie. `pt-BR` takes a Brazilian device and `pt` every other Portuguese one |
 | `@plural` | Its plural rule: `none`, `one` (1), `zero-one` (0 and 1), `east-slavic` (one, few, many), `polish` (one, few, many) |
 | `@fonts` | The script fonts it draws in, first first, by their ids in `LocalizationSettings` |
@@ -83,7 +83,7 @@ Every TMP label in a scene or prefab carries one `View/LocalizedText`, which say
 |---|---|---|
 | Key | Shows its key's text, written when enabled and again on every language change | "Settings", "Done", the quality names |
 | Code | Is written by a script from the tables | the game-over lines, the tooltip, the launch ribbons, the heads-ups |
-| Verbatim | Holds no words: a number, a mark | the score, the hearts' count, the stepper's arrows |
+| Verbatim | Holds no words: a number, a mark | the score, the hearts' count, the game-over `?` |
 
 A keyed label in a prefab may leave its key empty for each instance to set as an override (the popup's title,
 the level-up stat names). Out of play the authored English shows. A worded label shrinks to fit its box (TMP
@@ -114,7 +114,8 @@ Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro d
 | `DeviceLocale` | The device's locale tag: Android's `Locale.getDefault()`, elsewhere the .NET culture where its language agrees with `Application.systemLanguage`, else that system language's code |
 | `ILanguageSelection` / `LanguageSelection` | The player's choice (Model): a language, or null for Auto. Reads the kept choice when the app starts and lays it on the localizer before any text is written; `Choose` switches at once and keeps it, `Save` flushes it. A kept code no table has any more reads as Auto. The settings menu (`Game/SettingsMenu`) drives it |
 | `ILanguageStore` / `PlayerPrefsLanguageStore` | Keeps the chosen language's code between launches, in `PlayerPrefs` under `Language`; empty is Auto |
-| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Restores the list when disposed |
+| `IScriptFonts` | A language's first script font as a TMP font, for the language list, which draws each language's name in its own |
+| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Every language's name goes into its own fonts at install. Restores the list when disposed |
 | `LocalizerHost` | The app's localizer, for the labels: they sit in prefabs and scenes no scope injects |
 | `LocalizationRegistration` | `RegisterLocalization`, called from `AppLifetimeScope`: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills `LocalizerHost` |
 | `View/LocalizedText`, `View/LabelSource` | The one component on every TMP label, as above |
@@ -124,7 +125,7 @@ Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro d
 Views and controllers take `ILocalizer` by injection and write from it: the game-over lines (`GameOverScreen`),
 the tooltip (`LevelUpPopUp`, `TooltipBanner`), the cards (`Shared/UpgradeCardText`, `CardRevealView`), the
 heads-ups (`HeadsUpLayer`), the launch ribbons (`LaunchChoiceController`) and the settings captions and language
-stepper (`SettingsMenuView`). What can be on screen while the language changes is written again on the change;
+list (`SettingsMenuView`). What can be on screen while the language changes is written again on the change;
 the heads-up layer drops its cached lines.
 
 ## Fonts
@@ -142,4 +143,5 @@ the source, plural rules per language, named placeholders and number cultures, t
 choice; and the shipped tables (`ShippedStringTablesTests`): every table in the folder listed and readable, every
 source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder
 names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a
-`LocalizedText` on every TMP label in the scenes and prefabs, and every script character in its language's fonts.
+`LocalizedText` on every TMP label in the scenes and prefabs, and every script character, the language's name's too, in
+its language's fonts.

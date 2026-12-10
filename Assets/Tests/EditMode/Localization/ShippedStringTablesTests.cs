@@ -237,7 +237,7 @@ namespace BalloonParty.Tests.Localization
         }
 
         [Test]
-        public void EveryScriptCharacter_IsInItsLanguagesFonts_AndEveryLanguagesName_InSomeFont()
+        public void EveryScriptCharacter_AndEveryLanguagesName_IsInItsLanguagesFonts()
         {
             var glyphs = _settings.Fonts.Where(f => f.Font != null)
                 .ToDictionary(f => f.Id, f => FontCharacters(f.Font, AllScriptCharacters()));
@@ -248,9 +248,10 @@ namespace BalloonParty.Tests.Localization
                 var own = language.Fonts.Count == 0
                     ? anyFont
                     : new HashSet<char>(language.Fonts.Where(glyphs.ContainsKey).SelectMany(id => glyphs[id]));
-                var lacking = ScriptCharacters(language.Table).Where(c => !own.Contains(c))
-                    .Concat(language.Name.Where(ScriptFontFallback.IsScriptCharacter).Where(c => !anyFont.Contains(c)))
-                    .Distinct().ToArray();
+                // The language list draws each name in its own language's font.
+                var lacking = ScriptCharacters(language.Table)
+                    .Concat(language.Name.Where(ScriptFontFallback.IsScriptCharacter))
+                    .Where(c => !own.Contains(c)).Distinct().ToArray();
                 if (lacking.Length > 0)
                 {
                     missing.Add($"{language}: {new string(lacking)}");

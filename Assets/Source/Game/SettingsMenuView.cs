@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using BalloonParty.UI;
 using TMPro;
 using UniRx;
 using UnityEngine;
@@ -11,14 +13,17 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons
-    ///     (Auto, Low, Medium, High) and a language stepper (the language in its own name between a back and a forward
-    ///     arrow, Auto first), over a backdrop that closes it. The game's has the run's actions too, Restart level and
-    ///     Quit. Wire each slider's On Value Changed to <see cref="EffectsChanged" /> or <see cref="MusicChanged" />,
-    ///     each graphics button's On Click to <see cref="ChooseQuality" /> with its <see cref="GraphicsQualityChoice" />
-    ///     as a number, the stepper's arrows to <see cref="StepLanguage" /> with -1 or 1 (and the name itself with 1),
-    ///     Restart level's to <see cref="RestartLevel" />, Quit's to <see cref="Quit" />, and Done's and the
-    ///     backdrop's to <see cref="Close" />. <see cref="LaunchSettingsController" /> and
-    ///     <see cref="GameSettingsController" /> open it and keep the settings.
+    ///     (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a
+    ///     backdrop that closes it. Pressing the language opens a list over the menu of Auto and every language, each
+    ///     in its own words and its own script's font, the choice marked and across the middle; the list scrolls and
+    ///     settles a row across the middle, and a tap on a row picks it and closes the list, as a tap beside it does.
+    ///     The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to
+    ///     <see cref="EffectsChanged" /> or <see cref="MusicChanged" />, each graphics button's On Click to
+    ///     <see cref="ChooseQuality" /> with its <see cref="GraphicsQualityChoice" /> as a number, the language's to
+    ///     <see cref="OpenLanguages" />, the list's backdrop's to <see cref="CloseLanguages" />, Restart level's to
+    ///     <see cref="RestartLevel" />, Quit's to <see cref="Quit" />, and Done's and the backdrop's to
+    ///     <see cref="Close" />. <see cref="LaunchSettingsController" /> and <see cref="GameSettingsController" /> open
+    ///     it and keep the settings.
     /// </summary>
     public class SettingsMenuView : MonoBehaviour, ISettingsMenuView
     {
@@ -31,18 +36,31 @@ namespace BalloonParty.Game
         [Tooltip("Over the graphics buttons; says what Auto gives this device.")]
         [SerializeField] private TMP_Text _qualityCaption;
 
-        [Tooltip("The language stepper's labels: each writes the chosen language's name, or Auto and the device's.")]
+        [Tooltip("The language's labels: each writes the chosen language's name, or Auto and the device's.")]
         [SerializeField] private TMP_Text[] _languageLabels = Array.Empty<TMP_Text>();
 
+        [Tooltip("The list of languages over the menu, hidden until the language is pressed.")]
+        [SerializeField] private GameObject _languageList;
+
+        [SerializeField] private CarouselSnap _languageCarousel;
+
+        [Tooltip("The list's row, hidden, copied for each choice: Auto, then each language.")]
+        [SerializeField] private LanguageOptionView _languageOption;
+
         [Inject] private ILocalizer _localizer;
+        [Inject] private IScriptFonts _scriptFonts;
 
         private readonly Subject<float> _effectsChanged = new();
         private readonly Subject<float> _musicChanged = new();
         private readonly Subject<GraphicsQualityChoice> _qualityPressed = new();
-        private readonly Subject<int> _languageStepped = new();
+        private readonly Subject<int> _languagePicked = new();
         private readonly Subject<Unit> _restartPressed = new();
         private readonly Subject<Unit> _quitPressed = new();
         private readonly Subject<Unit> _closed = new();
+        private readonly List<LanguageOptionView> _languageOptions = new();
+        private readonly CompositeDisposable _optionPresses = new();
+
+        private int _chosenLanguage;
 
         IObservable<float> ISettingsMenuView.EffectsChanged => _effectsChanged;
 
@@ -50,7 +68,7 @@ namespace BalloonParty.Game
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => _qualityPressed;
 
-        IObservable<int> ISettingsMenuView.LanguageStepped => _languageStepped;
+        IObservable<int> ISettingsMenuView.LanguagePicked => _languagePicked;
 
         IObservable<Unit> ISettingsMenuView.RestartPressed => _restartPressed;
 
@@ -60,10 +78,11 @@ namespace BalloonParty.Game
 
         private void OnDestroy()
         {
+            _optionPresses.Dispose();
             _effectsChanged.Dispose();
             _musicChanged.Dispose();
             _qualityPressed.Dispose();
-            _languageStepped.Dispose();
+            _languagePicked.Dispose();
             _restartPressed.Dispose();
             _quitPressed.Dispose();
             _closed.Dispose();
@@ -86,22 +105,45 @@ namespace BalloonParty.Game
             }
         }
 
-        void ISettingsMenuView.ShowLanguage(Language choice, Language detected)
+        void ISettingsMenuView.ShowLanguages(IReadOnlyList<Language> languages, Language choice, Language detected)
         {
-            var text = choice != null
-                ? choice.Name
-                : _localizer.Format(LocalizationKeys.Settings.LanguageAuto, LocalizationArgs.Language, detected.Name);
+            var auto = _localizer.Format(LocalizationKeys.Settings.LanguageAuto, LocalizationArgs.Language,
+                detected.Name);
             foreach (var label in _languageLabels)
             {
                 if (label != null)
                 {
-                    label.text = text;
+                    label.text = choice != null ? choice.Name : auto;
                 }
+            }
+
+            if (_languageOption == null)
+            {
+                return;
+            }
+
+            // Auto's row is in the current language, drawn as the menu is; each language's in its own script's font.
+            _chosenLanguage = 0;
+            Option(0).Show(auto, null, choice == null);
+            for (var i = 0; i < languages.Count; i++)
+            {
+                var chosen = languages[i] == choice;
+                Option(i + 1).Show(languages[i].Name, _scriptFonts?.FontOf(languages[i]), chosen);
+                if (chosen)
+                {
+                    _chosenLanguage = i + 1;
+                }
+            }
+
+            for (var i = languages.Count + 1; i < _languageOptions.Count; i++)
+            {
+                _languageOptions[i].gameObject.SetActive(false);
             }
         }
 
         void ISettingsMenuView.Hide()
         {
+            CloseLanguages();
             gameObject.SetActive(false);
         }
 
@@ -123,10 +165,27 @@ namespace BalloonParty.Game
             }
         }
 
-        /// <summary>The language stepper: -1 back, 1 forward, round the list from Auto.</summary>
-        public void StepLanguage(int step)
+        /// <summary>Opens the language list with the choice across its middle.</summary>
+        public void OpenLanguages()
         {
-            _languageStepped.OnNext(Math.Sign(step));
+            if (_languageList == null)
+            {
+                return;
+            }
+
+            _languageList.SetActive(true);
+            if (_languageCarousel != null)
+            {
+                _languageCarousel.Centre(_chosenLanguage);
+            }
+        }
+
+        public void CloseLanguages()
+        {
+            if (_languageList != null)
+            {
+                _languageList.SetActive(false);
+            }
         }
 
         public void RestartLevel()
@@ -142,6 +201,29 @@ namespace BalloonParty.Game
         public void Close()
         {
             _closed.OnNext(Unit.Default);
+        }
+
+        // The list's rows, copied from the template as the list first needs them: as many as there are languages.
+        private LanguageOptionView Option(int row)
+        {
+            while (_languageOptions.Count <= row)
+            {
+                var index = _languageOptions.Count;
+                var option = Instantiate(_languageOption, _languageOption.transform.parent);
+                option.name = _languageOption.name + " " + index;
+                option.Pressed.Subscribe(_ => Pick(index)).AddTo(_optionPresses);
+                _languageOptions.Add(option);
+            }
+
+            var shown = _languageOptions[row];
+            shown.gameObject.SetActive(true);
+            return shown;
+        }
+
+        private void Pick(int row)
+        {
+            _languagePicked.OnNext(row);
+            CloseLanguages();
         }
 
         private static void MarkChosen(GameObject[] chosenLooks, int chosen)
