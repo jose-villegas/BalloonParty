@@ -1,5 +1,7 @@
 var NAVTREEINDEX168 =
 {
+"structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#ac013727e59d0903d2130030feb0232d7":[6,0,0,15,26,2],
+"structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#adb10de7f3409b86670ccf3ae5be89ede":[5,0,0,15,26,15],
 "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#adb10de7f3409b86670ccf3ae5be89ede":[6,0,0,15,26,15],
 "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#af1106edabd236a163dcaf656fe066e79":[5,0,0,15,26,9],
 "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#af1106edabd236a163dcaf656fe066e79":[6,0,0,15,26,9],

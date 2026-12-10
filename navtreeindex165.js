@@ -1,5 +1,7 @@
 var NAVTREEINDEX165 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a6a170af8d0fd93f3aa0ad3d5e0708a09":[6,0,0,14,0,22,13],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a7fa1936237ec91bf441cc4e66b9cded2":[5,0,0,14,0,22,11],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a7fa1936237ec91bf441cc4e66b9cded2":[6,0,0,14,0,22,11],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a816f3698962c36d87120432792c65954":[5,0,0,14,0,22,2],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a816f3698962c36d87120432792c65954":[6,0,0,14,0,22,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX165 =
 "structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac1f3bc689e6b1162bd1e0e540e803a13":[6,0,0,14,1,0,3],
 "structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac4c1cdcbeaff538fe1f28611da415b92":[5,0,0,14,1,0,0],
 "structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac4c1cdcbeaff538fe1f28611da415b92":[6,0,0,14,1,0,0],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#adcc134f7d8299b549f22cdd93ebee44d":[5,0,0,14,1,0,4],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#adcc134f7d8299b549f22cdd93ebee44d":[6,0,0,14,1,0,4],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttribution.html":[5,0,0,14,1,16]
+"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#adcc134f7d8299b549f22cdd93ebee44d":[5,0,0,14,1,0,4]
 };

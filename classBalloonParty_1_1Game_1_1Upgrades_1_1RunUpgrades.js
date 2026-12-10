@@ -7,6 +7,7 @@ var classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades =
     [ "BuildDeck", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a787844def88bef1d71686769fa62ac80", null ],
     [ "CardsAtTheirLimit", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a667b8232e76a5a537423b9a0bad85c5a", null ],
     [ "CardTitled", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a44eaca3802c494ff27867d8dfd241ebb", null ],
+    [ "CheatFreeCard", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a727bc98b37ef87c137846541bb452b82", null ],
     [ "CloseHand", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a919051b87f3e35bd6398c8931cc9419d", null ],
     [ "CommitStaged", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ab44fddd81fc8ab7bd9b53f04d85d8984", null ],
     [ "CountWonThisLevel", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a3a5732c3fc864cb82ff2f67ca651262a", null ],
