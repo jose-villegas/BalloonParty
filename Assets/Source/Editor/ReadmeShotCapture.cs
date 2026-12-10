@@ -759,10 +759,11 @@ namespace BalloonParty.Editor
                 await Build(board);
                 await WaitUntil(() => Thrower()?.IsReadyToFire() == true, ShotSeconds);
                 Seen.Clear();
-                var angle = Aim(board.Then, board.Lance, board.Spare);
+                var answer = SceneStage.BestCombo(board.Then, board.Lance, board.Spare);
+                var angle = AngleOf(answer);
                 if (float.IsNaN(angle))
                 {
-                    Missed(highlight, attempt, $"no angle sets off {board.Then}");
+                    Missed(highlight, attempt, $"{answer}; on the board: {SceneStage.List().Replace('\n', ';')}");
                     continue;
                 }
 
