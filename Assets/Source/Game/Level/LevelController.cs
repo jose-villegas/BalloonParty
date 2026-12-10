@@ -197,7 +197,7 @@ namespace BalloonParty.Game.Level
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
             // Dev cheat (BlockLevelUpCheat): report "not levelling up" so the projected level-up cinematic
             // (which gates on this) never starts — the earliest blocking state, before the ceremony.
-            if (BalloonParty.Cheats.CheatState.BlockLevelUp)
+            if (BalloonParty.Cheats.CheatState.BlockLevelUp || BalloonParty.Cheats.CheatState.HoldLevelUp)
             {
                 return false;
             }
@@ -457,6 +457,13 @@ namespace BalloonParty.Game.Level
             {
                 return;
             }
+
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            if (BalloonParty.Cheats.CheatState.HoldLevelUp)
+            {
+                return;
+            }
+#endif
 
             var required = _thresholds.PointsRequiredForLevel(_level.Value);
             foreach (var color in _levelParams.Current.AllowedColors)

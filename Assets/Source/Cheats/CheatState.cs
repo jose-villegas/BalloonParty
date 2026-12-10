@@ -102,6 +102,12 @@ namespace BalloonParty.Cheats
         /// card it is about; read by <c>RunUpgrades</c>.</summary>
         public static UpgradeKind? FreeCard;
 
+        /// <summary>While true, a level whose bars fill doesn't level up: score and bars count as in play, but
+        /// neither the level-up's flight hold nor its ceremony begins (<c>LevelController</c>). Unlike
+        /// <see cref="BlockLevelUp" /> nothing else is held. Set by the README film (<c>Editor/ReadmeShotCapture</c>)
+        /// so a shot that wins the level plays out on the board.</summary>
+        public static bool HoldLevelUp;
+
         /// <summary>Speed multiplier for the Realtime time-of-day clock (see <c>TimeOfDayClock</c>):
         /// 1 = the authored <c>SecondsPerCycle</c>, 0 = frozen, higher = faster. Set by
         /// <see cref="TimeOfDayCheat" />; read (under this guard) by the clock each tick.</summary>
@@ -139,6 +145,7 @@ namespace BalloonParty.Cheats
         {
             BlockLevelUp = false;
             FreeCard = null;
+            HoldLevelUp = false;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;
             AnyCheatUsed = false;

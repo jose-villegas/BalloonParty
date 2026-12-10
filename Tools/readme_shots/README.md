@@ -99,8 +99,8 @@ fires on the first turn that lines all five up with a shot (`unbreakables5`: the
 unbreakables a flight shatters), the wait before that turn cut out. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The disco's, the golden's and the closing clip play out:
 they stay on until the ball has landed (at most 2.5 s) and at least 2 s, so the disco's rainbow board, the free
-card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.BlockLevelUp`, which holds the
-score too) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
+card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.HoldLevelUp`; the
+score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a

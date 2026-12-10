@@ -727,6 +727,7 @@ namespace BalloonParty.Editor
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
+                CheatState.HoldLevelUp = false;
                 CheatState.FreeCard = null;
 
                 // Every frame a physics step from the deal on, as in the clip, so a board plays out the same in
@@ -1090,9 +1091,8 @@ namespace BalloonParty.Editor
 
             Seen.Clear();
 
-            // A blast that wins the level would hand the screen to the level-up before it has played out. The lock
-            // holds the score too, so it comes on only with the shot.
-            CheatState.BlockLevelUp = highlight.PlayOut;
+            // A shot that wins the level would hand the screen to the level-up before it has played out.
+            CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
             if (highlight.Then.Length > 0)
@@ -1633,6 +1633,7 @@ namespace BalloonParty.Editor
             CheatState.PinnedRunSeed = 0;
             CheatState.ForcedRunSeed = 0;
             CheatState.BlockLevelUp = false;
+            CheatState.HoldLevelUp = false;
             CheatState.FreeCard = null;
             CheatState.TimeOfDaySpeedScale = 1f;
             CheatState.StartLevel = 1;
@@ -1722,7 +1723,7 @@ namespace BalloonParty.Editor
             internal readonly bool Granted;
 
             // It stays on until its ball has landed and a blast has played out, with level-ups held from its shot
-            // on.
+            // on (the score still counts).
             internal readonly bool PlayOut;
 
             // How many unbreakables it puts down for its formation, and whether its shot waits for the formation's
