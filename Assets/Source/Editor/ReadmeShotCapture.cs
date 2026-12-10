@@ -171,6 +171,9 @@ namespace BalloonParty.Editor
         private const int AlignFrames = 510;
         private const int LineLeadFrames = 25;
 
+        // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
+        private const int GoldenPlaces = 16;
+
         // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
         // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
         private const int FuseKeptSeconds = 1;
@@ -245,7 +248,7 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
-                playOut: true, freeCard: UpgradeKind.ItemOdds),
+                playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
                 cover: ItemType.Bomb, granted: true, playOut: true)
         };
@@ -941,9 +944,20 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            if (highlight.Seek && !PlaceGoldenWhereItGoes(highlight, places))
+            {
+                _why = $"no place round the middle where a shot that sets off {highlight.Shot} reaches a golden balloon";
+                return false;
+            }
+
             var next = 0;
             foreach (var gift in highlight.Gifts)
             {
+                if (highlight.Seek && gift == BalloonType.Golden)
+                {
+                    continue;
+                }
+
                 var slot = places[next++].Slot;
                 Expect(SceneStage.Place(gift.ToString(), slot.x, slot.y, nameof(ItemType.None), true));
             }
@@ -965,6 +979,29 @@ namespace BalloonParty.Editor
             }
 
             await Seconds(GiftSettleSeconds);
+            return true;
+        }
+
+        // The golden balloon in the first of the places round the middle where the solver finds the clip's shot
+        // reaches it (SceneStage.GoldenSpot), that place then taken out of places. False when none.
+        private static bool PlaceGoldenWhereItGoes(
+            Highlight highlight, List<(IWriteableSlotActor Actor, Vector3 Position, Vector2Int Slot)> places)
+        {
+            var candidates = new List<Vector2Int>();
+            for (var i = 0; i < places.Count && i < GoldenPlaces; i++)
+            {
+                candidates.Add(places[i].Slot);
+            }
+
+            var spot = SceneStage.GoldenSpot(highlight.Shot, candidates);
+            if (spot == null)
+            {
+                return false;
+            }
+
+            var slot = spot.Value;
+            places.RemoveAll(place => place.Slot == slot);
+            Expect(SceneStage.Place(nameof(BalloonType.Golden), slot.x, slot.y, nameof(ItemType.None), true));
             return true;
         }
 
@@ -1894,8 +1931,10 @@ namespace BalloonParty.Editor
             // spinner turns back onto it.
             internal readonly bool Aligned;
 
-            // The card its golden balloon deals; null for the deal's own.
+            // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
+            // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
+            internal readonly bool Seek;
             internal readonly BalloonType[] Gifts;
             internal readonly ItemType[] Items;
             internal readonly bool Ripe;
@@ -1944,7 +1983,7 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
-                string setup = "")
+                bool seek = false, string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1957,6 +1996,7 @@ namespace BalloonParty.Editor
                 PlayOut = playOut;
                 Aligned = aligned;
                 FreeCard = freeCard;
+                Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;

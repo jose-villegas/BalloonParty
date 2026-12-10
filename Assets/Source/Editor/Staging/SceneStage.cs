@@ -69,6 +69,9 @@ namespace BalloonParty.Editor.Staging
         // Two slot centres this close (squared, in world units) are one slot.
         private const float SameSlotSqr = 0.0001f;
 
+        // How finely a sweep for a combination samples the aim angles where the aim is continuous.
+        private const int SweepResolution = 1024;
+
         private static readonly string[] ChainRewards = { "nuke", "golden", "disco", "heart" };
         private static readonly Regex RelativeInclude = new("#include\\s+\"((?:\\.\\./|\\./)[^\"]+)\"");
 
@@ -1102,37 +1105,62 @@ namespace BalloonParty.Editor.Staging
 
             var config = container.Resolve<IProjectileFlightConfig>();
             var context = GatherShot(container, thrower, out var board, out var emptyBoard);
-            var workingSet = new ShotBalloonState[board.Count];
-            const int continuousSamples = 1024;
-            var samples = AimAngleGrid.ResolveSweepSampleCount(
-                config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees, continuousSamples);
-            var scores = new int[samples];
-            var setOff = new HashSet<string>();
-            var doing = 0;
-            for (var i = 0; i < samples; i++)
-            {
-                var angle = AimAngleGrid.ResolveSweepAngle(
-                    i, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
-                    continuousSamples);
-                var flight = Fly(context, board, emptyBoard, workingSet, angle);
-                setOff.Clear();
-                SetOff(flight, board, workingSet, setOff);
-                var does = setOff.IsSupersetOf(wanted) && !setOff.Overlaps(spared);
-                scores[i] = does ? flight.RawScore : -1;
-                doing += does ? 1 : 0;
-            }
-
+            var scores = new int[SweepSamples(config)];
+            var doing = Sweep(context, config, board, emptyBoard, wanted, spared, scores);
             var best = Best(scores, Mathf.Max(0, margin));
             if (best < 0)
             {
-                return $"error: no angle of {samples} sets off {kinds} sparing {spare} with {margin} neighbours ({doing} do at all)";
+                return $"error: no angle of {scores.Length} sets off {kinds} sparing {spare} with {margin} neighbours ({doing} do at all)";
             }
 
-            var bestAngle = AimAngleGrid.ResolveSweepAngle(
-                best, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
-                continuousSamples);
+            var bestAngle = SweepAngle(config, best);
             return FormattableString.Invariant(
-                $"angle {bestAngle:0.###} (scoring {scores[best]}; {doing} of {samples} angles set off {kinds})");
+                $"angle {bestAngle:0.###} (scoring {scores[best]}; {doing} of {scores.Length} angles set off {kinds})");
+        }
+
+        /// <summary>
+        ///     Where a golden balloon would go for a shot that sets off <paramref name="kinds" /> and pops it too: the
+        ///     first of <paramref name="candidates" /> (slots of balloons on the board) where, with that balloon in
+        ///     the solver's picture swapped for a golden one, an angle does, as <see cref="BestCombo" /> sweeps them.
+        ///     So a shot whose path the solver can't be asked to lead to a slot, such as the lance the mushrooms arm,
+        ///     can be given a golden balloon where it goes. Null when none.
+        /// </summary>
+        internal static Vector2Int? GoldenSpot(string kinds, IReadOnlyList<Vector2Int> candidates)
+        {
+            var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
+            var thrower = Object.FindAnyObjectByType<ThrowerView>();
+            if (scope == null || thrower == null)
+            {
+                return null;
+            }
+
+            var wanted = Names(kinds);
+            wanted.Add("golden");
+            var grid = Resolve<SlotGrid>();
+            var config = scope.Container.Resolve<IProjectileFlightConfig>();
+            var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
+            var scores = new int[SweepSamples(config)];
+            var spared = new HashSet<string>();
+            foreach (var slot in candidates)
+            {
+                var centre = (Vector2)grid.IndexToWorldPosition(slot);
+                var swapped = new List<ShotBalloonSnapshot>(board);
+                var at = swapped.FindIndex(balloon => (balloon.SlotCenter - centre).sqrMagnitude < SameSlotSqr);
+                if (at < 0)
+                {
+                    continue;
+                }
+
+                var balloon = swapped[at];
+                swapped[at] = ShotBalloonSnapshot.ForGoldenTarget(balloon.Position, balloon.Radius, balloon.Balance);
+                Sweep(context, config, swapped, emptyBoard, wanted, spared, scores);
+                if (Best(scores, 1) >= 0)
+                {
+                    return slot;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>
@@ -1460,6 +1488,41 @@ namespace BalloonParty.Editor.Staging
             }
 
             return best;
+        }
+
+        private static int SweepSamples(IProjectileFlightConfig config)
+        {
+            return AimAngleGrid.ResolveSweepSampleCount(
+                config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees, SweepResolution);
+        }
+
+        private static float SweepAngle(IProjectileFlightConfig config, int sample)
+        {
+            return AimAngleGrid.ResolveSweepAngle(
+                sample, config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees,
+                SweepResolution);
+        }
+
+        // Every aim angle's flight on board: its score where it sets off all of wanted and none of spared, else -1,
+        // into scores. How many angles do.
+        private static int Sweep(
+            ShotSolveContext context, IProjectileFlightConfig config, IReadOnlyList<ShotBalloonSnapshot> board,
+            bool emptyBoard, IReadOnlyCollection<string> wanted, IReadOnlyCollection<string> spared, int[] scores)
+        {
+            var workingSet = new ShotBalloonState[board.Count];
+            var setOff = new HashSet<string>();
+            var doing = 0;
+            for (var i = 0; i < scores.Length; i++)
+            {
+                var flight = Fly(context, board, emptyBoard, workingSet, SweepAngle(config, i));
+                setOff.Clear();
+                SetOff(flight, board, workingSet, setOff);
+                var does = setOff.IsSupersetOf(wanted) && !setOff.Overlaps(spared);
+                scores[i] = does ? flight.RawScore : -1;
+                doing += does ? 1 : 0;
+            }
+
+            return doing;
         }
 
         private static HashSet<string> Names(string list)

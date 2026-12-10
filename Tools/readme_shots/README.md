@@ -99,7 +99,9 @@ whose line, carried on, passes nearest the cannon, so a lance fired along it tak
 the spinner forms where they stand. It comes back onto that line every third beat: the clip cuts in half a second
 before one, the aim line already along the line as the spinner swings onto it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The golden balloon's free card is Lucky Find
-(`CheatState.FreeCard`), more items on the board. The disco's, the golden's and the closing clip play out:
+(`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
+slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
+solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). The disco's, the golden's and the closing clip play out:
 they stay on until the ball has landed (at most 1.5 s) and at least 1.2 s, so the disco's rainbow board, the free
 card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.HoldLevelUp`; the
 score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
