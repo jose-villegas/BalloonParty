@@ -26,7 +26,7 @@ main checkout). The tool drives `Tools/stage` (`SceneStage` and `FrameBreakdown`
 
 | File | What it is |
 |---|---|
-| `glory.json` | The scene: what the document's frame is. The meadow at dusk, among the mushrooms the level deals: silver green balloons (3 points each) a lance runs through on its way to the nuke, with bushes in clusters at both sides |
+| `glory.json` | The scene: what the document's frame is. The meadow at dusk on level 4, the run's first meadow, which `ShippedEarlyLevelsTests` pin, so a change to the later levels' schedule leaves the board where it is; among the mushrooms that level deals, silver green balloons (3 points each) a lance runs through on its way to the nuke, with bushes in clusters at both sides |
 | `sky.json`, `water.json`, `paper.json` | The same board in the other scenarios, each at its own time of day: in the sky at day, clouds stand in for the mushrooms and a snake of toughs and toughers, their springs between them, for the bushes; in the water at night, full bubble clusters; on the bonus level at dawn, more reward balloons and items |
 | `frame_doc.py` | Builds the scene, fires the shot, captures the frames, and calls the composer |
 | `compose.py` | Lays the captured pictures out as the stills and animations the document shows |

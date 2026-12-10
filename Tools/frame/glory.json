@@ -1,6 +1,6 @@
 {
   "name": "glory",
-  "scene": {"scenario": "meadow", "level": 7, "seed": 7, "time": 225},
+  "scene": {"scenario": "meadow", "level": 4, "seed": 7, "time": 225},
   "legend": {
     "r": {"type": "Simple", "color": "Red"},
     "G": {"type": "SimpleSilver", "color": "Green"},
