@@ -676,6 +676,9 @@ namespace BalloonParty.Editor
             for (var attempt = 0; attempt < HighlightAttempts; attempt++)
             {
                 CheatState.FormationShapes = highlight.Formation;
+
+                // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
+                CheatState.BlockLevelUp = false;
                 Expect(SceneStage.Deal(highlight.Scenario, highlight.FromLevel, PlaySeed + attempt));
                 SetAngle(highlight.Angle);
                 await Seconds(BoardSettleSeconds);
