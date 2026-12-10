@@ -16,6 +16,7 @@ using BalloonParty.Editor.Staging;
 using BalloonParty.Game;
 using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
+using BalloonParty.Item.Snipe;
 using BalloonParty.Projectile;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
@@ -212,9 +213,11 @@ namespace BalloonParty.Editor
 
         // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
-        // them every item, every gift, the mushrooms' lance and a ripe bubble cluster; every map at more than one
-        // time of day, and a formation of each kind. The mushrooms' chain goes alone: the solver's picture of a
-        // long flight round the walls drifts too far from the real one to aim a chain on into a gift.
+        // them every item but the snipe, every gift, the mushrooms' lance and a ripe bubble cluster; every map at
+        // more than one time of day, and a formation of each kind. The film closes on a bomb under a formation's
+        // cover and the Snipe lance the Sharpshooter card grants for it. The mushrooms' chain goes alone: the
+        // solver's picture of a long flight round the walls drifts too far from the real one to aim a chain on into
+        // a gift.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -228,8 +231,8 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain", "meadow", 4, NightAngle, "chain"),
-            new("snipe-bomb", "water", 8, NightAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
-                formation: FormationShapes.ItemCover, cover: ItemType.Bomb)
+            new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
+                cover: ItemType.Bomb, granted: true)
         };
 
         // What the clip being filmed has set off, named as the highlights name it.
@@ -977,7 +980,9 @@ namespace BalloonParty.Editor
 
         // The clip: it cuts in on the flight of a lead-in shot that spares the combination, then the combination's
         // aim line and its shot (and, after a shield or a snipe, the armed ball's, the first shot sparing what the
-        // second is for), and ends a moment after. True when the game set off everything the combination is for;
+        // second is for), and ends a moment after. A granted lance is the Sharpshooter's, given to the ball loaded
+        // after the lead-in shot (ISnipeGuarantee, the path the card's own gifts take), so its whole reload is
+        // filmed, the lance's whirlwind with it. True when the game set off everything the combination is for;
         // else why not is in _why.
         private static async Awaitable<bool> FilmCombination(Highlight highlight)
         {
@@ -985,14 +990,40 @@ namespace BalloonParty.Editor
             Time.captureDeltaTime = Time.fixedDeltaTime;
             await WaitUntil(() => Thrower()?.IsReadyToFire() == true, ShotSeconds);
             var leadIn = Aim("", false, highlight.Spare);
-            if (!float.IsNaN(leadIn) && Thrower()?.IsReadyToFire() == true)
+            var ledIn = !float.IsNaN(leadIn) && Thrower()?.IsReadyToFire() == true;
+            if (highlight.Granted && !ledIn)
             {
+                _why = "no lead-in shot to load the granted lance after";
+                return false;
+            }
+
+            if (ledIn)
+            {
+                if (highlight.Granted)
+                {
+                    Resolve<ISnipeGuarantee>().GuaranteeNext();
+                }
+
                 Expect(SceneStage.Fire(leadIn));
                 await PassFrames(LeadInFrames);
             }
 
             BeginClip();
-            await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, LeadInShownFrames);
+            if (highlight.Granted)
+            {
+                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+                if (Resolve<IProjectileRegistry>().Loaded?.IsPiercing.Value != true)
+                {
+                    EndClip();
+                    _why = "the ball loaded after the lead-in shot wasn't granted a lance";
+                    return false;
+                }
+            }
+            else
+            {
+                await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, LeadInShownFrames);
+            }
+
             var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
             if (float.IsNaN(angle))
             {
@@ -1605,8 +1636,9 @@ namespace BalloonParty.Editor
             internal readonly string Shot;
             internal readonly string Then;
 
-            // The ball loaded as a lance.
+            // The ball loaded as a lance, and whether the Sharpshooter grants it rather than the clip arming it.
             internal readonly bool Lance;
+            internal readonly bool Granted;
             internal readonly BalloonType[] Gifts;
             internal readonly ItemType[] Items;
             internal readonly bool Ripe;
@@ -1654,7 +1686,7 @@ namespace BalloonParty.Editor
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
-                string setup = "")
+                bool granted = false, string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1663,6 +1695,7 @@ namespace BalloonParty.Editor
                 Shot = shot;
                 Then = then;
                 Lance = lance;
+                Granted = granted;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;

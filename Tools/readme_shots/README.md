@@ -74,7 +74,7 @@ they can score.
 | A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' chain, for the most its lance can score | Meadow | Night | |
-| A snipe, then its lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
+| The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
 
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
@@ -90,8 +90,10 @@ A combination's clip cuts in half a second into the flight of a lead-in shot, th
 combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
 again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
 was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast, cut from there to the last second
-of its count, a few frames before that second's beep. A shield's or a snipe's goes on to the armed ball's shot,
-the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. What a clip cuts
+of its count, a few frames before that second's beep. A shield's goes on to the armed ball's shot,
+the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The closing
+clip's lance is the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as
+the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
