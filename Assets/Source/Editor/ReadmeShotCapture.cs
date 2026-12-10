@@ -60,9 +60,10 @@ namespace BalloonParty.Editor
     ///         highlight's map at its time of day, a few of the bot's own shots on it, then dressed with what the
     ///         combination needs (gifts, items, a ripe bubble cluster, a formation of unbreakables) round the middle,
     ///         and the shot that sets it all off for the most score (<c>SceneStage.BestCombo</c>); its clip cuts in
-    ///         on the flight of a lead-in shot that spares the combination. Every clip cuts out on the flight after
-    ///         its shot, every frame a picture and the sound each frame made taken from the game's own mix
-    ///         (<c>AudioRenderer</c>) rather than played. A lit nuke's fuse is cut to its last second. A
+    ///         on the flight of a lead-in shot that spares the combination. Every clip ends a moment after its shot
+    ///         has set off what it was aimed for, every frame a picture and the sound each frame made taken from the
+    ///         game's own mix (<c>AudioRenderer</c>) rather than played. Waits are cut short: a long lead-in flight,
+    ///         the wait for the next ball, and a lit nuke's fuse to its last second. A
     ///         combination the game doesn't set off on the real board is thrown away and the board dealt again.
     ///     </para>
     /// </summary>
@@ -136,12 +137,14 @@ namespace BalloonParty.Editor
         private const float DuskAngle = 225f;
 
         // A highlight's clip, in frames of one physics step (0.02 s): how far into the lead-in shot's flight it
-        // cuts in, the aim line held before each of its shots, how long it stays on a shot after what it was aimed
-        // for is set off, how far into the next shot's flight it cuts out, and the longest a shot may take to land.
+        // cuts in and the most of that flight it shows, the aim line held before each of its shots, how long it
+        // stays on a shot after what it was aimed for is set off, the most it shows of the wait for the next ball
+        // between two shots, and the longest a shot may take to land. The rest of a wait is cut out.
         private const int LeadInFrames = 25;
-        private const int AimFrames = 30;
-        private const int TailFrames = 50;
-        private const int LeadOutFrames = 25;
+        private const int LeadInShownFrames = 40;
+        private const int AimFrames = 20;
+        private const int TailFrames = 30;
+        private const int ReloadShownFrames = 15;
         private const int FlightFrames = 400;
 
         // The bot's own shots on a dealt board before it is dressed, and the longest one may take, in real seconds.
@@ -151,7 +154,7 @@ namespace BalloonParty.Editor
         // The longest a nuke's fuse may take to set it off after the lance that lights it has landed, and its
         // blast after.
         private const int NukeFrames = 400;
-        private const int BlastFrames = 90;
+        private const int BlastFrames = 60;
 
         // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
         // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
@@ -209,10 +212,9 @@ namespace BalloonParty.Editor
 
         // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
-        // them every item but the snipe (the opening's lance is the snipe's), every gift, the mushrooms' lance and
-        // a ripe bubble cluster; every map at more than one time of day, and a formation of each kind. The
-        // mushrooms' chain goes alone: the solver's picture of a long flight round the walls drifts too far from
-        // the real one to aim a chain on into a gift.
+        // them every item, every gift, the mushrooms' lance and a ripe bubble cluster; every map at more than one
+        // time of day, and a formation of each kind. The mushrooms' chain goes alone: the solver's picture of a
+        // long flight round the walls drifts too far from the real one to aim a chain on into a gift.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -221,6 +223,8 @@ namespace BalloonParty.Editor
                 items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
             new("shield-heart", "sky", 9, NightAngle, "shield", "heart", gifts: new[] { BalloonType.Heart },
                 items: new[] { ItemType.Shield }, formation: FormationShapes.Horizontal),
+            new("snipe-bomb", "water", 8, DuskAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
+                formation: FormationShapes.ItemCover, cover: ItemType.Bomb),
             new("lance-golden-disco", "paper", 7, NightAngle, "golden,disco", lance: true,
                 gifts: new[] { BalloonType.Golden, BalloonType.Disco }, formation: FormationShapes.ItemCover),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
@@ -784,7 +788,6 @@ namespace BalloonParty.Editor
 
                 BeginClip();
                 await FilmShotAt(angle, () => Aim(board.Then, board.Lance, board.Spare), board.Then);
-                await FilmLeadOut();
                 EndClip();
                 if (Seen.IsSupersetOf(highlight.Shown))
                 {
@@ -861,17 +864,29 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Puts on the board what the combination needs: its formation's unbreakables first, then its gifts, its
-        // items and its ripe cluster on the plain balloons round the one nearest the middle, so a shot can set
-        // them off together. False when the board has no room for them or the formation doesn't form.
+        // Puts on the board what the combination needs: the item its formation covers on the plain balloon
+        // nearest the middle, then the formation's unbreakables, then its gifts, its items and its ripe cluster on
+        // the plain balloons round the one nearest the middle, so a shot can set them off together. False when the
+        // board has no room for them, the formation doesn't form or it covers something else.
         private static async Awaitable<bool> Dress(Highlight highlight)
         {
+            if (highlight.Cover != ItemType.None)
+            {
+                ((IHasWriteableItemSlot)PlainBalloonsByMiddle()[0].Actor).Item.Value = highlight.Cover;
+            }
+
             if (highlight.Formation != FormationShapes.None)
             {
                 PlaceUnbreakables();
                 if (!await WaitUntil(InFormation, FormationSeconds))
                 {
                     _why = "no formation formed";
+                    return false;
+                }
+
+                if (highlight.Cover != ItemType.None && !Covers(highlight.Cover))
+                {
+                    _why = $"the formation covers something other than the {Lower(highlight.Cover)}";
                     return false;
                 }
             }
@@ -935,6 +950,19 @@ namespace BalloonParty.Editor
             }
         }
 
+        private static bool Covers(ItemType item)
+        {
+            foreach (var host in Resolve<ICoveredHosts>().CoveredHosts)
+            {
+                if (host.Actor is IHasItemSlot holder && holder.Item.Value == item)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private static bool InFormation()
         {
             return Find(actor => actor is IFormationMember { InFormation: { Value: true } }) != null;
@@ -948,8 +976,9 @@ namespace BalloonParty.Editor
         }
 
         // The clip: it cuts in on the flight of a lead-in shot that spares the combination, then the combination's
-        // aim line and its shot (and, after a shield, the armed ball's), and cuts out on the flight
-        // after it. True when the game set off everything the combination is for; else why not is in _why.
+        // aim line and its shot (and, after a shield or a snipe, the armed ball's, the first shot sparing what the
+        // second is for), and ends a moment after. True when the game set off everything the combination is for;
+        // else why not is in _why.
         private static async Awaitable<bool> FilmCombination(Highlight highlight)
         {
             Seen.Clear();
@@ -963,8 +992,8 @@ namespace BalloonParty.Editor
             }
 
             BeginClip();
-            await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
-            var angle = Aim(highlight.Shot, highlight.Lance);
+            await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, LeadInShownFrames);
+            var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
             if (float.IsNaN(angle))
             {
                 EndClip();
@@ -973,15 +1002,14 @@ namespace BalloonParty.Editor
             }
 
             Seen.Clear();
-            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance), highlight.Shot);
+            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
-                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+                await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
                 var then = Aim(highlight.Then);
                 await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
             }
 
-            await FilmLeadOut();
             EndClip();
             _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
             return Seen.IsSupersetOf(highlight.Shown);
@@ -1021,27 +1049,11 @@ namespace BalloonParty.Editor
             }
         }
 
-        // The cut out: on a ball still in flight, or else on the next shot's, a moment after it leaves. A board
-        // with no ball left to load (the level won or lost) cuts where it stands.
-        private static async Awaitable FilmLeadOut()
+        // A wait shown for a moment, the rest of it cut out.
+        private static async Awaitable FilmBriefly(Func<bool> done, int shown)
         {
-            if (Resolve<IProjectileRegistry>().InFlightCount > 0)
-            {
-                return;
-            }
-
-            await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
-            if (Thrower()?.IsReadyToFire() != true)
-            {
-                return;
-            }
-
-            var next = Aim("");
-            if (!float.IsNaN(next))
-            {
-                Expect(SceneStage.Fire(next));
-                await FilmFrames(LeadOutFrames);
-            }
+            await FilmUntil(done, shown);
+            await SkipUntil(done, FlightFrames);
         }
 
         // A popped balloon shows its item, or itself when it is a gift.
@@ -1600,6 +1612,9 @@ namespace BalloonParty.Editor
             internal readonly bool Ripe;
             internal readonly FormationShapes Formation;
 
+            // The item the formation gathers round (FormationShapes.ItemCover); None for none.
+            internal readonly ItemType Cover;
+
             // A frame setup (relative to the repository) whose written board the clip plays; empty for a dealt one.
             internal readonly string Setup;
 
@@ -1622,6 +1637,11 @@ namespace BalloonParty.Editor
                         spare.Add(Lower(item));
                     }
 
+                    if (Cover != ItemType.None)
+                    {
+                        spare.Add(Lower(Cover));
+                    }
+
                     if (Ripe)
                     {
                         spare.Add("bubbles");
@@ -1633,7 +1653,8 @@ namespace BalloonParty.Editor
 
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
-                bool ripe = false, FormationShapes formation = FormationShapes.None, string setup = "")
+                bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
+                string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1646,6 +1667,7 @@ namespace BalloonParty.Editor
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;
                 Formation = formation;
+                Cover = cover;
                 Setup = setup;
             }
 

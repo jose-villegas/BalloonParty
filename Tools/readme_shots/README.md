@@ -71,25 +71,29 @@ they can score.
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
 | A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
+| A snipe, then its lance through the unbreakables round a bomb | Water | Dusk | Unbreakables covering the bomb |
 | A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' chain, for the most its lance can score | Meadow | Night | |
 
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
-then dresses it: the formation's unbreakables first (their shape pinned through `CheatState.FormationShapes`),
-then the gifts, the items and the ripe cluster on the plain balloons round the one nearest the middle. It asks
+then dresses it: the item a cover formation is to gather round first, on the plain balloon nearest the middle,
+then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`; a deal whose cover
+goes round something else is dealt again), then the gifts, the items and the ripe cluster on the plain balloons
+round the one nearest the middle. It asks
 the solver for the angle whose flight sets off the whole combination and scores the most
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
 
-A combination's clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the combination
-standing. It then holds the combination's aim line for 0.6 s, aims again for the board as it has moved since,
-fires, and stays on the flight until the game
-has set off what the shot was aimed for and a second more (a nuke's clip runs on through its blast, cut from
-there to the last second of its count, a few frames before that second's beep;
-a shield's on to the armed ball's shot). It cuts out on a ball still in flight, or else half a
-second into the bot's next shot. Every frame from the board's deal on lasts a physics step (50 a second), so
+A combination's clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the
+combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
+again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
+was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast, cut from there to the last second
+of its count, a few frames before that second's beep. A shield's or a snipe's goes on to the armed ball's shot,
+the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. What a clip cuts
+out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
+lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
 blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and
 one that does is thrown away and the board dealt again on the next seed, up to eight times. The clips follow
