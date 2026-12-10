@@ -195,9 +195,12 @@ namespace BalloonParty.Editor
         // The film, in order: combinations, each a shot that sets off several things at once or one that arms the
         // ball for the next, aimed for the most it can score. Between them every item, every gift, the mushrooms'
         // lance and a ripe bubble cluster; every map at more than one time of day, and a formation of each kind.
+        // The mushrooms' chain goes alone: the solver's picture of a long flight round the walls drifts too far
+        // from the real one to aim a chain on into a gift.
         private static readonly Highlight[] Highlights =
         {
-            new("chain-nuke", "meadow", 4, DuskAngle, "chain,nuke", gifts: new[] { BalloonType.Nuke }),
+            new("snipe-nuke", "meadow", 4, DuskAngle, "snipe,nuke", gifts: new[] { BalloonType.Nuke },
+                items: new[] { ItemType.Snipe }),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("snipe-golden", "water", 8, DuskAngle, "snipe,golden", gifts: new[] { BalloonType.Golden },
                 items: new[] { ItemType.Snipe }),
@@ -209,7 +212,7 @@ namespace BalloonParty.Editor
                 gifts: new[] { BalloonType.Golden, BalloonType.Disco }, formation: FormationShapes.ItemCover),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
-            new("chain-disco", "meadow", 4, NightAngle, "chain,disco", gifts: new[] { BalloonType.Disco }),
+            new("chain", "meadow", 4, NightAngle, "chain"),
             new("bomb-lightning-laser", "sky", 9, DayAngle, "bomb,lightning,laser",
                 items: new[] { ItemType.Bomb, ItemType.Lightning, ItemType.Laser })
         };

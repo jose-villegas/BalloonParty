@@ -62,14 +62,14 @@ things at once, or arm the ball for the next shot, aimed for the most they can s
 
 | Combination | Map | Time | Also on the board |
 |---|---|---|---|
-| The mushrooms' chain earns the lance, which lights the nuke; on to its blast | Meadow | Dusk | |
+| A snipe whose lance lights a nuke; on to its blast | Meadow | Dusk | |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | A snipe whose lance goes on through a golden | Water | Dusk | The level's bubbles |
 | Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
 | A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
 | A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
-| The mushrooms' lance through a disco ball | Meadow | Night | |
+| The mushrooms' chain, for the most its lance can score | Meadow | Night | |
 | Bomb, lightning and laser in one shot | Sky | Day | |
 
 For each one the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
