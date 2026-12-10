@@ -223,13 +223,13 @@ namespace BalloonParty.Editor
                 items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
             new("shield-heart", "sky", 9, NightAngle, "shield", "heart", gifts: new[] { BalloonType.Heart },
                 items: new[] { ItemType.Shield }, formation: FormationShapes.Horizontal),
-            new("snipe-bomb", "water", 8, DuskAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
-                formation: FormationShapes.ItemCover, cover: ItemType.Bomb),
             new("lance-golden-disco", "paper", 7, NightAngle, "golden,disco", lance: true,
                 gifts: new[] { BalloonType.Golden, BalloonType.Disco }, formation: FormationShapes.ItemCover),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
-            new("chain", "meadow", 4, NightAngle, "chain")
+            new("chain", "meadow", 4, NightAngle, "chain"),
+            new("snipe-bomb", "water", 8, DayAngle, "snipe", "bomb", items: new[] { ItemType.Snipe },
+                formation: FormationShapes.ItemCover, cover: ItemType.Bomb)
         };
 
         // What the clip being filmed has set off, named as the highlights name it.

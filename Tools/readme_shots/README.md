@@ -71,10 +71,10 @@ they can score.
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
 | A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
-| A snipe, then its lance through the unbreakables round a bomb | Water | Dusk | Unbreakables covering the bomb |
 | A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' chain, for the most its lance can score | Meadow | Night | |
+| A snipe, then its lance through the unbreakables round a bomb | Water | Day | Unbreakables covering the bomb |
 
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
