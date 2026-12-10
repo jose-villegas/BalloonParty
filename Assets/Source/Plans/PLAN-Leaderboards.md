@@ -5,9 +5,9 @@
 > Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of
 > our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
 
-**Status:** steps 1 and 2 built: the run clock (`Game/Run/RunClock`) and the ranked value with its sending
-(`Game/Leaderboard/`, see each folder's README), against `NoLeaderboardService` until Play Games is in. Steps 3
-to 5 to come.
+**Status:** steps 1 to 3 built: the run clock (`Game/Run/RunClock`), the ranked value with its sending, and
+Play Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's
+setup (§6) has put the board ids in `LeaderboardSettings`. Steps 4 and 5 to come.
 
 ## 1. What is ranked
 
@@ -74,14 +74,15 @@ sent by the client, as on every board without a server; the console lets the own
 ### The seam
 
 `ILeaderboardService` (`Game/Leaderboard/`), like `IAdService`, registered in the app scope so the launch
-screen reads the same service the game sends to. It has `SubmitAsync(board, value)` (step 2); step 3 adds
-`SignedIn` (reactive) and `SignInAsync()`, and step 4 `LoadAsync(span, around, count)`, which returns rows (rank,
-player name, value, whether it's the player). Behind it:
+screen reads the same service the game sends to. It has `SubmitAsync(board, value)`, `SignedIn` (reactive)
+and `SignInAsync()`; step 4 adds `LoadAsync(span, around, count)`, which returns rows (rank, player name,
+value, whether it's the player). Behind it:
 
-- `PlayGamesLeaderboardService` on an Android device (the Play Games plugin for Unity, `com.google.play.games`;
-  its exact load and sign-in calls are checked against the version installed).
-- `NoLeaderboardService` in the Editor and in a run that plays itself (`PlaysItself()`, the autoplay): it
-  submits nothing and serves a fixed page of rows, so the screen can be built and tested without a device.
+- `PlayGamesLeaderboardService` on an Android device when the build's board has an id (the Play Games plugin
+  for Unity v2.3.0, `com.google.play.games`, in `Assets/GooglePlayGames/`).
+- `NoLeaderboardService` in the Editor, in a run that plays itself (`PlaysItself()`, the autoplay) and in a
+  build whose board has no id: it submits nothing and, from step 4, serves a fixed page of rows, so the
+  screen can be built and tested without a device.
 
 `ILeaderboardSettings` (read-only interface on a `LeaderboardSettings` asset, per the configuration rule) holds
 the leaderboard ids: the live board, and a test board for builds with cheats (`UNITY_ENABLE_CHECKS` or
@@ -135,12 +136,18 @@ These steps are the owner's; nothing in them can be done from code:
 
 1. In the Play Console, set up Play Games Services for the game and link the app.
 2. Create the OAuth credentials with the SHA-1 of the upload key and of Play App Signing's key.
-3. Create the two leaderboards (live and test) as in §3, and put their ids in `LeaderboardSettings`.
-4. Add the testers' accounts, and publish the game services configuration once the board is ready.
-5. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
+3. Create the two leaderboards (live and test) as in §3, and put their ids in
+   `Assets/Configuration/LeaderboardSettings.asset` (already on the `AppLifetimeScope` prefab). Until the
+   build's board has an id, the build has no online leaderboard.
+4. In the Editor, **Window > Google Play Games > Setup > Android setup**, with the resources XML the Play
+   Console gives under the leaderboards (Get resources). It writes
+   `Assets/Plugins/Android/GooglePlayGamesManifest.androidlib`, which carries the app id Play Games v2 needs;
+   until then each Android build ends with the plugin's "Google Play Games not configured!" dialog.
+5. Let the External Dependency Manager resolve the Android dependencies (**Assets > External Dependency Manager
+   > Android Resolver > Resolve**): Play Games' `play-services-games-v2` beside Google Mobile Ads'.
+6. Add the testers' accounts, and publish the game services configuration once the board is ready.
+7. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
    shown to other players.
-
-The Play Games plugin is a download, asked for when it is installed.
 
 ## 7. Steps
 
@@ -149,8 +156,8 @@ The Play Games plugin is a download, asked for when it is installed.
 2. **The ranked value**: `LeaderboardEntry` pack and unpack, its clamp and ordering, with tests; the
    submission policy (from level 2, unsent best kept and resent, cheat builds to the test board, autoplay
    never) against `NoLeaderboardService`, with tests.
-3. **Play Games**: the plugin (after the owner approves the download), `PlayGamesLeaderboardService`,
-   `LeaderboardSettings`, sign-in at launch. Its Gradle dependencies have to resolve beside Google Mobile Ads'.
+3. **Play Games**: the plugin, `PlayGamesLeaderboardService`, `LeaderboardSettings`, sign-in at launch, and a
+   kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§6).
 4. **The balloon and the screen**: the fourth balloon and its fit, the scoreboard screen and its builder, the
    localized keys, the READMEs (`Game/README.md`, `Game/Run/README.md`, the Localization README).
 5. **On a device**: the owner's Play Console setup (§6), then a checked build on the internal test track

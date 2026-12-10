@@ -71,6 +71,7 @@ MonoBehaviour:
   _graphicsQualitySettings: {fileID: 11400000, guid: fcff14b31b37407f99c29feeed3a5283,
     type: 2}
   _localizationSettings: {fileID: 11400000, guid: c713517afabb43298649daa3ba1a0b84, type: 2}
+  _leaderboardSettings: {fileID: 11400000, guid: 93304ee4cf174a9fae11ff1a8893415d, type: 2}
 --- !u!1001 &5010516512641034158
 PrefabInstance:
   m_ObjectHideFlags: 0

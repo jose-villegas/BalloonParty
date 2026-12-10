@@ -1,8 +1,10 @@
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
+using BalloonParty.Configuration.Leaderboard;
 using BalloonParty.Configuration.Localization;
 using BalloonParty.Display;
 using BalloonParty.Game.Cinematics;
+using BalloonParty.Game.Leaderboard;
 using BalloonParty.Localization;
 using BalloonParty.Scenario;
 using BalloonParty.Shared;
@@ -50,6 +52,7 @@ namespace BalloonParty.Game
         [SerializeField] private EffectsClearingSettings _effectsClearingSettings;
         [SerializeField] private GraphicsQualitySettings _graphicsQualitySettings;
         [SerializeField] private LocalizationSettings _localizationSettings;
+        [SerializeField] private LeaderboardSettings _leaderboardSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -144,9 +147,7 @@ namespace BalloonParty.Game
             builder.Register<Run.IRunResumeRequest, Run.RunResumeRequest>(Lifetime.Singleton);
 
             // The leaderboard: the game sends to it, and the launch screen's scoreboard reads it.
-            builder.Register<Leaderboard.ILeaderboardService, Leaderboard.NoLeaderboardService>(Lifetime.Singleton);
-            builder.Register<Leaderboard.IUnsentScoreStore, Leaderboard.PlayerPrefsUnsentScoreStore>(
-                Lifetime.Singleton);
+            builder.RegisterLeaderboard(_leaderboardSettings, GameScopeRegistration.PlaysItself());
 
             // The player's volumes: set on the launch screen, laid on the mixer by the audio core below, which
             // registers without them when audio is off.

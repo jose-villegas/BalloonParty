@@ -147,7 +147,7 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void TheNextLaunch_SendsTheKeptScore_AndLetsItGoOnceSent()
+        public void TheNextLaunch_SignedIn_SendsTheKeptScore_AndLetsItGoOnceSent()
         {
             var kept = LeaderboardEntry.Reached(7, 420d).Pack();
             _unsent.Write(LeaderboardBoard.Live, kept);
@@ -156,6 +156,34 @@ namespace BalloonParty.Tests.Game
 
             CollectionAssert.AreEqual(new[] { kept }, _service.Sent);
             Assert.IsFalse(_unsent.TryLoad(out _, out _));
+        }
+
+        [Test]
+        public void AKeptScore_WaitsWhileSignedOut_AndGoesAtSignIn()
+        {
+            var kept = LeaderboardEntry.Reached(7, 420d).Pack();
+            _unsent.Write(LeaderboardBoard.Live, kept);
+            _service.Signed.Value = false;
+            NewSubmitter();
+            Assert.IsEmpty(_service.Sent);
+
+            _service.Signed.Value = true;
+
+            CollectionAssert.AreEqual(new[] { kept }, _service.Sent);
+            Assert.IsFalse(_unsent.TryLoad(out _, out _));
+        }
+
+        [Test]
+        public void AScoreFromWhileSignedOut_GoesAtSignIn()
+        {
+            _service.Signed.Value = false;
+            NewSubmitter();
+            Begin(level: 4, seconds: 200d);
+            Assert.IsEmpty(_service.Sent);
+
+            _service.Signed.Value = true;
+
+            CollectionAssert.AreEqual(new[] { LeaderboardEntry.Reached(4, 200d).Pack() }, _service.Sent);
         }
 
         [Test]
@@ -208,6 +236,7 @@ namespace BalloonParty.Tests.Game
         {
             internal readonly List<long> Sent = new();
             internal readonly List<LeaderboardBoard> Boards = new();
+            internal readonly ReactiveProperty<bool> Signed = new(true);
 
             internal bool Accepts { get; set; } = true;
             internal bool Throws { get; set; }
@@ -215,11 +244,25 @@ namespace BalloonParty.Tests.Game
             // While set, a send waits on it instead of answering at once.
             internal UniTaskCompletionSource<bool> Pending { get; set; }
 
+            public IReadOnlyReactiveProperty<bool> SignedIn => Signed;
+
+            public UniTask<bool> SignInAsync(CancellationToken ct)
+            {
+                Signed.Value = true;
+                return UniTask.FromResult(true);
+            }
+
+            // As the service does, nothing goes while the player is signed out.
             public UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct)
             {
                 if (Throws)
                 {
                     throw new InvalidOperationException("no connection");
+                }
+
+                if (!Signed.Value)
+                {
+                    return UniTask.FromResult(false);
                 }
 
                 if (Pending != null)

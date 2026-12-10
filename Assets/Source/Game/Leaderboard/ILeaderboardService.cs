@@ -1,5 +1,6 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using UniRx;
 
 namespace BalloonParty.Game.Leaderboard
 {
@@ -23,6 +24,12 @@ namespace BalloonParty.Game.Leaderboard
     /// </summary>
     internal interface ILeaderboardService
     {
+        /// <summary>Whether the player is signed in to the service, which scores can only be sent while they are.</summary>
+        IReadOnlyReactiveProperty<bool> SignedIn { get; }
+
+        /// <summary>The sign-in the player asks for; true once signed in.</summary>
+        UniTask<bool> SignInAsync(CancellationToken ct);
+
         /// <summary>
         ///     Sends a packed <see cref="LeaderboardEntry" />. True once the service has it; false when it couldn't be
         ///     sent (offline, not signed in), for the caller to send again later.

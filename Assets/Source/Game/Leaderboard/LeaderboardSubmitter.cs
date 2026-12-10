@@ -19,8 +19,9 @@ namespace BalloonParty.Game.Leaderboard
     ///     costs nothing and a run that is never finished still counts. A run resumed from a save written before the
     ///     clock (<see cref="IRunClock.Ranked" /> false) sends nothing, and a level begun after the loss doesn't
     ///     count. Each score is kept as the best unsent one (<see cref="IUnsentScoreStore" />) before it goes, and let
-    ///     go once the service has it, so one that can't be sent goes again at the next launch. A build with cheats
-    ///     sends to the test board. Not registered in a run that plays itself.
+    ///     go once the service has it, so one that can't be sent goes again once the player is signed in, at this
+    ///     launch or a later one. A build with cheats sends to the test board. Not registered in a run that plays
+    ///     itself.
     /// </summary>
     internal sealed class LeaderboardSubmitter : IStartable, IDisposable
     {
@@ -45,7 +46,7 @@ namespace BalloonParty.Game.Leaderboard
             ILevelProgress levelProgress,
             IPlayerHealth health,
             ISubscriber<LevelTransitionCompletedMessage> transitionSubscriber)
-            : this(service, unsent, clock, levelProgress, health, transitionSubscriber, BuildsBoard())
+            : this(service, unsent, clock, levelProgress, health, transitionSubscriber, LeaderboardBoards.ForThisBuild())
         {
         }
 
@@ -70,10 +71,8 @@ namespace BalloonParty.Game.Leaderboard
         public void Start()
         {
             _transitionSubscriber.Subscribe(_ => OnLevelBegun()).AddTo(_subscriptions);
-            if (_unsent.TryLoad(out var board, out var value))
-            {
-                SendAsync(board, value).Forget();
-            }
+            // At once when the player is signed in already, and again at each sign-in.
+            _service.SignedIn.Where(signedIn => signedIn).Subscribe(_ => SendKept()).AddTo(_subscriptions);
         }
 
         public void Dispose()
@@ -83,13 +82,12 @@ namespace BalloonParty.Game.Leaderboard
             _subscriptions.Dispose();
         }
 
-        private static LeaderboardBoard BuildsBoard()
+        private void SendKept()
         {
-#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
-            return LeaderboardBoard.Test;
-#else
-            return LeaderboardBoard.Live;
-#endif
+            if (_unsent.TryLoad(out var board, out var value))
+            {
+                SendAsync(board, value).Forget();
+            }
         }
 
         // A loss deferred past a level-up arrives inside the transition's own handlers, before this.

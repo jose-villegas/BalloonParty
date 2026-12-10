@@ -272,7 +272,7 @@ namespace BalloonParty.Game
             builder.Register<IAdService, NoAdService>(Lifetime.Singleton);
         }
 
-        private static bool PlaysItself()
+        internal static bool PlaysItself()
         {
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
             return !string.IsNullOrWhiteSpace(AutoplayLaunchArgument.Read());
