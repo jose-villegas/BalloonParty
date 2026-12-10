@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Localization_1_1PluralRules.html" target="_top" xlink:title="Which plural form a count takes in each language, by the suffix its table key carries: ....">
+<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Localization_1_1LanguageSet.html" target="_top" xlink:title="Every language the game is written in, read from ILocalizationSettings.Tables: the first table is the...">
 <polygon fill="white" stroke="#666666" points="140.5,-33.5 0,-33.5 0,0 140.5,0 140.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Localization.</text>
-<text xml:space="preserve" text-anchor="middle" x="70.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">PluralRules</text>
+<text xml:space="preserve" text-anchor="middle" x="70.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">LanguageSet</text>
 </a>
 </g>
 </g>

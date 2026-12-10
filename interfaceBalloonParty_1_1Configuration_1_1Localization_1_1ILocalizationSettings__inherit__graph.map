@@ -1,5 +1,5 @@
 <map id="BalloonParty.Configuration.Localization.ILocalizationSettings" name="BalloonParty.Configuration.Localization.ILocalizationSettings">
-<area shape="rect" id="Node000001" title="The string tables, one text file per language, and the font Chinese is drawn in (see Plans/PLAN&#45;Local..." alt="" coords="5,5,244,50"/>
+<area shape="rect" id="Node000001" title="The string tables, one text file per language, and the fonts the scripts the game&#39;s own fonts lack ar..." alt="" coords="5,5,244,50"/>
 <area shape="rect" id="Node000002" href="$classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings.html" title="Inspector&#45;authored ILocalizationSettings." alt="" coords="7,98,242,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,64,127,99,122,97,123,68"/>
 </map>

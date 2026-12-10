@@ -1,13 +1,17 @@
 <map id="BalloonParty.Localization.LanguageSelection" name="BalloonParty.Localization.LanguageSelection">
-<area shape="rect" id="Node000001" title="The player&#39;s language choice (Model): read from ILanguageStore when the app starts and laid on the Lo..." alt="" coords="543,75,731,119"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html" title="The player&#39;s side of the language: what they chose, and what Auto gives their device." alt="" coords="242,5,429,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="445,50,546,75,540,76,444,55"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Localization_1_1Localizer.html" title="The string tables and the language they are read in (ILocalizer)." alt="" coords="242,75,429,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="445,94,546,97,540,97,445,100"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="5,45,193,90"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="208,79,244,85,239,86,209,84"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="24,114,174,142"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="189,113,244,108,239,110,190,119"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches." alt="" coords="242,144,429,189"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="444,139,540,119,545,118,445,144"/>
+<area shape="rect" id="Node000001" title="The player&#39;s language choice (Model): read from ILanguageStore when the app starts and laid on the Lo..." alt="" coords="620,109,807,154"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html" title="The player&#39;s side of the language: what they chose, and what Auto gives their device." alt="" coords="319,5,506,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="498,53,597,86,654,109,648,109,595,92,497,58"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Localization_1_1Localizer.html" title="The string tables and the language they are read in (ILocalizer)." alt="" coords="319,75,506,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="521,107,622,121,617,121,522,112"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="5,15,193,59"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="208,55,321,78,316,80,208,60"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="24,83,174,111"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="189,94,320,95,316,99,190,100"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Localization_1_1LanguageSet.html" title="Every language the game is written in, read from ILocalizationSettings.Tables: the first table is the..." alt="" coords="5,135,193,179"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="207,134,320,114,316,116,208,139"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches, as a language code." alt="" coords="319,144,506,189"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="521,151,622,142,617,143,522,156"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Localization_1_1Language.html" title="One language the game is written in, as its table&#39;s header declares it: its code (pt&#45;BR),..." alt="" coords="319,213,506,258"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="521,211,595,189,670,155,676,154,597,193,522,216"/>
 </map>

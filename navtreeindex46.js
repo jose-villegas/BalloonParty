@@ -1,5 +1,12 @@
 var NAVTREEINDEX46 =
 {
+"classBalloonParty_1_1Configuration_1_1PitySettings.html":[6,0,0,3,33],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a01fd57282d6565ec245b950318629389":[5,0,0,3,33,0],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a01fd57282d6565ec245b950318629389":[6,0,0,3,33,0],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a2568d0a156d5ce47b931b15d4fa15870":[5,0,0,3,33,4],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a2568d0a156d5ce47b931b15d4fa15870":[6,0,0,3,33,4],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a75b718f60475df176c4491a2258323d8":[5,0,0,3,33,2],
+"classBalloonParty_1_1Configuration_1_1PitySettings.html#a75b718f60475df176c4491a2258323d8":[6,0,0,3,33,2],
 "classBalloonParty_1_1Configuration_1_1PitySettings.html#a8d7cf9812b21aa717b4ad2a123dfa71f":[5,0,0,3,33,5],
 "classBalloonParty_1_1Configuration_1_1PitySettings.html#a8d7cf9812b21aa717b4ad2a123dfa71f":[6,0,0,3,33,5],
 "classBalloonParty_1_1Configuration_1_1PitySettings.html#a96d505c16123c8d0e8d870974b68331e":[5,0,0,3,33,3],
@@ -242,12 +249,5 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#ade885c1cf15ff4287166f1daedc2bc75":[6,0,0,3,36,2],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#ae4393bf941524d9903dfb7f689c9e94e":[5,0,0,3,36,5],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#ae4393bf941524d9903dfb7f689c9e94e":[6,0,0,3,36,5],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#af08f6b81da67e57dc0492f77ae4e7f07":[5,0,0,3,36,11],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#af08f6b81da67e57dc0492f77ae4e7f07":[6,0,0,3,36,11],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#af7543729b240eb6945c720ed60d3c7f9":[5,0,0,3,36,12],
-"classBalloonParty_1_1Configuration_1_1RunConfig.html#af7543729b240eb6945c720ed60d3c7f9":[6,0,0,3,36,12],
-"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html":[5,0,0,3,37],
-"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html":[6,0,0,3,37],
-"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#a0185db328b5fe9b83f055f3a878cee3b":[5,0,0,3,37,15],
-"classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html#a0185db328b5fe9b83f055f3a878cee3b":[6,0,0,3,37,15]
+"classBalloonParty_1_1Configuration_1_1RunConfig.html#af08f6b81da67e57dc0492f77ae4e7f07":[5,0,0,3,36,11]
 };

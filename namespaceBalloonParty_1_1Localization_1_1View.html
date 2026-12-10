@@ -108,7 +108,8 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Localization_1_1View.html',''
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a>  </div>
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#enum-members">Enumerations</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Localization.View Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -116,9 +117,51 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Localization_1_1View.html',''
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html">LocalizedText</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A fixed label's text from the string tables: writes <a class="el" href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a67e11878b7f16e3fabef8db2f7c29680">_key</a>'s text into the TMP text beside it when enabled, and again whenever the language changes.  <a href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The one component every TMP label in a scene or prefab carries, saying where its text comes from (<a class="el" href="#a216add229cf6eff2fe85a8f66dca925d" title="Where a label&#39;s text comes from (LocalizedText).">LabelSource</a>).  <a href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a216add229cf6eff2fe85a8f66dca925d" id="r_a216add229cf6eff2fe85a8f66dca925d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a216add229cf6eff2fe85a8f66dca925d">LabelSource</a> { <a class="el" href="#a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba">Key</a> = 0
+, <a class="el" href="#a216add229cf6eff2fe85a8f66dca925daca0dbad92a874b2f69b549293387925e">Code</a> = 1
+, <a class="el" href="#a216add229cf6eff2fe85a8f66dca925da9125d6de13eac2095f2dfc0d817bba12">Verbatim</a> = 2
+ }</td></tr>
+<tr class="memdesc:a216add229cf6eff2fe85a8f66dca925d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a label's text comes from (LocalizedText).  <a href="#a216add229cf6eff2fe85a8f66dca925d">More...</a><br /></td></tr>
+<tr class="separator:a216add229cf6eff2fe85a8f66dca925d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a216add229cf6eff2fe85a8f66dca925d" name="a216add229cf6eff2fe85a8f66dca925d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a216add229cf6eff2fe85a8f66dca925d">&#9670;&#160;</a></span>LabelSource</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a216add229cf6eff2fe85a8f66dca925d">BalloonParty.Localization.View.LabelSource</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Where a label's text comes from (<a class="el" href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html" title="The one component every TMP label in a scene or prefab carries, saying where its text comes from (Lab...">LocalizedText</a>). </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba" name="a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba"></a>Key&#160;</td><td class="fielddoc"><p>A string-table key on the label: fixed text, written in the player's language. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a216add229cf6eff2fe85a8f66dca925daca0dbad92a874b2f69b549293387925e" name="a216add229cf6eff2fe85a8f66dca925daca0dbad92a874b2f69b549293387925e"></a>Code&#160;</td><td class="fielddoc"><p>A script writes it from the string tables (a score line, a card's name, a caption). </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a216add229cf6eff2fe85a8f66dca925da9125d6de13eac2095f2dfc0d817bba12" name="a216add229cf6eff2fe85a8f66dca925da9125d6de13eac2095f2dfc0d817bba12"></a>Verbatim&#160;</td><td class="fielddoc"><p>No words to translate: a number, a mark, a symbol. </p>
+</td></tr>
+</table>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

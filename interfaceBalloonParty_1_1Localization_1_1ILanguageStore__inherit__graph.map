@@ -1,5 +1,5 @@
 <map id="BalloonParty.Localization.ILanguageStore" name="BalloonParty.Localization.ILanguageStore">
-<area shape="rect" id="Node000001" title="Where the player&#39;s language choice is kept between launches." alt="" coords="8,5,195,50"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html" title="ILanguageStore as one string in PlayerPrefs." alt="" coords="5,98,198,143"/>
+<area shape="rect" id="Node000001" title="Where the player&#39;s language choice is kept between launches, as a language code." alt="" coords="8,5,195,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html" title="ILanguageStore as one string in PlayerPrefs: the chosen language&#39;s code." alt="" coords="5,98,198,143"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="103,64,104,99,99,97,100,68"/>
 </map>

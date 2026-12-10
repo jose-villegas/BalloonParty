@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"RipeBubbleBurst_8cs.html":[7,0,1,0,15],
+"RipeBubbleRule_8cs.html":[7,0,1,0,16],
 "RipeBubbleService_8cs.html":[7,0,1,0,17],
 "RipeBubbleSettings_8cs.html":[7,0,3,0,28],
 "RipeFuseBeatMessage_8cs.html":[7,0,15,7,49],
@@ -60,6 +62,8 @@ var NAVTREEINDEX4 =
 "ScreenBuffer_8cs.html":[7,0,15,10,11],
 "ScreenSpaceLightServiceEditor_8cs.html":[7,0,6,48],
 "ScreenSpaceLightService_8cs.html":[7,0,5,15],
+"ScriptFontFallback_8cs.html":[7,0,9,16],
+"ScriptFont_8cs.html":[7,0,3,10,2],
 "ScriptReferenceRemap_8cs.html":[7,0,6,49],
 "ScriptSearchPopup_8cs.html":[7,0,6,50],
 "SegmentMode_8cs.html":[7,0,3,9,33],
@@ -212,8 +216,7 @@ var NAVTREEINDEX4 =
 "StreakShieldRule_8cs.html":[7,0,15,50],
 "StrikethroughArrivedMessage_8cs.html":[7,0,15,7,63],
 "StringFormatExtensions_8cs.html":[7,0,15,4,19],
-"StringTable_8cs.html":[7,0,9,15],
-"StringTables_8cs.html":[7,0,9,16],
+"StringTable_8cs.html":[7,0,9,17],
 "StubThermalSource_8cs.html":[7,0,15,13,2],
 "StudioIntroBuilder_8cs.html":[7,0,6,55],
 "StudioIntroView_8cs.html":[7,0,7,37],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "TimeOfDaySpecular_8cs.html":[7,0,19,24],
 "TimeOfDaySwap_8cs.html":[7,0,19,25],
 "TimeOfDayTint_8cs.html":[7,0,19,26],
-"TimeOfDayTurn_8cs.html":[7,0,19,27],
-"TimeOfDayVisibility_8cs.html":[7,0,19,28],
-"TimeScaleService_8cs.html":[7,0,15,8,5],
-"TimeScaleSource_8cs.html":[7,0,15,8,6]
+"TimeOfDayTurn_8cs.html":[7,0,19,27]
 };

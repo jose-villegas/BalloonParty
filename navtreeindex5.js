@@ -1,5 +1,8 @@
 var NAVTREEINDEX5 =
 {
+"TimeOfDayVisibility_8cs.html":[7,0,19,28],
+"TimeScaleService_8cs.html":[7,0,15,8,5],
+"TimeScaleSource_8cs.html":[7,0,15,8,6],
 "TimerCatalog_8cs.html":[7,0,7,10,31],
 "TimerId_8cs.html":[7,0,7,10,32],
 "TmpTextExtensions_8cs.html":[7,0,15,4,20],
@@ -246,8 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#aff2e5280fa50062841cadc44b7fc9009":[6,0,0,0,0,0,7],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html":[5,0,0,0,0,3],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html":[6,0,0,0,0,3],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a02f7a89a74546f8d77d972c81343c846":[5,0,0,0,0,3,39],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a02f7a89a74546f8d77d972c81343c846":[6,0,0,0,0,3,39],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a0dd1f338bc877443d262b5b5614e1927":[5,0,0,0,0,3,35],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a0dd1f338bc877443d262b5b5614e1927":[6,0,0,0,0,3,35]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxEntry.html#a02f7a89a74546f8d77d972c81343c846":[5,0,0,0,0,3,39]
 };

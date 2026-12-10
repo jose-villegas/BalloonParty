@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1SettingsMenuView.html',''
 </div><!--header-->
 <div class="contents">
 
-<p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and one of language buttons (Auto, then each language in its own name), over a backdrop that closes it.  
+<p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and a language stepper (the language in its own name between a back and a forward arrow, Auto first), over a backdrop that closes it.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.SettingsMenuView:</div>
@@ -137,8 +137,6 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1SettingsMenuView.html',''
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a161a755aa0cb82a3266c919fb7676e72" id="r_a161a755aa0cb82a3266c919fb7676e72"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a161a755aa0cb82a3266c919fb7676e72">ChooseLanguage</a> (int choice)</td></tr>
-<tr class="separator:a161a755aa0cb82a3266c919fb7676e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaad18ae17508f5418373fb9a86ac2104" id="r_aaad18ae17508f5418373fb9a86ac2104"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaad18ae17508f5418373fb9a86ac2104">ChooseQuality</a> (int choice)</td></tr>
 <tr class="separator:aaad18ae17508f5418373fb9a86ac2104"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aafe3576725095de890ad228d7d06df6a" id="r_aafe3576725095de890ad228d7d06df6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafe3576725095de890ad228d7d06df6a">Close</a> ()</td></tr>
@@ -151,6 +149,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a02f6bd1ff1f9d5dfffd72195a23ae0e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34dfd8f60403e3ee445b9da5f8aaa1a7" id="r_a34dfd8f60403e3ee445b9da5f8aaa1a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a> ()</td></tr>
 <tr class="separator:a34dfd8f60403e3ee445b9da5f8aaa1a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abab21af9edf615ab4f8fb39b06730ef0" id="r_abab21af9edf615ab4f8fb39b06730ef0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abab21af9edf615ab4f8fb39b06730ef0">StepLanguage</a> (int step)</td></tr>
+<tr class="memdesc:abab21af9edf615ab4f8fb39b06730ef0"><td class="mdescLeft">&#160;</td><td class="mdescRight">The language stepper: -1 back, 1 forward, round the list from Auto.  <br /></td></tr>
+<tr class="separator:abab21af9edf615ab4f8fb39b06730ef0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -160,9 +161,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a3cce4e38ef62ec0c413ca22058489753" id="r_a3cce4e38ef62ec0c413ca22058489753"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3cce4e38ef62ec0c413ca22058489753">EffectsChanged</a><code> [get]</code></td></tr>
 <tr class="memdesc:a3cce4e38ef62ec0c413ca22058489753"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sound effects slider moved, to a level from 0 to 1.  <br /></td></tr>
 <tr class="separator:a3cce4e38ef62ec0c413ca22058489753"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3dee5e61ad51e1d54eae83ee6f055d30" id="r_a3dee5e61ad51e1d54eae83ee6f055d30"><td class="memItemLeft" align="right" valign="top">IObservable&lt; <a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3dee5e61ad51e1d54eae83ee6f055d30">LanguageChosen</a><code> [get]</code></td></tr>
-<tr class="memdesc:a3dee5e61ad51e1d54eae83ee6f055d30"><td class="mdescLeft">&#160;</td><td class="mdescRight">One of the language buttons was pressed.  <br /></td></tr>
-<tr class="separator:a3dee5e61ad51e1d54eae83ee6f055d30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0311138ff4f603e91ee7c4f35a516b0b" id="r_a0311138ff4f603e91ee7c4f35a516b0b"><td class="memItemLeft" align="right" valign="top">IObservable&lt; int &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0311138ff4f603e91ee7c4f35a516b0b">LanguageStepped</a><code> [get]</code></td></tr>
+<tr class="memdesc:a0311138ff4f603e91ee7c4f35a516b0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The language stepper moved: -1 back, 1 forward.  <br /></td></tr>
+<tr class="separator:a0311138ff4f603e91ee7c4f35a516b0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7860eae8aa57608d6c1cc50f9fd2f6d7" id="r_a7860eae8aa57608d6c1cc50f9fd2f6d7"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7860eae8aa57608d6c1cc50f9fd2f6d7">MusicChanged</a><code> [get]</code></td></tr>
 <tr class="memdesc:a7860eae8aa57608d6c1cc50f9fd2f6d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The music slider moved, to a level from 0 to 1.  <br /></td></tr>
 <tr class="separator:a7860eae8aa57608d6c1cc50f9fd2f6d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -185,9 +186,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:ac1b72e23eaad6066fd6ae96fa6be4b79" id="r_ac1b72e23eaad6066fd6ae96fa6be4b79"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1b72e23eaad6066fd6ae96fa6be4b79">Show</a> (float effects, float music)</td></tr>
 <tr class="memdesc:ac1b72e23eaad6066fd6ae96fa6be4b79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opens the menu with its sliders at these levels, without reporting them as moved.  <br /></td></tr>
 <tr class="separator:ac1b72e23eaad6066fd6ae96fa6be4b79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4433f6a19c3f2641ceec9f00c4bd5215" id="r_a4433f6a19c3f2641ceec9f00c4bd5215"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4433f6a19c3f2641ceec9f00c4bd5215">ShowLanguage</a> (<a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Localization.html#ad0c5b2a5f67207c9b95bc61d16783b02">Language</a> detected)</td></tr>
-<tr class="memdesc:a4433f6a19c3f2641ceec9f00c4bd5215"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen language button, and names the language Auto gives this device.  <br /></td></tr>
-<tr class="separator:a4433f6a19c3f2641ceec9f00c4bd5215"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a652d8c8b29f1f7121c6ba1606f8a05ab" id="r_a652d8c8b29f1f7121c6ba1606f8a05ab"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a652d8c8b29f1f7121c6ba1606f8a05ab">ShowLanguage</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> choice, <a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> detected)</td></tr>
+<tr class="memdesc:a652d8c8b29f1f7121c6ba1606f8a05ab"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the chosen language's name, or for Auto (null) the language Auto gives this device.  <br /></td></tr>
+<tr class="separator:a652d8c8b29f1f7121c6ba1606f8a05ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a413731fb6383095c5d877e9f76b438b0" id="r_a413731fb6383095c5d877e9f76b438b0"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a413731fb6383095c5d877e9f76b438b0">ShowQuality</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> detected)</td></tr>
 <tr class="memdesc:a413731fb6383095c5d877e9f76b438b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen graphics button, and names what Auto gives this device.  <br /></td></tr>
 <tr class="separator:a413731fb6383095c5d877e9f76b438b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -205,12 +206,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ada21daa2f67a17856a47ee4309b1f3a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa53932025bf6dc2ff532e9d0118277a" id="r_afa53932025bf6dc2ff532e9d0118277a"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa53932025bf6dc2ff532e9d0118277a">_effectsChanged</a> = new()</td></tr>
 <tr class="separator:afa53932025bf6dc2ff532e9d0118277a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adef516c8831cbbd8e539aec636ad0831" id="r_adef516c8831cbbd8e539aec636ad0831"><td class="memItemLeft" align="right" valign="top">TMP_Text&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adef516c8831cbbd8e539aec636ad0831">_languageCaption</a></td></tr>
-<tr class="separator:adef516c8831cbbd8e539aec636ad0831"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a48e93e08ca7cd97b8dcd6ad6bb5b8516" id="r_a48e93e08ca7cd97b8dcd6ad6bb5b8516"><td class="memItemLeft" align="right" valign="top">GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48e93e08ca7cd97b8dcd6ad6bb5b8516">_languageChosen</a> = Array.Empty&lt;GameObject&gt;()</td></tr>
-<tr class="separator:a48e93e08ca7cd97b8dcd6ad6bb5b8516"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5cbbc900c909abe8b174dd2492b00112" id="r_a5cbbc900c909abe8b174dd2492b00112"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; <a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cbbc900c909abe8b174dd2492b00112">_languagePressed</a> = new()</td></tr>
-<tr class="separator:a5cbbc900c909abe8b174dd2492b00112"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9d40a529781e8132debffb8178c65e9" id="r_ad9d40a529781e8132debffb8178c65e9"><td class="memItemLeft" align="right" valign="top">TMP_Text[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9d40a529781e8132debffb8178c65e9">_languageLabels</a> = Array.Empty&lt;TMP_Text&gt;()</td></tr>
+<tr class="separator:ad9d40a529781e8132debffb8178c65e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad08a9600b69015e6af74ab618ff0f333" id="r_ad08a9600b69015e6af74ab618ff0f333"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad08a9600b69015e6af74ab618ff0f333">_languageStepped</a> = new()</td></tr>
+<tr class="separator:ad08a9600b69015e6af74ab618ff0f333"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a163299c113e21ce0bcdcb1b87ae0ae" id="r_a9a163299c113e21ce0bcdcb1b87ae0ae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a163299c113e21ce0bcdcb1b87ae0ae">_localizer</a></td></tr>
 <tr class="separator:a9a163299c113e21ce0bcdcb1b87ae0ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a28c192ec245f534ff788564093162cc3" id="r_a28c192ec245f534ff788564093162cc3"><td class="memItemLeft" align="right" valign="top">Slider&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a28c192ec245f534ff788564093162cc3">_music</a></td></tr>
@@ -229,26 +228,9 @@ Private Attributes</h2></td></tr>
 <tr class="separator:af752ccf7272e37860cf530be99b470c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and one of language buttons (Auto, then each language in its own name), over a backdrop that closes it. </p>
-<p>The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to <a class="el" href="#a3cce4e38ef62ec0c413ca22058489753" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a> or <a class="el" href="#a7860eae8aa57608d6c1cc50f9fd2f6d7" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a>, each graphics button's On Click to <a class="el" href="#aaad18ae17508f5418373fb9a86ac2104">ChooseQuality</a> with its <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd" title="The player&#39;s pick in the settings menu: one of the qualities, or Auto for the one the device gets.">GraphicsQualityChoice</a> as a number, each language button's to <a class="el" href="#a161a755aa0cb82a3266c919fb7676e72">ChooseLanguage</a> with its <a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818" title="The player&#39;s choice of language in the settings menu: the device&#39;s, or one of the game&#39;s.">LanguageChoice</a> as a number, Restart level's to <a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a>, Quit's to <a class="el" href="#a02f6bd1ff1f9d5dfffd72195a23ae0e2">Quit</a>, and Done's and the backdrop's to <a class="el" href="#aafe3576725095de890ad228d7d06df6a">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> and <a class="el" href="classBalloonParty_1_1Game_1_1GameSettingsController.html" title="The settings menu in play.">GameSettingsController</a> open it and keep the settings. </p>
+<div class="textblock"><p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and a language stepper (the language in its own name between a back and a forward arrow, Auto first), over a backdrop that closes it. </p>
+<p>The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to <a class="el" href="#a3cce4e38ef62ec0c413ca22058489753" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a> or <a class="el" href="#a7860eae8aa57608d6c1cc50f9fd2f6d7" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a>, each graphics button's On Click to <a class="el" href="#aaad18ae17508f5418373fb9a86ac2104">ChooseQuality</a> with its <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd" title="The player&#39;s pick in the settings menu: one of the qualities, or Auto for the one the device gets.">GraphicsQualityChoice</a> as a number, the stepper's arrows to <a class="el" href="#abab21af9edf615ab4f8fb39b06730ef0" title="The language stepper: -1 back, 1 forward, round the list from Auto.">StepLanguage</a> with -1 or 1 (and the name itself with 1), Restart level's to <a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a>, Quit's to <a class="el" href="#a02f6bd1ff1f9d5dfffd72195a23ae0e2">Quit</a>, and Done's and the backdrop's to <a class="el" href="#aafe3576725095de890ad228d7d06df6a">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> and <a class="el" href="classBalloonParty_1_1Game_1_1GameSettingsController.html" title="The settings menu in play.">GameSettingsController</a> open it and keep the settings. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a161a755aa0cb82a3266c919fb7676e72" name="a161a755aa0cb82a3266c919fb7676e72"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a161a755aa0cb82a3266c919fb7676e72">&#9670;&#160;</a></span>ChooseLanguage()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.SettingsMenuView.ChooseLanguage </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>choice</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="aaad18ae17508f5418373fb9a86ac2104" name="aaad18ae17508f5418373fb9a86ac2104"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaad18ae17508f5418373fb9a86ac2104">&#9670;&#160;</a></span>ChooseQuality()</h2>
 
@@ -465,8 +447,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a4433f6a19c3f2641ceec9f00c4bd5215" name="a4433f6a19c3f2641ceec9f00c4bd5215"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4433f6a19c3f2641ceec9f00c4bd5215">&#9670;&#160;</a></span>ShowLanguage()</h2>
+<a id="a652d8c8b29f1f7121c6ba1606f8a05ab" name="a652d8c8b29f1f7121c6ba1606f8a05ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a652d8c8b29f1f7121c6ba1606f8a05ab">&#9670;&#160;</a></span>ShowLanguage()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -477,12 +459,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void ISettingsMenuView. BalloonParty.Game.SettingsMenuView.ShowLanguage </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Localization.html#ad0c5b2a5f67207c9b95bc61d16783b02">Language</a></td>          <td class="paramname"><span class="paramname"><em>detected</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>detected</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -492,9 +474,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Marks the chosen language button, and names the language Auto gives this device. </p>
+<p>Shows the chosen language's name, or for Auto (null) the language Auto gives this device. </p>
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a76a29294c332661355a9c5a8727460e1">BalloonParty.Game.ISettingsMenuView</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a16602f61e808c79f8eeb10c38ebfc2e4">BalloonParty.Game.ISettingsMenuView</a>.</p>
 
 </div>
 </div>
@@ -528,6 +510,25 @@ Private Attributes</h2></td></tr>
 <p>Marks the chosen graphics button, and names what Auto gives this device. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#abc6f6858f24a90d935f63847b60f073c">BalloonParty.Game.ISettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="abab21af9edf615ab4f8fb39b06730ef0" name="abab21af9edf615ab4f8fb39b06730ef0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abab21af9edf615ab4f8fb39b06730ef0">&#9670;&#160;</a></span>StepLanguage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.SettingsMenuView.StepLanguage </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>step</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The language stepper: -1 back, 1 forward, round the list from Auto. </p>
 
 </div>
 </div>
@@ -598,8 +599,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="adef516c8831cbbd8e539aec636ad0831" name="adef516c8831cbbd8e539aec636ad0831"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adef516c8831cbbd8e539aec636ad0831">&#9670;&#160;</a></span>_languageCaption</h2>
+<a id="ad9d40a529781e8132debffb8178c65e9" name="ad9d40a529781e8132debffb8178c65e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9d40a529781e8132debffb8178c65e9">&#9670;&#160;</a></span>_languageLabels</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -608,7 +609,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TMP_Text BalloonParty.Game.SettingsMenuView._languageCaption</td>
+          <td class="memname">TMP_Text [] BalloonParty.Game.SettingsMenuView._languageLabels = Array.Empty&lt;TMP_Text&gt;()</td>
         </tr>
       </table>
   </td>
@@ -620,8 +621,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a48e93e08ca7cd97b8dcd6ad6bb5b8516" name="a48e93e08ca7cd97b8dcd6ad6bb5b8516"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48e93e08ca7cd97b8dcd6ad6bb5b8516">&#9670;&#160;</a></span>_languageChosen</h2>
+<a id="ad08a9600b69015e6af74ab618ff0f333" name="ad08a9600b69015e6af74ab618ff0f333"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad08a9600b69015e6af74ab618ff0f333">&#9670;&#160;</a></span>_languageStepped</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -630,29 +631,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">GameObject [] BalloonParty.Game.SettingsMenuView._languageChosen = Array.Empty&lt;GameObject&gt;()</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a5cbbc900c909abe8b174dd2492b00112" name="a5cbbc900c909abe8b174dd2492b00112"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5cbbc900c909abe8b174dd2492b00112">&#9670;&#160;</a></span>_languagePressed</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">readonly Subject&lt;<a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a>&gt; BalloonParty.Game.SettingsMenuView._languagePressed = new()</td>
+          <td class="memname">readonly Subject&lt;int&gt; BalloonParty.Game.SettingsMenuView._languageStepped = new()</td>
         </tr>
       </table>
   </td>
@@ -893,8 +872,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a3dee5e61ad51e1d54eae83ee6f055d30" name="a3dee5e61ad51e1d54eae83ee6f055d30"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3dee5e61ad51e1d54eae83ee6f055d30">&#9670;&#160;</a></span>LanguageChosen</h2>
+<a id="a0311138ff4f603e91ee7c4f35a516b0b" name="a0311138ff4f603e91ee7c4f35a516b0b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0311138ff4f603e91ee7c4f35a516b0b">&#9670;&#160;</a></span>LanguageStepped</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -903,7 +882,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">IObservable&lt;<a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a>&gt; ISettingsMenuView. BalloonParty.Game.SettingsMenuView.LanguageChosen</td>
+          <td class="memname">IObservable&lt;int&gt; ISettingsMenuView. BalloonParty.Game.SettingsMenuView.LanguageStepped</td>
         </tr>
       </table>
   </td>
@@ -913,9 +892,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>One of the language buttons was pressed. </p>
+<p>The language stepper moved: -1 back, 1 forward. </p>
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a977d68d585c3336388180d3f6baaeb24">BalloonParty.Game.ISettingsMenuView</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ad9e46ea219c58f62595a39fc717ad142">BalloonParty.Game.ISettingsMenuView</a>.</p>
 
 </div>
 </div>

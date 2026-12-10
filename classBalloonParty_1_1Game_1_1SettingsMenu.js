@@ -2,10 +2,11 @@ var classBalloonParty_1_1Game_1_1SettingsMenu =
 [
     [ "SettingsMenu", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a6f339c671fe97e8cd1432855adc1537d", null ],
     [ "Choose", "classBalloonParty_1_1Game_1_1SettingsMenu.html#aca16d8659ffbea05f5a970e007205ac6", null ],
-    [ "Choose", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a22bcbcb110b29b7f4f0307c2d6ebb8f0", null ],
     [ "Close", "classBalloonParty_1_1Game_1_1SettingsMenu.html#afb88ad11cb4af8711ac7bcb81099b6ac", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a6a72f7a989dbb4b25694c98e2ced1565", null ],
+    [ "IndexOf", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a88c13a26f81068f8a33aa85c4f393a4a", null ],
     [ "Open", "classBalloonParty_1_1Game_1_1SettingsMenu.html#ad277f62e050b469ae539bef80c2e30d2", null ],
+    [ "Step", "classBalloonParty_1_1Game_1_1SettingsMenu.html#af96d91492fc1e4644ca800c5d91dfed5", null ],
     [ "_language", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a2453cd347b7be06082df6f5e17ec64f0", null ],
     [ "_quality", "classBalloonParty_1_1Game_1_1SettingsMenu.html#ae3acf8a4908dd4db6f45d8332c2ee667", null ],
     [ "_subscriptions", "classBalloonParty_1_1Game_1_1SettingsMenu.html#a54a01ea3366879f50eb7d7d87751b87c", null ],

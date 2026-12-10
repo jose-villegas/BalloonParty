@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['quality_0',['Quality',['../classBalloonParty_1_1Localization_1_1LocalizationKeys.html#aed9247292c9f7574de5d0eae9642628f',1,'BalloonParty::Localization::LocalizationKeys']]],
+  ['quality_0',['Quality',['../classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#ae0e8a135f1f291bf59fff1ea918654fe',1,'BalloonParty::Localization::LocalizationKeys::Settings']]],
   ['qualitychoices_1',['QualityChoices',['../classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ac351a05fc9f7d7ff5daf62e0818345b5',1,'BalloonParty::Editor::SettingsMenuBuilder']]],
   ['quantise_2',['Quantise',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafExtractor.html#a7fbe404c55880b4461eb65c3ae9d5391',1,'BalloonParty::Editor::Bush::BushLeafExtractor']]],
   ['queuefor_3',['QueueFor',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html#afa9c95ec80101b4324a8692454836078',1,'BalloonParty::Balloon::Spawner::RejectedBalloonEffect']]],

@@ -50,7 +50,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" target="_top" xlink:title="The string tables, one text file per language, and the font Chinese is drawn in (see Plans/PLAN&#45;Local...">
+<g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" target="_top" xlink:title="The string tables, one text file per language, and the fonts the scripts the game&#39;s own fonts lack ar...">
 <polygon fill="white" stroke="#666666" points="293.5,-103 114.75,-103 114.75,-69.5 293.5,-69.5 293.5,-103"/>
 <text xml:space="preserve" text-anchor="start" x="122.75" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="204.12" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">Localization.ILocalizationSettings</text>

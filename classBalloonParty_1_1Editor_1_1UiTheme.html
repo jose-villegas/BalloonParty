@@ -111,6 +111,7 @@ $(function(){initNavTree('classBalloonParty_1_1Editor_1_1UiTheme.html',''); init
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pac-static-attribs">Static Package Attributes</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Editor_1_1UiTheme-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Editor.UiTheme Class Reference</div></div>
@@ -178,8 +179,12 @@ Static Package Functions</h2></td></tr>
 <tr class="separator:ae3e2f04e41248d985e77854cb9ca9bc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a691c828d447cbd1218f550ab98a8219f" id="r_a691c828d447cbd1218f550ab98a8219f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a691c828d447cbd1218f550ab98a8219f">TintFaces</a> (Transform panel)</td></tr>
 <tr class="separator:a691c828d447cbd1218f550ab98a8219f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18906c4ddb43b014856be181d64a8870" id="r_a18906c4ddb43b014856be181d64a8870"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18906c4ddb43b014856be181d64a8870">Verbatim</a> (TMP_Text label)</td></tr>
+<tr class="separator:a18906c4ddb43b014856be181d64a8870"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abde511d39a3ede2ccedb8a855d86d76c" id="r_abde511d39a3ede2ccedb8a855d86d76c"><td class="memItemLeft" align="right" valign="top">static Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abde511d39a3ede2ccedb8a855d86d76c">Well</a> (Transform panel, <a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html">Kit</a> kit, string name)</td></tr>
 <tr class="separator:abde511d39a3ede2ccedb8a855d86d76c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf552b35e7152d0bc22513f5c2132fed" id="r_abf552b35e7152d0bc22513f5c2132fed"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf552b35e7152d0bc22513f5c2132fed">WrittenByCode</a> (TMP_Text label, bool shrinkToFit=true)</td></tr>
+<tr class="separator:abf552b35e7152d0bc22513f5c2132fed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
 Static Package Attributes</h2></td></tr>
@@ -231,6 +236,11 @@ Static Package Attributes</h2></td></tr>
 <tr class="separator:a43818030b90f9aeb97997ef6e3ba1fa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f58faeb681b0d1daa897e7aca67141f" id="r_a8f58faeb681b0d1daa897e7aca67141f"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f58faeb681b0d1daa897e7aca67141f">WellTextSize</a> = 12f</td></tr>
 <tr class="separator:a8f58faeb681b0d1daa897e7aca67141f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a716c3117a26d382f2da63fc5e095b901" id="r_a716c3117a26d382f2da63fc5e095b901"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a716c3117a26d382f2da63fc5e095b901">SetSource</a> (TMP_Text label, <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d">LabelSource</a> source, string key)</td></tr>
+<tr class="separator:a716c3117a26d382f2da63fc5e095b901"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
@@ -772,6 +782,40 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a716c3117a26d382f2da63fc5e095b901" name="a716c3117a26d382f2da63fc5e095b901"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a716c3117a26d382f2da63fc5e095b901">&#9670;&#160;</a></span>SetSource()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.UiTheme.SetSource </td>
+          <td>(</td>
+          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>label</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d">LabelSource</a></td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac2cc5eae8bc3eb924166d8e9e27dcca6" name="ac2cc5eae8bc3eb924166d8e9e27dcca6"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac2cc5eae8bc3eb924166d8e9e27dcca6">&#9670;&#160;</a></span>Sheen()</h2>
 
@@ -1041,6 +1085,31 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a18906c4ddb43b014856be181d64a8870" name="a18906c4ddb43b014856be181d64a8870"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18906c4ddb43b014856be181d64a8870">&#9670;&#160;</a></span>Verbatim()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.UiTheme.Verbatim </td>
+          <td>(</td>
+          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>label</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="abde511d39a3ede2ccedb8a855d86d76c" name="abde511d39a3ede2ccedb8a855d86d76c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abde511d39a3ede2ccedb8a855d86d76c">&#9670;&#160;</a></span>Well()</h2>
 
@@ -1064,6 +1133,35 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>name</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf552b35e7152d0bc22513f5c2132fed" name="abf552b35e7152d0bc22513f5c2132fed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf552b35e7152d0bc22513f5c2132fed">&#9670;&#160;</a></span>WrittenByCode()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.UiTheme.WrittenByCode </td>
+          <td>(</td>
+          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>label</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>shrinkToFit</em></span><span class="paramdefsep"> = </span><span class="paramdefval">true</span>&#160;)</td>
         </tr>
       </table>
   </td>

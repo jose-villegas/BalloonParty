@@ -1,6 +1,5 @@
 var NAVTREEINDEX1 =
 {
-"DisturbanceTweenExtensions_8cs.html":[7,0,15,4,8],
 "EditModeTestRunner_8cs.html":[7,0,6,10,0],
 "EditorGridHelper_8cs.html":[7,0,6,1,1],
 "EditorNavigationBootstrap_8cs.html":[7,0,15,5,5],
@@ -249,5 +248,6 @@ var NAVTREEINDEX1 =
 "IHitDispatcher_8cs.html":[7,0,15,7,16],
 "IHitable_8cs.html":[7,0,16,1,12],
 "IHostsSpinningItem_8cs.html":[7,0,8,14],
-"IItemConfiguration_8cs.html":[7,0,3,8,0]
+"IItemConfiguration_8cs.html":[7,0,3,8,0],
+"IItemPreviewConfig_8cs.html":[7,0,3,23]
 };

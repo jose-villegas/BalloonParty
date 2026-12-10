@@ -109,8 +109,7 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Localization.html',''); initR
 <div class="header">
   <div class="summary">
 <a href="#namespaces">Namespaces</a> &#124;
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#enum-members">Enumerations</a>  </div>
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Localization Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -122,127 +121,55 @@ Namespaces</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1CjkFontFallback.html">CjkFontFallback</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws Chinese in every font the game uses: makes a dynamic TMP font from <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a71ae375be82c1632a370f2d0358ce6c2" title="The CJK font every TMP font falls back to; null leaves Chinese to TMP&#39;s own fallbacks.">ILocalizationSettings.CjkFont</a> and puts it at the end of TMP's global fallback list, which every font asset falls back to for a character it lacks.  <a href="classBalloonParty_1_1Localization_1_1CjkFontFallback.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1DeviceLanguage.html">DeviceLanguage</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which of the game's languages a device's language gives, and what a choice comes to on it.  <a href="classBalloonParty_1_1Localization_1_1DeviceLanguage.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1DeviceLocale.html">DeviceLocale</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The device's locale as a language tag (<code>pt-BR</code>, <code>zh-Hant-TW</code>), which <a class="el" href="classBalloonParty_1_1Localization_1_1LanguageSet.html#ac5f48862e87e4c830cbc489545ed233f" title="The language a device locale (pt-BR, zh-Hant-TW, es_MX) is written in: the one with the most specific...">LanguageSet.Match</a> turns into a language.  <a href="classBalloonParty_1_1Localization_1_1DeviceLocale.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html">ILanguageSelection</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's side of the language: what they chose, and what Auto gives their device.  <a href="interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html">ILanguageStore</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the player's language choice is kept between launches.  <a href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the player's language choice is kept between launches, as a language code.  <a href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The game's text in the player's language.  <a href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One language the game is written in, as its table's header declares it: its code (<code>pt-BR</code>), its name for itself, the device locales it is picked for, its plural rule, the script fonts it draws in, and the table it inherits from.  <a href="classBalloonParty_1_1Localization_1_1Language.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LanguageSelection.html">LanguageSelection</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's language choice (Model): read from <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches.">ILanguageStore</a> when the app starts and laid on the <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html" title="The string tables and the language they are read in (ILocalizer).">Localizer</a> at once, so the first text written is in it; written back on every change.  <a href="classBalloonParty_1_1Localization_1_1LanguageSelection.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's language choice (Model): read from <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches, as a language code.">ILanguageStore</a> when the app starts and laid on the <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html" title="The string tables and the language they are read in (ILocalizer).">Localizer</a> at once, so the first text written is in it; written back on every change.  <a href="classBalloonParty_1_1Localization_1_1LanguageSelection.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LanguageSet.html">LanguageSet</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every language the game is written in, read from <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a0cf2d0c81555ef5e54ff6a9eb52ba396" title="Every language&#39;s table; the first is the source (English), which every other falls back to.">ILocalizationSettings.Tables</a>: the first table is the source (English), which every other falls back to.  <a href="classBalloonParty_1_1Localization_1_1LanguageSet.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LocalizationArgs.html">LocalizationArgs</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The names a table's templates fill (<code>{level}</code>), so each language puts each value where its grammar wants it.  <a href="classBalloonParty_1_1Localization_1_1LocalizationArgs.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LocalizationKeys.html">LocalizationKeys</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The string-table keys the code writes from, and those the menu builders give the fixed labels they make.  <a href="classBalloonParty_1_1Localization_1_1LocalizationKeys.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The catalogue of string-table keys: one nested class per screen or feature, named for its folder, each key <code>feature.thing</code> in lower snake case (README, Keys).  <a href="classBalloonParty_1_1Localization_1_1LocalizationKeys.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LocalizationRegistration.html">LocalizationRegistration</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app scope's localization: the tables, the player's language, and the Chinese font.  <a href="classBalloonParty_1_1Localization_1_1LocalizationRegistration.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app scope's localization: the tables, the player's language, and the script fonts.  <a href="classBalloonParty_1_1Localization_1_1LocalizationRegistration.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html">Localizer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The string tables and the language they are read in (<a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language.">ILocalizer</a>).  <a href="classBalloonParty_1_1Localization_1_1Localizer.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1LocalizerHost.html">LocalizerHost</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app's <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language.">ILocalizer</a> for <a class="el" href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html" title="A fixed label&#39;s text from the string tables: writes _key&#39;s text into the TMP text beside it when enab...">View.LocalizedText</a>: fixed labels sit in many scenes and prefabs that no scope injects, and the language is app-wide, as navigation is.  <a href="classBalloonParty_1_1Localization_1_1LocalizerHost.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app's <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language.">ILocalizer</a> for <a class="el" href="classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html" title="The one component every TMP label in a scene or prefab carries, saying where its text comes from (Lab...">View.LocalizedText</a>: fixed labels sit in many scenes and prefabs that no scope injects, and the language is app-wide, as navigation is.  <a href="classBalloonParty_1_1Localization_1_1LocalizerHost.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1NamedFormat.html">NamedFormat</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fills a table's template by name: <code>{level}</code>, or <code>{points:N0}</code> with a .NET format after the colon, so a translation puts each value where its grammar wants it.  <a href="classBalloonParty_1_1Localization_1_1NamedFormat.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html">PlayerPrefsLanguageStore</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches.">ILanguageStore</a> as one string in <code>PlayerPrefs</code>.  <a href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html" title="Where the player&#39;s language choice is kept between launches, as a language code.">ILanguageStore</a> as one string in <code>PlayerPrefs</code>: the chosen language's code.  <a href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1PluralRules.html">PluralRules</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which plural form a count takes in each language, by the suffix its table key carries: <code>.one</code> or <code>.other</code>.  <a href="classBalloonParty_1_1Localization_1_1PluralRules.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1PluralRule.html">PluralRule</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which plural form a whole-number count takes, by CLDR category, for one family of languages.  <a href="classBalloonParty_1_1Localization_1_1PluralRule.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1StringTable.html">StringTable</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One language's text, parsed from its table file: a line is <code>key = value</code>, <code>#</code> starts a comment line, blank lines are skipped, and <code><br  />
-</code> in a value is a line break.  <a href="classBalloonParty_1_1Localization_1_1StringTable.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html">ScriptFontFallback</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the scripts the game's own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes a dynamic TMP font from each <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378" title="The script fonts a table&#39;s @fonts names by id, each made into a TMP fallback at startup.">ILocalizationSettings.Fonts</a> entry and puts them at the end of TMP's global fallback list, the current language's (its table's <code>@fonts</code>) first, so Japanese kanji are drawn in the Japanese font and not in the Simplified Chinese one.  <a href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1StringTables.html">StringTables</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parses the tables <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" title="The string tables, one text file per language, and the font Chinese is drawn in (see Plans/PLAN-Local...">ILocalizationSettings</a> holds, one per <a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02" title="A language the game is written in, each with its own string table.">Language</a>.  <a href="classBalloonParty_1_1Localization_1_1StringTables.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
-Enumerations</h2></td></tr>
-<tr class="memitem:ad0c5b2a5f67207c9b95bc61d16783b02" id="r_ad0c5b2a5f67207c9b95bc61d16783b02"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02">Language</a> { <a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02a78463a384a5aa4fad5fa73e2f506ecfc">English</a>
-, <a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02acb5480c32e71778852b08ae1e8712775">Spanish</a>
-, <a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02aa47714e5923624a7cb1afcd41e482beb">ChineseSimplified</a>
- }</td></tr>
-<tr class="memdesc:ad0c5b2a5f67207c9b95bc61d16783b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">A language the game is written in, each with its own string table.  <a href="#ad0c5b2a5f67207c9b95bc61d16783b02">More...</a><br /></td></tr>
-<tr class="separator:ad0c5b2a5f67207c9b95bc61d16783b02"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a571c4f30fc02ab54aaec3b3d42395818" id="r_a571c4f30fc02ab54aaec3b3d42395818"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> { <a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818a06b9281e396db002010bde1de57262eb">Auto</a>
-, <a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818a78463a384a5aa4fad5fa73e2f506ecfc">English</a>
-, <a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818acb5480c32e71778852b08ae1e8712775">Spanish</a>
-, <a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818aa47714e5923624a7cb1afcd41e482beb">ChineseSimplified</a>
- }</td></tr>
-<tr class="memdesc:a571c4f30fc02ab54aaec3b3d42395818"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's choice of language in the settings menu: the device's, or one of the game's.  <a href="#a571c4f30fc02ab54aaec3b3d42395818">More...</a><br /></td></tr>
-<tr class="separator:a571c4f30fc02ab54aaec3b3d42395818"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="ad0c5b2a5f67207c9b95bc61d16783b02" name="ad0c5b2a5f67207c9b95bc61d16783b02"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0c5b2a5f67207c9b95bc61d16783b02">&#9670;&#160;</a></span>Language</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#ad0c5b2a5f67207c9b95bc61d16783b02">BalloonParty.Localization.Language</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>A language the game is written in, each with its own string table. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad0c5b2a5f67207c9b95bc61d16783b02a78463a384a5aa4fad5fa73e2f506ecfc" name="ad0c5b2a5f67207c9b95bc61d16783b02a78463a384a5aa4fad5fa73e2f506ecfc"></a>English&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ad0c5b2a5f67207c9b95bc61d16783b02acb5480c32e71778852b08ae1e8712775" name="ad0c5b2a5f67207c9b95bc61d16783b02acb5480c32e71778852b08ae1e8712775"></a>Spanish&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="ad0c5b2a5f67207c9b95bc61d16783b02aa47714e5923624a7cb1afcd41e482beb" name="ad0c5b2a5f67207c9b95bc61d16783b02aa47714e5923624a7cb1afcd41e482beb"></a>ChineseSimplified&#160;</td><td class="fielddoc"></td></tr>
-</table>
-
-</div>
-</div>
-<a id="a571c4f30fc02ab54aaec3b3d42395818" name="a571c4f30fc02ab54aaec3b3d42395818"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a571c4f30fc02ab54aaec3b3d42395818">&#9670;&#160;</a></span>LanguageChoice</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#a571c4f30fc02ab54aaec3b3d42395818">BalloonParty.Localization.LanguageChoice</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>The player's choice of language in the settings menu: the device's, or one of the game's. </p>
-<p>Kept by name, and the settings menu's buttons pass it as a number, so append new values at the end. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a571c4f30fc02ab54aaec3b3d42395818a06b9281e396db002010bde1de57262eb" name="a571c4f30fc02ab54aaec3b3d42395818a06b9281e396db002010bde1de57262eb"></a>Auto&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a571c4f30fc02ab54aaec3b3d42395818a78463a384a5aa4fad5fa73e2f506ecfc" name="a571c4f30fc02ab54aaec3b3d42395818a78463a384a5aa4fad5fa73e2f506ecfc"></a>English&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a571c4f30fc02ab54aaec3b3d42395818acb5480c32e71778852b08ae1e8712775" name="a571c4f30fc02ab54aaec3b3d42395818acb5480c32e71778852b08ae1e8712775"></a>Spanish&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a571c4f30fc02ab54aaec3b3d42395818aa47714e5923624a7cb1afcd41e482beb" name="a571c4f30fc02ab54aaec3b3d42395818aa47714e5923624a7cb1afcd41e482beb"></a>ChineseSimplified&#160;</td><td class="fielddoc"></td></tr>
-</table>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

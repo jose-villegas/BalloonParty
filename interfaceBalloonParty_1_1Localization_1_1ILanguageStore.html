@@ -114,7 +114,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Localization_1_1ILanguageStor
 </div><!--header-->
 <div class="contents">
 
-<p>Where the player's language choice is kept between launches.  
+<p>Where the player's language choice is kept between launches, as a language code.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Localization.ILanguageStore:</div>
@@ -128,14 +128,14 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Localization_1_1ILanguageStor
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a77a89dffa6d16f1fcd1790b168413c1d" id="r_a77a89dffa6d16f1fcd1790b168413c1d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77a89dffa6d16f1fcd1790b168413c1d">Flush</a> ()</td></tr>
 <tr class="separator:a77a89dffa6d16f1fcd1790b168413c1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5158e64285fd4c9157531a9c0f1e1866" id="r_a5158e64285fd4c9157531a9c0f1e1866"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5158e64285fd4c9157531a9c0f1e1866">Read</a> ()</td></tr>
-<tr class="memdesc:a5158e64285fd4c9157531a9c0f1e1866"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kept choice, or Auto if none is kept.  <br /></td></tr>
-<tr class="separator:a5158e64285fd4c9157531a9c0f1e1866"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7a97cd38dc25760d96f58b9ce433474b" id="r_a7a97cd38dc25760d96f58b9ce433474b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a97cd38dc25760d96f58b9ce433474b">Write</a> (<a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> choice)</td></tr>
-<tr class="separator:a7a97cd38dc25760d96f58b9ce433474b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6092927562aec89c49016a45166f2e58" id="r_a6092927562aec89c49016a45166f2e58"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6092927562aec89c49016a45166f2e58">Read</a> ()</td></tr>
+<tr class="memdesc:a6092927562aec89c49016a45166f2e58"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kept language's code, or empty for Auto.  <br /></td></tr>
+<tr class="separator:a6092927562aec89c49016a45166f2e58"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b8c8caa33ebfd4170f2f47d19148482" id="r_a8b8c8caa33ebfd4170f2f47d19148482"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b8c8caa33ebfd4170f2f47d19148482">Write</a> (string code)</td></tr>
+<tr class="separator:a8b8c8caa33ebfd4170f2f47d19148482"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Where the player's language choice is kept between launches. </p>
+<div class="textblock"><p>Where the player's language choice is kept between launches, as a language code. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a77a89dffa6d16f1fcd1790b168413c1d" name="a77a89dffa6d16f1fcd1790b168413c1d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77a89dffa6d16f1fcd1790b168413c1d">&#9670;&#160;</a></span>Flush()</h2>
@@ -156,14 +156,14 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a5158e64285fd4c9157531a9c0f1e1866" name="a5158e64285fd4c9157531a9c0f1e1866"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5158e64285fd4c9157531a9c0f1e1866">&#9670;&#160;</a></span>Read()</h2>
+<a id="a6092927562aec89c49016a45166f2e58" name="a6092927562aec89c49016a45166f2e58"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6092927562aec89c49016a45166f2e58">&#9670;&#160;</a></span>Read()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a> BalloonParty.Localization.ILanguageStore.Read </td>
+          <td class="memname">string BalloonParty.Localization.ILanguageStore.Read </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -171,14 +171,14 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The kept choice, or Auto if none is kept. </p>
+<p>The kept language's code, or empty for Auto. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#a10608f50f6121f2fa9a25825ee045505">BalloonParty.Localization.PlayerPrefsLanguageStore</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#ae52fa6887a419881e525daff2a47c9f5">BalloonParty.Localization.PlayerPrefsLanguageStore</a>.</p>
 
 </div>
 </div>
-<a id="a7a97cd38dc25760d96f58b9ce433474b" name="a7a97cd38dc25760d96f58b9ce433474b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a97cd38dc25760d96f58b9ce433474b">&#9670;&#160;</a></span>Write()</h2>
+<a id="a8b8c8caa33ebfd4170f2f47d19148482" name="a8b8c8caa33ebfd4170f2f47d19148482"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b8c8caa33ebfd4170f2f47d19148482">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -186,13 +186,13 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Localization.ILanguageStore.Write </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Localization.html#a571c4f30fc02ab54aaec3b3d42395818">LanguageChoice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span></td><td>)</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>code</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#a8982c5e903e8d2c227716609bd838590">BalloonParty.Localization.PlayerPrefsLanguageStore</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html#a63bae9906f92144a200843e10b0061e1">BalloonParty.Localization.PlayerPrefsLanguageStore</a>.</p>
 
 </div>
 </div>

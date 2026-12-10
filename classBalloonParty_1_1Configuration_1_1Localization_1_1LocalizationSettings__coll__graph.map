@@ -1,7 +1,9 @@
 <map id="BalloonParty.Configuration.Localization.LocalizationSettings" name="BalloonParty.Configuration.Localization.LocalizationSettings">
-<area shape="rect" id="Node000001" title="Inspector&#45;authored ILocalizationSettings." alt="" coords="56,98,291,143"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,134,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,49,151,97,146,98,95,54"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" title="The string tables, one text file per language, and the font Chinese is drawn in (see Plans/PLAN&#45;Local..." alt="" coords="158,5,397,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="244,59,200,100,197,95,239,61"/>
+<area shape="rect" id="Node000001" title="Inspector&#45;authored ILocalizationSettings." alt="" coords="336,57,570,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="60,5,189,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="204,31,337,56,333,59,204,36"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" title="The string tables, one text file per language, and the fonts the scripts the game&#39;s own fonts lack ar..." alt="" coords="5,57,244,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,77,338,79,333,80,260,82"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Configuration_1_1Localization_1_1ScriptFont.html" title="A font for scripts the game&#39;s own fonts lack, under the id the tables&#39; @fonts name it by." alt="" coords="26,126,223,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="238,122,341,103,347,102,239,127"/>
 </map>

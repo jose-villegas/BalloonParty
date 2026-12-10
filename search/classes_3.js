@@ -14,7 +14,7 @@ var searchData=
   ['deflectchainrule_11',['DeflectChainRule',['../classBalloonParty_1_1Shared_1_1DeflectChainRule.html',1,'BalloonParty::Shared']]],
   ['deflectoractormodel_12',['DeflectorActorModel',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html',1,'BalloonParty::Slots::Actor::Archetype']]],
   ['deflectorcircle_13',['DeflectorCircle',['../structBalloonParty_1_1Shared_1_1DeflectorCircle.html',1,'BalloonParty::Shared']]],
-  ['devicelanguage_14',['DeviceLanguage',['../classBalloonParty_1_1Localization_1_1DeviceLanguage.html',1,'BalloonParty::Localization']]],
+  ['devicelocale_14',['DeviceLocale',['../classBalloonParty_1_1Localization_1_1DeviceLocale.html',1,'BalloonParty::Localization']]],
   ['deviceprofile_15',['DeviceProfile',['../structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html',1,'BalloonParty::Shared::Quality']]],
   ['devlogconsole_16',['DevLogConsole',['../classBalloonParty_1_1Cheats_1_1DevLogConsole.html',1,'BalloonParty::Cheats']]],
   ['dig_17',['Dig',['../structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html',1,'BalloonParty::Scenario::View::WaterRippleBuffer']]],

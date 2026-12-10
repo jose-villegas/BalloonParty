@@ -189,7 +189,6 @@ var NAVTREEINDEX0 =
 "Cinematic_8cs.html":[7,0,15,5,0],
 "CinematicsSettings_8cs.html":[7,0,3,3,2],
 "CircleContact_8cs.html":[7,0,15,18],
-"CjkFontFallback_8cs.html":[7,0,9,1],
 "ClearShotsInFlightMessage_8cs.html":[7,0,15,7,8],
 "ClearingView_8cs.html":[7,0,5,4],
 "ClipPickMode_8cs.html":[7,0,0,0,2],
@@ -234,7 +233,7 @@ var NAVTREEINDEX0 =
 "DeflectChainRule_8cs.html":[7,0,15,20],
 "DeflectorActorModel_8cs.html":[7,0,16,0,0,10],
 "DevLogConsole_8cs.html":[7,0,2,9],
-"DeviceLanguage_8cs.html":[7,0,9,2],
+"DeviceLocale_8cs.html":[7,0,9,1],
 "DeviceProfile_8cs.html":[7,0,15,10,0],
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
 "DiscoBalloonModel_8cs.html":[7,0,1,2,6],
@@ -249,5 +248,6 @@ var NAVTREEINDEX0 =
 "DisturbanceFieldService_8cs.html":[7,0,15,3,2],
 "DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
 "DisturbancePulseExtensions_8cs.html":[7,0,15,4,7],
-"DisturbanceStampCheat_8cs.html":[7,0,2,10]
+"DisturbanceStampCheat_8cs.html":[7,0,2,10],
+"DisturbanceTweenExtensions_8cs.html":[7,0,15,4,8]
 };

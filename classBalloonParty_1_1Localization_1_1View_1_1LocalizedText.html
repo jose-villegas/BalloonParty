@@ -115,7 +115,7 @@ $(function(){initNavTree('classBalloonParty_1_1Localization_1_1View_1_1Localized
 </div><!--header-->
 <div class="contents">
 
-<p>A fixed label's text from the string tables: writes <a class="el" href="#a67e11878b7f16e3fabef8db2f7c29680">_key</a>'s text into the TMP text beside it when enabled, and again whenever the language changes.  
+<p>The one component every TMP label in a scene or prefab carries, saying where its text comes from (<a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d" title="Where a label&#39;s text comes from (LocalizedText).">LabelSource</a>).  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Localization.View.LocalizedText:</div>
@@ -147,14 +147,20 @@ Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a67e11878b7f16e3fabef8db2f7c29680" id="r_a67e11878b7f16e3fabef8db2f7c29680"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67e11878b7f16e3fabef8db2f7c29680">_key</a></td></tr>
 <tr class="separator:a67e11878b7f16e3fabef8db2f7c29680"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b849cb1c58692b66d38aa1e2bb75c5a" id="r_a8b849cb1c58692b66d38aa1e2bb75c5a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b849cb1c58692b66d38aa1e2bb75c5a">_minScale</a> = 0.6f</td></tr>
+<tr class="separator:a8b849cb1c58692b66d38aa1e2bb75c5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3941982d6105aa36f3d9c1a02ee37cd6" id="r_a3941982d6105aa36f3d9c1a02ee37cd6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3941982d6105aa36f3d9c1a02ee37cd6">_shrinkToFit</a> = true</td></tr>
+<tr class="separator:a3941982d6105aa36f3d9c1a02ee37cd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e7f0157cb4856ef99cb7c6997bea7d8" id="r_a9e7f0157cb4856ef99cb7c6997bea7d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d">LabelSource</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e7f0157cb4856ef99cb7c6997bea7d8">_source</a> = <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba">LabelSource.Key</a></td></tr>
+<tr class="separator:a9e7f0157cb4856ef99cb7c6997bea7d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af243965199c90e0eae4936444163e27c" id="r_af243965199c90e0eae4936444163e27c"><td class="memItemLeft" align="right" valign="top">IDisposable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af243965199c90e0eae4936444163e27c">_subscription</a></td></tr>
 <tr class="separator:af243965199c90e0eae4936444163e27c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a502b4d94aa33d0a15bcca3feab05d671" id="r_a502b4d94aa33d0a15bcca3feab05d671"><td class="memItemLeft" align="right" valign="top">TMP_Text&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a502b4d94aa33d0a15bcca3feab05d671">_text</a></td></tr>
 <tr class="separator:a502b4d94aa33d0a15bcca3feab05d671"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A fixed label's text from the string tables: writes <a class="el" href="#a67e11878b7f16e3fabef8db2f7c29680">_key</a>'s text into the TMP text beside it when enabled, and again whenever the language changes. </p>
-<p>Out of play (no app scope) the authored text stays, so the label reads in English in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>. An empty key leaves the text alone, for a label in a prefab whose instances each set their key as an override. </p>
+<div class="textblock"><p>The one component every TMP label in a scene or prefab carries, saying where its text comes from (<a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d" title="Where a label&#39;s text comes from (LocalizedText).">LabelSource</a>). </p>
+<p>A <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba" title="A string-table key on the label: fixed text, written in the player&#39;s language.">LabelSource.Key</a> label shows its key's text from the string tables, written when enabled and again on every language change; an empty key is left to each instance of the prefab to set as an override. A <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925daca0dbad92a874b2f69b549293387925e" title="A script writes it from the string tables (a score line, a card&#39;s name, a caption).">LabelSource.Code</a> label is written by a script from the tables, and a <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925da9125d6de13eac2095f2dfc0d817bba12" title="No words to translate: a number, a mark, a symbol.">LabelSource.Verbatim</a> one holds no words (a number, a mark). Out of play the authored English shows. Unless told not to, a worded label shrinks to fit its box (TMP auto-size, down to <a class="el" href="#a8b849cb1c58692b66d38aa1e2bb75c5a">_minScale</a> of its authored size), so a long word in another language never spills or cuts. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a833bfc49ae73f64b297b13025db4cee1" name="a833bfc49ae73f64b297b13025db4cee1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a833bfc49ae73f64b297b13025db4cee1">&#9670;&#160;</a></span>Awake()</h2>
@@ -268,6 +274,72 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">string BalloonParty.Localization.View.LocalizedText._key</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8b849cb1c58692b66d38aa1e2bb75c5a" name="a8b849cb1c58692b66d38aa1e2bb75c5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b849cb1c58692b66d38aa1e2bb75c5a">&#9670;&#160;</a></span>_minScale</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Localization.View.LocalizedText._minScale = 0.6f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3941982d6105aa36f3d9c1a02ee37cd6" name="a3941982d6105aa36f3d9c1a02ee37cd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3941982d6105aa36f3d9c1a02ee37cd6">&#9670;&#160;</a></span>_shrinkToFit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Localization.View.LocalizedText._shrinkToFit = true</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e7f0157cb4856ef99cb7c6997bea7d8" name="a9e7f0157cb4856ef99cb7c6997bea7d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e7f0157cb4856ef99cb7c6997bea7d8">&#9670;&#160;</a></span>_source</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925d">LabelSource</a> BalloonParty.Localization.View.LocalizedText._source = <a class="el" href="namespaceBalloonParty_1_1Localization_1_1View.html#a216add229cf6eff2fe85a8f66dca925da897356954c2cd3d41b221e3f24f99bba">LabelSource.Key</a></td>
         </tr>
       </table>
   </td>

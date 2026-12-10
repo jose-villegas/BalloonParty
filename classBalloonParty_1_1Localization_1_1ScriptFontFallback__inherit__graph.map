@@ -1,0 +1,5 @@
+<map id="BalloonParty.Localization.ScriptFontFallback" name="BalloonParty.Localization.ScriptFontFallback">
+<area shape="rect" id="Node000001" title="Draws the scripts the game&#39;s own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes ..." alt="" coords="5,81,193,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="24,5,174,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,101,81,97,79,97,51"/>
+</map>

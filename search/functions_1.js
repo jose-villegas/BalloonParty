@@ -48,7 +48,7 @@ var searchData=
   ['band_45',['Band',['../classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a00a57a0a78a86a6083b246ec471306d5',1,'BalloonParty::Editor::SettingsMenuBuilder']]],
   ['bankcutcharge_46',['BankCutCharge',['../classBalloonParty_1_1Solver_1_1ShotSimulator.html#a91d920647d78ab92fa18827bba591744',1,'BalloonParty::Solver::ShotSimulator']]],
   ['baseadjustments_47',['BaseAdjustments',['../classBalloonParty_1_1Scenario_1_1View_1_1ScenarioGradeView.html#a4dbef42248cad6470a6ed4eba7b30a28',1,'BalloonParty::Scenario::View::ScenarioGradeView']]],
-  ['basekey_48',['BaseKey',['../classBalloonParty_1_1Localization_1_1PluralRules.html#a3f572a49efdbfed04dda5e9a75f3667a',1,'BalloonParty::Localization::PluralRules']]],
+  ['basekey_48',['BaseKey',['../classBalloonParty_1_1Localization_1_1PluralRule.html#a789d304c4053ab5762ace026839d4fcd',1,'BalloonParty::Localization::PluralRule']]],
   ['batchunchanged_49',['BatchUnchanged',['../classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#a5c65d7fbea9fbbe388db198ddc85dc88',1,'BalloonParty::Shared::SceneLight::SceneLightFieldService']]],
   ['bearingline_50',['BearingLine',['../structBalloonParty_1_1Shared_1_1BumperKick_1_1BearingLine.html#a1b10b224e7f78e34950937e1b486f431',1,'BalloonParty::Shared::BumperKick::BearingLine']]],
   ['beatphase_51',['BeatPhase',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#ad6976b09948899ec0dbd047361305d59',1,'BalloonParty::Balloon::Controller::BalloonBalancer']]],

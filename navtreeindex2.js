@@ -1,11 +1,10 @@
 var NAVTREEINDEX2 =
 {
-"IItemPreviewConfig_8cs.html":[7,0,3,23],
 "IItemRangePreview_8cs.html":[7,0,8,5,2],
 "IItemView_8cs.html":[7,0,8,16],
 "IItem_8cs.html":[7,0,8,15],
-"ILanguageSelection_8cs.html":[7,0,9,3],
-"ILanguageStore_8cs.html":[7,0,9,4],
+"ILanguageSelection_8cs.html":[7,0,9,2],
+"ILanguageStore_8cs.html":[7,0,9,3],
 "ILaunchAscent_8cs.html":[7,0,7,21],
 "ILaunchChoiceView_8cs.html":[7,0,7,22],
 "ILaunchReturn_8cs.html":[7,0,7,23],
@@ -17,7 +16,7 @@ var NAVTREEINDEX2 =
 "ILevelStep_8cs.html":[7,0,3,9,12],
 "ILevelThresholds_8cs.html":[7,0,7,7,4],
 "ILocalizationSettings_8cs.html":[7,0,3,10,0],
-"ILocalizer_8cs.html":[7,0,9,5],
+"ILocalizer_8cs.html":[7,0,9,4],
 "ILossForecast_8cs.html":[7,0,7,6,1],
 "IMelodicContext_8cs.html":[7,0,0,13],
 "IMushroomBlast_8cs.html":[7,0,15,29],
@@ -181,9 +180,10 @@ var NAVTREEINDEX2 =
 "JsonLinesTelemetrySink_8cs.html":[7,0,7,10,14],
 "JumpToScenarioCheat_8cs.html":[7,0,2,16],
 "KeepOut_8cs.html":[7,0,19,2,2],
-"LanguageChoice_8cs.html":[7,0,9,7],
-"LanguageSelection_8cs.html":[7,0,9,8],
-"Language_8cs.html":[7,0,9,6],
+"LabelSource_8cs.html":[7,0,9,0,0],
+"LanguageSelection_8cs.html":[7,0,9,6],
+"LanguageSet_8cs.html":[7,0,9,7],
+"Language_8cs.html":[7,0,9,5],
 "LaserCross_8cs.html":[7,0,8,2,0],
 "LaserItemHandler_8cs.html":[7,0,8,2,1],
 "LaserItemRotation_8cs.html":[7,0,8,27],
@@ -247,7 +247,7 @@ var NAVTREEINDEX2 =
 "LightningItemHandler_8cs.html":[7,0,8,3,4],
 "LightningRangePreview_8cs.html":[7,0,8,5,12],
 "ListExtensions_8cs.html":[7,0,15,4,12],
+"LocalizationArgs_8cs.html":[7,0,9,8],
 "LocalizationKeys_8cs.html":[7,0,9,9],
-"LocalizationRegistration_8cs.html":[7,0,9,10],
-"LocalizationSettings_8cs.html":[7,0,3,10,1]
+"LocalizationRegistration_8cs.html":[7,0,9,10]
 };

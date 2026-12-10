@@ -1,6 +1,7 @@
 var NAVTREEINDEX3 =
 {
-"LocalizedText_8cs.html":[7,0,9,0,0],
+"LocalizationSettings_8cs.html":[7,0,3,10,1],
+"LocalizedText_8cs.html":[7,0,9,0,1],
 "LocalizerHost_8cs.html":[7,0,9,12],
 "Localizer_8cs.html":[7,0,9,11],
 "Log_8cs.html":[7,0,15,2,3],
@@ -64,6 +65,7 @@ var NAVTREEINDEX3 =
 "MusicalNoteAttribute_8cs.html":[7,0,15,46],
 "MusicalNoteDrawer_8cs.html":[7,0,6,37],
 "MusicalPitchExtensions_8cs.html":[7,0,15,4,13],
+"NamedFormat_8cs.html":[7,0,9,13],
 "NavigationCameraReveal_8cs.html":[7,0,5,12],
 "NavigationReadyGate_8cs.html":[7,0,15,5,10],
 "NavigationService_8cs.html":[7,0,15,5,11],
@@ -146,9 +148,9 @@ var NAVTREEINDEX3 =
 "PlayerNeed_8cs.html":[7,0,7,0,6],
 "PlayerPrefsAudioVolumeStore_8cs.html":[7,0,0,17],
 "PlayerPrefsGraphicsQualityStore_8cs.html":[7,0,15,10,10],
-"PlayerPrefsLanguageStore_8cs.html":[7,0,9,13],
+"PlayerPrefsLanguageStore_8cs.html":[7,0,9,14],
 "PlayerPrefsRunSave_8cs.html":[7,0,7,8,19],
-"PluralRules_8cs.html":[7,0,9,14],
+"PluralRule_8cs.html":[7,0,9,15],
 "PointFocus_8cs.html":[7,0,7,2,16],
 "PoolChannel_8cs.html":[7,0,15,9,9],
 "PoolManagerExtensions_8cs.html":[7,0,15,4,14],
@@ -247,7 +249,5 @@ var NAVTREEINDEX3 =
 "RibbonPiece_8cs.html":[7,0,19,1,3],
 "RibbonStrike_8cs.html":[7,0,19,1,4],
 "RipeBubbleBurstMessage_8cs.html":[7,0,15,7,48],
-"RipeBubbleBurstView_8cs.html":[7,0,1,6,25],
-"RipeBubbleBurst_8cs.html":[7,0,1,0,15],
-"RipeBubbleRule_8cs.html":[7,0,1,0,16]
+"RipeBubbleBurstView_8cs.html":[7,0,1,6,25]
 };

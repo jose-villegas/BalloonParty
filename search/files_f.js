@@ -77,7 +77,7 @@ var searchData=
   ['playerprefsgraphicsqualitystore_2ecs_74',['PlayerPrefsGraphicsQualityStore.cs',['../PlayerPrefsGraphicsQualityStore_8cs.html',1,'']]],
   ['playerprefslanguagestore_2ecs_75',['PlayerPrefsLanguageStore.cs',['../PlayerPrefsLanguageStore_8cs.html',1,'']]],
   ['playerprefsrunsave_2ecs_76',['PlayerPrefsRunSave.cs',['../PlayerPrefsRunSave_8cs.html',1,'']]],
-  ['pluralrules_2ecs_77',['PluralRules.cs',['../PluralRules_8cs.html',1,'']]],
+  ['pluralrule_2ecs_77',['PluralRule.cs',['../PluralRule_8cs.html',1,'']]],
   ['pointfocus_2ecs_78',['PointFocus.cs',['../PointFocus_8cs.html',1,'']]],
   ['poolableparticle_2ecs_79',['PoolableParticle.cs',['../PoolableParticle_8cs.html',1,'']]],
   ['poolchannel_2ecs_80',['PoolChannel.cs',['../PoolChannel_8cs.html',1,'']]],

@@ -127,15 +127,14 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Localization_1_1ILocalizer.ht
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a9e2f923e477ee9f9decd661cec215a31" id="r_a9e2f923e477ee9f9decd661cec215a31"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e2f923e477ee9f9decd661cec215a31">Format</a> (string key, object arg)</td></tr>
-<tr class="memdesc:a9e2f923e477ee9f9decd661cec215a31"><td class="mdescLeft">&#160;</td><td class="mdescRight">The key's text as a string.Format(string, object) template, numbers in the device's format.  <br /></td></tr>
-<tr class="separator:a9e2f923e477ee9f9decd661cec215a31"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7c50f6d2af4405b479f7bf54889f7d27" id="r_a7c50f6d2af4405b479f7bf54889f7d27"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c50f6d2af4405b479f7bf54889f7d27">Format</a> (string key, object first, object second)</td></tr>
-<tr class="separator:a7c50f6d2af4405b479f7bf54889f7d27"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a999be15f2030207344abcda19fdf51de" id="r_a999be15f2030207344abcda19fdf51de"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a999be15f2030207344abcda19fdf51de">Format</a> (string key, string firstName, object firstValue, string secondName, object secondValue)</td></tr>
+<tr class="separator:a999be15f2030207344abcda19fdf51de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb609fec47f1b59e97a68157deb12fe3" id="r_aeb609fec47f1b59e97a68157deb12fe3"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb609fec47f1b59e97a68157deb12fe3">Format</a> (string key, string name, object value)</td></tr>
+<tr class="separator:aeb609fec47f1b59e97a68157deb12fe3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14866d948ac6f8f317ece82f442b5445" id="r_a14866d948ac6f8f317ece82f442b5445"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14866d948ac6f8f317ece82f442b5445">Get</a> (string key)</td></tr>
 <tr class="separator:a14866d948ac6f8f317ece82f442b5445"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0cac5b90988e6561eb964ff24fb8eeb2" id="r_a0cac5b90988e6561eb964ff24fb8eeb2"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0cac5b90988e6561eb964ff24fb8eeb2">Plural</a> (string key, long count)</td></tr>
-<tr class="memdesc:a0cac5b90988e6561eb964ff24fb8eeb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The key's form for <em>count</em>  (<code>key.one</code> or <code>key.other</code>, by the language's plural rule; plain <code>key</code> where the table has no forms), formatted with the count as <code>{0}</code>.  <br /></td></tr>
+<tr class="memdesc:a0cac5b90988e6561eb964ff24fb8eeb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">The key's form for <em>count</em>  by the language's plural rule (<code>key.one</code>, <code>key.few</code>...; plain <code>key</code> where the table gives one text), with the count as <code>{count}</code>.  <br /></td></tr>
 <tr class="separator:a0cac5b90988e6561eb964ff24fb8eeb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aca530a00f560f35eedfe7d7ed95444bd" id="r_aca530a00f560f35eedfe7d7ed95444bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aca530a00f560f35eedfe7d7ed95444bd">TryGet</a> (string key, out string text)</td></tr>
 <tr class="memdesc:aca530a00f560f35eedfe7d7ed95444bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The key's text, or false if no table has the key (nothing is logged).  <br /></td></tr>
@@ -143,16 +142,19 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
-<tr class="memitem:a88e67d46b4569e835b2224f8d95ea1a6" id="r_a88e67d46b4569e835b2224f8d95ea1a6"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; <a class="el" href="namespaceBalloonParty_1_1Localization.html#ad0c5b2a5f67207c9b95bc61d16783b02">Language</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88e67d46b4569e835b2224f8d95ea1a6">Language</a><code> [get]</code></td></tr>
+<tr class="memitem:a88e67d46b4569e835b2224f8d95ea1a6" id="r_a88e67d46b4569e835b2224f8d95ea1a6"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; <a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88e67d46b4569e835b2224f8d95ea1a6">Language</a><code> [get]</code></td></tr>
 <tr class="memdesc:a88e67d46b4569e835b2224f8d95ea1a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">The language text is written in; text on screen is written again when it changes.  <br /></td></tr>
 <tr class="separator:a88e67d46b4569e835b2224f8d95ea1a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adebc616c14e25bc57a45e54b939de59a" id="r_adebc616c14e25bc57a45e54b939de59a"><td class="memItemLeft" align="right" valign="top">IReadOnlyList&lt; <a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adebc616c14e25bc57a45e54b939de59a">Languages</a><code> [get]</code></td></tr>
+<tr class="memdesc:adebc616c14e25bc57a45e54b939de59a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Every language the game is written in, the source first.  <br /></td></tr>
+<tr class="separator:adebc616c14e25bc57a45e54b939de59a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The game's text in the player's language. </p>
-<p>A key missing from that language's table is written in English and logged once; a key in no table is written as the key and logged once as an error. </p>
+<p>Keys come from <a class="el" href="classBalloonParty_1_1Localization_1_1LocalizationKeys.html" title="The catalogue of string-table keys: one nested class per screen or feature, named for its folder,...">LocalizationKeys</a>; a template's values are filled by name (<a class="el" href="classBalloonParty_1_1Localization_1_1LocalizationArgs.html" title="The names a table&#39;s templates fill ({level}), so each language puts each value where its grammar want...">LocalizationArgs</a>, <a class="el" href="classBalloonParty_1_1Localization_1_1NamedFormat.html" title="Fills a table&#39;s template by name: {level}, or {points:N0} with a .NET format after the colon,...">NamedFormat</a>). A key missing from the language's table is written from the source table and logged once; a key in no table is written as the key and logged once as an error. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a9e2f923e477ee9f9decd661cec215a31" name="a9e2f923e477ee9f9decd661cec215a31"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e2f923e477ee9f9decd661cec215a31">&#9670;&#160;</a></span>Format() <span class="overload">[1/2]</span></h2>
+<a id="a999be15f2030207344abcda19fdf51de" name="a999be15f2030207344abcda19fdf51de"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a999be15f2030207344abcda19fdf51de">&#9670;&#160;</a></span>Format() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -165,19 +167,32 @@ Properties</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>arg</em></span>&#160;)</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>firstName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>firstValue</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>secondName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>secondValue</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>The key's text as a string.Format(string, object) template, numbers in the device's format. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#af976925153a34fc7af92f00c6641c7ee">BalloonParty.Localization.Localizer</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#a3e17007ceda01b23f4f51f490c8c667b">BalloonParty.Localization.Localizer</a>.</p>
 
 </div>
 </div>
-<a id="a7c50f6d2af4405b479f7bf54889f7d27" name="a7c50f6d2af4405b479f7bf54889f7d27"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7c50f6d2af4405b479f7bf54889f7d27">&#9670;&#160;</a></span>Format() <span class="overload">[2/2]</span></h2>
+<a id="aeb609fec47f1b59e97a68157deb12fe3" name="aeb609fec47f1b59e97a68157deb12fe3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb609fec47f1b59e97a68157deb12fe3">&#9670;&#160;</a></span>Format() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -190,17 +205,17 @@ Properties</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>second</em></span>&#160;)</td>
+          <td class="paramtype">object</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#adf1358eadea21ef1f5732fa5b4bb176c">BalloonParty.Localization.Localizer</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#a5324bf4a88e606d61d9106f6ecdd59df">BalloonParty.Localization.Localizer</a>.</p>
 
 </div>
 </div>
@@ -242,7 +257,7 @@ Properties</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>The key's form for <em>count</em>  (<code>key.one</code> or <code>key.other</code>, by the language's plural rule; plain <code>key</code> where the table has no forms), formatted with the count as <code>{0}</code>. </p>
+<p>The key's form for <em>count</em>  by the language's plural rule (<code>key.one</code>, <code>key.few</code>...; plain <code>key</code> where the table gives one text), with the count as <code>{count}</code>. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#ada7143b505adfed50c0f24978a170411">BalloonParty.Localization.Localizer</a>.</p>
 
@@ -284,7 +299,7 @@ Properties</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">IReadOnlyReactiveProperty&lt;<a class="el" href="namespaceBalloonParty_1_1Localization.html#ad0c5b2a5f67207c9b95bc61d16783b02">Language</a>&gt; BalloonParty.Localization.ILocalizer.Language</td>
+          <td class="memname">IReadOnlyReactiveProperty&lt;<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a>&gt; BalloonParty.Localization.ILocalizer.Language</td>
         </tr>
       </table>
   </td>
@@ -297,6 +312,32 @@ Properties</h2></td></tr>
 <p>The language text is written in; text on screen is written again when it changes. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#a318ca66af1fc2cc0c98912571ea2d84e">BalloonParty.Localization.Localizer</a>.</p>
+
+</div>
+</div>
+<a id="adebc616c14e25bc57a45e54b939de59a" name="adebc616c14e25bc57a45e54b939de59a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adebc616c14e25bc57a45e54b939de59a">&#9670;&#160;</a></span>Languages</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IReadOnlyList&lt;<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a>&gt; BalloonParty.Localization.ILocalizer.Languages</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Every language the game is written in, the source first. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1Localizer.html#a4da57797738a3f021f9a567270a91e5a">BalloonParty.Localization.Localizer</a>.</p>
 
 </div>
 </div>

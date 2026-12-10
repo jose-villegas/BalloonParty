@@ -13,7 +13,7 @@ var searchData=
   ['deflectchainmessage_2ecs_10',['DeflectChainMessage.cs',['../DeflectChainMessage_8cs.html',1,'']]],
   ['deflectchainrule_2ecs_11',['DeflectChainRule.cs',['../DeflectChainRule_8cs.html',1,'']]],
   ['deflectoractormodel_2ecs_12',['DeflectorActorModel.cs',['../DeflectorActorModel_8cs.html',1,'']]],
-  ['devicelanguage_2ecs_13',['DeviceLanguage.cs',['../DeviceLanguage_8cs.html',1,'']]],
+  ['devicelocale_2ecs_13',['DeviceLocale.cs',['../DeviceLocale_8cs.html',1,'']]],
   ['deviceprofile_2ecs_14',['DeviceProfile.cs',['../DeviceProfile_8cs.html',1,'']]],
   ['devlogconsole_2ecs_15',['DevLogConsole.cs',['../DevLogConsole_8cs.html',1,'']]],
   ['discoballlook_2ecs_16',['DiscoBallLook.cs',['../DiscoBallLook_8cs.html',1,'']]],
