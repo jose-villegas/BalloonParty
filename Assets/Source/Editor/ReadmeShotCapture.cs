@@ -707,7 +707,8 @@ namespace BalloonParty.Editor
                 }
 
                 DropClip();
-                Missed(highlight, attempt, $"the shot didn't set off {highlight.Shot} {highlight.Then}");
+                var setOff = Seen.Count > 0 ? string.Join(",", Seen) : "nothing";
+                Missed(highlight, attempt, $"the shot set off {setOff}, not all of {string.Join(",", highlight.Shown)}");
             }
 
             Moments.AppendLine(FormattableString.Invariant(
@@ -876,7 +877,8 @@ namespace BalloonParty.Editor
             }
         }
 
-        // The cut out: on a ball still in flight, or else on the next shot's, a moment after it leaves.
+        // The cut out: on a ball still in flight, or else on the next shot's, a moment after it leaves. A board
+        // with no ball left to load (the level won or lost) cuts where it stands.
         private static async Awaitable FilmLeadOut()
         {
             if (Resolve<IProjectileRegistry>().InFlightCount > 0)
@@ -885,6 +887,11 @@ namespace BalloonParty.Editor
             }
 
             await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+            if (Thrower()?.IsReadyToFire() != true)
+            {
+                return;
+            }
+
             var next = Aim("");
             if (!float.IsNaN(next))
             {
