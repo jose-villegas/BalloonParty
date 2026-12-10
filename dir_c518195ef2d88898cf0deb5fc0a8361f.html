@@ -133,7 +133,7 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Short handwritten heads-ups that tell the player what just happened, written on as if by a pencil. Built in phases from <code><a class="el" href="PLAN-HeadsUp_8md.html">Plans/PLAN-HeadsUp.md</a></code>. This folder draws them; which ones show, and when, is <code>Game/HeadsUp/</code>.</p>
-<h1><a class="anchor" id="autotoc_md1292"></a>
+<h1><a class="anchor" id="autotoc_md1308"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -141,7 +141,7 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>WriteOnText</code>   </td><td class="markdownTableBodyNone"><code>MonoBehaviour</code> that writes any <code>TMP_Text</code> (canvas or world) on left to right. <code>Write(text, delaySeconds)</code> sets the text, lays it out and hides every glyph in the same call (so a reused label never flashes fully written), waits out the delay, then a soft reveal edge sweeps across the glyphs at <code>_secondsPerCharacter</code>. The edge spans <code>_edgeSoftness</code> characters and leans forward by <code>_slant</code> (a glyph's top corners are revealed before its bottom ones), which reads as a pencil stroke. An optional <code>_tip</code> transform rides the edge with a small wobble and hides once written. <code>Duration</code> is the last write's length, delay included; <code>Complete()</code> finishes it at once; <code>Stop()</code> lifts the pencil where it is, for a line going away mid-write. Ticks itself on unscaled time and only while writing: the component disables itself once the text is written, so a written line costs nothing. An owner with its own clock sets <code>ExternallyTicked</code> and calls <code>Tick(delta)</code> (the heads-up lines, which freeze under a pause)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>HeadsUpLayer</code>   </td><td class="markdownTableBodyNone">Draws what <code>Game/HeadsUp/HeadsUpService</code> lets through (<code>IHeadsUpPresenter</code>). Every line is a pooled clone of <code>_linePrefab</code>, prewarmed to twice the cap plus two, since released and evicted lines fade beside their replacements. A line written where something happened is packed clear of the lines still showing and inside the view (<code>HeadsUpPacking</code>, with <code>_packingGap</code>); one at a HUD endpoint (<code>TrailEndpointRegistry</code>: the heart, a colour's bar, the cannon) follows it every frame. Formats each style's text once per number and keeps it. A line it can't place (an endpoint not registered yet, no camera) reports itself finished at once, so the queue doesn't lose the slot. Reports each line that fades out by itself through <code>Finished</code>; a released, evicted or cleared one fades without reporting    </td></tr>
+<td class="markdownTableBodyNone"><code>HeadsUpLayer</code>   </td><td class="markdownTableBodyNone">Draws what <code>Game/HeadsUp/HeadsUpService</code> lets through (<code>IHeadsUpPresenter</code>). Every line is a pooled clone of <code>_linePrefab</code>, prewarmed to twice the cap plus two, since released and evicted lines fade beside their replacements. A line written where something happened is packed clear of the lines still showing and inside the view (<code>HeadsUpPacking</code>, with <code>_packingGap</code>); one at a HUD endpoint (<code>TrailEndpointRegistry</code>: the heart, a colour's bar, the cannon) follows it every frame. Writes each style's line from the string tables (<code>ILocalizer</code>, <code>headsup.&lt;id&gt;</code>, <code>.detail</code> for the second line inside the style's <code>DetailWrap</code>, a colour word through <code>color.&lt;id&gt;</code>), once per number, and keeps it until the language changes. A line it can't place (an endpoint not registered yet, no camera) reports itself finished at once, so the queue doesn't lose the slot. Reports each line that fades out by itself through <code>Finished</code>; a released, evicted or cleared one fades without reporting    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>HandwrittenHeadsUp</code>   </td><td class="markdownTableBodyNone">One pooled line in world space, a <code>TextMeshPro</code> rather than a canvas label, so it stays where it happened through the camera rig's zoom and shake. The layer moves it on with two clocks: the write, the style's hold and its own fade (<code>_fadeOutDuration</code>) on live time, which stops under a pause; a release (<code>_clearDuration</code>) on unscaled time, so a line pushed out during a pause doesn't stay frozen. A held style (<code>ready</code>, <code>snipe!</code>) stays written until released. <code>Rewrite</code> keeps the line where it is and takes the latest text at the next tick, so a pierce that grows a streak several times in a frame writes it once; the same text again does nothing. Fades through its material's face and outline alpha (its own instance, destroyed with it): setting the text's colour would rebuild the mesh and undo the write-on mid-stroke. Gives its label a cream halo (<code>_haloColor</code>, <code>_haloWidth</code>, the TMP outline), so dark ink reads over the day and night sky alike. A style that underlines (<code>UnderlinesAt</code>: the streak from <code>x6!</code>) gets a pencil underline once the line is written: its <code>Underline</code> child, a <code>LineRenderer</code> in the line's own space on the <code>PencilUnderline</code> material, drawn left to right over <code>_underlineSeconds</code>, a little under the ink (<code>_underlineGap</code>), past its ends (<code>_underlineOverhang</code>) and climbing slightly (<code>_underlineTilt</code>), in the line's ink colour and fading with it. A rewrite takes it off and draws it again under the new ink    </td></tr>
 <tr class="markdownTableRowEven">
@@ -151,7 +151,7 @@ Contents</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>WriteOnMath</code>   </td><td class="markdownTableBodyNone">The reveal in characters, pure and EditMode-tested: where each glyph corner sits (<code>CornerPosition</code>), how revealed it is for a given head (<code>RevealAlpha</code>), and where the head starts after a delay (<code>StartHead</code>) and ends (<code>EndHead</code>)   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md1293"></a>
+<h1><a class="anchor" id="autotoc_md1309"></a>
 Visual language</h1>
 <p>Each kind of heads-up has a look of its own, so the player reads what happened from the colour and size before the words. The defaults come from a research pass (perception, game-accessibility guidelines, game feedback studies); where it's convention rather than evidence, it says so.</p>
 <table class="markdownTable">
@@ -173,7 +173,7 @@ Visual language</h1>
 <td class="markdownTableBodyNone"><code>+n bounce</code> under a ricochet chain that has paid n shields   </td><td class="markdownTableBodyNone">Blue, as a pickup   </td><td class="markdownTableBodyNone">0.65× of the ricochet line   </td><td class="markdownTableBodyNone">Bold   </td><td class="markdownTableBodyNone">With the ricochet line   </td></tr>
 </table>
 <ul>
-<li><b>Words in italics, numbers upright</b>, through rich text in the format strings (<code>+{0} &lt;i&gt;bounce&lt;/i&gt;</code>).</li>
+<li><b>Words in italics, numbers upright</b>, through rich text in the string tables' lines (<code>+{0} &lt;i&gt;bounce&lt;/i&gt;</code>), so each language italicises its own words.</li>
 <li><b>Luminance reads, hue means.</b> Legibility comes from dark ink on the cream halo, not from colour, which only says what kind of event it was. The sign, the word and the place say it too, so nothing depends on colour alone.</li>
 <li><b>Colour-blind safe pairs.</b> Gains are blue and losses orange-red, the pair that survives red-green colour blindness (Okabe-Ito / Wong 2011); the inks are duller than the flat balloon colours, so a heads-up is never mistaken for a balloon.</li>
 <li><b>Emphasis follows consequence, not frequency.</b> A wall spends a shield on nearly every flight, so it stays quiet (frequent, non-actionable alerts teach players to ignore them); only the wall that leaves the ball on its last shield, after which the next wall ends the flight, is loud.</li>
@@ -181,7 +181,7 @@ Visual language</h1>
 <li><b>Convention, not research</b>: gold or warm colours for achievement, red for danger and size for importance are genre convention, and red-means-loss is cultural (red reads as "up" in mainland China).</li>
 </ul>
 <p>Planned kinds keep to the same scheme: a streak <code>x3!</code> in ochre <code>#9A6700</code>, a lost heart <code>-1</code> in vermilion at 1.5× and never suppressed, <code>tap!</code> / <code>pierce!</code> in italic graphite.</p>
-<h1><a class="anchor" id="autotoc_md1294"></a>
+<h1><a class="anchor" id="autotoc_md1310"></a>
 How the reveal works</h1>
 <p>TMP lays the text out once. Each frame while writing, <code>WriteOnText</code> works out how far the write head has passed every visible glyph corner and hands that to the mesh in one of two ways, chosen per mesh by its material:</p>
 <ul>
@@ -189,7 +189,7 @@ How the reveal works</h1>
 <li>On any other material (a fallback font on TMP's stock shader), it scales the corner's vertex alpha, starting from the colours TMP generated so rich-text colours and gradients keep their own alpha, and pushes only colours (<code>UpdateVertexData(Colors32)</code>).</li>
 </ul>
 <p>It never uses <code>maxVisibleCharacters</code>, which would re-lay out the text on every step. While writing it listens for TMP's <code>TEXT_CHANGED_EVENT</code>: a mesh TMP rebuilds mid-write (a canvas rebuild, a re-enable) comes back fully shown, so the colours and materials are re-captured and the reveal re-applied at once. A glyph the cache doesn't cover is skipped rather than read out of range. After the write nothing listens, and a rebuild shows the text whole, which is the written state anyway.</p>
-<h1><a class="anchor" id="autotoc_md1295"></a>
+<h1><a class="anchor" id="autotoc_md1311"></a>
 Who uses it</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -199,7 +199,7 @@ Who uses it</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>UI/Tooltip/TooltipBanner</code>   </td><td class="markdownTableBodyNone">Writes each tooltip line on through its optional <code>_writeOn</code>, starting once its fade-in is done (a short line would otherwise be written while still nearly invisible), and lengthens the line's hold by the write   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md1296"></a>
+<h1><a class="anchor" id="autotoc_md1312"></a>
 Wiring requirements</h1>
 <ul>
 <li><code>_text</code> must be assigned. On the <code>Tooltip</code> prefab it's the <code>Text (TMP)</code> label, on the same object.</li>

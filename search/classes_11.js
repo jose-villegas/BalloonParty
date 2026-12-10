@@ -220,8 +220,10 @@ var searchData=
   ['streakshieldrule_217',['StreakShieldRule',['../classBalloonParty_1_1Shared_1_1StreakShieldRule.html',1,'BalloonParty::Shared']]],
   ['strikethrougharrivedmessage_218',['StrikethroughArrivedMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1StrikethroughArrivedMessage.html',1,'BalloonParty::Shared::Messages']]],
   ['stringformatextensions_219',['StringFormatExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1StringFormatExtensions.html',1,'BalloonParty::Shared::Extensions']]],
-  ['stroke_220',['Stroke',['../structBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines_1_1Stroke.html',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
-  ['stubthermalsource_221',['StubThermalSource',['../classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html',1,'BalloonParty::Shared::Thermal']]],
-  ['studiointrobuilder_222',['StudioIntroBuilder',['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html',1,'BalloonParty::Editor']]],
-  ['studiointroview_223',['StudioIntroView',['../classBalloonParty_1_1Game_1_1StudioIntroView.html',1,'BalloonParty::Game']]]
+  ['stringtable_220',['StringTable',['../classBalloonParty_1_1Localization_1_1StringTable.html',1,'BalloonParty::Localization']]],
+  ['stringtables_221',['StringTables',['../classBalloonParty_1_1Localization_1_1StringTables.html',1,'BalloonParty::Localization']]],
+  ['stroke_222',['Stroke',['../structBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines_1_1Stroke.html',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
+  ['stubthermalsource_223',['StubThermalSource',['../classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html',1,'BalloonParty::Shared::Thermal']]],
+  ['studiointrobuilder_224',['StudioIntroBuilder',['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html',1,'BalloonParty::Editor']]],
+  ['studiointroview_225',['StudioIntroView',['../classBalloonParty_1_1Game_1_1StudioIntroView.html',1,'BalloonParty::Game']]]
 ];

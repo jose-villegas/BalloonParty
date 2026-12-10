@@ -8,7 +8,7 @@
 <area shape="poly" id="edge13_Node000010_Node000002" title=" " alt="" coords="501,236,664,279,658,280,501,242"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="960,208,1159,253"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1174,228,1277,230,1272,231,1174,233"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1139,309,1303,254,1308,253,1141,314"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1169,310,1250,284,1324,254,1329,253,1252,289,1170,315"/>
 <area shape="poly" id="edge5_Node000004_Node000004" title=" " alt="" coords="1033,299,1043,293,1059,291,1075,293,1085,299,1090,307,1089,319,1085,315,1085,308,1081,302,1073,298,1060,296,1045,298,1035,304"/>
 <area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html" title="Draws a RibbonCloth&#39;s line as a thin strip through its points." alt="" coords="650,400,856,445"/>
 <area shape="poly" id="edge6_Node000004_Node000005" title=" " alt="" coords="871,410,936,395,979,379,1016,363,1021,362,981,384,937,401,872,415"/>

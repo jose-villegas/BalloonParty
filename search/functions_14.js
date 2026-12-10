@@ -30,5 +30,6 @@ var searchData=
   ['upgradecardsettings_27',['UpgradeCardSettings',['../classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a404c3c2f99b05e95c9ef38db9a0080bc',1,'BalloonParty.Configuration.UpgradeCardSettings.UpgradeCardSettings()'],['../classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#aec2e9f1eb633d160e6da9f2791bab5cb',1,'BalloonParty.Configuration.UpgradeCardSettings.UpgradeCardSettings(UpgradeKind kind, string title, string description, float amount, int maxStacks, float weight=1f, float retryDealBoost=0f, bool dealtFirst=false)']]],
   ['uploadstamparrays_28',['UploadStampArrays',['../classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a80ccae423cd5831837bb6a315675748a',1,'BalloonParty::Shared::Disturbance::DisturbanceFieldService']]],
   ['urgencyof_29',['UrgencyOf',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#ac3ca79b847ae224bccacc90eeb2c33bf',1,'BalloonParty::Balloon::Reward::NukeOdds']]],
-  ['usablescale_30',['UsableScale',['../classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html#a78782cce04d2c3d621b2999a3bbc3ea1',1,'BalloonParty::Balloon::View::FoamCoatOverlay']]]
+  ['usablescale_30',['UsableScale',['../classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html#a78782cce04d2c3d621b2999a3bbc3ea1',1,'BalloonParty::Balloon::View::FoamCoatOverlay']]],
+  ['use_31',['Use',['../classBalloonParty_1_1Localization_1_1Localizer.html#a7883bc1175b4143598f006253d4e7ef7',1,'BalloonParty::Localization::Localizer']]]
 ];

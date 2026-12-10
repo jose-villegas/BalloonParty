@@ -115,13 +115,15 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1UpgradeCardText.html','
 </div><!--header-->
 <div class="contents">
 
-<p>A card's title as the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> writes it: the card's hand-drawn icon, then its title.  
+<p>A card's words as the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> writes them, in the player's language (<code>card. </code> 
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
-<tr class="memitem:a1bcaad0968b0ffc6aaa3d5b96a5e0983" id="r_a1bcaad0968b0ffc6aaa3d5b96a5e0983"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bcaad0968b0ffc6aaa3d5b96a5e0983">Title</a> (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a> card)</td></tr>
-<tr class="separator:a1bcaad0968b0ffc6aaa3d5b96a5e0983"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a864a7f66d3c632902fa71a1fef8a5e" id="r_a7a864a7f66d3c632902fa71a1fef8a5e"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a864a7f66d3c632902fa71a1fef8a5e">Description</a> (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a> card, <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a> localizer)</td></tr>
+<tr class="separator:a7a864a7f66d3c632902fa71a1fef8a5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a66870c7cc3c08159dd0f239690670434" id="r_a66870c7cc3c08159dd0f239690670434"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66870c7cc3c08159dd0f239690670434">Title</a> (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a> card, <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a> localizer)</td></tr>
+<tr class="separator:a66870c7cc3c08159dd0f239690670434"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
 Static Package Attributes</h2></td></tr>
@@ -129,11 +131,40 @@ Static Package Attributes</h2></td></tr>
 <tr class="separator:aea365840de3bb0efbade49a0a123c5f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>A card's title as the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> writes it: the card's hand-drawn icon, then its title. </p>
-<p>The icon is a sprite in the <a class="el" href="#aea365840de3bb0efbade49a0a123c5f5">IconAssetName</a> TextMeshPro sprite asset, named by the card's <a class="el" href="namespaceBalloonParty_1_1Shared.html#a54f7c8f51fc5a46c93f1ad9577243523" title="What an upgrade card changes. Each kind is read at one decision point.">UpgradeKind</a>, and takes the text's colour, so it is tinted and faded with the words around it. </p>
+<div class="textblock"><p>A card's words as the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> writes them, in the player's language (<code>card. </code></p>
+<p>&lt;kind&gt;.title and <code>.description</code> in the string tables). The title leads with the card's hand-drawn icon: a sprite in the <a class="el" href="#aea365840de3bb0efbade49a0a123c5f5">IconAssetName</a> TextMeshPro sprite asset, named by the card's <a class="el" href="namespaceBalloonParty_1_1Shared.html#a54f7c8f51fc5a46c93f1ad9577243523" title="What an upgrade card changes. Each kind is read at one decision point.">UpgradeKind</a>, which takes the text's colour, so it is tinted and faded with the words around it. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a1bcaad0968b0ffc6aaa3d5b96a5e0983" name="a1bcaad0968b0ffc6aaa3d5b96a5e0983"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1bcaad0968b0ffc6aaa3d5b96a5e0983">&#9670;&#160;</a></span>Title()</h2>
+<a id="a7a864a7f66d3c632902fa71a1fef8a5e" name="a7a864a7f66d3c632902fa71a1fef8a5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a864a7f66d3c632902fa71a1fef8a5e">&#9670;&#160;</a></span>Description()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static string BalloonParty.Shared.UpgradeCardText.Description </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a></td>          <td class="paramname"><span class="paramname"><em>card</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a></td>          <td class="paramname"><span class="paramname"><em>localizer</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a66870c7cc3c08159dd0f239690670434" name="a66870c7cc3c08159dd0f239690670434"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66870c7cc3c08159dd0f239690670434">&#9670;&#160;</a></span>Title()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -144,8 +175,12 @@ Static Package Attributes</h2></td></tr>
         <tr>
           <td class="memname">static string BalloonParty.Shared.UpgradeCardText.Title </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a></td>          <td class="paramname"><span class="paramname"><em>card</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1IUpgradeCardSettings.html">IUpgradeCardSettings</a></td>          <td class="paramname"><span class="paramname"><em>card</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a></td>          <td class="paramname"><span class="paramname"><em>localizer</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

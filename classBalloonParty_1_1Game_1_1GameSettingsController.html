@@ -135,8 +135,8 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1GameSettingsController.ht
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:acd7c7a41a94b76142981a6c1d7be6781" id="r_acd7c7a41a94b76142981a6c1d7be6781"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd7c7a41a94b76142981a6c1d7be6781">GameSettingsController</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html">ISettingsButtonView</a> button, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a> view, <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a> volumes, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html">IGraphicsQualitySelection</a> quality, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a> navigation, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1ICinematicState.html">ICinematicState</a> cinematic, <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a> pause, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Pause_1_1ITimeScaleClaims.html">ITimeScaleClaims</a> timeScale, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a> levelRestart, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html">ILaunchReturn</a> launchReturn)</td></tr>
-<tr class="separator:acd7c7a41a94b76142981a6c1d7be6781"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afdf444e0adcb67fcc46621b112acf836" id="r_afdf444e0adcb67fcc46621b112acf836"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afdf444e0adcb67fcc46621b112acf836">GameSettingsController</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html">ISettingsButtonView</a> button, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a> view, <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a> volumes, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html">IGraphicsQualitySelection</a> quality, <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html">ILanguageSelection</a> language, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a> navigation, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1ICinematicState.html">ICinematicState</a> cinematic, <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a> pause, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Pause_1_1ITimeScaleClaims.html">ITimeScaleClaims</a> timeScale, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a> levelRestart, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html">ILaunchReturn</a> launchReturn)</td></tr>
+<tr class="separator:afdf444e0adcb67fcc46621b112acf836"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a774f734061018f0ecb4ac4231249fd85" id="r_a774f734061018f0ecb4ac4231249fd85"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a774f734061018f0ecb4ac4231249fd85">Dispose</a> ()</td></tr>
 <tr class="separator:a774f734061018f0ecb4ac4231249fd85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19d585d2bc96f251be50549c522523a2" id="r_a19d585d2bc96f251be50549c522523a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19d585d2bc96f251be50549c522523a2">Start</a> ()</td></tr>
@@ -184,8 +184,8 @@ Private Attributes</h2></td></tr>
 <div class="textblock"><p>The settings menu in play. </p>
 <p>The cog on the score bar opens it (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o...">SettingsMenu</a>: the volumes and the graphics quality, with the run's actions under them) while the game is in play: not over a cinematic, a level's end or any other pause. Open, it pauses the game and holds the world still; closing it lets go of both. Restart level begins the level again as it began (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a>). Quit leaves the run for the launch screen (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html">ILaunchReturn</a>), still paused behind it: the launch screen's way out resets the run, which lets go of every pause, and Continue there begins the level again. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="acd7c7a41a94b76142981a6c1d7be6781" name="acd7c7a41a94b76142981a6c1d7be6781"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd7c7a41a94b76142981a6c1d7be6781">&#9670;&#160;</a></span>GameSettingsController()</h2>
+<a id="afdf444e0adcb67fcc46621b112acf836" name="afdf444e0adcb67fcc46621b112acf836"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afdf444e0adcb67fcc46621b112acf836">&#9670;&#160;</a></span>GameSettingsController()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -209,6 +209,11 @@ Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html">IGraphicsQualitySelection</a></td>          <td class="paramname"><span class="paramname"><em>quality</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html">ILanguageSelection</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

@@ -237,10 +237,6 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a5f92980c63b46f4df3f11da0c09b8e6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a50e829120ce23b86c6e327efcde86a12" id="r_a50e829120ce23b86c6e327efcde86a12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1CinematicEndGate.html">CinematicEndGate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50e829120ce23b86c6e327efcde86a12">_gate</a></td></tr>
 <tr class="separator:a50e829120ce23b86c6e327efcde86a12"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a88491cf54ffe661abd035b82c635179f" id="r_a88491cf54ffe661abd035b82c635179f"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88491cf54ffe661abd035b82c635179f">_inPlayCardTooltipFormat</a> = &quot;Level {0}: {1}&quot;</td></tr>
-<tr class="separator:a88491cf54ffe661abd035b82c635179f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e58a68bca4dcdccd1654f5be5e6b0c2" id="r_a6e58a68bca4dcdccd1654f5be5e6b0c2"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e58a68bca4dcdccd1654f5be5e6b0c2">_inPlayTooltipFormat</a> = &quot;Level {0}&quot;</td></tr>
-<tr class="separator:a6e58a68bca4dcdccd1654f5be5e6b0c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa6245f404bc7f74c6448323fda63f6a0" id="r_aa6245f404bc7f74c6448323fda63f6a0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6245f404bc7f74c6448323fda63f6a0">_isShowing</a></td></tr>
 <tr class="separator:aa6245f404bc7f74c6448323fda63f6a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a698812e65c98d3728dfdcf73954067ba" id="r_a698812e65c98d3728dfdcf73954067ba"><td class="memItemLeft" align="right" valign="top">RectTransform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a698812e65c98d3728dfdcf73954067ba">_levelFill</a></td></tr>
@@ -251,6 +247,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a620d0e863f645c62e5a354cbea4ab68e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac1de72f73c6274b44f936297f865b553" id="r_ac1de72f73c6274b44f936297f865b553"><td class="memItemLeft" align="right" valign="top">ISubscriber&lt; <a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html">ScoreLevelUpMessage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1de72f73c6274b44f936297f865b553">_levelUpSubscriber</a></td></tr>
 <tr class="separator:ac1de72f73c6274b44f936297f865b553"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa794c9b6a410935ecaaaabfdbd200069" id="r_aa794c9b6a410935ecaaaabfdbd200069"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa794c9b6a410935ecaaaabfdbd200069">_localizer</a></td></tr>
+<tr class="separator:aa794c9b6a410935ecaaaabfdbd200069"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af1627ca26799b374a29136ddf24e7308" id="r_af1627ca26799b374a29136ddf24e7308"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html">IGamePalette</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af1627ca26799b374a29136ddf24e7308">_palette</a></td></tr>
 <tr class="separator:af1627ca26799b374a29136ddf24e7308"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2e832115b51b4e6e4a1b22dd12ed4e7a" id="r_a2e832115b51b4e6e4a1b22dd12ed4e7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e832115b51b4e6e4a1b22dd12ed4e7a">_pauseService</a></td></tr>
@@ -1384,50 +1382,6 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a88491cf54ffe661abd035b82c635179f" name="a88491cf54ffe661abd035b82c635179f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a88491cf54ffe661abd035b82c635179f">&#9670;&#160;</a></span>_inPlayCardTooltipFormat</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">string BalloonParty.UI.LevelUp.LevelUpPopUp._inPlayCardTooltipFormat = &quot;Level {0}: {1}&quot;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6e58a68bca4dcdccd1654f5be5e6b0c2" name="a6e58a68bca4dcdccd1654f5be5e6b0c2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e58a68bca4dcdccd1654f5be5e6b0c2">&#9670;&#160;</a></span>_inPlayTooltipFormat</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">string BalloonParty.UI.LevelUp.LevelUpPopUp._inPlayTooltipFormat = &quot;Level {0}&quot;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="aa6245f404bc7f74c6448323fda63f6a0" name="aa6245f404bc7f74c6448323fda63f6a0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa6245f404bc7f74c6448323fda63f6a0">&#9670;&#160;</a></span>_isShowing</h2>
 
@@ -1527,6 +1481,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">ISubscriber&lt;<a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html">ScoreLevelUpMessage</a>&gt; BalloonParty.UI.LevelUp.LevelUpPopUp._levelUpSubscriber</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa794c9b6a410935ecaaaabfdbd200069" name="aa794c9b6a410935ecaaaabfdbd200069"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa794c9b6a410935ecaaaabfdbd200069">&#9670;&#160;</a></span>_localizer</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a> BalloonParty.UI.LevelUp.LevelUpPopUp._localizer</td>
         </tr>
       </table>
   </td>

@@ -108,6 +108,7 @@ $(function(){initNavTree('classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.htm
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
@@ -116,9 +117,16 @@ $(function(){initNavTree('classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.htm
 </div><!--header-->
 <div class="contents">
 
-<p>Builds a settings menu (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">SettingsMenuView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the same pieces as the game-over screen (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>): the theme's dim over the screen, a card with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics in a second well (its name over Auto, with Low, Medium and High in a row under it) and Done as the card's one green button.  
+<p>Builds a settings menu (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">SettingsMenuView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the same pieces as the game-over screen (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>): the theme's dim over the screen, a card with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics in a second well (its name over Auto, with Low, Medium and High in a row under it), the language in a third (Auto over English, Español and 中文, each language in its own words) and Done as the card's one green button.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1ChoiceWellParts.html">ChoiceWellParts</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
 <tr class="memitem:ad0474464d0f644edec664ed1a363a0af" id="r_ad0474464d0f644edec664ed1a363a0af"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0474464d0f644edec664ed1a363a0af">Build</a> (Transform canvas, Kit kit, bool withRunActions)</td></tr>
@@ -126,28 +134,38 @@ Static Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a74078bf822ccd4dea69a274770211e14" id="r_a74078bf822ccd4dea69a274770211e14"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74078bf822ccd4dea69a274770211e14">Action</a> (Transform row, Kit kit, string name, string text, Palette palette, Material labelMaterial, UnityAction pressed)</td></tr>
-<tr class="separator:a74078bf822ccd4dea69a274770211e14"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aafa7333c6b4c62a742a34e7fa3da06be" id="r_aafa7333c6b4c62a742a34e7fa3da06be"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafa7333c6b4c62a742a34e7fa3da06be">Action</a> (Transform row, Kit kit, string name, string text, string key, Palette palette, Material labelMaterial, UnityAction pressed)</td></tr>
+<tr class="separator:aafa7333c6b4c62a742a34e7fa3da06be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1768b3d1ae371ada08dae36cc175c37f" id="r_a1768b3d1ae371ada08dae36cc175c37f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1768b3d1ae371ada08dae36cc175c37f">Backdrop</a> (Transform root, <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a> view)</td></tr>
 <tr class="separator:a1768b3d1ae371ada08dae36cc175c37f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a00a57a0a78a86a6083b246ec471306d5" id="r_a00a57a0a78a86a6083b246ec471306d5"><td class="memItemLeft" align="right" valign="top">static RectTransform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a00a57a0a78a86a6083b246ec471306d5">Band</a> (Transform slider, string name, float inset, float halfHeight)</td></tr>
 <tr class="separator:a00a57a0a78a86a6083b246ec471306d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac822fa7130dbe41f511e0015e151da10" id="r_ac822fa7130dbe41f511e0015e151da10"><td class="memItemLeft" align="right" valign="top">static GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac822fa7130dbe41f511e0015e151da10">ChoiceButton</a> (Transform row, Kit kit, <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> choice, int index, UnityAction&lt; int &gt; choose)</td></tr>
+<tr class="separator:ac822fa7130dbe41f511e0015e151da10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac41f38ec1d726e43b8df6224327b2778" id="r_ac41f38ec1d726e43b8df6224327b2778"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac41f38ec1d726e43b8df6224327b2778">ChoiceLabel</a> (TMP_Text label)</td></tr>
 <tr class="separator:ac41f38ec1d726e43b8df6224327b2778"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad02f4e1bf705496f9712c5c0e4a304c8" id="r_ad02f4e1bf705496f9712c5c0e4a304c8"><td class="memItemLeft" align="right" valign="top">static Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad02f4e1bf705496f9712c5c0e4a304c8">ChoiceRow</a> (Transform rows, string name)</td></tr>
 <tr class="separator:ad02f4e1bf705496f9712c5c0e4a304c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aebb7da42b4362887a35eb6c51d3d8435" id="r_aebb7da42b4362887a35eb6c51d3d8435"><td class="memItemLeft" align="right" valign="top">static GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebb7da42b4362887a35eb6c51d3d8435">ChoiceRows</a> (Transform well, Kit kit, string rowName, IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> &gt; choices, UnityAction&lt; int &gt; choose)</td></tr>
+<tr class="separator:aebb7da42b4362887a35eb6c51d3d8435"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c2a7ef08a46737a8d77318fba9d795e" id="r_a3c2a7ef08a46737a8d77318fba9d795e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c2a7ef08a46737a8d77318fba9d795e">ChoiceText</a> (Transform parent, Kit kit, <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> choice, Material material, Color color)</td></tr>
+<tr class="separator:a3c2a7ef08a46737a8d77318fba9d795e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac27c9ed3bcb7bea5451918a7ee88a76f" id="r_ac27c9ed3bcb7bea5451918a7ee88a76f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1ChoiceWellParts.html">ChoiceWellParts</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac27c9ed3bcb7bea5451918a7ee88a76f">ChoiceWell</a> (Transform panel, Kit kit, string name, string rowName, IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> &gt; choices, UnityAction&lt; int &gt; choose)</td></tr>
+<tr class="separator:ac27c9ed3bcb7bea5451918a7ee88a76f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acfb6e46b7f1bd509684061fc1d23f514" id="r_acfb6e46b7f1bd509684061fc1d23f514"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acfb6e46b7f1bd509684061fc1d23f514">Done</a> (Transform panel, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a> view)</td></tr>
 <tr class="separator:acfb6e46b7f1bd509684061fc1d23f514"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d401f98e942104acef39f52e05932c1" id="r_a6d401f98e942104acef39f52e05932c1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d401f98e942104acef39f52e05932c1">LanguageChoices</a> ()</td></tr>
+<tr class="separator:a6d401f98e942104acef39f52e05932c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c659d4bc723801236eb6fb0a821e261" id="r_a7c659d4bc723801236eb6fb0a821e261"><td class="memItemLeft" align="right" valign="top">static Slider&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c659d4bc723801236eb6fb0a821e261">NewSlider</a> (Transform parent, Kit kit, string name)</td></tr>
 <tr class="separator:a7c659d4bc723801236eb6fb0a821e261"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a99162d8ca8438ea909ecbe7eb2583d1a" id="r_a99162d8ca8438ea909ecbe7eb2583d1a"><td class="memItemLeft" align="right" valign="top">static GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a99162d8ca8438ea909ecbe7eb2583d1a">QualityButton</a> (Transform row, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a> view, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice)</td></tr>
-<tr class="separator:a99162d8ca8438ea909ecbe7eb2583d1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a72481e512eb5e2e75e983a1de0e13692" id="r_a72481e512eb5e2e75e983a1de0e13692"><td class="memItemLeft" align="right" valign="top">static GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72481e512eb5e2e75e983a1de0e13692">QualityRow</a> (Transform well, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a> view)</td></tr>
-<tr class="separator:a72481e512eb5e2e75e983a1de0e13692"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac351a05fc9f7d7ff5daf62e0818345b5" id="r_ac351a05fc9f7d7ff5daf62e0818345b5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac351a05fc9f7d7ff5daf62e0818345b5">QualityChoices</a> ()</td></tr>
+<tr class="separator:ac351a05fc9f7d7ff5daf62e0818345b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27a99b7707e1ea5b4662983060da0b7c" id="r_a27a99b7707e1ea5b4662983060da0b7c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27a99b7707e1ea5b4662983060da0b7c">RunActions</a> (Transform panel, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a> view)</td></tr>
 <tr class="separator:a27a99b7707e1ea5b4662983060da0b7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a550dea7db9f4877d99c8cf59b67f4d36" id="r_a550dea7db9f4877d99c8cf59b67f4d36"><td class="memItemLeft" align="right" valign="top">static Slider&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a550dea7db9f4877d99c8cf59b67f4d36">Setting</a> (Transform well, Kit kit, string name, string title, UnityAction&lt; float &gt; changed)</td></tr>
-<tr class="separator:a550dea7db9f4877d99c8cf59b67f4d36"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada4bc07d8e78e93bfc97b6926e209df3" id="r_ada4bc07d8e78e93bfc97b6926e209df3"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada4bc07d8e78e93bfc97b6926e209df3">SetChosen</a> (SerializedProperty field, IReadOnlyList&lt; GameObject &gt; chosen)</td></tr>
+<tr class="separator:ada4bc07d8e78e93bfc97b6926e209df3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab1b1e5767bda8b5d4361a805381e00ba" id="r_ab1b1e5767bda8b5d4361a805381e00ba"><td class="memItemLeft" align="right" valign="top">static Slider&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1b1e5767bda8b5d4361a805381e00ba">Setting</a> (Transform well, Kit kit, string name, string title, string key, UnityAction&lt; float &gt; changed)</td></tr>
+<tr class="separator:ab1b1e5767bda8b5d4361a805381e00ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
@@ -173,6 +191,8 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a9568953e8d37c028faf0bf22e37a39ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b041485b6cd8314e204f3fa0e874e46" id="r_a0b041485b6cd8314e204f3fa0e874e46"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b041485b6cd8314e204f3fa0e874e46">ChoiceTextSize</a> = 11f</td></tr>
 <tr class="separator:a0b041485b6cd8314e204f3fa0e874e46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72862fe55d03a047dbedcf146b8a57d2" id="r_a72862fe55d03a047dbedcf146b8a57d2"><td class="memItemLeft" align="right" valign="top">static readonly string[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72862fe55d03a047dbedcf146b8a57d2">Endonyms</a> = { &quot;English&quot;, &quot;Español&quot;, &quot;中文&quot; }</td></tr>
+<tr class="separator:a72862fe55d03a047dbedcf146b8a57d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a01a98bc7d6e2b6ba510f4c6f9ad6b7be" id="r_a01a98bc7d6e2b6ba510f4c6f9ad6b7be"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01a98bc7d6e2b6ba510f4c6f9ad6b7be">GrooveHeight</a> = 8f</td></tr>
 <tr class="separator:a01a98bc7d6e2b6ba510f4c6f9ad6b7be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae6a57b24cfe7d75b44a58154d3e795e8" id="r_ae6a57b24cfe7d75b44a58154d3e795e8"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6a57b24cfe7d75b44a58154d3e795e8">KnobLip</a> = 2.5f</td></tr>
@@ -187,11 +207,11 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:aa42b95efa669fd6e6d54861a99d299ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds a settings menu (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">SettingsMenuView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the same pieces as the game-over screen (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>): the theme's dim over the screen, a card with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics in a second well (its name over Auto, with Low, Medium and High in a row under it) and Done as the card's one green button. </p>
-<p>A slider is a groove in the well's edge colour filled in the theme's blue, with a small green knob made as the buttons are; a graphics button is a pale blue tab, the chosen one green and made as the buttons are. The dim and Done close the menu. With the run's actions, a row over Done holds Restart level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden. <a class="el" href="classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html" title="Builds the launch screen&#39;s three drifting balloons and the settings menu in the Launcher scene,...">LaunchBalloonsBuilder</a> calls it for the launch screen, as the launch canvas's last child, and <a class="el" href="classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html" title="Builds the settings menu in play: the cog that opens it on the score bar and the menu it opens.">GameSettingsBuilder</a> for the game's, with the run's actions. </p>
+<div class="textblock"><p>Builds a settings menu (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">SettingsMenuView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the same pieces as the game-over screen (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>): the theme's dim over the screen, a card with "Settings" on its plaque, the two volumes in a cream well (each its name over a slider), the graphics in a second well (its name over Auto, with Low, Medium and High in a row under it), the language in a third (Auto over English, Español and 中文, each language in its own words) and Done as the card's one green button. </p>
+<p>A slider is a groove in the well's edge colour filled in the theme's blue, with a small green knob made as the buttons are; a choice's button is a pale blue tab, the chosen one green and made as the buttons are. The dim and Done close the menu. With the run's actions, a row over Done holds Restart level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden. Every fixed label gets its string-table key (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html#aaf9ebb1021f1f0bcc9b04b94137e7d75">UiTheme.Localize</a>). <a class="el" href="classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html" title="Builds the launch screen&#39;s three drifting balloons and the settings menu in the Launcher scene,...">LaunchBalloonsBuilder</a> calls it for the launch screen, as the launch canvas's last child, and <a class="el" href="classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html" title="Builds the settings menu in play: the cog that opens it on the score bar and the menu it opens.">GameSettingsBuilder</a> for the game's, with the run's actions. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a74078bf822ccd4dea69a274770211e14" name="a74078bf822ccd4dea69a274770211e14"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a74078bf822ccd4dea69a274770211e14">&#9670;&#160;</a></span>Action()</h2>
+<a id="aafa7333c6b4c62a742a34e7fa3da06be" name="aafa7333c6b4c62a742a34e7fa3da06be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aafa7333c6b4c62a742a34e7fa3da06be">&#9670;&#160;</a></span>Action()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -218,6 +238,11 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -346,6 +371,50 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ac822fa7130dbe41f511e0015e151da10" name="ac822fa7130dbe41f511e0015e151da10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac822fa7130dbe41f511e0015e151da10">&#9670;&#160;</a></span>ChoiceButton()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static GameObject BalloonParty.Editor.SettingsMenuBuilder.ChoiceButton </td>
+          <td>(</td>
+          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UnityAction&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>choose</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac41f38ec1d726e43b8df6224327b2778" name="ac41f38ec1d726e43b8df6224327b2778"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac41f38ec1d726e43b8df6224327b2778">&#9670;&#160;</a></span>ChoiceLabel()</h2>
 
@@ -400,6 +469,143 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aebb7da42b4362887a35eb6c51d3d8435" name="aebb7da42b4362887a35eb6c51d3d8435"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aebb7da42b4362887a35eb6c51d3d8435">&#9670;&#160;</a></span>ChoiceRows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static GameObject[] BalloonParty.Editor.SettingsMenuBuilder.ChoiceRows </td>
+          <td>(</td>
+          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>well</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>rowName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>choices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UnityAction&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>choose</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c2a7ef08a46737a8d77318fba9d795e" name="a3c2a7ef08a46737a8d77318fba9d795e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c2a7ef08a46737a8d77318fba9d795e">&#9670;&#160;</a></span>ChoiceText()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.SettingsMenuBuilder.ChoiceText </td>
+          <td>(</td>
+          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Material</td>          <td class="paramname"><span class="paramname"><em>material</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Color</td>          <td class="paramname"><span class="paramname"><em>color</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac27c9ed3bcb7bea5451918a7ee88a76f" name="ac27c9ed3bcb7bea5451918a7ee88a76f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac27c9ed3bcb7bea5451918a7ee88a76f">&#9670;&#160;</a></span>ChoiceWell()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1ChoiceWellParts.html">ChoiceWellParts</a> BalloonParty.Editor.SettingsMenuBuilder.ChoiceWell </td>
+          <td>(</td>
+          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>panel</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>rowName</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>choices</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">UnityAction&lt; int &gt;</td>          <td class="paramname"><span class="paramname"><em>choose</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="acfb6e46b7f1bd509684061fc1d23f514" name="acfb6e46b7f1bd509684061fc1d23f514"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acfb6e46b7f1bd509684061fc1d23f514">&#9670;&#160;</a></span>Done()</h2>
 
@@ -423,6 +629,31 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6d401f98e942104acef39f52e05932c1" name="a6d401f98e942104acef39f52e05932c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d401f98e942104acef39f52e05932c1">&#9670;&#160;</a></span>LanguageChoices()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a>[] BalloonParty.Editor.SettingsMenuBuilder.LanguageChoices </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -468,8 +699,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a99162d8ca8438ea909ecbe7eb2583d1a" name="a99162d8ca8438ea909ecbe7eb2583d1a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a99162d8ca8438ea909ecbe7eb2583d1a">&#9670;&#160;</a></span>QualityButton()</h2>
+<a id="ac351a05fc9f7d7ff5daf62e0818345b5" name="ac351a05fc9f7d7ff5daf62e0818345b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac351a05fc9f7d7ff5daf62e0818345b5">&#9670;&#160;</a></span>QualityChoices()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -478,58 +709,10 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static GameObject BalloonParty.Editor.SettingsMenuBuilder.QualityButton </td>
+          <td class="memname">static <a class="el" href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html">Choice</a>[] BalloonParty.Editor.SettingsMenuBuilder.QualityChoices </td>
           <td>(</td>
-          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
-          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a></td>          <td class="paramname"><span class="paramname"><em>choice</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a72481e512eb5e2e75e983a1de0e13692" name="a72481e512eb5e2e75e983a1de0e13692"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72481e512eb5e2e75e983a1de0e13692">&#9670;&#160;</a></span>QualityRow()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static GameObject[] BalloonParty.Editor.SettingsMenuBuilder.QualityRow </td>
-          <td>(</td>
-          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>well</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html">SettingsMenuView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -575,8 +758,37 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a550dea7db9f4877d99c8cf59b67f4d36" name="a550dea7db9f4877d99c8cf59b67f4d36"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a550dea7db9f4877d99c8cf59b67f4d36">&#9670;&#160;</a></span>Setting()</h2>
+<a id="ada4bc07d8e78e93bfc97b6926e209df3" name="ada4bc07d8e78e93bfc97b6926e209df3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada4bc07d8e78e93bfc97b6926e209df3">&#9670;&#160;</a></span>SetChosen()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.SettingsMenuBuilder.SetChosen </td>
+          <td>(</td>
+          <td class="paramtype">SerializedProperty</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; GameObject &gt;</td>          <td class="paramname"><span class="paramname"><em>chosen</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab1b1e5767bda8b5d4361a805381e00ba" name="ab1b1e5767bda8b5d4361a805381e00ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1b1e5767bda8b5d4361a805381e00ba">&#9670;&#160;</a></span>Setting()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -603,6 +815,11 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>title</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -851,6 +1068,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const float BalloonParty.Editor.SettingsMenuBuilder.ChoiceTextSize = 11f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72862fe55d03a047dbedcf146b8a57d2" name="a72862fe55d03a047dbedcf146b8a57d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72862fe55d03a047dbedcf146b8a57d2">&#9670;&#160;</a></span>Endonyms</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly string [] BalloonParty.Editor.SettingsMenuBuilder.Endonyms = { &quot;English&quot;, &quot;Español&quot;, &quot;中文&quot; }</td>
         </tr>
       </table>
   </td>

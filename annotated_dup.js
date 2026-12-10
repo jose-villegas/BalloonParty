@@ -391,6 +391,10 @@ var annotated_dup =
           [ "SpawnClockSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings" ],
           [ "TailGrowthConfig", "structBalloonParty_1_1Configuration_1_1Level_1_1TailGrowthConfig.html", "structBalloonParty_1_1Configuration_1_1Level_1_1TailGrowthConfig" ]
         ] ],
+        [ "Localization", "namespaceBalloonParty_1_1Configuration_1_1Localization.html", [
+          [ "ILocalizationSettings", "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings" ],
+          [ "LocalizationSettings", "classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings.html", "classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings" ]
+        ] ],
         [ "Palette", "namespaceBalloonParty_1_1Configuration_1_1Palette.html", [
           [ "GamePalette", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette" ],
           [ "GamePaletteExtensions", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions.html", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions" ],
@@ -899,6 +903,25 @@ var annotated_dup =
         [ "SightShakeReaction", "classBalloonParty_1_1Item_1_1SightShakeReaction.html", "classBalloonParty_1_1Item_1_1SightShakeReaction" ],
         [ "SightSpinReaction", "classBalloonParty_1_1Item_1_1SightSpinReaction.html", "classBalloonParty_1_1Item_1_1SightSpinReaction" ],
         [ "TransformSnapshot", "structBalloonParty_1_1Item_1_1TransformSnapshot.html", "structBalloonParty_1_1Item_1_1TransformSnapshot" ]
+      ] ],
+      [ "Localization", "namespaceBalloonParty_1_1Localization.html", [
+        [ "View", "namespaceBalloonParty_1_1Localization_1_1View.html", [
+          [ "LocalizedText", "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html", "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText" ]
+        ] ],
+        [ "CjkFontFallback", "classBalloonParty_1_1Localization_1_1CjkFontFallback.html", "classBalloonParty_1_1Localization_1_1CjkFontFallback" ],
+        [ "DeviceLanguage", "classBalloonParty_1_1Localization_1_1DeviceLanguage.html", "classBalloonParty_1_1Localization_1_1DeviceLanguage" ],
+        [ "ILanguageSelection", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection" ],
+        [ "ILanguageStore", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore" ],
+        [ "ILocalizer", "interfaceBalloonParty_1_1Localization_1_1ILocalizer.html", "interfaceBalloonParty_1_1Localization_1_1ILocalizer" ],
+        [ "LanguageSelection", "classBalloonParty_1_1Localization_1_1LanguageSelection.html", "classBalloonParty_1_1Localization_1_1LanguageSelection" ],
+        [ "LocalizationKeys", "classBalloonParty_1_1Localization_1_1LocalizationKeys.html", "classBalloonParty_1_1Localization_1_1LocalizationKeys" ],
+        [ "LocalizationRegistration", "classBalloonParty_1_1Localization_1_1LocalizationRegistration.html", "classBalloonParty_1_1Localization_1_1LocalizationRegistration" ],
+        [ "Localizer", "classBalloonParty_1_1Localization_1_1Localizer.html", "classBalloonParty_1_1Localization_1_1Localizer" ],
+        [ "LocalizerHost", "classBalloonParty_1_1Localization_1_1LocalizerHost.html", "classBalloonParty_1_1Localization_1_1LocalizerHost" ],
+        [ "PlayerPrefsLanguageStore", "classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html", "classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore" ],
+        [ "PluralRules", "classBalloonParty_1_1Localization_1_1PluralRules.html", "classBalloonParty_1_1Localization_1_1PluralRules" ],
+        [ "StringTable", "classBalloonParty_1_1Localization_1_1StringTable.html", "classBalloonParty_1_1Localization_1_1StringTable" ],
+        [ "StringTables", "classBalloonParty_1_1Localization_1_1StringTables.html", "classBalloonParty_1_1Localization_1_1StringTables" ]
       ] ],
       [ "Nudge", "namespaceBalloonParty_1_1Nudge.html", [
         [ "Editor", "namespaceBalloonParty_1_1Nudge_1_1Editor.html", [

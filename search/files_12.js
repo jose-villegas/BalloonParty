@@ -192,7 +192,9 @@ var searchData=
   ['streakshieldrule_2ecs_189',['StreakShieldRule.cs',['../StreakShieldRule_8cs.html',1,'']]],
   ['strikethrougharrivedmessage_2ecs_190',['StrikethroughArrivedMessage.cs',['../StrikethroughArrivedMessage_8cs.html',1,'']]],
   ['stringformatextensions_2ecs_191',['StringFormatExtensions.cs',['../StringFormatExtensions_8cs.html',1,'']]],
-  ['stubthermalsource_2ecs_192',['StubThermalSource.cs',['../StubThermalSource_8cs.html',1,'']]],
-  ['studiointrobuilder_2ecs_193',['StudioIntroBuilder.cs',['../StudioIntroBuilder_8cs.html',1,'']]],
-  ['studiointroview_2ecs_194',['StudioIntroView.cs',['../StudioIntroView_8cs.html',1,'']]]
+  ['stringtable_2ecs_192',['StringTable.cs',['../StringTable_8cs.html',1,'']]],
+  ['stringtables_2ecs_193',['StringTables.cs',['../StringTables_8cs.html',1,'']]],
+  ['stubthermalsource_2ecs_194',['StubThermalSource.cs',['../StubThermalSource_8cs.html',1,'']]],
+  ['studiointrobuilder_2ecs_195',['StudioIntroBuilder.cs',['../StudioIntroBuilder_8cs.html',1,'']]],
+  ['studiointroview_2ecs_196',['StudioIntroView.cs',['../StudioIntroView_8cs.html',1,'']]]
 ];

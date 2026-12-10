@@ -144,12 +144,13 @@ var sectionId = 'dynsection-1';
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node4&#45;&gt;Node1</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M850.87,-151.67C889.4,-165.27 939.04,-182.8 975.25,-195.58"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="852.33,-148.47 841.74,-148.44 850,-155.07 852.33,-148.47"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M873.26,-151.02C893.33,-156.69 914.62,-163.3 934,-170.5 953.23,-177.65 974,-187.28 990.73,-195.54"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="874.28,-147.67 863.71,-148.37 872.41,-154.41 874.28,-147.67"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="908.5" y="-195.09" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _main</text>
-<text xml:space="preserve" text-anchor="middle" x="908.5" y="-182.34" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_startOver</text>
+<text xml:space="preserve" text-anchor="middle" x="908.5" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _main</text>
+<text xml:space="preserve" text-anchor="middle" x="908.5" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_settings</text>
+<text xml:space="preserve" text-anchor="middle" x="908.5" y="-173.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_startOver</text>
 </g>
 <!-- Node4&#45;&gt;Node4 -->
 <g id="edge5_Node000004_Node000004" class="edge">

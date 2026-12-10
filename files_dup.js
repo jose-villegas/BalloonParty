@@ -9,6 +9,7 @@ var files_dup =
     [ "Editor", "dir_14eca4e58e6d71e3a9859288c1bd2735.html", "dir_14eca4e58e6d71e3a9859288c1bd2735" ],
     [ "Game", "dir_c33286056d2acf479cd8641ef845fec1.html", "dir_c33286056d2acf479cd8641ef845fec1" ],
     [ "Item", "dir_a2ee3c219a349d2fa420a04c54f658ee.html", "dir_a2ee3c219a349d2fa420a04c54f658ee" ],
+    [ "Localization", "dir_b3249ec0a9c8177ea7b3c4369fa904fd.html", "dir_b3249ec0a9c8177ea7b3c4369fa904fd" ],
     [ "Nudge", "dir_7bcb44a7ea512b9c03d20311c9d95666.html", "dir_7bcb44a7ea512b9c03d20311c9d95666" ],
     [ "Plans", "dir_52787f645cf001cfe68173bd5776d96e.html", null ],
     [ "Prediction", "dir_3ac65b61e0d03a86c0f17fa97fcfb144.html", "dir_3ac65b61e0d03a86c0f17fa97fcfb144" ],

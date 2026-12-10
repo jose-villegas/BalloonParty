@@ -116,10 +116,10 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="structBalloonParty_1_1UI_1_1FormattedLabel.html" target="_top" xlink:title="Wraps a TMP_Text whose authored text is a string.Format template; construct it before the label&#39;s tex...">
-<polygon fill="white" stroke="#666666" points="370.88,-33.5 228.12,-33.5 228.12,0 370.88,0 370.88,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="236.12" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.Formatted</text>
-<text xml:space="preserve" text-anchor="middle" x="299.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Label</text>
+<g id="a_Node000007"><a xlink:href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" target="_top" xlink:title="The game&#39;s text in the player&#39;s language.">
+<polygon fill="white" stroke="#666666" points="369.75,-33.5 229.25,-33.5 229.25,0 369.75,0 369.75,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="237.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Localization.</text>
+<text xml:space="preserve" text-anchor="middle" x="299.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ILocalizer</text>
 </a>
 </g>
 </g>
@@ -127,13 +127,11 @@
 <g id="edge6_Node000001_Node000007" class="edge">
 <title>Node7&#45;&gt;Node1</title>
 <g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M382.38,-18.45C419.65,-21.73 463.54,-29.2 500.25,-45.5 530.71,-59.03 559.12,-85.84 575.75,-103.53"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="382.79,-14.98 372.54,-17.69 382.24,-21.95 382.79,-14.98"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M380.97,-33.99C417.97,-43.08 462.04,-55.58 500.25,-71 522.39,-79.93 545.98,-93.01 563.55,-103.52"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="382.25,-30.7 371.7,-31.76 380.6,-37.5 382.25,-30.7"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="453.75" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _best</text>
-<text xml:space="preserve" text-anchor="middle" x="453.75" y="-61.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_finalLevel</text>
-<text xml:space="preserve" text-anchor="middle" x="453.75" y="-48.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_finalScore</text>
+<text xml:space="preserve" text-anchor="middle" x="453.75" y="-74.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _localizer</text>
 </g>
 </g>
 </svg>

@@ -10,6 +10,7 @@ var dir_64387ea9bbe6fc952e4d6bb8dd3c13de =
     [ "HeadsUp", "dir_9d48202930d973f07bb3a99f89ef4dc8.html", "dir_9d48202930d973f07bb3a99f89ef4dc8" ],
     [ "Items", "dir_3c1a0e4ecd197fbfa18646cb16eabfe2.html", "dir_3c1a0e4ecd197fbfa18646cb16eabfe2" ],
     [ "Level", "dir_b27bc693c6b7f05286ab1d00a653a044.html", "dir_b27bc693c6b7f05286ab1d00a653a044" ],
+    [ "Localization", "dir_4a4f2a611612ee652cb6d2dd5010643d.html", "dir_4a4f2a611612ee652cb6d2dd5010643d" ],
     [ "Palette", "dir_d014d0f9e557ca3363771f7fe3c8483d.html", "dir_d014d0f9e557ca3363771f7fe3c8483d" ],
     [ "Ranges", "dir_0d1e8c025b25afa30d23dcc99320afa6.html", "dir_0d1e8c025b25afa30d23dcc99320afa6" ],
     [ "AssistSettings.cs", "AssistSettings_8cs.html", "AssistSettings_8cs" ],

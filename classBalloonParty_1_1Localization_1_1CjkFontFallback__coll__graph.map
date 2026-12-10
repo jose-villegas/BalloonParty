@@ -1,0 +1,9 @@
+<map id="BalloonParty.Localization.CjkFontFallback" name="BalloonParty.Localization.CjkFontFallback">
+<area shape="rect" id="Node000001" title="Draws Chinese in every font the game uses: makes a dynamic TMP font from ILocalizationSettings...." alt="" coords="358,57,545,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="49,5,200,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="215,32,334,54,360,61,355,61,333,59,215,38"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html" title="The string tables, one text file per language, and the font Chinese is drawn in (see Plans/PLAN&#45;Local..." alt="" coords="5,57,244,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="259,77,360,78,355,80,260,82"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="31,126,218,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,123,354,100,360,99,234,128"/>
+</map>

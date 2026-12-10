@@ -1,7 +1,9 @@
 <map id="BalloonParty.Game.SettingsMenuView" name="BalloonParty.Game.SettingsMenuView">
-<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="60,98,261,143"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,50,141,97,135,98,90,55"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="152,5,358,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="224,60,184,100,181,96,219,62"/>
+<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="325,57,526,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="46,5,170,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="185,31,327,59,322,62,185,36"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="5,57,211,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,77,327,78,322,80,226,82"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="14,126,202,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,122,322,102,327,101,217,127"/>
 </map>

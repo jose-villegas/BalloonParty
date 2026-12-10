@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="How one kind of heads&#45;up reads and when it shows: its wording, its look, how it competes for a place ...">
+<g id="a_Node000001"><a xlink:title="How one kind of heads&#45;up looks and when it shows: its look, how it competes for a place on screen,...">
 <polygon fill="#999999" stroke="#666666" points="172,-33.5 0,-33.5 0,0 172,0 172,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="86" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">HeadsUp.HeadsUpStyleSettings</text>

@@ -16,7 +16,7 @@ var classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder =
     [ "RetryAdBadge", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a5441e10ebbb86ef05258c48f48615bbc", null ],
     [ "RetryPins", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#aa38e62ba57771c8c2fb0e0dbb29f862e", null ],
     [ "RibbonStrip", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#ab848dfa7e861bc37e87b25ae71303fb2", null ],
-    [ "Sash", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a72eb44b8860bec2d424e1d96843f50dc", null ],
+    [ "Sash", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#afcf49f7738dfa4b849edda39e8f19fd7", null ],
     [ "StyleAdTile", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a0af2ca605c11fd6d081bff8023c5b32f", null ],
     [ "StyleRestart", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a5bb5a8f33117e692db341c174bd2af61", null ],
     [ "StyleRetry", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a7b0d7c201054729cadf321b4ca74f14d", null ],

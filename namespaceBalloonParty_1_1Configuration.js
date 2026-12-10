@@ -10,6 +10,7 @@ var namespaceBalloonParty_1_1Configuration =
     [ "HeadsUp", "namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html", "namespaceBalloonParty_1_1Configuration_1_1HeadsUp" ],
     [ "Items", "namespaceBalloonParty_1_1Configuration_1_1Items.html", "namespaceBalloonParty_1_1Configuration_1_1Items" ],
     [ "Level", "namespaceBalloonParty_1_1Configuration_1_1Level.html", "namespaceBalloonParty_1_1Configuration_1_1Level" ],
+    [ "Localization", "namespaceBalloonParty_1_1Configuration_1_1Localization.html", "namespaceBalloonParty_1_1Configuration_1_1Localization" ],
     [ "Palette", "namespaceBalloonParty_1_1Configuration_1_1Palette.html", "namespaceBalloonParty_1_1Configuration_1_1Palette" ],
     [ "Ranges", "namespaceBalloonParty_1_1Configuration_1_1Ranges.html", "namespaceBalloonParty_1_1Configuration_1_1Ranges" ],
     [ "AssistSettings", "classBalloonParty_1_1Configuration_1_1AssistSettings.html", "classBalloonParty_1_1Configuration_1_1AssistSettings" ],

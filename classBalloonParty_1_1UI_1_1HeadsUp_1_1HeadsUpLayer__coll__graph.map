@@ -1,29 +1,31 @@
 <map id="BalloonParty.UI.HeadsUp.HeadsUpLayer" name="BalloonParty.UI.HeadsUp.HeadsUpLayer">
-<area shape="rect" id="Node000001" title="Draws the heads&#45;ups HeadsUpService lets through, as pooled HandwrittenHeadsUp lines cloned from _line..." alt="" coords="1002,173,1189,218"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="42,18,165,46"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,19,314,8,490,3,586,7,685,16,783,31,878,55,936,78,990,109,1036,142,1072,174,1067,172,1032,146,987,114,933,83,877,60,782,37,684,21,586,12,490,9,314,13,182,24"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html" title="One short handwritten line in world space (a TextMeshPro, not on a canvas), so it sits where it happe..." alt="" coords="676,69,863,114"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="180,31,388,42,513,52,638,67,679,74,673,75,638,72,513,57,387,47,181,37"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnText.html" title="Writes a TMP_Text on left to right as if by a pencil: a soft reveal edge, slanted forward,..." alt="" coords="310,69,496,114"/>
-<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="180,44,312,72,307,75,181,50"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1HeadsUp_1_1IHeadsUpPresenter.html" title="Draws the heads&#45;ups the service lets through." alt="" coords="664,139,875,183"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="891,171,1004,186,999,186,891,177"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="857,117,1026,173,1020,173,856,122"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" title=" " alt="" coords="310,139,496,183"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="511,138,679,108,674,110,512,143"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="512,89,679,91,674,93,512,94"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html" title="How one kind of heads&#45;up reads and when it shows: its wording, its look, how it competes for a place ..." alt="" coords="289,208,518,253"/>
-<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="494,201,517,193,580,179,606,172,636,155,648,140,660,124,680,116,685,114,664,129,652,143,640,159,608,177,581,185,519,198,495,206"/>
-<area shape="rect" id="Node000008" href="$structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html" title="How one kind of heads&#45;up looks, so each kind reads at a glance: its colour, its size against the line..." alt="" coords="5,208,202,253"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="217,228,291,229,286,232,218,233"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1HeadsUp_1_1IHeadsUpSettings.html" title="The heads&#45;ups&#39; rules and looks (see Plans/PLAN&#45;HeadsUp.md §6): how many may show at once,..." alt="" coords="670,208,870,253"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="885,216,1004,205,999,206,886,221"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Shared_1_1Pool_1_1TrailEndpointRegistry.html" title="Maps a key to the ITrailEndpoint registered under it; long&#45;lived, not reset per run." alt="" coords="676,277,863,322"/>
-<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="866,270,977,236,1031,219,1036,218,979,241,867,275"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Shared_1_1Pool_1_1SimplePoolChannel-1-g.html" title="Pool channel for prefabs that need no VContainer injection." alt="" coords="662,347,877,391"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="859,339,876,332,928,309,977,281,1025,248,1065,220,1070,218,1028,253,980,286,930,314,878,337,860,344"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolChannel-1-g.html" title=" " alt="" coords="310,347,496,391"/>
-<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="512,366,664,369,659,369,512,372"/>
-<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolChannel.html" title="Non&#45;generic marker so any PoolChannel can be stored in a typed dictionary." alt="" coords="10,347,197,391"/>
-<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="212,366,312,369,307,369,212,372"/>
+<area shape="rect" id="Node000001" title="Draws the heads&#45;ups HeadsUpService lets through, as pooled HandwrittenHeadsUp lines cloned from _line..." alt="" coords="1002,210,1189,254"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="42,19,165,47"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,20,315,8,490,3,586,7,685,16,783,32,878,56,911,69,942,86,999,127,1045,171,1079,210,1074,209,1042,174,996,131,939,90,909,74,877,61,782,37,684,21,586,12,490,9,315,13,182,25"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html" title="One short handwritten line in world space (a TextMeshPro, not on a canvas), so it sits where it happe..." alt="" coords="676,71,863,116"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="180,33,388,43,513,54,638,68,679,76,673,77,638,73,513,59,387,49,181,38"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnText.html" title="Writes a TMP_Text on left to right as if by a pencil: a soft reveal edge, slanted forward,..." alt="" coords="310,71,496,116"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="180,46,312,73,307,76,181,51"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1HeadsUp_1_1IHeadsUpPresenter.html" title="Draws the heads&#45;ups the service lets through." alt="" coords="664,140,875,185"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="891,186,1004,212,999,212,891,191"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="859,118,878,125,972,167,1054,209,1048,209,970,172,876,130,859,124"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" title=" " alt="" coords="310,140,496,185"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="511,140,679,110,674,112,513,145"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="511,91,679,92,674,94,513,96"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html" title="How one kind of heads&#45;up looks and when it shows: its look, how it competes for a place on screen,..." alt="" coords="289,210,518,254"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="494,202,517,195,580,181,606,173,636,156,648,141,660,126,680,117,685,115,664,130,652,145,640,160,608,178,581,186,519,200,496,207"/>
+<area shape="rect" id="Node000008" href="$structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html" title="How one kind of heads&#45;up looks, so each kind reads at a glance: its colour, its size against the line..." alt="" coords="5,210,202,254"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="216,229,291,231,286,233,218,234"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1HeadsUp_1_1IHeadsUpSettings.html" title="The heads&#45;ups&#39; rules and looks (see Plans/PLAN&#45;HeadsUp.md §6): how many may show at once,..." alt="" coords="670,210,870,254"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="885,229,1004,232,999,232,885,235"/>
+<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Shared_1_1Pool_1_1TrailEndpointRegistry.html" title="Maps a key to the ITrailEndpoint registered under it; long&#45;lived, not reset per run." alt="" coords="676,279,863,324"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="877,276,999,252,1004,251,878,281"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="676,348,863,393"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="857,340,876,333,927,315,977,293,1053,255,1058,254,979,298,929,320,878,338,858,345"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1Pool_1_1SimplePoolChannel-1-g.html" title="Pool channel for prefabs that need no VContainer injection." alt="" coords="662,418,877,462"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="861,409,876,403,929,379,977,347,1031,298,1073,256,1078,253,1035,302,980,351,931,383,878,408,862,414"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolChannel-1-g.html" title=" " alt="" coords="310,418,496,462"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="512,437,664,440,659,440,512,443"/>
+<area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolChannel.html" title="Non&#45;generic marker so any PoolChannel can be stored in a typed dictionary." alt="" coords="10,418,197,462"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="212,437,312,440,307,440,212,443"/>
 </map>

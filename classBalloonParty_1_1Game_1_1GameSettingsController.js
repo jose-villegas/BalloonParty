@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Game_1_1GameSettingsController =
 [
-    [ "GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html#acd7c7a41a94b76142981a6c1d7be6781", null ],
+    [ "GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html#afdf444e0adcb67fcc46621b112acf836", null ],
     [ "Close", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ad107e327caaa0842f4e4580d19739d64", null ],
     [ "CloseMenu", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1GameSettingsController.html#a774f734061018f0ecb4ac4231249fd85", null ],

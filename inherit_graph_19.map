@@ -1,5 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumeStore.html" title="Where AudioVolumes keeps the player&#39;s volumes between launches." alt="" coords="5,5,193,50"/>
 <area shape="rect" id="Node000001" href="$classBalloonParty_1_1Audio_1_1PlayerPrefsAudioVolumeStore.html" title="IAudioVolumeStore as one float in PlayerPrefs per volume." alt="" coords="241,5,428,50"/>
-<area shape="poly" id="edge81_Node000000_Node000001" title=" " alt="" coords="209,25,243,27,238,28,209,30"/>
+<area shape="poly" id="edge83_Node000000_Node000001" title=" " alt="" coords="209,25,243,27,238,28,209,30"/>
 </map>

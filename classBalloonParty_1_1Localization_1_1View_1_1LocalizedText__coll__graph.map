@@ -1,0 +1,5 @@
+<map id="BalloonParty.Localization.View.LocalizedText" name="BalloonParty.Localization.View.LocalizedText">
+<area shape="rect" id="Node000001" title="A fixed label&#39;s text from the string tables: writes _key&#39;s text into the TMP text beside it when enab..." alt="" coords="5,81,193,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="37,5,161,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,47,101,81,97,79,97,51"/>
+</map>

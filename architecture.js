@@ -83,21 +83,21 @@ var architecture =
       ] ]
     ] ],
     [ "Disturbance Field Service", "disturbance_field.html", [
-      [ "Disturbance Field Service", "disturbance_field.html#autotoc_md1167", [
-        [ "Contents", "disturbance_field.html#autotoc_md1168", null ],
-        [ "Architecture", "disturbance_field.html#autotoc_md1169", null ],
-        [ "How it works", "disturbance_field.html#autotoc_md1170", [
-          [ "RT layout", "disturbance_field.html#autotoc_md1171", null ],
-          [ "Stamp API", "disturbance_field.html#autotoc_md1172", null ],
-          [ "Diffusion tick", "disturbance_field.html#autotoc_md1173", null ],
-          [ "Lerp stamp lifecycle", "disturbance_field.html#autotoc_md1174", null ],
-          [ "Combined pass", "disturbance_field.html#autotoc_md1175", null ],
-          [ "Batched flush (stamp-only path)", "disturbance_field.html#autotoc_md1176", null ],
-          [ "World → UV conversion", "disturbance_field.html#autotoc_md1177", null ]
+      [ "Disturbance Field Service", "disturbance_field.html#autotoc_md1183", [
+        [ "Contents", "disturbance_field.html#autotoc_md1184", null ],
+        [ "Architecture", "disturbance_field.html#autotoc_md1185", null ],
+        [ "How it works", "disturbance_field.html#autotoc_md1186", [
+          [ "RT layout", "disturbance_field.html#autotoc_md1187", null ],
+          [ "Stamp API", "disturbance_field.html#autotoc_md1188", null ],
+          [ "Diffusion tick", "disturbance_field.html#autotoc_md1189", null ],
+          [ "Lerp stamp lifecycle", "disturbance_field.html#autotoc_md1190", null ],
+          [ "Combined pass", "disturbance_field.html#autotoc_md1191", null ],
+          [ "Batched flush (stamp-only path)", "disturbance_field.html#autotoc_md1192", null ],
+          [ "World → UV conversion", "disturbance_field.html#autotoc_md1193", null ]
         ] ],
-        [ "Consumers", "disturbance_field.html#autotoc_md1178", null ],
-        [ "Configuration", "disturbance_field.html#autotoc_md1179", null ],
-        [ "Interactions", "disturbance_field.html#autotoc_md1180", null ]
+        [ "Consumers", "disturbance_field.html#autotoc_md1194", null ],
+        [ "Configuration", "disturbance_field.html#autotoc_md1195", null ],
+        [ "Interactions", "disturbance_field.html#autotoc_md1196", null ]
       ] ]
     ] ],
     [ "Bush System", "arch_bush_system.html", [
