@@ -100,8 +100,9 @@ The sound is the game's own mix, taken frame by frame with Unity's `AudioRendere
 keeps time with the pictures however long each takes to write; the speakers are silent while a clip is
 filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a clip is filmed and
 set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
-(H.264 at 720 pixels wide, AAC), no longer than 30 seconds (`FILM_LONGEST`): a take that runs over loses the end of
-its last clip's lead-out. The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
+(H.264 at 720 pixels wide, AAC), no longer than 30 seconds (`FILM_LONGEST`): a take that runs over ends on the
+last whole clip that fits, read from the frames each clip lists in `moments.txt`, and the clips after it are left
+out. The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
 
 ## Output
 

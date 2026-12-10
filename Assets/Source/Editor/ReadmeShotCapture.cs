@@ -1183,8 +1183,9 @@ namespace BalloonParty.Editor
                 _sound.Write(chunk, 0, chunk.Length);
             }
 
+            // capture.py reads the frames to end the film on a whole clip.
             Moments.AppendLine(FormattableString.Invariant(
-                $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}"));
+                $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}, frames {_clipFrom}-{_filmFrame - 1}"));
         }
 
         // The last frame was written at the end of the frame it was taken in, before this one began.

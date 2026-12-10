@@ -21,6 +21,7 @@ with the game's own sound; its frames and sound land in Logs/readme_film/ and ar
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
@@ -64,7 +65,7 @@ FILM_RATE = 50
 FILM_WIDTH = 720
 FILM_CRF = 26
 FILM_SOUND_BITRATE = "160k"
-# The film is kept to this long; a take that runs over is cut here, in the last clip's lead-out.
+# The film is kept to this long: it ends on the last whole clip that fits.
 FILM_LONGEST = 30
 
 
@@ -138,6 +139,20 @@ def film(only):
     print((FILM_RAW / MOMENTS).read_text().rstrip())
 
 
+def whole_clips(frames):
+    """How many of the film's frames to keep: up to the end of the last clip (as moments.txt gives each clip's
+    frames) that ends within FILM_LONGEST, so no clip is cut short: all of them when they fit, FILM_LONGEST's
+    worth when no clip says its frames."""
+    longest = FILM_LONGEST * FILM_RATE
+    if frames <= longest:
+        return frames
+    moments = FILM_RAW / MOMENTS
+    ends = [int(m.group(1)) + 1 for m in re.finditer(r"frames \d+-(\d+)", moments.read_text())] \
+        if moments.exists() else []
+    fitting = [end for end in ends if end <= longest]
+    return max(fitting) if fitting else longest
+
+
 def encode():
     """The film's frames and sound as one H.264/AAC video."""
     frames = len(list(FILM_RAW.glob("film_*.png")))
@@ -146,13 +161,16 @@ def encode():
     rate, channels = (FILM_RAW / SOUND_FORMAT).read_text().split()
     sound_seconds = (FILM_RAW / SOUND).stat().st_size / 4 / int(channels) / int(rate)
     print(f"{frames} frames, {frames / FILM_RATE:.1f} s; {sound_seconds:.1f} s of sound at {rate} Hz, {channels} channels")
+    kept = whole_clips(frames)
+    if kept < frames:
+        print(f"keeping the whole clips within {FILM_LONGEST} s: {kept} frames, {kept / FILM_RATE:.1f} s")
     subprocess.run(["ffmpeg", "-y", "-v", "error",
                     "-framerate", str(FILM_RATE), "-i", str(FILM_RAW / "film_%05d.png"),
                     "-f", "f32le", "-ar", rate, "-ac", channels, "-i", str(FILM_RAW / SOUND),
                     "-vf", f"scale={FILM_WIDTH}:-2:flags=lanczos",
                     "-c:v", "libx264", "-preset", "slow", "-crf", str(FILM_CRF), "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-ac", "2", "-b:a", FILM_SOUND_BITRATE, "-shortest", "-movflags", "+faststart",
-                    "-t", str(FILM_LONGEST),
+                    "-t", f"{kept / FILM_RATE:.3f}",
                     str(FILM_OUT)], check=True)
     print(f"{FILM_OUT.relative_to(ROOT)}: {FILM_OUT.stat().st_size / (1024 * 1024):.1f} MB")
 
