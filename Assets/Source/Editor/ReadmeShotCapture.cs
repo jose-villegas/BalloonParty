@@ -49,7 +49,8 @@ namespace BalloonParty.Editor
     ///         While the bot plays, and while a gift is filmed, every frame lasts one physics step whatever the
     ///         real frame took (<c>Time.captureDeltaTime</c>), so the game runs at its own pace however long a
     ///         picture takes to write. The run's seed is fixed (<see cref="PlaySeed" />), so every retake plays the
-    ///         same levels; the play itself still differs a little from one retake to the next.
+    ///         same levels; the play itself still differs a little from one retake to the next. The film's boards run
+    ///         a physics step a frame from their deal on, so each plays out the same in every take.
     ///     </para>
     ///     <para>
     ///         The README's film (<see cref="RunFilm" />) is a reel of combinations (<see cref="Highlights" />): a
@@ -679,6 +680,10 @@ namespace BalloonParty.Editor
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
+
+                // Every frame a physics step from the deal on, as in the clip, so a board plays out the same in
+                // every take: the seeded draws and the flights land on the same frames however long one takes.
+                Time.captureDeltaTime = Time.fixedDeltaTime;
                 Expect(SceneStage.Deal(highlight.Scenario, highlight.FromLevel, PlaySeed + attempt));
                 SetAngle(highlight.Angle);
                 await Seconds(BoardSettleSeconds);
@@ -1030,22 +1035,17 @@ namespace BalloonParty.Editor
             EditorUtility.audioMasterMute = _wasMuted;
         }
 
-        // Real seconds while the game runs at its own pace between clips.
+        // Seconds of the game's time, a physics step a frame.
         private static async Awaitable Seconds(float seconds)
         {
-            var until = EditorApplication.timeSinceStartup + seconds;
-            while (EditorApplication.timeSinceStartup < until)
-            {
-                await Awaitable.NextFrameAsync();
-            }
+            await PassFrames(StepsIn(seconds));
         }
 
         private static async Awaitable<bool> WaitUntil(Func<bool> done, float seconds)
         {
-            var until = EditorApplication.timeSinceStartup + seconds;
-            while (!done())
+            for (var frame = StepsIn(seconds); !done(); frame--)
             {
-                if (EditorApplication.timeSinceStartup >= until)
+                if (frame <= 0)
                 {
                     return false;
                 }
@@ -1054,6 +1054,11 @@ namespace BalloonParty.Editor
             }
 
             return true;
+        }
+
+        private static int StepsIn(float seconds)
+        {
+            return Mathf.CeilToInt(seconds / Time.fixedDeltaTime);
         }
 
         private static ISlotActor Find(Func<ISlotActor, bool> match)

@@ -84,8 +84,8 @@ The clip cuts in half a second into the flight of a lead-in shot, the best one t
 standing. It then holds the combination's aim line for 0.6 s, fires, and stays on the flight until the game
 has set off what the shot was aimed for and a second more (a nuke's clip runs on through its count and blast;
 a shield's on to the armed ball's shot). It cuts out on a ball still in flight, or else half a
-second into the bot's next shot. Every frame lasts a physics step (50 a second), so the video plays at the
-game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
+second into the bot's next shot. Every frame from the board's deal on lasts a physics step (50 a second), so
+the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
 blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and
 one that does is thrown away and the board dealt again on the next seed, up to five times. The clips follow
 one another with plain cuts; `moments.txt` lists each one's length and the deal it came from, and why each
