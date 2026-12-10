@@ -2357,6 +2357,7 @@ GameObject:
   - component: {fileID: 4019158929973236421}
   - component: {fileID: 2036118379867636408}
   - component: {fileID: 8088446820138056127}
+  - component: {fileID: 9108850704892688733}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -2483,6 +2484,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &9108850704892688733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3942552255959469429}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _key: gameover.start_over
 --- !u!1 &4027089688768848736
 GameObject:
   m_ObjectHideFlags: 0
@@ -3467,6 +3481,7 @@ GameObject:
   - component: {fileID: 1435606106220720173}
   - component: {fileID: 7297534126381062951}
   - component: {fileID: 5352287371121762300}
+  - component: {fileID: 8926834485341617610}
   m_Layer: 5
   m_Name: Label
   m_TagString: Untagged
@@ -3593,6 +3608,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8926834485341617610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5409391307378407528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _key: gameover.boost
 --- !u!1 &5525640843938079876
 GameObject:
   m_ObjectHideFlags: 0
@@ -4437,6 +4465,7 @@ GameObject:
   - component: {fileID: 6099884303308739800}
   - component: {fileID: 7204269768280390721}
   - component: {fileID: 6420226789306933712}
+  - component: {fileID: 3301572629300485093}
   m_Layer: 5
   m_Name: Title
   m_TagString: Untagged
@@ -4563,6 +4592,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3301572629300485093
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6437594500181983449}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _key: gameover.title
 --- !u!1 &6491341162679307089
 GameObject:
   m_ObjectHideFlags: 0
@@ -5246,6 +5288,7 @@ GameObject:
   - component: {fileID: 133189996269546588}
   - component: {fileID: 5647662743941903975}
   - component: {fileID: 517955649633833885}
+  - component: {fileID: 7902132708464996580}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -5372,6 +5415,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7902132708464996580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7436810439714735160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _key: gameover.ad
 --- !u!1 &7633320207922093031
 GameObject:
   m_ObjectHideFlags: 0
@@ -6323,6 +6379,7 @@ GameObject:
   - component: {fileID: 7286175123486850044}
   - component: {fileID: 6001881328621100387}
   - component: {fileID: 7501581022627027349}
+  - component: {fileID: 6123200488509466729}
   m_Layer: 5
   m_Name: Mark
   m_TagString: Untagged
@@ -6449,6 +6506,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6123200488509466729
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8934529631065846613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _key: gameover.ad
 --- !u!1 &9063156630570531431
 GameObject:
   m_ObjectHideFlags: 0
@@ -6594,6 +6664,16 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8530417186876214599, guid: 531c9e4be75954d02a3112e4230257fa,
+        type: 3}
+      propertyPath: _key
+      value: gameover.restart
+      objectReference: {fileID: 0}
+    - target: {fileID: 5600220010651215477, guid: 531c9e4be75954d02a3112e4230257fa,
+        type: 3}
+      propertyPath: _key
+      value: gameover.title
+      objectReference: {fileID: 0}
     - target: {fileID: 409551530172086778, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
       propertyPath: m_text
       value: Game Over
@@ -6934,7 +7014,6 @@ MonoBehaviour:
   _bestLabel: {fileID: 3549167501120908784}
   _retryButton: {fileID: 7277385722532214122}
   _retryLabel: {fileID: 183461192035729911}
-  _retryFormat: Retry level {0}
   _retryPinFill: {fileID: 8219063936954267990}
   _pinLeftColor: {r: 1, g: 0.27, b: 0, a: 1}
   _pinUsedColor: {r: 0.06, g: 0.14, b: 0.23, a: 0.35}

@@ -17,7 +17,7 @@ namespace BalloonParty.Tests.HeadsUp
 
         internal static HeadsUpStyleSettings Style(HeadsUpStyleId id, int priority = 1)
         {
-            return new HeadsUpStyleSettings(id, "{0}", default, priority);
+            return new HeadsUpStyleSettings(id, default, priority);
         }
     }
 }

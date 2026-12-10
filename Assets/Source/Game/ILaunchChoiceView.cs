@@ -20,5 +20,8 @@ namespace BalloonParty.Game
         ///     big balloon says Play alone.
         /// </summary>
         void Offer(bool saved);
+
+        /// <summary>Writes the ribbons: the big balloon's (Play or Continue), Start over's and Settings'.</summary>
+        void Write(string main, string startOver, string settings);
     }
 }

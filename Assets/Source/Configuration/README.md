@@ -8,7 +8,7 @@ always-on backdrop fields need — `GameDisplayConfiguration`, `DisturbanceField
 instead owned by `AppLifetimeScope`, the persistent app root that parents both the Launcher and Game
 scopes; see `Assets/Source/README.md`.
 
-Source is organized into per-context subfolders: `Balloons/`, `Buffs/`, `Cinematics/`, `Effects/`, `GridActors/`, `Items/`, `Level/`, `Palette/`, `Ranges/`, and `Editor/` (drawers). The tables below note the subfolder where it isn't obvious.
+Source is organized into per-context subfolders: `Balloons/`, `Buffs/`, `Cinematics/`, `Effects/`, `GridActors/`, `Items/`, `Level/`, `Localization/`, `Palette/`, `Ranges/`, and `Editor/` (drawers). The tables below note the subfolder where it isn't obvious.
 
 ## Contents
 
@@ -25,6 +25,7 @@ Source is organized into per-context subfolders: `Balloons/`, `Buffs/`, `Cinemat
 | `GridActorConfiguration` | `IGridActorConfiguration` | Grid actor entries with per-type weight, max-count cap, and `HitsToPop` for destructible actors (Gatekeeper). Used by `StaticActorSpawner` and the procedural `GridSpawner` |
 | `GamePalette` | `IGamePalette` | Array of `PaletteEntry` (name + `Color`) — the single source for all balloon colors; `GetColor(name)` resolves name → `UnityEngine.Color` |
 | `GraphicsQualitySettings` | `IGraphicsQualitySettings` (and `IGraphicsQualityDetectionSettings`, `IGraphicsQualityWatchSettings`) | The three graphics qualities' costs (`GraphicsQualityTierSettings`, read as `IGraphicsQualityTier`: render scale, frame-rate cap, screen-buffer share, refresh stretch, speck share; High is 1 everywhere) and how Auto picks one for a phone: the GPU rules (`GpuQualityRule`: a family, a range of models, a quality), the quality for an unknown GPU, the memory below which a phone is Low or at most Medium, and the cap on OpenGL ES; and when Auto steps down in play (`IGraphicsQualityWatchSettings`: what a slow frame is, the window, the share of slow time, the slow windows in a row, the hitch left out and the settling time). See `Shared/Quality/README.md` |
+| `LocalizationSettings` | `ILocalizationSettings` (`Localization/`) | The string tables, one text file per language (`Assets/Configuration/Localization/`), and the Chinese fallback font with its dynamic atlas's sampling size, padding and size. Registered by `AppLifetimeScope`; see `Localization/README.md` |
 | `GameDisplayConfiguration` | `IGameDisplayConfiguration` | Reference world dimensions and `GetOrthogonalSize()` for camera sizing, plus the shared scene-capture tuning (`SceneCaptureDownscale`, `SceneCaptureFrameInterval`) consumed by `SceneCaptureService`. Drawn by the custom `GameDisplayConfigurationEditor` — the scene-capture fields are invisible without it |
 | `ItemConfiguration` | `IItemConfiguration` | Per-item tuning — one `ItemSettings` entry per `ItemType`: activation frequency, weight, max cap, its share of a Lucky Find card (`ExtraItemShare`: the stronger the item, the smaller), damage, and type-specific effect params |
 | `BuffConfiguration` | `IBuffConfiguration` (`Buffs/`) | Lookup table from `ProjectileBuffId` to a tuning value — the single source `GetValue` resolves for whatever projectile buff a holder item grants |

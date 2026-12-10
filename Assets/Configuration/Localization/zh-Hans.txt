@@ -1,0 +1,92 @@
+# Simplified Chinese. Same keys as en.txt; see that file for what each placeholder is. Chinese has no plural
+# forms, so every counted key is a single line.
+
+# Launch screen ribbons
+launch.play = 开始
+launch.continue = 继续
+launch.start_over = 重新开始
+launch.settings = 设置
+
+# Settings menu
+settings.title = 设置
+settings.effects = 音效
+settings.music = 音乐
+settings.graphics_auto = 画质（自动：{0}）
+settings.language_auto = 语言（自动：{0}）
+settings.auto = 自动
+settings.done = 完成
+settings.restart = 重来
+settings.quit = 退出
+quality.Low = 低
+quality.Medium = 中
+quality.High = 高
+
+# Each language's own name for itself
+language.English = English
+language.Spanish = Español
+language.ChineseSimplified = 中文
+
+# Game over
+gameover.title = 游戏结束
+gameover.level = 第{0}关
+gameover.points = {0:N0}分
+gameover.best = 最佳：第{0}关，{1:N0}分
+gameover.retry = 重玩第{0}关
+gameover.start_over = 重新开始
+gameover.restart = 重来
+gameover.boost = 助力
+gameover.ad = 广告
+
+# Level up
+popup.continue = 继续
+levelup.title = 过关！
+levelup.stat.deflects = 偏转：
+levelup.stat.shields = 护盾：
+levelup.stat.shots = 投掷：
+levelup.stat.time = 用时：
+levelup.stat.bounces = 反弹：
+
+# Tooltip
+tooltip.level = 第{0}关
+tooltip.level_card = 第{0}关：{1}
+tooltip.bonus_card = 奖励：{0}
+
+# Cards
+card.capped = 已满
+card.bonus_ribbon = 奖励
+card.BallCap.title = 多一支笔
+card.BallCap.description = 空中的笔 +1
+card.FasterReload.title = 快手
+card.FasterReload.description = 装填加快15%
+card.Shield.title = 铜皮铁骨
+card.Shield.description = 每支笔护盾 +1
+card.ItemOdds.title = 幸运发现
+card.ItemOdds.description = 场上道具更多
+card.RaiseLimits.title = 更上一层
+card.RaiseLimits.description = 每项加成上限 +1
+card.SnipeChance.title = 神射手
+card.SnipeChance.description = 狙击几率提升
+card.RewardOdds.title = 派对礼物
+card.RewardOdds.description = 礼物气球几率提升
+
+# Heads-ups
+headsup.Ready = 就绪
+headsup.BouncePickup = +{0} <i>反弹</i>
+headsup.BounceWall = -1 <i>反弹</i>
+headsup.BounceWallLast = -1 <i>反弹</i>
+headsup.Ricochet = x{0} <i>连弹</i>
+headsup.Ricochet.detail = +{0} <i>反弹</i>
+headsup.Streak = x{0}！
+headsup.SpeedTap = <i>点！</i>
+headsup.Pierce = <i>穿透！</i>
+headsup.Shattered = x{0} <i>粉碎！</i>
+headsup.HeartLost = -1
+headsup.ColorDone = {0}<i>完成</i>
+headsup.Rainbow = <i>任意颜色！</i>
+headsup.SnipeReady = <i>狙击！</i>
+
+# Colour names
+color.Green = 绿色
+color.Red = 红色
+color.Blue = 蓝色
+color.Purple = 紫色

@@ -1,6 +1,6 @@
 using BalloonParty.Game.CardReveal;
+using BalloonParty.Localization;
 using BalloonParty.Shared;
-using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.UI.HeadsUp;
@@ -29,12 +29,10 @@ namespace BalloonParty.UI.Tooltip
         [SerializeField] [Min(0f)] private float _holdDuration = 1.6f;
         [SerializeField] [Range(0f, 1f)] private float _visibleAlpha = 0.7f;
 
-        [Tooltip("Names a retry's bonus card as play resumes; {0} is the card's title.")]
-        [SerializeField] private string _bonusCardFormat = "Bonus: {0}";
-
         [Inject] private ISubscriber<TooltipMessage> _tooltipSubscriber;
         [Inject] private ISubscriber<BonusCardDealtMessage> _bonusDealtSubscriber;
         [Inject] private ICardReveals _cardReveals;
+        [Inject] private ILocalizer _localizer;
 
         private Sequence _sequence;
         private string _pendingBonus;
@@ -68,7 +66,7 @@ namespace BalloonParty.UI.Tooltip
                 return;
             }
 
-            _pendingBonus = _bonusCardFormat.FormatOrRaw(UpgradeCardText.Title(message.Card));
+            _pendingBonus = _localizer.Format(LocalizationKeys.TooltipBonusCard, UpgradeCardText.Title(message.Card, _localizer));
             if (Navigation.Current.Value == NavigationState.Game)
             {
                 ShowPendingBonus();

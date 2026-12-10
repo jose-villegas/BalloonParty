@@ -1,0 +1,94 @@
+# English: every key's source text, and what the other tables fall back to.
+# A line is "key = value". {0} and {1} are filled in by the game; a key ending in .one or .other is a plural
+# form, picked by the count. <i>...</i> stresses a word. See Assets/Source/Localization/README.md.
+
+# Launch screen ribbons
+launch.play = play
+launch.continue = continue
+launch.start_over = start over
+launch.settings = settings
+
+# Settings menu
+settings.title = Settings
+settings.effects = Sound effects
+settings.music = Music
+settings.graphics_auto = Graphics (Auto: {0})
+settings.language_auto = Language (Auto: {0})
+settings.auto = Auto
+settings.done = Done
+settings.restart = Restart
+settings.quit = Quit
+quality.Low = Low
+quality.Medium = Medium
+quality.High = High
+
+# Each language's own name for itself: the same in every table, so a player finds theirs in any.
+language.English = English
+language.Spanish = Español
+language.ChineseSimplified = 中文
+
+# Game over
+gameover.title = Game Over
+gameover.level = Level {0}
+gameover.points.one = {0:N0} point
+gameover.points.other = {0:N0} points
+gameover.best = best: level {0}, {1:N0} points
+gameover.retry = Retry level {0}
+gameover.start_over = Start over
+gameover.restart = Restart
+gameover.boost = Boost
+gameover.ad = AD
+
+# Level up
+popup.continue = Continue
+levelup.title = Level up!
+levelup.stat.deflects = Deflects:
+levelup.stat.shields = Shields:
+levelup.stat.shots = Shots:
+levelup.stat.time = Time:
+levelup.stat.bounces = Bounces:
+
+# Tooltip: {0} is the level, {1} a card's title
+tooltip.level = Level {0}
+tooltip.level_card = Level {0}: {1}
+tooltip.bonus_card = Bonus: {0}
+
+# Cards
+card.capped = Capped
+card.bonus_ribbon = Bonus
+card.BallCap.title = Extra Pen
+card.BallCap.description = +1 pen in flight
+card.FasterReload.title = Quick Hands
+card.FasterReload.description = Reload 15% faster
+card.Shield.title = Thick Skin
+card.Shield.description = +1 shield on every pen
+card.ItemOdds.title = Lucky Find
+card.ItemOdds.description = More items on the board
+card.RaiseLimits.title = Raise the Bar
+card.RaiseLimits.description = +1 to every bonus limit
+card.SnipeChance.title = Sharpshooter
+card.SnipeChance.description = Increased Snipe chance
+card.RewardOdds.title = Party Favors
+card.RewardOdds.description = Increased gift balloon chance
+
+# Heads-ups: {0} is the event's number, or a colour's name for ColorDone
+headsup.Ready = ready
+headsup.BouncePickup = +{0} <i>bounce</i>
+headsup.BounceWall = -1 <i>bounce</i>
+headsup.BounceWallLast = -1 <i>bounce</i>
+headsup.Ricochet = x{0} <i>ricochet</i>
+headsup.Ricochet.detail = +{0} <i>bounce</i>
+headsup.Streak = x{0}!
+headsup.SpeedTap = <i>tap!</i>
+headsup.Pierce = <i>pierce!</i>
+headsup.Shattered = x{0} <i>shattered!</i>
+headsup.HeartLost = -1
+headsup.ColorDone = {0} <i>done</i>
+headsup.Rainbow = <i>any colour!</i>
+headsup.SnipeReady = <i>snipe!</i>
+
+# Colour names, by palette id
+color.Green = Green
+color.Red = Red
+color.Blue = Blue
+color.Purple = Purple

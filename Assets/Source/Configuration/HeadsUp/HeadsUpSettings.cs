@@ -64,44 +64,44 @@ namespace BalloonParty.Configuration.HeadsUp
         {
             return new[]
             {
-                new HeadsUpStyleSettings(HeadsUpStyleId.Ready, "ready",
+                new HeadsUpStyleSettings(HeadsUpStyleId.Ready,
                         Look(Graphite, 1f, 0.95f, 0f, 0.95f, FontStyles.Normal), 0)
                     .HeldUntilReleased().WithOffset(0.75f, 0.2f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.BouncePickup, "+{0} <i>bounce</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.BouncePickup,
                         Look(Blue, 1f, 1f, 0.15f, 1.35f, FontStyles.Bold), 2)
                     .WithOffset(0f, 0.25f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.BounceWall, "-1 <i>bounce</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.BounceWall,
                         Look(Graphite, 0.8f, 0.9f, 0f, 0.9f, FontStyles.Normal), 1)
                     .WithOffset(0f, 0.25f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.BounceWallLast, "-1 <i>bounce</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.BounceWallLast,
                         Look(Vermilion, 1f, 0.9f, 0f, 0.9f, FontStyles.Bold), 3)
                     .WithOffset(0f, 0.25f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.Ricochet, "x{0} <i>ricochet</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.Ricochet,
                         Look(Plum, 1f, 1.1f, 0.25f, 1.6f, FontStyles.Bold), 3)
                     .WithOffset(0f, 0.25f).EscalatingFrom(2)
-                    .WithDetail($"\n<size=65%><color=#{Blue:X6}>+{{0}} <i>bounce</i></color></size>"),
-                new HeadsUpStyleSettings(HeadsUpStyleId.Streak, "x{0}!",
+                    .WithDetail($"\n<size=65%><color=#{Blue:X6}>{{0}}</color></size>"),
+                new HeadsUpStyleSettings(HeadsUpStyleId.Streak,
                         Look(Ochre, 1f, 1.1f, 0.25f, 1.6f, FontStyles.Bold), 3)
                     .WithOffset(0f, 0.3f).WithArgRange(3, 0).EscalatingFrom(3).UnderlinedFrom(6),
-                new HeadsUpStyleSettings(HeadsUpStyleId.SpeedTap, "<i>tap!</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.SpeedTap,
                         Look(Graphite, 1f, 0.9f, 0f, 0.9f, FontStyles.Normal), 1)
                     .WithOffset(0f, 0.25f).WithArgRange(0, 3),
-                new HeadsUpStyleSettings(HeadsUpStyleId.Pierce, "<i>pierce!</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.Pierce,
                         Look(Graphite, 1f, 1f, 0f, 1f, FontStyles.Bold), 2)
                     .WithOffset(0f, 0.3f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.Shattered, "x{0} <i>shattered!</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.Shattered,
                         Look(Plum, 1f, 1.4f, 0.12f, 2f, FontStyles.Bold), 4)
                     .WithOffset(0f, 0.3f).WithHold(0.6f).WithArgRange(1, 0).EscalatingFrom(2),
-                new HeadsUpStyleSettings(HeadsUpStyleId.HeartLost, "-1",
+                new HeadsUpStyleSettings(HeadsUpStyleId.HeartLost,
                         Look(Vermilion, 1f, 1.5f, 0f, 1.5f, FontStyles.Bold), 5)
                     .WithOffset(0f, -0.4f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.ColorDone, "{0} <i>done</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.ColorDone,
                         Look(Graphite, 1f, 1f, 0f, 1f, FontStyles.Bold), 2)
                     .WithOffset(0f, -0.35f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.Rainbow, "<i>any colour!</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.Rainbow,
                         Look(Blue, 1f, 1f, 0f, 1f, FontStyles.Bold), 2)
                     .WithOffset(0f, 0.3f),
-                new HeadsUpStyleSettings(HeadsUpStyleId.SnipeReady, "<i>snipe!</i>",
+                new HeadsUpStyleSettings(HeadsUpStyleId.SnipeReady,
                         Look(Plum, 1f, 0.95f, 0f, 0.95f, FontStyles.Bold), 0)
                     .HeldUntilReleased().WithOffset(0.75f, 0.2f)
             };

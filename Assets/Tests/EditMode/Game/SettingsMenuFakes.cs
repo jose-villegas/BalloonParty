@@ -4,18 +4,23 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Configuration;
 using BalloonParty.Game;
+using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using UniRx;
 
 namespace BalloonParty.Tests.Game
 {
-    /// <summary>The settings menu, the graphics quality and the volume store as the settings controllers' tests see them.</summary>
+    /// <summary>
+    ///     The settings menu, the graphics quality, the language and the volume store as the settings controllers' tests
+    ///     see them.
+    /// </summary>
     internal sealed class FakeSettingsMenu : ISettingsMenuView
     {
         internal readonly Subject<float> Effects = new();
         internal readonly Subject<float> Music = new();
         internal readonly Subject<Unit> Closed = new();
         internal readonly Subject<GraphicsQualityChoice> Quality = new();
+        internal readonly Subject<LanguageChoice> LanguagePressed = new();
         internal readonly Subject<Unit> Restart = new();
         internal readonly Subject<Unit> Quit = new();
 
@@ -24,12 +29,17 @@ namespace BalloonParty.Tests.Game
         internal float ShownMusic { get; private set; } = -1f;
         internal GraphicsQualityChoice? ShownQuality { get; private set; }
         internal GraphicsQuality? ShownDetected { get; private set; }
+        internal LanguageChoice? ShownLanguage { get; private set; }
+        internal Language? ShownDetectedLanguage { get; private set; }
+        internal int QualityShows { get; set; }
 
         IObservable<float> ISettingsMenuView.EffectsChanged => Effects;
 
         IObservable<float> ISettingsMenuView.MusicChanged => Music;
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => Quality;
+
+        IObservable<LanguageChoice> ISettingsMenuView.LanguageChosen => LanguagePressed;
 
         IObservable<Unit> ISettingsMenuView.RestartPressed => Restart;
 
@@ -48,6 +58,13 @@ namespace BalloonParty.Tests.Game
         {
             ShownQuality = choice;
             ShownDetected = detected;
+            QualityShows++;
+        }
+
+        public void ShowLanguage(LanguageChoice choice, Language detected)
+        {
+            ShownLanguage = choice;
+            ShownDetectedLanguage = detected;
         }
 
         public void Hide()
@@ -79,6 +96,23 @@ namespace BalloonParty.Tests.Game
         public bool StepDownAuto()
         {
             return false;
+        }
+    }
+
+    internal sealed class FakeLanguageSelection : ILanguageSelection
+    {
+        public LanguageChoice Choice { get; set; }
+        public Language Detected => Language.ChineseSimplified;
+        internal int Saves { get; private set; }
+
+        public void Choose(LanguageChoice choice)
+        {
+            Choice = choice;
+        }
+
+        public void Save()
+        {
+            Saves++;
         }
     }
 

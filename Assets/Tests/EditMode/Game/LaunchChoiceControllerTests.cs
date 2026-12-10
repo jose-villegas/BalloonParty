@@ -1,6 +1,8 @@
 using System;
 using BalloonParty.Game;
 using BalloonParty.Game.Run;
+using BalloonParty.Localization;
+using BalloonParty.Tests.Localization;
 using NUnit.Framework;
 using UniRx;
 
@@ -18,6 +20,7 @@ namespace BalloonParty.Tests.Game
         private FakeAscent _ascent;
         private FakeSave _save;
         private RunResumeRequest _request;
+        private Localizer _localizer;
 
         [SetUp]
         public void SetUp()
@@ -26,6 +29,15 @@ namespace BalloonParty.Tests.Game
             _ascent = new FakeAscent();
             _save = new FakeSave();
             _request = new RunResumeRequest();
+            _localizer = TestLocalizer.Create(
+                "launch.play = play\nlaunch.continue = continue\nlaunch.start_over = start over\nlaunch.settings = settings",
+                "launch.play = jugar\nlaunch.continue = continuar\nlaunch.start_over = nueva partida\nlaunch.settings = ajustes");
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            _localizer.Dispose();
         }
 
         [Test]
@@ -42,6 +54,32 @@ namespace BalloonParty.Tests.Game
             Start(saved: true);
 
             Assert.That(_view.Offered, Is.True);
+        }
+
+        [Test]
+        public void WithNoSave_TheRibbonsSayPlay_StartOverAndSettings()
+        {
+            Start(saved: false);
+
+            Assert.That(_view.Written, Is.EqualTo(("play", "start over", "settings")));
+        }
+
+        [Test]
+        public void WithASave_TheBigBalloonsRibbonSaysContinue()
+        {
+            Start(saved: true);
+
+            Assert.That(_view.Written.Main, Is.EqualTo("continue"));
+        }
+
+        [Test]
+        public void ALanguageChange_RewritesTheRibbons()
+        {
+            Start(saved: true);
+
+            _localizer.Use(Language.Spanish);
+
+            Assert.That(_view.Written, Is.EqualTo(("continuar", "nueva partida", "ajustes")));
         }
 
         [Test]
@@ -115,7 +153,7 @@ namespace BalloonParty.Tests.Game
         private LaunchChoiceController Start(bool saved)
         {
             _save.Saved = saved;
-            var controller = new LaunchChoiceController(_view, _ascent, _save, _request);
+            var controller = new LaunchChoiceController(_view, _ascent, _save, _request, _localizer);
             controller.Start();
             return controller;
         }
@@ -127,6 +165,7 @@ namespace BalloonParty.Tests.Game
             internal readonly Subject<Unit> Settings = new();
 
             internal bool? Offered { get; private set; }
+            internal (string Main, string StartOver, string Settings) Written { get; private set; }
 
             public IObservable<Unit> MainPressed => Main;
 
@@ -137,6 +176,11 @@ namespace BalloonParty.Tests.Game
             public void Offer(bool saved)
             {
                 Offered = saved;
+            }
+
+            public void Write(string main, string startOver, string settings)
+            {
+                Written = (main, startOver, settings);
             }
         }
 

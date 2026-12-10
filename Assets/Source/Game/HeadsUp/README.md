@@ -13,7 +13,7 @@ of events can't flood the screen: there is a cap, and each kind of heads-up has 
 
 | File | What it does |
 |---|---|
-| `HeadsUpRequest` | One ask: which style (`HeadsUpStyleId`), the number it shows (`Arg`), where (`HeadsUpAnchor`), an optional `HeadsUpMergeKey`, an optional `Word` for the styles that write one (a colour's name), and an optional `Detail`, a second number the style's `DetailFormat` writes under the line when above 0 (a ricochet chain's shields) |
+| `HeadsUpRequest` | One ask: which style (`HeadsUpStyleId`), the number it shows (`Arg`), where (`HeadsUpAnchor`), an optional `HeadsUpMergeKey`, an optional `Word` for the styles that write one (a colour's name), and an optional `Detail`, a second number written under the line, in the style's `DetailWrap`, when above 0 (a ricochet chain's shields) |
 | `HeadsUpAnchor` | Where a line goes. Either a fixed world point (`At`), or a named HUD endpoint (`Endpoint`) such as the heart, the cannon or a colour's bar, using the keys in `TrailEndpointKeys`. Endpoint lines follow their anchor |
 | `HeadsUpMergeKey` | Lets a new request rewrite a line already showing instead of adding another. Two keys match when they have the same owner (compared by reference) and the same channel. The streak uses (ball, colour), so `x3!` becomes `x4!` in place. A request without a key never merges |
 | `HeadsUpHandle` | Names one showing line: its slot and that slot's generation. A slot reused for a new line gets a new generation, so an old handle stops working (it is stale) and can't touch the new line |
@@ -26,7 +26,7 @@ of events can't flood the screen: there is a cap, and each kind of heads-up has 
 | `Routing/ProgressHeadsUpRouter` | `-1` at the heart when a strikethrough costs one, and `{colour} done` at a colour's bar when it fills |
 
 The settings live in `Configuration/HeadsUp/`. `IHeadsUpSettings` gives the cap (`MaxConcurrent`)
-and one `HeadsUpStyleSettings` per `HeadsUpStyleId`. Each style sets the format, the look, the
+and one `HeadsUpStyleSettings` per `HeadsUpStyleId`. Each style sets the look, the
 priority, the cooldown, how long the line stays, whether it is held, an offset from its anchor, the
 range of numbers worth writing, the count its size starts growing from, and the count it's underlined
 from. Which numbers a style writes (no `x2!`, taps only up to the third) is set there, not in the routers.
@@ -35,7 +35,9 @@ from. Which numbers a style writes (no `x2!`, taps only up to the third) is set 
 
 1. Add a `HeadsUpStyleId` and its default in `HeadsUpSettings.Defaults()`. `HeadsUpSettingsTests`
    fails until every id has exactly one style.
-2. Request it from the router that already hears the event, or from a new router registered next to
+2. Write its line as `headsup.<id>` in all three string tables (`Localization/`);
+   `ShippedStringTablesTests` fails until they have it.
+3. Request it from the router that already hears the event, or from a new router registered next to
    the others.
-3. If it needs a signal that doesn't exist yet, publish one from the gameplay code. Routers may look up
+4. If it needs a signal that doesn't exist yet, publish one from the gameplay code. Routers may look up
    where a ball is (`IProjectileRegistry`), but shouldn't work out what happened from gameplay state.

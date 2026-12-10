@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using BalloonParty.Game.Run;
-using BalloonParty.Shared.Extensions;
+using BalloonParty.Localization;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using Cysharp.Threading.Tasks;
@@ -26,14 +26,10 @@ namespace BalloonParty.UI.GameOver
         [SerializeField] private TMP_Text _finalLevelLabel;
         [SerializeField] private TMP_Text _finalScoreLabel;
 
-        [Tooltip("Its authored text is the template: {0} is the best level, {1} the best score.")]
         [SerializeField] private TMP_Text _bestLabel;
 
         [SerializeField] private UnityEngine.UI.Button _retryButton;
         [SerializeField] private TMP_Text _retryLabel;
-
-        [Tooltip("{0} is the level the retry starts at.")]
-        [SerializeField] private string _retryFormat = "Retry level {0}";
 
         [Tooltip("The fill of the first heart pinned on Retry's edge, one per free retry (FailureOffer." +
             "FreeRetries). The rest are copies of its pin, made as needed. Hidden with no free retries to count. " +
@@ -84,14 +80,12 @@ namespace BalloonParty.UI.GameOver
         [Inject] private IFailureOffers _failureOffers;
         [Inject] private IPublisher<GameOverDismissedMessage> _dismissedPublisher;
         [Inject] private GameOverPresentationGate _presentationGate;
+        [Inject] private ILocalizer _localizer;
 
         private readonly List<UnityEngine.UI.Image> _pinFills = new();
 
         private CanvasGroup _canvasGroup;
         private Vector4 _retryLabelMargin;
-        private FormattedLabel _finalLevel;
-        private FormattedLabel _finalScore;
-        private FormattedLabel _best;
         private int _deathLevel;
         private bool _claimingRetry;
         private Sequence _entrance;
@@ -104,11 +98,6 @@ namespace BalloonParty.UI.GameOver
         private void Awake()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
-
-            // Wrap before the label text is overwritten so FormattedLabel captures the template.
-            _finalLevel = new FormattedLabel(_finalLevelLabel);
-            _finalScore = new FormattedLabel(_finalScoreLabel);
-            _best = new FormattedLabel(_bestLabel);
             if (_retryLabel != null)
             {
                 _retryLabelMargin = _retryLabel.margin;
@@ -185,9 +174,10 @@ namespace BalloonParty.UI.GameOver
             CancelOffer();
             _offerCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
             _deathLevel = msg.FinalLevel;
-            _finalLevel.Set(msg.FinalLevel);
-            _finalScore.Set(msg.FinalScore);
-            _best.Set(_runMeta.BestLevel.Value, _runMeta.BestScore.Value);
+            Write(_finalLevelLabel, _localizer.Format(LocalizationKeys.GameOverLevel, msg.FinalLevel));
+            Write(_finalScoreLabel, _localizer.Plural(LocalizationKeys.GameOverPoints, msg.FinalScore));
+            Write(_bestLabel, _localizer.Format(LocalizationKeys.GameOverBest, _runMeta.BestLevel.Value,
+                _runMeta.BestScore.Value));
             ShowRetryOffer(_failureOffers.Current);
             RevealAfterGateAsync(_offerCts.Token).Forget();
         }
@@ -323,9 +313,14 @@ namespace BalloonParty.UI.GameOver
 
             ShowAdBadge(offer.RetryNeedsAd);
             ShowPins(offer.FreeRetries, offer.FreeRetriesLeft);
-            if (_retryLabel != null)
+            Write(_retryLabel, _localizer.Format(LocalizationKeys.GameOverRetry, _deathLevel));
+        }
+
+        private static void Write(TMP_Text label, string text)
+        {
+            if (label != null)
             {
-                _retryLabel.text = _retryFormat.FormatOrRaw(_deathLevel);
+                label.text = text;
             }
         }
 

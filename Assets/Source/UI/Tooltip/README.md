@@ -8,7 +8,7 @@ the wording.
 
 | File | What it does |
 |---|---|
-| `TooltipBanner` | `MonoBehaviour` view on the `Tooltip` prefab (in `GameCanvas`). Subscribes to `TooltipMessage` and shows its text: fades its `CanvasGroup` to `_visibleAlpha`, holds for `_holdDuration`, fades out. A new line replaces the one showing and restarts the timing; an empty one shows nothing. With `_writeOn` assigned (a `UI/HeadsUp/WriteOnText` on the label, as on the prefab) each line is written on in pencil instead of appearing whole, starting once the fade-in is done, and the hold is lengthened by the write. The tween runs on unscaled time, since lines land during slow-motion beats and frozen screens. It also words `BonusCardDealtMessage` with `_bonusCardFormat` and holds it until navigation is back in `Game`: the card is dealt during the retry's reset, while the game-over screen is still up. While a card reveal's view is attached (`ICardReveals.HasStage`, `Game/CardReveal/README.md`) it leaves the bonus card to the reveal. Injected via `RegisterComponentInHierarchy<TooltipBanner>` in `GameLifetimeScope` |
+| `TooltipBanner` | `MonoBehaviour` view on the `Tooltip` prefab (in `GameCanvas`). Subscribes to `TooltipMessage` and shows its text: fades its `CanvasGroup` to `_visibleAlpha`, holds for `_holdDuration`, fades out. A new line replaces the one showing and restarts the timing; an empty one shows nothing. With `_writeOn` assigned (a `UI/HeadsUp/WriteOnText` on the label, as on the prefab) each line is written on in pencil instead of appearing whole, starting once the fade-in is done, and the hold is lengthened by the write. The tween runs on unscaled time, since lines land during slow-motion beats and frozen screens. It also words `BonusCardDealtMessage` from the string tables (`tooltip.bonus_card`, `ILocalizer`) and holds it until navigation is back in `Game`: the card is dealt during the retry's reset, while the game-over screen is still up. While a card reveal's view is attached (`ICardReveals.HasStage`, `Game/CardReveal/README.md`) it leaves the bonus card to the reveal. Injected via `RegisterComponentInHierarchy<TooltipBanner>` in `GameLifetimeScope` |
 | `Shared/Messages/TooltipMessage` | The line to show. Registered as a MessagePipe broker in `GameLifetimeScope` |
 | `Shared/Extensions/StringFormatExtensions` | `FormatOrRaw`: formats an editor-authored string, returning it as written when it's malformed, so a typo in a format never throws mid-flow |
 
@@ -16,8 +16,8 @@ the wording.
 
 | Publisher | When | Text |
 |---|---|---|
-| `LevelUpPopUp` | A level-up passes in play (see `UI/LevelUp/README.md`) | `_inPlayTooltipFormat` on the popup, `Level {0}`; on a card level-up `_inPlayCardTooltipFormat`, `Level {0}: {1}` with the card taken |
-| `TooltipBanner` itself | A retry bought with a rewarded ad resumes play with its bonus card (`BonusCardDealtMessage` from `Game/Upgrades/RunUpgrades`) | `_bonusCardFormat` on the banner, `Bonus: {0}` |
+| `LevelUpPopUp` | A level-up passes in play (see `UI/LevelUp/README.md`) | `tooltip.level`, `Level {0}`; on a card level-up `tooltip.level_card`, `Level {0}: {1}` with the card taken |
+| `TooltipBanner` itself | A retry bought with a rewarded ad resumes play with its bonus card (`BonusCardDealtMessage` from `Game/Upgrades/RunUpgrades`) | `tooltip.bonus_card`, `Bonus: {0}` |
 
 ## Wiring requirements
 

@@ -1,4 +1,5 @@
 using System;
+using BalloonParty.Localization;
 using BalloonParty.Shared;
 using TMPro;
 using UnityEngine;
@@ -35,7 +36,8 @@ namespace BalloonParty.UI.LevelUp
             }
         }
 
-        internal void Show(IUpgradeCardSettings card, int heldStacks, int limit, int slot, Action<int> onPicked)
+        internal void Show(IUpgradeCardSettings card, ILocalizer localizer, int heldStacks, int limit, int slot,
+            Action<int> onPicked)
         {
             // Bound here rather than in Awake: a card that starts inactive never runs Awake.
             if (!_listening)
@@ -46,8 +48,8 @@ namespace BalloonParty.UI.LevelUp
 
             _slot = slot;
             _onPicked = onPicked;
-            _titleLabel.text = UpgradeCardText.Title(card);
-            _descriptionLabel.text = card.Description;
+            _titleLabel.text = UpgradeCardText.Title(card, localizer);
+            _descriptionLabel.text = UpgradeCardText.Description(card, localizer);
             if (_stacksLabel != null)
             {
                 _stacksLabel.text = $"{heldStacks}/{limit}";

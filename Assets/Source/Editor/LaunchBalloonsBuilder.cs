@@ -156,6 +156,7 @@ namespace BalloonParty.Editor
             var choiceObject = new SerializedObject(choice);
             choiceObject.FindProperty("_main").objectReferenceValue = mainView;
             choiceObject.FindProperty("_startOver").objectReferenceValue = startOverView;
+            choiceObject.FindProperty("_settings").objectReferenceValue = settingsView;
             choiceObject.ApplyModifiedPropertiesWithoutUndo();
 
             var scopeObject = new SerializedObject(scope);

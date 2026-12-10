@@ -55,7 +55,7 @@ namespace BalloonParty.Tests.Game
             _quality = new FakeQualitySelection();
             _restart = new FakeRestart(_pause);
             _launchReturn = new FakeLaunchReturn();
-            _controller = new GameSettingsController(_button, _menu, _volumes, _quality, _navigation, _cinematic,
+            _controller = new GameSettingsController(_button, _menu, _volumes, _quality, new FakeLanguageSelection(), _navigation, _cinematic,
                 _pause, _timeScale, _restart, _launchReturn);
             _controller.Start();
         }

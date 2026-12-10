@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using BalloonParty.Configuration;
 using BalloonParty.Game.CardReveal;
 using BalloonParty.Game.Level;
+using BalloonParty.Localization;
 using BalloonParty.Game.Score;
 using BalloonParty.Game.Upgrades;
 using BalloonParty.Shared;
-using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Extensions;
+using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pause;
@@ -108,15 +109,6 @@ namespace BalloonParty.UI.LevelUp
             "first card dealt.")]
         [SerializeField] private UpgradeCardView[] _cardViews;
 
-        [Header("In-Play Level-Up")]
-        [Tooltip("The tooltip a level-up that deals no cards shows as it passes in play; {0} is the level " +
-            "entered.")]
-        [SerializeField] private string _inPlayTooltipFormat = "Level {0}";
-
-        [Tooltip("The tooltip a card level-up shows as it passes in play; {0} is the level entered, {1} the " +
-            "card taken.")]
-        [SerializeField] private string _inPlayCardTooltipFormat = "Level {0}: {1}";
-
         [Inject] private ISubscriber<ScoreLevelUpMessage> _levelUpSubscriber;
         [Inject] private IPublisher<LevelUpDismissedMessage> _dismissedPublisher;
         [Inject] private IPublisher<LevelUpFillTrailsMessage> _fillTrailsPublisher;
@@ -130,6 +122,7 @@ namespace BalloonParty.UI.LevelUp
         [Inject] private IUpgradeDraft _draft;
         [Inject] private ICardReveals _cardReveals;
         [Inject] private ILevelProgress _levelProgress;
+        [Inject] private ILocalizer _localizer;
 
         private readonly CompositeDisposable _disposable = new();
         private readonly Dictionary<string, TrailSpawner> _trailSpawners = new();
@@ -435,7 +428,7 @@ namespace BalloonParty.UI.LevelUp
                     // card is at its limit, reads one over what is held.
                     var held = _draft.StacksOf(offer[i]);
                     var limit = Mathf.Max(_draft.LimitOf(offer[i]), held + 1);
-                    view.Show(offer[i], held, limit, i, OnCardPicked);
+                    view.Show(offer[i], _localizer, held, limit, i, OnCardPicked);
                 }
                 else
                 {
@@ -583,13 +576,14 @@ namespace BalloonParty.UI.LevelUp
         // dismissal: that's what holds the pick, and it closes the hand.
         private void PassInPlay(int newLevel)
         {
-            var tooltip = _inPlayTooltipFormat.FormatOrRaw(newLevel);
+            var tooltip = _localizer.Format(LocalizationKeys.TooltipLevel, newLevel);
 
             // With a reveal on stage the card is its to show, so the line names only the level.
             var tookCard = _draft.Offer.Count > 0 && _draft.Pick(0);
             if (tookCard && !_cardReveals.HasStage)
             {
-                tooltip = _inPlayCardTooltipFormat.FormatOrRaw(newLevel, UpgradeCardText.Title(_draft.Offer[0]));
+                tooltip = _localizer.Format(LocalizationKeys.TooltipLevelCard, newLevel,
+                    UpgradeCardText.Title(_draft.Offer[0], _localizer));
             }
 
             Resume(passedInPlay: true);

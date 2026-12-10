@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BalloonParty.Localization.View;
 using BalloonParty.UI;
 using TMPro;
 using UnityEditor;
@@ -109,7 +110,7 @@ namespace BalloonParty.Editor
         }
 
         // The card's title in white on a vermilion plaque across its top edge.
-        internal static void Plaque(Transform panel, Kit kit, string text)
+        internal static void Plaque(Transform panel, Kit kit, string text, string key)
         {
             var plaque = Node("Plaque", panel);
             plaque.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
@@ -121,6 +122,7 @@ namespace BalloonParty.Editor
             Layers(plaque, kit, Vermilion, ButtonCorner, 2.5f);
             var title = Label(plaque, "Title", text, kit.TitleFont, kit.Title, 17f, Color.white);
             Stretch((RectTransform)title.transform, 0f);
+            Localize(title, key);
         }
 
         // A cream well on the card, edged in the card's blue, for what is read or set at a glance (white on the
@@ -302,6 +304,20 @@ namespace BalloonParty.Editor
             label.fontStyle = FontStyles.Normal;
             label.margin = Vector4.zero;
             label.raycastTarget = false;
+        }
+
+        // At run time the label shows this key's text in the player's language; the authored text is the English
+        // one, which the Editor shows. A kept label keeps its one LocalizedText.
+        internal static void Localize(TMP_Text label, string key)
+        {
+            if (!label.TryGetComponent<LocalizedText>(out var localized))
+            {
+                localized = label.gameObject.AddComponent<LocalizedText>();
+            }
+
+            var fields = new SerializedObject(localized);
+            fields.FindProperty("_key").stringValue = key;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         internal static void Size(GameObject target, float width, float height)

@@ -25,11 +25,8 @@ namespace BalloonParty.Game
         [Tooltip("The small balloon, shown only while a run is saved.")]
         [SerializeField] private LaunchBalloonView _startOver;
 
-        [Tooltip("What the big balloon's ribbon says with no run saved.")]
-        [SerializeField] private string _playLabel = "play";
-
-        [Tooltip("What the big balloon's ribbon says while a run is saved.")]
-        [SerializeField] private string _continueLabel = "continue";
+        [Tooltip("The Settings balloon, always shown.")]
+        [SerializeField] private LaunchBalloonView _settings;
 
         private readonly Subject<Unit> _mainPressed = new();
         private readonly Subject<Unit> _startOverPressed = new();
@@ -52,13 +49,19 @@ namespace BalloonParty.Game
 
         void ILaunchChoiceView.Offer(bool saved)
         {
-            _main.Write(saved ? _continueLabel : _playLabel);
             _startOver.gameObject.SetActive(saved);
             if (saved != _traded)
             {
                 TradeColours();
                 _traded = saved;
             }
+        }
+
+        void ILaunchChoiceView.Write(string main, string startOver, string settings)
+        {
+            _main.Write(main);
+            _startOver.Write(startOver);
+            _settings.Write(settings);
         }
 
         public void Main()

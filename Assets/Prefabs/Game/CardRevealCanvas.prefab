@@ -395,7 +395,6 @@ MonoBehaviour:
   _titleRibbon: {fileID: 4049640062517161183}
   _descriptionRibbon: {fileID: 6201888266304065552}
   _cappedRibbon: {fileID: 8714159201521544423}
-  _cappedText: Capped
   _pin: {fileID: 6231658574097119048}
   _pinHead: {fileID: 2360732603008427910}
   _pinNeedle: {fileID: 792767020869491577}

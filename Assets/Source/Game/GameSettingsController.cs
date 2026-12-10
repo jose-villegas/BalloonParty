@@ -1,6 +1,7 @@
 using System;
 using BalloonParty.Audio;
 using BalloonParty.Game.Run;
+using BalloonParty.Localization;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.Quality;
@@ -38,6 +39,7 @@ namespace BalloonParty.Game
             ISettingsMenuView view,
             IAudioVolumes volumes,
             IGraphicsQualitySelection quality,
+            ILanguageSelection language,
             INavigation navigation,
             ICinematicState cinematic,
             PauseService pause,
@@ -53,7 +55,7 @@ namespace BalloonParty.Game
             _timeScale = timeScale;
             _levelRestart = levelRestart;
             _launchReturn = launchReturn;
-            _menu = new SettingsMenu(view, volumes, quality);
+            _menu = new SettingsMenu(view, volumes, quality, language);
         }
 
         public void Start()

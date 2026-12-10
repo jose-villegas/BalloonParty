@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using BalloonParty.Localization;
 using BalloonParty.UI;
 using BalloonParty.UI.CardReveal;
 using BalloonParty.UI.GameOver;
@@ -148,7 +149,7 @@ namespace BalloonParty.Editor
             Backdrop(root.transform);
 
             var panel = Card(root.transform, kit);
-            Plaque(panel, kit, "Game Over");
+            Plaque(panel, kit, "Game Over", LocalizationKeys.GameOverTitle);
             var well = Well(panel, kit, "Result");
             var level = Label(well, "Level", "Level {0}", kit.TitleFont, kit.Number, 25f, Color.white);
             var score = Label(well, "Score", "{0:N0} points", kit.TitleFont, kit.Plain, WellTextSize, Blue);
@@ -360,7 +361,7 @@ namespace BalloonParty.Editor
             PrizeRibbon(content, kit, Plum.Lip);
 
             AdPill(content, kit, Plum.Lip, label);
-            Sash(tile.transform, "Boost", kit);
+            Sash(tile.transform, "Boost", LocalizationKeys.GameOverBoost, kit);
         }
 
         // A cream ribbon, swallowtailed like the reveal's, tilted, over its own soft shadow, with a "?" on it in the
@@ -413,6 +414,7 @@ namespace BalloonParty.Editor
 
             label.transform.SetParent(pill, false);
             StyleLabel(label, "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
+            Localize(label, LocalizationKeys.GameOverAd);
             var labelRect = (RectTransform)label.transform;
             Stretch(labelRect, 0f);
             labelRect.offsetMin = new Vector2(14f, 0f);
@@ -421,7 +423,7 @@ namespace BalloonParty.Editor
 
         // A ribbon across the tile's top-right corner, saying what the tile gives. It runs past the tile's
         // edges into a soft-edged clip a little larger than the corner, so it reads as wrapped round it.
-        private static void Sash(Transform tile, string text, Kit kit)
+        private static void Sash(Transform tile, string text, string key, Kit kit)
         {
             const float clipSize = 34f;
             const float overhang = 3f;
@@ -445,6 +447,7 @@ namespace BalloonParty.Editor
             Layer(band, "Edge", kit.Glow, Vermilion.Outline, 40f, GlowInset(40f, 0.8f));
             var word = Label(band, "Label", text, kit.TitleFont, kit.Title, 6.5f, Color.white);
             Stretch((RectTransform)word.transform, 0f);
+            Localize(word, key);
         }
 
         private static void StyleRestart(Button restart, Transform panel, Kit kit)
@@ -459,6 +462,7 @@ namespace BalloonParty.Editor
             restart.targetGraphic = Layers(restart.transform, kit, Danger, ButtonCorner, 2.5f);
             label.transform.SetAsLastSibling();
             StyleLabel(label, "Start over", kit.TitleFont, kit.ButtonRed, 10f, Color.white);
+            Localize(label, LocalizationKeys.GameOverStartOver);
         }
 
         // Clears what an earlier layout added under a kept button, keeping its one label.

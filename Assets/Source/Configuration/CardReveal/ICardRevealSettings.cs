@@ -76,9 +76,6 @@ namespace BalloonParty.Configuration.CardReveal
         /// <summary>How long the ribbons take to fly off and fade at the end.</summary>
         float RibbonExitSeconds { get; }
 
-        /// <summary>What the ribbon a purple level starts with says.</summary>
-        string BonusRibbonText { get; }
-
         /// <summary>The colour of the bonus ribbon's text.</summary>
         Color BonusRibbonTextColor { get; }
 

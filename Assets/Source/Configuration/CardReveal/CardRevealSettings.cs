@@ -176,11 +176,9 @@ namespace BalloonParty.Configuration.CardReveal
         [SerializeField] [Min(0f)] private float _pinRecoilDistance = 36f;
         [SerializeField] [Min(0f)] private float _pinLeaveSeconds = 0.4f;
 
-        [Tooltip("A purple level starts with a ribbon naming it: this text, in the level's purple, bursting in Bonus " +
-                 "Ribbon Delay Seconds after play begins and flying Bonus Ribbon Seconds, its exit included.")]
-        [SerializeField] private string _bonusRibbonText = "Bonus";
-
-        [Tooltip("The bonus ribbon's text colour.")]
+        [Tooltip("A purple level starts with a ribbon naming it (card.bonus_ribbon in the string tables), in the " +
+                 "level's purple, bursting in Bonus Ribbon Delay Seconds after play begins and flying Bonus Ribbon " +
+                 "Seconds, its exit included. Its text colour.")]
         [SerializeField] private Color _bonusRibbonTextColor = Color.white;
 
         [SerializeField] [Min(0f)] private float _bonusRibbonDelaySeconds = 0.4f;
@@ -208,7 +206,6 @@ namespace BalloonParty.Configuration.CardReveal
         public int RibbonsFromFrame => _ribbonsFromFrame;
         public float RibbonBurstSeconds => _ribbonBurstSeconds;
         public float RibbonExitSeconds => _ribbonExitSeconds;
-        public string BonusRibbonText => _bonusRibbonText;
         public Color BonusRibbonTextColor => _bonusRibbonTextColor;
         public float BonusRibbonDelaySeconds => _bonusRibbonDelaySeconds;
         public float BonusRibbonSeconds => _bonusRibbonSeconds;

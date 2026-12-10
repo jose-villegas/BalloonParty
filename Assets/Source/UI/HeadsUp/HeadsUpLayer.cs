@@ -1,8 +1,9 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using BalloonParty.Configuration.HeadsUp;
 using BalloonParty.Game.HeadsUp;
+using BalloonParty.Localization;
+using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pool;
 using UniRx;
 using UnityEngine;
@@ -15,7 +16,8 @@ namespace BalloonParty.UI.HeadsUp
     ///     lines cloned from <see cref="_linePrefab" />. A line written where something happened is packed clear of
     ///     the lines still showing and inside the view (<see cref="HeadsUpPacking" />); one at a HUD endpoint (the
     ///     heart, a colour's bar, the cannon) follows it every frame. A line that can't be placed (its endpoint not
-    ///     registered yet, no camera) reports itself finished at once, so its slot isn't held forever.
+    ///     registered yet, no camera) reports itself finished at once, so its slot isn't held forever. Each style's
+    ///     words come from the string tables (<c>headsup.&lt;id&gt;</c>), in the player's language.
     /// </summary>
     internal sealed class HeadsUpLayer : MonoBehaviour, IHeadsUpPresenter
     {
@@ -30,12 +32,19 @@ namespace BalloonParty.UI.HeadsUp
 
         [Inject] private IHeadsUpSettings _settings;
         [Inject] private TrailEndpointRegistry _endpoints;
+        [Inject] private ILocalizer _localizer;
 
         private readonly List<HandwrittenHeadsUp> _lines = new();
         private readonly List<Rect> _occupied = new();
         private readonly Subject<HeadsUpHandle> _finished = new();
+        private readonly CompositeDisposable _subscriptions = new();
 
-        // Per style, its text for each small number, so a burst of the same heads-up formats once.
+        // Per style, its table keys, so a write builds no key strings.
+        private string[] _lineKeys;
+        private string[] _detailKeys;
+
+        // Per style, its text for each small number, so a burst of the same heads-up formats once. Dropped when the
+        // language changes.
         private string[][] _texts;
 
         // Per style, its text with a detail line, keyed by number and detail, both under CachedArgs.
@@ -47,6 +56,7 @@ namespace BalloonParty.UI.HeadsUp
 
         private void OnDestroy()
         {
+            _subscriptions.Dispose();
             _finished.Dispose();
         }
 
@@ -55,6 +65,15 @@ namespace BalloonParty.UI.HeadsUp
         {
             _texts = new string[HeadsUpStyleIds.Count][];
             _detailTexts = new Dictionary<int, string>[HeadsUpStyleIds.Count];
+            _lineKeys = new string[HeadsUpStyleIds.Count];
+            _detailKeys = new string[HeadsUpStyleIds.Count];
+            foreach (HeadsUpStyleId id in Enum.GetValues(typeof(HeadsUpStyleId)))
+            {
+                _lineKeys[(int)id] = LocalizationKeys.HeadsUp(id);
+                _detailKeys[(int)id] = LocalizationKeys.HeadsUpDetail(id);
+            }
+
+            _localizer.Language.Skip(1).Subscribe(_ => ForgetTexts()).AddTo(_subscriptions);
             _pool = new SimplePoolChannel<HandwrittenHeadsUp>(_linePrefab);
             _pool.SetParent(transform);
             // Released and evicted lines fade beside the ones that replaced them, and held ones sit outside the cap.
@@ -196,23 +215,29 @@ namespace BalloonParty.UI.HeadsUp
         {
             if (request.Word != null)
             {
-                return string.Format(CultureInfo.InvariantCulture, style.Format, request.Word);
+                return _localizer.Format(_lineKeys[(int)style.Id], WordText(request.Word));
             }
 
             var arg = request.Arg;
             var detail = request.Detail;
-            if (detail > 0 && !string.IsNullOrEmpty(style.DetailFormat))
+            if (detail > 0 && !string.IsNullOrEmpty(style.DetailWrap))
             {
                 return TextWithDetail(style, arg, detail);
             }
 
             if (arg < 0 || arg >= CachedArgs)
             {
-                return string.Format(CultureInfo.InvariantCulture, style.Format, arg);
+                return Line(style, arg);
             }
 
             var texts = _texts[(int)style.Id] ??= new string[CachedArgs];
-            return texts[arg] ??= string.Format(CultureInfo.InvariantCulture, style.Format, arg);
+            return texts[arg] ??= Line(style, arg);
+        }
+
+        // A word the tables name (a colour's), in the player's language; one they don't, as the request gave it.
+        private string WordText(string word)
+        {
+            return _localizer.TryGet(LocalizationKeys.ColorName(word), out var text) ? text : word;
         }
 
         private string TextWithDetail(HeadsUpStyleSettings style, int arg, int detail)
@@ -233,10 +258,20 @@ namespace BalloonParty.UI.HeadsUp
             return text;
         }
 
-        private static string Compose(HeadsUpStyleSettings style, int arg, int detail)
+        private string Line(HeadsUpStyleSettings style, int arg)
         {
-            return string.Format(CultureInfo.InvariantCulture, style.Format, arg)
-                   + string.Format(CultureInfo.InvariantCulture, style.DetailFormat, detail);
+            return _localizer.Plural(_lineKeys[(int)style.Id], arg);
+        }
+
+        private string Compose(HeadsUpStyleSettings style, int arg, int detail)
+        {
+            return Line(style, arg) + style.DetailWrap.FormatOrRaw(_localizer.Plural(_detailKeys[(int)style.Id], detail));
+        }
+
+        private void ForgetTexts()
+        {
+            Array.Clear(_texts, 0, _texts.Length);
+            Array.Clear(_detailTexts, 0, _detailTexts.Length);
         }
 
         // Written first so the ink's size is known, then moved: clear of the lines still showing where it can

@@ -7,6 +7,7 @@ using BalloonParty.Game.CardReveal;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Game.Level;
+using BalloonParty.Localization;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
@@ -62,9 +63,6 @@ namespace BalloonParty.UI.CardReveal
                  "description; the title is struck through.")]
         [SerializeField] private RibbonPiece _cappedRibbon;
 
-        [Tooltip("What the capped ribbon says.")]
-        [SerializeField] private string _cappedText = "Capped";
-
         [Tooltip("The pushpin that pricks the balloon, over it, hung from its needle's tip; its head and needle are " +
                  "tinted apart. None, and the balloon pops on its own.")]
         [SerializeField] private RectTransform _pin;
@@ -104,6 +102,7 @@ namespace BalloonParty.UI.CardReveal
         [Inject] private IBonusLevelCue _bonusLevelCue;
         [Inject] private IActiveLevelParameters _levelParams;
         [Inject] private IGamePalette _palette;
+        [Inject] private ILocalizer _localizer;
 
         private CancellationTokenSource _playing;
         private CancellationTokenSource _bonusPlaying;
@@ -549,12 +548,12 @@ namespace BalloonParty.UI.CardReveal
         {
             var capped = reveal.IsCapped;
             _titleDissolves = capped;
-            _titleRibbon.Show(UpgradeCardText.Title(reveal.Card), struck: capped);
+            _titleRibbon.Show(UpgradeCardText.Title(reveal.Card, _localizer), struck: capped);
             _titleRibbon.Rest();
             _descriptionRibbon.gameObject.SetActive(!capped);
             if (!capped)
             {
-                _descriptionRibbon.Show(reveal.Card.Description);
+                _descriptionRibbon.Show(UpgradeCardText.Description(reveal.Card, _localizer));
                 _descriptionRibbon.Rest();
             }
 
@@ -566,7 +565,7 @@ namespace BalloonParty.UI.CardReveal
             _cappedRibbon.gameObject.SetActive(capped);
             if (capped)
             {
-                _cappedRibbon.Show(_cappedText);
+                _cappedRibbon.Show(_localizer.Get(LocalizationKeys.CardCapped));
                 _cappedRibbon.Rest();
             }
         }
@@ -806,7 +805,7 @@ namespace BalloonParty.UI.CardReveal
                 await UniTask.Delay(TimeSpan.FromSeconds(_settings.BonusRibbonDelaySeconds), DelayType.UnscaledDeltaTime,
                     PlayerLoopTiming.Update, token);
                 piece.gameObject.SetActive(true);
-                piece.Show(_settings.BonusRibbonText);
+                piece.Show(_localizer.Get(LocalizationKeys.CardBonusRibbon));
                 var total = _settings.BonusRibbonSeconds;
                 var exitSeconds = Mathf.Clamp(_settings.RibbonExitSeconds, 0.01f, total);
                 var elapsed = 0f;

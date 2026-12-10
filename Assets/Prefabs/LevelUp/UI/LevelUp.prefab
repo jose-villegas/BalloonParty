@@ -8,6 +8,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 5600220010651215477, guid: 531c9e4be75954d02a3112e4230257fa,
+        type: 3}
+      propertyPath: _key
+      value: levelup.title
+      objectReference: {fileID: 0}
     - target: {fileID: 409551530172086778, guid: 531c9e4be75954d02a3112e4230257fa,
         type: 3}
       propertyPath: m_text
@@ -444,6 +449,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2534518113376363412}
     m_Modifications:
+    - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
+        type: 3}
+      propertyPath: _key
+      value: levelup.stat.deflects
+      objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -693,6 +703,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4228832894903042944}
     m_Modifications:
+    - target: {fileID: 2248386304137206691, guid: f92950122781fff4a819190d208004de,
+        type: 3}
+      propertyPath: _key
+      value: levelup.stat.shields
+      objectReference: {fileID: 0}
     - target: {fileID: 827111567147281841, guid: f92950122781fff4a819190d208004de,
         type: 3}
       propertyPath: m_ChildControlHeight
@@ -984,6 +999,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2534518113376363412}
     m_Modifications:
+    - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
+        type: 3}
+      propertyPath: _key
+      value: levelup.stat.shots
+      objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -1233,6 +1253,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2534518113376363412}
     m_Modifications:
+    - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
+        type: 3}
+      propertyPath: _key
+      value: levelup.stat.time
+      objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: m_AnchorMax.y
@@ -1492,6 +1517,11 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2534518113376363412}
     m_Modifications:
+    - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
+        type: 3}
+      propertyPath: _key
+      value: levelup.stat.bounces
+      objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: m_AnchorMax.y

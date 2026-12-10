@@ -1,7 +1,9 @@
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
+using BalloonParty.Configuration.Localization;
 using BalloonParty.Display;
 using BalloonParty.Game.Cinematics;
+using BalloonParty.Localization;
 using BalloonParty.Scenario;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Cadence;
@@ -47,10 +49,17 @@ namespace BalloonParty.Game
         [SerializeField] private ProjectileFlightConfig _projectileFlightConfig;
         [SerializeField] private EffectsClearingSettings _effectsClearingSettings;
         [SerializeField] private GraphicsQualitySettings _graphicsQualitySettings;
+        [SerializeField] private LocalizationSettings _localizationSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
             builder.RegisterInstance<IGameDisplayConfiguration>(_displayConfiguration);
+
+            // The text's language, before anything writes text: the launch screen and the game both do. An unassigned
+            // asset leaves every table empty, so labels show their keys and the log says why.
+            builder.RegisterLocalization(_localizationSettings != null
+                ? _localizationSettings
+                : ScriptableObject.CreateInstance<LocalizationSettings>());
 
             // The graphics quality, first: the camera pipeline below sizes its buffers by it from the first frame.
             // An unassigned asset falls back to the defaults the settings class carries.

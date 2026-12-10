@@ -71,8 +71,8 @@ newer one's.
 With `_pickScreen` off (the prefab's setting), or on an empty hand (every level-up but each
 `CardEveryLevels`th, see `Game/Upgrades/README.md`), there is no screen. `PassInPlay` takes the hand's
 first card through `IUpgradeDraft.Pick(0)` when one was dealt (the deal is already a draw by weight),
-shows the on-screen tooltip (`TooltipMessage`; see `UI/Tooltip/README.md`), `Level N` by
-`_inPlayTooltipFormat` or `Level N: Card` by `_inPlayCardTooltipFormat` (only `Level N` while a card
+shows the on-screen tooltip (`TooltipMessage`; see `UI/Tooltip/README.md`), `Level N`
+(`tooltip.level`) or `Level N: Card` (`tooltip.level_card`) (only `Level N` while a card
 reveal's view is attached, `ICardReveals.HasStage`, since the reveal announces the card; see
 `Game/CardReveal/README.md`), publishes
 `LevelUpDismissedMessage(passedInPlay: true)` and releases its pause, with no freeze, no animator and

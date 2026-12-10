@@ -90,11 +90,11 @@ namespace BalloonParty.Tests.HeadsUp
         {
             foreach (HeadsUpStyleId id in Enum.GetValues(typeof(HeadsUpStyleId)))
             {
-                var detail = _settings.Style(id).DetailFormat;
+                var detail = _settings.Style(id).DetailWrap;
                 Assert.AreEqual(id == HeadsUpStyleId.Ricochet, !string.IsNullOrEmpty(detail), id.ToString());
             }
 
-            StringAssert.Contains("{0}", _settings.Style(HeadsUpStyleId.Ricochet).DetailFormat);
+            StringAssert.Contains("{0}", _settings.Style(HeadsUpStyleId.Ricochet).DetailWrap);
         }
 
         [Test]
@@ -109,7 +109,7 @@ namespace BalloonParty.Tests.HeadsUp
         [Test]
         public void SizeAt_CountsFromWhereEscalationStarts_AndNeverShrinksBelowIt()
         {
-            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak, "{0}",
+            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak,
                 _settings.Style(HeadsUpStyleId.Streak).Look, 3).EscalatingFrom(3);
 
             Assert.AreEqual(style.Look.SizeAt(1), style.SizeAt(3), 1e-4f);
@@ -125,7 +125,7 @@ namespace BalloonParty.Tests.HeadsUp
         [TestCase(0, 3, 4, false)]
         public void Accepts_AZeroBoundIsNoBound(int min, int max, int arg, bool accepted)
         {
-            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak, "{0}", default, 1).WithArgRange(min, max);
+            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak, default, 1).WithArgRange(min, max);
 
             Assert.AreEqual(accepted, style.Accepts(arg));
         }
@@ -149,7 +149,7 @@ namespace BalloonParty.Tests.HeadsUp
         [TestCase(4, 4, true)]
         public void UnderlinesAt_ZeroMeansNever(int from, int arg, bool underlined)
         {
-            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak, "{0}", default, 1).UnderlinedFrom(from);
+            var style = new HeadsUpStyleSettings(HeadsUpStyleId.Streak, default, 1).UnderlinedFrom(from);
 
             Assert.AreEqual(underlined, style.UnderlinesAt(arg));
         }

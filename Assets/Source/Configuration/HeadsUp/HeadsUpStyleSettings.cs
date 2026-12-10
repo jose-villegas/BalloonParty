@@ -4,20 +4,18 @@ using UnityEngine;
 namespace BalloonParty.Configuration.HeadsUp
 {
     /// <summary>
-    ///     How one kind of heads-up reads and when it shows: its wording, its look, how it competes for a place
-    ///     on screen, and the range of its argument worth writing.
+    ///     How one kind of heads-up looks and when it shows: its look, how it competes for a place on screen, and the
+    ///     range of its argument worth writing. Its wording is in the string tables, under <c>headsup.&lt;id&gt;</c>.
     /// </summary>
     [Serializable]
     internal sealed class HeadsUpStyleSettings
     {
         [SerializeField] private HeadsUpStyleId _id;
 
-        [Tooltip("Rich text. {0} is the event's number, or its word for a style that takes one (a colour's name).")]
-        [SerializeField] private string _format;
-
-        [Tooltip("Rich text written under the line when a request carries a second number above 0 (a ricochet " +
-                 "chain's shields); {0} is that number. Empty = never.")]
-        [SerializeField] private string _detailFormat;
+        [Tooltip("Rich text wrapped around a second line, written under the first when a request carries a second " +
+                 "number above 0 (a ricochet chain's shields); {0} is that line's text from the string table " +
+                 "(headsup.<id>.detail). Empty = never.")]
+        [SerializeField] private string _detailWrap;
 
         [SerializeField] private HeadsUpStyle _look;
 
@@ -50,8 +48,7 @@ namespace BalloonParty.Configuration.HeadsUp
         [SerializeField] [Min(0)] private int _underlineFrom;
 
         public HeadsUpStyleId Id => _id;
-        public string Format => _format;
-        public string DetailFormat => _detailFormat;
+        public string DetailWrap => _detailWrap;
         public HeadsUpStyle Look => _look;
         public int Priority => _priority;
         public float CooldownSeconds => _cooldownSeconds;
@@ -63,10 +60,9 @@ namespace BalloonParty.Configuration.HeadsUp
         public int EscalateFrom => _escalateFrom;
         public int UnderlineFrom => _underlineFrom;
 
-        internal HeadsUpStyleSettings(HeadsUpStyleId id, string format, HeadsUpStyle look, int priority)
+        internal HeadsUpStyleSettings(HeadsUpStyleId id, HeadsUpStyle look, int priority)
         {
             _id = id;
-            _format = format;
             _look = look;
             _priority = priority;
         }
@@ -120,9 +116,9 @@ namespace BalloonParty.Configuration.HeadsUp
             return this;
         }
 
-        internal HeadsUpStyleSettings WithDetail(string format)
+        internal HeadsUpStyleSettings WithDetail(string wrap)
         {
-            _detailFormat = format;
+            _detailWrap = wrap;
             return this;
         }
 

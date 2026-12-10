@@ -4,6 +4,7 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Configuration;
 using BalloonParty.Game;
+using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using NUnit.Framework;
 using UniRx;
@@ -25,6 +26,7 @@ namespace BalloonParty.Tests.Game
         private FakeVolumeStore _store;
         private AudioVolumes _volumes;
         private FakeQualitySelection _quality;
+        private FakeLanguageSelection _language;
         private LaunchSettingsController _controller;
 
         [SetUp]
@@ -38,7 +40,8 @@ namespace BalloonParty.Tests.Game
             _store.Levels[AudioVolume.Music] = 0.7f;
             _volumes = new AudioVolumes(_store);
             _quality = new FakeQualitySelection();
-            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _quality);
+            _language = new FakeLanguageSelection();
+            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _quality, _language);
             _controller.Start();
         }
 
@@ -147,6 +150,41 @@ namespace BalloonParty.Tests.Game
             Assert.That(_quality.Saves, Is.EqualTo(1));
         }
 
+        [Test]
+        public void Opening_MarksTheLanguageChoice_AndWhatAutoGives()
+        {
+            _language.Choice = LanguageChoice.Spanish;
+
+            _choice.Settings.OnNext(Unit.Default);
+
+            Assert.That(_menu.ShownLanguage, Is.EqualTo(LanguageChoice.Spanish));
+            Assert.That(_menu.ShownDetectedLanguage, Is.EqualTo(Language.ChineseSimplified));
+        }
+
+        [Test]
+        public void ALanguageButton_ChoosesIt_AndRewritesBothCaptions()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+            _menu.QualityShows = 0;
+
+            _menu.LanguagePressed.OnNext(LanguageChoice.English);
+
+            Assert.That(_language.Choice, Is.EqualTo(LanguageChoice.English));
+            Assert.That(_menu.ShownLanguage, Is.EqualTo(LanguageChoice.English));
+            Assert.That(_menu.QualityShows, Is.EqualTo(1), "the graphics caption is written in the new language");
+        }
+
+        [Test]
+        public void Closing_KeepsTheLanguageChoice()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+            _menu.LanguagePressed.OnNext(LanguageChoice.Spanish);
+
+            _menu.Closed.OnNext(Unit.Default);
+
+            Assert.That(_language.Saves, Is.EqualTo(1));
+        }
+
         private sealed class FakeChoice : ILaunchChoiceView
         {
             internal readonly Subject<Unit> Settings = new();
@@ -158,6 +196,10 @@ namespace BalloonParty.Tests.Game
             public IObservable<Unit> SettingsPressed => Settings;
 
             public void Offer(bool saved)
+            {
+            }
+
+            public void Write(string main, string startOver, string settings)
             {
             }
         }

@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3a87859a45a54104b820449ea07f54b8, type: 3}
+  m_Name: LocalizationSettings
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Configuration.Localization.LocalizationSettings
+  _english: {fileID: 4900000, guid: c2508956a2724385ba6df8d9dcc8efb9, type: 3}
+  _spanish: {fileID: 4900000, guid: 5022e3f55e284366b8644ab388f81679, type: 3}
+  _chineseSimplified: {fileID: 4900000, guid: 36ea8df485dc4c01bf90bae03b99bfa2, type: 3}
+  _cjkFont: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
+  _cjkSamplingPointSize: 72
+  _cjkAtlasPadding: 7
+  _cjkAtlasSize: 1024
