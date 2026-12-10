@@ -1,4 +1,5 @@
 using BalloonParty.Game;
+using BalloonParty.Game.Leaderboard;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Quality;
 using BalloonParty.UI;
@@ -16,9 +17,10 @@ using UnityEngine.UI;
 namespace BalloonParty.Tests.Game
 {
     /// <summary>
-    ///     The launch screen's balloons and settings menu, as the Launcher scene ships them. With a run saved all
-    ///     three balloons show: Settings at the top, the big one saying "continue" and the small one "start over",
-    ///     and no balloon nor its ribbon may ever cover another's ribbon. They share the screen stacked, so the
+    ///     The launch screen's balloons, settings menu and scoreboard, as the Launcher scene ships them. With a run
+    ///     saved all four balloons show: Scoreboard and Settings side by side at the top, the big one saying
+    ///     "continue" and the small one "start over", and no balloon nor its ribbon may ever cover another's ribbon.
+    ///     The two at the top each keep to their half of the width. The rows share the screen stacked, so the
     ///     measure is the room between the lowest point of everything of one and the highest of everything of the
     ///     one below, its shadow included where it is drawn over the one above: that shifts with the light. Each
     ///     press, and each banner's tap, must reach what its balloon stands for
@@ -48,9 +50,11 @@ namespace BalloonParty.Tests.Game
         private LaunchLifetimeScope _scope;
         private LaunchChoiceView _choice;
         private SettingsMenuView _menu;
+        private ScoreboardView _board;
         private LaunchBalloonView _main;
         private LaunchBalloonView _startOver;
         private LaunchBalloonView _settings;
+        private LaunchBalloonView _scoreboard;
         private bool _startOverShipsHidden;
 
         [OneTimeSetUp]
@@ -72,6 +76,7 @@ namespace BalloonParty.Tests.Game
             {
                 _scope ??= root.GetComponentInChildren<LaunchLifetimeScope>(true);
                 _menu ??= root.GetComponentInChildren<SettingsMenuView>(true);
+                _board ??= root.GetComponentInChildren<ScoreboardView>(true);
                 _choice ??= root.GetComponentInChildren<LaunchChoiceView>(true);
             }
 
@@ -93,13 +98,19 @@ namespace BalloonParty.Tests.Game
                     {
                         _settings = view;
                     }
+                    else if (Calls(press, _choice, nameof(LaunchChoiceView.Scoreboard)))
+                    {
+                        _scoreboard = view;
+                    }
                 }
             }
 
             Assert.That(_main, Is.Not.Null, "the Launcher scene has a balloon pressing Main");
             Assert.That(_startOver, Is.Not.Null, "the Launcher scene has a balloon pressing Start over");
             Assert.That(_settings, Is.Not.Null, "the Launcher scene has a balloon pressing Settings");
+            Assert.That(_scoreboard, Is.Not.Null, "the Launcher scene has a balloon pressing Scoreboard");
             Assert.That(_menu, Is.Not.Null, "the Launcher scene has the settings menu");
+            Assert.That(_board, Is.Not.Null, "the Launcher scene has the scoreboard");
             Assert.That(_scope, Is.Not.Null, "the Launcher scene has its LaunchLifetimeScope");
 
             // Start over ships hidden until a run is saved; the case that matters is all three showing, as a save
@@ -190,9 +201,34 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void TheScoreboardBalloonsPress_OpensTheScoreboardAlone_AndTheBalloonStays()
+        {
+            var button = ButtonOf(_scoreboard);
+            var press = button.OnScaleComplete;
+
+            Assert.That(press.GetPersistentEventCount(), Is.EqualTo(1), "Scoreboard and nothing else");
+            Assert.That(new SerializedObject(button).FindProperty("_springBack").boolValue, Is.True,
+                "it springs back after the press, as it stays on the screen");
+            Assert.That(button.GetComponent<SceneTransition>(), Is.Null, "it loads no scene");
+            Assert.That(_scoreboard.gameObject.activeSelf, Is.True, "it shows with or without a save");
+        }
+
+        // Its own colour, so the two small balloons at the top are told apart at a glance.
+        [Test]
+        public void Scoreboard_IsInAColourOfItsOwn()
+        {
+            var body = IconOf(_scoreboard);
+
+            Assert.That(Reference<Graphic>(_scoreboard, "_ribbon").color, Is.EqualTo(body), "its ribbon is its colour");
+            Assert.That(body, Is.Not.EqualTo(IconOf(_settings)), "not Settings'");
+            Assert.That(body, Is.Not.EqualTo(IconOf(_main)), "not Continue's");
+            Assert.That(body, Is.Not.EqualTo(IconOf(_startOver)), "not Play's");
+        }
+
+        [Test]
         public void EachBanner_IsItsBalloonsRibbon_AndPressesItsOwnBalloon()
         {
-            foreach (var view in new[] { _main, _startOver, _settings })
+            foreach (var view in new[] { _main, _startOver, _settings, _scoreboard })
             {
                 var banner = Reference<ClothRibbonGraphic>(view, "_ribbon");
                 var relay = banner.GetComponent<TapRelay>();
@@ -225,7 +261,9 @@ namespace BalloonParty.Tests.Game
             Assert.That(Reference<LaunchBalloonView>(_choice, "_main"), Is.SameAs(_main));
             Assert.That(Reference<LaunchBalloonView>(_choice, "_startOver"), Is.SameAs(_startOver));
             Assert.That(Reference<LaunchChoiceView>(_scope, "_choiceView"), Is.SameAs(_choice));
+            Assert.That(Reference<LaunchBalloonView>(_choice, "_scoreboard"), Is.SameAs(_scoreboard));
             Assert.That(Reference<SettingsMenuView>(_scope, "_settingsView"), Is.SameAs(_menu));
+            Assert.That(Reference<ScoreboardView>(_scope, "_scoreboardView"), Is.SameAs(_board));
             Assert.That(_startOverShipsHidden, Is.True, "Start over shows only once a save is found");
         }
 
@@ -255,6 +293,51 @@ namespace BalloonParty.Tests.Game
             }
 
             Assert.That(closes, Is.EqualTo(2), "Done and a tap beside the panel close it");
+        }
+
+        [Test]
+        public void TheScoreboard_ShipsHidden_UnderTheMenu_WithItsTabsAndWaysOutWired()
+        {
+            Assert.That(_board.gameObject.activeSelf, Is.False, "closed until Scoreboard is pressed");
+            Assert.That(_board.transform.parent, Is.SameAs(_menu.transform.parent), "on the launch canvas");
+            Assert.That(_board.transform.GetSiblingIndex(), Is.LessThan(_menu.transform.GetSiblingIndex()),
+                "drawn over the balloons, under the menu");
+
+            var spans = (LeaderboardSpan[])System.Enum.GetValues(typeof(LeaderboardSpan));
+            var chosen = new SerializedObject(_board).FindProperty("_tabChosen");
+            Assert.That(chosen.arraySize, Is.EqualTo(spans.Length), "a chosen look for each tab");
+            foreach (var span in spans)
+            {
+                var button = FindButton(_board.transform, span.ToString());
+                Assert.That(button, Is.Not.Null, $"a tab for {span}");
+                var calls = new SerializedObject(button).FindProperty("m_OnClick.m_PersistentCalls.m_Calls");
+                Assert.That(calls.arraySize, Is.EqualTo(1), $"{span} presses one thing");
+                var call = calls.GetArrayElementAtIndex(0);
+                Assert.That(call.FindPropertyRelative("m_Target").objectReferenceValue, Is.SameAs(_board));
+                Assert.That(call.FindPropertyRelative("m_MethodName").stringValue,
+                    Is.EqualTo(nameof(ScoreboardView.ChooseTab)));
+                Assert.That(call.FindPropertyRelative("m_Arguments.m_IntArgument").intValue, Is.EqualTo((int)span),
+                    $"{span}'s number");
+
+                var look = chosen.GetArrayElementAtIndex((int)span).objectReferenceValue as GameObject;
+                Assert.That(look, Is.Not.Null, $"{span}'s chosen look");
+                Assert.That(look.transform.parent, Is.SameAs(button.transform), $"{span}'s look is on its own tab");
+            }
+
+            Assert.That(new SerializedObject(_board).FindProperty("_rows").arraySize, Is.EqualTo(Scoreboard.RowCount),
+                "a row for each the page shows");
+            Assert.That(Reference<Object>(_board, "_pinnedRow"), Is.Not.Null, "the player's own row under the list");
+
+            var closes = 0;
+            var signIns = 0;
+            foreach (var button in _board.GetComponentsInChildren<Button>(true))
+            {
+                closes += Calls(button.onClick, _board, nameof(ScoreboardView.Close)) ? 1 : 0;
+                signIns += Calls(button.onClick, _board, nameof(ScoreboardView.SignIn)) ? 1 : 0;
+            }
+
+            Assert.That(closes, Is.EqualTo(2), "Done and a tap beside the card close it");
+            Assert.That(signIns, Is.EqualTo(1), "and the one sign-in button signs in");
         }
 
         // Each graphics button presses ChooseQuality with its own choice as the number the view casts back, and the
@@ -399,6 +482,59 @@ namespace BalloonParty.Tests.Game
             Assert.That(otherRoom.height, Is.GreaterThan(0f), "Start over has travel up and down");
             Assert.That(settingsRoom.yMax + settings.Up, Is.LessThanOrEqualTo(area.yMax), "Settings stays on the screen");
             Assert.That(otherRoom.yMin - other.Down, Is.GreaterThanOrEqualTo(area.yMin), "Start over's ribbon stays on it");
+
+            // Scoreboard shares Settings' row, so it is as far above the big balloon.
+            var scoreboardRoom = _scoreboard.RoomOn(area);
+            Assert.That(scoreboardRoom.yMin, Is.EqualTo(settingsRoom.yMin).Within(0.01f), "the top row's floor");
+            Assert.That(scoreboardRoom.yMax, Is.EqualTo(settingsRoom.yMax).Within(0.01f), "and its ceiling");
+            Assert.That(scoreboardRoom.yMin - _scoreboard.Reach.Down - (playRoom.yMax + play.Up),
+                Is.GreaterThanOrEqualTo(LeastRoom + MostDip), "between Scoreboard's ribbon and the big balloon");
+        }
+
+        // Side by side, each top balloon keeps its body and shadow to its half: neither can darken the other's ribbon.
+        [TestCase(9f / 21f)]
+        [TestCase(9f / 16f)]
+        [TestCase(3f / 4f)]
+        public void OnEveryScreen_TheTopBalloonsEachKeepToTheirHalf(float aspect)
+        {
+            var area = CanvasOn(aspect);
+            var left = _scoreboard.ColumnOn(area);
+            var right = _settings.ColumnOn(area);
+
+            Assert.That(left.xMax, Is.LessThanOrEqualTo(right.xMin + 0.01f), "Scoreboard on the left, Settings right");
+            Assert.That(left.width, Is.EqualTo(area.width / 2f).Within(0.01f), "each has half the width");
+            foreach (var (view, column) in new[] { (_scoreboard, left), (_settings, right) })
+            {
+                var room = view.RoomOn(area);
+                var reach = Mathf.Max(view.Reach.Radius, view.Reach.Shadow);
+                Assert.That(room.width, Is.GreaterThan(0f), $"{view.name} has travel sideways");
+                Assert.That(room.xMin - view.Reach.Radius, Is.GreaterThanOrEqualTo(column.xMin), $"{view.name}'s body");
+                Assert.That(room.xMax + view.Reach.Radius, Is.LessThanOrEqualTo(column.xMax), $"{view.name}'s body");
+                var spare = left == column ? column.xMax - (room.xMax + reach) : room.xMin - reach - column.xMin;
+                Assert.That(spare, Is.GreaterThanOrEqualTo(0f), $"{view.name}'s shadow stays off its neighbour's half");
+            }
+        }
+
+        // Each top ribbon streams within its own half, on the narrowest phone, wherever its balloon drifts.
+        [Test]
+        public void OnATallPhone_TheTopRibbonsStayInTheirHalves()
+        {
+            var area = CanvasOn(9f / 21f);
+            foreach (var view in new[] { _scoreboard, _settings })
+            {
+                var column = view.ColumnOn(area);
+                var drift = view.NewDrift(area, 11);
+                for (var f = 0; f < 60 * 4; f++)
+                {
+                    drift.Step(Frame, view.KnotFromCentre);
+                    Across(drift.Cloth, out var leftmost, out var rightmost);
+                    if (leftmost < column.xMin || rightmost > column.xMax)
+                    {
+                        Assert.Fail($"{f * Frame:0.0} s: {view.name}'s ribbon spans {leftmost:0.0} to " +
+                            $"{rightmost:0.0}, out of its half {column.xMin:0.0} to {column.xMax:0.0}");
+                    }
+                }
+            }
         }
 
         // On a phone each balloon has height to drift in with all three up: about 18 units on 9:16, more on taller
@@ -410,7 +546,7 @@ namespace BalloonParty.Tests.Game
         {
             var area = CanvasOn(aspect);
 
-            foreach (var view in new[] { _settings, _main, _startOver })
+            foreach (var view in new[] { _scoreboard, _settings, _main, _startOver })
             {
                 Assert.That(view.RoomOn(area).height, Is.GreaterThan(15f), view.name);
             }
@@ -551,6 +687,33 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void SideBySide_ARowReachesAsFarAsItsFurthest_AndEachKeepsToItsShare()
+        {
+            var small = new BalloonReach(18f, 19.5f, 40f, 40f);
+            var tall = new BalloonReach(16f, 17.5f, 52f, 35f);
+            var row = BalloonReach.Widest(new[] { small, tall });
+            Assert.That((row.Radius, row.Up, row.Down, row.Shadow), Is.EqualTo((18f, 19.5f, 52f, 40f)));
+
+            var area = new Rect(-100f, -200f, 200f, 400f);
+            var left = BalloonReach.Column(area, 0, 2);
+            var right = BalloonReach.Column(area, 1, 2);
+            Assert.That((left.xMin, left.xMax, right.xMin, right.xMax), Is.EqualTo((-100f, 0f, 0f, 100f)));
+            Assert.That(left.height, Is.EqualTo(area.height));
+
+            var height = new Rect(-50f, 10f, 100f, 30f);
+            var leftRoom = small.AcrossColumn(height, left, area, 4f);
+            var rightRoom = small.AcrossColumn(height, right, area, 4f);
+            Assert.That(leftRoom.xMin, Is.EqualTo(-100f + 18f + 4f).Within(0.01f), "the body off the screen's edge");
+            Assert.That(leftRoom.xMax, Is.EqualTo(0f - 40f - 4f).Within(0.01f), "the shadow off the neighbour");
+            Assert.That(rightRoom.xMin, Is.EqualTo(0f + 40f + 4f).Within(0.01f), "the shadow off the neighbour");
+            Assert.That(rightRoom.xMax, Is.EqualTo(100f - 18f - 4f).Within(0.01f), "the body off the screen's edge");
+            Assert.That((leftRoom.yMin, leftRoom.yMax), Is.EqualTo((10f, 40f)), "the row's height is kept");
+
+            var whole = small.AcrossColumn(height, area, area, 4f);
+            Assert.That((whole.xMin, whole.xMax), Is.EqualTo((-78f, 78f)), "alone in a row, the whole width");
+        }
+
+        [Test]
         public void OnAScreenTooShortForTheStack_NoRoomHasTravel_AndItOverflowsBothEdgesAlike()
         {
             var upper = new BalloonReach(53f, 54.5f, 91.5f, 110f);
@@ -640,6 +803,21 @@ namespace BalloonParty.Tests.Game
             }
 
             return false;
+        }
+
+        private static void Across(RibbonCloth cloth, out float left, out float right)
+        {
+            left = float.PositiveInfinity;
+            right = float.NegativeInfinity;
+            for (var column = 0; column < cloth.Columns; column++)
+            {
+                for (var row = 0; row < 3; row++)
+                {
+                    var x = cloth.ClothPoint(column, row).x;
+                    left = Mathf.Min(left, x);
+                    right = Mathf.Max(right, x);
+                }
+            }
         }
 
         private static void Extent(RibbonCloth cloth, out float bottom, out float top)

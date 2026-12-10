@@ -11,6 +11,7 @@ launch.play = 플레이
 launch.continue = 이어하기
 launch.start_over = 처음부터
 launch.settings = 설정
+launch.scoreboard = 순위
 
 # Settings menu
 settings.title = 설정
@@ -26,6 +27,19 @@ settings.quit = 나가기
 settings.quality.low = 낮음
 settings.quality.medium = 중간
 settings.quality.high = 높음
+
+# Scoreboard
+scoreboard.title = 순위표
+scoreboard.today = 오늘
+scoreboard.week = 이번 주
+scoreboard.all_time = 전체
+scoreboard.reached = 레벨 {level} ({time})
+scoreboard.loading = 불러오는 중...
+scoreboard.offline = 순위표에 연결할 수 없어요. 연결을 확인해 주세요.
+scoreboard.signed_out = Play 게임즈에 로그인하면 순위표를 보고 순위에 오를 수 있어요.
+scoreboard.sign_in = 로그인
+scoreboard.empty = 아직 점수가 없어요.
+scoreboard.unavailable = 여기에는 순위표가 없어요.
 
 # Game over
 gameover.title = 게임 오버

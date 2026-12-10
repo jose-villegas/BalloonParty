@@ -10,6 +10,7 @@ launch.play = spelen
 launch.continue = doorgaan
 launch.start_over = opnieuw
 launch.settings = instellingen
+launch.scoreboard = scores
 
 # Settings menu
 settings.title = Instellingen
@@ -25,6 +26,19 @@ settings.quit = Stoppen
 settings.quality.low = Laag
 settings.quality.medium = Middel
 settings.quality.high = Hoog
+
+# Scoreboard
+scoreboard.title = Scorebord
+scoreboard.today = Vandaag
+scoreboard.week = Deze week
+scoreboard.all_time = Altijd
+scoreboard.reached = Level {level} in {time}
+scoreboard.loading = Laden...
+scoreboard.offline = Het scorebord is niet bereikbaar. Controleer je verbinding.
+scoreboard.signed_out = Log in bij Play Games om het scorebord te zien en erop te komen.
+scoreboard.sign_in = Inloggen
+scoreboard.empty = Nog geen scores.
+scoreboard.unavailable = Hier is geen scorebord.
 
 # Game over
 gameover.title = Game over

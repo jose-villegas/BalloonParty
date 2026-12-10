@@ -10,6 +10,7 @@ launch.play = spielen
 launch.continue = weiter
 launch.start_over = neu starten
 launch.settings = Einstellungen
+launch.scoreboard = Rekorde
 
 # Settings menu
 settings.title = Einstellungen
@@ -25,6 +26,19 @@ settings.quit = Beenden
 settings.quality.low = Niedrig
 settings.quality.medium = Mittel
 settings.quality.high = Hoch
+
+# Scoreboard
+scoreboard.title = Bestenliste
+scoreboard.today = Heute
+scoreboard.week = Diese Woche
+scoreboard.all_time = Gesamt
+scoreboard.reached = Level {level} in {time}
+scoreboard.loading = Lädt...
+scoreboard.offline = Die Bestenliste ist nicht erreichbar. Prüfe deine Verbindung.
+scoreboard.signed_out = Melde dich bei Play Games an, um die Bestenliste zu sehen und darauf zu stehen.
+scoreboard.sign_in = Anmelden
+scoreboard.empty = Noch keine Ergebnisse.
+scoreboard.unavailable = Hier gibt es keine Bestenliste.
 
 # Game over
 gameover.title = Spiel vorbei

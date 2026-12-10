@@ -11,6 +11,7 @@ launch.play = プレイ
 launch.continue = つづきから
 launch.start_over = はじめから
 launch.settings = 設定
+launch.scoreboard = ランキング
 
 # Settings menu
 settings.title = 設定
@@ -26,6 +27,19 @@ settings.quit = 終了
 settings.quality.low = 低
 settings.quality.medium = 中
 settings.quality.high = 高
+
+# Scoreboard
+scoreboard.title = ランキング
+scoreboard.today = 今日
+scoreboard.week = 今週
+scoreboard.all_time = 全期間
+scoreboard.reached = レベル{level}（{time}）
+scoreboard.loading = 読み込み中...
+scoreboard.offline = ランキングに接続できません。通信状況を確認してください。
+scoreboard.signed_out = ランキングを見て参加するには、Play Gamesにサインインしてください。
+scoreboard.sign_in = サインイン
+scoreboard.empty = まだスコアがありません。
+scoreboard.unavailable = ここにはランキングがありません。
 
 # Game over
 gameover.title = ゲームオーバー

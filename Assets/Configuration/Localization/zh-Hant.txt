@@ -11,6 +11,7 @@ launch.play = 開始
 launch.continue = 繼續
 launch.start_over = 重新開始
 launch.settings = 設定
+launch.scoreboard = 排行榜
 
 # Settings menu
 settings.title = 設定
@@ -26,6 +27,19 @@ settings.quit = 離開
 settings.quality.low = 低
 settings.quality.medium = 中
 settings.quality.high = 高
+
+# Scoreboard
+scoreboard.title = 排行榜
+scoreboard.today = 今天
+scoreboard.week = 本週
+scoreboard.all_time = 總榜
+scoreboard.reached = 第{level}關（{time}）
+scoreboard.loading = 載入中...
+scoreboard.offline = 無法連線至排行榜，請檢查網路。
+scoreboard.signed_out = 登入 Play 遊戲即可查看排行榜並上榜。
+scoreboard.sign_in = 登入
+scoreboard.empty = 還沒有成績。
+scoreboard.unavailable = 這裡沒有排行榜。
 
 # Game over
 gameover.title = 遊戲結束

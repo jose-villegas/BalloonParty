@@ -30,8 +30,10 @@ namespace BalloonParty.Tests.Game
             _save = new FakeSave();
             _request = new RunResumeRequest();
             _localizer = TestLocalizer.Create(
-                "launch.play = play\nlaunch.continue = continue\nlaunch.start_over = start over\nlaunch.settings = settings",
-                "launch.play = jugar\nlaunch.continue = continuar\nlaunch.start_over = nueva partida\nlaunch.settings = ajustes");
+                "launch.play = play\nlaunch.continue = continue\nlaunch.start_over = start over\nlaunch.settings = settings\n" +
+                "launch.scoreboard = scores",
+                "launch.play = jugar\nlaunch.continue = continuar\nlaunch.start_over = nueva partida\n" +
+                "launch.settings = ajustes\nlaunch.scoreboard = récords");
         }
 
         [TearDown]
@@ -57,11 +59,11 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void WithNoSave_TheRibbonsSayPlay_StartOverAndSettings()
+        public void WithNoSave_TheRibbonsSayPlay_StartOver_SettingsAndScores()
         {
             Start(saved: false);
 
-            Assert.That(_view.Written, Is.EqualTo(("play", "start over", "settings")));
+            Assert.That(_view.Written, Is.EqualTo(("play", "start over", "settings", "scores")));
         }
 
         [Test]
@@ -79,7 +81,7 @@ namespace BalloonParty.Tests.Game
 
             _localizer.UseCode("es");
 
-            Assert.That(_view.Written, Is.EqualTo(("continuar", "nueva partida", "ajustes")));
+            Assert.That(_view.Written, Is.EqualTo(("continuar", "nueva partida", "ajustes", "récords")));
         }
 
         [Test]
@@ -165,7 +167,7 @@ namespace BalloonParty.Tests.Game
             internal readonly Subject<Unit> Settings = new();
 
             internal bool? Offered { get; private set; }
-            internal (string Main, string StartOver, string Settings) Written { get; private set; }
+            internal (string Main, string StartOver, string Settings, string Scoreboard) Written { get; private set; }
 
             public IObservable<Unit> MainPressed => Main;
 
@@ -173,14 +175,16 @@ namespace BalloonParty.Tests.Game
 
             public IObservable<Unit> SettingsPressed => Settings;
 
+            public IObservable<Unit> ScoreboardPressed => Observable.Never<Unit>();
+
             public void Offer(bool saved)
             {
                 Offered = saved;
             }
 
-            public void Write(string main, string startOver, string settings)
+            public void Write(string main, string startOver, string settings, string scoreboard)
             {
-                Written = (main, startOver, settings);
+                Written = (main, startOver, settings, scoreboard);
             }
         }
 

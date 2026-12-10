@@ -23,5 +23,8 @@ namespace BalloonParty.Localization
 
         /// <summary>A language's name for itself.</summary>
         internal const string Language = "language";
+
+        /// <summary>A time of play, written as numbers (<c>12:31</c>), the same in every language.</summary>
+        internal const string Time = "time";
     }
 }

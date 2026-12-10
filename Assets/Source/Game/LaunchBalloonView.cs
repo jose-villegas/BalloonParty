@@ -7,11 +7,13 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spring
-    ///     line (<see cref="BalloonDrift" />). Settings at the top, the big balloon (Play or Continue) and the small
-    ///     one (Start over) each have one. Alone, a balloon has the whole screen; while others show they share it
-    ///     stacked by rank (<see cref="BalloonReach" />), a gap between everything of each and everything of the one
-    ///     below, so no balloon nor its ribbon can cover another's ribbon wherever they drift and however their
-    ///     ribbons swing. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and
+    ///     line (<see cref="BalloonDrift" />). Scoreboard and Settings side by side at the top, the big balloon (Play
+    ///     or Continue) and the small one (Start over) each have one. Alone, a balloon has the whole screen; while
+    ///     others show they share it stacked by rank (<see cref="BalloonReach" />), a gap between everything of each
+    ///     and everything of the one below, so no balloon nor its ribbon can cover another's ribbon wherever they
+    ///     drift and however their ribbons swing. Balloons of one rank share their row side by side, each in its
+    ///     column's share of the width, its ribbon streaming within it. Sits stretched over the launch canvas,
+    ///     centred on it, so its own space is the canvas's and
     ///     the balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child
     ///     or a sibling: the big one's is the Play button itself, where the launch canvas has it.
     /// </summary>
@@ -29,6 +31,10 @@ namespace BalloonParty.Game
         [Tooltip("Sharing the screen, the balloons that show are stacked one above another in the order of their " +
                  "ranks: 0 at the top.")]
         [SerializeField] [Min(0)] private int _rank;
+
+        [Tooltip("Sharing a rank with others that show, the balloons stand side by side in the order of their " +
+                 "columns, 0 at the left, each keeping to its share of the width.")]
+        [SerializeField] [Min(0)] private int _column;
 
         [SerializeField] private SpringLineGraphic _line;
         [SerializeField] private ClothRibbonGraphic _ribbon;
@@ -152,9 +158,9 @@ namespace BalloonParty.Game
         /// </summary>
         internal BalloonDrift NewDrift(Rect area, int seed)
         {
+            var room = Place(area, out var column);
             var cloth = new RibbonCloth(_cloth, _writing.Layout(_cloth.Height));
-            cloth.SetRoom(area.xMin + _clearance, area.xMax - _clearance);
-            var room = RoomOn(area);
+            cloth.SetRoom(column.xMin + _clearance, column.xMax - _clearance);
             return new BalloonDrift(_wander, cloth, room, StartIn(room), KnotFromCentre, seed);
         }
 
@@ -185,6 +191,23 @@ namespace BalloonParty.Game
         /// </summary>
         internal Rect RoomOn(Rect area)
         {
+            return Place(area, out _);
+        }
+
+        /// <summary>
+        ///     The share of a screen of <paramref name="area" />'s width this balloon keeps to: all of it, unless
+        ///     others of its rank show beside it.
+        /// </summary>
+        internal Rect ColumnOn(Rect area)
+        {
+            Place(area, out var column);
+            return column;
+        }
+
+        // The rows of the stack, top first, each the balloons of one rank that show, left to right; where this one
+        // stands in them; and from that its room, and its column's share of the width.
+        private Rect Place(Rect area, out Rect column)
+        {
             var stack = new List<LaunchBalloonView> { this };
             foreach (var other in _others)
             {
@@ -194,25 +217,73 @@ namespace BalloonParty.Game
                 }
             }
 
+            column = area;
             if (stack.Count == 1)
             {
                 return Reach.RoomAlone(area, _clearance);
             }
 
-            stack.Sort((a, b) => a._rank.CompareTo(b._rank));
-            var reaches = new BalloonReach[stack.Count];
-            var drawnOverAbove = new bool[stack.Count];
+            stack.Sort((a, b) => a._rank != b._rank ? a._rank.CompareTo(b._rank) : a._column.CompareTo(b._column));
+            var rows = new List<List<LaunchBalloonView>>();
             var clearance = 0f;
             var gap = 0f;
-            for (var i = 0; i < stack.Count; i++)
+            foreach (var view in stack)
             {
-                reaches[i] = stack[i].Reach;
-                drawnOverAbove[i] = i > 0 && !DrawnBefore(stack[i], stack[i - 1]);
-                clearance = Mathf.Max(clearance, stack[i]._clearance);
-                gap = Mathf.Max(gap, stack[i]._gap);
+                if (rows.Count == 0 || rows[rows.Count - 1][0]._rank != view._rank)
+                {
+                    rows.Add(new List<LaunchBalloonView>());
+                }
+
+                rows[rows.Count - 1].Add(view);
+                clearance = Mathf.Max(clearance, view._clearance);
+                gap = Mathf.Max(gap, view._gap);
             }
 
-            return BalloonReach.RoomInStack(reaches, drawnOverAbove, stack.IndexOf(this), area, clearance, gap);
+            var reaches = new BalloonReach[rows.Count];
+            var drawnOverAbove = new bool[rows.Count];
+            var mine = 0;
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var rowReaches = new BalloonReach[rows[i].Count];
+                for (var j = 0; j < rows[i].Count; j++)
+                {
+                    rowReaches[j] = rows[i][j].Reach;
+                }
+
+                reaches[i] = BalloonReach.Widest(rowReaches);
+                drawnOverAbove[i] = i > 0 && AnyDrawnOver(rows[i], rows[i - 1]);
+                if (rows[i].Contains(this))
+                {
+                    mine = i;
+                }
+            }
+
+            var room = BalloonReach.RoomInStack(reaches, drawnOverAbove, mine, area, clearance, gap);
+            var row = rows[mine];
+            if (row.Count == 1)
+            {
+                return Reach.AcrossColumn(room, area, area, clearance);
+            }
+
+            column = BalloonReach.Column(area, row.IndexOf(this), row.Count);
+            return Reach.AcrossColumn(room, column, area, clearance);
+        }
+
+        // Whether any balloon of a row is drawn over any of the row above, whose ribbon its shadow could then darken.
+        private static bool AnyDrawnOver(IReadOnlyList<LaunchBalloonView> row, IReadOnlyList<LaunchBalloonView> above)
+        {
+            foreach (var view in row)
+            {
+                foreach (var other in above)
+                {
+                    if (!DrawnBefore(view, other))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         // Read from the objects, not from their own callbacks, so it holds before another balloon has begun.

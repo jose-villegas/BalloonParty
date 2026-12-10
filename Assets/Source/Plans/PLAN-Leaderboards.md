@@ -5,9 +5,10 @@
 > Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of
 > our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
 
-**Status:** steps 1 to 3 built: the run clock (`Game/Run/RunClock`), the ranked value with its sending, and
-Play Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's
-setup (§6) has put the board ids in `LeaderboardSettings`. Steps 4 and 5 to come.
+**Status:** steps 1 to 4 built: the run clock (`Game/Run/RunClock`), the ranked value with its sending, Play
+Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's setup (§6)
+has put the board ids in `LeaderboardSettings`, and the Scoreboard balloon with its screen. The Launcher scene
+takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 5 to come.
 
 ## 1. What is ranked
 
@@ -75,14 +76,15 @@ sent by the client, as on every board without a server; the console lets the own
 
 `ILeaderboardService` (`Game/Leaderboard/`), like `IAdService`, registered in the app scope so the launch
 screen reads the same service the game sends to. It has `SubmitAsync(board, value)`, `SignedIn` (reactive)
-and `SignInAsync()`; step 4 adds `LoadAsync(span, around, count)`, which returns rows (rank, player name,
-value, whether it's the player). Behind it:
+`SignInAsync()` and `LoadAsync(board, span, count)`, which returns a `LeaderboardPage`: the top rows (rank,
+player name, value, whether it's the player) and the player's own row wherever they stand, or why there are
+none (signed out, no connection, no board). Behind it:
 
 - `PlayGamesLeaderboardService` on an Android device when the build's board has an id (the Play Games plugin
   for Unity v2.3.0, `com.google.play.games`, in `Assets/GooglePlayGames/`).
 - `NoLeaderboardService` in the Editor, in a run that plays itself (`PlaysItself()`, the autoplay) and in a
-  build whose board has no id: it submits nothing and, from step 4, serves a fixed page of rows, so the
-  screen can be built and tested without a device.
+  build whose board has no id: it submits nothing and, in the Editor and builds with checks, serves a fixed
+  page of rows, so the screen can be seen and tested without a device.
 
 `ILeaderboardSettings` (read-only interface on a `LeaderboardSettings` asset, per the configuration rule) holds
 the leaderboard ids: the live board, and a test board for builds with cheats (`UNITY_ENABLE_CHECKS` or
@@ -107,11 +109,12 @@ else in the game waits for or asks about sign-in.
 ## 5. The scoreboard balloon and screen
 
 **A fourth launch balloon, Scoreboard**, beside Play/Continue, Start over and Settings, drawn and built as
-they are (`LaunchBalloonView`, `Editor/LaunchBalloonsBuilder`), its ribbon reading "scoreboard"
-(`launch.scoreboard`). Four balloons in the stack is the risk here: `LaunchBalloonsTests` keeps every pair 12
-canvas units apart at five screen shapes, and three already have next to no room up and down on a 3:4 tablet.
-The first step measures four with `BalloonReach`; if the stack doesn't fit, Scoreboard and Settings share the
-top of the stack side by side, as two small balloons in one row.
+they are (`LaunchBalloonView`, `Editor/LaunchBalloonsBuilder`), its ribbon reading "scores"
+(`launch.scoreboard`). `LaunchBalloonsTests` keeps every pair 12 canvas units apart at five screen shapes, and
+three stacked already have next to no room up and down on a 3:4 tablet, so four can't stack. Scoreboard and
+Settings share the top row side by side instead: balloons of one rank stand in a row, each in its column's share
+of the width, its body clear of the screen's edge and its shadow clear of its neighbour's half, its ribbon
+streaming within that half.
 
 Its press opens **the scoreboard screen** over the launch screen, built in the game-over screen's theme
 (`Editor/UiTheme`) like the settings menu:
@@ -121,7 +124,7 @@ Its press opens **the scoreboard screen** over the launch screen, built in the g
 - A list of rows: rank, the player's Play Games name, level and time. The player's own row is marked, and when
   they are off the top of the list it is pinned under it with their rank.
 - One state line in place of the list where needed: loading, no connection, not signed in (with the sign-in
-  button), or no scores yet.
+  button), no board here, or no scores yet.
 - Done, and a tap on the dim, close it.
 
 Logic and view split as the menus are: `ScoreboardView` (MonoBehaviour, shows rows and reports tab, sign-in

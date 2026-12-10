@@ -15,13 +15,16 @@ namespace BalloonParty.Game
         /// <summary>The Settings balloon, or its banner, pressed.</summary>
         IObservable<Unit> SettingsPressed { get; }
 
+        /// <summary>The Scoreboard balloon, or its banner, pressed.</summary>
+        IObservable<Unit> ScoreboardPressed { get; }
+
         /// <summary>
         ///     Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the
         ///     big balloon says Play alone.
         /// </summary>
         void Offer(bool saved);
 
-        /// <summary>Writes the ribbons: the big balloon's (Play or Continue), Start over's and Settings'.</summary>
-        void Write(string main, string startOver, string settings);
+        /// <summary>Writes the ribbons: the big balloon's (Play or Continue), Start over's, Settings' and Scoreboard's.</summary>
+        void Write(string main, string startOver, string settings, string scoreboard);
     }
 }

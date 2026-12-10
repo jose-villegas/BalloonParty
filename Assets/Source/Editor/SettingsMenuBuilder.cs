@@ -29,7 +29,8 @@ namespace BalloonParty.Editor
     ///     so does the language list.
     ///     Every fixed label gets its string-table key (<see cref="UiTheme.Localize" />).
     ///     <see cref="LaunchBalloonsBuilder" /> calls it for the launch screen, as the launch canvas's last child,
-    ///     and <see cref="GameSettingsBuilder" /> for the game's, with the run's actions.
+    ///     and <see cref="GameSettingsBuilder" /> for the game's, with the run's actions. Its tabs and Done are
+    ///     <see cref="ScoreboardBuilder" />'s too.
     /// </summary>
     internal static class SettingsMenuBuilder
     {
@@ -91,7 +92,7 @@ namespace BalloonParty.Editor
                 RunActions(panel, kit, view);
             }
 
-            Done(panel, kit, view);
+            Done(panel, kit, view.Close);
             TintFaces(panel);
 
             var fields = new SerializedObject(view);
@@ -234,7 +235,7 @@ namespace BalloonParty.Editor
             return chosen;
         }
 
-        private static Transform ChoiceColumn(Transform well, string rowName)
+        internal static Transform ChoiceColumn(Transform well, string rowName)
         {
             var rows = Node(rowName + "Buttons", well);
             rows.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -245,7 +246,7 @@ namespace BalloonParty.Editor
             return rows;
         }
 
-        private static Transform ChoiceRow(Transform rows, string name)
+        internal static Transform ChoiceRow(Transform rows, string name)
         {
             var row = Node(name, rows);
             Size(row.gameObject, -1f, ChoiceHeight);
@@ -364,7 +365,7 @@ namespace BalloonParty.Editor
 
         // A pale tab with its text in the well's blue, and its chosen look over it, hidden: the green of the buttons
         // with the text in white.
-        private static TabParts Tab(Transform row, Kit kit, string name, string text)
+        internal static TabParts Tab(Transform row, Kit kit, string name, string text)
         {
             var node = Node(name, row);
             node.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
@@ -457,7 +458,8 @@ namespace BalloonParty.Editor
             UnityEventTools.AddPersistentListener(button.onClick, pressed);
         }
 
-        private static void Done(Transform panel, Kit kit, SettingsMenuView view)
+        // The card's one green button, which closes it.
+        internal static void Done(Transform panel, Kit kit, UnityAction close)
         {
             var node = Node("Done", panel);
 
@@ -470,7 +472,7 @@ namespace BalloonParty.Editor
             StylePrimaryLabel(label, "Done", kit);
             Localize(label, LocalizationKeys.Settings.Done);
             Stretch((RectTransform)label.transform, 0f);
-            UnityEventTools.AddPersistentListener(button.onClick, view.Close);
+            UnityEventTools.AddPersistentListener(button.onClick, close);
         }
 
         // A choice's button: its object's name, its authored (English) text and its string-table key.
@@ -489,7 +491,7 @@ namespace BalloonParty.Editor
         }
 
         // A tab's pieces: its button and label, and its chosen look with that look's label.
-        private readonly struct TabParts
+        internal readonly struct TabParts
         {
             internal readonly Button Button;
             internal readonly TMP_Text Label;

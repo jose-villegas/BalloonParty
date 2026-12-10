@@ -12,6 +12,7 @@ launch.play = play
 launch.continue = continue
 launch.start_over = start over
 launch.settings = settings
+launch.scoreboard = scores
 
 # Settings menu
 settings.title = Settings
@@ -27,6 +28,19 @@ settings.quit = Quit
 settings.quality.low = Low
 settings.quality.medium = Medium
 settings.quality.high = High
+
+# Scoreboard
+scoreboard.title = Scoreboard
+scoreboard.today = Today
+scoreboard.week = This week
+scoreboard.all_time = All time
+scoreboard.reached = Level {level} in {time}
+scoreboard.loading = Loading...
+scoreboard.offline = Couldn't reach the scoreboard. Check your connection.
+scoreboard.signed_out = Sign in to Play Games to see the scoreboard and be on it.
+scoreboard.sign_in = Sign in
+scoreboard.empty = No scores yet.
+scoreboard.unavailable = There's no scoreboard here.
 
 # Game over
 gameover.title = Game Over

@@ -21,6 +21,29 @@ namespace BalloonParty.Localization
             internal const string Continue = "launch.continue";
             internal const string StartOver = "launch.start_over";
             internal const string Settings = "launch.settings";
+            internal const string Scoreboard = "launch.scoreboard";
+        }
+
+        /// <summary>The launch screen's scoreboard (<c>Game/Leaderboard/Scoreboard</c>).</summary>
+        internal static class Scoreboard
+        {
+            internal const string Title = "scoreboard.title";
+            internal const string Today = "scoreboard.today";
+            internal const string Week = "scoreboard.week";
+            internal const string AllTime = "scoreboard.all_time";
+
+            /// <summary>
+            ///     A row's place: the level reached, as <see cref="LocalizationArgs.Level" />, and the run clock then, as
+            ///     <see cref="LocalizationArgs.Time" />.
+            /// </summary>
+            internal const string Reached = "scoreboard.reached";
+
+            internal const string Loading = "scoreboard.loading";
+            internal const string Offline = "scoreboard.offline";
+            internal const string SignedOut = "scoreboard.signed_out";
+            internal const string SignIn = "scoreboard.sign_in";
+            internal const string Empty = "scoreboard.empty";
+            internal const string Unavailable = "scoreboard.unavailable";
         }
 
         /// <summary>Both settings menus (<c>Game/SettingsMenuView</c>).</summary>

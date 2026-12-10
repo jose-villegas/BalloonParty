@@ -10,6 +10,7 @@ launch.play = jugar
 launch.continue = continuar
 launch.start_over = nueva partida
 launch.settings = ajustes
+launch.scoreboard = récords
 
 # Settings menu
 settings.title = Ajustes
@@ -25,6 +26,19 @@ settings.quit = Salir
 settings.quality.low = Bajo
 settings.quality.medium = Medio
 settings.quality.high = Alto
+
+# Scoreboard
+scoreboard.title = Clasificación
+scoreboard.today = Hoy
+scoreboard.week = Esta semana
+scoreboard.all_time = Siempre
+scoreboard.reached = Nivel {level} en {time}
+scoreboard.loading = Cargando...
+scoreboard.offline = No se pudo cargar la clasificación. Revisa tu conexión.
+scoreboard.signed_out = Inicia sesión en Play Games para ver la clasificación y aparecer en ella.
+scoreboard.sign_in = Iniciar sesión
+scoreboard.empty = Aún no hay puntuaciones.
+scoreboard.unavailable = Aquí no hay clasificación.
 
 # Game over
 gameover.title = Fin del juego

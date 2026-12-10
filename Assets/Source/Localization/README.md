@@ -68,7 +68,7 @@ headsup.ricochet = x{count} <i>ricochete</i>
 ## Keys
 
 A key is `feature.thing` in lower snake case, its first part the screen or feature that writes it, as the folders
-name them: `launch.` (the launch ribbons), `settings.`, `gameover.`, `popup.`, `levelup.`, `tooltip.`,
+name them: `launch.` (the launch ribbons), `settings.`, `scoreboard.`, `gameover.`, `popup.`, `levelup.`, `tooltip.`,
 `cards.<kind>.name` / `.description`, `headsup.<style>` (and `.detail`), `palette.<colour id>`. `LocalizationKeys`
 is their catalogue, one nested class per feature (`LocalizationKeys.GameOver.Retry`); code names a key only from
 there, never as a literal. Keys that follow a game id are mapped one by one (`Cards.Name(UpgradeKind)`,

@@ -10,6 +10,7 @@ launch.play = main
 launch.continue = lanjut
 launch.start_over = ulang dari awal
 launch.settings = pengaturan
+launch.scoreboard = skor
 
 # Settings menu
 settings.title = Pengaturan
@@ -25,6 +26,19 @@ settings.quit = Keluar
 settings.quality.low = Rendah
 settings.quality.medium = Sedang
 settings.quality.high = Tinggi
+
+# Scoreboard
+scoreboard.title = Papan Skor
+scoreboard.today = Hari ini
+scoreboard.week = Minggu ini
+scoreboard.all_time = Sepanjang masa
+scoreboard.reached = Level {level} dalam {time}
+scoreboard.loading = Memuat...
+scoreboard.offline = Papan skor tidak bisa dijangkau. Periksa koneksimu.
+scoreboard.signed_out = Masuk ke Play Games untuk melihat papan skor dan tampil di sana.
+scoreboard.sign_in = Masuk
+scoreboard.empty = Belum ada skor.
+scoreboard.unavailable = Tidak ada papan skor di sini.
 
 # Game over
 gameover.title = Permainan selesai

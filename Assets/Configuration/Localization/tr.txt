@@ -10,6 +10,7 @@ launch.play = oyna
 launch.continue = devam
 launch.start_over = baştan
 launch.settings = ayarlar
+launch.scoreboard = skorlar
 
 # Settings menu
 settings.title = Ayarlar
@@ -25,6 +26,19 @@ settings.quit = Çık
 settings.quality.low = Düşük
 settings.quality.medium = Orta
 settings.quality.high = Yüksek
+
+# Scoreboard
+scoreboard.title = Skor Tablosu
+scoreboard.today = Bugün
+scoreboard.week = Bu hafta
+scoreboard.all_time = Tüm zamanlar
+scoreboard.reached = Seviye {level}, {time}
+scoreboard.loading = Yükleniyor...
+scoreboard.offline = Skor tablosuna ulaşılamadı. Bağlantını kontrol et.
+scoreboard.signed_out = Skor tablosunu görmek ve tabloya girmek için Play Games'e giriş yap.
+scoreboard.sign_in = Giriş yap
+scoreboard.empty = Henüz skor yok.
+scoreboard.unavailable = Burada skor tablosu yok.
 
 # Game over
 gameover.title = Oyun bitti

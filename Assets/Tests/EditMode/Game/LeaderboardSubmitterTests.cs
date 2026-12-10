@@ -278,6 +278,12 @@ namespace BalloonParty.Tests.Game
 
                 return UniTask.FromResult(Accepts);
             }
+
+            public UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+                CancellationToken ct)
+            {
+                return UniTask.FromResult(LeaderboardPage.Without(LeaderboardStatus.Unavailable));
+            }
         }
 
         private sealed class MemoryUnsentStore : IUnsentScoreStore

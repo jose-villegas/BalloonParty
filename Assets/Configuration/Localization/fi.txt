@@ -10,6 +10,7 @@ launch.play = pelaa
 launch.continue = jatka
 launch.start_over = aloita alusta
 launch.settings = asetukset
+launch.scoreboard = tulokset
 
 # Settings menu
 settings.title = Asetukset
@@ -25,6 +26,19 @@ settings.quit = Lopeta
 settings.quality.low = Matala
 settings.quality.medium = Keskitaso
 settings.quality.high = Korkea
+
+# Scoreboard
+scoreboard.title = Tulostaulu
+scoreboard.today = Tänään
+scoreboard.week = Tällä viikolla
+scoreboard.all_time = Kaikki ajat
+scoreboard.reached = Taso {level} ajassa {time}
+scoreboard.loading = Ladataan...
+scoreboard.offline = Tulostaulua ei tavoitettu. Tarkista yhteytesi.
+scoreboard.signed_out = Kirjaudu Play Gamesiin, niin näet tulostaulun ja pääset sille.
+scoreboard.sign_in = Kirjaudu
+scoreboard.empty = Ei vielä tuloksia.
+scoreboard.unavailable = Täällä ei ole tulostaulua.
 
 # Game over
 gameover.title = Peli päättyi

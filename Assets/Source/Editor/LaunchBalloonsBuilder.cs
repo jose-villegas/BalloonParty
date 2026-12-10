@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BalloonParty.Game;
+using BalloonParty.Game.Leaderboard;
 using BalloonParty.Shared.GameState;
 using BalloonParty.UI;
 using BalloonParty.UI.ClothRibbon;
@@ -15,8 +16,8 @@ using UnityEngine.UI;
 namespace BalloonParty.Editor
 {
     /// <summary>
-    ///     Builds the launch screen's three drifting balloons and the settings menu in the Launcher scene, replacing
-    ///     any built before.
+    ///     Builds the launch screen's four drifting balloons, the scoreboard and the settings menu in the Launcher
+    ///     scene, replacing any built before.
     ///     <para>
     ///         The big balloon is the Play button where the launch canvas has it. Its label comes off the button's
     ///         prefab, and a root stretched over the launch canvas, drawn over the button, holds its
@@ -42,9 +43,16 @@ namespace BalloonParty.Editor
     ///         launch canvas's last child, over everything, built in the game-over screen's theme by
     ///         <see cref="SettingsMenuBuilder" />. It starts hidden.
     ///     </para>
+    ///     <para>
+    ///         Scoreboard is built as Settings is, its ribbon saying "scores", in the UI theme's plum. Its press does
+    ///         <see cref="LaunchChoiceView.Scoreboard" />, which opens the scoreboard (<see cref="ScoreboardView" />,
+    ///         built by <see cref="ScoreboardBuilder" /> just before the menu, so the menu stays the canvas's last
+    ///         child). It always shows.
+    ///     </para>
     ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
-    ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show, Settings at the
-    ///     top, the big balloon under it and Start over at the bottom. A balloon's line and ribbon are drawn after
+    ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show: Scoreboard and
+    ///     Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and
+    ///     Start over at the bottom. A balloon's line and ribbon are drawn after
     ///     the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the
     ///     ribbon hanging under it. <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
@@ -56,10 +64,12 @@ namespace BalloonParty.Editor
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
 
-        // Stacked top to bottom while they share the screen.
-        private const int SettingsRank = 0;
+        // Stacked top to bottom while they share the screen; Scoreboard and Settings share the top row, left and right.
+        private const int TopRank = 0;
         private const int MainRank = 1;
         private const int StartOverRank = 2;
+        private const int ScoreboardColumn = 0;
+        private const int SettingsColumn = 1;
 
         // The big balloon's ribbon is larger and its line shorter, and it drifts more slowly.
         private const float MainRibbonHeight = 18f;
@@ -67,8 +77,8 @@ namespace BalloonParty.Editor
         private const float MainSpeed = 10f;
         private const float MainAcceleration = 8f;
 
-        // Settings is a little smaller than Start over, on a shorter line with a narrower ribbon: with a run saved
-        // three balloons share the screen, and a 3:4 tablet has little height to spare.
+        // Settings and Scoreboard are a little smaller than Start over, on a shorter line with a narrower ribbon: with
+        // a run saved three rows share the screen, and a 3:4 tablet has little height to spare.
         private const float SettingsScale = 0.34f;
         private const float SettingsRibbonHeight = 12f;
         private const float SettingsLineLength = 10f;
@@ -76,6 +86,7 @@ namespace BalloonParty.Editor
         private static readonly Ribbon MainRibbon = new("play", 14f);
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
         private static readonly Ribbon SettingsRibbon = new("settings", 9f);
+        private static readonly Ribbon ScoreboardRibbon = new("scores", 9f);
 
         // A little above the middle of the room it drifts in: alone, the ribbon hangs about the middle of the screen.
         private static readonly Vector2 MainStart = new(0.5f, 0.57f);
@@ -145,23 +156,29 @@ namespace BalloonParty.Editor
             var source = mainButton.gameObject;
             var mainView = BuildMain(mainButton, out var choice);
             var startOverView = BuildStartOver(source, choice);
-            var settingsView = BuildSettings(source, choice);
-            Stack(settingsView, SettingsRank, mainView, startOverView);
-            Stack(mainView, MainRank, settingsView, startOverView);
-            Stack(startOverView, StartOverRank, settingsView, mainView);
-            var menu = SettingsMenuBuilder.Build(
-                mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform, kit, false);
+            var settingsView = BuildTop(source, "Settings", 3, SettingsRibbon, UiTheme.Vermilion, choice.Settings);
+            var scoreboardView = BuildTop(source, "Scoreboard", 4, ScoreboardRibbon, UiTheme.Plum, choice.Scoreboard);
+            Stack(scoreboardView, TopRank, ScoreboardColumn, settingsView, mainView, startOverView);
+            Stack(settingsView, TopRank, SettingsColumn, scoreboardView, mainView, startOverView);
+            Stack(mainView, MainRank, 0, scoreboardView, settingsView, startOverView);
+            Stack(startOverView, StartOverRank, 0, scoreboardView, settingsView, mainView);
+            var canvas = mainButton.GetComponentInParent<Canvas>(true).rootCanvas.transform;
+            var scoreboard = ScoreboardBuilder.Build(canvas, kit);
+            Undo.RegisterCreatedObjectUndo(scoreboard.gameObject, UndoName);
+            var menu = SettingsMenuBuilder.Build(canvas, kit, false);
             Undo.RegisterCreatedObjectUndo(menu.gameObject, UndoName);
 
             var choiceObject = new SerializedObject(choice);
             choiceObject.FindProperty("_main").objectReferenceValue = mainView;
             choiceObject.FindProperty("_startOver").objectReferenceValue = startOverView;
             choiceObject.FindProperty("_settings").objectReferenceValue = settingsView;
+            choiceObject.FindProperty("_scoreboard").objectReferenceValue = scoreboardView;
             choiceObject.ApplyModifiedPropertiesWithoutUndo();
 
             var scopeObject = new SerializedObject(scope);
             scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;
             scopeObject.FindProperty("_settingsView").objectReferenceValue = menu;
+            scopeObject.FindProperty("_scoreboardView").objectReferenceValue = scoreboard;
             scopeObject.ApplyModifiedProperties();
 
             Debug.Log("[LaunchBalloonsBuilder] Built the launch balloons; tune each on its LaunchBalloonView.");
@@ -230,18 +247,19 @@ namespace BalloonParty.Editor
             return view;
         }
 
-        // Its press only opens the menu, so the copy keeps none of the big balloon's press actions, nor its scene
-        // activation and navigation: the screen stays, and the balloon springs back to drift on.
-        private static LaunchBalloonView BuildSettings(GameObject source, LaunchChoiceView choice)
+        // Settings or Scoreboard, a small balloon of the top row. Its press only opens a screen over this one, so the
+        // copy keeps none of the big balloon's press actions, nor its scene activation and navigation: the screen
+        // stays, and the balloon springs back to drift on. It is in a colour of the UI theme, with the cream glows a
+        // coloured balloon has (Play's on its blue); the ribbon is a sash of that colour, written in white. Settings'
+        // is the theme's vermilion, the colour of the menu's own title plaque.
+        private static LaunchBalloonView BuildTop(GameObject source, string name, int afterMain, Ribbon ribbon,
+            UiTheme.Palette palette, UnityAction pressed)
         {
-            var root = NewRoot("Settings", source.transform.parent, source.transform.GetSiblingIndex() + 3);
+            var root = NewRoot(name, source.transform.parent, source.transform.GetSiblingIndex() + afterMain);
             var balloon = CopyBalloon(source, root, SettingsScale);
-            var view = AddView(root, (RectTransform)balloon.transform, SettingsRibbon);
-
-            // In the UI theme's vermilion, the colour of the menu's own title plaque, with the cream glows a coloured
-            // balloon has (Play's on its blue); the ribbon is the theme's vermilion sash, written in white.
-            Paint(balloon, UiTheme.Vermilion.Face, UiTheme.Cream);
-            Dress(view, UiTheme.Vermilion.Face, Color.white);
+            var view = AddView(root, (RectTransform)balloon.transform, ribbon);
+            Paint(balloon, palette.Face, UiTheme.Cream);
+            Dress(view, palette.Face, Color.white);
             var viewObject = new SerializedObject(view);
             viewObject.FindProperty("_cloth._height").floatValue = SettingsRibbonHeight;
             viewObject.FindProperty("_cloth._lineLength").floatValue = SettingsLineLength;
@@ -266,7 +284,7 @@ namespace BalloonParty.Editor
                     UnityEventTools.RemovePersistentListener(press, i);
                 }
 
-                UnityEventTools.AddVoidPersistentListener(press, choice.Settings);
+                UnityEventTools.AddVoidPersistentListener(press, pressed);
             }
 
             var buttonObject = new SerializedObject(button);
@@ -317,10 +335,11 @@ namespace BalloonParty.Editor
             return view;
         }
 
-        private static void Stack(LaunchBalloonView view, int rank, params LaunchBalloonView[] others)
+        private static void Stack(LaunchBalloonView view, int rank, int column, params LaunchBalloonView[] others)
         {
             var viewObject = new SerializedObject(view);
             viewObject.FindProperty("_rank").intValue = rank;
+            viewObject.FindProperty("_column").intValue = column;
             var othersProperty = viewObject.FindProperty("_others");
             othersProperty.arraySize = others.Length;
             for (var i = 0; i < others.Length; i++)
@@ -422,6 +441,7 @@ namespace BalloonParty.Editor
                 AddBuilt<LaunchBalloonView>(root, built);
                 AddBuilt<LaunchChoiceView>(root, built);
                 AddBuilt<SettingsMenuView>(root, built);
+                AddBuilt<ScoreboardView>(root, built);
             }
 
             if (mainButton.OnScaleComplete is UnityEvent press)

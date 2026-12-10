@@ -10,7 +10,9 @@ namespace BalloonParty.Game
     ///     everything of the one below wherever each is in its room. A ribbon streams further sideways than a phone
     ///     is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one
     ///     arrangement in which neither can cover the other's. A balloon drawn over the one above it keeps its shadow
-    ///     under the gap too, so it never darkens that one's ribbon.
+    ///     under the gap too, so it never darkens that one's ribbon. Balloons may also stand side by side in one row of
+    ///     the stack (<see cref="Widest" />), each keeping to its share of the width (<see cref="Column" />,
+    ///     <see cref="AcrossColumn" />), its ribbon given that share's room to stream in.
     /// </summary>
     internal readonly struct BalloonReach
     {
@@ -77,6 +79,43 @@ namespace BalloonParty.Game
 
                 top = yMin - stack[i].Down - gap;
             }
+        }
+
+        /// <summary>The room balloons side by side in one row take up: as far up, down and out as the furthest of them.</summary>
+        internal static BalloonReach Widest(IReadOnlyList<BalloonReach> row)
+        {
+            var widest = row[0];
+            for (var i = 1; i < row.Count; i++)
+            {
+                var reach = row[i];
+                widest = new BalloonReach(Mathf.Max(widest.Radius, reach.Radius), Mathf.Max(widest.Up, reach.Up),
+                    Mathf.Max(widest.Down, reach.Down), Mathf.Max(widest.Shadow, reach.Shadow));
+            }
+
+            return widest;
+        }
+
+        /// <summary>The share of <paramref name="area" />'s width of the <paramref name="column" />-th of so many, from the left.</summary>
+        internal static Rect Column(Rect area, int column, int columns)
+        {
+            var width = area.width / Mathf.Max(1, columns);
+            return new Rect(area.xMin + width * column, area.yMin, width, area.height);
+        }
+
+        /// <summary>
+        ///     <paramref name="room" />, the height a row of the stack leaves its balloons, kept across to
+        ///     <paramref name="column" />: the body <paramref name="clearance" /> from the screen's edge, and its shadow
+        ///     (or body, if that reaches further) clearance from a neighbour's column, so it never darkens the
+        ///     neighbour's ribbon whichever is drawn over the other.
+        /// </summary>
+        internal Rect AcrossColumn(Rect room, Rect column, Rect area, float clearance)
+        {
+            var inner = Mathf.Max(Radius, Shadow);
+            var left = column.xMin > area.xMin + 0.01f ? inner : Radius;
+            var right = column.xMax < area.xMax - 0.01f ? inner : Radius;
+            room.xMin = column.xMin + left + clearance;
+            room.xMax = column.xMax - right - clearance;
+            return room;
         }
 
         // How far a balloon in the stack reaches above its centre: up to the top of its body, or as far as its shadow

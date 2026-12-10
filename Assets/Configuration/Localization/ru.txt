@@ -11,6 +11,7 @@ launch.play = играть
 launch.continue = продолжить
 launch.start_over = заново
 launch.settings = настройки
+launch.scoreboard = рекорды
 
 # Settings menu
 settings.title = Настройки
@@ -26,6 +27,19 @@ settings.quit = Выйти
 settings.quality.low = Низкое
 settings.quality.medium = Среднее
 settings.quality.high = Высокое
+
+# Scoreboard
+scoreboard.title = Рекорды
+scoreboard.today = Сегодня
+scoreboard.week = Эта неделя
+scoreboard.all_time = Всё время
+scoreboard.reached = Уровень {level} за {time}
+scoreboard.loading = Загрузка...
+scoreboard.offline = Не удалось связаться с таблицей рекордов. Проверьте подключение.
+scoreboard.signed_out = Войдите в Play Игры, чтобы видеть рекорды и попасть в них.
+scoreboard.sign_in = Войти
+scoreboard.empty = Рекордов пока нет.
+scoreboard.unavailable = Здесь нет таблицы рекордов.
 
 # Game over
 gameover.title = Игра окончена

@@ -748,14 +748,15 @@ The view's side of a lance cutting caps (`Plans/PLAN-MeadowMushrooms.md`, *The l
 | The pieces part and turn, then the view switches itself off on a bare stem, still cut, with the pieces' work off; a hit on a cut mushroom does nothing; a cut mid lean starts the pieces where the cap stood and leaves the stem straight; a cut as the cap pops back hands the shader the size it had, and the next mushroom's pieces are full size again | 4 | An `Update` left running on every bare stem for eight seconds; a stem that wobbles with no cap; pieces that jump at the cut |
 | A regrow of another slot is ignored, and of its own pops the cap back past its size and ends whole and asleep; a regrow of a whole mushroom leaves it asleep; back in the pool mid fall the cap is whole, and the next spawn is whole and listens for a cut again | 3 | A pooled stem dealt as the next level's mushroom |
 
-### Launch balloons (`LaunchBalloonsTests`) — 25 cases
+### Launch balloons (`LaunchBalloonsTests`) — 33 cases
 
-The launch screen's balloons (Settings at the top, the big balloon, and the small Start over balloon) must
-never cover each other's ribbons, and each press, and each banner's tap, must reach what its balloon stands
-for; the settings menu must be wired to its sliders and its ways out, and look like the game-over screen. The fixture opens the shipped
+The launch screen's balloons (Scoreboard and Settings side by side at the top, the big balloon, and the small
+Start over balloon) must never cover each other's ribbons, and each press, and each banner's tap, must reach what
+its balloon stands for; the settings menu and the scoreboard must be wired to their controls and their ways out,
+and the menu look like the game-over screen. The fixture opens the shipped
 `Launcher.unity` in a preview scene, so the numbers and the wiring are the scene's own (each balloon's size,
 line, ribbon, writing, shadow and drift, and each press's calls), and sets the screen as a save does: Start over
-shows and the big ribbon says "continue", its longest, so all three balloons share the screen. It is kept quick on purpose: the fixtures that run after
+shows and the big ribbon says "continue", its longest, so all four balloons share the screen. It is kept quick on purpose: the fixtures that run after
 it read the Editor's frame time (`LevelControllerTests`), and a test that holds one frame for seconds fails them.
 
 | Test | Guards |
@@ -765,19 +766,25 @@ it read the Editor's frame time (`LevelControllerTests`), and a test that holds 
 | Settings is in the UI theme's colour | The Settings balloon's body and ribbon are the colour of the settings menu's title plaque (the theme's vermilion), and it is neither Play's colour nor Start over's |
 | Start over's press goes to the choice as Start over alone | It calls `LaunchChoiceView.StartOver`, never `Main` or `Settings`, and never `LaunchPlayTrigger` directly |
 | Settings' press opens the menu alone, and the balloon stays | One call, `Settings`; its `ScaleDownButton` springs back; it has no `SceneTransition`; it ships showing |
+| Scoreboard's press opens the scoreboard alone, and the balloon stays | One call, `Scoreboard`; its `ScaleDownButton` springs back; it has no `SceneTransition`; it ships showing |
+| Scoreboard is in a colour of its own | Its body and ribbon share a colour that is none of Settings', Play's or Start over's |
 | Each banner is its balloon's ribbon and presses its own balloon | Every ribbon is a raycast target with a `TapRelay` to its own balloon's `ScaleDownButton`, so it does what the balloon does |
 | The banner takes a tap on the ribbon and not beside it | `ClothRibbonGraphic.Covers` on the big balloon's drifting cloth: the middle of the ribbon takes it, a point 40 units above and the balloon's centre don't |
-| The choice has its balloons, and the scope hands it and the menu to the controllers | `LaunchChoiceView`'s `_main` and `_startOver`, `LaunchLifetimeScope._choiceView` and `_settingsView`, and Start over ships hidden |
+| The choice has its balloons, and the scope hands it, the menu and the scoreboard to the controllers | `LaunchChoiceView`'s `_main`, `_startOver` and `_scoreboard`, `LaunchLifetimeScope._choiceView`, `_settingsView` and `_scoreboardView`, and Start over ships hidden |
 | The menu ships hidden, over everything, with its sliders and ways out wired | The launch canvas's last child; the effects and music sliders run from 0 to 1 and report to `EffectsChanged` and `MusicChanged`; Done and the backdrop call `Close` |
+| The scoreboard ships hidden, under the menu, with its tabs and ways out wired | On the launch canvas before the menu; each span's tab calls `ChooseTab` with its own number and has its chosen look, in the spans' order; a row for each of `Scoreboard.RowCount` and the pinned row; Done and the backdrop call `Close`, the one sign-in button `SignIn` |
 | The menu is in the game-over screen's theme | Read against the shipped `GameOver.prefab`: the card's body, smear and shadow have the game-over card's sprites and colours, the plaque's face its colour and the title its text material (saying "Settings"), Done's face is Retry's green, and the card has a `TimeOfDayTint`. A menu built some other way fails it |
 | The menu's sliders span the well | A copy of the card is laid out (the hidden menu can't be) and each slider is as wide as the well inside its padding. The well's column doesn't stretch its children, so a slider that asks for no width is laid out zero wide: no groove, its knob alone in the middle |
-| On every screen each balloon's room keeps all of it above all of the one below (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: the bottom of Settings' ribbon is at least 14 canvas units over the top of the big balloon, and its shadow (Settings is drawn over the big balloon) at least 12; with the big balloon at the bottom of its room and Start over at the top of its own, the bottom of the big ribbon is at least 14 canvas units over the top of Start over's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and the big balloon's shadow stops at least 12 short of where Start over's line is tied on. Each has some travel, and the stack stays on the screen |
-| On a phone every balloon drifts up and down (9:21, 9:20, 9:16) | Each of the three has more than 15 units of travel (18.5 on 9:16, 34 and 38 on the taller two; tablets get 12 on 10:16 and next to none on 3:4) |
+| On every screen each balloon's room keeps all of it above all of the one below (9:21, 9:20, 9:16, 10:16, 3:4) | From `LaunchBalloonView.RoomOn` and `Reach`, no simulation: the bottom of Settings' ribbon is at least 14 canvas units over the top of the big balloon, and its shadow (Settings is drawn over the big balloon) at least 12; with the big balloon at the bottom of its room and Start over at the top of its own, the bottom of the big ribbon is at least 14 canvas units over the top of Start over's balloon and its shadow (12, and 2 for a swinging ribbon's dip), and the big balloon's shadow stops at least 12 short of where Start over's line is tied on. Each has some travel, and the stack stays on the screen. Scoreboard's room is as high as Settings', and its ribbon as far over the big balloon |
+| On every screen the top balloons each keep to their half (9:21, 9:16, 3:4) | `ColumnOn`: Scoreboard's half on the left, Settings' on the right; each room has travel sideways, the body stays in its half and the shadow (body or shadow, whichever reaches further) off the neighbour's |
+| On a tall phone the top ribbons stay in their halves | Four seconds of each top balloon drifting at 9:21, the narrowest: no point of its ribbon leaves its half |
+| On a phone every balloon drifts up and down (9:21, 9:20, 9:16) | Each of the four has more than 15 units of travel (18.5 on 9:16, 34 and 38 on the taller two; tablets get 12 on 10:16 and next to none on 3:4) |
 | With no save, Settings and the big balloon share the screen | On a 3:4 tablet, with Start over hidden, the two keep the gap and the big balloon has more than 20 units of travel |
 | Drifting, a ribbon hangs no lower than its room allows for | Six seconds of the scene's three balloons through `NewDrift` at 9:16: no ribbon reaches more than 2 units below what the rooms count on, nothing of a balloon's line or ribbon rises over its balloon, and each ribbon stays 12 over the balloon below. Every ribbon must carry its writing, and the big balloon must have drifted. Ten simulated minutes, done by hand when the layout was built, found a dip of under 1 |
 | Sharing a screen, each room leaves the gap to the next balloon | `BalloonReach.RoomInStack` with three: each balloon at its lowest is exactly the gap over the next at its highest, the top and bottom keep the edge's clearance, and the travel is split evenly |
 | A balloon drawn over the one above keeps its shadow the gap under it | A shadow that reaches past the body counts in its place toward the gap, and the travel is still split evenly; drawn under, it takes no room |
 | Alone, a balloon has the whole height | `RoomAlone` |
+| Side by side, a row reaches as far as its furthest, and each keeps to its share | `BalloonReach.Widest`, `Column` and `AcrossColumn`: the body's radius off the screen's edge, the shadow off the neighbour's share, the height kept, and a balloon alone in its row the whole width |
 | A screen too short for the stack | No room has travel, and the stack overflows the top and bottom alike |
 
 ### Launch choice (`LaunchChoiceControllerTests`) — 8 tests
@@ -795,6 +802,30 @@ the banner's too.
 | Only the first press counts | Start over then the big balloon: one ascent, no resume |
 | The Settings balloon neither plays nor continues | Its press leaves the screen where it is |
 | After dispose a press does nothing | The subscriptions go with the controller |
+
+### Scoreboard (`ScoreboardTests`) — 28 cases
+
+What the scoreboard screen shows for each page the leaderboard answers with, through fakes of the view and the
+service and a real `Localizer` over two small tables. The service answers at once unless a test holds an answer
+back, to answer it late.
+
+| Test | Guards |
+|---|---|
+| Opening shows All time and its rows | One page of `RowCount` asked for, each row written out (rank, name, "Level 14 in 12:31": the time cut to the second), no line in the list's place |
+| While the page loads the loading line shows | No sign-in offered meanwhile |
+| A tab loads its own page and is marked | |
+| Reopened after closing, the tab last shown shows | |
+| An answer for a tab no longer shown is dropped | All time answering after Today leaves Today's rows |
+| Closing hides it, and a late answer shows nothing | |
+| The tabs do nothing while it is closed | |
+| The player below the list is pinned under it; on the list, marked there and not pinned again | |
+| Signed out, it offers sign-in, and signing in loads the tab again | |
+| Signed in at launch while it shows, the tab loads again; after a tab change, the tab shown loads; while closed, nothing loads | Reloading follows `SignedIn`, not the button's press |
+| A sign-in that fails leaves the offer | Nothing loads again |
+| A page that failed, a service that throws, no board here, no scores yet | Each its own line, with no sign-in |
+| A language change writes the rows and the line again | Without loading again |
+| The clock (7 cases) | `m:ss`, `h:mm:ss` past an hour, cut to the second, nothing below zero |
+| The sample page ranks its players best first, with the player below them | `NoLeaderboardService.SamplePage`: fewer players the shorter the span, no more than asked for, values falling down the page, the player ranked below the list |
 
 ### Launch settings menu (`LaunchSettingsControllerTests`) — 9 tests
 

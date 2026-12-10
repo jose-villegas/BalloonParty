@@ -221,11 +221,13 @@ namespace BalloonParty.Tests.Game
 
             public IObservable<Unit> SettingsPressed => Settings;
 
+            public IObservable<Unit> ScoreboardPressed => Observable.Never<Unit>();
+
             public void Offer(bool saved)
             {
             }
 
-            public void Write(string main, string startOver, string settings)
+            public void Write(string main, string startOver, string settings, string scoreboard)
             {
             }
         }

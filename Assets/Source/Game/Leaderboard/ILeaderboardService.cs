@@ -18,9 +18,9 @@ namespace BalloonParty.Game.Leaderboard
     }
 
     /// <summary>
-    ///     The seam a leaderboard service (Google Play Games) plugs into. The service keeps each player's best, so a
-    ///     score lower than one already there changes nothing. <see cref="NoLeaderboardService" /> stands in for it
-    ///     in the Editor and in runs that play themselves.
+    ///     The seam a leaderboard service (Google Play Games) plugs into: the game sends to it, and the launch screen's
+    ///     scoreboard reads it. The service keeps each player's best, so a score lower than one already there changes
+    ///     nothing. <see cref="NoLeaderboardService" /> stands in for it in the Editor and in runs that play themselves.
     /// </summary>
     internal interface ILeaderboardService
     {
@@ -35,5 +35,13 @@ namespace BalloonParty.Game.Leaderboard
         ///     sent (offline, not signed in), for the caller to send again later.
         /// </summary>
         UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct);
+
+        /// <summary>
+        ///     Reads the top <paramref name="count" /> rows of <paramref name="span" /> on the board, with the player's
+        ///     own row wherever they stand. A page that couldn't be read says why (<see cref="LeaderboardPage.Status" />)
+        ///     rather than throwing.
+        /// </summary>
+        UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+            CancellationToken ct);
     }
 }
