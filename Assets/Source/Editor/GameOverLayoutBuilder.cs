@@ -149,11 +149,15 @@ namespace BalloonParty.Editor
             Backdrop(root.transform);
 
             var panel = Card(root.transform, kit);
-            Plaque(panel, kit, "Game Over", LocalizationKeys.GameOverTitle);
+            Plaque(panel, kit, "Game Over", LocalizationKeys.GameOver.Title);
             var well = Well(panel, kit, "Result");
-            var level = Label(well, "Level", "Level {0}", kit.TitleFont, kit.Number, 25f, Color.white);
-            var score = Label(well, "Score", "{0:N0} points", kit.TitleFont, kit.Plain, WellTextSize, Blue);
-            var best = Label(well, "Best", "best: level {0}, {1:N0} points", kit.HandFont, null, WellTextSize, Graphite);
+            var level = Label(well, "Level", "Level {level}", kit.TitleFont, kit.Number, 25f, Color.white);
+            var score = Label(well, "Score", "{count:N0} points", kit.TitleFont, kit.Plain, WellTextSize, Blue);
+            var best = Label(well, "Best", "best: level {level}, {points:N0} points", kit.HandFont, null, WellTextSize,
+                Graphite);
+            WrittenByCode(level);
+            WrittenByCode(score);
+            WrittenByCode(best);
             // Room for the hearts pinned across Retry's top edge: one more of the column's gaps, so they stay
             // clear of the well even at the top of Retry's pulse.
             Size(Node("PinRoom", panel).gameObject, -1f, 0f);
@@ -255,7 +259,8 @@ namespace BalloonParty.Editor
             retry.transform.SetParent(panel, false);
             retry.targetGraphic = PrimaryButton(retry.transform, kit);
             label.transform.SetAsLastSibling();
-            StylePrimaryLabel(label, "Retry level {0}", kit);
+            StylePrimaryLabel(label, "Retry level {level}", kit);
+            WrittenByCode(label);
             label.enableAutoSizing = true;
             label.fontSizeMin = 8f;
             label.fontSizeMax = PrimaryLabelSize;
@@ -361,7 +366,7 @@ namespace BalloonParty.Editor
             PrizeRibbon(content, kit, Plum.Lip);
 
             AdPill(content, kit, Plum.Lip, label);
-            Sash(tile.transform, "Boost", LocalizationKeys.GameOverBoost, kit);
+            Sash(tile.transform, "Boost", LocalizationKeys.GameOver.Boost, kit);
         }
 
         // A cream ribbon, swallowtailed like the reveal's, tilted, over its own soft shadow, with a "?" on it in the
@@ -379,6 +384,7 @@ namespace BalloonParty.Editor
             ((RectTransform)shadow.transform).anchoredPosition = new Vector2(1f, -2f);
             var face = RibbonStrip(ribbon, "Face", RibbonCream);
             var mark = Label(face.transform, "Mark", "?", kit.TitleFont, kit.Plain, 14f, ink);
+            Verbatim(mark);
             Stretch((RectTransform)mark.transform, 0f);
         }
 
@@ -414,7 +420,7 @@ namespace BalloonParty.Editor
 
             label.transform.SetParent(pill, false);
             StyleLabel(label, "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
-            Localize(label, LocalizationKeys.GameOverAd);
+            Localize(label, LocalizationKeys.GameOver.Ad);
             var labelRect = (RectTransform)label.transform;
             Stretch(labelRect, 0f);
             labelRect.offsetMin = new Vector2(14f, 0f);
@@ -462,7 +468,7 @@ namespace BalloonParty.Editor
             restart.targetGraphic = Layers(restart.transform, kit, Danger, ButtonCorner, 2.5f);
             label.transform.SetAsLastSibling();
             StyleLabel(label, "Start over", kit.TitleFont, kit.ButtonRed, 10f, Color.white);
-            Localize(label, LocalizationKeys.GameOverStartOver);
+            Localize(label, LocalizationKeys.GameOver.StartOver);
         }
 
         // Clears what an earlier layout added under a kept button, keeping its one label.

@@ -55,8 +55,8 @@ namespace BalloonParty.Editor
         private const float ActionLip = 2.5f;
         private const float ActionTextSize = 10f;
 
-        // Each language's own name for itself, in Language's order.
-        private static readonly string[] Endonyms = { "English", "Español", "中文" };
+        // The language stepper's arrows: square, as tall as a choice.
+        private const float StepperArrowWidth = ChoiceHeight;
 
         internal static SettingsMenuView Build(Transform canvas, Kit kit, bool withRunActions)
         {
@@ -66,14 +66,14 @@ namespace BalloonParty.Editor
             Backdrop(root, view);
 
             var panel = Card(root, kit);
-            Plaque(panel, kit, "Settings", LocalizationKeys.SettingsTitle);
+            Plaque(panel, kit, "Settings", LocalizationKeys.Settings.Title);
             var well = Well(panel, kit, "Volumes");
             well.GetComponent<VerticalLayoutGroup>().spacing = SettingGap;
-            var effects = Setting(well, kit, "Effects", "Sound effects", LocalizationKeys.SettingsEffects,
+            var effects = Setting(well, kit, "Effects", "Sound effects", LocalizationKeys.Settings.Effects,
                 view.EffectsChanged);
-            var music = Setting(well, kit, "Music", "Music", LocalizationKeys.SettingsMusic, view.MusicChanged);
+            var music = Setting(well, kit, "Music", "Music", LocalizationKeys.Settings.Music, view.MusicChanged);
             var graphics = ChoiceWell(panel, kit, "Graphics", "Quality", QualityChoices(), view.ChooseQuality);
-            var language = ChoiceWell(panel, kit, "Language", "Language", LanguageChoices(), view.ChooseLanguage);
+            var languageLabels = LanguageWell(panel, kit, view);
             if (withRunActions)
             {
                 RunActions(panel, kit, view);
@@ -87,8 +87,12 @@ namespace BalloonParty.Editor
             fields.FindProperty("_music").objectReferenceValue = music;
             fields.FindProperty("_qualityCaption").objectReferenceValue = graphics.Caption;
             SetChosen(fields.FindProperty("_qualityChosen"), graphics.Chosen);
-            fields.FindProperty("_languageCaption").objectReferenceValue = language.Caption;
-            SetChosen(fields.FindProperty("_languageChosen"), language.Chosen);
+            var labelsField = fields.FindProperty("_languageLabels");
+            labelsField.arraySize = languageLabels.Length;
+            for (var i = 0; i < languageLabels.Length; i++)
+            {
+                labelsField.GetArrayElementAtIndex(i).objectReferenceValue = languageLabels[i];
+            }
             fields.ApplyModifiedPropertiesWithoutUndo();
 
             root.gameObject.SetActive(false);
@@ -170,33 +174,18 @@ namespace BalloonParty.Editor
         {
             var qualities = (GraphicsQuality[])Enum.GetValues(typeof(GraphicsQuality));
             var choices = new Choice[qualities.Length + 1];
-            choices[0] = new Choice("Auto", "Auto", LocalizationKeys.SettingsAuto);
+            choices[0] = new Choice("Auto", "Auto", LocalizationKeys.Settings.Auto);
             foreach (var quality in qualities)
             {
                 choices[(int)quality + 1] = new Choice(quality.ToString(), quality.ToString(),
-                    LocalizationKeys.Quality(quality));
-            }
-
-            return choices;
-        }
-
-        // Auto, then each language under its own name for itself, which every table writes the same.
-        private static Choice[] LanguageChoices()
-        {
-            var languages = (Language[])Enum.GetValues(typeof(Language));
-            var choices = new Choice[languages.Length + 1];
-            choices[0] = new Choice("Auto", "Auto", LocalizationKeys.SettingsAuto);
-            foreach (var language in languages)
-            {
-                choices[(int)language + 1] = new Choice(language.ToString(), Endonyms[(int)language],
-                    LocalizationKeys.LanguageName(language));
+                    LocalizationKeys.Settings.Quality(quality));
             }
 
             return choices;
         }
 
         // A well with its name over a button for each choice. The view writes what Auto gives the device into the
-        // name, which may not fit the well at full size.
+        // name from the tables, which may not fit the well at full size.
         private static ChoiceWellParts ChoiceWell(Transform panel, Kit kit, string name, string rowName,
             IReadOnlyList<Choice> choices, UnityAction<int> choose)
         {
@@ -207,6 +196,7 @@ namespace BalloonParty.Editor
             caption.enableAutoSizing = true;
             caption.fontSizeMin = ChoiceTextMinSize;
             caption.fontSizeMax = WellTextSize;
+            WrittenByCode(caption);
             return new ChoiceWellParts(caption, ChoiceRows(well, kit, rowName, choices, choose));
         }
 
@@ -216,13 +206,7 @@ namespace BalloonParty.Editor
         private static GameObject[] ChoiceRows(Transform well, Kit kit, string rowName, IReadOnlyList<Choice> choices,
             UnityAction<int> choose)
         {
-            var rows = Node(rowName + "Buttons", well);
-            rows.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
-            var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
-            column.spacing = ChoiceGap;
-            Column(column, TextAnchor.MiddleCenter);
-            column.childForceExpandWidth = true;
-
+            var rows = ChoiceColumn(well, rowName);
             var autoRow = ChoiceRow(rows, "AutoRow");
             var choiceRow = ChoiceRow(rows, rowName + "Row");
             var chosen = new GameObject[choices.Count];
@@ -232,6 +216,17 @@ namespace BalloonParty.Editor
             }
 
             return chosen;
+        }
+
+        private static Transform ChoiceColumn(Transform well, string rowName)
+        {
+            var rows = Node(rowName + "Buttons", well);
+            rows.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            var column = rows.gameObject.AddComponent<VerticalLayoutGroup>();
+            column.spacing = ChoiceGap;
+            Column(column, TextAnchor.MiddleCenter);
+            column.childForceExpandWidth = true;
+            return rows;
         }
 
         private static Transform ChoiceRow(Transform rows, string name)
@@ -251,14 +246,59 @@ namespace BalloonParty.Editor
         private static GameObject ChoiceButton(Transform row, Kit kit, Choice choice, int index,
             UnityAction<int> choose)
         {
-            var node = Node(choice.Name, row);
+            var parts = Tab(row, kit, choice.Name, choice.Text);
+            UnityEventTools.AddIntPersistentListener(parts.Button.onClick, choose, index);
+            Localize(parts.Label, choice.Key);
+            Localize(parts.ChosenLabel, choice.Key);
+            parts.Chosen.SetActive(index == 0);
+            return parts.Chosen;
+        }
+
+        // The language's name, as the chosen tab, between a back and a forward arrow under the well's name: as many
+        // languages as the tables hold fit one row. Pressing the name steps forward too. Returns the name's labels,
+        // which the view writes.
+        private static TMP_Text[] LanguageWell(Transform panel, Kit kit, SettingsMenuView view)
+        {
+            var well = Well(panel, kit, "Language");
+            well.GetComponent<VerticalLayoutGroup>().spacing = SettingGap + ChoiceGap;
+            var caption = Label(well, "LanguageLabel", "Language", kit.TitleFont, kit.Plain, WellTextSize, Blue);
+            Localize(caption, LocalizationKeys.Settings.Language);
+
+            var row = ChoiceRow(ChoiceColumn(well, "Language"), "LanguageStepper");
+            row.GetComponent<HorizontalLayoutGroup>().childForceExpandWidth = false;
+            StepperArrow(row, kit, "Previous", "<", -1, view);
+            var current = Tab(row, kit, "Current", "Auto (English)");
+            UnityEventTools.AddIntPersistentListener(current.Button.onClick, view.StepLanguage, 1);
+            WrittenByCode(current.Label);
+            WrittenByCode(current.ChosenLabel);
+            current.Chosen.SetActive(true);
+            StepperArrow(row, kit, "Next", ">", 1, view);
+            return new[] { current.Label, current.ChosenLabel };
+        }
+
+        private static void StepperArrow(Transform row, Kit kit, string name, string arrow, int step,
+            SettingsMenuView view)
+        {
+            var parts = Tab(row, kit, name, arrow);
+            var element = parts.Button.GetComponent<LayoutElement>();
+            element.flexibleWidth = 0f;
+            element.preferredWidth = StepperArrowWidth;
+            UnityEventTools.AddIntPersistentListener(parts.Button.onClick, view.StepLanguage, step);
+            Verbatim(parts.Label);
+            Verbatim(parts.ChosenLabel);
+        }
+
+        // A pale tab with its text in the well's blue, and its chosen look over it, hidden: the green of the buttons
+        // with the text in white.
+        private static TabParts Tab(Transform row, Kit kit, string name, string text)
+        {
+            var node = Node(name, row);
             node.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
             var tab = node.gameObject.AddComponent<Image>();
             Rounded(tab, kit.Flat, new Color(Blue.r, Blue.g, Blue.b, ChoiceTabAlpha), CornerFor(ChoiceCorner));
             var button = node.gameObject.AddComponent<Button>();
             button.targetGraphic = tab;
-            UnityEventTools.AddIntPersistentListener(button.onClick, choose, index);
-            ChoiceText(node, kit, choice, kit.Plain, Blue);
+            var label = ChoiceText(node, kit, text, kit.Plain, Blue);
 
             var chosen = Node("Chosen", node);
             Stretch((RectTransform)chosen, 0f);
@@ -268,9 +308,9 @@ namespace BalloonParty.Editor
                 image.raycastTarget = false;
             }
 
-            ChoiceText(chosen, kit, choice, kit.ButtonGreen, Color.white);
-            chosen.gameObject.SetActive(index == 0);
-            return chosen.gameObject;
+            var chosenLabel = ChoiceText(chosen, kit, text, kit.ButtonGreen, Color.white);
+            chosen.gameObject.SetActive(false);
+            return new TabParts(button, label, chosen.gameObject, chosenLabel);
         }
 
         private static void SetChosen(SerializedProperty field, IReadOnlyList<GameObject> chosen)
@@ -282,11 +322,11 @@ namespace BalloonParty.Editor
             }
         }
 
-        private static void ChoiceText(Transform parent, Kit kit, Choice choice, Material material, Color color)
+        private static TMP_Text ChoiceText(Transform parent, Kit kit, string text, Material material, Color color)
         {
-            var label = Label(parent, "Text", choice.Text, kit.TitleFont, material, ChoiceTextSize, color);
+            var label = Label(parent, "Text", text, kit.TitleFont, material, ChoiceTextSize, color);
             ChoiceLabel(label);
-            Localize(label, choice.Key);
+            return label;
         }
 
         // Over the whole button, shrinking a long name ("Medium") to fit a narrow one rather than spilling out.
@@ -320,9 +360,9 @@ namespace BalloonParty.Editor
             layout.childControlHeight = true;
             layout.childForceExpandWidth = true;
             layout.childForceExpandHeight = true;
-            Action(row, kit, "RestartLevel", "Restart", LocalizationKeys.SettingsRestart, Vermilion, kit.Title,
+            Action(row, kit, "RestartLevel", "Restart", LocalizationKeys.Settings.Restart, Vermilion, kit.Title,
                 view.RestartLevel);
-            Action(row, kit, "Quit", "Quit", LocalizationKeys.SettingsQuit, Danger, kit.ButtonRed, view.Quit);
+            Action(row, kit, "Quit", "Quit", LocalizationKeys.Settings.Quit, Danger, kit.ButtonRed, view.Quit);
         }
 
         private static void Action(Transform row, Kit kit, string name, string text, string key, Palette palette,
@@ -354,7 +394,7 @@ namespace BalloonParty.Editor
             button.targetGraphic = PrimaryButton(node, kit);
             var label = Node("Text", node).gameObject.AddComponent<TextMeshProUGUI>();
             StylePrimaryLabel(label, "Done", kit);
-            Localize(label, LocalizationKeys.SettingsDone);
+            Localize(label, LocalizationKeys.Settings.Done);
             Stretch((RectTransform)label.transform, 0f);
             UnityEventTools.AddPersistentListener(button.onClick, view.Close);
         }
@@ -371,6 +411,23 @@ namespace BalloonParty.Editor
                 Name = name;
                 Text = text;
                 Key = key;
+            }
+        }
+
+        // A tab's pieces: its button and label, and its chosen look with that look's label.
+        private readonly struct TabParts
+        {
+            internal readonly Button Button;
+            internal readonly TMP_Text Label;
+            internal readonly GameObject Chosen;
+            internal readonly TMP_Text ChosenLabel;
+
+            internal TabParts(Button button, TMP_Text label, GameObject chosen, TMP_Text chosenLabel)
+            {
+                Button = button;
+                Label = label;
+                Chosen = chosen;
+                ChosenLabel = chosenLabel;
             }
         }
 

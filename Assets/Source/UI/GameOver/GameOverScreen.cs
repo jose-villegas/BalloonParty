@@ -174,10 +174,10 @@ namespace BalloonParty.UI.GameOver
             CancelOffer();
             _offerCts = CancellationTokenSource.CreateLinkedTokenSource(destroyCancellationToken);
             _deathLevel = msg.FinalLevel;
-            Write(_finalLevelLabel, _localizer.Format(LocalizationKeys.GameOverLevel, msg.FinalLevel));
-            Write(_finalScoreLabel, _localizer.Plural(LocalizationKeys.GameOverPoints, msg.FinalScore));
-            Write(_bestLabel, _localizer.Format(LocalizationKeys.GameOverBest, _runMeta.BestLevel.Value,
-                _runMeta.BestScore.Value));
+            Write(_finalLevelLabel, _localizer.Format(LocalizationKeys.GameOver.Level, LocalizationArgs.Level, msg.FinalLevel));
+            Write(_finalScoreLabel, _localizer.Plural(LocalizationKeys.GameOver.Points, msg.FinalScore));
+            Write(_bestLabel, _localizer.Format(LocalizationKeys.GameOver.Best,
+                LocalizationArgs.Level, _runMeta.BestLevel.Value, LocalizationArgs.Points, _runMeta.BestScore.Value));
             ShowRetryOffer(_failureOffers.Current);
             RevealAfterGateAsync(_offerCts.Token).Forget();
         }
@@ -313,7 +313,7 @@ namespace BalloonParty.UI.GameOver
 
             ShowAdBadge(offer.RetryNeedsAd);
             ShowPins(offer.FreeRetries, offer.FreeRetriesLeft);
-            Write(_retryLabel, _localizer.Format(LocalizationKeys.GameOverRetry, _deathLevel));
+            Write(_retryLabel, _localizer.Format(LocalizationKeys.GameOver.Retry, LocalizationArgs.Level, _deathLevel));
         }
 
         private static void Write(TMP_Text label, string text)

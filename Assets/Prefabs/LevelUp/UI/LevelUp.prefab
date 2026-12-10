@@ -452,7 +452,7 @@ PrefabInstance:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: _key
-      value: levelup.stat.deflects
+      value: levelup.stats.deflects
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
@@ -706,7 +706,7 @@ PrefabInstance:
     - target: {fileID: 2248386304137206691, guid: f92950122781fff4a819190d208004de,
         type: 3}
       propertyPath: _key
-      value: levelup.stat.shields
+      value: levelup.stats.shields
       objectReference: {fileID: 0}
     - target: {fileID: 827111567147281841, guid: f92950122781fff4a819190d208004de,
         type: 3}
@@ -1002,7 +1002,7 @@ PrefabInstance:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: _key
-      value: levelup.stat.shots
+      value: levelup.stats.shots
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
@@ -1256,7 +1256,7 @@ PrefabInstance:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: _key
-      value: levelup.stat.time
+      value: levelup.stats.time
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
@@ -1520,7 +1520,7 @@ PrefabInstance:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
       propertyPath: _key
-      value: levelup.stat.bounces
+      value: levelup.stats.bounces
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}

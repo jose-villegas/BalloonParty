@@ -40,8 +40,12 @@ namespace BalloonParty.Shared
     public interface IUpgradeCardSettings
     {
         UpgradeKind Kind { get; }
+
+        /// <summary>
+        ///     The card's id in a saved run, never shown: the player reads its name and description from the string
+        ///     tables by <see cref="Kind" /> (<c>UpgradeCardText</c>).
+        /// </summary>
         string Title { get; }
-        string Description { get; }
 
         /// <summary>The per-stack value; what it means depends on <see cref="Kind" />.</summary>
         float Amount { get; }

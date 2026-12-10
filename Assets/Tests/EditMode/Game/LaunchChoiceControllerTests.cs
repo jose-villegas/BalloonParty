@@ -77,7 +77,7 @@ namespace BalloonParty.Tests.Game
         {
             Start(saved: true);
 
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("es");
 
             Assert.That(_view.Written, Is.EqualTo(("continuar", "nueva partida", "ajustes")));
         }

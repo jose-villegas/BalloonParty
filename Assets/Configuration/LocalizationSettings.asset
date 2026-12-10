@@ -12,10 +12,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a87859a45a54104b820449ea07f54b8, type: 3}
   m_Name: LocalizationSettings
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Configuration.Localization.LocalizationSettings
-  _english: {fileID: 4900000, guid: c2508956a2724385ba6df8d9dcc8efb9, type: 3}
-  _spanish: {fileID: 4900000, guid: 5022e3f55e284366b8644ab388f81679, type: 3}
-  _chineseSimplified: {fileID: 4900000, guid: 36ea8df485dc4c01bf90bae03b99bfa2, type: 3}
-  _cjkFont: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
-  _cjkSamplingPointSize: 72
-  _cjkAtlasPadding: 7
-  _cjkAtlasSize: 1024
+  _tables:
+  - {fileID: 4900000, guid: c2508956a2724385ba6df8d9dcc8efb9, type: 3}
+  - {fileID: 4900000, guid: 5022e3f55e284366b8644ab388f81679, type: 3}
+  - {fileID: 4900000, guid: accc487dd9f94485958cb43f32a5546e, type: 3}
+  - {fileID: 4900000, guid: 825a929c3bfc4055a8fd59ee6993ffb9, type: 3}
+  - {fileID: 4900000, guid: 3465a4d7d92f4aeba8880833a930479f, type: 3}
+  - {fileID: 4900000, guid: 190e2bfbd63944cc84251ed4430aaa01, type: 3}
+  - {fileID: 4900000, guid: 0b7967edb6de4f6f8e9fa55b54b18a62, type: 3}
+  - {fileID: 4900000, guid: 89ad466b3b854d6bb674e276b1cea073, type: 3}
+  - {fileID: 4900000, guid: 9354458463094a5eae72f7516f9a2573, type: 3}
+  - {fileID: 4900000, guid: efb3597962364b2bb36d4f0e4a6dcc10, type: 3}
+  - {fileID: 4900000, guid: cffdf8014bf048a7a47150e4d7d0a023, type: 3}
+  - {fileID: 4900000, guid: c2b7705dd9d0495282893dc4a2d07235, type: 3}
+  - {fileID: 4900000, guid: b61dd93b7ce54c91bfec956a6d537615, type: 3}
+  - {fileID: 4900000, guid: cd811428125242ecbeadabb2eaf331c1, type: 3}
+  - {fileID: 4900000, guid: f2d41e18d10a492182654e8f5ce9fef8, type: 3}
+  - {fileID: 4900000, guid: 4a7a2b3af18c46e08b70bdc9559fafb8, type: 3}
+  - {fileID: 4900000, guid: 36ea8df485dc4c01bf90bae03b99bfa2, type: 3}
+  - {fileID: 4900000, guid: 4879c56589fd4bfabab43654a7c721b4, type: 3}
+  _fonts:
+  - _id: lxgw-bright
+    _font: {fileID: 12800000, guid: 8d6dbca70805466b8f0064a3975987fc, type: 3}
+  - _id: zcool-kuaile
+    _font: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
+  _samplingPointSize: 72
+  _atlasPadding: 7
+  _atlasSize: 1024

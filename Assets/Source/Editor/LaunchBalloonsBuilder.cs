@@ -371,6 +371,7 @@ namespace BalloonParty.Editor
             text.alignment = TextAlignmentOptions.Center;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;
+            UiTheme.WrittenByCode(text);
             return text;
         }
 

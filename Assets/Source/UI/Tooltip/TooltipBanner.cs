@@ -66,7 +66,8 @@ namespace BalloonParty.UI.Tooltip
                 return;
             }
 
-            _pendingBonus = _localizer.Format(LocalizationKeys.TooltipBonusCard, UpgradeCardText.Title(message.Card, _localizer));
+            _pendingBonus = _localizer.Format(LocalizationKeys.Tooltip.BonusCard, LocalizationArgs.Card,
+                UpgradeCardText.Title(message.Card, _localizer));
             if (Navigation.Current.Value == NavigationState.Game)
             {
                 ShowPendingBonus();

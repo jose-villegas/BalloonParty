@@ -1,0 +1,97 @@
+# Finnish: a count above one takes the partitive (2 pistettä).
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = fi
+@name = Suomi
+@matches = fi
+@plural = one
+
+# Launch screen ribbons
+launch.play = pelaa
+launch.continue = jatka
+launch.start_over = aloita alusta
+launch.settings = asetukset
+
+# Settings menu
+settings.title = Asetukset
+settings.effects = Ääniefektit
+settings.music = Musiikki
+settings.graphics_auto = Grafiikka (auto: {quality})
+settings.language = Kieli
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Valmis
+settings.restart = Uudelleen
+settings.quit = Lopeta
+settings.quality.low = Matala
+settings.quality.medium = Keskitaso
+settings.quality.high = Korkea
+
+# Game over
+gameover.title = Peli päättyi
+gameover.level = Taso {level}
+gameover.points.one = {count:N0} piste
+gameover.points.other = {count:N0} pistettä
+gameover.best = ennätys: taso {level}, {points:N0} pistettä
+gameover.retry = Taso {level} uudelleen
+gameover.start_over = Aloita alusta
+gameover.restart = Uudelleen
+gameover.boost = Tehostus
+gameover.ad = AD
+
+# Popups
+popup.continue = Jatka
+
+# Level up
+levelup.title = Taso läpäisty!
+levelup.stats.deflects = Torjunnat:
+levelup.stats.shields = Kilvet:
+levelup.stats.shots = Heitot:
+levelup.stats.time = Aika:
+levelup.stats.bounces = Pomput:
+
+# Tooltip
+tooltip.level = Taso {level}
+tooltip.level_card = Taso {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maksimissa
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Lisäkynä
+cards.ball_cap.description = +1 kynä ilmassa
+cards.faster_reload.name = Nopeat kädet
+cards.faster_reload.description = Lataus 15 % nopeammin
+cards.shield.name = Paksu nahka
+cards.shield.description = +1 kilpi jokaiseen kynään
+cards.item_odds.name = Onnenlöytö
+cards.item_odds.description = Enemmän esineitä laudalla
+cards.raise_limits.name = Rimaa korkeammalle
+cards.raise_limits.description = +1 jokaiseen bonusrajaan
+cards.snipe_chance.name = Tarkka-ampuja
+cards.snipe_chance.description = Tarkkuusheittoja useammin
+cards.reward_odds.name = Juhlalahjat
+cards.reward_odds.description = Enemmän lahjailmapalloja
+
+# Heads-ups
+headsup.ready = valmis
+headsup.bounce_pickup.one = +{count} <i>pomppu</i>
+headsup.bounce_pickup.other = +{count} <i>pomppua</i>
+headsup.bounce_wall = -1 <i>pomppu</i>
+headsup.bounce_wall_last = -1 <i>pomppu</i>
+headsup.ricochet = x{count} <i>kimmoke</i>
+headsup.ricochet.detail.one = +{count} <i>pomppu</i>
+headsup.ricochet.detail.other = +{count} <i>pomppua</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>napautus!</i>
+headsup.pierce = <i>läpi!</i>
+headsup.shattered = x{count} <i>säpäleiksi!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>valmis!</i>
+headsup.rainbow = <i>vapaa väri!</i>
+headsup.snipe_ready = <i>täysosuma!</i>
+
+# Balloon colours, by palette id
+palette.green = Vihreä
+palette.red = Punainen
+palette.blue = Sininen
+palette.purple = Violetti

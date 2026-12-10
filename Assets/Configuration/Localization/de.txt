@@ -1,0 +1,95 @@
+# German.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = de
+@name = Deutsch
+@matches = de
+@plural = one
+
+# Launch screen ribbons
+launch.play = spielen
+launch.continue = weiter
+launch.start_over = neu starten
+launch.settings = Einstellungen
+
+# Settings menu
+settings.title = Einstellungen
+settings.effects = Soundeffekte
+settings.music = Musik
+settings.graphics_auto = Grafik (Auto: {quality})
+settings.language = Sprache
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Fertig
+settings.restart = Neustart
+settings.quit = Beenden
+settings.quality.low = Niedrig
+settings.quality.medium = Mittel
+settings.quality.high = Hoch
+
+# Game over
+gameover.title = Spiel vorbei
+gameover.level = Level {level}
+gameover.points.one = {count:N0} Punkt
+gameover.points.other = {count:N0} Punkte
+gameover.best = Rekord: Level {level}, {points:N0} Punkte
+gameover.retry = Level {level} wiederholen
+gameover.start_over = Neu beginnen
+gameover.restart = Neustart
+gameover.boost = Boost
+gameover.ad = AD
+
+# Popups
+popup.continue = Weiter
+
+# Level up
+levelup.title = Level geschafft!
+levelup.stats.deflects = Ablenkungen:
+levelup.stats.shields = Schilde:
+levelup.stats.shots = Würfe:
+levelup.stats.time = Zeit:
+levelup.stats.bounces = Abpraller:
+
+# Tooltip
+tooltip.level = Level {level}
+tooltip.level_card = Level {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maximum
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Extra-Stift
+cards.ball_cap.description = +1 Stift in der Luft
+cards.faster_reload.name = Flinke Hände
+cards.faster_reload.description = 15 % schneller nachladen
+cards.shield.name = Dickes Fell
+cards.shield.description = +1 Schild für jeden Stift
+cards.item_odds.name = Glücksfund
+cards.item_odds.description = Mehr Gegenstände auf dem Feld
+cards.raise_limits.name = Höher hinaus
+cards.raise_limits.description = +1 auf jedes Bonuslimit
+cards.snipe_chance.name = Scharfschütze
+cards.snipe_chance.description = Höhere Snipe-Chance
+cards.reward_odds.name = Partygeschenke
+cards.reward_odds.description = Mehr Geschenkballons
+
+# Heads-ups
+headsup.ready = bereit
+headsup.bounce_pickup = +{count} <i>Abpraller</i>
+headsup.bounce_wall = -1 <i>Abpraller</i>
+headsup.bounce_wall_last = -1 <i>Abpraller</i>
+headsup.ricochet = x{count} <i>Querschläger</i>
+headsup.ricochet.detail = +{count} <i>Abpraller</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>Tipp!</i>
+headsup.pierce = <i>durch!</i>
+headsup.shattered = x{count} <i>zerplatzt!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>fertig!</i>
+headsup.rainbow = <i>jede Farbe!</i>
+headsup.snipe_ready = <i>Snipe!</i>
+
+# Balloon colours, by palette id
+palette.green = Grün
+palette.red = Rot
+palette.blue = Blau
+palette.purple = Lila

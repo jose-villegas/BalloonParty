@@ -1,0 +1,98 @@
+# Italian.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = it
+@name = Italiano
+@matches = it
+@plural = one
+
+# Launch screen ribbons
+launch.play = gioca
+launch.continue = continua
+launch.start_over = ricomincia
+launch.settings = impostazioni
+
+# Settings menu
+settings.title = Impostazioni
+settings.effects = Effetti sonori
+settings.music = Musica
+settings.graphics_auto = Grafica (auto: {quality})
+settings.language = Lingua
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Fatto
+settings.restart = Ricomincia
+settings.quit = Esci
+settings.quality.low = Bassa
+settings.quality.medium = Media
+settings.quality.high = Alta
+
+# Game over
+gameover.title = Partita finita
+gameover.level = Livello {level}
+gameover.points.one = {count:N0} punto
+gameover.points.other = {count:N0} punti
+gameover.best = record: livello {level}, {points:N0} punti
+gameover.retry = Riprova il livello {level}
+gameover.start_over = Ricomincia da capo
+gameover.restart = Ricomincia
+gameover.boost = Boost
+gameover.ad = AD
+
+# Popups
+popup.continue = Continua
+
+# Level up
+levelup.title = Livello superato!
+levelup.stats.deflects = Deviazioni:
+levelup.stats.shields = Scudi:
+levelup.stats.shots = Lanci:
+levelup.stats.time = Tempo:
+levelup.stats.bounces = Rimbalzi:
+
+# Tooltip
+tooltip.level = Livello {level}
+tooltip.level_card = Livello {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Al massimo
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Penna extra
+cards.ball_cap.description = +1 penna in volo
+cards.faster_reload.name = Mani veloci
+cards.faster_reload.description = Ricarica più rapida del 15%
+cards.shield.name = Pelle dura
+cards.shield.description = +1 scudo su ogni penna
+cards.item_odds.name = Colpo di fortuna
+cards.item_odds.description = Più oggetti sul tabellone
+cards.raise_limits.name = Alzare l'asticella
+cards.raise_limits.description = +1 a ogni limite bonus
+cards.snipe_chance.name = Tiratore scelto
+cards.snipe_chance.description = Più probabilità di tiro di precisione
+cards.reward_odds.name = Regalini della festa
+cards.reward_odds.description = Più palloncini regalo
+
+# Heads-ups
+headsup.ready = pronto
+headsup.bounce_pickup.one = +{count} <i>rimbalzo</i>
+headsup.bounce_pickup.other = +{count} <i>rimbalzi</i>
+headsup.bounce_wall = -1 <i>rimbalzo</i>
+headsup.bounce_wall_last = -1 <i>rimbalzo</i>
+headsup.ricochet = x{count} <i>carambola</i>
+headsup.ricochet.detail.one = +{count} <i>rimbalzo</i>
+headsup.ricochet.detail.other = +{count} <i>rimbalzi</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>tocco!</i>
+headsup.pierce = <i>trafigge!</i>
+headsup.shattered.one = x{count} <i>scoppiato!</i>
+headsup.shattered.other = x{count} <i>scoppiati!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>completato!</i>
+headsup.rainbow = <i>qualsiasi colore!</i>
+headsup.snipe_ready = <i>colpo preciso!</i>
+
+# Balloon colours, by palette id
+palette.green = Verde
+palette.red = Rosso
+palette.blue = Blu
+palette.purple = Viola

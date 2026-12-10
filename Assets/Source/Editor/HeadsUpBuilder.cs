@@ -288,6 +288,7 @@ namespace BalloonParty.Editor
             text.text = string.Empty;
             text.enableAutoSizing = false;
             text.fontSize = FontSize;
+            UiTheme.WrittenByCode(text, false);
             text.alignment = TextAlignmentOptions.Center;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;

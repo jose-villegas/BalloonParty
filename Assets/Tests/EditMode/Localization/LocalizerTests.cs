@@ -12,29 +12,54 @@ namespace BalloonParty.Tests.Localization
     public class LocalizerTests
     {
         private const string English = "launch.play = play\n" +
-                                       "gameover.level = Level {0}\n" +
-                                       "gameover.points.one = {0} point\n" +
-                                       "gameover.points.other = {0} points\n" +
-                                       "gameover.best = best: level {0}, {1} points\n" +
+                                       "launch.settings = settings\n" +
+                                       "gameover.level = Level {level}\n" +
+                                       "gameover.points.one = {count:N0} point\n" +
+                                       "gameover.points.other = {count:N0} points\n" +
+                                       "gameover.best = best: level {level}, {points:N0} points\n" +
                                        "only.english = English only";
 
         private const string Spanish = "launch.play = jugar\n" +
-                                       "gameover.level = Nivel {0}\n" +
-                                       "gameover.points.one = {0} punto\n" +
-                                       "gameover.points.other = {0} puntos\n" +
-                                       "gameover.best = mejor: nivel {0}, {1} puntos\n" +
-                                       "headsup.Shattered.other = ×{0} rotos";
+                                       "launch.settings = ajustes\n" +
+                                       "gameover.level = Nivel {level}\n" +
+                                       "gameover.points.one = {count:N0} punto\n" +
+                                       "gameover.points.other = {count:N0} puntos\n" +
+                                       "gameover.best = récord: {points:N0} puntos, nivel {level}\n" +
+                                       "headsup.shattered.other = x{count} rotos";
 
         private const string Chinese = "launch.play = 开始\n" +
-                                       "gameover.level = 第{0}关\n" +
-                                       "gameover.points = {0}分";
+                                       "gameover.level = 第{level}关\n" +
+                                       "gameover.points = {count:N0}分";
+
+        private const string LatinAmerican = "launch.settings = configuración";
+
+        private const string Russian = "gameover.points.one = {count} очко\n" +
+                                       "gameover.points.few = {count} очка\n" +
+                                       "gameover.points.many = {count} очков\n" +
+                                       "gameover.points.other = {count} очка";
+
+        private const string Polish = "gameover.points.one = {count} punkt\n" +
+                                      "gameover.points.few = {count} punkty\n" +
+                                      "gameover.points.many = {count} punktów\n" +
+                                      "gameover.points.other = {count} punktu";
+
+        private const string Portuguese = "gameover.points.one = {count} ponto\n" +
+                                          "gameover.points.other = {count} pontos";
 
         private Localizer _localizer;
 
         [SetUp]
         public void SetUp()
         {
-            _localizer = TestLocalizer.Create(English, Spanish, Chinese);
+            _localizer = TestLocalizer.FromTables(
+                TestLocalizer.Table("en", "English", "one", English),
+                TestLocalizer.Table("es", "Español", "one", Spanish),
+                TestLocalizer.Table("es-419", "Español (Latinoamérica)", "one", LatinAmerican, "@inherits = es\n"),
+                TestLocalizer.Table("zh-Hans", "简体中文", "none", Chinese),
+                TestLocalizer.Table("ru", "Русский", "east-slavic", Russian),
+                TestLocalizer.Table("pl", "Polski", "polish", Polish),
+                TestLocalizer.Table("pt-BR", "Português (Brasil)", "zero-one", Portuguese),
+                TestLocalizer.Table("pt-PT", "Português (Portugal)", "one", Portuguese));
         }
 
         [TearDown]
@@ -44,41 +69,52 @@ namespace BalloonParty.Tests.Localization
         }
 
         [Test]
+        public void TheFirstTable_IsTheSourceAndTheStartingLanguage()
+        {
+            Assert.AreEqual("en", _localizer.Language.Value.Code);
+            Assert.AreEqual(8, _localizer.Languages.Count);
+        }
+
+        [Test]
         public void Get_ReadsTheCurrentLanguagesTable()
         {
             Assert.AreEqual("play", _localizer.Get("launch.play"));
 
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("es");
             Assert.AreEqual("jugar", _localizer.Get("launch.play"));
 
-            _localizer.Use(Language.ChineseSimplified);
+            _localizer.UseCode("zh-Hans");
             Assert.AreEqual("开始", _localizer.Get("launch.play"));
         }
 
         [Test]
-        public void Get_AKeyOnlyEnglishHas_FallsBackToEnglish()
+        public void Get_AnInheritingTable_ReadsItsOwnKeysThenItsParents_WithNoWarning()
         {
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("es-419");
 
-            Assert.AreEqual("English only", _localizer.Get("only.english"));
+            Assert.AreEqual("configuración", _localizer.Get("launch.settings"));
+            Assert.AreEqual("jugar", _localizer.Get("launch.play"));
+            LogAssert.NoUnexpectedReceived();
         }
 
         [Test]
-        public void Get_AKeyNoTableHas_WritesTheKeyAndLogsAnError()
+        public void Get_AKeyOnlyTheSourceHas_FallsBackToItAndWarnsOnce()
+        {
+            _localizer.UseCode("es");
+            LogAssert.Expect(LogType.Warning, new Regex("'only.english' has no es text"));
+
+            Assert.AreEqual("English only", _localizer.Get("only.english"));
+            Assert.AreEqual("English only", _localizer.Get("only.english"));
+            LogAssert.NoUnexpectedReceived();
+        }
+
+        [Test]
+        public void Get_AKeyNoTableHas_WritesTheKeyAndLogsAnErrorOnce()
         {
             LogAssert.Expect(LogType.Error, new Regex("'no.such.key' is in no string table"));
 
             Assert.AreEqual("no.such.key", _localizer.Get("no.such.key"));
-        }
-
-        [Test]
-        public void Get_AMissingKey_IsReportedOnce()
-        {
-            LogAssert.Expect(LogType.Error, new Regex("'no.such.key'"));
-
-            _localizer.Get("no.such.key");
-            _localizer.Get("no.such.key");
-
+            Assert.AreEqual("no.such.key", _localizer.Get("no.such.key"));
             LogAssert.NoUnexpectedReceived();
         }
 
@@ -90,12 +126,20 @@ namespace BalloonParty.Tests.Localization
         }
 
         [Test]
-        public void Format_FillsTheTemplatesPlaceholders()
+        public void Format_FillsPlaceholdersByName_WhereverTheTranslationPutsThem()
         {
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("es");
 
-            Assert.AreEqual("Nivel 4", _localizer.Format("gameover.level", 4));
-            Assert.AreEqual("mejor: nivel 7, 120 puntos", _localizer.Format("gameover.best", 7, 120));
+            Assert.AreEqual("Nivel 4", _localizer.Format("gameover.level", LocalizationArgs.Level, 4));
+            Assert.AreEqual("récord: 1.200 puntos, nivel 7", _localizer.Format("gameover.best",
+                LocalizationArgs.Level, 7, LocalizationArgs.Points, 1200));
+        }
+
+        [Test]
+        public void Format_WritesNumbersInTheLanguagesCulture()
+        {
+            Assert.AreEqual("best: level 7, 1,200 points", _localizer.Format("gameover.best",
+                LocalizationArgs.Level, 7, LocalizationArgs.Points, 1200));
         }
 
         [TestCase(1, "1 point")]
@@ -106,42 +150,72 @@ namespace BalloonParty.Tests.Localization
             Assert.AreEqual(expected, _localizer.Plural("gameover.points", count));
         }
 
-        [TestCase(1, "1 punto")]
-        [TestCase(5, "5 puntos")]
-        public void Plural_Spanish_TakesOneForExactlyOne(long count, string expected)
+        [TestCase(1)]
+        [TestCase(3)]
+        public void Plural_Chinese_ReadsItsOneTextForEveryCount(long count)
         {
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("zh-Hans");
+
+            Assert.AreEqual(count + "分", _localizer.Plural("gameover.points", count));
+        }
+
+        [TestCase(1, "1 очко")]
+        [TestCase(21, "21 очко")]
+        [TestCase(3, "3 очка")]
+        [TestCase(24, "24 очка")]
+        [TestCase(5, "5 очков")]
+        [TestCase(11, "11 очков")]
+        [TestCase(12, "12 очков")]
+        [TestCase(0, "0 очков")]
+        public void Plural_Russian_TakesOneFewOrMany(long count, string expected)
+        {
+            _localizer.UseCode("ru");
 
             Assert.AreEqual(expected, _localizer.Plural("gameover.points", count));
         }
 
-        [TestCase(1)]
-        [TestCase(3)]
-        public void Plural_Chinese_ReadsItsOneFormForEveryCount(long count)
+        [TestCase(1, "1 punkt")]
+        [TestCase(2, "2 punkty")]
+        [TestCase(22, "22 punkty")]
+        [TestCase(5, "5 punktów")]
+        [TestCase(12, "12 punktów")]
+        [TestCase(21, "21 punktów")]
+        public void Plural_Polish_TakesOneFewOrMany(long count, string expected)
         {
-            _localizer.Use(Language.ChineseSimplified);
+            _localizer.UseCode("pl");
 
-            Assert.AreEqual(count + "分", _localizer.Plural("gameover.points", count));
+            Assert.AreEqual(expected, _localizer.Plural("gameover.points", count));
+        }
+
+        [TestCase("pt-BR", 0, "0 ponto")]
+        [TestCase("pt-PT", 0, "0 pontos")]
+        [TestCase("pt-BR", 1, "1 ponto")]
+        [TestCase("pt-PT", 1, "1 ponto")]
+        public void Plural_BrazilReadsZeroAsOne_PortugalDoesNot(string code, long count, string expected)
+        {
+            _localizer.UseCode(code);
+
+            Assert.AreEqual(expected, _localizer.Plural("gameover.points", count));
         }
 
         [Test]
         public void Plural_ATableWithOnlyTheOtherForm_UsesItForOne()
         {
-            _localizer.Use(Language.Spanish);
+            _localizer.UseCode("es");
 
-            Assert.AreEqual("×1 rotos", _localizer.Plural("headsup.Shattered", 1));
+            Assert.AreEqual("x1 rotos", _localizer.Plural("headsup.shattered", 1));
         }
 
         [Test]
         public void Use_PublishesTheNewLanguage()
         {
-            var seen = new List<Language>();
-            using (_localizer.Language.Subscribe(seen.Add))
+            var seen = new List<string>();
+            using (_localizer.Language.Subscribe(language => seen.Add(language.Code)))
             {
-                _localizer.Use(Language.ChineseSimplified);
+                _localizer.UseCode("zh-Hans");
             }
 
-            CollectionAssert.AreEqual(new[] { Language.English, Language.ChineseSimplified }, seen);
+            CollectionAssert.AreEqual(new[] { "en", "zh-Hans" }, seen);
         }
     }
 }

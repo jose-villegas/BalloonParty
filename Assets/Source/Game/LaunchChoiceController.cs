@@ -54,8 +54,8 @@ namespace BalloonParty.Game
 
         private void WriteRibbons()
         {
-            _view.Write(_localizer.Get(_saved ? LocalizationKeys.LaunchContinue : LocalizationKeys.LaunchPlay),
-                _localizer.Get(LocalizationKeys.LaunchStartOver), _localizer.Get(LocalizationKeys.LaunchSettings));
+            _view.Write(_localizer.Get(_saved ? LocalizationKeys.Launch.Continue : LocalizationKeys.Launch.Play),
+                _localizer.Get(LocalizationKeys.Launch.StartOver), _localizer.Get(LocalizationKeys.Launch.Settings));
         }
 
         // A new run needs nothing from here: the game starts one unless a resume is waiting, and the save goes with it.

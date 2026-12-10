@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5af5bce574354b3995e4397f447d87f5
+guid: 8d6dbca70805466b8f0064a3975987fc
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -8,9 +8,9 @@ TrueTypeFontImporter:
   characterSpacing: 0
   characterPadding: 1
   includeFontData: 1
-  fontName: ZCOOL KuaiLe
+  fontName: LXGW Bright BalloonParty
   fontNames:
-  - ZCOOL KuaiLe
+  - LXGW Bright BalloonParty
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

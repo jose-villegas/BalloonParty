@@ -5,17 +5,22 @@ namespace BalloonParty.Localization
 {
     /// <summary>
     ///     One language's text, parsed from its table file: a line is <c>key = value</c>, <c>#</c> starts a comment
-    ///     line, blank lines are skipped, and <c>\n</c> in a value is a line break. Whitespace around the key and the
-    ///     value is trimmed. A key given twice keeps the last value and is reported in <see cref="Duplicates" />, and a
-    ///     line with no <c>=</c> in <see cref="Malformed" />, so a test can catch either.
+    ///     line, blank lines are skipped, and <c>\n</c> in a value is a line break. A line starting <c>@</c> is part of
+    ///     the header that describes the language (<c>@code = pt-BR</c>, see <see cref="Language" />). Whitespace around
+    ///     the key and the value is trimmed. A key given twice keeps the last value and is reported in
+    ///     <see cref="Duplicates" />, and a line with no <c>=</c> in <see cref="Malformed" />, so a test can catch either.
     /// </summary>
     internal sealed class StringTable
     {
         private readonly Dictionary<string, string> _entries = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, string> _header = new(StringComparer.Ordinal);
         private readonly List<string> _duplicates = new();
         private readonly List<int> _malformed = new();
 
         public IReadOnlyCollection<string> Keys => _entries.Keys;
+
+        /// <summary>The header's fields, by name without the <c>@</c>.</summary>
+        public IReadOnlyDictionary<string, string> Header => _header;
         public IReadOnlyList<string> Duplicates => _duplicates;
 
         /// <summary>The 1-based numbers of the lines that are neither blank, a comment nor <c>key = value</c>.</summary>
@@ -69,12 +74,19 @@ namespace BalloonParty.Localization
                 return;
             }
 
-            if (_entries.ContainsKey(key))
+            var entries = _entries;
+            if (key[0] == '@')
+            {
+                key = key.Substring(1).Trim();
+                entries = _header;
+            }
+
+            if (entries.ContainsKey(key))
             {
                 _duplicates.Add(key);
             }
 
-            _entries[key] = line.Substring(split + 1).Trim().Replace("\\n", "\n");
+            entries[key] = line.Substring(split + 1).Trim().Replace("\\n", "\n");
         }
     }
 }

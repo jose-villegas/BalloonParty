@@ -17,8 +17,8 @@ namespace BalloonParty.Game
         /// <summary>One of the graphics buttons was pressed.</summary>
         IObservable<GraphicsQualityChoice> QualityChosen { get; }
 
-        /// <summary>One of the language buttons was pressed.</summary>
-        IObservable<LanguageChoice> LanguageChosen { get; }
+        /// <summary>The language stepper moved: -1 back, 1 forward.</summary>
+        IObservable<int> LanguageStepped { get; }
 
         /// <summary>Restart level was pressed. Only the game's menu has the button.</summary>
         IObservable<Unit> RestartPressed { get; }
@@ -35,8 +35,8 @@ namespace BalloonParty.Game
         /// <summary>Marks the chosen graphics button, and names what Auto gives this device.</summary>
         void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected);
 
-        /// <summary>Marks the chosen language button, and names the language Auto gives this device.</summary>
-        void ShowLanguage(LanguageChoice choice, Language detected);
+        /// <summary>Shows the chosen language's name, or for Auto (null) the language Auto gives this device.</summary>
+        void ShowLanguage(Language choice, Language detected);
 
         void Hide();
     }

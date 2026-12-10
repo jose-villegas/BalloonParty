@@ -1333,6 +1333,7 @@ GameObject:
   - component: {fileID: 2517998216892536934}
   - component: {fileID: 5993051382985801942}
   - component: {fileID: 6631142928702758866}
+  - component: {fileID: 5618072497967043362}
   m_Layer: 5
   m_Name: Mark
   m_TagString: Untagged
@@ -1459,6 +1460,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &5618072497967043362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1939060873864610184}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 2
+  _key: 
 --- !u!1 &1945827108253403646
 GameObject:
   m_ObjectHideFlags: 0
@@ -3344,6 +3359,7 @@ GameObject:
   - component: {fileID: 5672941859881090860}
   - component: {fileID: 574820795201384519}
   - component: {fileID: 2841418895119247920}
+  - component: {fileID: 7271717454248726358}
   m_Layer: 5
   m_Name: Level
   m_TagString: Untagged
@@ -3398,7 +3414,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Level {0}
+  m_text: Level {level}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 6e54e062663c8e74f985dad6de74234e, type: 2}
@@ -3470,6 +3486,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &7271717454248726358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5367446706257083961}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 1
+  _key: 
 --- !u!1 &5409391307378407528
 GameObject:
   m_ObjectHideFlags: 0
@@ -4156,6 +4186,7 @@ GameObject:
   - component: {fileID: 7880304090808707619}
   - component: {fileID: 5214440857929072322}
   - component: {fileID: 3549167501120908784}
+  - component: {fileID: 9201899566537137077}
   m_Layer: 5
   m_Name: Best
   m_TagString: Untagged
@@ -4210,7 +4241,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'best: level {0}, {1:N0} points'
+  m_text: 'best: level {level}, {points:N0} points'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: b9b297d5e0101614a82e380bae924410, type: 2}
   m_sharedMaterial: {fileID: -325253286764126549, guid: b9b297d5e0101614a82e380bae924410, type: 2}
@@ -4282,6 +4313,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &9201899566537137077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6203429428687086286}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 1
+  _key: 
 --- !u!1 &6204454910720208905
 GameObject:
   m_ObjectHideFlags: 0
@@ -5612,6 +5657,7 @@ GameObject:
   - component: {fileID: 7026890699967662646}
   - component: {fileID: 5708222242681347314}
   - component: {fileID: 2845884677133034474}
+  - component: {fileID: 8039254875171304074}
   m_Layer: 5
   m_Name: Score
   m_TagString: Untagged
@@ -5666,7 +5712,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '{0:N0} points'
+  m_text: '{count:N0} points'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: b47a6ea1cf136a54dbe458ac78aa8baa, type: 2}
@@ -5738,6 +5784,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8039254875171304074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7738697526777469701}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 1
+  _key: 
 --- !u!1 &7741590040423298750
 GameObject:
   m_ObjectHideFlags: 0
@@ -6530,6 +6590,7 @@ GameObject:
   - component: {fileID: 4843303940608037164}
   - component: {fileID: 3196175375754522047}
   - component: {fileID: 183461192035729911}
+  - component: {fileID: 6798802523334187641}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -6584,7 +6645,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Retry level {0}
+  m_text: Retry level {level}
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c2b59a6f4fbafad4c9c5a2152fe50d71, type: 2}
@@ -6656,6 +6717,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6798802523334187641
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9063156630570531431}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 1
+  _key: 
 --- !u!1001 &3462728312607526094
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -20,7 +20,7 @@ namespace BalloonParty.Tests.Game
         internal readonly Subject<float> Music = new();
         internal readonly Subject<Unit> Closed = new();
         internal readonly Subject<GraphicsQualityChoice> Quality = new();
-        internal readonly Subject<LanguageChoice> LanguagePressed = new();
+        internal readonly Subject<int> LanguageSteps = new();
         internal readonly Subject<Unit> Restart = new();
         internal readonly Subject<Unit> Quit = new();
 
@@ -29,8 +29,9 @@ namespace BalloonParty.Tests.Game
         internal float ShownMusic { get; private set; } = -1f;
         internal GraphicsQualityChoice? ShownQuality { get; private set; }
         internal GraphicsQuality? ShownDetected { get; private set; }
-        internal LanguageChoice? ShownLanguage { get; private set; }
-        internal Language? ShownDetectedLanguage { get; private set; }
+        internal bool LanguageShown { get; private set; }
+        internal Language ShownLanguage { get; private set; }
+        internal Language ShownDetectedLanguage { get; private set; }
         internal int QualityShows { get; set; }
 
         IObservable<float> ISettingsMenuView.EffectsChanged => Effects;
@@ -39,7 +40,7 @@ namespace BalloonParty.Tests.Game
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => Quality;
 
-        IObservable<LanguageChoice> ISettingsMenuView.LanguageChosen => LanguagePressed;
+        IObservable<int> ISettingsMenuView.LanguageStepped => LanguageSteps;
 
         IObservable<Unit> ISettingsMenuView.RestartPressed => Restart;
 
@@ -61,8 +62,9 @@ namespace BalloonParty.Tests.Game
             QualityShows++;
         }
 
-        public void ShowLanguage(LanguageChoice choice, Language detected)
+        public void ShowLanguage(Language choice, Language detected)
         {
+            LanguageShown = true;
             ShownLanguage = choice;
             ShownDetectedLanguage = detected;
         }
@@ -99,15 +101,29 @@ namespace BalloonParty.Tests.Game
         }
     }
 
+    /// <summary>English, Spanish and Simplified Chinese, the device's Chinese; Auto to start with.</summary>
     internal sealed class FakeLanguageSelection : ILanguageSelection
     {
-        public LanguageChoice Choice { get; set; }
-        public Language Detected => Language.ChineseSimplified;
+        private readonly LanguageSet _languages = LanguageSet.Parse(new[]
+        {
+            "@code = en\n@name = English\n@plural = one",
+            "@code = es\n@name = Español\n@plural = one",
+            "@code = zh-Hans\n@name = 简体中文\n@plural = none"
+        });
+
+        public Language Choice { get; set; }
+        public Language Detected => _languages.Find("zh-Hans");
+        public IReadOnlyList<Language> Languages => _languages.All;
         internal int Saves { get; private set; }
 
-        public void Choose(LanguageChoice choice)
+        public void Choose(Language language)
         {
-            Choice = choice;
+            Choice = language;
+        }
+
+        internal Language Find(string code)
+        {
+            return _languages.Find(code);
         }
 
         public void Save()

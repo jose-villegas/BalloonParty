@@ -69,8 +69,8 @@ namespace BalloonParty.UI.HeadsUp
             _detailKeys = new string[HeadsUpStyleIds.Count];
             foreach (HeadsUpStyleId id in Enum.GetValues(typeof(HeadsUpStyleId)))
             {
-                _lineKeys[(int)id] = LocalizationKeys.HeadsUp(id);
-                _detailKeys[(int)id] = LocalizationKeys.HeadsUpDetail(id);
+                _lineKeys[(int)id] = LocalizationKeys.HeadsUp.Line(id);
+                _detailKeys[(int)id] = LocalizationKeys.HeadsUp.Detail(id);
             }
 
             _localizer.Language.Skip(1).Subscribe(_ => ForgetTexts()).AddTo(_subscriptions);
@@ -215,7 +215,7 @@ namespace BalloonParty.UI.HeadsUp
         {
             if (request.Word != null)
             {
-                return _localizer.Format(_lineKeys[(int)style.Id], WordText(request.Word));
+                return _localizer.Format(_lineKeys[(int)style.Id], LocalizationArgs.Colour, WordText(request.Word));
             }
 
             var arg = request.Arg;
@@ -237,7 +237,7 @@ namespace BalloonParty.UI.HeadsUp
         // A word the tables name (a colour's), in the player's language; one they don't, as the request gave it.
         private string WordText(string word)
         {
-            return _localizer.TryGet(LocalizationKeys.ColorName(word), out var text) ? text : word;
+            return _localizer.TryGet(LocalizationKeys.Palette.ColorName(word), out var text) ? text : word;
         }
 
         private string TextWithDetail(HeadsUpStyleSettings style, int arg, int detail)
@@ -265,7 +265,10 @@ namespace BalloonParty.UI.HeadsUp
 
         private string Compose(HeadsUpStyleSettings style, int arg, int detail)
         {
-            return Line(style, arg) + style.DetailWrap.FormatOrRaw(_localizer.Plural(_detailKeys[(int)style.Id], detail));
+            var detailKey = _detailKeys[(int)style.Id];
+            return detailKey == null
+                ? Line(style, arg)
+                : Line(style, arg) + style.DetailWrap.FormatOrRaw(_localizer.Plural(detailKey, detail));
         }
 
         private void ForgetTexts()

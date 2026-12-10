@@ -1,4 +1,3 @@
-using System;
 using BalloonParty.Localization;
 using NUnit.Framework;
 using UnityEngine;
@@ -24,65 +23,86 @@ namespace BalloonParty.Tests.Localization
             _localizer.Dispose();
         }
 
-        [TestCase(SystemLanguage.Spanish, nameof(Language.Spanish))]
-        [TestCase(SystemLanguage.Chinese, nameof(Language.ChineseSimplified))]
-        [TestCase(SystemLanguage.ChineseSimplified, nameof(Language.ChineseSimplified))]
-        [TestCase(SystemLanguage.ChineseTraditional, nameof(Language.ChineseSimplified))]
-        [TestCase(SystemLanguage.English, nameof(Language.English))]
-        [TestCase(SystemLanguage.French, nameof(Language.English))]
-        [TestCase(SystemLanguage.Unknown, nameof(Language.English))]
-        public void DeviceLanguage_MapsTheSystemsLanguage(SystemLanguage system, string expected)
+        [TestCase("es-ES", SystemLanguage.Spanish, "es-ES")]
+        [TestCase("pt-BR", SystemLanguage.Portuguese, "pt-BR")]
+        [TestCase("en-US", SystemLanguage.Spanish, "es")]
+        [TestCase("", SystemLanguage.ChineseTraditional, "zh-Hant")]
+        [TestCase("", SystemLanguage.Chinese, "zh")]
+        [TestCase("fi-FI", SystemLanguage.Unknown, "fi-FI")]
+        public void DeviceLocale_TakesTheCulture_WhenItsLanguageIsTheSystems(string culture, SystemLanguage system,
+            string expected)
         {
-            Assert.AreEqual(Enum.Parse<Language>(expected), DeviceLanguage.From(system));
+            Assert.AreEqual(expected, DeviceLocale.Choose(culture, system));
         }
 
         [Test]
         public void NothingKept_FollowsTheDevice()
         {
-            var selection = new LanguageSelection(_localizer, _store, Language.Spanish);
+            var selection = new LanguageSelection(_localizer, _store, "es-ES");
 
-            Assert.AreEqual(LanguageChoice.Auto, selection.Choice);
-            Assert.AreEqual(Language.Spanish, _localizer.Language.Value);
+            Assert.IsNull(selection.Choice);
+            Assert.AreEqual("es", selection.Detected.Code);
+            Assert.AreEqual("es", _localizer.Language.Value.Code);
+        }
+
+        [Test]
+        public void ADeviceLanguageNoTableHas_ReadsTheSource()
+        {
+            var selection = new LanguageSelection(_localizer, _store, "ko-KR");
+
+            Assert.AreEqual("en", selection.Detected.Code);
+            Assert.AreEqual("en", _localizer.Language.Value.Code);
         }
 
         [Test]
         public void AKeptChoice_IsLaidOnTheLocalizerAtOnce()
         {
-            _store.Kept = LanguageChoice.ChineseSimplified;
+            _store.Kept = "zh-Hans";
 
-            var selection = new LanguageSelection(_localizer, _store, Language.Spanish);
+            var selection = new LanguageSelection(_localizer, _store, "es-ES");
 
-            Assert.AreEqual(LanguageChoice.ChineseSimplified, selection.Choice);
-            Assert.AreEqual(Language.ChineseSimplified, _localizer.Language.Value);
+            Assert.AreEqual("zh-Hans", selection.Choice.Code);
+            Assert.AreEqual("zh-Hans", _localizer.Language.Value.Code);
         }
 
         [Test]
-        public void Choose_SwitchesTheLanguageAndKeepsTheChoice()
+        public void AKeptCodeNoTableHasAnyMore_ReadsAsAuto()
         {
-            var selection = new LanguageSelection(_localizer, _store, Language.English);
+            _store.Kept = "xx";
 
-            selection.Choose(LanguageChoice.Spanish);
+            var selection = new LanguageSelection(_localizer, _store, "es-ES");
 
-            Assert.AreEqual(Language.Spanish, _localizer.Language.Value);
-            Assert.AreEqual(LanguageChoice.Spanish, _store.Kept);
+            Assert.IsNull(selection.Choice);
+            Assert.AreEqual("es", _localizer.Language.Value.Code);
         }
 
         [Test]
-        public void ChooseAuto_GoesBackToTheDevicesLanguage()
+        public void Choose_SwitchesTheLanguageAndKeepsItsCode()
         {
-            _store.Kept = LanguageChoice.English;
-            var selection = new LanguageSelection(_localizer, _store, Language.ChineseSimplified);
+            var selection = new LanguageSelection(_localizer, _store, "en-US");
 
-            selection.Choose(LanguageChoice.Auto);
+            selection.Choose(_localizer.Set.Find("es"));
 
-            Assert.AreEqual(Language.ChineseSimplified, _localizer.Language.Value);
-            Assert.AreEqual(Language.ChineseSimplified, selection.Detected);
+            Assert.AreEqual("es", _localizer.Language.Value.Code);
+            Assert.AreEqual("es", _store.Kept);
+        }
+
+        [Test]
+        public void ChooseAuto_GoesBackToTheDevicesLanguage_AndKeepsNoCode()
+        {
+            _store.Kept = "en";
+            var selection = new LanguageSelection(_localizer, _store, "zh-CN");
+
+            selection.Choose(null);
+
+            Assert.AreEqual("zh-Hans", _localizer.Language.Value.Code);
+            Assert.AreEqual(string.Empty, _store.Kept);
         }
 
         [Test]
         public void Save_FlushesTheStore()
         {
-            var selection = new LanguageSelection(_localizer, _store, Language.English);
+            var selection = new LanguageSelection(_localizer, _store, "en-US");
 
             selection.Save();
 
@@ -91,17 +111,17 @@ namespace BalloonParty.Tests.Localization
 
         private sealed class FakeStore : ILanguageStore
         {
-            public LanguageChoice Kept { get; set; }
+            public string Kept { get; set; } = string.Empty;
             public int Flushes { get; private set; }
 
-            public LanguageChoice Read()
+            public string Read()
             {
                 return Kept;
             }
 
-            public void Write(LanguageChoice choice)
+            public void Write(string code)
             {
-                Kept = choice;
+                Kept = code;
             }
 
             public void Flush()

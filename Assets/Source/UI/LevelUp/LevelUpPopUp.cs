@@ -576,14 +576,14 @@ namespace BalloonParty.UI.LevelUp
         // dismissal: that's what holds the pick, and it closes the hand.
         private void PassInPlay(int newLevel)
         {
-            var tooltip = _localizer.Format(LocalizationKeys.TooltipLevel, newLevel);
+            var tooltip = _localizer.Format(LocalizationKeys.Tooltip.Level, LocalizationArgs.Level, newLevel);
 
             // With a reveal on stage the card is its to show, so the line names only the level.
             var tookCard = _draft.Offer.Count > 0 && _draft.Pick(0);
             if (tookCard && !_cardReveals.HasStage)
             {
-                tooltip = _localizer.Format(LocalizationKeys.TooltipLevelCard, newLevel,
-                    UpgradeCardText.Title(_draft.Offer[0], _localizer));
+                tooltip = _localizer.Format(LocalizationKeys.Tooltip.LevelCard, LocalizationArgs.Level, newLevel,
+                    LocalizationArgs.Card, UpgradeCardText.Title(_draft.Offer[0], _localizer));
             }
 
             Resume(passedInPlay: true);

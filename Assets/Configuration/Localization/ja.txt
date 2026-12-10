@@ -1,0 +1,95 @@
+# Japanese: no plural forms.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = ja
+@name = 日本語
+@matches = ja
+@plural = none
+@fonts = lxgw-bright
+
+# Launch screen ribbons
+launch.play = プレイ
+launch.continue = つづきから
+launch.start_over = はじめから
+launch.settings = 設定
+
+# Settings menu
+settings.title = 設定
+settings.effects = 効果音
+settings.music = 音楽
+settings.graphics_auto = 画質（自動：{quality}）
+settings.language = 言語
+settings.language_auto = 自動：{language}
+settings.auto = 自動
+settings.done = 完了
+settings.restart = やり直す
+settings.quit = 終了
+settings.quality.low = 低
+settings.quality.medium = 中
+settings.quality.high = 高
+
+# Game over
+gameover.title = ゲームオーバー
+gameover.level = レベル{level}
+gameover.points = {count:N0}点
+gameover.best = 最高：レベル{level}、{points:N0}点
+gameover.retry = レベル{level}に再挑戦
+gameover.start_over = はじめから
+gameover.restart = やり直す
+gameover.boost = ブースト
+gameover.ad = 広告
+
+# Popups
+popup.continue = つづける
+
+# Level up
+levelup.title = レベルアップ！
+levelup.stats.deflects = はじき：
+levelup.stats.shields = シールド：
+levelup.stats.shots = 投げた数：
+levelup.stats.time = タイム：
+levelup.stats.bounces = バウンド：
+
+# Tooltip
+tooltip.level = レベル{level}
+tooltip.level_card = レベル{level}：{card}
+tooltip.bonus_card = ボーナス：{card}
+
+# Cards
+cards.capped = 上限
+cards.bonus_ribbon = ボーナス
+cards.ball_cap.name = ペン追加
+cards.ball_cap.description = 飛ぶペン+1
+cards.faster_reload.name = 早業
+cards.faster_reload.description = リロード15%短縮
+cards.shield.name = 鉄の皮
+cards.shield.description = すべてのペンにシールド+1
+cards.item_odds.name = 掘り出し物
+cards.item_odds.description = 盤面のアイテムが増える
+cards.raise_limits.name = 限界突破
+cards.raise_limits.description = すべてのボーナス上限+1
+cards.snipe_chance.name = 名射手
+cards.snipe_chance.description = スナイプ確率アップ
+cards.reward_odds.name = パーティーのおみやげ
+cards.reward_odds.description = ギフト風船の確率アップ
+
+# Heads-ups
+headsup.ready = 準備OK
+headsup.bounce_pickup = +{count} <i>バウンド</i>
+headsup.bounce_wall = -1 <i>バウンド</i>
+headsup.bounce_wall_last = -1 <i>バウンド</i>
+headsup.ricochet = x{count} <i>跳弾</i>
+headsup.ricochet.detail = +{count} <i>バウンド</i>
+headsup.streak = x{count}！
+headsup.speed_tap = <i>タップ！</i>
+headsup.pierce = <i>貫通！</i>
+headsup.shattered = x{count} <i>粉砕！</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour}<i>完了</i>
+headsup.rainbow = <i>どの色でも！</i>
+headsup.snipe_ready = <i>スナイプ！</i>
+
+# Balloon colours, by palette id
+palette.green = 緑
+palette.red = 赤
+palette.blue = 青
+palette.purple = 紫

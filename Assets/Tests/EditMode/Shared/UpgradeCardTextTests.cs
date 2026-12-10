@@ -14,8 +14,8 @@ namespace BalloonParty.Tests.Shared
         [Test]
         public void Title_PrefixesTheCardsIconByItsKind_TintedWithTheText()
         {
-            var card = new UpgradeCardSettings(UpgradeKind.ItemOdds, "Lucky Find", "More items", 0.1f, 4);
-            using var localizer = TestLocalizer.Create("card.ItemOdds.title = Lucky Find");
+            var card = new UpgradeCardSettings(UpgradeKind.ItemOdds, "Lucky Find", 0.1f, 4);
+            using var localizer = TestLocalizer.Create("cards.item_odds.name = Lucky Find");
 
             Assert.AreEqual("<sprite=\"CardIcons\" name=\"ItemOdds\" tint=1> Lucky Find",
                 UpgradeCardText.Title(card, localizer));
@@ -24,12 +24,12 @@ namespace BalloonParty.Tests.Shared
         [Test]
         public void TheWords_AreThePlayersLanguages_ByTheCardsKind()
         {
-            var card = new UpgradeCardSettings(UpgradeKind.ItemOdds, "Lucky Find", "More items", 0.1f, 4);
+            var card = new UpgradeCardSettings(UpgradeKind.ItemOdds, "Lucky Find", 0.1f, 4);
             using var localizer = TestLocalizer.Create(
-                "card.ItemOdds.title = Lucky Find\ncard.ItemOdds.description = More items on the board",
-                "card.ItemOdds.title = Buen hallazgo\ncard.ItemOdds.description = Más objetos en el tablero");
+                "cards.item_odds.name = Lucky Find\ncards.item_odds.description = More items on the board",
+                "cards.item_odds.name = Buen hallazgo\ncards.item_odds.description = Más objetos en el tablero");
 
-            localizer.Use(Language.Spanish);
+            localizer.UseCode("es");
 
             StringAssert.EndsWith("> Buen hallazgo", UpgradeCardText.Title(card, localizer));
             Assert.AreEqual("Más objetos en el tablero", UpgradeCardText.Description(card, localizer));

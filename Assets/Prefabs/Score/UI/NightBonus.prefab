@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 5175820869292544620}
   - component: {fileID: 1368177985333694431}
   - component: {fileID: 2119571005385055373}
+  - component: {fileID: 3935591176214215509}
   m_Layer: 0
   m_Name: Number
   m_TagString: Untagged
@@ -141,6 +142,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3935591176214215509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 407814552434976460}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 2
+  _key: 
 --- !u!114 &2119571005385055373
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -277,6 +292,7 @@ GameObject:
   - component: {fileID: 2860259253745632367}
   - component: {fileID: 5447851792938149435}
   - component: {fileID: 2384022365011452876}
+  - component: {fileID: 3386062765019797891}
   m_Layer: 0
   m_Name: Prefix
   m_TagString: Untagged
@@ -405,6 +421,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3386062765019797891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7318985317781256198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 2
+  _key: 
 --- !u!114 &2384022365011452876
 MonoBehaviour:
   m_ObjectHideFlags: 0

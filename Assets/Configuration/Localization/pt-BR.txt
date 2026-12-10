@@ -1,0 +1,98 @@
+# Portuguese, as written in Brazil (você, tela).
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = pt-BR
+@name = Português (Brasil)
+@matches = pt-BR
+@plural = zero-one
+
+# Launch screen ribbons
+launch.play = jogar
+launch.continue = continuar
+launch.start_over = recomeçar
+launch.settings = configurações
+
+# Settings menu
+settings.title = Configurações
+settings.effects = Efeitos sonoros
+settings.music = Música
+settings.graphics_auto = Gráficos (auto: {quality})
+settings.language = Idioma
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Pronto
+settings.restart = Reiniciar
+settings.quit = Sair
+settings.quality.low = Baixo
+settings.quality.medium = Médio
+settings.quality.high = Alto
+
+# Game over
+gameover.title = Fim de jogo
+gameover.level = Nível {level}
+gameover.points.one = {count:N0} ponto
+gameover.points.other = {count:N0} pontos
+gameover.best = recorde: nível {level}, {points:N0} pontos
+gameover.retry = Jogar o nível {level} de novo
+gameover.start_over = Recomeçar
+gameover.restart = Reiniciar
+gameover.boost = Impulso
+gameover.ad = AD
+
+# Popups
+popup.continue = Continuar
+
+# Level up
+levelup.title = Você subiu de nível!
+levelup.stats.deflects = Desvios:
+levelup.stats.shields = Escudos:
+levelup.stats.shots = Arremessos:
+levelup.stats.time = Tempo:
+levelup.stats.bounces = Quicadas:
+
+# Tooltip
+tooltip.level = Nível {level}
+tooltip.level_card = Nível {level}: {card}
+tooltip.bonus_card = Bônus: {card}
+
+# Cards
+cards.capped = No máximo
+cards.bonus_ribbon = Bônus
+cards.ball_cap.name = Caneta extra
+cards.ball_cap.description = +1 caneta no ar
+cards.faster_reload.name = Mãos rápidas
+cards.faster_reload.description = Recarga 15% mais rápida
+cards.shield.name = Casca grossa
+cards.shield.description = +1 escudo em cada caneta
+cards.item_odds.name = Achado da sorte
+cards.item_odds.description = Mais itens no tabuleiro
+cards.raise_limits.name = Elevar o nível
+cards.raise_limits.description = +1 em cada limite de bônus
+cards.snipe_chance.name = Atirador de elite
+cards.snipe_chance.description = Mais chance de tiro certeiro
+cards.reward_odds.name = Lembrancinhas
+cards.reward_odds.description = Mais chance de balões de presente
+
+# Heads-ups
+headsup.ready = pronto
+headsup.bounce_pickup.one = +{count} <i>quicada</i>
+headsup.bounce_pickup.other = +{count} <i>quicadas</i>
+headsup.bounce_wall = -1 <i>quicada</i>
+headsup.bounce_wall_last = -1 <i>quicada</i>
+headsup.ricochet = x{count} <i>ricochete</i>
+headsup.ricochet.detail.one = +{count} <i>quicada</i>
+headsup.ricochet.detail.other = +{count} <i>quicadas</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>toque!</i>
+headsup.pierce = <i>perfura!</i>
+headsup.shattered.one = x{count} <i>estourado!</i>
+headsup.shattered.other = x{count} <i>estourados!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>completo!</i>
+headsup.rainbow = <i>qualquer cor!</i>
+headsup.snipe_ready = <i>certeiro!</i>
+
+# Balloon colours, by palette id
+palette.green = Verde
+palette.red = Vermelho
+palette.blue = Azul
+palette.purple = Roxo

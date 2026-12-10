@@ -10,7 +10,8 @@
         "UniTask",
         "MessagePipe.Editor",
         "MessagePipe",
-        "MessagePipe.VContainer"
+        "MessagePipe.VContainer",
+        "Unity.TextMeshPro"
     ],
     "includePlatforms": [
         "Editor"

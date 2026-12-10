@@ -8,227 +8,414 @@ using BalloonParty.Configuration.HeadsUp;
 using BalloonParty.Configuration.Localization;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Localization;
+using BalloonParty.Localization.View;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Quality;
 using NUnit.Framework;
+using TMPro;
 using UnityEditor;
+using UnityEngine;
 using UnityEngine.TextCore.LowLevel;
 
 namespace BalloonParty.Tests.Localization
 {
     /// <summary>
-    ///     Pins the shipped string tables: every key is in all three, with the plural forms its language reads and the
-    ///     same placeholders as the English; every key the code, the builders and the scenes' and prefabs' fixed labels
-    ///     ask for is there; and the Chinese font has a glyph for every Chinese character the tables write.
+    ///     Pins the shipped string tables as data: every table in the folder is in the settings and reads as a language;
+    ///     every key the source has is in every table (or the table it inherits from), with the plural forms its rule
+    ///     reads and the source's placeholder names; the catalogue (<see cref="LocalizationKeys" />) and every fixed
+    ///     label name only keys the source has, and the source has no key neither names; every TMP label in a scene or
+    ///     prefab says where its text comes from; and each table's script characters are in its fonts. Adding a
+    ///     language is adding a table: these tests cover it with no change.
     /// </summary>
     [TestFixture]
     public class ShippedStringTablesTests
     {
         private const string SettingsPath = "Assets/Configuration/LocalizationSettings.asset";
+        private const string TablesFolder = "Assets/Configuration/Localization";
         private const string HeadsUpPath = "Assets/Configuration/HeadsUpSettings.asset";
         private const string PalettePath = "Assets/Configuration/GamePalette.asset";
-        private const string LocalizedTextMeta = "Assets/Source/Localization/View/LocalizedText.cs.meta";
 
-        // Characters at or past the CJK radicals; the Latin fonts have none of these.
-        private const char FirstCjk = '⺀';
-
-        private static readonly Regex Placeholder = new(@"\{(\d+)(?:[,:][^}]*)?\}");
+        private static readonly string[] SkippedFolders = { "/TextMesh Pro/", "/Plugins/", "/Samples/" };
 
         private LocalizationSettings _settings;
-        private IReadOnlyDictionary<Language, StringTable> _tables;
+        private LanguageSet _languages;
 
-        private static IEnumerable<Language> Languages => (Language[])Enum.GetValues(typeof(Language));
+        private Language Source => _languages.Source;
+        private IEnumerable<Language> Translations => _languages.All.Skip(1);
 
         [OneTimeSetUp]
         public void OneTimeSetUp()
         {
             _settings = AssetDatabase.LoadAssetAtPath<LocalizationSettings>(SettingsPath);
             Assert.IsNotNull(_settings, $"{SettingsPath} should load");
-            _tables = StringTables.Load(_settings);
+            _languages = LanguageSet.Load(_settings);
         }
 
         [Test]
-        public void TheSettings_HoldEveryLanguagesTableAndTheChineseFont()
+        public void EveryTableInTheFolder_IsInTheSettings_AndReadsAsALanguage()
         {
-            foreach (var language in Languages)
+            var listed = _settings.Tables.Select(AssetDatabase.GetAssetPath).ToList();
+            CollectionAssert.AllItemsAreNotNull(_settings.Tables, "an unassigned table");
+            foreach (var path in Directory.GetFiles(TablesFolder, "*.txt"))
             {
-                Assert.IsNotNull(StringTables.AssetFor(_settings, language), $"{language} should have a table");
+                CollectionAssert.Contains(listed, path.Replace('\\', '/'), "a table the settings don't list");
             }
 
-            Assert.IsNotNull(_settings.CjkFont, "the Chinese fallback font should be assigned");
+            Assert.AreEqual(_settings.Tables.Count, _languages.All.Count, "every table has a code, a name, and its own code");
+            Assert.AreEqual("en", Source.Code, "English is the source, first in the settings");
         }
 
         [Test]
-        public void EveryTable_HasNoDuplicateOrMalformedLines()
+        public void EveryTable_HasNoDuplicateOrMalformedLines_AndAKnownPluralRule()
         {
-            foreach (var language in Languages)
+            foreach (var language in _languages.All)
             {
-                CollectionAssert.IsEmpty(_tables[language].Duplicates, $"{language} keys given twice");
-                CollectionAssert.IsEmpty(_tables[language].Malformed, $"{language} lines with no key");
-            }
-        }
-
-        [Test]
-        public void EveryKey_IsInAllThreeTables()
-        {
-            var english = BaseKeys(_tables[Language.English]);
-            foreach (var language in Languages.Where(l => l != Language.English))
-            {
-                var keys = BaseKeys(_tables[language]);
-                CollectionAssert.IsEmpty(english.Except(keys), $"keys {language} is missing");
-                CollectionAssert.IsEmpty(keys.Except(english), $"keys only {language} has");
+                CollectionAssert.IsEmpty(language.Table.Duplicates, $"{language} keys given twice");
+                CollectionAssert.IsEmpty(language.Table.Malformed, $"{language} lines with no key");
+                Assert.IsTrue(PluralRule.TryGet(language.Table.Header[LanguageSet.PluralField], out _),
+                    $"{language}'s @plural");
             }
         }
 
         [Test]
-        public void EveryCountedKey_HasTheFormsItsLanguageReads()
+        public void EveryInheritingTable_NamesATableThatIsNotItself()
         {
-            foreach (var language in Languages)
+            foreach (var language in _languages.All.Where(l => l.InheritsCode != null))
             {
-                var table = _tables[language];
-                foreach (var key in table.Keys.Where(k => k.EndsWith(PluralRules.One)))
+                var parent = _languages.ParentOf(language);
+                Assert.IsNotNull(parent, $"{language} inherits from {language.InheritsCode}, which no table is");
+                Assert.AreNotSame(language, parent, $"{language} inherits from itself");
+            }
+        }
+
+        [Test]
+        public void EverySourceKey_IsInEveryTable_OrTheTableItInherits()
+        {
+            var source = BaseKeys(Source.Table);
+            foreach (var language in Translations)
+            {
+                var keys = new HashSet<string>(StringComparer.Ordinal);
+                for (var l = language; l != null && l != Source; l = _languages.ParentOf(l))
                 {
-                    Assert.IsTrue(table.Contains(PluralRules.BaseKey(key) + PluralRules.Other),
-                        $"{language} '{key}' has no other form for every count that isn't one");
+                    keys.UnionWith(BaseKeys(l.Table));
                 }
 
-                foreach (var key in table.Keys.Where(k => k.EndsWith(PluralRules.Other)))
+                CollectionAssert.IsEmpty(source.Except(keys), $"keys {language} is missing");
+                CollectionAssert.IsEmpty(BaseKeys(language.Table).Except(source), $"keys only {language} has");
+            }
+        }
+
+        [Test]
+        public void EveryCountedKey_HasTheFormsItsLanguagesRuleReads()
+        {
+            foreach (var language in _languages.All)
+            {
+                var table = language.Table;
+                var counted = table.Keys.Where(PluralRule.IsForm).Select(PluralRule.BaseKey).Distinct();
+                foreach (var baseKey in counted)
                 {
-                    Assert.IsFalse(table.Contains(PluralRules.BaseKey(key)),
-                        $"{language} gives '{PluralRules.BaseKey(key)}' both plain and counted");
+                    Assert.IsFalse(table.Contains(baseKey), $"{language} gives '{baseKey}' both plain and counted");
+                    foreach (var category in language.Plural.Categories)
+                    {
+                        Assert.IsTrue(table.Contains(baseKey + PluralRule.Suffix(category)),
+                            $"{language} '{baseKey}' has no {category} form, which its rule reads");
+                    }
                 }
             }
         }
 
         [Test]
-        public void EveryTranslation_HasTheEnglishPlaceholders()
+        public void EveryTranslation_HasTheSourcesPlaceholderNames()
         {
-            var english = _tables[Language.English];
-            foreach (var baseKey in BaseKeys(english))
+            foreach (var baseKey in BaseKeys(Source.Table))
             {
-                var expected = Placeholders(english, baseKey);
-                foreach (var language in Languages.Where(l => l != Language.English))
+                var expected = Placeholders(Source.Table, baseKey);
+                foreach (var language in Translations.Where(l => BaseKeys(l.Table).Contains(baseKey)))
                 {
-                    CollectionAssert.AreEquivalent(expected, Placeholders(_tables[language], baseKey),
+                    CollectionAssert.AreEquivalent(expected, Placeholders(language.Table, baseKey),
                         $"{language} '{baseKey}' placeholders");
                 }
             }
         }
 
         [Test]
-        public void EveryKeyTheCodeWrites_IsInTheTables()
+        public void EveryPlaceholderName_IsALocalizationArg()
         {
-            var keys = new List<string>();
-            keys.AddRange(typeof(LocalizationKeys)
-                .GetFields(BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public)
-                .Where(f => f.IsLiteral && f.FieldType == typeof(string) && !f.IsPrivate)
-                .Select(f => (string)f.GetRawConstantValue()));
+            var args = Constants(typeof(LocalizationArgs));
+            foreach (var key in BaseKeys(Source.Table))
+            {
+                CollectionAssert.IsSubsetOf(Placeholders(Source.Table, key), args, $"'{key}' fills a name no code gives");
+            }
+        }
+
+        [Test]
+        public void EveryKeyTheCodeAsksFor_IsInTheSource()
+        {
+            var missing = CatalogueKeys().Where(k => k == null || !BaseKeys(Source.Table).Contains(k)).ToArray();
+            CollectionAssert.IsEmpty(missing, "keys the catalogue names that the source table doesn't have");
+        }
+
+        [Test]
+        public void EveryLabelsKey_IsInTheSource()
+        {
+            var missing = LabelKeys().Where(k => !BaseKeys(Source.Table).Contains(k)).Distinct().ToArray();
+            CollectionAssert.IsEmpty(missing, "keys a fixed label names that the source table doesn't have");
+        }
+
+        [Test]
+        public void EverySourceKey_IsNamedByTheCatalogueOrALabel()
+        {
+            var named = new HashSet<string>(CatalogueKeys().Concat(LabelKeys()), StringComparer.Ordinal);
+            var orphans = BaseKeys(Source.Table).Where(k => !named.Contains(k)).ToArray();
+            CollectionAssert.IsEmpty(orphans, "keys nothing reads: add them to LocalizationKeys or drop them");
+        }
+
+        [Test]
+        public void EveryTmpLabelInAScene_SaysWhereItsTextComesFrom()
+        {
+            var unlabelled = new List<string>();
+            foreach (var path in AssetPaths("*.unity"))
+            {
+                var text = File.ReadAllText(path).Replace("\r\n", "\n");
+                var labelled = new HashSet<string>(ComponentObjects(text, ScriptGuid(typeof(LocalizedText))));
+                unlabelled.AddRange(TmpGuids().SelectMany(guid => ComponentObjects(text, guid))
+                    .Where(go => !labelled.Contains(go)).Select(go => $"{path} object {go}"));
+            }
+
+            CollectionAssert.IsEmpty(unlabelled, "TMP labels with no LocalizedText");
+        }
+
+        [Test]
+        public void EveryTmpLabelInAPrefab_SaysWhereItsTextComesFrom_AndAKeyedOneHasAKey()
+        {
+            var problems = new List<string>();
+            foreach (var path in RootPrefabs())
+            {
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    foreach (var label in root.GetComponentsInChildren<TMP_Text>(true))
+                    {
+                        var where = $"{path}: {PathOf(label.transform)}";
+                        if (!label.TryGetComponent<LocalizedText>(out var localized))
+                        {
+                            problems.Add(where + " has no LocalizedText");
+                            continue;
+                        }
+
+                        var fields = new SerializedObject(localized);
+                        if (fields.FindProperty("_source").enumValueIndex == (int)LabelSource.Key &&
+                            string.IsNullOrEmpty(fields.FindProperty("_key").stringValue))
+                        {
+                            problems.Add(where + " is keyed but names no key");
+                        }
+                    }
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+
+            CollectionAssert.IsEmpty(problems);
+        }
+
+        [Test]
+        public void EveryFontATableNames_IsInTheSettings()
+        {
+            var ids = _settings.Fonts.Select(f => f.Id).ToList();
+            CollectionAssert.AllItemsAreUnique(ids);
+            foreach (var font in _settings.Fonts)
+            {
+                Assert.IsNotNull(font.Font, $"script font '{font.Id}' has no font assigned");
+            }
+
+            foreach (var language in _languages.All)
+            {
+                CollectionAssert.IsSubsetOf(language.Fonts, ids, $"{language}'s @fonts");
+            }
+        }
+
+        [Test]
+        public void EveryScriptCharacter_IsInItsLanguagesFonts_AndEveryLanguagesName_InSomeFont()
+        {
+            var glyphs = _settings.Fonts.Where(f => f.Font != null)
+                .ToDictionary(f => f.Id, f => FontCharacters(f.Font, AllScriptCharacters()));
+            var anyFont = new HashSet<char>(glyphs.Values.SelectMany(g => g));
+            var missing = new List<string>();
+            foreach (var language in _languages.All)
+            {
+                var own = language.Fonts.Count == 0
+                    ? anyFont
+                    : new HashSet<char>(language.Fonts.Where(glyphs.ContainsKey).SelectMany(id => glyphs[id]));
+                var lacking = ScriptCharacters(language.Table).Where(c => !own.Contains(c))
+                    .Concat(language.Name.Where(ScriptFontFallback.IsScriptCharacter).Where(c => !anyFont.Contains(c)))
+                    .Distinct().ToArray();
+                if (lacking.Length > 0)
+                {
+                    missing.Add($"{language}: {new string(lacking)}");
+                }
+            }
+
+            CollectionAssert.IsEmpty(missing, "characters no font draws: run Tools/fonts/subset_fonts.py");
+        }
+
+        private static IEnumerable<string> AssetPaths(string pattern)
+        {
+            return Directory.GetFiles("Assets", pattern, SearchOption.AllDirectories)
+                .Select(p => p.Replace('\\', '/'))
+                .Where(p => !SkippedFolders.Any(p.Contains));
+        }
+
+        // Prefabs no other prefab nests: a nested one's labels may leave a key to the prefab around it, so each is
+        // checked inside its outermost prefab, with every override applied.
+        private static IEnumerable<string> RootPrefabs()
+        {
+            var prefabs = AssetPaths("*.prefab").ToList();
+            var nested = new HashSet<string>(prefabs
+                .SelectMany(p => AssetDatabase.GetDependencies(p, false).Where(d => d != p && d.EndsWith(".prefab"))));
+            var tmp = TmpGuids().ToArray();
+            return prefabs.Where(p => !nested.Contains(p) && AssetDatabase.GetDependencies(p, true)
+                .Where(d => d.EndsWith(".prefab"))
+                .Any(d => tmp.Any(File.ReadAllText(d).Contains)));
+        }
+
+        private static IEnumerable<string> TmpGuids()
+        {
+            return new[] { ScriptGuid(typeof(TextMeshProUGUI)), ScriptGuid(typeof(TextMeshPro)) };
+        }
+
+        private static string ScriptGuid(Type type)
+        {
+            var script = AssetDatabase.FindAssets("t:MonoScript " + type.Name)
+                .Select(AssetDatabase.GUIDToAssetPath)
+                .Select(AssetDatabase.LoadAssetAtPath<MonoScript>)
+                .FirstOrDefault(s => s != null && s.GetClass() == type);
+            Assert.IsNotNull(script, $"{type.Name}'s script should be found");
+            AssetDatabase.TryGetGUIDAndLocalFileIdentifier(script, out var guid, out long _);
+            return guid;
+        }
+
+        // The game objects that carry a component of this script, as a scene's YAML writes them.
+        private static IEnumerable<string> ComponentObjects(string yaml, string scriptGuid)
+        {
+            var component = new Regex(@"m_GameObject: \{fileID: (-?\d+)\}\n(?:  .*\n)*?  m_Script: \{fileID: 11500000, guid: " +
+                                      scriptGuid + ", type: 3\\}");
+            return component.Matches(yaml).Cast<Match>().Select(m => m.Groups[1].Value);
+        }
+
+        private static string PathOf(Transform transform)
+        {
+            return transform.parent == null ? transform.name : PathOf(transform.parent) + "/" + transform.name;
+        }
+
+        private IEnumerable<string> LabelKeys()
+        {
+            var keyed = new Regex(@"^  _key: (.+)$", RegexOptions.Multiline);
+            var overridden = new Regex(@"propertyPath: _key\n\s+value: (.+)\n");
+            foreach (var path in AssetPaths("*.prefab").Concat(AssetPaths("*.unity")))
+            {
+                var text = File.ReadAllText(path).Replace("\r\n", "\n");
+                foreach (Match match in keyed.Matches(text).Cast<Match>().Concat(overridden.Matches(text).Cast<Match>()))
+                {
+                    var key = match.Groups[1].Value.Trim();
+                    if (key.Length > 0 && key != "''")
+                    {
+                        yield return key;
+                    }
+                }
+            }
+        }
+
+        // Every key the catalogue names: its constants, and each key a game id maps to.
+        private static IEnumerable<string> CatalogueKeys()
+        {
+            var keys = new List<string>(Constants(typeof(LocalizationKeys)));
             foreach (UpgradeKind kind in Enum.GetValues(typeof(UpgradeKind)))
             {
-                keys.Add(LocalizationKeys.CardTitle(kind));
-                keys.Add(LocalizationKeys.CardDescription(kind));
+                keys.Add(LocalizationKeys.Cards.Name(kind));
+                keys.Add(LocalizationKeys.Cards.Description(kind));
             }
 
             var headsUp = AssetDatabase.LoadAssetAtPath<HeadsUpSettings>(HeadsUpPath);
             Assert.IsNotNull(headsUp, $"{HeadsUpPath} should load");
             foreach (HeadsUpStyleId id in Enum.GetValues(typeof(HeadsUpStyleId)))
             {
-                keys.Add(LocalizationKeys.HeadsUp(id));
+                keys.Add(LocalizationKeys.HeadsUp.Line(id));
                 if (!string.IsNullOrEmpty(headsUp.Style(id)?.DetailWrap))
                 {
-                    keys.Add(LocalizationKeys.HeadsUpDetail(id));
+                    keys.Add(LocalizationKeys.HeadsUp.Detail(id));
                 }
             }
 
             foreach (GraphicsQuality quality in Enum.GetValues(typeof(GraphicsQuality)))
             {
-                keys.Add(LocalizationKeys.Quality(quality));
+                keys.Add(LocalizationKeys.Settings.Quality(quality));
             }
 
-            keys.AddRange(Languages.Select(LocalizationKeys.LanguageName));
-            AssertInEnglish(keys, "the code");
-        }
-
-        [Test]
-        public void EveryProgressColour_HasAName()
-        {
             var palette = AssetDatabase.LoadAssetAtPath<GamePalette>(PalettePath);
             Assert.IsNotNull(palette, $"{PalettePath} should load");
             CollectionAssert.IsNotEmpty(palette.ProgressColorNames);
-            AssertInEnglish(palette.ProgressColorNames.Select(LocalizationKeys.ColorName), "the palette");
+            keys.AddRange(palette.ProgressColorNames.Select(LocalizationKeys.Palette.ColorName));
+            return keys;
         }
 
-        [Test]
-        public void EveryFixedLabelsKey_IsInTheTables()
+        private static HashSet<string> Constants(Type type)
         {
-            var guid = Regex.Match(File.ReadAllText(LocalizedTextMeta), @"guid: (\w+)").Groups[1].Value;
-            var component = new Regex(@"m_Script: \{fileID: 11500000, guid: " + guid + @", type: 3\}\n" +
-                                      @"(?:  .*\n)*?  _key: (.*)\n");
-            var overrideKey = new Regex(@"propertyPath: _key\n\s+value: (.*)\n");
-            var keys = new List<string>();
-            var labels = 0;
-            foreach (var path in Directory.GetFiles("Assets", "*.prefab", SearchOption.AllDirectories)
-                         .Concat(Directory.GetFiles("Assets", "*.unity", SearchOption.AllDirectories)))
+            var values = new HashSet<string>(StringComparer.Ordinal);
+            const BindingFlags flags = BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+            foreach (var field in type.GetFields(flags).Where(f => f.IsLiteral && f.FieldType == typeof(string) &&
+                                                                    !f.IsPrivate))
             {
-                var text = File.ReadAllText(path).Replace("\r\n", "\n");
-                foreach (Match match in component.Matches(text))
-                {
-                    labels++;
-                    keys.Add(match.Groups[1].Value.Trim());
-                }
-
-                keys.AddRange(overrideKey.Matches(text).Cast<Match>().Select(m => m.Groups[1].Value.Trim()));
+                values.Add((string)field.GetRawConstantValue());
             }
 
-            Assert.Greater(labels, 0, "the scan should find the fixed labels");
-            AssertInEnglish(keys.Where(k => k.Length > 0 && k != "''"), "a fixed label");
-        }
-
-        [Test]
-        public void TheChineseFont_HasEveryChineseCharacterTheTablesWrite()
-        {
-            var path = AssetDatabase.GetAssetPath(_settings.CjkFont);
-            Assert.AreEqual(FontEngineError.Success, FontEngine.LoadFontFace(path), $"{path} should load");
-            var characters = new SortedSet<char>();
-            foreach (var language in Languages)
+            foreach (var nested in type.GetNestedTypes(flags))
             {
-                foreach (var key in _tables[language].Keys)
-                {
-                    _tables[language].TryGet(key, out var text);
-                    characters.UnionWith(text.Where(c => c >= FirstCjk));
-                }
+                values.UnionWith(Constants(nested));
             }
 
-            CollectionAssert.IsNotEmpty(characters);
-            var missing = characters.Where(c => !FontEngine.TryGetGlyphIndex(c, out _)).ToArray();
-            CollectionAssert.IsEmpty(missing, $"{path} has no glyph for: {new string(missing)}");
-        }
-
-        private void AssertInEnglish(IEnumerable<string> keys, string asker)
-        {
-            var known = BaseKeys(_tables[Language.English]);
-            var missing = keys.Where(k => !known.Contains(PluralRules.BaseKey(k))).Distinct().ToArray();
-            CollectionAssert.IsEmpty(missing, $"keys {asker} asks for that the tables don't have");
+            return values;
         }
 
         private static HashSet<string> BaseKeys(StringTable table)
         {
-            return new HashSet<string>(table.Keys.Select(PluralRules.BaseKey), StringComparer.Ordinal);
+            return new HashSet<string>(table.Keys.Select(PluralRule.BaseKey), StringComparer.Ordinal);
         }
 
-        // The placeholder numbers a key's text uses, across all its forms: a form may drop the count ("a point").
+        // The names a key's text fills, across all its forms.
         private static HashSet<string> Placeholders(StringTable table, string baseKey)
         {
-            var numbers = new HashSet<string>();
-            foreach (var key in new[] { baseKey, baseKey + PluralRules.One, baseKey + PluralRules.Other })
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            foreach (var key in table.Keys.Where(k => PluralRule.BaseKey(k) == baseKey))
             {
-                if (table.TryGet(key, out var text))
-                {
-                    numbers.UnionWith(Placeholder.Matches(text).Cast<Match>().Select(m => m.Groups[1].Value));
-                }
+                table.TryGet(key, out var text);
+                names.UnionWith(NamedFormat.Names(text));
             }
 
-            return numbers;
+            return names;
+        }
+
+        private static IEnumerable<char> ScriptCharacters(StringTable table)
+        {
+            return table.Keys.SelectMany(k =>
+            {
+                table.TryGet(k, out var text);
+                return text;
+            }).Where(ScriptFontFallback.IsScriptCharacter).Distinct();
+        }
+
+        private HashSet<char> AllScriptCharacters()
+        {
+            return new HashSet<char>(_languages.All.SelectMany(l =>
+                ScriptCharacters(l.Table).Concat(l.Name.Where(ScriptFontFallback.IsScriptCharacter))));
+        }
+
+        private static HashSet<char> FontCharacters(Font font, IEnumerable<char> candidates)
+        {
+            var path = AssetDatabase.GetAssetPath(font);
+            Assert.AreEqual(FontEngineError.Success, FontEngine.LoadFontFace(path), $"{path} should load");
+            return new HashSet<char>(candidates.Where(c => FontEngine.TryGetGlyphIndex(c, out _)));
         }
     }
 }

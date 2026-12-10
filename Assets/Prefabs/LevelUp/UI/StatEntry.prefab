@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 8717775275915221046}
   - component: {fileID: 2630469172185147629}
   - component: {fileID: 4241542687160100890}
+  - component: {fileID: 8652468198983672160}
   m_Layer: 5
   m_Name: Value
   m_TagString: Untagged
@@ -203,6 +204,20 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &8652468198983672160
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8524747204036359633}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
+  _source: 2
+  _key: 
 --- !u!114 &4241542687160100890
 MonoBehaviour:
   m_ObjectHideFlags: 0

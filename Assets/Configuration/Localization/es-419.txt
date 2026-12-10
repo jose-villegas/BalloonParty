@@ -1,0 +1,16 @@
+# Latin American Spanish: only what differs from Spain's Spanish (es), which it inherits.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = es-419
+@name = Español (Latinoamérica)
+@matches = es-419 es-MX es-US es-AR es-BO es-CL es-CO es-CR es-CU es-DO es-EC es-GT es-HN es-NI es-PA es-PE es-PR es-PY es-SV es-UY es-VE
+@plural = one
+@inherits = es
+
+# Launch screen ribbons
+launch.settings = configuración
+
+# Settings menu
+settings.title = Configuración
+
+# Cards
+cards.raise_limits.name = Elevar el nivel

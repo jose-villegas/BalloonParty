@@ -151,34 +151,57 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void Opening_MarksTheLanguageChoice_AndWhatAutoGives()
+        public void Opening_ShowsTheLanguageChoice_AndWhatAutoGives()
         {
-            _language.Choice = LanguageChoice.Spanish;
+            _language.Choice = _language.Find("es");
 
             _choice.Settings.OnNext(Unit.Default);
 
-            Assert.That(_menu.ShownLanguage, Is.EqualTo(LanguageChoice.Spanish));
-            Assert.That(_menu.ShownDetectedLanguage, Is.EqualTo(Language.ChineseSimplified));
+            Assert.That(_menu.ShownLanguage, Is.SameAs(_language.Find("es")));
+            Assert.That(_menu.ShownDetectedLanguage, Is.SameAs(_language.Find("zh-Hans")));
         }
 
         [Test]
-        public void ALanguageButton_ChoosesIt_AndRewritesBothCaptions()
+        public void SteppingForward_FromAuto_ChoosesTheFirstLanguage_AndRewritesBothCaptions()
         {
             _choice.Settings.OnNext(Unit.Default);
             _menu.QualityShows = 0;
 
-            _menu.LanguagePressed.OnNext(LanguageChoice.English);
+            _menu.LanguageSteps.OnNext(1);
 
-            Assert.That(_language.Choice, Is.EqualTo(LanguageChoice.English));
-            Assert.That(_menu.ShownLanguage, Is.EqualTo(LanguageChoice.English));
+            Assert.That(_language.Choice, Is.SameAs(_language.Find("en")));
+            Assert.That(_menu.ShownLanguage, Is.SameAs(_language.Find("en")));
             Assert.That(_menu.QualityShows, Is.EqualTo(1), "the graphics caption is written in the new language");
+        }
+
+        [Test]
+        public void SteppingBack_FromAuto_WrapsToTheLastLanguage()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+
+            _menu.LanguageSteps.OnNext(-1);
+
+            Assert.That(_language.Choice, Is.SameAs(_language.Find("zh-Hans")));
+        }
+
+        [Test]
+        public void SteppingForward_FromTheLastLanguage_ComesRoundToAuto()
+        {
+            _language.Choice = _language.Find("zh-Hans");
+            _choice.Settings.OnNext(Unit.Default);
+
+            _menu.LanguageSteps.OnNext(1);
+
+            Assert.That(_language.Choice, Is.Null);
+            Assert.That(_menu.LanguageShown, Is.True);
+            Assert.That(_menu.ShownLanguage, Is.Null, "Auto shows as no choice, with the language it gives");
         }
 
         [Test]
         public void Closing_KeepsTheLanguageChoice()
         {
             _choice.Settings.OnNext(Unit.Default);
-            _menu.LanguagePressed.OnNext(LanguageChoice.Spanish);
+            _menu.LanguageSteps.OnNext(1);
 
             _menu.Closed.OnNext(Unit.Default);
 

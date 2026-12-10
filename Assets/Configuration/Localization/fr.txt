@@ -1,0 +1,98 @@
+# French. A non-breaking space goes before : ! ? and %, as French sets them.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = fr
+@name = Français
+@matches = fr
+@plural = zero-one
+
+# Launch screen ribbons
+launch.play = jouer
+launch.continue = continuer
+launch.start_over = recommencer
+launch.settings = réglages
+
+# Settings menu
+settings.title = Réglages
+settings.effects = Effets sonores
+settings.music = Musique
+settings.graphics_auto = Graphismes (auto : {quality})
+settings.language = Langue
+settings.language_auto = Auto : {language}
+settings.auto = Auto
+settings.done = Terminé
+settings.restart = Recommencer
+settings.quit = Quitter
+settings.quality.low = Basse
+settings.quality.medium = Moyenne
+settings.quality.high = Haute
+
+# Game over
+gameover.title = Partie terminée
+gameover.level = Niveau {level}
+gameover.points.one = {count:N0} point
+gameover.points.other = {count:N0} points
+gameover.best = record : niveau {level}, {points:N0} points
+gameover.retry = Rejouer le niveau {level}
+gameover.start_over = Recommencer
+gameover.restart = Recommencer
+gameover.boost = Boost
+gameover.ad = PUB
+
+# Popups
+popup.continue = Continuer
+
+# Level up
+levelup.title = Niveau terminé !
+levelup.stats.deflects = Déviations :
+levelup.stats.shields = Boucliers :
+levelup.stats.shots = Tirs :
+levelup.stats.time = Temps :
+levelup.stats.bounces = Rebonds :
+
+# Tooltip
+tooltip.level = Niveau {level}
+tooltip.level_card = Niveau {level} : {card}
+tooltip.bonus_card = Bonus : {card}
+
+# Cards
+cards.capped = Au max
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Stylo en plus
+cards.ball_cap.description = +1 stylo en vol
+cards.faster_reload.name = Mains rapides
+cards.faster_reload.description = Recharge 15 % plus rapide
+cards.shield.name = Peau dure
+cards.shield.description = +1 bouclier sur chaque stylo
+cards.item_odds.name = Belle trouvaille
+cards.item_odds.description = Plus d'objets sur le plateau
+cards.raise_limits.name = Plus haut
+cards.raise_limits.description = +1 à chaque limite de bonus
+cards.snipe_chance.name = Tireur d'élite
+cards.snipe_chance.description = Plus de chances de tir d'élite
+cards.reward_odds.name = Cotillons
+cards.reward_odds.description = Plus de ballons cadeaux
+
+# Heads-ups
+headsup.ready = prêt
+headsup.bounce_pickup.one = +{count} <i>rebond</i>
+headsup.bounce_pickup.other = +{count} <i>rebonds</i>
+headsup.bounce_wall = -1 <i>rebond</i>
+headsup.bounce_wall_last = -1 <i>rebond</i>
+headsup.ricochet = x{count} <i>ricochet</i>
+headsup.ricochet.detail.one = +{count} <i>rebond</i>
+headsup.ricochet.detail.other = +{count} <i>rebonds</i>
+headsup.streak = x{count} !
+headsup.speed_tap = <i>tape !</i>
+headsup.pierce = <i>perce !</i>
+headsup.shattered.one = x{count} <i>éclaté !</i>
+headsup.shattered.other = x{count} <i>éclatés !</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>terminé !</i>
+headsup.rainbow = <i>couleur libre !</i>
+headsup.snipe_ready = <i>tir d'élite !</i>
+
+# Balloon colours, by palette id
+palette.green = Vert
+palette.red = Rouge
+palette.blue = Bleu
+palette.purple = Violet

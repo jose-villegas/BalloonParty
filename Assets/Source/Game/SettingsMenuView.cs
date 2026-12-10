@@ -11,13 +11,13 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons
-    ///     (Auto, Low, Medium, High) and one of language buttons (Auto, then each language in its own name), over a
-    ///     backdrop that closes it. The game's has the run's actions too, Restart level and Quit. Wire each slider's On
-    ///     Value Changed to <see cref="EffectsChanged" /> or <see cref="MusicChanged" />, each graphics button's On Click
-    ///     to <see cref="ChooseQuality" /> with its <see cref="GraphicsQualityChoice" /> as a number, each language
-    ///     button's to <see cref="ChooseLanguage" /> with its <see cref="LanguageChoice" /> as a number, Restart level's
-    ///     to <see cref="RestartLevel" />, Quit's to <see cref="Quit" />, and Done's and the backdrop's to
-    ///     <see cref="Close" />. <see cref="LaunchSettingsController" /> and
+    ///     (Auto, Low, Medium, High) and a language stepper (the language in its own name between a back and a forward
+    ///     arrow, Auto first), over a backdrop that closes it. The game's has the run's actions too, Restart level and
+    ///     Quit. Wire each slider's On Value Changed to <see cref="EffectsChanged" /> or <see cref="MusicChanged" />,
+    ///     each graphics button's On Click to <see cref="ChooseQuality" /> with its <see cref="GraphicsQualityChoice" />
+    ///     as a number, the stepper's arrows to <see cref="StepLanguage" /> with -1 or 1 (and the name itself with 1),
+    ///     Restart level's to <see cref="RestartLevel" />, Quit's to <see cref="Quit" />, and Done's and the
+    ///     backdrop's to <see cref="Close" />. <see cref="LaunchSettingsController" /> and
     ///     <see cref="GameSettingsController" /> open it and keep the settings.
     /// </summary>
     public class SettingsMenuView : MonoBehaviour, ISettingsMenuView
@@ -31,18 +31,15 @@ namespace BalloonParty.Game
         [Tooltip("Over the graphics buttons; says what Auto gives this device.")]
         [SerializeField] private TMP_Text _qualityCaption;
 
-        [Tooltip("Each language button's chosen look, in the order of LanguageChoice: shown on the chosen one.")]
-        [SerializeField] private GameObject[] _languageChosen = Array.Empty<GameObject>();
-
-        [Tooltip("Over the language buttons; says which language Auto gives this device.")]
-        [SerializeField] private TMP_Text _languageCaption;
+        [Tooltip("The language stepper's labels: each writes the chosen language's name, or Auto and the device's.")]
+        [SerializeField] private TMP_Text[] _languageLabels = Array.Empty<TMP_Text>();
 
         [Inject] private ILocalizer _localizer;
 
         private readonly Subject<float> _effectsChanged = new();
         private readonly Subject<float> _musicChanged = new();
         private readonly Subject<GraphicsQualityChoice> _qualityPressed = new();
-        private readonly Subject<LanguageChoice> _languagePressed = new();
+        private readonly Subject<int> _languageStepped = new();
         private readonly Subject<Unit> _restartPressed = new();
         private readonly Subject<Unit> _quitPressed = new();
         private readonly Subject<Unit> _closed = new();
@@ -53,7 +50,7 @@ namespace BalloonParty.Game
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => _qualityPressed;
 
-        IObservable<LanguageChoice> ISettingsMenuView.LanguageChosen => _languagePressed;
+        IObservable<int> ISettingsMenuView.LanguageStepped => _languageStepped;
 
         IObservable<Unit> ISettingsMenuView.RestartPressed => _restartPressed;
 
@@ -66,7 +63,7 @@ namespace BalloonParty.Game
             _effectsChanged.Dispose();
             _musicChanged.Dispose();
             _qualityPressed.Dispose();
-            _languagePressed.Dispose();
+            _languageStepped.Dispose();
             _restartPressed.Dispose();
             _quitPressed.Dispose();
             _closed.Dispose();
@@ -84,18 +81,22 @@ namespace BalloonParty.Game
             MarkChosen(_qualityChosen, (int)choice);
             if (_qualityCaption != null)
             {
-                _qualityCaption.text = _localizer.Format(LocalizationKeys.SettingsGraphicsAuto,
-                    _localizer.Get(LocalizationKeys.Quality(detected)));
+                _qualityCaption.text = _localizer.Format(LocalizationKeys.Settings.GraphicsAuto,
+                    LocalizationArgs.Quality, _localizer.Get(LocalizationKeys.Settings.Quality(detected)));
             }
         }
 
-        void ISettingsMenuView.ShowLanguage(LanguageChoice choice, Language detected)
+        void ISettingsMenuView.ShowLanguage(Language choice, Language detected)
         {
-            MarkChosen(_languageChosen, (int)choice);
-            if (_languageCaption != null)
+            var text = choice != null
+                ? choice.Name
+                : _localizer.Format(LocalizationKeys.Settings.LanguageAuto, LocalizationArgs.Language, detected.Name);
+            foreach (var label in _languageLabels)
             {
-                _languageCaption.text = _localizer.Format(LocalizationKeys.SettingsLanguageAuto,
-                    _localizer.Get(LocalizationKeys.LanguageName(detected)));
+                if (label != null)
+                {
+                    label.text = text;
+                }
             }
         }
 
@@ -122,12 +123,10 @@ namespace BalloonParty.Game
             }
         }
 
-        public void ChooseLanguage(int choice)
+        /// <summary>The language stepper: -1 back, 1 forward, round the list from Auto.</summary>
+        public void StepLanguage(int step)
         {
-            if (Enum.IsDefined(typeof(LanguageChoice), choice))
-            {
-                _languagePressed.OnNext((LanguageChoice)choice);
-            }
+            _languageStepped.OnNext(Math.Sign(step));
         }
 
         public void RestartLevel()

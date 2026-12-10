@@ -1,0 +1,104 @@
+# Russian: counted keys have one, few, many and other forms.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = ru
+@name = Русский
+@matches = ru
+@plural = east-slavic
+@fonts = lxgw-bright
+
+# Launch screen ribbons
+launch.play = играть
+launch.continue = продолжить
+launch.start_over = заново
+launch.settings = настройки
+
+# Settings menu
+settings.title = Настройки
+settings.effects = Звуковые эффекты
+settings.music = Музыка
+settings.graphics_auto = Графика (авто: {quality})
+settings.language = Язык
+settings.language_auto = Авто: {language}
+settings.auto = Авто
+settings.done = Готово
+settings.restart = Заново
+settings.quit = Выйти
+settings.quality.low = Низкое
+settings.quality.medium = Среднее
+settings.quality.high = Высокое
+
+# Game over
+gameover.title = Игра окончена
+gameover.level = Уровень {level}
+gameover.points.one = {count:N0} очко
+gameover.points.few = {count:N0} очка
+gameover.points.many = {count:N0} очков
+gameover.points.other = {count:N0} очка
+gameover.best = рекорд: уровень {level}, {points:N0} оч.
+gameover.retry = Повторить уровень {level}
+gameover.start_over = Начать заново
+gameover.restart = Заново
+gameover.boost = Бонус
+gameover.ad = AD
+
+# Popups
+popup.continue = Продолжить
+
+# Level up
+levelup.title = Уровень пройден!
+levelup.stats.deflects = Отражения:
+levelup.stats.shields = Щиты:
+levelup.stats.shots = Броски:
+levelup.stats.time = Время:
+levelup.stats.bounces = Отскоки:
+
+# Tooltip
+tooltip.level = Уровень {level}
+tooltip.level_card = Уровень {level}: {card}
+tooltip.bonus_card = Бонус: {card}
+
+# Cards
+cards.capped = Максимум
+cards.bonus_ribbon = Бонус
+cards.ball_cap.name = Лишняя ручка
+cards.ball_cap.description = +1 ручка в полёте
+cards.faster_reload.name = Ловкие руки
+cards.faster_reload.description = Перезарядка на 15% быстрее
+cards.shield.name = Толстая кожа
+cards.shield.description = +1 щит на каждой ручке
+cards.item_odds.name = Удачная находка
+cards.item_odds.description = Больше предметов на поле
+cards.raise_limits.name = Выше планка
+cards.raise_limits.description = +1 к каждому лимиту бонусов
+cards.snipe_chance.name = Снайпер
+cards.snipe_chance.description = Выше шанс снайперского броска
+cards.reward_odds.name = Праздничные подарки
+cards.reward_odds.description = Больше шаров с подарками
+
+# Heads-ups
+headsup.ready = готов
+headsup.bounce_pickup.one = +{count} <i>отскок</i>
+headsup.bounce_pickup.few = +{count} <i>отскока</i>
+headsup.bounce_pickup.many = +{count} <i>отскоков</i>
+headsup.bounce_pickup.other = +{count} <i>отскока</i>
+headsup.bounce_wall = -1 <i>отскок</i>
+headsup.bounce_wall_last = -1 <i>отскок</i>
+headsup.ricochet = x{count} <i>рикошет</i>
+headsup.ricochet.detail.one = +{count} <i>отскок</i>
+headsup.ricochet.detail.few = +{count} <i>отскока</i>
+headsup.ricochet.detail.many = +{count} <i>отскоков</i>
+headsup.ricochet.detail.other = +{count} <i>отскока</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>тап!</i>
+headsup.pierce = <i>насквозь!</i>
+headsup.shattered = x{count} <i>вдребезги!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour}: <i>готово!</i>
+headsup.rainbow = <i>любой цвет!</i>
+headsup.snipe_ready = <i>снайпер!</i>
+
+# Balloon colours, by palette id
+palette.green = Зелёный
+palette.red = Красный
+palette.blue = Синий
+palette.purple = Фиолетовый

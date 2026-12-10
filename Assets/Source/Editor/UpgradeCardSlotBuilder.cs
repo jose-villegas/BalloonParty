@@ -103,6 +103,9 @@ namespace BalloonParty.Editor
             StyleLabel(title, new Vector2(0f, 0.62f), Vector2.one, 6f, 10f, "Card");
             StyleLabel(description, new Vector2(0f, 0.2f), new Vector2(1f, 0.62f), 4f, 7f, "What the card does");
             StyleLabel(stacks, Vector2.zero, new Vector2(1f, 0.2f), 4f, 6f, "0/3");
+            UiTheme.WrittenByCode(title);
+            UiTheme.WrittenByCode(description);
+            UiTheme.Verbatim(stacks);
 
             var view = card.AddComponent<UpgradeCardView>();
             var fields = new SerializedObject(view);

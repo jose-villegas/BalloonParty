@@ -29,7 +29,7 @@ Each kind of heads-up has a look of its own, so the player reads what happened f
 | `xn ricochet` | Plum `#8E3B8E` | 1.1× | Bold | ×(1 + 0.25·log2 n), up to 1.6× |
 | `+n bounce` under a ricochet chain that has paid n shields | Blue, as a pickup | 0.65× of the ricochet line | Bold | With the ricochet line |
 
-- **Words in italics, numbers upright**, through rich text in the string tables' lines (`+{0} <i>bounce</i>`), so each language italicises its own words.
+- **Words in italics, numbers upright**, through rich text in the string tables' lines (`+{count} <i>bounce</i>`), so each language italicises its own words.
 - **Luminance reads, hue means.** Legibility comes from dark ink on the cream halo, not from colour, which only says what kind of event it was. The sign, the word and the place say it too, so nothing depends on colour alone.
 - **Colour-blind safe pairs.** Gains are blue and losses orange-red, the pair that survives red-green colour blindness (Okabe-Ito / Wong 2011); the inks are duller than the flat balloon colours, so a heads-up is never mistaken for a balloon.
 - **Emphasis follows consequence, not frequency.** A wall spends a shield on nearly every flight, so it stays quiet (frequent, non-actionable alerts teach players to ignore them); only the wall that leaves the ball on its last shield, after which the next wall ends the flight, is loud.

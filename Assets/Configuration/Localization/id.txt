@@ -1,0 +1,94 @@
+# Indonesian: no plural forms.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = id
+@name = Bahasa Indonesia
+@matches = id in
+@plural = none
+
+# Launch screen ribbons
+launch.play = main
+launch.continue = lanjut
+launch.start_over = ulang dari awal
+launch.settings = pengaturan
+
+# Settings menu
+settings.title = Pengaturan
+settings.effects = Efek suara
+settings.music = Musik
+settings.graphics_auto = Grafis (otomatis: {quality})
+settings.language = Bahasa
+settings.language_auto = Otomatis: {language}
+settings.auto = Otomatis
+settings.done = Selesai
+settings.restart = Ulangi
+settings.quit = Keluar
+settings.quality.low = Rendah
+settings.quality.medium = Sedang
+settings.quality.high = Tinggi
+
+# Game over
+gameover.title = Permainan selesai
+gameover.level = Level {level}
+gameover.points = {count:N0} poin
+gameover.best = rekor: level {level}, {points:N0} poin
+gameover.retry = Ulangi level {level}
+gameover.start_over = Mulai dari awal
+gameover.restart = Ulangi
+gameover.boost = Boost
+gameover.ad = AD
+
+# Popups
+popup.continue = Lanjut
+
+# Level up
+levelup.title = Naik level!
+levelup.stats.deflects = Tangkisan:
+levelup.stats.shields = Perisai:
+levelup.stats.shots = Lemparan:
+levelup.stats.time = Waktu:
+levelup.stats.bounces = Pantulan:
+
+# Tooltip
+tooltip.level = Level {level}
+tooltip.level_card = Level {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maksimal
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Pena ekstra
+cards.ball_cap.description = +1 pena di udara
+cards.faster_reload.name = Tangan cepat
+cards.faster_reload.description = Isi ulang 15% lebih cepat
+cards.shield.name = Kulit tebal
+cards.shield.description = +1 perisai di setiap pena
+cards.item_odds.name = Temuan beruntung
+cards.item_odds.description = Lebih banyak item di papan
+cards.raise_limits.name = Naikkan batas
+cards.raise_limits.description = +1 untuk setiap batas bonus
+cards.snipe_chance.name = Penembak jitu
+cards.snipe_chance.description = Peluang tembakan jitu naik
+cards.reward_odds.name = Kado pesta
+cards.reward_odds.description = Peluang balon hadiah naik
+
+# Heads-ups
+headsup.ready = siap
+headsup.bounce_pickup = +{count} <i>pantulan</i>
+headsup.bounce_wall = -1 <i>pantulan</i>
+headsup.bounce_wall_last = -1 <i>pantulan</i>
+headsup.ricochet = x{count} <i>rikoset</i>
+headsup.ricochet.detail = +{count} <i>pantulan</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>ketuk!</i>
+headsup.pierce = <i>tembus!</i>
+headsup.shattered = x{count} <i>pecah!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>selesai!</i>
+headsup.rainbow = <i>warna apa saja!</i>
+headsup.snipe_ready = <i>jitu!</i>
+
+# Balloon colours, by palette id
+palette.green = Hijau
+palette.red = Merah
+palette.blue = Biru
+palette.purple = Ungu

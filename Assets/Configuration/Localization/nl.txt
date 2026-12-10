@@ -1,0 +1,97 @@
+# Dutch.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = nl
+@name = Nederlands
+@matches = nl
+@plural = one
+
+# Launch screen ribbons
+launch.play = spelen
+launch.continue = doorgaan
+launch.start_over = opnieuw
+launch.settings = instellingen
+
+# Settings menu
+settings.title = Instellingen
+settings.effects = Geluidseffecten
+settings.music = Muziek
+settings.graphics_auto = Graphics (auto: {quality})
+settings.language = Taal
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Klaar
+settings.restart = Herstarten
+settings.quit = Stoppen
+settings.quality.low = Laag
+settings.quality.medium = Middel
+settings.quality.high = Hoog
+
+# Game over
+gameover.title = Game over
+gameover.level = Level {level}
+gameover.points.one = {count:N0} punt
+gameover.points.other = {count:N0} punten
+gameover.best = record: level {level}, {points:N0} punten
+gameover.retry = Level {level} opnieuw
+gameover.start_over = Opnieuw beginnen
+gameover.restart = Herstarten
+gameover.boost = Boost
+gameover.ad = AD
+
+# Popups
+popup.continue = Doorgaan
+
+# Level up
+levelup.title = Level gehaald!
+levelup.stats.deflects = Afketsingen:
+levelup.stats.shields = Schilden:
+levelup.stats.shots = Worpen:
+levelup.stats.time = Tijd:
+levelup.stats.bounces = Stuiters:
+
+# Tooltip
+tooltip.level = Level {level}
+tooltip.level_card = Level {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maximaal
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Extra pen
+cards.ball_cap.description = +1 pen in de lucht
+cards.faster_reload.name = Snelle handen
+cards.faster_reload.description = 15% sneller herladen
+cards.shield.name = Dikke huid
+cards.shield.description = +1 schild op elke pen
+cards.item_odds.name = Geluksvondst
+cards.item_odds.description = Meer voorwerpen op het bord
+cards.raise_limits.name = De lat hoger
+cards.raise_limits.description = +1 op elke bonuslimiet
+cards.snipe_chance.name = Scherpschutter
+cards.snipe_chance.description = Meer kans op een snipe
+cards.reward_odds.name = Feestcadeautjes
+cards.reward_odds.description = Meer kans op cadeauballonnen
+
+# Heads-ups
+headsup.ready = klaar
+headsup.bounce_pickup.one = +{count} <i>stuiter</i>
+headsup.bounce_pickup.other = +{count} <i>stuiters</i>
+headsup.bounce_wall = -1 <i>stuiter</i>
+headsup.bounce_wall_last = -1 <i>stuiter</i>
+headsup.ricochet = x{count} <i>ketsschot</i>
+headsup.ricochet.detail.one = +{count} <i>stuiter</i>
+headsup.ricochet.detail.other = +{count} <i>stuiters</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>tik!</i>
+headsup.pierce = <i>doorboord!</i>
+headsup.shattered = x{count} <i>geknapt!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>klaar!</i>
+headsup.rainbow = <i>elke kleur!</i>
+headsup.snipe_ready = <i>snipe!</i>
+
+# Balloon colours, by palette id
+palette.green = Groen
+palette.red = Rood
+palette.blue = Blauw
+palette.purple = Paars

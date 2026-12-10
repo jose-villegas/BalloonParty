@@ -38,7 +38,6 @@ MonoBehaviour:
     _cards:
     - _kind: 0
       _title: Extra Pen
-      _description: +1 pen in flight
       _amount: 1
       _maxStacks: 3
       _weight: 1
@@ -46,7 +45,6 @@ MonoBehaviour:
       _dealtFirst: 0
     - _kind: 1
       _title: Quick Hands
-      _description: Reload 15% faster
       _amount: 0.15
       _maxStacks: 4
       _weight: 1
@@ -54,7 +52,6 @@ MonoBehaviour:
       _dealtFirst: 0
     - _kind: 2
       _title: Thick Skin
-      _description: +1 shield on every pen
       _amount: 1
       _maxStacks: 3
       _weight: 1
@@ -62,7 +59,6 @@ MonoBehaviour:
       _dealtFirst: 0
     - _kind: 3
       _title: Lucky Find
-      _description: More items on the board
       _amount: 0.1
       _maxStacks: 4
       _weight: 1
@@ -70,7 +66,6 @@ MonoBehaviour:
       _dealtFirst: 0
     - _kind: 4
       _title: Raise the Bar
-      _description: +1 to every bonus limit
       _amount: 1
       _maxStacks: 2
       _weight: 0.5
@@ -78,7 +73,6 @@ MonoBehaviour:
       _dealtFirst: 0
     - _kind: 5
       _title: Sharpshooter
-      _description: Increased Snipe chance
       _amount: 0.01
       _maxStacks: 3
       _weight: 1
@@ -86,7 +80,6 @@ MonoBehaviour:
       _dealtFirst: 1
     - _kind: 6
       _title: Party Favors
-      _description: Increased gift balloon chance
       _amount: 0.25
       _maxStacks: 3
       _weight: 1

@@ -2,10 +2,11 @@
 
 # Localization
 
-> Plan for showing the game's text in English, Spanish and Chinese (Simplified): where the text lives, how a
-> language is chosen and kept, how text built from parts is worded, and which fonts draw it.
+> Plan for showing the game's text in as many languages as are standard for a mobile game: how the text is
+> organised so it maps onto any language, where it lives, how a language is chosen and kept, how text built from
+> parts is worded, which scripts the game draws and in which fonts, and which it leaves out.
 
-**Status:** built on 2026-12-10, awaiting the owner's in-editor and on-device look (§9). The code lives in
+**Status:** built on 2026-12-10, awaiting the owner's in-editor and on-device look (§11). The code lives in
 `Assets/Source/Localization/` (see its README).
 
 ## 1. What the game writes
@@ -16,125 +17,184 @@ writes it:
 | Where | Text | Written by |
 |---|---|---|
 | Launch screen ribbons | play, continue, start over, settings | `LaunchChoiceController` (`launch.*`) |
-| Settings menu (launch and game) | Settings, Sound effects, Music, Graphics (Auto: …), Language (Auto: …), Auto/Low/Medium/High, English/Español/中文, Done, Restart, Quit | `LocalizedText` labels in `Launcher.unity` and `GameCanvas.prefab`; the two captions by `SettingsMenuView` |
-| Game over | Game Over, Level {0}, {0:N0} points, best: level {0}, {1:N0} points, Retry level {0}, Start over, Boost, AD | `GameOverScreen` for the lines with numbers; `LocalizedText` labels in `GameOver.prefab` |
-| Level up | Level up!, Continue, Deflects:/Shields:/Shots:/Time:/Bounces: | `LocalizedText` in `Popup.prefab` and `StatEntry.prefab`, keyed by overrides in `LevelUp.prefab` |
-| Tooltip | Level {0}, Level {0}: {1}, Bonus: {0} | `LevelUpPopUp` and `TooltipBanner` |
-| Cards | seven titles and descriptions (Extra Pen … Party Favors), Capped, the Bonus ribbon | `UpgradeCardText`, `UpgradeCardView`, `CardRevealView` |
+| Settings menu (launch and game) | Settings, Sound effects, Music, Graphics (Auto: …), Auto/Low/Medium/High, Language, the language stepper, Done, Restart, Quit | keyed labels in `Launcher.unity` and `GameCanvas.prefab`; the graphics caption and the stepper by `SettingsMenuView` |
+| Game over | Game Over, Level {level}, {count} points, best: level {level}, {points} points, Retry level {level}, Start over, Boost, AD | `GameOverScreen` for the lines with numbers; keyed labels in `GameOver.prefab` |
+| Level up | Level up!, Continue, Deflects:/Shields:/Shots:/Time:/Bounces: | keyed labels in `Popup.prefab` and `StatEntry.prefab`, their keys set by overrides in `LevelUp.prefab` |
+| Tooltip | Level {level}, Level {level}: {card}, Bonus: {card} | `LevelUpPopUp` and `TooltipBanner` |
+| Cards | seven names and descriptions (Extra Pen … Party Favors), Capped, the Bonus ribbon | `UpgradeCardText`, `UpgradeCardView`, `CardRevealView` |
 | Heads-ups | ready, +n bounce, -1 bounce, xn ricochet (+n bounce under it), xn!, tap!, pierce!, xn shattered!, -1, {colour} done, any colour!, snipe! | `HeadsUpLayer` (`headsup.*`) |
-| Colour names | Green, Red, Blue, Purple, in "{colour} done" | `HeadsUpLayer` (`color.*`) |
+| Colour names | Green, Red, Blue, Purple, in "{colour} done" | `HeadsUpLayer` (`palette.*`) |
 
 Not text to translate: the "Balloon Party!" logo (the brand, drawn letter by letter in colours), numbers and
 times, the `x` of the night bonus and streak notices, the game-over `?` mark, the telemetry placeholder `--`,
 log lines and the cheat console (which compiles out of release builds). Item and gift balloon names are not
-shown as text anywhere, and the game has no tutorial or lesson text, so neither has strings.
+shown as text anywhere, and the game has no tutorial or lesson text, so neither has strings. The game writes
+about seventy strings, short ones: that is what makes a wide set of languages cheap.
 
-## 2. Approach: a string-table service of the game's own
+## 2. First: text organised so any language maps onto it
+
+Before any table is written, every string has one place it comes from and one name:
+
+- **One catalogue of keys**, `LocalizationKeys`, one nested class per screen or feature, named for its folder:
+  `LocalizationKeys.GameOver.Retry` is `gameover.retry`, `LocalizationKeys.Cards.Name(UpgradeKind.BallCap)` is
+  `cards.ball_cap.name`. A key is `feature.thing` in lower snake case. Code names keys only from the catalogue,
+  never as literals. Keys that follow a game id (a card's kind, a heads-up's style, a quality) are mapped one by
+  one in a switch, so a new id fails the tests until it has its keys, and renaming an enum member never silently
+  renames a key.
+- **One component on every label.** Every TMP label in a scene or prefab carries a `LocalizedText`, which says
+  where its text comes from: a key (fixed text such as "Done"), code (a script writes it from the tables, such as
+  the game-over lines) or verbatim (no words: a score, a count, an arrow). A test fails on a label without one,
+  and on a keyed label with no key once its prefab's overrides are applied.
+- **No player-facing text in configuration.** The card descriptions left `RunConfig`; a card's title stays only
+  as its id in saved runs, which the player never sees.
+- **Text built from parts uses named placeholders**: `Level {level}: {card}`, never `{0}: {1}`, so a translator
+  sees what each value is and a language can order them as its grammar wants (`第{level}关：{card}`). The names
+  are `LocalizationArgs`; a test fails on a translation whose names differ from the source's.
+- **The naming scheme is documented** in the Localization README, with how to add a language and what the tests
+  check.
+
+## 3. Approach: a string-table service of the game's own
 
 `com.unity.localization` is not installed. It would bring Addressables and string tables authored as assets in
-the Editor's own windows, so nothing about it can be built or checked outside the Editor, and its smart strings
-and locale selectors are more than three languages need. The game instead keeps a small service:
+the Editor's own windows, so nothing about it could be built or checked outside the Editor. The game keeps a
+small service instead:
 
-- **Tables** are plain text, one file per language under `Assets/Configuration/Localization/`: `en.txt`,
-  `es.txt`, `zh-Hans.txt`. A line is `key = value`; `#` starts a comment; `\n` in a value is a line break. A
-  table is easy to diff, review and hand to a translator, and an EditMode test reads all three.
-- **`LocalizationSettings`** (a configuration asset, read as `ILocalizationSettings`) holds the three tables and
-  the CJK font.
-- **`Localizer`** (`ILocalizer`) holds the tables and the current language, and looks up and formats keys.
-- **`LanguageSelection`** (`ILanguageSelection`) holds the player's choice, Auto or a language, and keeps it.
+- **Tables** are plain text, one file per language under `Assets/Configuration/Localization/`, named by code
+  (`pt-BR.txt`). A line is `key = value`; `#` starts a comment. A table is easy to diff, review and hand to a
+  translator.
+- **A table says which language it is** in its header: `@code`, `@name` (its name for itself), `@matches` (the
+  device locales it is picked for), `@plural` (its plural rule), `@fonts` (its script fonts) and `@inherits` (a
+  table it takes missing keys from). So languages are data: **adding a language is adding one table and listing
+  it** in `LocalizationSettings`, with no code change, and the tests cover it as they find it.
+- **`LocalizationSettings`** (read as `ILocalizationSettings`) lists the tables, the source first, and the script
+  fonts. **`Localizer`** (`ILocalizer`) looks keys up and fills templates; **`LanguageSelection`**
+  (`ILanguageSelection`) holds the player's choice. Everything is registered in `AppLifetimeScope`, since the
+  launch screen and the game both write text.
 
-Everything is registered in `AppLifetimeScope`, since the launch screen and the game both write text.
+## 4. The languages
 
-## 3. Choosing the language
+English (the source); Spanish as written in Spain, and Latin American Spanish, which inherits Spain's table and
+gives only what differs (Configuración, Elevar el nivel); Brazilian Portuguese and European Portuguese as two full
+tables, each in its own usage (você/tu, "Configurações"/"Definições", quicadas/ressaltos, Bônus/Bónus, the
+Brazilian rule that reads 0 as singular); French, German, Italian, Dutch, Polish, Russian, Turkish, Finnish,
+Indonesian, Vietnamese, Japanese, and Chinese in Simplified and Traditional characters. Korean is the one
+standard language not yet in: Hangul draws fine in TextMesh Pro, but no font on hand has it, and adding one
+(Jua, OFL, from Google Fonts) is a download waiting for the owner's approval. With the font, Korean is one table.
 
-The choice is `Auto` (follow the device) or one of the three languages, like the graphics quality's choice.
-Auto reads `Application.systemLanguage`: Spanish is Spanish, any Chinese is Simplified Chinese, and every other
-language is English. The settings menu has a Language well under Graphics: its caption says what Auto gives
-("Language (Auto: Español)"), Auto across the well, and a button per language under it, each named in its own
-language (English, Español, 中文), so a player who can't read the current language still finds theirs. A press
-switches at once; closing the menu keeps the choice in `PlayerPrefs` (`Language`, by name, as the graphics
-choice is kept).
+**Choosing.** The choice is Auto (follow the device) or a language. Auto reads the device's locale tag (on
+Android `Locale.getDefault()`, which carries the region and script; elsewhere the .NET culture where it agrees
+with `Application.systemLanguage`) and picks the table whose `@matches` pattern fits it most specifically: a
+Brazilian device gets `pt-BR`, any other Portuguese one `pt-PT`; Mexico and the rest of Latin America `es-419`,
+Spain `es`; mainland China, Singapore and a bare `zh` Simplified Chinese, Taiwan, Hong Kong and Macao
+Traditional. A locale no table fits reads English. The settings menu's language control is a stepper, the
+language's name for itself between a back and a forward arrow, Auto first ("Auto: Español (España)"); a list of
+buttons could not hold eighteen languages. A step switches at once; closing the menu keeps the choice in
+`PlayerPrefs` by code, and a kept code no table has any more reads as Auto.
 
-## 4. Keys
+## 5. Plurals and text built from parts
 
-Keys are dotted, lower case, by screen: `settings.music`, `gameover.retry`, `levelup.stat.deflects`. Code that
-picks text by key names it from `LocalizationKeys`. Some keys are built from an id the game already has, so a
-new id needs only table lines:
+A counted key has a form per CLDR category its language reads (`key.one`, `key.few`, `key.many`, `key.other`);
+`Localizer.Plural(key, count)` picks the form by the table's rule and fills `{count}`. The rules are `none`
+(Japanese, Chinese, Indonesian, Vietnamese), `one` (1 alone: English, Spanish, German, Italian, Dutch, Finnish,
+Turkish, European Portuguese), `zero-one` (0 and 1: French, Brazilian Portuguese), `east-slavic` (Russian: 1, 21
+one; 2-4, 22-24 few; the rest many) and `polish` (1 one; 2-4, 22-24 few; the rest many). A table may give one
+text for every count (Turkish keeps a noun after a number singular). Numbers in text are written in the
+language's culture (`1.234` in Spanish, `1 234` in French), not the device's.
 
-- a card's title and description: `card.<UpgradeKind>.title` and `.description` (`card.BallCap.title`);
-- a heads-up's line: `headsup.<HeadsUpStyleId>` (`headsup.Ricochet`), and `.detail` for its second line;
-- a colour's name: `color.<palette id>` (`color.Green`).
-
-A card's title in `RunConfig` stays as its identity (the run save records cards by it) and as the English
-source; the screens write the table's.
-
-## 5. Text built from parts
-
-A value is a `string.Format` template, so each language puts the numbers where its grammar wants them:
-`Level {0}`, `Nivel {0}`, `第{0}关`. Numbers inside the text follow the device's number format, as the HUD
-counters already do (`{0:N0}`); heads-ups write plain integers.
-
-Plurals: a key can have forms `key.one` and `key.other` in place of `key`. `Localizer.Plural(key, count)` picks
-one by the language's rule (English and Spanish: one for 1, other otherwise; Chinese has no plural, so always
-other) and formats it with the count; a table that has only `key` uses it for every count. English keeps its
-game-shorthand "+2 bounce", Spanish writes "+2 rebotes".
-
-A heads-up's look stays in `HeadsUpSettings`: its colour, size, and the detail line's smaller size and blue,
-which wrap the table's detail text. Italics that stress a word are part of the wording and sit in the table
-(`x{0} <i>shattered!</i>`).
+A heads-up's look stays in `HeadsUpSettings` (colour, size, the detail line's wrap); italics that stress a word
+are part of the wording and sit in the table (`x{count} <i>shattered!</i>`).
 
 ## 6. When a key is missing
 
-`Get` looks in the current language's table, then English's. A key found only in English is written in English
-and logged once as a warning (`Log.Warn("Localization", …)`), so an untranslated line shows in the console but
-never as a blank. A key in no table is logged once as an error and written as the key itself, which is what a
-tester sees on screen. The EditMode tests stop either reaching a build: every key is in all three tables, every
-key the code names is in them, and so is every key the scenes and prefabs name.
+A lookup tries the current language's table, then the tables it inherits from, then the source. A key reached
+in the source for a language that doesn't inherit from it is written in English and logged once as a warning; a
+key in no table is logged once as an error and written as the key itself, which is what a tester sees. The
+EditMode tests stop either reaching a build: every source key is in every table or the table it inherits, every
+key the catalogue and the labels name is in the source, and the source has no key nothing names.
 
-## 7. Fonts
+## 7. Text that fits
 
-| Font | Used for | Latin | Spanish á é í ó ú ñ ¿ ¡ | Chinese |
-|---|---|---|---|---|
-| Patrick Hand SDF (dynamic) | heads-ups, tooltip, card ribbons, launch ribbons, the best line | yes | yes | no |
-| Rounds Black SDF (static, 96 glyphs) | menus, buttons, HUD numbers, game-over titles | yes | **no** | no |
-| Liberation Sans SDF | TMP's default, the last fallback | yes | yes | no |
+Translations run longer than English (Finnish "Rimaa korkeammalle", German "Einstellungen", French "Partie
+terminée"). Every worded label shrinks to fit its box rather than spill or cut: `LocalizedText` turns on TMP's
+auto-size, from the authored size down to 60% of it, on any label not already sizing itself. The heads-up line,
+whose size its style sets, keeps its size. Where 60% is still too big the label overflows rather than truncate,
+so a long word shows whole; the in-editor look (§11) finds those.
 
-Chinese comes from **ZCOOL KuaiLe** (`Assets/Fonts/ZCOOLKuaiLe-Regular.ttf`), a rounded, playful face that sits
-with both of the game's: it covers all 6,763 characters of GB2312 and Chinese punctuation, and it is under the
-SIL Open Font License 1.1 with no Reserved Font Name, which allows bundling it in the game (its licence ships
-beside it). `CjkFontFallback` makes a dynamic TMP font asset from it when the app starts and puts it in TMP's
-global fallback list, so every font in the game falls back to it for Chinese; when the language is Chinese it
-renders the whole Chinese table's characters into the atlas at once, so the first Chinese line has no hitch,
-and logs any character the font lacks. An EditMode test checks every character of `zh-Hans.txt` against the
-font file.
+## 8. Fonts
 
-Rounds Black has no accented letters, so in Spanish those letters in menu text fall back to Liberation Sans:
-readable, but thinner than the letters around them. A Rounds Black licence with Latin Extended, or another
-rounded heavy face with it, would fix that; it is the owner's call (§9).
+| Font | Used for | Latin and accents | Vietnamese | Cyrillic | Kana and Han |
+|---|---|---|---|---|---|
+| Patrick Hand SDF (dynamic) | heads-ups, tooltip, card ribbons, launch ribbons, the best line | yes | yes | no | no |
+| Rounds Black SDF (static, 96 glyphs) | menus, buttons, HUD numbers, game-over titles | ASCII only | no | no | no |
+| Liberation Sans SDF | TMP's default, the last fallback | yes | yes | yes | no |
+| LXGW Bright (subset) | script fallback | | | yes | yes |
+| ZCOOL KuaiLe (subset) | script fallback | | | | Han (GB2312) |
 
-## 8. How text gets on screen
+The fallback chain is TMP's: a character a label's font lacks is looked up in the global fallback list, then in
+TMP's default font. `ScriptFontFallback` puts the script fonts at the end of the global list, the current
+language's `@fonts` first, so Japanese kanji are drawn in LXGW Bright's Japanese forms and Simplified Chinese in
+ZCOOL KuaiLe, with LXGW Bright behind it for anything outside GB2312. Accented Latin in Rounds Black text falls
+to Liberation Sans: readable, but thinner than the letters around it; a Rounds Black with Latin Extended, or
+another rounded heavy face with it, would fix that, and it is the owner's call (§11).
 
-- **Fixed labels** in scenes and prefabs carry a `LocalizedText` next to their TMP text, with a key. It writes
-  the key's text when enabled and again when the language changes. A label nested from another prefab (the
-  level-up stat lines, the popup title) sets its key as a prefab override, as it set its text before. The
-  builders that make these screens (`SettingsMenuBuilder`, `GameOverLayoutBuilder`) add the component, so a
-  rebuild keeps it.
+**Licences.** Both script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold app;
+neither declares a Reserved Font Name, and each subset still goes under its own family name (`… BalloonParty`)
+and keeps the copyright and licence records, as the licence asks of a changed font. The licences ship beside the
+fonts (`Assets/Fonts/Scripts/`). LXGW Bright is LXGW WenKai's Han and kana with Ysabeau's Latin and Cyrillic
+and Klee's Japanese forms. System fonts (Windows, Android) are not redistributable, and MiSans' licence is
+unclear, so neither is used.
+
+**Size.** The full fonts are megabytes (LXGW Bright 13.5 MB, ZCOOL KuaiLe 3.2 MB). The game ships subsets cut
+to the characters the tables write, by `Tools/fonts/subset_fonts.py`, which keeps the full fonts in
+`Tools/fonts/source/` outside the build: about 125 KB and 55 KB. The TMP font assets are dynamic, made at
+startup from the subsets, so no static atlas of thousands of glyphs ships either; when a language is first used
+its table's characters are rendered into the atlas at once, so its first line has no hitch. A test fails while a
+table writes a character none of its fonts has; rerunning the subset tool fixes it.
+
+## 9. Scripts left out
+
+TextMesh Pro lays text out a glyph at a time from the font's character map. It does no complex shaping
+(OpenType substitutions and mark positioning), no bidirectional layout, and breaks lines only at spaces and CJK
+characters. So:
+
+- **Arabic and Hebrew** read right to left, and Arabic letters change shape by their place in a word. TMP would
+  draw both backwards and Arabic unjoined. A right-to-left shaping plugin could fix it, at the cost of a
+  dependency and a test pass on every screen; left out.
+- **Hindi** (Devanagari) builds conjuncts and places vowel signs by OpenType shaping; without it the text is
+  misspelt. Left out.
+- **Thai** stacks tone marks over vowel marks, which needs mark positioning, and writes no spaces between words,
+  so wrapping needs a dictionary. TMP would collide the marks and wrap mid-word. Left out.
+
+Each would come in with a shaping layer in front of TMP; until then, a device in one of these languages reads
+English.
+
+## 10. How text gets on screen
+
+- **Keyed labels** in scenes and prefabs write their key's text when enabled and again when the language
+  changes. A label nested from another prefab (the level-up stat lines, the popup title) has its key set by a
+  prefab override. The builders that make these screens (`SettingsMenuBuilder`, `GameOverLayoutBuilder`,
+  `HeadsUpBuilder`, `LaunchBalloonsBuilder`, `UpgradeCardSlotBuilder`) tag every label they make, so a rebuild
+  keeps them.
 - **Text the code writes** takes it from `ILocalizer` (injected): the game-over lines, the tooltip, the cards,
-  the heads-ups, the launch ribbons, the settings captions. Text that can be on screen while the language
-  changes (the settings captions, the launch ribbons) is written again on the change; the heads-up layer drops
-  its cached lines.
+  the heads-ups, the launch ribbons, the settings captions and stepper. Text that can be on screen while the
+  language changes is written again on the change; the heads-up layer drops its cached lines.
 - `LocalizedText` finds the localizer through `LocalizerHost`, which `AppLifetimeScope` fills when it builds:
   these labels sit in many prefabs and scenes that no scope injects, and the language is app-wide state, as
   navigation is.
 
-## 9. Needs a look in the Editor or on a device
+## 11. Needs a look in the Editor or on a device
 
-`dotnet build` can't render text or run the game. These need eyes:
+`dotnet build` can't render text or run the game, and the EditMode tests have not been run in the Editor yet.
+These need eyes:
 
-1. Chinese on every screen, in both fonts' places: that ZCOOL KuaiLe's size and baseline sit well beside Patrick
-   Hand and Rounds Black, and in the pencil write-on and the cloth ribbons.
-2. Spanish accents in Rounds Black text (§7): whether the Liberation Sans letters are acceptable for now.
-3. Longer Spanish lines: "Empezar de nuevo", "Reintentar nivel 12", the card descriptions on their ribbons.
-4. The Language well added to both settings menus: its layout in the card, and that the card still fits small
-   screens.
-5. That the device language picks the language on a fresh install, and a chosen language survives a restart.
+1. Run the EditMode tests in the Editor (`Tests/EditMode/Localization/`, the settings menu tests).
+2. The language stepper in both settings menus: its layout in the card, the arrows' size, and that the card
+   still fits small screens.
+3. Every language on every screen, for fit: the shrink-to-fit labels at their smallest (Finnish, German,
+   French, Russian), and any that still overflow; the launch ribbons and the card ribbons in long languages.
+4. LXGW Bright and ZCOOL KuaiLe beside Patrick Hand and Rounds Black: size, baseline, and in the pencil
+   write-on and the cloth ribbons; Cyrillic in LXGW Bright among Latin digits.
+5. Accented Latin and Vietnamese in Rounds Black text (§8): whether the Liberation Sans letters are acceptable.
+6. On a device: that the device locale picks the language on a fresh install (a Brazilian and a Portuguese
+   locale, a Taiwanese one, a Latin American Spanish one), and a chosen language survives a restart. On iOS the
+   locale comes from the .NET culture, which is untested there.

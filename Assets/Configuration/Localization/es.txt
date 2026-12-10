@@ -1,4 +1,9 @@
-# Spanish. Same keys as en.txt; see that file for what each placeholder is.
+# Spanish, as written in Spain; Latin American Spanish inherits it.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = es
+@name = Español (España)
+@matches = es es-ES
+@plural = one
 
 # Launch screen ribbons
 launch.play = jugar
@@ -10,86 +15,84 @@ launch.settings = ajustes
 settings.title = Ajustes
 settings.effects = Efectos de sonido
 settings.music = Música
-settings.graphics_auto = Gráficos (auto: {0})
-settings.language_auto = Idioma (auto: {0})
+settings.graphics_auto = Gráficos (auto: {quality})
+settings.language = Idioma
+settings.language_auto = Auto: {language}
 settings.auto = Auto
 settings.done = Listo
 settings.restart = Reiniciar
 settings.quit = Salir
-quality.Low = Bajo
-quality.Medium = Medio
-quality.High = Alto
-
-# Each language's own name for itself
-language.English = English
-language.Spanish = Español
-language.ChineseSimplified = 中文
+settings.quality.low = Bajo
+settings.quality.medium = Medio
+settings.quality.high = Alto
 
 # Game over
 gameover.title = Fin del juego
-gameover.level = Nivel {0}
-gameover.points.one = {0:N0} punto
-gameover.points.other = {0:N0} puntos
-gameover.best = récord: nivel {0}, {1:N0} puntos
-gameover.retry = Reintentar nivel {0}
+gameover.level = Nivel {level}
+gameover.points.one = {count:N0} punto
+gameover.points.other = {count:N0} puntos
+gameover.best = récord: nivel {level}, {points:N0} puntos
+gameover.retry = Reintentar nivel {level}
 gameover.start_over = Empezar de nuevo
 gameover.restart = Reiniciar
 gameover.boost = Ventaja
 gameover.ad = AD
 
-# Level up
+# Popups
 popup.continue = Continuar
+
+# Level up
 levelup.title = ¡Nivel superado!
-levelup.stat.deflects = Desvíos:
-levelup.stat.shields = Escudos:
-levelup.stat.shots = Tiros:
-levelup.stat.time = Tiempo:
-levelup.stat.bounces = Rebotes:
+levelup.stats.deflects = Desvíos:
+levelup.stats.shields = Escudos:
+levelup.stats.shots = Tiros:
+levelup.stats.time = Tiempo:
+levelup.stats.bounces = Rebotes:
 
 # Tooltip
-tooltip.level = Nivel {0}
-tooltip.level_card = Nivel {0}: {1}
-tooltip.bonus_card = Extra: {0}
+tooltip.level = Nivel {level}
+tooltip.level_card = Nivel {level}: {card}
+tooltip.bonus_card = Extra: {card}
 
 # Cards
-card.capped = Al máximo
-card.bonus_ribbon = Extra
-card.BallCap.title = Bolígrafo extra
-card.BallCap.description = +1 bolígrafo en el aire
-card.FasterReload.title = Manos rápidas
-card.FasterReload.description = Recarga un 15% más rápida
-card.Shield.title = Piel dura
-card.Shield.description = +1 escudo en cada bolígrafo
-card.ItemOdds.title = Buen hallazgo
-card.ItemOdds.description = Más objetos en el tablero
-card.RaiseLimits.title = Subir el listón
-card.RaiseLimits.description = +1 a cada límite de mejora
-card.SnipeChance.title = Buena puntería
-card.SnipeChance.description = Más probabilidad de tiro certero
-card.RewardOdds.title = Regalos de fiesta
-card.RewardOdds.description = Más probabilidad de globos regalo
+cards.capped = Al máximo
+cards.bonus_ribbon = Extra
+cards.ball_cap.name = Bolígrafo extra
+cards.ball_cap.description = +1 bolígrafo en el aire
+cards.faster_reload.name = Manos rápidas
+cards.faster_reload.description = Recarga un 15% más rápida
+cards.shield.name = Piel dura
+cards.shield.description = +1 escudo en cada bolígrafo
+cards.item_odds.name = Buen hallazgo
+cards.item_odds.description = Más objetos en el tablero
+cards.raise_limits.name = Subir el listón
+cards.raise_limits.description = +1 a cada límite de mejora
+cards.snipe_chance.name = Buena puntería
+cards.snipe_chance.description = Más probabilidad de tiro certero
+cards.reward_odds.name = Regalos de fiesta
+cards.reward_odds.description = Más probabilidad de globos regalo
 
 # Heads-ups
-headsup.Ready = listo
-headsup.BouncePickup.one = +{0} <i>rebote</i>
-headsup.BouncePickup.other = +{0} <i>rebotes</i>
-headsup.BounceWall = -1 <i>rebote</i>
-headsup.BounceWallLast = -1 <i>rebote</i>
-headsup.Ricochet = x{0} <i>carambola</i>
-headsup.Ricochet.detail.one = +{0} <i>rebote</i>
-headsup.Ricochet.detail.other = +{0} <i>rebotes</i>
-headsup.Streak = ¡x{0}!
-headsup.SpeedTap = <i>¡toque!</i>
-headsup.Pierce = <i>¡perfora!</i>
-headsup.Shattered.one = x{0} <i>¡destrozado!</i>
-headsup.Shattered.other = x{0} <i>¡destrozados!</i>
-headsup.HeartLost = -1
-headsup.ColorDone = {0} <i>¡completo!</i>
-headsup.Rainbow = <i>¡cualquier color!</i>
-headsup.SnipeReady = <i>¡certero!</i>
+headsup.ready = listo
+headsup.bounce_pickup.one = +{count} <i>rebote</i>
+headsup.bounce_pickup.other = +{count} <i>rebotes</i>
+headsup.bounce_wall = -1 <i>rebote</i>
+headsup.bounce_wall_last = -1 <i>rebote</i>
+headsup.ricochet = x{count} <i>carambola</i>
+headsup.ricochet.detail.one = +{count} <i>rebote</i>
+headsup.ricochet.detail.other = +{count} <i>rebotes</i>
+headsup.streak = ¡x{count}!
+headsup.speed_tap = <i>¡toque!</i>
+headsup.pierce = <i>¡perfora!</i>
+headsup.shattered.one = x{count} <i>¡destrozado!</i>
+headsup.shattered.other = x{count} <i>¡destrozados!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>¡completo!</i>
+headsup.rainbow = <i>¡cualquier color!</i>
+headsup.snipe_ready = <i>¡certero!</i>
 
-# Colour names
-color.Green = Verde
-color.Red = Rojo
-color.Blue = Azul
-color.Purple = Morado
+# Balloon colours, by palette id
+palette.green = Verde
+palette.red = Rojo
+palette.blue = Azul
+palette.purple = Morado

@@ -1,0 +1,103 @@
+# Polish: counted keys have one, few, many and other forms.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = pl
+@name = Polski
+@matches = pl
+@plural = polish
+
+# Launch screen ribbons
+launch.play = graj
+launch.continue = kontynuuj
+launch.start_over = od nowa
+launch.settings = ustawienia
+
+# Settings menu
+settings.title = Ustawienia
+settings.effects = Efekty dźwiękowe
+settings.music = Muzyka
+settings.graphics_auto = Grafika (auto: {quality})
+settings.language = Język
+settings.language_auto = Auto: {language}
+settings.auto = Auto
+settings.done = Gotowe
+settings.restart = Od nowa
+settings.quit = Wyjdź
+settings.quality.low = Niska
+settings.quality.medium = Średnia
+settings.quality.high = Wysoka
+
+# Game over
+gameover.title = Koniec gry
+gameover.level = Poziom {level}
+gameover.points.one = {count:N0} punkt
+gameover.points.few = {count:N0} punkty
+gameover.points.many = {count:N0} punktów
+gameover.points.other = {count:N0} punktu
+gameover.best = rekord: poziom {level}, {points:N0} pkt
+gameover.retry = Powtórz poziom {level}
+gameover.start_over = Zacznij od nowa
+gameover.restart = Od nowa
+gameover.boost = Boost
+gameover.ad = AD
+
+# Popups
+popup.continue = Dalej
+
+# Level up
+levelup.title = Poziom zaliczony!
+levelup.stats.deflects = Odchylenia:
+levelup.stats.shields = Tarcze:
+levelup.stats.shots = Rzuty:
+levelup.stats.time = Czas:
+levelup.stats.bounces = Odbicia:
+
+# Tooltip
+tooltip.level = Poziom {level}
+tooltip.level_card = Poziom {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maks.
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Dodatkowy długopis
+cards.ball_cap.description = +1 długopis w locie
+cards.faster_reload.name = Szybkie ręce
+cards.faster_reload.description = Przeładowanie o 15% szybsze
+cards.shield.name = Gruba skóra
+cards.shield.description = +1 tarcza na każdym długopisie
+cards.item_odds.name = Szczęśliwe znalezisko
+cards.item_odds.description = Więcej przedmiotów na planszy
+cards.raise_limits.name = Wyżej poprzeczkę
+cards.raise_limits.description = +1 do każdego limitu premii
+cards.snipe_chance.name = Strzelec wyborowy
+cards.snipe_chance.description = Większa szansa na snajperski strzał
+cards.reward_odds.name = Prezenty z imprezy
+cards.reward_odds.description = Większa szansa na balony z prezentem
+
+# Heads-ups
+headsup.ready = gotowe
+headsup.bounce_pickup.one = +{count} <i>odbicie</i>
+headsup.bounce_pickup.few = +{count} <i>odbicia</i>
+headsup.bounce_pickup.many = +{count} <i>odbić</i>
+headsup.bounce_pickup.other = +{count} <i>odbicia</i>
+headsup.bounce_wall = -1 <i>odbicie</i>
+headsup.bounce_wall_last = -1 <i>odbicie</i>
+headsup.ricochet = x{count} <i>rykoszet</i>
+headsup.ricochet.detail.one = +{count} <i>odbicie</i>
+headsup.ricochet.detail.few = +{count} <i>odbicia</i>
+headsup.ricochet.detail.many = +{count} <i>odbić</i>
+headsup.ricochet.detail.other = +{count} <i>odbicia</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>klik!</i>
+headsup.pierce = <i>przebicie!</i>
+headsup.shattered = x{count} <i>bum!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>gotowy!</i>
+headsup.rainbow = <i>dowolny kolor!</i>
+headsup.snipe_ready = <i>snajper!</i>
+
+# Balloon colours, by palette id
+palette.green = Zielony
+palette.red = Czerwony
+palette.blue = Niebieski
+palette.purple = Fioletowy

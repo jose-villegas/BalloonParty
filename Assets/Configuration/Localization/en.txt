@@ -1,6 +1,11 @@
-# English: every key's source text, and what the other tables fall back to.
-# A line is "key = value". {0} and {1} are filled in by the game; a key ending in .one or .other is a plural
-# form, picked by the count. <i>...</i> stresses a word. See Assets/Source/Localization/README.md.
+# English: every key's source text, and what every other table falls back to.
+# A line is "key = value". {level}, {count:N0} and the like are filled in by the game, by name; a key
+# with .one, .few, .many or .other forms is counted, and each table gives the forms its plural rule
+# names. <i>...</i> stresses a word. Assets/Source/Localization/README.md has the whole format.
+@code = en
+@name = English
+@matches = en
+@plural = one
 
 # Launch screen ribbons
 launch.play = play
@@ -12,83 +17,81 @@ launch.settings = settings
 settings.title = Settings
 settings.effects = Sound effects
 settings.music = Music
-settings.graphics_auto = Graphics (Auto: {0})
-settings.language_auto = Language (Auto: {0})
+settings.graphics_auto = Graphics (Auto: {quality})
+settings.language = Language
+settings.language_auto = Auto: {language}
 settings.auto = Auto
 settings.done = Done
 settings.restart = Restart
 settings.quit = Quit
-quality.Low = Low
-quality.Medium = Medium
-quality.High = High
-
-# Each language's own name for itself: the same in every table, so a player finds theirs in any.
-language.English = English
-language.Spanish = Español
-language.ChineseSimplified = 中文
+settings.quality.low = Low
+settings.quality.medium = Medium
+settings.quality.high = High
 
 # Game over
 gameover.title = Game Over
-gameover.level = Level {0}
-gameover.points.one = {0:N0} point
-gameover.points.other = {0:N0} points
-gameover.best = best: level {0}, {1:N0} points
-gameover.retry = Retry level {0}
+gameover.level = Level {level}
+gameover.points.one = {count:N0} point
+gameover.points.other = {count:N0} points
+gameover.best = best: level {level}, {points:N0} points
+gameover.retry = Retry level {level}
 gameover.start_over = Start over
 gameover.restart = Restart
 gameover.boost = Boost
 gameover.ad = AD
 
-# Level up
+# Popups
 popup.continue = Continue
-levelup.title = Level up!
-levelup.stat.deflects = Deflects:
-levelup.stat.shields = Shields:
-levelup.stat.shots = Shots:
-levelup.stat.time = Time:
-levelup.stat.bounces = Bounces:
 
-# Tooltip: {0} is the level, {1} a card's title
-tooltip.level = Level {0}
-tooltip.level_card = Level {0}: {1}
-tooltip.bonus_card = Bonus: {0}
+# Level up
+levelup.title = Level up!
+levelup.stats.deflects = Deflects:
+levelup.stats.shields = Shields:
+levelup.stats.shots = Shots:
+levelup.stats.time = Time:
+levelup.stats.bounces = Bounces:
+
+# Tooltip
+tooltip.level = Level {level}
+tooltip.level_card = Level {level}: {card}
+tooltip.bonus_card = Bonus: {card}
 
 # Cards
-card.capped = Capped
-card.bonus_ribbon = Bonus
-card.BallCap.title = Extra Pen
-card.BallCap.description = +1 pen in flight
-card.FasterReload.title = Quick Hands
-card.FasterReload.description = Reload 15% faster
-card.Shield.title = Thick Skin
-card.Shield.description = +1 shield on every pen
-card.ItemOdds.title = Lucky Find
-card.ItemOdds.description = More items on the board
-card.RaiseLimits.title = Raise the Bar
-card.RaiseLimits.description = +1 to every bonus limit
-card.SnipeChance.title = Sharpshooter
-card.SnipeChance.description = Increased Snipe chance
-card.RewardOdds.title = Party Favors
-card.RewardOdds.description = Increased gift balloon chance
+cards.capped = Capped
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Extra Pen
+cards.ball_cap.description = +1 pen in flight
+cards.faster_reload.name = Quick Hands
+cards.faster_reload.description = Reload 15% faster
+cards.shield.name = Thick Skin
+cards.shield.description = +1 shield on every pen
+cards.item_odds.name = Lucky Find
+cards.item_odds.description = More items on the board
+cards.raise_limits.name = Raise the Bar
+cards.raise_limits.description = +1 to every bonus limit
+cards.snipe_chance.name = Sharpshooter
+cards.snipe_chance.description = Increased Snipe chance
+cards.reward_odds.name = Party Favors
+cards.reward_odds.description = Increased gift balloon chance
 
-# Heads-ups: {0} is the event's number, or a colour's name for ColorDone
-headsup.Ready = ready
-headsup.BouncePickup = +{0} <i>bounce</i>
-headsup.BounceWall = -1 <i>bounce</i>
-headsup.BounceWallLast = -1 <i>bounce</i>
-headsup.Ricochet = x{0} <i>ricochet</i>
-headsup.Ricochet.detail = +{0} <i>bounce</i>
-headsup.Streak = x{0}!
-headsup.SpeedTap = <i>tap!</i>
-headsup.Pierce = <i>pierce!</i>
-headsup.Shattered = x{0} <i>shattered!</i>
-headsup.HeartLost = -1
-headsup.ColorDone = {0} <i>done</i>
-headsup.Rainbow = <i>any colour!</i>
-headsup.SnipeReady = <i>snipe!</i>
+# Heads-ups
+headsup.ready = ready
+headsup.bounce_pickup = +{count} <i>bounce</i>
+headsup.bounce_wall = -1 <i>bounce</i>
+headsup.bounce_wall_last = -1 <i>bounce</i>
+headsup.ricochet = x{count} <i>ricochet</i>
+headsup.ricochet.detail = +{count} <i>bounce</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>tap!</i>
+headsup.pierce = <i>pierce!</i>
+headsup.shattered = x{count} <i>shattered!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>done</i>
+headsup.rainbow = <i>any colour!</i>
+headsup.snipe_ready = <i>snipe!</i>
 
-# Colour names, by palette id
-color.Green = Green
-color.Red = Red
-color.Blue = Blue
-color.Purple = Purple
+# Balloon colours, by palette id
+palette.green = Green
+palette.red = Red
+palette.blue = Blue
+palette.purple = Purple

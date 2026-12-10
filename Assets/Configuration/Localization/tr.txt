@@ -1,0 +1,94 @@
+# Turkish: a noun after a number stays singular, so both forms read the same.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = tr
+@name = Türkçe
+@matches = tr
+@plural = one
+
+# Launch screen ribbons
+launch.play = oyna
+launch.continue = devam
+launch.start_over = baştan
+launch.settings = ayarlar
+
+# Settings menu
+settings.title = Ayarlar
+settings.effects = Ses efektleri
+settings.music = Müzik
+settings.graphics_auto = Grafik (otomatik: {quality})
+settings.language = Dil
+settings.language_auto = Otomatik: {language}
+settings.auto = Otomatik
+settings.done = Tamam
+settings.restart = Yeniden başlat
+settings.quit = Çık
+settings.quality.low = Düşük
+settings.quality.medium = Orta
+settings.quality.high = Yüksek
+
+# Game over
+gameover.title = Oyun bitti
+gameover.level = Seviye {level}
+gameover.points = {count:N0} puan
+gameover.best = rekor: seviye {level}, {points:N0} puan
+gameover.retry = Tekrar dene: seviye {level}
+gameover.start_over = Baştan başla
+gameover.restart = Yeniden başlat
+gameover.boost = Takviye
+gameover.ad = AD
+
+# Popups
+popup.continue = Devam
+
+# Level up
+levelup.title = Seviye atladın!
+levelup.stats.deflects = Saptırma:
+levelup.stats.shields = Kalkan:
+levelup.stats.shots = Atış:
+levelup.stats.time = Süre:
+levelup.stats.bounces = Sekme:
+
+# Tooltip
+tooltip.level = Seviye {level}
+tooltip.level_card = Seviye {level}: {card}
+tooltip.bonus_card = Bonus: {card}
+
+# Cards
+cards.capped = Maksimum
+cards.bonus_ribbon = Bonus
+cards.ball_cap.name = Ekstra kalem
+cards.ball_cap.description = Havada +1 kalem
+cards.faster_reload.name = Hızlı eller
+cards.faster_reload.description = %15 daha hızlı doldurma
+cards.shield.name = Kalın deri
+cards.shield.description = Her kaleme +1 kalkan
+cards.item_odds.name = Şanslı buluş
+cards.item_odds.description = Tahtada daha çok eşya
+cards.raise_limits.name = Çıtayı yükselt
+cards.raise_limits.description = Her bonus sınırına +1
+cards.snipe_chance.name = Keskin nişancı
+cards.snipe_chance.description = Daha yüksek keskin atış şansı
+cards.reward_odds.name = Parti hediyeleri
+cards.reward_odds.description = Daha çok hediye balon şansı
+
+# Heads-ups
+headsup.ready = hazır
+headsup.bounce_pickup = +{count} <i>sekme</i>
+headsup.bounce_wall = -1 <i>sekme</i>
+headsup.bounce_wall_last = -1 <i>sekme</i>
+headsup.ricochet = x{count} <i>rikoşe</i>
+headsup.ricochet.detail = +{count} <i>sekme</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>dokun!</i>
+headsup.pierce = <i>del!</i>
+headsup.shattered = x{count} <i>patladı!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>tamam!</i>
+headsup.rainbow = <i>her renk!</i>
+headsup.snipe_ready = <i>nişancı!</i>
+
+# Balloon colours, by palette id
+palette.green = Yeşil
+palette.red = Kırmızı
+palette.blue = Mavi
+palette.purple = Mor

@@ -1,0 +1,94 @@
+# Vietnamese: no plural forms; the game's Latin fonts draw its diacritics.
+# The format, the header and the key names: Assets/Source/Localization/README.md.
+@code = vi
+@name = Tiếng Việt
+@matches = vi
+@plural = none
+
+# Launch screen ribbons
+launch.play = chơi
+launch.continue = tiếp tục
+launch.start_over = chơi lại từ đầu
+launch.settings = cài đặt
+
+# Settings menu
+settings.title = Cài đặt
+settings.effects = Hiệu ứng âm thanh
+settings.music = Nhạc
+settings.graphics_auto = Đồ họa (tự động: {quality})
+settings.language = Ngôn ngữ
+settings.language_auto = Tự động: {language}
+settings.auto = Tự động
+settings.done = Xong
+settings.restart = Chơi lại
+settings.quit = Thoát
+settings.quality.low = Thấp
+settings.quality.medium = Trung bình
+settings.quality.high = Cao
+
+# Game over
+gameover.title = Kết thúc
+gameover.level = Màn {level}
+gameover.points = {count:N0} điểm
+gameover.best = kỷ lục: màn {level}, {points:N0} điểm
+gameover.retry = Chơi lại màn {level}
+gameover.start_over = Chơi lại từ đầu
+gameover.restart = Chơi lại
+gameover.boost = Tăng lực
+gameover.ad = AD
+
+# Popups
+popup.continue = Tiếp tục
+
+# Level up
+levelup.title = Qua màn!
+levelup.stats.deflects = Đỡ:
+levelup.stats.shields = Khiên:
+levelup.stats.shots = Lượt ném:
+levelup.stats.time = Thời gian:
+levelup.stats.bounces = Nảy:
+
+# Tooltip
+tooltip.level = Màn {level}
+tooltip.level_card = Màn {level}: {card}
+tooltip.bonus_card = Thưởng: {card}
+
+# Cards
+cards.capped = Tối đa
+cards.bonus_ribbon = Thưởng
+cards.ball_cap.name = Thêm bút
+cards.ball_cap.description = +1 bút đang bay
+cards.faster_reload.name = Tay nhanh
+cards.faster_reload.description = Nạp nhanh hơn 15%
+cards.shield.name = Da dày
+cards.shield.description = +1 khiên cho mỗi bút
+cards.item_odds.name = Vận may
+cards.item_odds.description = Nhiều vật phẩm hơn trên bàn
+cards.raise_limits.name = Nâng mức
+cards.raise_limits.description = +1 cho mỗi giới hạn thưởng
+cards.snipe_chance.name = Xạ thủ
+cards.snipe_chance.description = Tăng cơ hội bắn tỉa
+cards.reward_odds.name = Quà tiệc
+cards.reward_odds.description = Tăng cơ hội bóng bay quà
+
+# Heads-ups
+headsup.ready = sẵn sàng
+headsup.bounce_pickup = +{count} <i>nảy</i>
+headsup.bounce_wall = -1 <i>nảy</i>
+headsup.bounce_wall_last = -1 <i>nảy</i>
+headsup.ricochet = x{count} <i>dội lại</i>
+headsup.ricochet.detail = +{count} <i>nảy</i>
+headsup.streak = x{count}!
+headsup.speed_tap = <i>chạm!</i>
+headsup.pierce = <i>xuyên!</i>
+headsup.shattered = x{count} <i>vỡ tan!</i>
+headsup.heart_lost = -1
+headsup.color_done = {colour} <i>xong!</i>
+headsup.rainbow = <i>màu bất kỳ!</i>
+headsup.snipe_ready = <i>bắn tỉa!</i>
+
+# Balloon colours, by palette id
+palette.green = Xanh lá
+palette.red = Đỏ
+palette.blue = Xanh dương
+palette.purple = Tím

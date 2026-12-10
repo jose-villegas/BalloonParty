@@ -307,8 +307,32 @@ namespace BalloonParty.Editor
         }
 
         // At run time the label shows this key's text in the player's language; the authored text is the English
-        // one, which the Editor shows. A kept label keeps its one LocalizedText.
+        // one, which the Editor shows. Every label a builder makes says where its text comes from (LocalizedText).
         internal static void Localize(TMP_Text label, string key)
+        {
+            SetSource(label, LabelSource.Key, key);
+        }
+
+        // A label a script writes from the string tables. One whose size a script sets doesn't shrink to fit.
+        internal static void WrittenByCode(TMP_Text label, bool shrinkToFit = true)
+        {
+            SetSource(label, LabelSource.Code, string.Empty);
+            if (!shrinkToFit)
+            {
+                var fields = new SerializedObject(label.GetComponent<LocalizedText>());
+                fields.FindProperty("_shrinkToFit").boolValue = false;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
+        // A label with no words to translate: a number, a mark.
+        internal static void Verbatim(TMP_Text label)
+        {
+            SetSource(label, LabelSource.Verbatim, string.Empty);
+        }
+
+        // A kept label keeps its one LocalizedText.
+        private static void SetSource(TMP_Text label, LabelSource source, string key)
         {
             if (!label.TryGetComponent<LocalizedText>(out var localized))
             {
@@ -316,6 +340,7 @@ namespace BalloonParty.Editor
             }
 
             var fields = new SerializedObject(localized);
+            fields.FindProperty("_source").enumValueIndex = (int)source;
             fields.FindProperty("_key").stringValue = key;
             fields.ApplyModifiedPropertiesWithoutUndo();
         }

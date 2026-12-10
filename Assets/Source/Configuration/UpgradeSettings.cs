@@ -10,8 +10,9 @@ namespace BalloonParty.Configuration
     internal class UpgradeCardSettings : IUpgradeCardSettings
     {
         [SerializeField] private UpgradeKind _kind;
+        [Tooltip("The card's id in a saved run; renaming it drops the card from saved runs. Never shown: the name " +
+                 "and description the player reads are the string tables' cards.<kind>.name and .description.")]
         [SerializeField] private string _title;
-        [SerializeField] private string _description;
 
         [Tooltip("Ball cap and Shield: whole units per stack. Faster Reload: the share of reload time " +
             "taken off per stack (0.15 = 15% faster). Item Odds: chance of one more item per item roll, times each item's share. Raise Limits: " +
@@ -37,7 +38,6 @@ namespace BalloonParty.Configuration
 
         public UpgradeKind Kind => _kind;
         public string Title => _title;
-        public string Description => _description;
         public float Amount => _amount;
         public int MaxStacks => _maxStacks;
         public float Weight => _weight;
@@ -49,14 +49,13 @@ namespace BalloonParty.Configuration
         {
         }
 
-        internal UpgradeCardSettings(UpgradeKind kind, string title, string description, float amount,
+        internal UpgradeCardSettings(UpgradeKind kind, string title, float amount,
             int maxStacks, float weight = 1f, float retryDealBoost = 0f, bool dealtFirst = false)
         {
             _dealtFirst = dealtFirst;
             _retryDealBoost = retryDealBoost;
             _kind = kind;
             _title = title;
-            _description = description;
             _amount = amount;
             _maxStacks = maxStacks;
             _weight = weight;
@@ -82,13 +81,13 @@ namespace BalloonParty.Configuration
 
         [SerializeField] private UpgradeCardSettings[] _cards =
         {
-            new(UpgradeKind.BallCap, "Extra Pen", "+1 pen in flight", 1f, 3),
-            new(UpgradeKind.FasterReload, "Quick Hands", "Reload 15% faster", 0.15f, 4),
-            new(UpgradeKind.Shield, "Thick Skin", "+1 shield on every pen", 1f, 3, retryDealBoost: 1f),
-            new(UpgradeKind.ItemOdds, "Lucky Find", "More items on the board", 0.1f, 4),
-            new(UpgradeKind.RaiseLimits, "Raise the Bar", "+1 to every bonus limit", 1f, 2, 0.5f),
-            new(UpgradeKind.SnipeChance, "Sharpshooter", "Increased Snipe chance", 0.01f, 3, dealtFirst: true),
-            new(UpgradeKind.RewardOdds, "Party Favors", "Increased gift balloon chance", 0.25f, 3)
+            new(UpgradeKind.BallCap, "Extra Pen", 1f, 3),
+            new(UpgradeKind.FasterReload, "Quick Hands", 0.15f, 4),
+            new(UpgradeKind.Shield, "Thick Skin", 1f, 3, retryDealBoost: 1f),
+            new(UpgradeKind.ItemOdds, "Lucky Find", 0.1f, 4),
+            new(UpgradeKind.RaiseLimits, "Raise the Bar", 1f, 2, 0.5f),
+            new(UpgradeKind.SnipeChance, "Sharpshooter", 0.01f, 3, dealtFirst: true),
+            new(UpgradeKind.RewardOdds, "Party Favors", 0.25f, 3)
         };
 
         [Tooltip("Seconds of game time after a pen loads as a Snipe (the Sharpshooter card) before another can, so " +

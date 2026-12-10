@@ -565,7 +565,7 @@ namespace BalloonParty.UI.CardReveal
             _cappedRibbon.gameObject.SetActive(capped);
             if (capped)
             {
-                _cappedRibbon.Show(_localizer.Get(LocalizationKeys.CardCapped));
+                _cappedRibbon.Show(_localizer.Get(LocalizationKeys.Cards.Capped));
                 _cappedRibbon.Rest();
             }
         }
@@ -805,7 +805,7 @@ namespace BalloonParty.UI.CardReveal
                 await UniTask.Delay(TimeSpan.FromSeconds(_settings.BonusRibbonDelaySeconds), DelayType.UnscaledDeltaTime,
                     PlayerLoopTiming.Update, token);
                 piece.gameObject.SetActive(true);
-                piece.Show(_localizer.Get(LocalizationKeys.CardBonusRibbon));
+                piece.Show(_localizer.Get(LocalizationKeys.Cards.BonusRibbon));
                 var total = _settings.BonusRibbonSeconds;
                 var exitSeconds = Mathf.Clamp(_settings.RibbonExitSeconds, 0.01f, total);
                 var elapsed = 0f;

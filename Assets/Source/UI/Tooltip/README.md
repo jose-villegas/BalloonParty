@@ -16,8 +16,8 @@ the wording.
 
 | Publisher | When | Text |
 |---|---|---|
-| `LevelUpPopUp` | A level-up passes in play (see `UI/LevelUp/README.md`) | `tooltip.level`, `Level {0}`; on a card level-up `tooltip.level_card`, `Level {0}: {1}` with the card taken |
-| `TooltipBanner` itself | A retry bought with a rewarded ad resumes play with its bonus card (`BonusCardDealtMessage` from `Game/Upgrades/RunUpgrades`) | `tooltip.bonus_card`, `Bonus: {0}` |
+| `LevelUpPopUp` | A level-up passes in play (see `UI/LevelUp/README.md`) | `tooltip.level`, `Level {level}`; on a card level-up `tooltip.level_card`, `Level {level}: {card}` with the card taken |
+| `TooltipBanner` itself | A retry bought with a rewarded ad resumes play with its bonus card (`BonusCardDealtMessage` from `Game/Upgrades/RunUpgrades`) | `tooltip.bonus_card`, `Bonus: {card}` |
 
 ## Wiring requirements
 

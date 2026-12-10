@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Localization;
@@ -11,9 +12,9 @@ namespace BalloonParty.Game
     ///     What every settings menu does with its settings, for the launch screen's controller and the game's: opens
     ///     with the player's volumes on the sliders and their graphics and language choices marked, sets a volume on
     ///     every slider move (<see cref="IAudioVolumes" />, which the mixer follows), the quality on every graphics
-    ///     button (<see cref="IGraphicsQualitySelection" />) and the language on every language button
-    ///     (<see cref="ILanguageSelection" />, which rewrites the text at once), and keeps them all on the device as it
-    ///     closes.
+    ///     button (<see cref="IGraphicsQualitySelection" />) and the language on every step of the language stepper
+    ///     (<see cref="ILanguageSelection" />, which rewrites the text at once; Auto, then each language in the tables'
+    ///     order, round again), and keeps them all on the device as it closes.
     /// </summary>
     internal sealed class SettingsMenu : IDisposable
     {
@@ -33,7 +34,7 @@ namespace BalloonParty.Game
             _view.EffectsChanged.Subscribe(level => _volumes.Set(AudioVolume.Effects, level)).AddTo(_subscriptions);
             _view.MusicChanged.Subscribe(level => _volumes.Set(AudioVolume.Music, level)).AddTo(_subscriptions);
             _view.QualityChosen.Subscribe(Choose).AddTo(_subscriptions);
-            _view.LanguageChosen.Subscribe(Choose).AddTo(_subscriptions);
+            _view.LanguageStepped.Subscribe(Step).AddTo(_subscriptions);
         }
 
         public void Dispose()
@@ -63,11 +64,30 @@ namespace BalloonParty.Game
         }
 
         // The captions are written from the tables, so they are written again in the new language.
-        private void Choose(LanguageChoice choice)
+        private void Step(int step)
         {
+            // Auto sits before the first language: index 0 is Auto, i + 1 the i-th language.
+            var languages = _language.Languages;
+            var count = languages.Count + 1;
+            var index = _language.Choice == null ? 0 : IndexOf(languages, _language.Choice) + 1;
+            index = ((index + step) % count + count) % count;
+            var choice = index == 0 ? null : languages[index - 1];
             _language.Choose(choice);
             _view.ShowLanguage(choice, _language.Detected);
             _view.ShowQuality(_quality.Choice, _quality.Detected);
+        }
+
+        private static int IndexOf(IReadOnlyList<Language> languages, Language language)
+        {
+            for (var i = 0; i < languages.Count; i++)
+            {
+                if (languages[i] == language)
+                {
+                    return i;
+                }
+            }
+
+            return -1;
         }
     }
 }

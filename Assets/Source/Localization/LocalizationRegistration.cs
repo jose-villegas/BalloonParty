@@ -3,28 +3,28 @@ using VContainer;
 
 namespace BalloonParty.Localization
 {
-    /// <summary>The app scope's localization: the tables, the player's language, and the Chinese font.</summary>
+    /// <summary>The app scope's localization: the tables, the player's language, and the script fonts.</summary>
     internal static class LocalizationRegistration
     {
         internal static void RegisterLocalization(this IContainerBuilder builder, ILocalizationSettings settings)
         {
             builder.RegisterInstance(settings);
-            builder.Register(_ => new Localizer(StringTables.Load(settings), Language.English), Lifetime.Singleton)
+            builder.Register(_ => new Localizer(LanguageSet.Load(settings)), Lifetime.Singleton)
                 .AsSelf()
                 .As<ILocalizer>();
             builder.RegisterInstance<ILanguageStore>(new PlayerPrefsLanguageStore());
             builder.Register<ILanguageSelection>(resolver => new LanguageSelection(resolver.Resolve<Localizer>(),
-                resolver.Resolve<ILanguageStore>(), DeviceLanguage.Current()), Lifetime.Singleton);
-            builder.Register<CjkFontFallback>(Lifetime.Singleton);
+                resolver.Resolve<ILanguageStore>(), DeviceLocale.Tag()), Lifetime.Singleton);
+            builder.Register<ScriptFontFallback>(Lifetime.Singleton);
             builder.RegisterBuildCallback(Install);
         }
 
         // At build, before any scene's label is enabled: the language first, so the first text is written in it, then
-        // the font that draws it, then the localizer handed to the fixed labels.
+        // the fonts that draw it, then the localizer handed to the fixed labels.
         private static void Install(IObjectResolver resolver)
         {
             resolver.Resolve<ILanguageSelection>();
-            resolver.Resolve<CjkFontFallback>().Install();
+            resolver.Resolve<ScriptFontFallback>().Install();
             LocalizerHost.Attach(resolver.Resolve<ILocalizer>());
         }
     }

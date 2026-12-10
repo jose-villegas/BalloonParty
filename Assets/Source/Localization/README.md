@@ -1,73 +1,144 @@
 # Localization
 
-The game's text in English, Spanish and Chinese (Simplified). Every string a player sees comes from a string
-table, one plain-text file per language; the player picks a language in the settings menu or leaves it on Auto,
-which follows the device. The design and its reasons are in `Plans/PLAN-Localization.md`.
+The game's text in eighteen languages. Every string a player sees comes from a string table, one plain-text file
+per language; the player picks a language in the settings menu or leaves it on Auto, which follows the device.
+The design and its reasons are in `Plans/PLAN-Localization.md`.
+
+| Code | Language | Plural rule | Script fonts |
+|---|---|---|---|
+| `en` | English (the source) | one | |
+| `es` | Español (España) | one | |
+| `es-419` | Español (Latinoamérica), inherits `es` | one | |
+| `pt-BR` | Português (Brasil) | zero-one | |
+| `pt-PT` | Português (Portugal) | one | |
+| `fr` | Français | zero-one | |
+| `de` | Deutsch | one | |
+| `it` | Italiano | one | |
+| `nl` | Nederlands | one | |
+| `pl` | Polski | polish | |
+| `ru` | Русский | east-slavic | lxgw-bright |
+| `tr` | Türkçe | one | |
+| `fi` | Suomi | one | |
+| `id` | Bahasa Indonesia | none | |
+| `vi` | Tiếng Việt | none | |
+| `ja` | 日本語 | none | lxgw-bright |
+| `zh-Hans` | 简体中文 | none | zcool-kuaile, lxgw-bright |
+| `zh-Hant` | 繁體中文 | none | lxgw-bright |
 
 ## Where the text lives
 
-The tables are `Assets/Configuration/Localization/en.txt`, `es.txt` and `zh-Hans.txt`, held by the
-`LocalizationSettings` asset (`Configuration/Localization/`, read as `ILocalizationSettings`) with the Chinese
-font. A line is `key = value`:
+The tables are `Assets/Configuration/Localization/<code>.txt`, listed in the `LocalizationSettings` asset
+(`Configuration/Localization/`, read as `ILocalizationSettings`) with the script fonts. The first table listed
+is the source, English: it has every key, and every other table falls back to it. A table starts with a header
+that says which language it is, then gives `key = value` lines:
 
 ```
-# a comment
-gameover.level = Level {0}
-gameover.points.one = {0:N0} point
-gameover.points.other = {0:N0} points
-headsup.Ricochet = x{0} <i>ricochet</i>
+@code = pt-BR
+@name = Português (Brasil)
+@matches = pt-BR
+@plural = zero-one
+
+# Game over
+gameover.level = Nível {level}
+gameover.points.one = {count:N0} ponto
+gameover.points.other = {count:N0} pontos
+headsup.ricochet = x{count} <i>ricochete</i>
 ```
 
-- A value is a `string.Format` template: each language puts `{0}` where its grammar wants it (`Nivel {0}`,
-  `第{0}关`). Numbers follow the device's number format (`{0:N0}`).
+| Header | Means |
+|---|---|
+| `@code` | The language's code, by BCP 47 (`fr`, `pt-BR`, `zh-Hant`). The player's choice is kept by it |
+| `@name` | The language's name for itself, which the language stepper shows, so a player finds theirs in any language |
+| `@matches` | The device locales it is picked for on Auto, space-separated (`pt pt-PT`; its code is always among them). A pattern matches a locale whose language is the pattern's and which has each of its other parts (script, region); the most specific match wins, the earlier table on a tie. `pt-BR` takes a Brazilian device and `pt` every other Portuguese one |
+| `@plural` | Its plural rule: `none`, `one` (1), `zero-one` (0 and 1), `east-slavic` (one, few, many), `polish` (one, few, many) |
+| `@fonts` | The script fonts it draws in, first first, by their ids in `LocalizationSettings` |
+| `@inherits` | A table it takes every key it lacks from before the source, with no warning: Latin American Spanish gives only what differs from Spain's |
+
+- A value is a template filled by name: `{level}`, `{count:N0}` (a .NET format after the colon). The names are
+  `LocalizationArgs`: `count`, `level`, `points`, `card`, `colour`, `quality`, `language`. Each language puts a
+  name where its grammar wants it (`第{level}关`); numbers are written in the language's culture (`1.234` in
+  Spanish). `{{` and `}}` write a brace.
+- A counted key has a form per category its language's rule reads: `.one` and `.other` in English, `.one`,
+  `.few` and `.many` in Russian and Polish (and `.other`, which no whole number reaches but costs nothing). A
+  table may give the plain key alone for every count, as Chinese and Turkish do. `ILocalizer.Plural` fills
+  `{count}`.
 - `\n` in a value is a line break; rich text (`<i>`) is part of the wording.
-- A counted key has `.one` and `.other` forms. English and Spanish read `.one` for exactly 1, Chinese always
-  `.other`; a table may give the plain key alone for every count, and a lone `.other` is read for 1 too.
-- Keys are dotted and named by screen (`settings.music`, `levelup.stat.time`). Some are built from ids the game
-  already has, so a new id only needs table lines: `card.<UpgradeKind>.title` / `.description`,
-  `headsup.<HeadsUpStyleId>` (and `.detail`), `color.<palette id>`, `quality.<GraphicsQuality>`,
-  `language.<Language>`.
 
-To add a string: add the key to all three tables, then name it in `LocalizationKeys` (text the code writes) or on
-the label's `LocalizedText` (a fixed label). The EditMode tests fail until all three tables have it.
+## Keys
+
+A key is `feature.thing` in lower snake case, its first part the screen or feature that writes it, as the folders
+name them: `launch.` (the launch ribbons), `settings.`, `gameover.`, `popup.`, `levelup.`, `tooltip.`,
+`cards.<kind>.name` / `.description`, `headsup.<style>` (and `.detail`), `palette.<colour id>`. `LocalizationKeys`
+is their catalogue, one nested class per feature (`LocalizationKeys.GameOver.Retry`); code names a key only from
+there, never as a literal. Keys that follow a game id are mapped one by one (`Cards.Name(UpgradeKind)`,
+`HeadsUp.Line(HeadsUpStyleId)`, `Settings.Quality(GraphicsQuality)`), so a new id fails the tests until it has its
+keys. Config assets hold no player-facing text: a card's `Title` in `RunConfig` is only its id in saved runs.
+
+## Labels
+
+Every TMP label in a scene or prefab carries one `View/LocalizedText`, which says where its text comes from:
+
+| Source | The label | Examples |
+|---|---|---|
+| Key | Shows its key's text, written when enabled and again on every language change | "Settings", "Done", the quality names |
+| Code | Is written by a script from the tables | the game-over lines, the tooltip, the launch ribbons, the heads-ups |
+| Verbatim | Holds no words: a number, a mark | the score, the hearts' count, the stepper's arrows |
+
+A keyed label in a prefab may leave its key empty for each instance to set as an override (the popup's title,
+the level-up stat names). Out of play the authored English shows. A worded label shrinks to fit its box (TMP
+auto-size, down to `_minScale` of its authored size), so a long word in Finnish or German never spills or cuts;
+a label whose size a script sets (the heads-up line) turns it off. The editor builders tag each label they make
+(`UiTheme.Localize`, `WrittenByCode`, `Verbatim`).
+
+## Adding a language
+
+Add one table to `Assets/Configuration/Localization/` and list it in `LocalizationSettings`: no code changes.
+Give it the header, every key the source has (or `@inherits` a table that has them), the plural forms its rule
+reads, and the source's placeholder names. If it writes a script the game's fonts lack, name a script font in
+`@fonts`, and run `Tools/fonts/subset_fonts.py` so the subsets take its characters (see `Tools/fonts/README.md`).
+The EditMode tests fail until all of that holds. Scripts that need shaping or right-to-left layout (Arabic,
+Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro does here; the plan says why.
 
 ## Contents
 
 | File | What it does |
 |---|---|
-| `Language`, `LanguageChoice` | The three languages, and the player's choice: `Auto` or one of them |
-| `DeviceLanguage` | Which language the device gives (`Application.systemLanguage`: Spanish is Spanish, any Chinese is Simplified Chinese, the rest English), and what a choice comes to on it |
-| `StringTable` | One parsed table. Reports keys given twice and lines with no key, for the tests |
-| `StringTables` | Parses the three tables `ILocalizationSettings` holds |
-| `PluralRules` | Which plural form a count takes in each language |
-| `ILocalizer` / `Localizer` | The tables and the current language (`Language`, reactive). `Get`, `Format` and `Plural` look a key up in the current language, then in English, which is logged once as a warning; a key in no table is logged once as an error and written as the key itself. `TryGet` looks up quietly, for a word that may have no entry |
-| `LocalizationKeys` | The keys the code and the menu builders write from, and the helpers that build keys from ids |
-| `ILanguageSelection` / `LanguageSelection` | The player's choice (Model). Reads the kept choice when the app starts and lays it on the localizer before any text is written; `Choose` switches at once and keeps it, `Save` flushes it. The settings menu (`Game/SettingsMenu`) drives it |
-| `ILanguageStore` / `PlayerPrefsLanguageStore` | Keeps the choice between launches, in `PlayerPrefs` under `Language`, by name |
-| `CjkFontFallback` | Makes a dynamic TMP font asset from the Chinese font when the app starts and appends it to TMP's global fallback list, so every font in the game draws Chinese through it; restores the list when disposed. When the language is Chinese it renders every Chinese character of the table into the atlas at once, so the first line written has no hitch, and logs any character the font lacks |
-| `LocalizerHost` | The app's localizer, for the fixed labels: they sit in prefabs and scenes no scope injects |
+| `Language` | One language as its table's header declares it: code, name, locale patterns, plural rule, script fonts, inherited table, its table and its number culture |
+| `LanguageSet` | Every language, read from `ILocalizationSettings.Tables`, the source first. `Match` picks the language for a device locale; a table with no code or name is left out and logged |
+| `StringTable` | One parsed table: its header and its keys. Reports keys given twice and lines with no key, for the tests |
+| `PluralRule` | The plural rules, by id: which category a count takes, and the categories a counted key needs |
+| `NamedFormat` | Fills a template's `{name}` placeholders in a culture, and lists a template's names for the tests |
+| `LocalizationKeys` / `LocalizationArgs` | The key catalogue and the placeholder names |
+| `ILocalizer` / `Localizer` | The tables and the current language (`Language`, reactive). `Get`, `Format` and `Plural` look a key up in the current language, then the tables it inherits, then the source, which is logged once as a warning; a key in no table is logged once as an error and written as the key itself. `TryGet` looks up quietly, for a word that may have no entry |
+| `DeviceLocale` | The device's locale tag: Android's `Locale.getDefault()`, elsewhere the .NET culture where its language agrees with `Application.systemLanguage`, else that system language's code |
+| `ILanguageSelection` / `LanguageSelection` | The player's choice (Model): a language, or null for Auto. Reads the kept choice when the app starts and lays it on the localizer before any text is written; `Choose` switches at once and keeps it, `Save` flushes it. A kept code no table has any more reads as Auto. The settings menu (`Game/SettingsMenu`) drives it |
+| `ILanguageStore` / `PlayerPrefsLanguageStore` | Keeps the chosen language's code between launches, in `PlayerPrefs` under `Language`; empty is Auto |
+| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Restores the list when disposed |
+| `LocalizerHost` | The app's localizer, for the labels: they sit in prefabs and scenes no scope injects |
 | `LocalizationRegistration` | `RegisterLocalization`, called from `AppLifetimeScope`: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills `LocalizerHost` |
-| `View/LocalizedText` | On a fixed label beside its TMP text: writes its key's text when enabled and again on every language change. An empty key leaves the text alone, for a label in a prefab whose instances set their key as an override (the popup title, the level-up stat names). Out of play the authored English shows |
+| `View/LocalizedText`, `View/LabelSource` | The one component on every TMP label, as above |
 
 ## Text the code writes
 
 Views and controllers take `ILocalizer` by injection and write from it: the game-over lines (`GameOverScreen`),
 the tooltip (`LevelUpPopUp`, `TooltipBanner`), the cards (`Shared/UpgradeCardText`, `CardRevealView`), the
-heads-ups (`HeadsUpLayer`), the launch ribbons (`LaunchChoiceController`) and the settings captions
-(`SettingsMenuView`). What can be on screen while the language changes is written again on the change; the
-heads-up layer drops its cached lines.
+heads-ups (`HeadsUpLayer`), the launch ribbons (`LaunchChoiceController`) and the settings captions and language
+stepper (`SettingsMenuView`). What can be on screen while the language changes is written again on the change;
+the heads-up layer drops its cached lines.
 
 ## Fonts
 
-Patrick Hand covers Spanish; Rounds Black, the menus' face, has no accented letters, so those fall back to TMP's
-default (Liberation Sans). Chinese is ZCOOL KuaiLe (`Assets/Fonts/ZCOOLKuaiLe-Regular.ttf`, SIL Open Font
-License 1.1, its licence beside it), which covers GB2312 and Chinese punctuation; the atlas size, padding and
-sampling size are on `LocalizationSettings`. A test checks every Chinese character in the tables against the font
-file.
+Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented
+letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana and Han
+come from the script fonts, OFL-licensed subsets cut to the tables' characters by `Tools/fonts/subset_fonts.py`
+(`Assets/Fonts/Scripts/`, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese,
+ZCOOL KuaiLe for Simplified Chinese. The atlas size, padding and sampling size are on `LocalizationSettings`.
 
 ## Tests
 
-`Tests/EditMode/Localization/`: table parsing, lookup and fallback, plurals per language, the device mapping and
-the kept choice; and the shipped tables (`ShippedStringTablesTests`): every key in all three, the plural forms
-each language reads, the English placeholders in every translation, every key the code, the builders and the
-scenes' and prefabs' labels name, every progress colour's name, and the Chinese font's coverage.
+`Tests/EditMode/Localization/`: table and header parsing, locale matching, lookup through inherited tables and
+the source, plural rules per language, named placeholders and number cultures, the device locale and the kept
+choice; and the shipped tables (`ShippedStringTablesTests`): every table in the folder listed and readable, every
+source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder
+names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a
+`LocalizedText` on every TMP label in the scenes and prefabs, and every script character in its language's fonts.
