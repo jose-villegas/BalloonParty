@@ -22,6 +22,9 @@
     <clipPath id="windowClip"><rect x="505" y="236" width="660" height="430" rx="6"/></clipPath>
     <radialGradient id="shadowGrad"><stop offset="0" stop-color="#5a3a1e" stop-opacity=".28"/>
       <stop offset="1" stop-color="#5a3a1e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="fruitShadowGrad"><stop offset="0" stop-color="#1a2408" stop-opacity=".85"/>
+      <stop offset=".55" stop-color="#1a2408" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#1a2408" stop-opacity="0"/></radialGradient>
   </defs>
   <ellipse id="storeShadow" cx="836" cy="872" rx="470" ry="26" fill="url(#shadowGrad)" opacity="0"/>
   <ellipse id="capyShadow" cx="690" cy="805" rx="115" ry="16" fill="url(#shadowGrad)" opacity="0"/>
@@ -511,9 +514,16 @@ const FRUIT = [
   ["passion_fruit", 846, 78, 648, false, -7], ["mango", 898, 52, 650, true, 10], ["guava", 820, 70, 661, false, 0],
   ["coconut", 1092, 58, 646, true, 5], ["guava", 1100, 56, 659, true, 10], ["bananas", 1062, 88, 661, true, -2],
 ];
+// A soft shadow under each, on the ledge, all under the fruit so none falls across another fruit: a little to the
+// right of it and toward the ledge's front, away from the light.
+const fruitShadows = group();
 const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
+  const cx = x + w * 0.6, cy = bottom - 3;
+  const shadow = svgEl("ellipse", { cx, cy, rx: w * 0.66, ry: Math.max(8, w * 0.17), fill: "url(#fruitShadowGrad)" },
+    fruitShadows);
   const p = piece(name, x, bottom - w * SRC[name][1] / SRC[name][0], w, { flip });
   p.rot = rot;
+  p.shadow = { el: shadow, pivot: [cx, cy] };
   return p;
 });
 
@@ -535,6 +545,15 @@ const WING_ROOT_NEAR = [0.07, 0.62];    // on the near wing
 const WING_ROOT_FAR = [0.05, 0.7];      // on the far wing
 const PERCH_FEET = [0.45, 0.53];        // the perched bird's talons
 const PERCH_AT = [1018, 636];            // where the talons grip the counter
+// The macaw's shadow on the ledge and over the fruit, under the bird: once it is over the counter, wide and faint
+// while it is high, gathering under its talons as it comes down (BIRD_SHADOW.fade: how far above the perch it
+// still shows; spread: how far up it doubles in size; dx: how far right of the talons, away from the light, so it
+// shows past the bird's body and tail).
+const BIRD_SHADOW = { y: PERCH_AT[1] + 12, dx: 18, rx: 60, ry: 12, fade: 320, spread: 240, counter: [382, 1290] };
+const birdShadowLayer = document.createElementNS(NS, "g");
+world.insertBefore(birdShadowLayer, flyGroup);
+const perchShadow = svgEl("ellipse", { cx: PERCH_AT[0], cy: BIRD_SHADOW.y, rx: BIRD_SHADOW.rx, ry: BIRD_SHADOW.ry,
+  fill: "url(#fruitShadowGrad)", opacity: 0 }, birdShadowLayer);
 
 // ---- easing ----
 const clamp01 = v => Math.min(1, Math.max(0, v));
@@ -1078,6 +1097,9 @@ function render(t) {
       const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
       const feet = p.at(0.5, 1);
       setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), rot: p.rot ?? 0, op: u > 0 ? 1 : 0, pivot: feet });
+      if (p.shadow) {
+        setT(p.shadow, { sx: clamp01(spring(u, 2, 6)), op: u > 0 ? 1 : 0 });
+      }
     }
   }
 
@@ -1174,6 +1196,7 @@ function renderBird(t) {
     setT(birdBodyP, { pivot: shoulder });
     const center = [bx + birdBodyP.w / 2, by + birdBodyP.h / 2];
     setT({ el: flyGroup }, { rot: lean, pivot: center });
+    birdShadow(bx + PERCH_FEET[0] * perchP.w, perchY - by, 0);
   }
 
   if (perched) {
@@ -1182,7 +1205,23 @@ function renderBird(t) {
     const s = seg(t, T.land, T.land + 700);
     const squash = ring(s, 1.8, 5) * 0.14;
     setT(perchP, { sx: 1 + squash * 0.6, sy: 1 - squash, pivot: PERCH_AT });
+    birdShadow(PERCH_AT[0], 0, squash);
   }
+  if (!flying && !perched) {
+    perchShadow.setAttribute("opacity", 0);
+  }
+}
+
+// The bird's shadow under x, its height above the perch, and its squash on landing: it fades in from the counter's
+// end and with nearness, and spreads with height.
+function birdShadow(x, height, squash) {
+  const { y, dx, fade, spread, counter: [from, to] } = BIRD_SHADOW;
+  const above = Math.max(0, height);
+  const over = clamp01((to - x) / 60) * clamp01((x - from) / 60);
+  const grow = 1 + above / spread;
+  perchShadow.setAttribute("cx", x + dx);
+  setT({ el: perchShadow }, { sx: grow * (1 + squash * 1.2), sy: grow,
+    op: over * clamp01(1 - above / fade) / Math.sqrt(grow), pivot: [x + dx, y] });
 }
 
 let start = performance.now();
