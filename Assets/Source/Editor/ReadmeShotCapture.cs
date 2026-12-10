@@ -197,13 +197,12 @@ namespace BalloonParty.Editor
         // lance and a ripe bubble cluster; every map at more than one time of day, and a formation of each kind.
         private static readonly Highlight[] Highlights =
         {
-            new("chain-nuke", "meadow", 4, DuskAngle, "chain,nuke", gifts: new[] { BalloonType.Nuke },
-                formation: FormationShapes.Snake),
+            new("chain-nuke", "meadow", 4, DuskAngle, "chain,nuke", gifts: new[] { BalloonType.Nuke }),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("snipe-golden", "water", 8, DuskAngle, "snipe,golden", gifts: new[] { BalloonType.Golden },
                 items: new[] { ItemType.Snipe }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
-                items: new[] { ItemType.Lightning, ItemType.Paint }),
+                items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
             new("shield-heart", "sky", 9, NightAngle, "shield", "heart", gifts: new[] { BalloonType.Heart },
                 items: new[] { ItemType.Shield }, formation: FormationShapes.Horizontal),
             new("lance-golden-disco", "paper", 7, NightAngle, "golden,disco", lance: true,
