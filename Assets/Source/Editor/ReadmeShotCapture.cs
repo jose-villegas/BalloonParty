@@ -164,8 +164,12 @@ namespace BalloonParty.Editor
         private const int PlayOutLongestFrames = 75;
         private const int PlayOutLandedFrames = 10;
 
-        // The longest a clip waits, cut out, for a spinner's turn that lines its members up with a shot: four beats.
-        private const int AlignFrames = 340;
+        // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
+        // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
+        // line is held along it before the turn back onto it.
+        private const float LineTolerance = 0.35f;
+        private const int AlignFrames = 510;
+        private const int LineLeadFrames = 25;
 
         // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
         // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
@@ -235,7 +239,7 @@ namespace BalloonParty.Editor
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }),
             new("spinner-lance", "sky", 9, DuskAngle, "unbreakables5", lance: true,
-                formation: FormationShapes.Spinner, members: 5, granted: true, aligned: true),
+                formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("snipe-disco", "paper", 7, NightAngle, "snipe", "disco", gifts: new[] { BalloonType.Disco },
                 items: new[] { ItemType.Snipe }, playOut: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
@@ -261,6 +265,10 @@ namespace BalloonParty.Editor
         private static readonly Queue<(int Frame, int Gone)> Gone = new();
 
         private static readonly StringBuilder Moments = new();
+
+        // The spinner's line, and the unbreakables put down on it.
+        private static readonly HashSet<Vector2Int> Line = new();
+        private static readonly HashSet<IWriteableSlotActor> LineMembers = new();
 
         private static string _outDir;
         private static int _index;
@@ -288,6 +296,9 @@ namespace BalloonParty.Editor
         private static string _filmOutcome;
         private static string _only;
         private static string _why;
+
+        // The angle that fires along the spinner's line.
+        private static float _lineAngle;
 
         // The lit nuke's count as its counter shows it (0 before one is lit), and the frame it last changed on.
         private static int _fuseLeft;
@@ -893,10 +904,25 @@ namespace BalloonParty.Editor
 
             if (highlight.Formation != FormationShapes.None)
             {
-                PlaceUnbreakables(highlight.Members);
+                if (!highlight.Aligned)
+                {
+                    PlaceUnbreakables();
+                }
+                else if (!PlaceLine())
+                {
+                    _why = "no diagonal through plain balloons points at the cannon";
+                    return false;
+                }
+
                 if (!await WaitUntil(InFormation, FormationSeconds))
                 {
                     _why = "no formation formed";
+                    return false;
+                }
+
+                if (highlight.Aligned && !Line.SetEquals(LineSlots()))
+                {
+                    _why = "the spinner formed off its line";
                     return false;
                 }
 
@@ -955,11 +981,11 @@ namespace BalloonParty.Editor
             return places;
         }
 
-        // Unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
-        private static void PlaceUnbreakables(int count)
+        // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
+        private static void PlaceUnbreakables()
         {
             var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < count; i++)
+            for (var i = 0; i < candidates.Count && i < FormationMembers; i++)
             {
                 Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), candidates[i].Slot.x, candidates[i].Slot.y,
                     nameof(ItemType.None), true));
@@ -984,44 +1010,179 @@ namespace BalloonParty.Editor
             return Find(actor => actor is IFormationMember { InFormation: { Value: true } }) != null;
         }
 
-        // Where the formations' members stand, as one string that changes when any of them moves.
-        private static string MemberSlots()
+        // Five unbreakables on a diagonal through a slot a spinner can turn round, the diagonal whose own extension
+        // passes nearest the cannon, so a lance fired along it from there takes the whole line in one pass. The
+        // spinner forms where its members already stand, so it forms on that line, and comes back onto it every
+        // third beat. False when no diagonal through plain balloons passes within LineTolerance of the cannon.
+        private static bool PlaceLine()
         {
             var grid = Resolve<SlotGrid>();
-            var slots = new StringBuilder();
+            var settings = Resolve<IBalloonsConfiguration>().UnbreakableFormation;
+            var lastRow = grid.Rows - 1 - settings.BottomClearance;
+            var lastFlatRow = grid.Rows - 1 - settings.HorizontalBottomClearance;
+            Vector2 cannon = Object.FindAnyObjectByType<ThrowerView>().SpawnPointPosition;
+            var plain = new HashSet<Vector2Int>();
+            foreach (var balloon in PlainBalloonsByMiddle())
+            {
+                plain.Add(balloon.Slot);
+            }
+
+            var width = Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
+                grid.IndexToWorldPosition(Vector2Int.right));
+            var nearest = LineTolerance * width;
+            var line = new Vector2Int[FormationSpinner.MostMembers];
+            var best = Array.Empty<Vector2Int>();
             for (var col = 0; col < grid.Columns; col++)
             {
                 for (var row = 0; row < grid.Rows; row++)
                 {
-                    if (grid.At(new Vector2Int(col, row)) is IFormationMember { InFormation: { Value: true } })
+                    var centre = new Vector2Int(col, row);
+                    if (!FormationSpinner.IsCentre(grid, centre, FormationSpinner.Reach, lastRow, lastFlatRow))
                     {
-                        slots.Append(col).Append(',').Append(row).Append(';');
+                        continue;
+                    }
+
+                    // Directions 1 and 2 (south-east, south-west) are the two diagonals; 0 is the flat line.
+                    for (var axis = 1; axis < FormationSpinner.Axes; axis++)
+                    {
+                        var off = LineOffset(grid, centre, axis, cannon, line, plain);
+                        if (off < nearest)
+                        {
+                            nearest = off;
+                            best = (Vector2Int[])line.Clone();
+                        }
                     }
                 }
             }
 
-            return slots.ToString();
+            if (best.Length == 0)
+            {
+                return false;
+            }
+
+            Line.Clear();
+            foreach (var slot in best)
+            {
+                Line.Add(slot);
+                Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), slot.x, slot.y, nameof(ItemType.None), true));
+            }
+
+            LineMembers.Clear();
+            foreach (var slot in best)
+            {
+                LineMembers.Add(grid.At(slot));
+            }
+
+            Vector2 middle = grid.IndexToWorldPosition(best[FormationSpinner.Reach]);
+            _lineAngle = Mathf.Atan2(middle.y - cannon.y, middle.x - cannon.x) * Mathf.Rad2Deg;
+            return true;
         }
 
-        // Waits, cut out, for a turn that lines the formation up with a shot that sets off what the clip is for.
-        // The solver doesn't foresee a turn, so it is asked again each time a member moves. NaN when no turn does.
-        private static async Awaitable<float> SkipToAlignment(Highlight highlight)
+        // How far the cannon is from the line of the diagonal through centre along axis, the line's slots left in
+        // line; infinite when a slot on it holds anything but a plain balloon.
+        private static float LineOffset(SlotGrid grid, Vector2Int centre, int axis, Vector2 cannon,
+            Vector2Int[] line, HashSet<Vector2Int> plain)
         {
-            var angle = float.NaN;
-            var members = MemberSlots();
+            var reach = FormationSpinner.Reach;
+            for (var i = 0; i < line.Length; i++)
+            {
+                line[i] = i < reach
+                    ? FormationSpinner.Out(centre, axis, reach - i)
+                    : FormationSpinner.Out(centre, axis + HexCoordinates.Directions / 2, i - reach);
+                if (!plain.Contains(line[i]))
+                {
+                    return float.PositiveInfinity;
+                }
+            }
+
+            Vector2 from = grid.IndexToWorldPosition(line[0]);
+            Vector2 to = grid.IndexToWorldPosition(line[^1]);
+            var along = (to - from).normalized;
+            var toCannon = cannon - from;
+            return Mathf.Abs(along.x * toCannon.y - along.y * toCannon.x);
+        }
+
+        // Where the line's unbreakables stand now.
+        private static HashSet<Vector2Int> LineSlots()
+        {
+            var grid = Resolve<SlotGrid>();
+            var slots = new HashSet<Vector2Int>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var slot = new Vector2Int(col, row);
+                    if (LineMembers.Contains(grid.At(slot)))
+                    {
+                        slots.Add(slot);
+                    }
+                }
+            }
+
+            return slots;
+        }
+
+        private static bool OnTheLine()
+        {
+            return Line.SetEquals(LineSlots());
+        }
+
+        // Waits, cut out, until the spinner is a moment from turning back onto its line. It turns a third of the way
+        // round on every beat, so a turn from one slant off the line to the other puts it back on the line on the
+        // next beat. False when no such turn comes within AlignFrames.
+        private static async Awaitable<bool> SkipToTheLine()
+        {
+            var beat = Mathf.RoundToInt(
+                Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds / Time.fixedDeltaTime);
+            var before = LineSlots();
+            var frames = 0;
+            var due = -1;
             await SkipUntil(() =>
             {
-                var now = MemberSlots();
-                if (now == members)
+                frames++;
+                if (due >= 0)
                 {
-                    return false;
+                    return frames >= due;
                 }
 
-                members = now;
-                angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
-                return !float.IsNaN(angle);
+                var now = LineSlots();
+                if (!now.SetEquals(before))
+                {
+                    if (!before.SetEquals(Line) && !now.SetEquals(Line))
+                    {
+                        due = frames + beat - LineLeadFrames;
+                    }
+
+                    before = now;
+                }
+
+                return false;
             }, AlignFrames);
-            return angle;
+            return due >= 0 && frames >= due;
+        }
+
+        // The lance along the spinner's line: the aim line held along it as the spinner turns back onto it, then
+        // fired a moment after. True when the whole line went; else why not is in _why.
+        private static async Awaitable<bool> FilmAlongTheLine(Highlight highlight)
+        {
+            if (!await SkipToTheLine())
+            {
+                _why = "the spinner didn't come round to its line";
+                return false;
+            }
+
+            Expect(SceneStage.Aim(_lineAngle));
+            await FilmUntil(OnTheLine, LineLeadFrames * 2);
+            if (!OnTheLine())
+            {
+                _why = "the spinner turned off its line";
+                return false;
+            }
+
+            Seen.Clear();
+            await FilmShotAt(_lineAngle, () => _lineAngle, highlight.Shot);
+            _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
+            return Seen.IsSupersetOf(highlight.Shown);
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
@@ -1077,12 +1238,14 @@ namespace BalloonParty.Editor
                 await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, LeadInShownFrames);
             }
 
-            var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
-            if (float.IsNaN(angle) && highlight.Aligned)
+            if (highlight.Aligned)
             {
-                angle = await SkipToAlignment(highlight);
+                var along = await FilmAlongTheLine(highlight);
+                EndClip();
+                return along;
             }
 
+            var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
             if (float.IsNaN(angle))
             {
                 EndClip();
@@ -1727,9 +1890,8 @@ namespace BalloonParty.Editor
             // on (the score still counts).
             internal readonly bool PlayOut;
 
-            // How many unbreakables it puts down for its formation, and whether its shot waits for the formation's
-            // turn that lines it up.
-            internal readonly int Members;
+            // A spinner put down on a diagonal that points at the cannon, its shot fired along that line as the
+            // spinner turns back onto it.
             internal readonly bool Aligned;
 
             // The card its golden balloon deals; null for the deal's own.
@@ -1781,8 +1943,8 @@ namespace BalloonParty.Editor
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
-                bool granted = false, bool playOut = false, int members = FormationMembers, bool aligned = false,
-                UpgradeKind? freeCard = null, string setup = "")
+                bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
+                string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1793,7 +1955,6 @@ namespace BalloonParty.Editor
                 Lance = lance;
                 Granted = granted;
                 PlayOut = playOut;
-                Members = members;
                 Aligned = aligned;
                 FreeCard = freeCard;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

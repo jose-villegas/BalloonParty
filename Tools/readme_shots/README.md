@@ -70,7 +70,7 @@ they can score.
 | The frame page's lance into the nuke; on to its blast | Meadow | Dusk | The setup's board |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | |
-| The Sharpshooter's lance through a spinner of five unbreakables, fired as its line lines up | Sky | Dusk | The spinner |
+| The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
 | A snipe, then its lance through a disco ball, on through the board it turns rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
@@ -94,9 +94,11 @@ of its count, a few frames before that second's beep. A snipe's goes on to the a
 the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The spinner's
 and the closing clip's lances are the Sharpshooter card's, granted to the ball loaded after the lead-in shot
 (`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
-The solver doesn't foresee a spinner's turn, so the spinner's clip asks it again each time a member moves and
-fires on the first turn that lines all five up with a shot (`unbreakables5`: the solver names how many
-unbreakables a flight shatters), the wait before that turn cut out. The golden balloon's free card is Lucky Find
+The spinner's five unbreakables are put down on a diagonal through a slot a spinner can turn round, the one
+whose line, carried on, passes nearest the cannon, so a lance fired along it takes the whole line in one pass;
+the spinner forms where they stand. It comes back onto that line every third beat: the clip cuts in half a second
+before one, the aim line already along the line as the spinner swings onto it, and fires 0.4 s later. It is kept
+when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The disco's, the golden's and the closing clip play out:
 they stay on until the ball has landed (at most 1.5 s) and at least 1.2 s, so the disco's rainbow board, the free
 card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.HoldLevelUp`; the
