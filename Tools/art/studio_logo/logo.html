@@ -34,6 +34,7 @@
 // Each piece is its own traced SVG (svg/), placed in the 1672×941 frame. Sizes are [source width, height].
 const SRC = {
   arch_frame: [2092, 495], capybara_hand: [846, 1026], capybara_body: [783, 1479], characters: [1975, 563],
+  characters_bai: [626, 563], characters_yuan: [706, 563], characters_dian: [643, 563],
   counter: [2080, 562], counter_sign: [1486, 345], left_column: [432, 1991], left_sign: [562, 2041], macaw_body: [774, 1408],
   macaw_perched: [771, 1403], macaw_wing_far: [1673, 824], macaw_wing_near: [1431, 957], mango: [752, 910],
   right_column: [495, 1985], right_sign: [516, 1951], top_beam: [2034, 261], top_sign: [1694, 691],
@@ -135,7 +136,20 @@ function keysAt(keys, day) {
 }
 const sparkle = kind => mix(SPARKLE[kind][1], SPARKLE[kind][0], SUN.day);
 
-const charsP = piece("characters", 750, 248, 320, { parent: windowGroup });
+// 百, 元 and 店 each hang on their own (split_characters.py cut them from the one picture, at 626 and 1332 of its
+// width): each from a point a little above its top's middle (CHARS.hang), in the window over the view.
+const CHARS = { x: 750, y: 248, w: 320, hang: 6, names: ["characters_bai", "characters_yuan", "characters_dian"] };
+const chars = (() => {
+  const k = CHARS.w / SRC.characters[0];
+  let x = CHARS.x;
+  return CHARS.names.map(name => {
+    const w = SRC[name][0] * k;
+    const p = piece(name, x, CHARS.y, w, { parent: windowGroup });
+    p.pivot = [x + w / 2, CHARS.y - CHARS.hang];
+    x += w;
+    return p;
+  });
+})();
 // The shop's back doors, shut behind the capybara until they swing open onto the beach: two leaves filling the
 // window, hinged at its sides, in the storefront's wood (green stiles, cream panels, the dark outline), shaded dark
 // as being inside, behind him. Drawn in a leaf's own pixels, the left leaf; the right one is its mirror.
@@ -335,7 +349,146 @@ const mangoR = piece("mango", 1082, 560, 72);
 const leftCol = piece("left_column", 386, 232, 136, { h: 628 });
 const rightCol = piece("right_column", 1150, 232, 136, { h: 628 });
 const beamP = piece("top_beam", 452, 198, 768, { h: 56 });
+// Under the arch, a thatch of dried palm fills the roof, as a palapa's does: courses of it laid one over another,
+// each ending in a ragged fringe of leaf tips. The lowest ends on the beam's top edge (y 200), so only its tips hang
+// down over the beam, some of them past it into the window. It is cut to the roof's outline (outline, frame
+// coordinates along the arch's top, a little inside its edge, and down to how far the tips may hang), drawn over the
+// beam, the columns and the window and under the arch and the signs, and comes in with the arch. Each course: where its fringe ends (bottom), how far its
+// tips reach past that (tips: shortest, longest); a few of the lowest's (strands, a share) reach further (reach).
+const THATCH = {
+  outline: [[392, 232], [450, 194], [540, 144], [620, 100], [700, 75], [790, 60], [836, 56], [882, 60], [972, 75],
+    [1052, 100], [1132, 144], [1222, 194], [1280, 232], [1286, 300], [386, 300]],
+  // Each course's leaves: one every pitch along it, as wide as width times the pitch, hanging from base above the
+  // course's bottom and leaning by up to lean either way.
+  x: [380, 1292], pitch: 11, width: 1.25, base: 12, lean: 4, courses: [116, 144, 172, 200],
+  tips: [8, 16], lowest: { tips: [14, 30], strands: 0.3, reach: [22, 44] },
+  ink: "#581a01", under: "#6b3e17", shade: "#9a6528", straws: ["#e0b25e", "#d4a24e", "#ebc172"], vein: "#8c5a22",
+  seed: 4127,
+};
+const thatchClip = document.createElementNS(NS, "clipPath");
+thatchClip.id = "thatchClip";
+thatchClip.innerHTML = `<polygon points="${THATCH.outline.map(p => p.join(",")).join(" ")}"/>`;
+document.querySelector("svg defs").appendChild(thatchClip);
+const thatch = { el: group() };
+thatch.el.setAttribute("clip-path", "url(#thatchClip)");
+{
+  const { x: [x0, x1], pitch, courses, ink } = THATCH;
+  let s = THATCH.seed;
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const between = ([a, b]) => a + rand() * (b - a);
+  // Behind the courses, the roof's shadow, so nothing between their leaves is the night outside.
+  svgEl("rect", { x: x0, y: 0, width: x1 - x0, height: courses[courses.length - 1], fill: THATCH.under }, thatch.el);
+  // The lowest first: each course lies over the one below it.
+  [...courses].reverse().forEach((bottom, i) => {
+    const lowest = i === 0;
+    const top = bottom - 2 * pitch - 30, from = bottom - THATCH.base;
+    const fade = svgEl("linearGradient", { id: `thatchFade${i}`, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0,
+      y1: top, y2: from }, document.querySelector("svg defs"));
+    svgEl("stop", { offset: 0, "stop-color": THATCH.shade }, fade);
+    svgEl("stop", { offset: 1, "stop-color": THATCH.straws[0] }, fade);
+    svgEl("rect", { x: x0, y: top, width: x1 - x0, height: from - top + 2, fill: `url(#thatchFade${i})` }, thatch.el);
+    // The leaves, in no order along the course, so each overlaps its neighbours on one side or the other.
+    const leaves = [];
+    for (let x = x0 - rand() * pitch; x < x1 + pitch; x += pitch) {
+      leaves.push({ x: x + (rand() - 0.5) * pitch * 0.4, k: rand() });
+    }
+    leaves.sort((a, b) => a.k - b.k);
+    for (const { x } of leaves) {
+      let tip = bottom + between(lowest ? THATCH.lowest.tips : THATCH.tips);
+      if (lowest && rand() < THATCH.lowest.strands) {
+        tip += between(THATCH.lowest.reach);
+      }
+      const half = pitch * THATCH.width / 2, lean = (rand() * 2 - 1) * THATCH.lean;
+      const y0 = from + rand() * 3, belly = y0 + (tip - y0) * 0.65;
+      const side = (dir) => `Q${x + dir * half * 0.95 + lean * 0.4} ${belly} ${x + lean} ${tip}`;
+      const left = `M${x - half} ${y0}${side(-1)}`;
+      const right = `Q${x + half * 0.95 + lean * 0.4} ${belly} ${x + half} ${y0}`;
+      const straw = THATCH.straws[Math.floor(rand() * THATCH.straws.length)];
+      svgEl("path", { d: `${left}${right}Z`, fill: straw }, thatch.el);
+      svgEl("path", { d: `M${x + lean * 0.1} ${y0 + 2}Q${x + lean * 0.5} ${belly} ${x + lean} ${tip - 3}`,
+        stroke: THATCH.vein, "stroke-width": 1.2, fill: "none", opacity: 0.6 }, thatch.el);
+      svgEl("path", { d: `${left}${right}`, stroke: ink, "stroke-width": 2, "stroke-linejoin": "round", fill: "none" },
+        thatch.el);
+    }
+  });
+}
 const archP = piece("arch_frame", 382, 48, 908, { pivot: [0.5, 1] });
+thatch.pivot = archP.pivot;
+// Over the arch, the same thatch roofs it: a mat of it laid along the arch's top (ROOF.along, frame coordinates on
+// its top edge, eave to eave), thick above it (thick) and reaching a little down over it (over), its upper edge in
+// tufts and its fringe of leaves hanging straight down over the top of the wood, so the wood shows under it. The top
+// sign hangs in front. It comes in with the arch.
+const ROOF = {
+  along: [[384, 230], [418, 202], [449, 183], [480, 166], [511, 149], [542, 132], [573, 116], [604, 100], [635, 86],
+    [666, 75], [697, 66], [728, 59], [759, 54], [790, 50], [821, 48], [851, 48], [882, 50], [913, 54], [944, 59],
+    [975, 66], [1006, 75], [1037, 86], [1068, 100], [1099, 116], [1130, 132], [1161, 149], [1192, 166], [1223, 183],
+    [1254, 202], [1288, 230]],
+  thick: 22, over: 4, tuft: 4, tips: [14, 30], seed: 9203,
+};
+const roofCap = { el: group(), pivot: archP.pivot };
+{
+  const { pitch, width, ink } = THATCH;
+  let s = ROOF.seed;
+  const rand = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  // Points every pitch along the arch's top, each with its outward normal.
+  const along = [];
+  for (let i = 0; i < ROOF.along.length - 1; i++) {
+    const [ax, ay] = ROOF.along[i], [bx, by] = ROOF.along[i + 1];
+    const len = Math.hypot(bx - ax, by - ay), n = [(by - ay) / len, -(bx - ax) / len];
+    for (let d = 0; d < len; d += pitch / 2) {
+      along.push({ x: ax + (bx - ax) * d / len, y: ay + (by - ay) * d / len, n });
+    }
+  }
+  const off = (q, k) => `${q.x + q.n[0] * k} ${q.y + q.n[1] * k}`;
+  const top = along.map(q => off(q, ROOF.thick));
+  const bottom = along.map(q => off(q, -ROOF.over)).reverse();
+  const body = svgEl("path", { d: `M${top.join("L")}L${bottom.join("L")}Z`, fill: THATCH.straws[0] }, roofCap.el);
+  // Strands run down the roof, from the tufts to the fringe.
+  let strands = "", lights = "";
+  for (const q of along) {
+    const k = ROOF.thick * (0.3 + rand() * 0.6), j = (rand() - 0.5) * 3;
+    const line = `M${q.x + j} ${q.y + j}m${q.n[0] * k} ${q.n[1] * k}l${-q.n[0] * k * 0.8} ${-q.n[1] * k * 0.8}`;
+    if (rand() < 0.6) {
+      strands += line;
+    } else {
+      lights += line;
+    }
+  }
+  svgEl("path", { d: strands, stroke: THATCH.vein, "stroke-width": 1.4, "stroke-linecap": "round", fill: "none",
+    opacity: 0.6 }, roofCap.el);
+  svgEl("path", { d: lights, stroke: THATCH.straws[2], "stroke-width": 1.4, "stroke-linecap": "round", fill: "none",
+    opacity: 0.8 }, roofCap.el);
+  // The upper edge in tufts, outlined as the storefront is.
+  let tufts = `M${off(along[0], -ROOF.over)}L${top[0]}`;
+  for (let i = 1; i < along.length; i++) {
+    const a = along[i - 1], q = along[i];
+    const mx = (a.x + q.x) / 2, my = (a.y + q.y) / 2, bump = ROOF.thick + ROOF.tuft * (0.6 + rand() * 0.8);
+    tufts += `Q${mx + q.n[0] * bump} ${my + q.n[1] * bump} ${top[i]}`;
+  }
+  tufts += `L${off(along[along.length - 1], -ROOF.over)}`;
+  // Filled under the strands, which were drawn over the body before it.
+  roofCap.el.insertBefore(svgEl("path", { d: `${tufts}L${bottom.join("L")}Z`, fill: THATCH.straws[0] }, roofCap.el),
+    body.nextSibling);
+  svgEl("path", { d: tufts, fill: "none", stroke: ink, "stroke-width": 2.5, "stroke-linejoin": "round" }, roofCap.el);
+  roofCap.occluder = body;
+  // The fringe: leaves hanging straight down from its lower edge, in no order, so each overlaps its neighbours.
+  const leaves = [];
+  for (let i = 0; i < along.length; i += 2) {
+    leaves.push({ q: along[i], k: rand() });
+  }
+  leaves.sort((a, c) => a.k - c.k);
+  for (const { q } of leaves) {
+    const half = pitch * width / 2, lean = (rand() * 2 - 1) * THATCH.lean;
+    const x = q.x - q.n[0] * ROOF.over, y0 = q.y - q.n[1] * ROOF.over - 6;
+    const tip = y0 + 6 + ROOF.tips[0] + rand() * (ROOF.tips[1] - ROOF.tips[0]), belly = y0 + (tip - y0) * 0.65;
+    const sides = `M${x - half} ${y0}Q${x - half * 0.95 + lean * 0.4} ${belly} ${x + lean} ${tip}` +
+      `Q${x + half * 0.95 + lean * 0.4} ${belly} ${x + half} ${y0}`;
+    svgEl("path", { d: `${sides}Z`, fill: THATCH.straws[Math.floor(rand() * THATCH.straws.length)] }, roofCap.el);
+    svgEl("path", { d: `M${x + lean * 0.1} ${y0 + 2}Q${x + lean * 0.5} ${belly} ${x + lean} ${tip - 3}`,
+      stroke: THATCH.vein, "stroke-width": 1.2, fill: "none", opacity: 0.6 }, roofCap.el);
+    svgEl("path", { d: sides, stroke: ink, "stroke-width": 2, "stroke-linejoin": "round", fill: "none" }, roofCap.el);
+  }
+}
 const counterP = piece("counter", 382, 622, 908, { h: 248 });
 // The DIÀN panel is a sign of its own (split_counter.py), riding on the counter where it was cut from: the counter's
 // traced crop starts at 45,83 of its picture and the panel's at 341,239.
@@ -392,10 +545,10 @@ function bezier(p0, p1, p2, p3, u) {
 const T = {
   capy: 150,                                               // the capybara, and the storefront with it
   counter: 150, cols: 300, beam: 550, arch: 650,
-  signs: 950, mangoes: 1250,                               // BǍI, YUÁN and DIÀN, one after another
+  signs: 950, syllable: 400, mangoes: 1250,               // BǍI, YUÁN and DIÀN, a syllable apart, 百元店 with them
   arm: 1450,                                               // the tag, once the storefront has landed
   topSign: 1650,                                           // TODO A 100 falls as the tag goes up
-  scene: 650, chars: 1700,                                 // the window, open before the tag is lifted
+  scene: 650,                                              // the window, open before the tag is lifted
   flyIn: 1250, land: 2300, end: 3000,                      // the macaw
 };
 
@@ -637,7 +790,7 @@ for (const o of occluders) {
   }
   o.sil = silhouettes.get(src);
 }
-const occluderPaths = [arm.upperInk, arm.foreInk, arm.lip, arm.cuff];
+const occluderPaths = [arm.upperInk, arm.foreInk, arm.lip, arm.cuff, roofCap.occluder];
 const opacityOf = el => {
   let o = 1;
   for (let n = el; n && n !== svgRoot; n = n.parentNode) {
@@ -725,8 +878,8 @@ function drawShapes(ctx, toCanvas) {
       ctx.drawImage(o.sil.canvas, 0, 0, +o.el.getAttribute("width"), +o.el.getAttribute("height"));
     }
   }
-  ctx.globalAlpha = opacityOf(arm.root);
   for (const p of occluderPaths) {
+    ctx.globalAlpha = opacityOf(p);
     ctx.setTransform(toCanvas.multiply(frameOf(p)));
     ctx.fill(new Path2D(p.getAttribute("d")));
   }
@@ -887,6 +1040,8 @@ function render(t) {
     setT(beamP, { ty: lerp(-420, 0, spring(b, 1.5, 6.5)), op: b > 0 ? 1 : 0 });
     const ar = seg(t, T.arch, T.arch + 550);
     setT(archP, { sx: lerp(0.6, 1, spring(ar, 1.8, 6)), sy: lerp(0, 1, spring(ar, 1.8, 6)), op: ar > 0 ? 1 : 0 });
+    setT(thatch, { sx: lerp(0.6, 1, spring(ar, 1.8, 6)), sy: lerp(0, 1, spring(ar, 1.8, 6)), op: ar > 0 ? 1 : 0 });
+    setT(roofCap, { sx: lerp(0.6, 1, spring(ar, 1.8, 6)), sy: lerp(0, 1, spring(ar, 1.8, 6)), op: ar > 0 ? 1 : 0 });
     // The top sign drops in and swings on its hooks until it hangs still, by the end.
     const ts = seg(t, T.topSign, T.topSign + 380);
     const sw = seg(t, T.topSign + 300, T.end);
@@ -894,8 +1049,8 @@ function render(t) {
       op: ts > 0 ? 1 : 0 });
     // The signs flip round one after another, BǍI, YUÁN, then DIÀN, as if spun on a nail: the side signs on their
     // long axis, the counter's across its own.
-    for (const [p, delay, axis] of [[leftSign, 0, "sx"], [rightSign, 250, "sx"], [counterSign, 500, "sy"]]) {
-      const u = seg(t, T.signs + delay, T.signs + delay + 650);
+    for (const [p, i, axis] of [[leftSign, 0, "sx"], [rightSign, 1, "sx"], [counterSign, 2, "sy"]]) {
+      const u = seg(t, T.signs + i * T.syllable, T.signs + i * T.syllable + 650);
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
     for (const [p, delay] of [[mangoL, 0], [mangoR, 110]]) {
@@ -905,7 +1060,7 @@ function render(t) {
     }
   }
 
-  // The back doors come in between the columns, and swing open onto the view; the characters pop up in it after.
+  // The back doors come in between the columns, and swing open onto the view.
   // The window shows only the gap between the leaves, so the light through it widens as they open.
   {
     const there = seg(t, DOORS.appear, DOORS.appear + DOORS.appearMs);
@@ -945,8 +1100,14 @@ function render(t) {
       s.setAttribute("stop-color", mix(seaHi.stops[i][0], seaLo.stops[i][0], seaBetween));
       s.setAttribute("stop-opacity", lerp(seaHi.stops[i][1], seaLo.stops[i][1], seaBetween));
     });
-    const c = seg(t, T.chars, T.chars + 550);
-    setT(charsP, { ty: lerp(40, 0, spring(c, 1.8, 6)), sx: spring(c, 1.8, 6), sy: spring(c, 1.8, 6), op: c > 0 ? 1 : 0 });
+    // 百, 元 and 店 come down from under the beam one after another, each with its sign (BǍI, YUÁN, DIÀN), and swing
+    // a little on what they hang from, each starting the other way from the last, until they hang still.
+    chars.forEach((p, i) => {
+      const start = T.signs + i * T.syllable;
+      const drop = seg(t, start, start + 300);
+      const sway = ring(seg(t, start + 200, start + 1100), 1.6, 4.5) * 6 * (i % 2 ? -1 : 1);
+      setT(p, { ty: lerp(-90, 0, easeOut(drop)), rot: sway, op: drop > 0 ? 1 : 0 });
+    });
   }
 
   renderBird(t);

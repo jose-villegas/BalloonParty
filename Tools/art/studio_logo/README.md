@@ -3,7 +3,7 @@
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
 storefront as it builds itself around him, the shop's back doors behind him swing open onto a beach at sunset
 whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
-round one after another, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
+round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
 glasses, and a macaw flies in and perches on the counter. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
 `Assets/Art/StudioLogo/StudioLogo.mp4`.
 
@@ -45,7 +45,9 @@ The image generator drew each piece on its own, complete, on a transparent backg
 edges, with the composed reference as its style guide and the element sheet for what each element is:
 
 - `window_scene_palms`: the window's view only: an orange sunset sky, a low sun, a turquoise sea, pale sand and two palms.
-- `characters`: 百 元 店 in cream with dark red-brown lettering and a thick brown outline.
+- `characters`: 百 元 店 in cream with dark red-brown lettering and a thick brown outline. `split_characters.py`
+  cuts its traced SVG into one per character (`characters_bai`, `characters_yuan`, `characters_dian`), each
+  showing its own part of the drawing through its viewBox, so each can hang and swing on its own.
 - `capybara_body`: the capybara facing right from head to feet, with glasses, the red-orange work shirt, white collar, blank badge, and the near hand resting on his belly; no tag arm.
 - `left_column`, `right_column`, `top_beam`, `arch_frame`: the mint-green storefront's columns, the beam under the arch, and the arched roof frame, with bevels and worn wood grain.
 - `top_sign`: the hanging arched sign reading TODO A 100, with the attachments it swings from.
@@ -79,7 +81,12 @@ The tag arm's sleeve is not a piece: `logo.html` draws it, sized to the cuff, as
 about the shoulder behind the body. Nor are the shop's back doors, which `logo.html` draws in the storefront's wood
 (green stiles, cream panels with their corners cut in, the dark outline) and shades dark, being inside, behind him;
 the window shows only the gap between them as they open. Nor is the glint on the glasses: a short stroke that runs
-once round each frame's rim, the near lens and then the far one, as the tag reaches the top of its lift.
+once round each frame's rim, the near lens and then the far one, as the tag reaches the top of its lift. Nor is
+the thatch under the arch: dried palm, as a palapa's roof, in courses of overlapping leaf blades (`THATCH`), cut to
+the roof's outline, behind the arch and the signs; the lowest course ends on the beam's top edge, so only its leaf
+tips hang down over the beam, some past it into the window. The same thatch roofs the arch (`ROOF`): a mat laid
+along its top, its upper edge in tufts and its leaves hanging over the top of the wood, which shows under them,
+with the top sign hanging in front. Both spring in with the arch.
 
 The sea moves, drawn by `logo.html` over the window's view and running on after the rest has settled.
 Three bands of the painted sea, from the horizon to the shore, sway side to side, the nearer ones farther,
