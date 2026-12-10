@@ -15,7 +15,7 @@ var classBalloonParty_1_1Editor_1_1SettingsMenuBuilder =
     [ "ChoiceRows", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#aebb7da42b4362887a35eb6c51d3d8435", null ],
     [ "ChoiceText", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a7c444747d5103ab6ae4ffe3d83e9c2a5", null ],
     [ "ChoiceWell", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ac27c9ed3bcb7bea5451918a7ee88a76f", null ],
-    [ "Done", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#acfb6e46b7f1bd509684061fc1d23f514", null ],
+    [ "Done", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#add08bf4c1aaba4bc56cca0ae47fe1539", null ],
     [ "LanguageList", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#af6305c4afde921f0e84106d26f16c471", null ],
     [ "LanguageWell", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a73d0b2abfd89d023878bb92ebcb58c41", null ],
     [ "NewSlider", "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a7c659d4bc723801236eb6fb0a821e261", null ],

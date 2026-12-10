@@ -49,6 +49,7 @@ var namespaceBalloonParty_1_1Editor =
     [ "RainbowBalloonVariantEditor", "classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor.html", "classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor" ],
     [ "SceneCaptureServiceEditor", "classBalloonParty_1_1Editor_1_1SceneCaptureServiceEditor.html", "classBalloonParty_1_1Editor_1_1SceneCaptureServiceEditor" ],
     [ "SceneDrawingHelper", "classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html", "classBalloonParty_1_1Editor_1_1SceneDrawingHelper" ],
+    [ "ScoreboardBuilder", "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html", "classBalloonParty_1_1Editor_1_1ScoreboardBuilder" ],
     [ "ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", "classBalloonParty_1_1Editor_1_1ScreenSpaceLightServiceEditor" ],
     [ "ScriptReferenceRemap", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap.html", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap" ],
     [ "ScriptSearchPopup", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup.html", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup" ],

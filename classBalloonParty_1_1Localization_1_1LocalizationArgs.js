@@ -6,5 +6,6 @@ var classBalloonParty_1_1Localization_1_1LocalizationArgs =
     [ "Language", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#ad2e37ebd1217e7d000f9d1d3edecf19e", null ],
     [ "Level", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#a48fc6eeb7dd371f815bc73c36655ecce", null ],
     [ "Points", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#aa56528fa155f2483f4017febb431a826", null ],
-    [ "Quality", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#aeb0a240ac1c2ac26351b91279d2432f5", null ]
+    [ "Quality", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#aeb0a240ac1c2ac26351b91279d2432f5", null ],
+    [ "Time", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html#ab6ab6548d5d60e08763a60ec93f56ec0", null ]
 ];

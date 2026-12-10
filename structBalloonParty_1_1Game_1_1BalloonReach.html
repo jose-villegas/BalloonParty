@@ -124,15 +124,24 @@ $(function(){initNavTree('structBalloonParty_1_1Game_1_1BalloonReach.html',''); 
 Package Functions</h2></td></tr>
 <tr class="memitem:a081725387fe11ae47eb1af91ca983db0" id="r_a081725387fe11ae47eb1af91ca983db0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a081725387fe11ae47eb1af91ca983db0">BalloonReach</a> (float radius, float up, float down, float shadow)</td></tr>
 <tr class="separator:a081725387fe11ae47eb1af91ca983db0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8326cdcedc454735631dc339ac04b0e3" id="r_a8326cdcedc454735631dc339ac04b0e3"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8326cdcedc454735631dc339ac04b0e3">AcrossColumn</a> (Rect room, Rect column, Rect area, float clearance)</td></tr>
+<tr class="memdesc:a8326cdcedc454735631dc339ac04b0e3"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em>room</em> , the height a row of the stack leaves its balloons, kept across to <em>column</em> : the body <em>clearance</em>  from the screen's edge, and its shadow (or body, if that reaches further) clearance from a neighbour's column, so it never darkens the neighbour's ribbon whichever is drawn over the other.  <br /></td></tr>
+<tr class="separator:a8326cdcedc454735631dc339ac04b0e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8854b3fdbc11150e98ff1150e5cf283b" id="r_a8854b3fdbc11150e98ff1150e5cf283b"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8854b3fdbc11150e98ff1150e5cf283b">RoomAlone</a> (Rect area, float clearance)</td></tr>
 <tr class="memdesc:a8854b3fdbc11150e98ff1150e5cf283b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre may be with the screen to itself, <em>clearance</em>  from its edges.  <br /></td></tr>
 <tr class="separator:a8854b3fdbc11150e98ff1150e5cf283b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
+<tr class="memitem:adb8ff3dbb45ac7f889f79d4af59499c9" id="r_adb8ff3dbb45ac7f889f79d4af59499c9"><td class="memItemLeft" align="right" valign="top">static Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb8ff3dbb45ac7f889f79d4af59499c9">Column</a> (Rect area, int column, int columns)</td></tr>
+<tr class="memdesc:adb8ff3dbb45ac7f889f79d4af59499c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The share of <em>area</em> 's width of the <em>column</em> -th of so many, from the left.  <br /></td></tr>
+<tr class="separator:adb8ff3dbb45ac7f889f79d4af59499c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add347c1df13577bb543d227391ad99ac" id="r_add347c1df13577bb543d227391ad99ac"><td class="memItemLeft" align="right" valign="top">static Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add347c1df13577bb543d227391ad99ac">RoomInStack</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; stack, IReadOnlyList&lt; bool &gt; drawnOverAbove, int index, Rect area, float clearance, float gap)</td></tr>
 <tr class="memdesc:add347c1df13577bb543d227391ad99ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre of the balloon at <em>index</em>  may be, in a <em>stack</em>  listed top to bottom.  <br /></td></tr>
 <tr class="separator:add347c1df13577bb543d227391ad99ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab79053f2ca9ced87c1c7399ff18a3ed8" id="r_ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab79053f2ca9ced87c1c7399ff18a3ed8">Widest</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; row)</td></tr>
+<tr class="memdesc:ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The room balloons side by side in one row take up: as far up, down and out as the furthest of them.  <br /></td></tr>
+<tr class="separator:ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-attribs" name="pac-attribs"></a>
 Package Attributes</h2></td></tr>
@@ -156,7 +165,7 @@ Static Private Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The room a drifting launch balloon takes up around its body's centre, and from that where the centre may be on a screen. </p>
-<p>Alone it has the whole screen. Several balloons share it stacked one above another (<a class="el" href="#add347c1df13577bb543d227391ad99ac" title="Where the centre of the balloon at index  may be, in a stack  listed top to bottom.">RoomInStack</a>): everything of each, down to the bottom of its ribbon, stays a gap above everything of the one below wherever each is in its room. A ribbon streams further sideways than a phone is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one arrangement in which neither can cover the other's. A balloon drawn over the one above it keeps its shadow under the gap too, so it never darkens that one's ribbon. </p>
+<p>Alone it has the whole screen. Several balloons share it stacked one above another (<a class="el" href="#add347c1df13577bb543d227391ad99ac" title="Where the centre of the balloon at index  may be, in a stack  listed top to bottom.">RoomInStack</a>): everything of each, down to the bottom of its ribbon, stays a gap above everything of the one below wherever each is in its room. A ribbon streams further sideways than a phone is wide enough to keep two apart, but hangs no lower than at rest, so apart in height is the one arrangement in which neither can cover the other's. A balloon drawn over the one above it keeps its shadow under the gap too, so it never darkens that one's ribbon. Balloons may also stand side by side in one row of the stack (<a class="el" href="#ab79053f2ca9ced87c1c7399ff18a3ed8" title="The room balloons side by side in one row take up: as far up, down and out as the furthest of them.">Widest</a>), each keeping to its share of the width (<a class="el" href="#adb8ff3dbb45ac7f889f79d4af59499c9" title="The share of area &#39;s width of the column -th of so many, from the left.">Column</a>, <a class="el" href="#a8326cdcedc454735631dc339ac04b0e3" title="room , the height a row of the stack leaves its balloons, kept across to column : the body clearance ...">AcrossColumn</a>), its ribbon given that share's room to stream in. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a081725387fe11ae47eb1af91ca983db0" name="a081725387fe11ae47eb1af91ca983db0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a081725387fe11ae47eb1af91ca983db0">&#9670;&#160;</a></span>BalloonReach()</h2>
@@ -198,6 +207,83 @@ Static Private Member Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a8326cdcedc454735631dc339ac04b0e3" name="a8326cdcedc454735631dc339ac04b0e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8326cdcedc454735631dc339ac04b0e3">&#9670;&#160;</a></span>AcrossColumn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Rect BalloonParty.Game.BalloonReach.AcrossColumn </td>
+          <td>(</td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>room</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clearance</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><em>room</em> , the height a row of the stack leaves its balloons, kept across to <em>column</em> : the body <em>clearance</em>  from the screen's edge, and its shadow (or body, if that reaches further) clearance from a neighbour's column, so it never darkens the neighbour's ribbon whichever is drawn over the other. </p>
+
+</div>
+</div>
+<a id="adb8ff3dbb45ac7f889f79d4af59499c9" name="adb8ff3dbb45ac7f889f79d4af59499c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb8ff3dbb45ac7f889f79d4af59499c9">&#9670;&#160;</a></span>Column()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Rect BalloonParty.Game.BalloonReach.Column </td>
+          <td>(</td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The share of <em>area</em> 's width of the <em>column</em> -th of so many, from the left. </p>
+
+</div>
+</div>
 <a id="a8854b3fdbc11150e98ff1150e5cf283b" name="a8854b3fdbc11150e98ff1150e5cf283b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8854b3fdbc11150e98ff1150e5cf283b">&#9670;&#160;</a></span>RoomAlone()</h2>
 
@@ -312,6 +398,33 @@ Static Private Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab79053f2ca9ced87c1c7399ff18a3ed8" name="ab79053f2ca9ced87c1c7399ff18a3ed8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab79053f2ca9ced87c1c7399ff18a3ed8">&#9670;&#160;</a></span>Widest()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> BalloonParty.Game.BalloonReach.Widest </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>row</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The room balloons side by side in one row take up: as far up, down and out as the furthest of them. </p>
 
 </div>
 </div>

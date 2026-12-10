@@ -1,8 +1,10 @@
 var classBalloonParty_1_1Game_1_1LaunchBalloonView =
 [
     [ "LitMaterial", "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1LitMaterial.html", "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1LitMaterial" ],
+    [ "AnyDrawnOver", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae04dd02fa29ab77f7988a5eea036be9e", null ],
     [ "Awake", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a2f0d8ff51bbc99ad6040c179820f24b5", null ],
     [ "Begin", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a6c51652ca08f09d8455822e6fc10d6d5", null ],
+    [ "ColumnOn", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a04fa141d9638acbce2fa3adc7fc5a01e", null ],
     [ "CopyLitMaterials", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a8f333385401c67cb6da541e9f0dd3010", null ],
     [ "Draw", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a3fbd1d20bccac1a29c5a69009fa689dd", null ],
     [ "DrawnBefore", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#afb52a7b7e941c0a21454b22a567c8c94", null ],
@@ -10,6 +12,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "OnDestroy", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ac27f9f1692b03795af1f08d03950a25e", null ],
     [ "OnEnable", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a882879ef5b08eef389a54aa43a6e4d59", null ],
     [ "OthersShowing", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a8611638fe4b8d491074596ce265ffc19", null ],
+    [ "Place", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#abc4464f4c5eeb872922c5d08388357f7", null ],
     [ "PlaceBalloon", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ace69ac8d183ce9007a19767dc7820672", null ],
     [ "RoomOn", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae91a9ec979f1745b851b4046806b9d53", null ],
     [ "ShiftShadow", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a5c05da7f86b2cd40a65e4f1bb0993c89", null ],
@@ -26,6 +29,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "_canvas", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a5c3b85f53c635a69a6b7ebab7a118441", null ],
     [ "_clearance", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a07bce01e85ca4b24c26c6be6b80edc43", null ],
     [ "_cloth", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a6406dd1608171b3b8380a42d334b7cb0", null ],
+    [ "_column", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a57608b6058577fba6df7c6ee640fdad5", null ],
     [ "_drift", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aa262afa494e57b012695157c2b4bc4f8", null ],
     [ "_gap", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#acbb52b794f1df8d3d73d97f9103bab0f", null ],
     [ "_knot", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a24fd02d16aa0e0a546b32581b619a201", null ],

@@ -48,6 +48,7 @@ var dir_14eca4e58e6d71e3a9859288c1bd2735 =
     [ "ReadmeShotCapture.cs", "ReadmeShotCapture_8cs.html", null ],
     [ "SceneCaptureServiceEditor.cs", "SceneCaptureServiceEditor_8cs.html", "SceneCaptureServiceEditor_8cs" ],
     [ "SceneDrawingHelper.cs", "SceneDrawingHelper_8cs.html", "SceneDrawingHelper_8cs" ],
+    [ "ScoreboardBuilder.cs", "ScoreboardBuilder_8cs.html", "ScoreboardBuilder_8cs" ],
     [ "ScreenSpaceLightServiceEditor.cs", "ScreenSpaceLightServiceEditor_8cs.html", "ScreenSpaceLightServiceEditor_8cs" ],
     [ "ScriptReferenceRemap.cs", "ScriptReferenceRemap_8cs.html", "ScriptReferenceRemap_8cs" ],
     [ "ScriptSearchPopup.cs", "ScriptSearchPopup_8cs.html", "ScriptSearchPopup_8cs" ],

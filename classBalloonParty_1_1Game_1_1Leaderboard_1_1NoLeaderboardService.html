@@ -109,8 +109,10 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderbo
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Leaderboard.NoLeaderboardService Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
@@ -135,12 +137,21 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderbo
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a78819224c8067dcb73a049d42902e602" id="r_a78819224c8067dcb73a049d42902e602"><td class="memItemLeft" align="right" valign="top">UniTask&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html">LeaderboardPage</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78819224c8067dcb73a049d42902e602">LoadAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a> span, int count, CancellationToken ct)</td></tr>
+<tr class="memdesc:a78819224c8067dcb73a049d42902e602"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the top <em>count</em>  rows of <em>span</em>  on the board, with the player's own row wherever they stand.  <br /></td></tr>
+<tr class="separator:a78819224c8067dcb73a049d42902e602"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66f17d6a6532f2cefd1a551f5cf71a13" id="r_a66f17d6a6532f2cefd1a551f5cf71a13"><td class="memItemLeft" align="right" valign="top">UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66f17d6a6532f2cefd1a551f5cf71a13">SignInAsync</a> (CancellationToken ct)</td></tr>
 <tr class="memdesc:a66f17d6a6532f2cefd1a551f5cf71a13"><td class="mdescLeft">&#160;</td><td class="mdescRight">The sign-in the player asks for; true once signed in.  <br /></td></tr>
 <tr class="separator:a66f17d6a6532f2cefd1a551f5cf71a13"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c7e5e5f3d74d1a6f447c8d1cc3719d1" id="r_a3c7e5e5f3d74d1a6f447c8d1cc3719d1"><td class="memItemLeft" align="right" valign="top">UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c7e5e5f3d74d1a6f447c8d1cc3719d1">SubmitAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, long value, CancellationToken ct)</td></tr>
 <tr class="memdesc:a3c7e5e5f3d74d1a6f447c8d1cc3719d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends a packed <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>.  <br /></td></tr>
 <tr class="separator:a3c7e5e5f3d74d1a6f447c8d1cc3719d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:aa2ce6471330c801f65330c9f8062d237" id="r_aa2ce6471330c801f65330c9f8062d237"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html">LeaderboardPage</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2ce6471330c801f65330c9f8062d237">SamplePage</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a> span, int count)</td></tr>
+<tr class="memdesc:aa2ce6471330c801f65330c9f8062d237"><td class="mdescLeft">&#160;</td><td class="mdescRight">The made-up page: fewer players today than this week, fewer this week than of all time, each a little time or a level behind the one above, and the player below them all.  <br /></td></tr>
+<tr class="separator:aa2ce6471330c801f65330c9f8062d237"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -152,10 +163,85 @@ Properties</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ad0434a9c1043a754a720391e410fe7d4" id="r_ad0434a9c1043a754a720391e410fe7d4"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0434a9c1043a754a720391e410fe7d4">_signedIn</a> = new(false)</td></tr>
 <tr class="separator:ad0434a9c1043a754a720391e410fe7d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:aded4aad9ad797365bb07615c60bea73c" id="r_aded4aad9ad797365bb07615c60bea73c"><td class="memItemLeft" align="right" valign="top">static readonly string[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aded4aad9ad797365bb07615c60bea73c">SampleNames</a></td></tr>
+<tr class="separator:aded4aad9ad797365bb07615c60bea73c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad689f6a090b6bc70daa8a82f2c86414a" id="r_ad689f6a090b6bc70daa8a82f2c86414a"><td class="memItemLeft" align="right" valign="top">const long&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad689f6a090b6bc70daa8a82f2c86414a">SamplePlayerRank</a> = 23</td></tr>
+<tr class="separator:ad689f6a090b6bc70daa8a82f2c86414a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Where there is no leaderboard (the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>, a run that plays itself, a build whose board has no id): no one signs in, and a score goes nowhere and counts as sent, so nothing waits to be sent again. </p>
+<p>In the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and a build with checks it serves a made-up page, the same every time, so the scoreboard can be seen and tried without a device; a release build has no board to show (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a006fbbfa91395dabc92616c60ecde485a453e6aa38d87b28ccae545967c53004f" title="There is no board here: no service, or none set up for this build.">LeaderboardStatus.Unavailable</a>). </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a78819224c8067dcb73a049d42902e602" name="a78819224c8067dcb73a049d42902e602"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78819224c8067dcb73a049d42902e602">&#9670;&#160;</a></span>LoadAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">UniTask&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html">LeaderboardPage</a> &gt; BalloonParty.Game.Leaderboard.NoLeaderboardService.LoadAsync </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a></td>          <td class="paramname"><span class="paramname"><em>span</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Reads the top <em>count</em>  rows of <em>span</em>  on the board, with the player's own row wherever they stand. </p>
+<p>A page that couldn't be read says why (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html#a9bce5359479e27324c84649610a6b964">LeaderboardPage.Status</a>) rather than throwing. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html#a47ba196347d86a46e08ed2e5cb284b54">BalloonParty.Game.Leaderboard.ILeaderboardService</a>.</p>
+
+</div>
+</div>
+<a id="aa2ce6471330c801f65330c9f8062d237" name="aa2ce6471330c801f65330c9f8062d237"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa2ce6471330c801f65330c9f8062d237">&#9670;&#160;</a></span>SamplePage()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html">LeaderboardPage</a> BalloonParty.Game.Leaderboard.NoLeaderboardService.SamplePage </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a></td>          <td class="paramname"><span class="paramname"><em>span</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The made-up page: fewer players today than this week, fewer this week than of all time, each a little time or a level behind the one above, and the player below them all. </p>
+
+</div>
+</div>
 <a id="a66f17d6a6532f2cefd1a551f5cf71a13" name="a66f17d6a6532f2cefd1a551f5cf71a13"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a66f17d6a6532f2cefd1a551f5cf71a13">&#9670;&#160;</a></span>SignInAsync()</h2>
 
@@ -225,6 +311,54 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aded4aad9ad797365bb07615c60bea73c" name="aded4aad9ad797365bb07615c60bea73c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded4aad9ad797365bb07615c60bea73c">&#9670;&#160;</a></span>SampleNames</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly string [] BalloonParty.Game.Leaderboard.NoLeaderboardService.SampleNames</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">        {</div>
+<div class="line">            <span class="stringliteral">&quot;Mango&quot;</span>, <span class="stringliteral">&quot;Kiwi&quot;</span>, <span class="stringliteral">&quot;Rosa&quot;</span>, <span class="stringliteral">&quot;Tomas&quot;</span>, <span class="stringliteral">&quot;Aiko&quot;</span>, <span class="stringliteral">&quot;Lucia&quot;</span>, <span class="stringliteral">&quot;Ben&quot;</span>, <span class="stringliteral">&quot;Noor&quot;</span>, <span class="stringliteral">&quot;Pita&quot;</span>, <span class="stringliteral">&quot;Ines&quot;</span>,</div>
+<div class="line">        }</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="ad689f6a090b6bc70daa8a82f2c86414a" name="ad689f6a090b6bc70daa8a82f2c86414a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad689f6a090b6bc70daa8a82f2c86414a">&#9670;&#160;</a></span>SamplePlayerRank</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const long BalloonParty.Game.Leaderboard.NoLeaderboardService.SamplePlayerRank = 23</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

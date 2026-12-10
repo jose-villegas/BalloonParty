@@ -1,5 +1,12 @@
 var NAVTREEINDEX35 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae7070d64f8e3eb1c0720654da99f9796":[5,0,0,3,3,2,8],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae7070d64f8e3eb1c0720654da99f9796":[6,0,0,3,3,2,8],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#af533ff274f4274ab3f682130d317ffc9":[5,0,0,3,3,2,2],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#af533ff274f4274ab3f682130d317ffc9":[6,0,0,3,3,2,2],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#afa44df4f6f283d4f5fce70d211b7e1fd":[5,0,0,3,3,2,10],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#afa44df4f6f283d4f5fce70d211b7e1fd":[6,0,0,3,3,2,10],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html":[5,0,0,3,3,5],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html":[6,0,0,3,3,5],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#a051c872da61ab210649bea35c993e247":[5,0,0,3,3,5,9],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#a051c872da61ab210649bea35c993e247":[6,0,0,3,3,5,9],
@@ -242,12 +249,5 @@ var NAVTREEINDEX35 =
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[5,0,0,3,4,11,1],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[6,0,0,3,4,11,1],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[5,0,0,3,4,11,2],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[6,0,0,3,4,11,2],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#ad43f80b8e44893415d0295b5ec0f0c4c":[5,0,0,3,4,11,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#ad43f80b8e44893415d0295b5ec0f0c4c":[6,0,0,3,4,11,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1StampProfileDrawer.html":[5,0,0,3,4,12],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1StampProfileDrawer.html":[6,0,0,3,4,12],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1StampProfileDrawer.html#a713c4122d4b7e91f8e04ec7e559fff6a":[5,0,0,3,4,12,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1StampProfileDrawer.html#a713c4122d4b7e91f8e04ec7e559fff6a":[6,0,0,3,4,12,0],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1StampProfileDrawer.html#a8494cf77d2d0cd7480296fac78b86225":[5,0,0,3,4,12,1]
+"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[6,0,0,3,4,11,2]
 };

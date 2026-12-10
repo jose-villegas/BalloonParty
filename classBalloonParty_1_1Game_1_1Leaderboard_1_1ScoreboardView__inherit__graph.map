@@ -1,0 +1,7 @@
+<map id="BalloonParty.Game.Leaderboard.ScoreboardView" name="BalloonParty.Game.Leaderboard.ScoreboardView">
+<area shape="rect" id="Node000001" title="The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player&#39;s own ..." alt="" coords="52,98,285,143"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,49,147,97,142,98,92,54"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="153,5,386,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="237,59,194,100,191,95,232,61"/>
+</map>

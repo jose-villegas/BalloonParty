@@ -35,7 +35,7 @@ var searchData=
   ['inject_32',['Inject',['../classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af5781ea970169949f56cb48d64afc97a',1,'BalloonParty::UI::Score::LevelLabel']]],
   ['injecteffectsmaps_33',['InjectEffectsMaps',['../classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a27c6db78ea787d8555ffb9cdbc0beb99',1,'BalloonParty::Game::AppLifetimeScope']]],
   ['injectingpoolchannel_34',['InjectingPoolChannel',['../classBalloonParty_1_1Shared_1_1Pool_1_1InjectingPoolChannel-1-g.html#a3f7fbb5375d905b2a1d0d7305205a8b6',1,'BalloonParty::Shared::Pool::InjectingPoolChannel-1-g']]],
-  ['injectmenulight_35',['InjectMenuLight',['../classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html#a23078e485e9098b0c326c6ec9381f4d6',1,'BalloonParty::Game::LaunchLifetimeScope']]],
+  ['injectmenulight_35',['InjectMenuLight',['../classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html#a453405964a46e8bcefa2b6897ab04d86',1,'BalloonParty::Game::LaunchLifetimeScope']]],
   ['injectuisfxemitters_36',['InjectUiSfxEmitters',['../classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a3326e031087dbe623af65bb101bba146',1,'BalloonParty::Game::AppLifetimeScope']]],
   ['inplay_37',['InPlay',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher.html#ab94b6e4c4da88d0b565ea8c10c17b84f',1,'BalloonParty::Shared::Quality::GraphicsQualityWatcher']]],
   ['insert_38',['Insert',['../classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#acf2c185e9855c5de4261581fc704c70d',1,'BalloonParty::Slots::Grid::MushroomBoard']]],

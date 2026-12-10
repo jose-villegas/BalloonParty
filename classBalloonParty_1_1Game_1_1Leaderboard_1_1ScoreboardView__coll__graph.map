@@ -1,0 +1,10 @@
+<map id="BalloonParty.Game.Leaderboard.ScoreboardView" name="BalloonParty.Game.Leaderboard.ScoreboardView">
+<area shape="rect" id="Node000001" title="The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player&#39;s own ..." alt="" coords="542,33,776,78"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,13,129,40"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,15,222,8,316,3,418,4,519,13,595,33,589,33,518,18,417,10,316,9,222,13,145,20"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html" title="One row of the scoreboard: rank, name, and the level reached with its time; the player&#39;s own marked." alt="" coords="178,33,411,78"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="144,34,180,40,175,42,145,39"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="178,103,411,147"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="426,97,539,78,544,78,427,103"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="427,53,544,55,539,56,427,58"/>
+</map>

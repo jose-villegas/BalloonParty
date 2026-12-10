@@ -1,5 +1,12 @@
 var NAVTREEINDEX43 =
 {
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html":[5,0,0,3,9,1],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html":[6,0,0,3,9,1],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#a646ad735856358aff1c123e3c69fddda":[5,0,0,3,9,1,0],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#a646ad735856358aff1c123e3c69fddda":[6,0,0,3,9,1,0],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ac267c42e40f7e1c6cfc4fdffdea87714":[5,0,0,3,9,1,1],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ac267c42e40f7e1c6cfc4fdffdea87714":[6,0,0,3,9,1,1],
+"classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ac9ab8e8a56bde718b147bbb1004e76fb":[5,0,0,3,9,1,3],
 "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ac9ab8e8a56bde718b147bbb1004e76fb":[6,0,0,3,9,1,3],
 "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ad2897c981517a5f77e35c79cbb247277":[5,0,0,3,9,1,2],
 "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ad2897c981517a5f77e35c79cbb247277":[6,0,0,3,9,1,2],
@@ -242,12 +249,5 @@ var NAVTREEINDEX43 =
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a56f1579a9c06e2dc347e41222dba3ec3":[5,0,0,3,10,20,4],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a56f1579a9c06e2dc347e41222dba3ec3":[6,0,0,3,10,20,4],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a96981ccb1dbdd330675caa360349be8c":[5,0,0,3,10,20,2],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a96981ccb1dbdd330675caa360349be8c":[6,0,0,3,10,20,2],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a9a28fc82b71b979fb08944a264420390":[5,0,0,3,10,20,3],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a9a28fc82b71b979fb08944a264420390":[6,0,0,3,10,20,3],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#addac679d2ee0c3f2c8c0a48e23262a07":[5,0,0,3,10,20,1],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#addac679d2ee0c3f2c8c0a48e23262a07":[6,0,0,3,10,20,1],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html":[5,0,0,3,10,21],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html":[6,0,0,3,10,21],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelParameters.html#a1e85588004e70196f38908e5ef6b0d6a":[5,0,0,3,10,21,3]
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingValidator.html#a96981ccb1dbdd330675caa360349be8c":[6,0,0,3,10,20,2]
 };

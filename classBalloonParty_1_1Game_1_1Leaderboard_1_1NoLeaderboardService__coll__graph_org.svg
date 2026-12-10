@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" target="_top" xlink:title="The seam a leaderboard service (Google Play Games) plugs into.">
+<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" target="_top" xlink:title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,...">
 <polygon fill="white" stroke="#666666" points="175,-103 0,-103 0,-69.5 175,-69.5 175,-103"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">ILeaderboardService</text>

@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Leaderboard.Scoreboard" name="BalloonParty.Game.Leaderboard.Scoreboard">
+<area shape="rect" id="Node000001" title="What the scoreboard screen does: opens on the tab last shown (All time the first time),..." alt="" coords="5,81,239,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="73,5,171,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,47,124,81,120,79,120,51"/>
+</map>

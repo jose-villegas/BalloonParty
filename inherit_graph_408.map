@@ -1,5 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html" title="The player&#39;s side of the language: what they chose, and what Auto gives their device." alt="" coords="5,5,193,50"/>
-<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Localization_1_1LanguageSelection.html" title="The player&#39;s language choice (Model): read from ILanguageStore when the app starts and laid on the Lo..." alt="" coords="241,5,428,50"/>
-<area shape="poly" id="edge762_Node000000_Node000001" title=" " alt="" coords="209,25,243,27,238,28,209,30"/>
+<area shape="rect" id="Node000000" href="$structBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceStrokeTiming.html" title="The pencil line&#39;s timing, read off the line prefab." alt="" coords="5,5,187,50"/>
 </map>

@@ -35,6 +35,7 @@ var namespaceBalloonParty_1_1Game =
     [ "LaunchLifetimeScope", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html", "classBalloonParty_1_1Game_1_1LaunchLifetimeScope" ],
     [ "LaunchPlayTrigger", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html", "classBalloonParty_1_1Game_1_1LaunchPlayTrigger" ],
     [ "LaunchReturnView", "classBalloonParty_1_1Game_1_1LaunchReturnView.html", "classBalloonParty_1_1Game_1_1LaunchReturnView" ],
+    [ "LaunchScoreboardController", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html", "classBalloonParty_1_1Game_1_1LaunchScoreboardController" ],
     [ "LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", "classBalloonParty_1_1Game_1_1LaunchSettingsController" ],
     [ "SettingsButtonView", "classBalloonParty_1_1Game_1_1SettingsButtonView.html", "classBalloonParty_1_1Game_1_1SettingsButtonView" ],
     [ "SettingsMenu", "classBalloonParty_1_1Game_1_1SettingsMenu.html", "classBalloonParty_1_1Game_1_1SettingsMenu" ],

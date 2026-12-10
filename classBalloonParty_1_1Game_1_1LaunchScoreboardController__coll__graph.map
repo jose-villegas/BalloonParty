@@ -1,0 +1,21 @@
+<map id="BalloonParty.Game.LaunchScoreboardController" name="BalloonParty.Game.LaunchScoreboardController">
+<area shape="rect" id="Node000001" title="The launch screen&#39;s scoreboard." alt="" coords="717,213,911,258"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="427,5,512,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="526,12,566,13,610,18,654,29,694,49,717,66,736,85,769,130,792,175,808,214,803,212,788,177,764,133,732,89,713,70,692,53,652,34,609,23,566,18,527,17"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="73,59,171,86"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,76,286,89,413,111,554,142,694,183,763,212,758,212,692,188,553,147,412,116,285,95,187,82"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the tab last shown (All time the first time),..." alt="" coords="353,166,586,211"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="185,85,239,101,413,164,409,167,238,106,187,91"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="370,329,568,374"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="583,340,638,330,692,314,743,287,784,259,789,257,746,291,694,319,640,335,584,346"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="5,254,239,299"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="254,266,717,238,716,244,255,271"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="227,247,380,210,376,213,229,252"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html" title="The launch screen&#39;s way out into the game: the cloud ascent, then the switch. Taken once." alt="" coords="370,398,568,443"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="583,400,639,383,692,358,724,335,752,308,795,259,800,256,756,311,727,339,694,362,641,388,584,405"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="601,204,719,222,714,222,602,209"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,..." alt="" coords="5,116,239,160"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="253,154,355,170,350,173,254,160"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="28,185,216,230"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="230,199,354,193,350,196,232,204"/>
+</map>

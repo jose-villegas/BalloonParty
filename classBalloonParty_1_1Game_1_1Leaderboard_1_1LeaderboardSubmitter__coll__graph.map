@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="178,27,239,43,303,67,363,98,424,138,475,178,470,178,421,142,360,103,301,72,238,48,180,32"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="73,57,171,85"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,81,239,94,302,111,363,133,459,177,454,178,361,138,300,116,238,99,187,86"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" title="The seam a leaderboard service (Google Play Games) plugs into." alt="" coords="5,109,239,154"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,..." alt="" coords="5,109,239,154"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="254,153,388,178,383,181,254,158"/>
 <area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent, kept until the leaderboard service has it." alt="" coords="5,178,239,223"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="254,198,388,199,383,202,255,203"/>
