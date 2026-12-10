@@ -284,6 +284,24 @@ namespace BalloonParty.Game.Upgrades
 #endif
         }
 
+        // The README film's pick of the next free card (CheatState.FreeCard), from the deck just built; null for
+        // the deal's own.
+        private IUpgradeCardSettings CheatFreeCard()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            var kind = BalloonParty.Cheats.CheatState.FreeCard;
+            BalloonParty.Cheats.CheatState.FreeCard = null;
+            foreach (var card in _deck)
+            {
+                if (kind == card.Kind)
+                {
+                    return card;
+                }
+            }
+#endif
+            return null;
+        }
+
         private void OnPhaseChanged(LevelUpPhase phase)
         {
             switch (phase)
@@ -407,7 +425,7 @@ namespace BalloonParty.Game.Upgrades
                 return;
             }
 
-            var card = FirstCard(forBonus: false);
+            var card = CheatFreeCard() ?? FirstCard(forBonus: false);
             if (card == null)
             {
                 var seed = DealSeed(_levelProgress.Level.Value, FreeCardSeedSalt, _freeCardsDealt);

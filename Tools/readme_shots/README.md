@@ -73,7 +73,7 @@ they can score.
 | The Sharpshooter's lance through a spinner of five unbreakables, fired as its line lines up | Sky | Dusk | The spinner |
 | A snipe, then its lance through a disco ball, on through the board it turns rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
-| The mushrooms' chain, for the most its lance can score | Meadow | Night | |
+| The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
 
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
@@ -96,9 +96,10 @@ and the closing clip's lances are the Sharpshooter card's, granted to the ball l
 (`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
 The solver doesn't foresee a spinner's turn, so the spinner's clip asks it again each time a member moves and
 fires on the first turn that lines all five up with a shot (`unbreakables5`: the solver names how many
-unbreakables a flight shatters), the wait before that turn cut out. The disco's clip and the closing one play out:
-they stay on until the ball has landed (at most 2.5 s) and at least 2 s, so the disco's rainbow board and the
-bomb's blast are seen through, with level-ups held from the shot on (`CheatState.BlockLevelUp`, which holds the
+unbreakables a flight shatters), the wait before that turn cut out. The golden balloon's free card is Lucky Find
+(`CheatState.FreeCard`), more items on the board. The disco's, the golden's and the closing clip play out:
+they stay on until the ball has landed (at most 2.5 s) and at least 2 s, so the disco's rainbow board, the free
+card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.BlockLevelUp`, which holds the
 score too) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so

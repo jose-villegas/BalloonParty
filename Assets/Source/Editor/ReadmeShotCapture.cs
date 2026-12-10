@@ -18,6 +18,7 @@ using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Item.Snipe;
 using BalloonParty.Projectile;
+using BalloonParty.Shared;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
@@ -222,11 +223,10 @@ namespace BalloonParty.Editor
 
         // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
-        // them every item but the shield, a disco ball, the mushrooms' lance and a ripe bubble cluster; every map
-        // at more than one time of day, and formations that hold still, walk, turn and cover. Two lances are the
-        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, and the closing
-        // one through a formation's cover into a bomb. The mushrooms' chain goes alone: the solver's picture of a
-        // long flight round the walls drifts too far from the real one to aim a chain on into a gift.
+        // them every item but the shield, a disco ball, a golden balloon and the free card it deals, the
+        // mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations that
+        // hold still, walk, turn and cover. Two lances are the Sharpshooter card's: one through a spinner the
+        // moment its line lines up with the shot, and the closing one through a formation's cover into a bomb.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -239,7 +239,8 @@ namespace BalloonParty.Editor
                 items: new[] { ItemType.Snipe }, playOut: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
-            new("chain", "meadow", 4, NightAngle, "chain"),
+            new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
+                playOut: true, freeCard: UpgradeKind.ItemOdds),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
                 cover: ItemType.Bomb, granted: true, playOut: true)
         };
@@ -726,6 +727,7 @@ namespace BalloonParty.Editor
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
+                CheatState.FreeCard = null;
 
                 // Every frame a physics step from the deal on, as in the clip, so a board plays out the same in
                 // every take: the seeded draws and the flights land on the same frames however long one takes.
@@ -1091,6 +1093,7 @@ namespace BalloonParty.Editor
             // A blast that wins the level would hand the screen to the level-up before it has played out. The lock
             // holds the score too, so it comes on only with the shot.
             CheatState.BlockLevelUp = highlight.PlayOut;
+            CheatState.FreeCard = highlight.FreeCard;
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
@@ -1630,6 +1633,7 @@ namespace BalloonParty.Editor
             CheatState.PinnedRunSeed = 0;
             CheatState.ForcedRunSeed = 0;
             CheatState.BlockLevelUp = false;
+            CheatState.FreeCard = null;
             CheatState.TimeOfDaySpeedScale = 1f;
             CheatState.StartLevel = 1;
             CheatState.AnyCheatUsed = false;
@@ -1725,6 +1729,9 @@ namespace BalloonParty.Editor
             // turn that lines it up.
             internal readonly int Members;
             internal readonly bool Aligned;
+
+            // The card its golden balloon deals; null for the deal's own.
+            internal readonly UpgradeKind? FreeCard;
             internal readonly BalloonType[] Gifts;
             internal readonly ItemType[] Items;
             internal readonly bool Ripe;
@@ -1773,7 +1780,7 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, int members = FormationMembers, bool aligned = false,
-                string setup = "")
+                UpgradeKind? freeCard = null, string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1786,6 +1793,7 @@ namespace BalloonParty.Editor
                 PlayOut = playOut;
                 Members = members;
                 Aligned = aligned;
+                FreeCard = freeCard;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;

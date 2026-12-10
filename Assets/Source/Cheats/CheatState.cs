@@ -1,6 +1,7 @@
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
 
 using BalloonParty.Balloon.Formation;
+using BalloonParty.Shared;
 using UnityEngine;
 
 namespace BalloonParty.Cheats
@@ -96,6 +97,11 @@ namespace BalloonParty.Cheats
         /// (<c>Editor/ReadmeShotCapture</c>); read by <c>UnbreakableFormationService</c>.</summary>
         public static FormationShapes FormationShapes;
 
+        /// <summary>When set, the next free card (a golden balloon's) is this kind's, if the deck can deal it, and
+        /// the flag clears. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its golden balloon deals the
+        /// card it is about; read by <c>RunUpgrades</c>.</summary>
+        public static UpgradeKind? FreeCard;
+
         /// <summary>Speed multiplier for the Realtime time-of-day clock (see <c>TimeOfDayClock</c>):
         /// 1 = the authored <c>SecondsPerCycle</c>, 0 = frozen, higher = faster. Set by
         /// <see cref="TimeOfDayCheat" />; read (under this guard) by the clock each tick.</summary>
@@ -132,6 +138,7 @@ namespace BalloonParty.Cheats
         private static void ResetOnPlay()
         {
             BlockLevelUp = false;
+            FreeCard = null;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;
             AnyCheatUsed = false;
