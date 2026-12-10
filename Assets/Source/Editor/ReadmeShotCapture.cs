@@ -26,6 +26,7 @@ using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
+using BalloonParty.Slots.Actor.Archetype;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Solver;
@@ -1113,6 +1114,7 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            ClearCloudsFrom(Round(best[FormationSpinner.Reach]));
             Line.Clear();
             foreach (var slot in best)
             {
@@ -1211,6 +1213,31 @@ namespace BalloonParty.Editor
             return string.Join(", ", bars);
         }
 
+        // The sky's clouds off slots (a spinner can't turn through one), the rest of them put back where they were.
+        private static void ClearCloudsFrom(IEnumerable<Vector2Int> slots)
+        {
+            var grid = Resolve<SlotGrid>();
+            var cleared = new HashSet<Vector2Int>(slots);
+            var kept = new List<Vector2Int>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var slot = new Vector2Int(col, row);
+                    if (grid.At(slot) is PuffObstacleModel && !cleared.Contains(slot))
+                    {
+                        kept.Add(slot);
+                    }
+                }
+            }
+
+            Expect(SceneStage.Strip("clouds"));
+            foreach (var slot in kept)
+            {
+                Expect(SceneStage.PlaceActor(nameof(GridActorType.Puff), slot.x, slot.y));
+            }
+        }
+
         // Every slot a spinner turning round centre passes through.
         private static IEnumerable<Vector2Int> Round(Vector2Int centre)
         {
@@ -1223,10 +1250,11 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Nothing, or a balloon that carries no item and is no reward: the spinner's line may take its place.
+        // Nothing, a cloud (ClearCloudsFrom takes it away), or a balloon that carries no item and is no reward: the
+        // spinner's line may take its place.
         private static bool MayGiveWay(IWriteableSlotActor actor)
         {
-            if (actor == null)
+            if (actor is null or PuffObstacleModel)
             {
                 return true;
             }
