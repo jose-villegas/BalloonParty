@@ -1069,6 +1069,7 @@ namespace BalloonParty.Editor
                 grid.IndexToWorldPosition(Vector2Int.right));
             var nearest = LineTolerance * width;
             var nearestAny = float.PositiveInfinity;
+            var nearestBars = "";
             var line = new Vector2Int[FormationSpinner.MostMembers];
             var best = Array.Empty<Vector2Int>();
             var from = cannons[0];
@@ -1088,7 +1089,12 @@ namespace BalloonParty.Editor
                         foreach (var cannon in cannons)
                         {
                             var off = LineOffset(grid, centre, axis, cannon.At, line, out var clear);
-                            nearestAny = Mathf.Min(nearestAny, off);
+                            if (off < nearestAny)
+                            {
+                                nearestAny = off;
+                                nearestBars = Bars(grid, line, centre);
+                            }
+
                             if (clear && off < nearest)
                             {
                                 nearest = off;
@@ -1103,7 +1109,7 @@ namespace BalloonParty.Editor
             if (best.Length == 0)
             {
                 _why = FormattableString.Invariant(
-                    $"no diagonal clear for the line points at the cannon (the nearest, clear or not, passes {nearestAny / width:0.00} slots off)");
+                    $"no diagonal clear for the line points at the cannon (the nearest, clear or not, passes {nearestAny / width:0.00} slots off; in its way: {nearestBars})");
                 return false;
             }
 
@@ -1180,6 +1186,29 @@ namespace BalloonParty.Editor
             var along = (to - from).normalized;
             var toCannon = cannon - from;
             return Mathf.Abs(along.x * toCannon.y - along.y * toCannon.x);
+        }
+
+        // What stands in the way of the line on line turning round centre, by kind.
+        private static string Bars(SlotGrid grid, Vector2Int[] line, Vector2Int centre)
+        {
+            var bars = new List<string>();
+            foreach (var slot in line)
+            {
+                if (!MayGiveWay(grid.At(slot)))
+                {
+                    bars.Add($"{grid.At(slot).GetType().Name} on the line");
+                }
+            }
+
+            foreach (var slot in Round(centre))
+            {
+                if (!SnakeWalk.IsOpen(grid, slot) && !MayGiveWay(grid.At(slot)))
+                {
+                    bars.Add(grid.At(slot)?.GetType().Name ?? "nothing");
+                }
+            }
+
+            return string.Join(", ", bars);
         }
 
         // Every slot a spinner turning round centre passes through.
