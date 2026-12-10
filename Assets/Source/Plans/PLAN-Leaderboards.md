@@ -1,0 +1,152 @@
+@page plan_leaderboards Leaderboards
+
+# Leaderboards
+
+> Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of
+> our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
+
+**Status:** planned, nothing built.
+
+## 1. What is ranked
+
+One board: **the level a run reached, and how fast it got there.** A higher level always ranks above a lower
+one; between two players on the same level, the one who reached it sooner ranks higher. Score is not ranked:
+two runs rarely end on the same score, so a time beside it would never decide anything, while the same level is
+common and the time tells those players apart.
+
+A run never finishes (a loss ends it), so a run is ranked by the furthest level it reached, at the time it
+reached it. A player's place on the board is their best run.
+
+## 2. The run clock
+
+A run carries a clock of play time, `IRunClock` (plain C#, `Game/Run/`):
+
+- **It runs while the board is live**: navigation on `Game` and no pause (`PauseService.IsAnyPaused` false),
+  in game time (`Time.deltaTime`). So it stops in the settings menu, the level-up popup and card choice, a card
+  reveal, the level transition and the cinematics. Those are the same for every player or are not play, and
+  stopping there means nobody is rushed through reading a card.
+- **A retry keeps the clock.** The time spent on the attempt that failed stays on it, so a retry is allowed
+  but costs time. This is what keeps unlimited retries fair: the board still rewards the run that needed none.
+  Restart level, from the settings menu, keeps it the same way.
+- **The game-over screen and an ad don't count**: navigation is off `Game` there, and an ad's length is not
+  the player's doing.
+- **It starts at zero** on a fresh run (`IRunResettable`, at the `Counters` stage).
+
+### Saved with the run
+
+`RunSnapshot` gains `RunSeconds`, the clock as the saved level began, and `Clocked`, true for every snapshot
+written once the clock exists. A save from before has neither (`JsonUtility` reads them as 0 and false), and
+`CurrentVersion` stays 1 so that save still resumes; a run resumed from it is unranked, since its time is
+unknown, and submits nothing.
+
+Closing the app mid-level must not erase a bad attempt's time, which a resume from the level's start would.
+So the clock is also written on `OnApplicationPause(true)` (Android calls it before the process can be
+killed) to its own `PlayerPrefs` key, and a resume takes the larger of that and the snapshot's. A crash with no
+pause callback loses the attempt's time; that is rare and not worth more.
+
+## 3. Where the scores live: Google Play Games Services
+
+The game has no server, and doesn't get one. **Google Play Games Services leaderboards** keep the scores,
+rank them, and keep each player's best: free, hosted by Google, with players signed in automatically on
+Android (Play Games v2). The game already uses Google's ads (AdMob), so it is the same account and console.
+Apple's Game Center would do the same on iOS behind the same seam, if the game goes there.
+
+A Play Games leaderboard ranks one whole number per player, higher better. Both values go into it
+(`LeaderboardEntry`, plain C#, with `Pack`/`Unpack`):
+
+```
+value = level × 100 000 000 + (99 999 999 − tenths of a second on the clock)
+```
+
+A level always outweighs any time; on the same level, a shorter time is a larger number. The time is clamped
+at 99 999 999 tenths (about 115 days of play). Google's own leaderboard screen would show the packed number,
+which means nothing to a player, so the game never opens it: it reads the scores and shows them on its own
+screen (§5), unpacked as "Level 14 · 12:31".
+
+The board is set up in the Play Console as numeric, larger is better, with tamper protection on and limits that
+reject impossible values (a level below 2, a time shorter than the level's fastest possible clear). Scores are
+sent by the client, as on every board without a server; the console lets the owner remove a cheater's scores.
+
+### The seam
+
+`ILeaderboardService`, like `IAdService`: `SignedIn` (reactive), `SignInAsync()`, `Submit(long value)` and
+`LoadAsync(span, around, count)`, which returns rows (rank, player name, value, whether it's the player). Behind
+it:
+
+- `PlayGamesLeaderboardService` on an Android device (the Play Games plugin for Unity, `com.google.play.games`;
+  its exact load and sign-in calls are checked against the version installed).
+- `NoLeaderboardService` in the Editor and in a run that plays itself (`PlaysItself()`, the autoplay): it
+  submits nothing and serves a fixed page of rows, so the screen can be built and tested without a device.
+
+`ILeaderboardSettings` (read-only interface on a `LeaderboardSettings` asset, per the configuration rule) holds
+the leaderboard ids: the live board, and a test board for builds with cheats (`UNITY_ENABLE_CHECKS` or
+`CHEATS_IN_RELEASE`). A cheat build submits only to the test board, so the whole path can be tried on a
+device without a cheat run ever reaching the live board.
+
+### When a run submits
+
+As each level from 2 on begins (`LevelTransitionCompletedMessage`), the run submits its level and the clock at
+that moment. Play Games keeps only a player's best, so submitting every level costs nothing and an abandoned
+run still counts. A submission that fails (offline, not signed in) is kept as the best unsent value in
+`PlayerPrefs` and sent again at the next launch or sign-in; it is a queue for Google's copy, not a record of
+our own (the player's best stays Google's to hold, as `RunMeta` stays the device's).
+
+## 4. Signing in
+
+Play Games v2 signs the player in at launch without a prompt when they have a Play Games profile. When it
+doesn't (no profile, or the player declined), the game plays exactly the same; the scoreboard screen says
+the board needs Play Games and offers a sign-in button (`SignInAsync`, Play Games' manual sign-in). Nothing
+else in the game waits for or asks about sign-in.
+
+## 5. The scoreboard balloon and screen
+
+**A fourth launch balloon, Scoreboard**, beside Play/Continue, Start over and Settings, drawn and built as
+they are (`LaunchBalloonView`, `Editor/LaunchBalloonsBuilder`), its ribbon reading "scoreboard"
+(`launch.scoreboard`). Four balloons in the stack is the risk here: `LaunchBalloonsTests` keeps every pair 12
+canvas units apart at five screen shapes, and three already have next to no room up and down on a 3:4 tablet.
+The first step measures four with `BalloonReach`; if the stack doesn't fit, Scoreboard and Settings share the
+top of the stack side by side, as two small balloons in one row.
+
+Its press opens **the scoreboard screen** over the launch screen, built in the game-over screen's theme
+(`Editor/UiTheme`) like the settings menu:
+
+- A title plaque, "Scoreboard", and three tabs: **Today**, **This week**, **All time** (Play Games' own time
+  spans, so nothing is counted by us).
+- A list of rows: rank, the player's Play Games name, level and time. The player's own row is marked, and when
+  they are off the top of the list it is pinned under it with their rank.
+- One state line in place of the list where needed: loading, no connection, not signed in (with the sign-in
+  button), or no scores yet.
+- Done, and a tap on the dim, close it.
+
+Logic and view split as the menus are: `ScoreboardView` (MonoBehaviour, shows rows and reports tab, sign-in
+and close presses) and `Scoreboard` (plain C#) which loads a tab's page through `ILeaderboardService`, unpacks it
+with `LeaderboardEntry` and hands the view rows to show. Every label carries a `LocalizedText`; the new keys
+(`launch.scoreboard`, `scoreboard.*`) go into all the language tables, which the localization tests enforce.
+Times are written as numbers, `m:ss` or `h:mm:ss`, the same in every language.
+
+## 6. What the owner does
+
+These steps are the owner's; nothing in them can be done from code:
+
+1. In the Play Console, set up Play Games Services for the game and link the app.
+2. Create the OAuth credentials with the SHA-1 of the upload key and of Play App Signing's key.
+3. Create the two leaderboards (live and test) as in §3, and put their ids in `LeaderboardSettings`.
+4. Add the testers' accounts, and publish the game services configuration once the board is ready.
+5. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
+   shown to other players.
+
+The Play Games plugin is a download, asked for when it is installed.
+
+## 7. Steps
+
+1. **Run clock**: `IRunClock`, its pauses, retry and restart keeping it, the snapshot's `RunSeconds` and
+   `Clocked`, the pause-time write and resume. EditMode tests for each.
+2. **The ranked value**: `LeaderboardEntry` pack and unpack, its clamp and ordering, with tests; the
+   submission policy (from level 2, unsent best kept and resent, cheat builds to the test board, autoplay
+   never) against `NoLeaderboardService`, with tests.
+3. **Play Games**: the plugin (after the owner approves the download), `PlayGamesLeaderboardService`,
+   `LeaderboardSettings`, sign-in at launch. Its Gradle dependencies have to resolve beside Google Mobile Ads'.
+4. **The balloon and the screen**: the fourth balloon and its fit, the scoreboard screen and its builder, the
+   localized keys, the READMEs (`Game/README.md`, `Game/Run/README.md`, the Localization README).
+5. **On a device**: the owner's Play Console setup (§6), then a checked build on the internal test track
+   submits to the test board and shows it. The look of the balloon and the screen is the owner's call.
