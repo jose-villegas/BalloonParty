@@ -88,7 +88,7 @@ a shield's on to the armed ball's shot). It cuts out on a ball still in flight, 
 second into the bot's next shot. Every frame from the board's deal on lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
 blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and
-one that does is thrown away and the board dealt again on the next seed, up to five times. The clips follow
+one that does is thrown away and the board dealt again on the next seed, up to eight times. The clips follow
 one another with plain cuts; `moments.txt` lists each one's length and the deal it came from, and why each
 failed deal failed. `--only NAMES` (a comma list) films just those.
 

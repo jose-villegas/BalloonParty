@@ -151,7 +151,7 @@ namespace BalloonParty.Editor
         private const int BlastFrames = 90;
 
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
-        private const int HighlightAttempts = 5;
+        private const int HighlightAttempts = 8;
 
         // Unbreakables put on the board for a formation to gather, and how long it may take them: the run's first
         // reshape, then their walk into the shape.
@@ -652,6 +652,9 @@ namespace BalloonParty.Editor
                 using var lances = Resolve<ISubscriber<MushroomLanceMessage>>().Subscribe(_ => Seen.Add("chain"));
                 using var bursts = Resolve<ISubscriber<RipeBubbleBurstMessage>>().Subscribe(OnBurst);
                 using var blasts = Resolve<ISubscriber<NukeDetonatedMessage>>().Subscribe(_ => Seen.Add("nuke"));
+
+                // Not a combination's own: a lit nuke that hasn't blown yet tells a late blast from a missed nuke.
+                using var lit = Resolve<ISubscriber<NukeArmedMessage>>().Subscribe(_ => Seen.Add("lit"));
                 foreach (var highlight in Highlights)
                 {
                     if (_only.Length == 0 || Array.IndexOf(_only.Split(','), highlight.Name) >= 0)
@@ -706,8 +709,7 @@ namespace BalloonParty.Editor
                 }
 
                 DropClip();
-                var setOff = Seen.Count > 0 ? string.Join(",", Seen) : "nothing";
-                Missed(highlight, attempt, $"the shot set off {setOff}, not all of {string.Join(",", highlight.Shown)}");
+                Missed(highlight, attempt, _why);
             }
 
             Moments.AppendLine(FormattableString.Invariant(
@@ -823,9 +825,10 @@ namespace BalloonParty.Editor
 
         // The clip: it cuts in on the flight of a lead-in shot that spares the combination, then the combination's
         // aim line and its shot (and, after a shield, the armed ball's), and cuts out on the flight
-        // after it. True when the game set off everything the combination is for.
+        // after it. True when the game set off everything the combination is for; else why not is in _why.
         private static async Awaitable<bool> FilmCombination(Highlight highlight)
         {
+            Seen.Clear();
             Time.captureDeltaTime = Time.fixedDeltaTime;
             var leadIn = Aim("", false, highlight.Spare);
             if (!float.IsNaN(leadIn))
@@ -840,6 +843,7 @@ namespace BalloonParty.Editor
             if (float.IsNaN(angle))
             {
                 EndClip();
+                _why = $"after the lead-in shot (which set off {SeenList()}) no angle sets off {highlight.Shot}";
                 return false;
             }
 
@@ -854,7 +858,13 @@ namespace BalloonParty.Editor
 
             await FilmLeadOut();
             EndClip();
+            _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
             return Seen.IsSupersetOf(highlight.Shown);
+        }
+
+        private static string SeenList()
+        {
+            return Seen.Count > 0 ? string.Join(",", Seen) : "nothing";
         }
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
