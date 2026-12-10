@@ -95,7 +95,8 @@ the first shot aimed to spare what the second is for, and shows 0.3 s of the wai
 and the closing clip's lances are the Sharpshooter card's, granted to the ball loaded after the lead-in shot
 (`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
 The spinner's five unbreakables are put down on a diagonal through a slot a spinner can turn round, the one
-whose line, carried on, passes nearest the cannon, so a lance fired along it takes the whole line in one pass;
+whose line, carried on, passes nearest the cannon, straight or off the side walls (up to two bounces, each wall
+taken as a mirror), so a lance fired along it takes the whole line in one pass;
 the spinner forms where they stand. It comes back onto that line every third beat: the clip cuts in half a second
 before one, the aim line already along the line as the spinner swings onto it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The golden balloon's free card is Lucky Find

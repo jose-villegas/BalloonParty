@@ -1048,16 +1048,17 @@ namespace BalloonParty.Editor
         }
 
         // Five unbreakables on a diagonal through a slot a spinner can turn round, the diagonal whose own extension
-        // passes nearest the cannon, so a lance fired along it from there takes the whole line in one pass. The
-        // spinner forms where its members already stand, so it forms on that line, and comes back onto it every
-        // third beat. False when no diagonal through plain balloons passes within LineTolerance of the cannon.
+        // passes nearest the cannon, straight or off the side walls (at most two bounces: a lance bounces off a wall
+        // until it has plowed something), so a lance fired along it takes the whole line in one pass. The spinner
+        // forms where its members already stand, so it forms on that line, and comes back onto it every third
+        // beat. False when no diagonal through plain balloons passes within LineTolerance of the cannon.
         private static bool PlaceLine()
         {
             var grid = Resolve<SlotGrid>();
             var settings = Resolve<IBalloonsConfiguration>().UnbreakableFormation;
             var lastRow = grid.Rows - 1 - settings.BottomClearance;
             var lastFlatRow = grid.Rows - 1 - settings.HorizontalBottomClearance;
-            Vector2 cannon = Object.FindAnyObjectByType<ThrowerView>().SpawnPointPosition;
+            var cannons = CannonImages();
             var plain = new HashSet<Vector2Int>();
             foreach (var balloon in PlainBalloonsByMiddle())
             {
@@ -1069,6 +1070,7 @@ namespace BalloonParty.Editor
             var nearest = LineTolerance * width;
             var line = new Vector2Int[FormationSpinner.MostMembers];
             var best = Array.Empty<Vector2Int>();
+            var from = cannons[0];
             for (var col = 0; col < grid.Columns; col++)
             {
                 for (var row = 0; row < grid.Rows; row++)
@@ -1082,11 +1084,15 @@ namespace BalloonParty.Editor
                     // Directions 1 and 2 (south-east, south-west) are the two diagonals; 0 is the flat line.
                     for (var axis = 1; axis < FormationSpinner.Axes; axis++)
                     {
-                        var off = LineOffset(grid, centre, axis, cannon, line, plain);
-                        if (off < nearest)
+                        foreach (var cannon in cannons)
                         {
-                            nearest = off;
-                            best = (Vector2Int[])line.Clone();
+                            var off = LineOffset(grid, centre, axis, cannon.At, line, plain);
+                            if (off < nearest)
+                            {
+                                nearest = off;
+                                best = (Vector2Int[])line.Clone();
+                                from = cannon;
+                            }
                         }
                     }
                 }
@@ -1110,9 +1116,27 @@ namespace BalloonParty.Editor
                 LineMembers.Add(grid.At(slot));
             }
 
-            Vector2 middle = grid.IndexToWorldPosition(best[FormationSpinner.Reach]);
-            _lineAngle = Mathf.Atan2(middle.y - cannon.y, middle.x - cannon.x) * Mathf.Rad2Deg;
+            // The way out of the cannon: along the line, its side turned once for each wall it comes off.
+            var along = (Vector2)grid.IndexToWorldPosition(best[FormationSpinner.Reach]) - from.At;
+            _lineAngle = Mathf.Atan2(along.y, from.Mirrored ? -along.x : along.x) * Mathf.Rad2Deg;
             return true;
+        }
+
+        // The cannon's pivot, and where it stands as seen down a path that came off the side walls, each wall a
+        // mirror: mirrored once (an odd number of bounces) or not, up to two bounces either way.
+        private static List<(Vector2 At, bool Mirrored)> CannonImages()
+        {
+            Vector2 pivot = Object.FindAnyObjectByType<ThrowerView>().transform.position;
+            var walls = Resolve<IProjectileFlightConfig>().LimitsClockwise;
+            var across = 2f * (walls.y - walls.w);
+            var images = new List<(Vector2 At, bool Mirrored)>();
+            for (var n = -1; n <= 1; n++)
+            {
+                images.Add((new Vector2(pivot.x + n * across, pivot.y), false));
+                images.Add((new Vector2(2f * walls.w - pivot.x + n * across, pivot.y), true));
+            }
+
+            return images;
         }
 
         // How far the cannon is from the line of the diagonal through centre along axis, the line's slots left in
