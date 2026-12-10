@@ -64,6 +64,8 @@ FILM_RATE = 50
 FILM_WIDTH = 720
 FILM_CRF = 26
 FILM_SOUND_BITRATE = "160k"
+# The film is kept to this long; a take that runs over is cut here, in the last clip's lead-out.
+FILM_LONGEST = 30
 
 
 def unity(code):
@@ -147,6 +149,7 @@ def encode():
                     "-vf", f"scale={FILM_WIDTH}:-2:flags=lanczos",
                     "-c:v", "libx264", "-preset", "slow", "-crf", str(FILM_CRF), "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-ac", "2", "-b:a", FILM_SOUND_BITRATE, "-shortest", "-movflags", "+faststart",
+                    "-t", str(FILM_LONGEST),
                     str(FILM_OUT)], check=True)
     print(f"{FILM_OUT.relative_to(ROOT)}: {FILM_OUT.stat().st_size / (1024 * 1024):.1f} MB")
 

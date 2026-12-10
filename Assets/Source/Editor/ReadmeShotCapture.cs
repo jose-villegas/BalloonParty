@@ -28,6 +28,7 @@ using BalloonParty.Slots.Grid;
 using BalloonParty.Solver;
 using BalloonParty.Thrower;
 using MessagePipe;
+using Newtonsoft.Json.Linq;
 using Unity.Collections;
 using UnityEditor;
 using UnityEngine;
@@ -53,14 +54,16 @@ namespace BalloonParty.Editor
     ///         a physics step a frame from their deal on, so each plays out the same in every take.
     ///     </para>
     ///     <para>
-    ///         The README's film (<see cref="RunFilm" />) is a reel of combinations (<see cref="Highlights" />): a
-    ///         board dealt in the highlight's map at its time of day, a few of the bot's own shots on it, then
-    ///         dressed with what the combination needs (gifts, items, a ripe bubble cluster, a formation of
-    ///         unbreakables) round the middle, and the shot that sets it all off for the most score
-    ///         (<c>SceneStage.BestCombo</c>). Each clip cuts in on the flight of a lead-in shot that spares the
-    ///         combination and cuts out on the flight after it, every frame a picture and the sound each frame made
-    ///         taken from the game's own mix (<c>AudioRenderer</c>) rather than played. A combination the game
-    ///         doesn't set off on the real board is thrown away and the board dealt again.
+    ///         The README's film (<see cref="RunFilm" />) is a reel of combinations (<see cref="Highlights" />). It
+    ///         opens on the frame page's shot: the board <c>Tools/frame/glory.json</c> writes, built as
+    ///         <c>frame_doc.py</c> builds it, and its lance into the nuke. Each of the others is a board dealt in the
+    ///         highlight's map at its time of day, a few of the bot's own shots on it, then dressed with what the
+    ///         combination needs (gifts, items, a ripe bubble cluster, a formation of unbreakables) round the middle,
+    ///         and the shot that sets it all off for the most score (<c>SceneStage.BestCombo</c>); its clip cuts in
+    ///         on the flight of a lead-in shot that spares the combination. Every clip cuts out on the flight after
+    ///         its shot, every frame a picture and the sound each frame made taken from the game's own mix
+    ///         (<c>AudioRenderer</c>) rather than played. A lit nuke's fuse is cut to its last second. A
+    ///         combination the game doesn't set off on the real board is thrown away and the board dealt again.
     ///     </para>
     /// </summary>
     internal static class ReadmeShotCapture
@@ -150,6 +153,18 @@ namespace BalloonParty.Editor
         private const int NukeFrames = 400;
         private const int BlastFrames = 90;
 
+        // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
+        // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
+        private const int FuseKeptSeconds = 1;
+        private const int FuseCutLeadFrames = 5;
+
+        // A written board is dealt twice, and each deal let settle this long, as frame_doc.py builds it; then, when
+        // the setup doesn't say, its balloons settle and the scene warms as long as frame_doc.py lets them.
+        private const int WrittenDeals = 2;
+        private const float WrittenDealSeconds = 1.5f;
+        private const float WrittenSettleSeconds = 1.5f;
+        private const float WrittenWarmSeconds = 0.5f;
+
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
         private const int HighlightAttempts = 8;
 
@@ -192,18 +207,16 @@ namespace BalloonParty.Editor
 
         private static readonly float[] BurstSeconds = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.8f, 1f, 1.2f };
 
-        // The film, in order: combinations, each a shot that sets off several things at once or one that arms the
-        // ball for the next, aimed for the most it can score. Between them every item, every gift, the mushrooms'
-        // lance and a ripe bubble cluster; every map at more than one time of day, and a formation of each kind.
-        // The mushrooms' chain goes alone: the solver's picture of a long flight round the walls drifts too far
-        // from the real one to aim a chain on into a gift.
+        // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
+        // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
+        // them every item but the snipe (the opening's lance is the snipe's), every gift, the mushrooms' lance and
+        // a ripe bubble cluster; every map at more than one time of day, and a formation of each kind. The
+        // mushrooms' chain goes alone: the solver's picture of a long flight round the walls drifts too far from
+        // the real one to aim a chain on into a gift.
         private static readonly Highlight[] Highlights =
         {
-            new("snipe-nuke", "meadow", 4, DuskAngle, "snipe,nuke", gifts: new[] { BalloonType.Nuke },
-                items: new[] { ItemType.Snipe }),
+            Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
-            new("snipe-golden", "water", 8, DuskAngle, "snipe,golden", gifts: new[] { BalloonType.Golden },
-                items: new[] { ItemType.Snipe }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }, formation: FormationShapes.Snake),
             new("shield-heart", "sky", 9, NightAngle, "shield", "heart", gifts: new[] { BalloonType.Heart },
@@ -212,9 +225,7 @@ namespace BalloonParty.Editor
                 gifts: new[] { BalloonType.Golden, BalloonType.Disco }, formation: FormationShapes.ItemCover),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
-            new("chain", "meadow", 4, NightAngle, "chain"),
-            new("bomb-lightning-laser", "sky", 9, DayAngle, "bomb,lightning,laser",
-                items: new[] { ItemType.Bomb, ItemType.Lightning, ItemType.Laser })
+            new("chain", "meadow", 4, NightAngle, "chain")
         };
 
         // What the clip being filmed has set off, named as the highlights name it.
@@ -259,6 +270,10 @@ namespace BalloonParty.Editor
         private static string _filmOutcome;
         private static string _only;
         private static string _why;
+
+        // The lit nuke's count as its counter shows it (0 before one is lit), and the frame it last changed on.
+        private static int _fuseLeft;
+        private static int _fuseChangedAt;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -658,9 +673,19 @@ namespace BalloonParty.Editor
 
                 // Not a combination's own: a lit nuke that hasn't blown yet tells a late blast from a missed nuke.
                 using var lit = Resolve<ISubscriber<NukeArmedMessage>>().Subscribe(_ => Seen.Add("lit"));
+                using var count = Resolve<ISubscriber<NukeCountdownMessage>>().Subscribe(OnCountdown);
                 foreach (var highlight in Highlights)
                 {
-                    if (_only.Length == 0 || Array.IndexOf(_only.Split(','), highlight.Name) >= 0)
+                    if (_only.Length > 0 && Array.IndexOf(_only.Split(','), highlight.Name) < 0)
+                    {
+                        continue;
+                    }
+
+                    if (highlight.Setup.Length > 0)
+                    {
+                        await FilmWritten(highlight);
+                    }
+                    else
                     {
                         await FilmHighlight(highlight);
                     }
@@ -717,6 +742,86 @@ namespace BalloonParty.Editor
 
             Moments.AppendLine(FormattableString.Invariant(
                 $"{highlight.Name}: no shot came off in {HighlightAttempts} deals"));
+        }
+
+        // The frame page's shot: the setup's board as it writes it, then its shot, with no lead-in, from the board
+        // standing. One that doesn't come off is built again.
+        private static async Awaitable FilmWritten(Highlight written)
+        {
+            var board = WrittenBoard.Load(Path.Combine(Directory.GetParent(Application.dataPath)!.FullName,
+                written.Setup));
+            var highlight = board.AsHighlight(written.Name, written.Setup);
+            for (var attempt = 0; attempt < HighlightAttempts; attempt++)
+            {
+                CheatState.FormationShapes = FormationShapes.None;
+                CheatState.BlockLevelUp = false;
+                Time.captureDeltaTime = Time.fixedDeltaTime;
+                await Build(board);
+                await WaitUntil(() => Thrower()?.IsReadyToFire() == true, ShotSeconds);
+                Seen.Clear();
+                var angle = Aim(board.Then, board.Lance, board.Spare);
+                if (float.IsNaN(angle))
+                {
+                    Missed(highlight, attempt, $"no angle sets off {board.Then}");
+                    continue;
+                }
+
+                BeginClip();
+                await FilmShotAt(angle, () => Aim(board.Then, board.Lance, board.Spare), board.Then);
+                await FilmLeadOut();
+                EndClip();
+                if (Seen.IsSupersetOf(highlight.Shown))
+                {
+                    KeepClip(highlight, attempt);
+                    return;
+                }
+
+                DropClip();
+                Missed(highlight, attempt, $"the shot set off {SeenList()}, not {board.Then}");
+            }
+
+            Moments.AppendLine(FormattableString.Invariant(
+                $"{highlight.Name}: no shot came off in {HighlightAttempts} builds"));
+        }
+
+        // The board as frame_doc.py builds it: dealt twice, the setup's bushes stood and its balloons placed where
+        // the deal left a slot empty, then its time of day.
+        private static async Awaitable Build(WrittenBoard board)
+        {
+            for (var deal = 0; deal < WrittenDeals; deal++)
+            {
+                Expect(SceneStage.Deal(board.Scenario, board.Level, board.Seed));
+                await Seconds(WrittenDealSeconds);
+            }
+
+            var grid = Resolve<SlotGrid>();
+            foreach (var cell in board.Cells)
+            {
+                if (!grid.IsEmpty(cell.Slot.x, cell.Slot.y))
+                {
+                    continue;
+                }
+
+                if (cell.Actor.Length > 0)
+                {
+                    Expect(SceneStage.PlaceActor(cell.Actor, cell.Slot.x, cell.Slot.y));
+                    continue;
+                }
+
+                Expect(SceneStage.Place(cell.Type, cell.Slot.x, cell.Slot.y, cell.Item, true, cell.Color));
+                if (cell.Full)
+                {
+                    Expect(SceneStage.Bubbles(cell.Slot.x, cell.Slot.y));
+                }
+            }
+
+            await Seconds(board.Settle);
+            if (!float.IsNaN(board.Time))
+            {
+                SetAngle(board.Time);
+            }
+
+            await Seconds(board.Warm);
         }
 
         private static void Missed(Highlight highlight, int attempt, string why)
@@ -872,8 +977,9 @@ namespace BalloonParty.Editor
         }
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
-        // moment more, or until the last ball lands. A nuke goes on to its blast. The board moves while the aim line
-        // is held, so the ball goes at the angle aimed again as it leaves, when there is one.
+        // moment more, or until the last ball lands. A nuke goes on to its blast, cut from there to the last of its
+        // count. The board moves while the aim line is held, so the ball goes at the angle aimed again as it leaves,
+        // when there is one.
         private static async Awaitable FilmShotAt(float angle, Func<float> aimAgain, string kinds)
         {
             Expect(SceneStage.Aim(angle));
@@ -884,6 +990,7 @@ namespace BalloonParty.Editor
                 angle = again;
             }
 
+            _fuseLeft = 0;
             Expect(SceneStage.Fire(angle));
             var wanted = new HashSet<string>(kinds.Split(','));
             wanted.Remove("");
@@ -892,6 +999,7 @@ namespace BalloonParty.Editor
             await FilmFrames(TailFrames);
             if (wanted.Contains("nuke"))
             {
+                await SkipUntil(() => Seen.Contains("nuke") || NearFuseEnd(), NukeFrames);
                 await FilmUntil(() => Seen.Contains("nuke"), NukeFrames);
                 await FilmFrames(BlastFrames);
             }
@@ -975,6 +1083,41 @@ namespace BalloonParty.Editor
             }
         }
 
+        // Whether the lit nuke's count is within a few frames of its last FuseKeptSeconds: a count steps once a
+        // second, so the step into them is due a second after the one before it.
+        private static bool NearFuseEnd()
+        {
+            if (_fuseLeft <= 0)
+            {
+                return false;
+            }
+
+            if (_fuseLeft <= FuseKeptSeconds)
+            {
+                return true;
+            }
+
+            return _fuseLeft == FuseKeptSeconds + 1
+                && Time.frameCount - _fuseChangedAt >= StepsIn(1f) - FuseCutLeadFrames;
+        }
+
+        private static void OnCountdown(NukeCountdownMessage countdown)
+        {
+            _fuseLeft = countdown.SecondsLeft;
+            _fuseChangedAt = Time.frameCount;
+        }
+
+        // Frames cut out of the clip: the game plays them at the clip's pace and their sound is taken and dropped,
+        // so the sound after the cut keeps time with the pictures.
+        private static async Awaitable SkipUntil(Func<bool> done, int frames)
+        {
+            for (var frame = 0; frame < frames && !done(); frame++)
+            {
+                TakeSound();
+                await Awaitable.NextFrameAsync();
+            }
+        }
+
         // From here each frame lasts one physics step whatever the real frame took, and its sound is taken from
         // the game's mix rather than played.
         private static void BeginClip()
@@ -1003,11 +1146,18 @@ namespace BalloonParty.Editor
             ScreenCapture.CaptureScreenshot(Path.Combine(_outDir,
                 FormattableString.Invariant($"film_{_filmFrame:00000}.png")));
             _filmFrame++;
+            ClipSound.Add(TakeSound());
+        }
+
+        // The sound this frame made, from the game's mix.
+        private static byte[] TakeSound()
+        {
             var samples = new NativeArray<float>(AudioRenderer.GetSampleCountForCaptureFrame() * _channels,
                 Allocator.Temp);
             AudioRenderer.Render(samples);
-            ClipSound.Add(samples.Reinterpret<byte>(sizeof(float)).ToArray());
+            var bytes = samples.Reinterpret<byte>(sizeof(float)).ToArray();
             samples.Dispose();
+            return bytes;
         }
 
         private static void KeepClip(Highlight highlight, int attempt)
@@ -1432,6 +1582,9 @@ namespace BalloonParty.Editor
             internal readonly bool Ripe;
             internal readonly FormationShapes Formation;
 
+            // A frame setup (relative to the repository) whose written board the clip plays; empty for a dealt one.
+            internal readonly string Setup;
+
             // What the game must set off for the clip to be kept.
             internal HashSet<string> Shown => SetOf(Shot + "," + Then);
 
@@ -1462,7 +1615,7 @@ namespace BalloonParty.Editor
 
             internal Highlight(string name, string scenario, int fromLevel, float angle, string shot,
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
-                bool ripe = false, FormationShapes formation = FormationShapes.None)
+                bool ripe = false, FormationShapes formation = FormationShapes.None, string setup = "")
             {
                 Name = name;
                 Scenario = scenario;
@@ -1475,6 +1628,13 @@ namespace BalloonParty.Editor
                 Items = items ?? Array.Empty<ItemType>();
                 Ripe = ripe;
                 Formation = formation;
+                Setup = setup;
+            }
+
+            // A clip of a frame setup's board and shot, all of which the setup itself says.
+            internal static Highlight Written(string name, string setup)
+            {
+                return new Highlight(name, "", 0, 0f, "", setup: setup);
             }
 
             private static HashSet<string> SetOf(string list)
@@ -1482,6 +1642,137 @@ namespace BalloonParty.Editor
                 var set = new HashSet<string>(list.Split(','));
                 set.Remove("");
                 return set;
+            }
+        }
+
+        // A frame setup (Tools/frame/README.md): its scene, its board in rows of text through its legend, and its
+        // shot (the best that pops its "then", as a lance with "lance", sparing "spare"). The film takes only that
+        // kind of setup: one that strips the board, or whose shot is a chain or an angle of its own, is refused.
+        private sealed class WrittenBoard
+        {
+            // The times of day a setup may name, as Tools/stage/stage.py takes them.
+            private static readonly Dictionary<string, float> Times = new()
+            {
+                { "dawn", DawnAngle }, { "day", DayAngle }, { "noon", DayAngle }, { "dusk", DuskAngle },
+                { "night", 315f }
+            };
+
+            internal readonly string Scenario;
+            internal readonly int Level;
+            internal readonly int Seed;
+            internal readonly float Time;
+            internal readonly float Settle;
+            internal readonly float Warm;
+            internal readonly string Then;
+            internal readonly bool Lance;
+            internal readonly string Spare;
+
+            // The setup's bushes first, as the deal stands them before any balloon: balloons float round them.
+            internal readonly List<WrittenCell> Cells = new();
+
+            // Time is NaN when the setup leaves the time of day as the deal has it.
+            private WrittenBoard(JObject setup)
+            {
+                var scene = (JObject)setup["scene"] ?? new JObject();
+                var shot = (JObject)setup["shot"] ?? new JObject();
+                Refuse(scene, "strip");
+                Refuse(shot, "chain", "angle", "margin");
+                if ((bool?)shot["best"] == false)
+                {
+                    throw new InvalidOperationException("the film takes only a setup whose shot is its best");
+                }
+
+                Scenario = (string)scene["scenario"] ?? "";
+                Level = (int?)scene["level"] ?? 0;
+                Seed = (int?)scene["seed"] ?? 0;
+                Time = TimeOf(scene["time"]);
+                Settle = (float?)setup["settle"] ?? WrittenSettleSeconds;
+                Warm = (float?)setup["warm"] ?? WrittenWarmSeconds;
+                Then = (string)shot["then"] ?? "nuke";
+                Lance = (bool?)shot["lance"] ?? false;
+                Spare = (string)shot["spare"] ?? "";
+
+                var legend = (JObject)setup["legend"] ?? new JObject();
+                var top = (int?)setup["top_row"] ?? 0;
+                var left = (int?)setup["left_column"] ?? 0;
+                var balloons = new List<WrittenCell>();
+                var rows = (JArray)setup["board"] ?? new JArray();
+                for (var row = 0; row < rows.Count; row++)
+                {
+                    var line = (string)rows[row];
+                    for (var col = 0; col < line.Length; col++)
+                    {
+                        var key = line[col].ToString();
+                        if (key is " " or ".")
+                        {
+                            continue;
+                        }
+
+                        if (legend[key] is not JObject entry)
+                        {
+                            throw new InvalidOperationException($"board character '{key}' is not in the legend");
+                        }
+
+                        var cell = new WrittenCell(new Vector2Int(left + col, top + row), entry);
+                        (cell.Actor.Length > 0 ? Cells : balloons).Add(cell);
+                    }
+                }
+
+                Cells.AddRange(balloons);
+            }
+
+            internal static WrittenBoard Load(string path)
+            {
+                return new WrittenBoard(JObject.Parse(File.ReadAllText(path)));
+            }
+
+            private static void Refuse(JObject part, params string[] keys)
+            {
+                foreach (var key in keys)
+                {
+                    if (part[key] != null)
+                    {
+                        throw new InvalidOperationException($"the film can't play a setup with \"{key}\"");
+                    }
+                }
+            }
+
+            private static float TimeOf(JToken time)
+            {
+                if (time == null)
+                {
+                    return float.NaN;
+                }
+
+                return time.Type == JTokenType.String && Times.TryGetValue((string)time, out var named)
+                    ? named
+                    : (float)time;
+            }
+
+            internal Highlight AsHighlight(string name, string setup)
+            {
+                return new Highlight(name, Scenario, Level, float.IsNaN(Time) ? 0f : Time, Then, lance: Lance,
+                    setup: setup);
+            }
+        }
+
+        private readonly struct WrittenCell
+        {
+            internal readonly Vector2Int Slot;
+            internal readonly string Type;
+            internal readonly string Color;
+            internal readonly string Item;
+            internal readonly string Actor;
+            internal readonly bool Full;
+
+            internal WrittenCell(Vector2Int slot, JObject entry)
+            {
+                Slot = slot;
+                Type = (string)entry["type"] ?? nameof(BalloonType.Simple);
+                Color = (string)entry["color"] ?? "";
+                Item = (string)entry["item"] ?? nameof(ItemType.None);
+                Actor = (string)entry["actor"] ?? "";
+                Full = (bool?)entry["full"] ?? false;
             }
         }
     }

@@ -104,7 +104,10 @@ SETTLE_FRAME_SECONDS = 0.02
 
 
 def build(stage, setup):
-    """The scene: the board dealt and stripped, the time of day set, every balloon of the setup placed. The Editor
+    """(The README film's opening builds its board the same way: ReadmeShotCapture.Build, in
+    Assets/Source/Editor/; a change here belongs there too.)
+
+    The scene: the board dealt and stripped, the time of day set, every balloon of the setup placed. The Editor
     is left paused, as it is from the deal on: a held game still runs the Editor's frames, and what those draw from
     Unity's random numbers (which the deal seeds) would shift the clouds, the formations' steps and the loaded
     ball's colour by however many of them real time let through. Paused, only the frames counted here run, so the

@@ -57,22 +57,24 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` films a reel of combinations, listed in the driver's `Highlights` table: shots that set off several
-things at once, or arm the ball for the next shot, aimed for the most they can score.
+`--film` films a reel of about 30 seconds, listed in the driver's `Highlights` table. It opens on the frame
+page's shot (`Tools/frame/glory.json`, see `Tools/frame/README.md`): the meadow at dusk on level 4, its board as
+the setup writes it, built as `frame_doc.py` builds it, and the lance it fires through the silver greens into the
+nuke. Its clip has no lead-in shot: it starts on the board standing, the aim line drawn. Then come
+combinations: shots that set off several things at once, or arm the ball for the next shot, aimed for the most
+they can score.
 
 | Combination | Map | Time | Also on the board |
 |---|---|---|---|
-| A snipe whose lance lights a nuke; on to its blast | Meadow | Dusk | |
+| The frame page's lance into the nuke; on to its blast | Meadow | Dusk | The setup's board |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
-| A snipe whose lance goes on through a golden | Water | Dusk | The level's bubbles |
 | Lightning and paint in one shot | Bonus level | Day | An unbreakable snake |
 | A shield, then the shielded ball through a heart | Sky | Night | A line of unbreakables |
 | A lance through a golden and a disco ball | Bonus level | Night | Unbreakables covering them |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' chain, for the most its lance can score | Meadow | Night | |
-| Bomb, lightning and laser in one shot | Sky | Day | |
 
-For each one the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
+For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
 then dresses it: the formation's unbreakables first (their shape pinned through `CheatState.FormationShapes`),
 then the gifts, the items and the ripe cluster on the plain balloons round the one nearest the middle. It asks
@@ -80,10 +82,11 @@ the solver for the angle whose flight sets off the whole combination and scores 
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
 
-The clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the combination
+A combination's clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the combination
 standing. It then holds the combination's aim line for 0.6 s, aims again for the board as it has moved since,
 fires, and stays on the flight until the game
-has set off what the shot was aimed for and a second more (a nuke's clip runs on through its count and blast;
+has set off what the shot was aimed for and a second more (a nuke's clip runs on through its blast, cut from
+there to the last second of its count, a few frames before that second's beep;
 a shield's on to the armed ball's shot). It cuts out on a ball still in flight, or else half a
 second into the bot's next shot. Every frame from the board's deal on lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
@@ -96,7 +99,8 @@ The sound is the game's own mix, taken frame by frame with Unity's `AudioRendere
 keeps time with the pictures however long each takes to write; the speakers are silent while a clip is
 filmed. The Game view's Mute Audio would silence the taken mix too, so it is off while a clip is filmed and
 set back after. `capture.py` encodes the frames and the sound into `video.mp4` at the repository's root with `ffmpeg`
-(H.264 at 720 pixels wide, AAC). The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
+(H.264 at 720 pixels wide, AAC), no longer than 30 seconds (`FILM_LONGEST`): a take that runs over loses the end of
+its last clip's lead-out. The frames stay in `Logs/readme_film/` until the next film, about 3 MB each.
 
 ## Output
 
