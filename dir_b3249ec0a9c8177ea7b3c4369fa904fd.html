@@ -154,7 +154,7 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<p>The game's text in eighteen languages. Every string a player sees comes from a string table, one plain-text file per language; the player picks a language in the settings menu or leaves it on Auto, which follows the device. The design and its reasons are in <code><a class="el" href="PLAN-Localization_8md.html">Plans/PLAN-Localization.md</a></code>.</p>
+<p>The game's text in nineteen languages. Every string a player sees comes from a string table, one plain-text file per language; the player picks a language in the settings menu or leaves it on Auto, which follows the device. The design and its reasons are in <code><a class="el" href="PLAN-Localization_8md.html">Plans/PLAN-Localization.md</a></code>.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Code   </th><th class="markdownTableHeadNone">Language   </th><th class="markdownTableHeadNone">Plural rule   </th><th class="markdownTableHeadNone">Script fonts    </th></tr>
@@ -193,7 +193,9 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>zh-Hans</code>   </td><td class="markdownTableBodyNone">简体中文   </td><td class="markdownTableBodyNone">none   </td><td class="markdownTableBodyNone">zcool-kuaile, lxgw-bright    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>zh-Hant</code>   </td><td class="markdownTableBodyNone">繁體中文   </td><td class="markdownTableBodyNone">none   </td><td class="markdownTableBodyNone">lxgw-bright   </td></tr>
+<td class="markdownTableBodyNone"><code>zh-Hant</code>   </td><td class="markdownTableBodyNone">繁體中文   </td><td class="markdownTableBodyNone">none   </td><td class="markdownTableBodyNone">lxgw-bright    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>ko</code>   </td><td class="markdownTableBodyNone">한국어   </td><td class="markdownTableBodyNone">none   </td><td class="markdownTableBodyNone">jua   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md314"></a>
 Where the text lives</h1>
@@ -288,7 +290,7 @@ Text the code writes</h1>
 <p>Views and controllers take <code>ILocalizer</code> by injection and write from it: the game-over lines (<code>GameOverScreen</code>), the tooltip (<code>LevelUpPopUp</code>, <code>TooltipBanner</code>), the cards (<code>Shared/UpgradeCardText</code>, <code>CardRevealView</code>), the heads-ups (<code>HeadsUpLayer</code>), the launch ribbons (<code>LaunchChoiceController</code>) and the settings captions and language stepper (<code>SettingsMenuView</code>). What can be on screen while the language changes is written again on the change; the heads-up layer drops its cached lines.</p>
 <h1><a class="anchor" id="autotoc_md320"></a>
 Fonts</h1>
-<p>Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana and Han come from the script fonts, OFL-licensed subsets cut to the tables' characters by <code>Tools/fonts/subset_fonts.py</code> (<code>Assets/Fonts/Scripts/</code>, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese, ZCOOL KuaiLe for Simplified Chinese. The atlas size, padding and sampling size are on <code>LocalizationSettings</code>.</p>
+<p>Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana, Han and Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by <code>Tools/fonts/subset_fonts.py</code> (<code>Assets/Fonts/Scripts/</code>, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese, ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on <code>LocalizationSettings</code>.</p>
 <h1><a class="anchor" id="autotoc_md321"></a>
 Tests</h1>
 <p><code>Tests/EditMode/Localization/</code>: table and header parsing, locale matching, lookup through inherited tables and the source, plural rules per language, named placeholders and number cultures, the device locale and the kept choice; and the shipped tables (<code>ShippedStringTablesTests</code>): every table in the folder listed and readable, every source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a <code>LocalizedText</code> on every TMP label in the scenes and prefabs, and every script character in its language's fonts. </p>
