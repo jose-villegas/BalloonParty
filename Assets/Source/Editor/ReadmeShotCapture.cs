@@ -234,7 +234,7 @@ namespace BalloonParty.Editor
 
         private static readonly float[] BurstSeconds = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.8f, 1f, 1.2f };
 
-        // The film, in order, about 32 s: the frame page's shot, then combinations, each a shot that sets off
+        // The film, in order, about 26 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
         // them every item but the shield and the snipe, a disco ball, a golden balloon and the free card it deals,
         // the mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations
