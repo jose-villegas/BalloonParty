@@ -117,7 +117,14 @@ def drive(raw, method, args, seconds):
                     f".Invoke(null, new object[] {{ \"{folder}\"{args} }});")
     print(f"Capturing: {started}")
     try:
-        wait_for(lambda: (raw / DONE).exists(), seconds, "the capture")
+        # An error the Editor logs (from any window, not only the game) pauses it when the Console's Error Pause is
+        # on, and a paused Editor records nothing: let it play on. Game time stood still while paused, so the film
+        # loses nothing.
+        def done():
+            unity("UnityEditor.EditorApplication.isPaused = false; return \"on\";")
+            return (raw / DONE).exists()
+
+        wait_for(done, seconds, "the capture")
     finally:
         unity("UnityEditor.EditorApplication.isPlaying = false; return \"off\";")
     outcome = (raw / DONE).read_text().strip()

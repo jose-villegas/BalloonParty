@@ -75,8 +75,9 @@ namespace BalloonParty.Editor.ShotSolver
         // FireBestShotCheat's sweep use), not a hardcoded constant — but user-editable from here on:
         // this window's arc deliberately stays overridable for experimentation beyond what the player
         // can actually aim at, unlike FireBestShotCheat which sweeps the config range as-is.
-        private float _arcMinDegrees = ConfigCache.Value != null ? ConfigCache.Value.AimAngleMinDegrees : FallbackArcMinDegrees;
-        private float _arcMaxDegrees = ConfigCache.Value != null ? ConfigCache.Value.AimAngleMaxDegrees : FallbackArcMaxDegrees;
+        // Unity forbids the asset search behind the config in a field initializer, so OnEnable seeds these.
+        private float _arcMinDegrees = FallbackArcMinDegrees;
+        private float _arcMaxDegrees = FallbackArcMaxDegrees;
         private bool _drawBest;
         private float[] _sweepScores;
         private int _bestWindowIndex = -1;
@@ -108,6 +109,12 @@ namespace BalloonParty.Editor.ShotSolver
 
         private void OnEnable()
         {
+            if (ConfigCache.Value != null)
+            {
+                _arcMinDegrees = ConfigCache.Value.AimAngleMinDegrees;
+                _arcMaxDegrees = ConfigCache.Value.AimAngleMaxDegrees;
+            }
+
             SceneView.duringSceneGui += OnSceneGUI;
             EditorApplication.update += TickDivergence;
         }
