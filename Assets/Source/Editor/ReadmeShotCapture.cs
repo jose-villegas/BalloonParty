@@ -314,6 +314,9 @@ namespace BalloonParty.Editor
         private static readonly HashSet<Vector2Int> Line = new();
         private static readonly HashSet<IWriteableSlotActor> LineMembers = new();
 
+        // The slots the rings' unbreakables are put down on.
+        private static readonly HashSet<Vector2Int> RingSlots = new();
+
         // What the spinner did while the clip waited for it: '.' an off-beat ('f' after it when a member is out of
         // formation, 'x' when its slots bar both turns), 'c' or 'a' a turn clockwise or not off the line, 'L' one
         // onto it, '?' any other change of its slots, and how many of its members it stands on when that is not
@@ -993,8 +996,11 @@ namespace BalloonParty.Editor
                     return false;
                 }
 
+                // Unbreakables that come in with new lines while the rings form go: one standing where it would close
+                // a wall with a ring keeps the ring from forming where it was put (CheatState.KeepFormations).
                 var gathered = rings ? Rings * FormationRing.MostMembers : 1;
-                if (!await WaitUntil(() => InFormation() >= gathered, FormationSeconds))
+                if (!await WaitUntil(() => (!rings || ClearStrayUnbreakables()) && InFormation() >= gathered,
+                        FormationSeconds))
                 {
                     _why = $"no formation of {gathered} formed ({MembersStanding()} stood in one, of "
                         + $"{Count(actor => actor is IBalloonModel { TypeName: BalloonType.Unbreakable })} unbreakables)";
@@ -1275,6 +1281,7 @@ namespace BalloonParty.Editor
             var grid = Resolve<SlotGrid>();
             var lastRow = grid.Rows - 1 - Resolve<IBalloonsConfiguration>().UnbreakableFormation.BottomClearance;
             ClearUnbreakables();
+            RingSlots.Clear();
             Vector2Int? low = null;
             Vector2Int? high = null;
             var lowest = -1;
@@ -1346,6 +1353,8 @@ namespace BalloonParty.Editor
                 {
                     return false;
                 }
+
+                RingSlots.Add(slot);
             }
 
             foreach (var slot in new[] { centre, HexCoordinates.Step(centre, opening) })
@@ -1383,6 +1392,27 @@ namespace BalloonParty.Editor
 
         // Every unbreakable off the board, as a cleared board's balloons go (a pop doesn't take one away): a new
         // deal leaves the last deal's line standing.
+        // The unbreakables neither on a ring's slot nor in a formation go. Always true, so it can lead a wait's test.
+        private static bool ClearStrayUnbreakables()
+        {
+            var grid = Resolve<SlotGrid>();
+            var registry = Resolve<BalloonControllerRegistry>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var slot = new Vector2Int(col, row);
+                    if (grid.At(slot) is IBalloonModel { TypeName: BalloonType.Unbreakable } held
+                        && !RingSlots.Contains(slot) && held is not IFormationMember { InFormation: { Value: true } })
+                    {
+                        registry.TryPopSingle(held, false);
+                    }
+                }
+            }
+
+            return true;
+        }
+
         private static void ClearUnbreakables()
         {
             var grid = Resolve<SlotGrid>();

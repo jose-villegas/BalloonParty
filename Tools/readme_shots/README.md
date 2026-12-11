@@ -118,7 +118,8 @@ waiting for one but only where they already stand in a shape, so none walks up b
 reinforcements come): two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and five slots apart, so a ball can't
 ricochet from one to the other within a ring's width and together they close no wall (the formation won't stand
-one that does). The lower ring's opening faces the cannon's side and the upper one's the other way. The shot
+one that does). Unbreakables that come in with new lines while the rings form are taken off: one could close a
+wall with a ring, and the ring, kept, would form nowhere else. The lower ring's opening faces the cannon's side and the upper one's the other way. The shot
 ricochets inside one ring ten times at least, with no wall between (`ricochets10`, named as the solver names its
 longest such run, which the game counts in `DeflectChainMessage`; inside one ring means the run's contacts all lie
 within two slots of each other; the game's run is checked by the balloons it bounced off, which must all lie within
