@@ -1110,8 +1110,9 @@ namespace BalloonParty.Editor
         }
 
         // Every slot from the top row down to the lowest a formation may stand in gets a plain balloon with no item,
-        // whatever stood there: simple, silver and gold in turn, so two in three score more than one. Items are
-        // taken off first, as a balloon replaced is popped. True when a disco ball was among those replaced.
+        // whatever stood there: simple, silver and gold in turn, so two in three score more than one; the rows below
+        // it are cleared. Items are taken off first, as a balloon replaced or cleared is popped. True when a disco
+        // ball was among them.
         private static bool FillBoard()
         {
             var grid = Resolve<SlotGrid>();
@@ -1119,7 +1120,7 @@ namespace BalloonParty.Editor
             var disco = false;
             for (var col = 0; col < grid.Columns; col++)
             {
-                for (var row = 0; row <= lastRow; row++)
+                for (var row = 0; row < grid.Rows; row++)
                 {
                     var actor = grid.At(new Vector2Int(col, row));
                     disco |= actor is IBalloonModel { TypeName: BalloonType.Disco };
@@ -1128,11 +1129,15 @@ namespace BalloonParty.Editor
                         holder.Item.Value = ItemType.None;
                     }
 
-                    var type = PlainMix[(col + row) % PlainMix.Length];
-                    Expect(SceneStage.Place(type.ToString(), col, row, nameof(ItemType.None), true));
+                    if (row <= lastRow)
+                    {
+                        var type = PlainMix[(col + row) % PlainMix.Length];
+                        Expect(SceneStage.Place(type.ToString(), col, row, nameof(ItemType.None), true));
+                    }
                 }
             }
 
+            Expect(SceneStage.Clear(0, lastRow + 1, grid.Columns - 1, grid.Rows - 1));
             return disco;
         }
 
