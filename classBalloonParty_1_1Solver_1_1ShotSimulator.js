@@ -38,6 +38,7 @@ var classBalloonParty_1_1Solver_1_1ShotSimulator =
     [ "ResolvePopScore", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a1838fa96f7dc61d7719e89dcef0f365d", null ],
     [ "ResolveScoredPop", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a4bc60e707a5272d5f996dde1feedf882", null ],
     [ "ResolveToughPop", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#af2f4f4d006c01c211fe559141e1888df", null ],
+    [ "Ricochet", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a75b1e01de03581d547648872e995beb9", null ],
     [ "RippleTakes", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#aae5ebd22c804635d8f7df90cf1a67e1b", null ],
     [ "RunItemEffects", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a9e18a4ddf33e9c4365cf51afbac59044", null ],
     [ "RunRipples", "classBalloonParty_1_1Solver_1_1ShotSimulator.html#aed2871b116cede6f4ae6a610f5bed907", null ],

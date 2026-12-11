@@ -127,8 +127,8 @@ $(function(){initNavTree('structBalloonParty_1_1Solver_1_1ShotSimulationResult.h
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a554a9b4e7ac27bbcd054209426aac300" id="r_a554a9b4e7ac27bbcd054209426aac300"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a554a9b4e7ac27bbcd054209426aac300">ShotSimulationResult</a> (int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped, bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops=0, string finalColor=null, int finalStreak=0, bool finalPiercing=false, in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a> mushrooms=default, int longestRicochetRun=0, float longestRicochetRunEndsAt=0f)</td></tr>
-<tr class="separator:a554a9b4e7ac27bbcd054209426aac300"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c3200f6d3dd16ee4bc9e8f5c4c6394e" id="r_a4c3200f6d3dd16ee4bc9e8f5c4c6394e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c3200f6d3dd16ee4bc9e8f5c4c6394e">ShotSimulationResult</a> (int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped, bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops=0, string finalColor=null, int finalStreak=0, bool finalPiercing=false, in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a> mushrooms=default, int longestRicochetRun=0, float longestRicochetRunEndsAt=0f, float longestRicochetRunExtent=0f)</td></tr>
+<tr class="separator:a4c3200f6d3dd16ee4bc9e8f5c4c6394e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -164,6 +164,9 @@ Public Attributes</h2></td></tr>
 <tr class="memitem:a77c68e83f29e39e7de19c884108440d2" id="r_a77c68e83f29e39e7de19c884108440d2"><td class="memItemLeft" align="right" valign="top">readonly float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c68e83f29e39e7de19c884108440d2">LongestRicochetRunEndsAt</a></td></tr>
 <tr class="memdesc:a77c68e83f29e39e7de19c884108440d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds into the flight of that run's last ricochet.  <br /></td></tr>
 <tr class="separator:a77c68e83f29e39e7de19c884108440d2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6a8c6f10117a1c2fe8a808986d8a9e7f" id="r_a6a8c6f10117a1c2fe8a808986d8a9e7f"><td class="memItemLeft" align="right" valign="top">readonly float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6a8c6f10117a1c2fe8a808986d8a9e7f">LongestRicochetRunExtent</a></td></tr>
+<tr class="memdesc:a6a8c6f10117a1c2fe8a808986d8a9e7f"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far apart that run's contacts lie: the diagonal of the box round them.  <br /></td></tr>
+<tr class="separator:a6a8c6f10117a1c2fe8a808986d8a9e7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fb1c83725412164739ac387b628cde2" id="r_a9fb1c83725412164739ac387b628cde2"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fb1c83725412164739ac387b628cde2">Mushrooms</a></td></tr>
 <tr class="memdesc:a9fb1c83725412164739ac387b628cde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the flight's mushrooms did: all zero on a board without them.  <br /></td></tr>
 <tr class="separator:a9fb1c83725412164739ac387b628cde2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -179,8 +182,8 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Outcome of one deterministic flight — see <a class="el" href="classBalloonParty_1_1Solver_1_1ShotSimulator.html#a25048cb9262c8e3927699dfd800317e9" title="Simulates one aim direction to completion.">ShotSimulator.Simulate</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a554a9b4e7ac27bbcd054209426aac300" name="a554a9b4e7ac27bbcd054209426aac300"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a554a9b4e7ac27bbcd054209426aac300">&#9670;&#160;</a></span>ShotSimulationResult()</h2>
+<a id="a4c3200f6d3dd16ee4bc9e8f5c4c6394e" name="a4c3200f6d3dd16ee4bc9e8f5c4c6394e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c3200f6d3dd16ee4bc9e8f5c4c6394e">&#9670;&#160;</a></span>ShotSimulationResult()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -273,7 +276,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>longestRicochetRunEndsAt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>longestRicochetRunEndsAt</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>longestRicochetRunExtent</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -472,6 +480,23 @@ Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Seconds into the flight of that run's last ricochet. </p>
+
+</div>
+</div>
+<a id="a6a8c6f10117a1c2fe8a808986d8a9e7f" name="a6a8c6f10117a1c2fe8a808986d8a9e7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6a8c6f10117a1c2fe8a808986d8a9e7f">&#9670;&#160;</a></span>LongestRicochetRunExtent</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly float BalloonParty.Solver.ShotSimulationResult.LongestRicochetRunExtent</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How far apart that run's contacts lie: the diagonal of the box round them. </p>
+<p>A run inside one ring of balloons stays within the ring; one that crosses to another spans the gap. </p>
 
 </div>
 </div>

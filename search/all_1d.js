@@ -712,7 +712,7 @@ var searchData=
   ['shotsimeffectboard_709',['ShotSimEffectBoard',['../classBalloonParty_1_1Solver_1_1ShotSimEffectBoard.html',1,'BalloonParty.Solver.ShotSimEffectBoard'],['../classBalloonParty_1_1Solver_1_1ShotSimEffectBoard.html#a11ce51559fb1e267da5fd092d5371cee',1,'BalloonParty.Solver.ShotSimEffectBoard.ShotSimEffectBoard()']]],
   ['shotsimeffectboard_2ecs_710',['ShotSimEffectBoard.cs',['../ShotSimEffectBoard_8cs.html',1,'']]],
   ['shotsimstaticactor_711',['ShotSimStaticActor',['../classBalloonParty_1_1Solver_1_1ShotSimStaticActor.html',1,'BalloonParty::Solver']]],
-  ['shotsimulationresult_712',['ShotSimulationResult',['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html',1,'BalloonParty.Solver.ShotSimulationResult'],['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a554a9b4e7ac27bbcd054209426aac300',1,'BalloonParty.Solver.ShotSimulationResult.ShotSimulationResult()']]],
+  ['shotsimulationresult_712',['ShotSimulationResult',['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html',1,'BalloonParty.Solver.ShotSimulationResult'],['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a4c3200f6d3dd16ee4bc9e8f5c4c6394e',1,'BalloonParty.Solver.ShotSimulationResult.ShotSimulationResult()']]],
   ['shotsimulator_713',['ShotSimulator',['../classBalloonParty_1_1Solver_1_1ShotSimulator.html',1,'BalloonParty::Solver']]],
   ['shotsimulator_2ecs_714',['ShotSimulator.cs',['../ShotSimulator_8cs.html',1,'']]],
   ['shotslotlattice_715',['ShotSlotLattice',['../structBalloonParty_1_1Solver_1_1ShotSlotLattice.html',1,'BalloonParty.Solver.ShotSlotLattice'],['../structBalloonParty_1_1Solver_1_1ShotSlotLattice.html#aa0b3f2d841a98ccd48c10b3e122ea2f2',1,'BalloonParty.Solver.ShotSlotLattice.ShotSlotLattice()']]],
