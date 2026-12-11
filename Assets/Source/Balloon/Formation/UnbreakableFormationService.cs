@@ -851,12 +851,6 @@ namespace BalloonParty.Balloon.Formation
                     return;
                 }
 
-                // Kept, a formation forms only where its members already stand in its shape: no unbreakable walks.
-                if (KeepFormations() && AnyAssignmentMoves())
-                {
-                    return;
-                }
-
                 var formation = TakeSpareFormation();
                 formation.FormedOnWave = _wavePass;
                 _formations.Add(formation);
@@ -1719,19 +1713,6 @@ namespace BalloonParty.Balloon.Formation
             var from = new Vector2Int(2, 2);
             Vector2 step = _grid.IndexToWorldPosition(HexCoordinates.Step(from, direction)) - _grid.IndexToWorldPosition(from);
             return step.sqrMagnitude > 0f ? step.normalized : Vector2.right;
-        }
-
-        private bool AnyAssignmentMoves()
-        {
-            for (var i = 0; i < _assignments.Count; i++)
-            {
-                if (_assignments[i].Member.SlotIndex.Value != _assignments[i].Target)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private static bool KeepFormations()

@@ -353,7 +353,6 @@ namespace BalloonParty.Editor
         // How long after leaving the cannon the rings' shot has for its ricochets before the rings turn again, and
         // how far apart its ricochets may land: inside one ring. A run of them seen in the game so far, its count
         // and the box round where it hit.
-        private static float _ringSeconds;
         private static float _ringReach = float.PositiveInfinity;
         private static float _ringMembersReach = float.PositiveInfinity;
         private static string _ringAnswer = "";
@@ -1738,24 +1737,23 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
-        // The rings' shot: the most ricochets inside one ring, RingRicochets at least, within _ringSeconds; NaN when no
-        // angle makes that many.
+        // The rings' shot: the angle that traps the ball best inside one ring, RingRicochets ricochets at least; NaN
+        // when no angle makes that many. The run may go on past the rings' next turn, which the solver doesn't see:
+        // it parts from the game's after a few ricochets anyway.
         private static float AimForRicochets()
         {
-            _ringAnswer = SceneStage.BestRicochets(RingRicochets, _ringSeconds, _ringReach);
+            _ringAnswer = SceneStage.BestRicochets(RingRicochets, float.PositiveInfinity, _ringReach);
             return AngleOf(_ringAnswer);
         }
 
         // A ring turns on every beat, and only an opening that faces the cannon lets a ball in to ricochet round it:
-        // its shot is solved once a turn has landed, for RingRicochets ricochets done before the next turn (the
-        // solver's picture of the rings holds still), and on the next turn again while no angle does it, until the
-        // openings have been all the way round. NaN when none does.
+        // its shot is solved once a turn has landed (the solver's picture of the rings holds still), and on the next
+        // turn again while no angle does it, until the openings have been all the way round. NaN when none does.
         private static async Awaitable<float> AimAfterATurn()
         {
             var beat = Resolve<IBoardBeat>();
             var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
             var beatFrames = StepsIn(beatSeconds);
-            _ringSeconds = (beatSeconds * (1f - TurnLandedShare)) - (AimFrames * Time.fixedDeltaTime);
             for (var turn = 0; turn < RingTurns; turn++)
             {
                 var landed = beat.OffBeats(TurnLandedShare);
@@ -1853,6 +1851,9 @@ namespace BalloonParty.Editor
             for (var shot = 0; shot < RingShots; shot++)
             {
                 await PassUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+
+                // Unbreakables come in with new lines, and could walk up beside a ring to form one of their own.
+                ClearStrayUnbreakables();
                 var angle = await AimAfterATurn();
                 if (float.IsNaN(angle))
                 {

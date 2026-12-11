@@ -114,12 +114,12 @@ it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
 rings are put down whole, as the spinner is, and form where they stand and stay there, still turning
 (`CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on every cycle rather than
-waiting for one but only where they already stand in a shape, so none walks up beside the rings, and no
-reinforcements come): two of five unbreakables round one slot
+waiting for one, and no reinforcements come): two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and five slots apart, so a ball can't
 ricochet from one to the other within a ring's width and together they close no wall (the formation won't stand
-one that does). Unbreakables that come in with new lines while the rings form are taken off: one could close a
-wall with a ring, and the ring, kept, would form nowhere else. The lower ring's opening faces the cannon's side and the upper one's the other way. The shot
+one that does). Unbreakables that come in with new lines are taken off while the rings form and before each shot,
+so none walks up beside a ring to form one of its own. The lower ring's opening faces the cannon's side and the
+upper one's the other way. The shot
 ricochets inside one ring ten times at least, with no wall between (`ricochets10`, named as the solver names its
 longest such run, which the game counts in `DeflectChainMessage`; inside one ring means the run's contacts all lie
 within two slots of each other; the game's run is checked by the balloons it bounced off, which must all lie within
@@ -129,8 +129,9 @@ the angles the solver sees ricochet ten times, the shot is the one whose neighbo
 ricochet the most on average, which sends the ball deepest into the ring whatever it does after (`SceneStage.
 BestRicochets`), and a shot that still falls short is dropped and fired again after a later turn, up to eight times.
 The rings turn on every beat and only an opening that faces the cannon lets the ball in, while the solver's picture
-of them holds still, so each shot is solved a fifth of a beat after a turn, once the turn has landed, from the runs
-done before the next one; while no angle makes ten, the next turn is tried, for up to six. Every other shot's angle
+of them holds still, so each shot is solved a fifth of a beat after a turn, once the turn has landed (a run may go
+on past the next turn: the solver's has parted from the game's by then anyway); while no angle makes ten, the next
+turn is tried, for up to six. Every other shot's angle
 must have its neighbours set off the same too. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
