@@ -88,13 +88,12 @@ the solver for the angle whose flight sets off the whole combination and scores 
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
 
-A combination's clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the
-combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
-again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
-was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its fuse and its blast, uncut: the nuke the
+A combination's clip is its one shot, uncut: it starts on the loaded ball, holds the combination's aim line for
+0.4 s, aims again for the board as it has moved since, fires, and stays on the flight until the game has set off
+what the shot was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its fuse and its blast, uncut: the nuke the
 shot lights counts one second after its heart rather than the game's three (`CheatState.NukeFuseSeconds`). The spinner's, the disco's and the closing clip's lances
-are the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as the card's
-own gifts give it), so that whole reload is shown, the lance's whirlwind with it. The disco's board is
+are the Sharpshooter card's, granted off camera to the ball loaded after a lead-in shot, the best one that leaves
+the combination standing (`ISnipeGuarantee`, as the card's own gifts give it). The disco's board is
 filled first, every empty slot from the top down to its lowest balloon, so the wave has nearly all of it to
 paint, and its lance is given two shields on top of its own: past the wall where its pierce is spent it flies on
 through the rainbow balloons at the streak it climbed on the way in (a shot's own paint scores at its streak
@@ -106,7 +105,7 @@ whose line, carried on, passes nearest the cannon, straight or off the side wall
 taken as a mirror), so a lance fired along it takes the whole line in one pass;
 the spinner forms where they stand (on the cheapest of its spots, `CheatState.CheapestFormationSpot`, not one of
 the few cheapest at random), and in the round it turns through the toughs give way to plain balloons and
-the clouds are taken away (a spinner can't turn into either). The clip cuts in half a second before a beat whose turn brings it back onto
+the clouds are taken away (a spinner can't turn into either). The clip starts half a second before a beat whose turn brings it back onto
 that line (on the board's own beat, each turn planned as the game plans it, a barred turn going back the other
 way; when the plan misses, as it lands there), the aim line already along the line as the spinner swings onto
 it, and fires 0.4 s later. It is kept
@@ -120,8 +119,7 @@ the board (`ICardReveals`: its balloon pops and the card's ribbons fly off it, o
 length though the film is made slower than real time), and at least 1.2 s, so the free card's reveal and the
 bomb's blast are seen through; the disco's is on until its ball has landed, however long it flies. All
 three hold level-ups from the shot on (`CheatState.HoldLevelUp`; the
-score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
-out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
+score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
 blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and

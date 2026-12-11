@@ -65,12 +65,11 @@ namespace BalloonParty.Editor
     ///         <c>frame_doc.py</c> builds it, and its lance into the nuke. Each of the others is a board dealt in the
     ///         highlight's map at its time of day, a few of the bot's own shots on it, then dressed with what the
     ///         combination needs (gifts, items, a ripe bubble cluster, a formation of unbreakables) round the middle,
-    ///         and the shot that sets it all off for the most score (<c>SceneStage.BestCombo</c>); its clip cuts in
-    ///         on the flight of a lead-in shot that spares the combination. Every clip ends a moment after its shot
-    ///         has set off what it was aimed for, every frame a picture and the sound each frame made taken from the
-    ///         game's own mix (<c>AudioRenderer</c>) rather than played. Waits are cut short: a long lead-in flight and
-    ///         the wait for the next ball; a lit nuke counts a fuse of <see cref="FuseSeconds" />, shown whole. A
-    ///         combination the game doesn't set off on the real board is thrown away and the board dealt again.
+    ///         and the shot that sets it all off for the most score (<c>SceneStage.BestCombo</c>). A clip is that one
+    ///         shot, uncut from its aim line until a moment after it has set off what it was aimed for: what comes
+    ///         before it passes off camera, and a lit nuke counts a fuse of <see cref="FuseSeconds" />, short enough
+    ///         to show whole. Every frame is a picture, with the sound it made taken from the game's own mix
+    ///         (<c>AudioRenderer</c>) rather than played. A combination the game doesn't set off on the real board is thrown away and the board dealt again.
     ///     </para>
     /// </summary>
     internal static class ReadmeShotCapture
@@ -142,15 +141,12 @@ namespace BalloonParty.Editor
         private const float DayAngle = 135f;
         private const float DuskAngle = 225f;
 
-        // A highlight's clip, in frames of one physics step (0.02 s): how far into the lead-in shot's flight it
-        // cuts in and the most of that flight it shows, the aim line held before each of its shots, how long it
-        // stays on a shot after what it was aimed for is set off, the most it shows of the wait for the next ball
-        // between two shots, and the longest a shot may take to land. The rest of a wait is cut out.
+        // A highlight's clip, in frames of one physics step (0.02 s): how long the lead-in shot flies before the
+        // wait for the next ball, the aim line held before its shot, how long it stays on a shot after what it was
+        // aimed for is set off, and the longest a shot or a wait may take.
         private const int LeadInFrames = 25;
-        private const int LeadInShownFrames = 40;
         private const int AimFrames = 20;
         private const int TailFrames = 30;
-        private const int ReloadShownFrames = 15;
         private const int FlightFrames = 400;
 
         // The bot's own shots on a dealt board before it is dressed, and the longest one may take, in real seconds.
@@ -176,7 +172,7 @@ namespace BalloonParty.Editor
         private const int DiscoShields = 2;
 
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
-        // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
+        // longest the clip waits, off camera, for the spinner to come round to it (six beats), and how long the aim
         // line is held along it before the turn back onto it.
         private const float LineTolerance = 0.35f;
         private const int AlignFrames = 900;
@@ -1381,7 +1377,7 @@ namespace BalloonParty.Editor
             return Line.SetEquals(LineSlots());
         }
 
-        // Waits, cut out, until the spinner is LineLeadFrames from the beat whose turn takes it onto its line. On
+        // Waits, off camera, until the spinner is LineLeadFrames from the beat whose turn takes it onto its line. On
         // each off-beat that long before a beat (the board's own clock, IBoardBeat), the turn about to come is
         // planned as the game plans it (FormationSpinner.TryTurn), the way the last turn went or back the other way
         // when that way is barred; or, when a turn the plan missed takes it there, as it lands, its members only
@@ -1396,7 +1392,7 @@ namespace BalloonParty.Editor
             bool? clockwise = null;
             var due = false;
             Turns.Clear();
-            await SkipUntil(() =>
+            await PassUntil(() =>
             {
                 var now = LineSlots();
                 if (!now.SetEquals(before))
@@ -1509,6 +1505,7 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            BeginClip();
             Expect(SceneStage.Aim(_lineAngle));
             await FilmUntil(OnTheLine, LineLeadFrames * 2);
             if (!OnTheLine())
@@ -1530,54 +1527,38 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
-        // The clip: it cuts in on the flight of a lead-in shot that spares the combination, then the combination's
-        // aim line and its shot (and, after a shield or a snipe, the armed ball's, the first shot sparing what the
-        // second is for), and ends a moment after. A granted lance is the Sharpshooter's, given to the ball loaded
-        // after the lead-in shot (ISnipeGuarantee, the path the card's own gifts take), so its whole reload is
-        // filmed, the lance's whirlwind with it. True when the game set off everything the combination is for;
-        // else why not is in _why.
+        // The clip: the combination's aim line and its shot (and, after a shield or a snipe, the armed ball's, the
+        // first shot sparing what the second is for), uncut, ending a moment after. A granted lance is the
+        // Sharpshooter's, given off camera to the ball loaded after a lead-in shot that spares the combination
+        // (ISnipeGuarantee, the path the card's own gifts take). True when the game set off everything the
+        // combination is for; else why not is in _why.
         private static async Awaitable<bool> FilmCombination(Highlight highlight)
         {
             Seen.Clear();
             Time.captureDeltaTime = Time.fixedDeltaTime;
             await WaitUntil(() => Thrower()?.IsReadyToFire() == true, ShotSeconds);
-            var leadIn = Aim("", false, highlight.Spare);
-            var ledIn = !float.IsNaN(leadIn) && Thrower()?.IsReadyToFire() == true;
-            if (highlight.Granted && !ledIn)
-            {
-                _why = "no lead-in shot to load the granted lance after";
-                return false;
-            }
-
-            if (ledIn)
-            {
-                if (highlight.Granted)
-                {
-                    Resolve<ISnipeGuarantee>().GuaranteeNext();
-                }
-
-                Expect(SceneStage.Fire(leadIn));
-                await PassFrames(LeadInFrames);
-            }
-
-            BeginClip();
             if (highlight.Granted)
             {
-                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+                var leadIn = Aim("", false, highlight.Spare);
+                if (float.IsNaN(leadIn) || Thrower()?.IsReadyToFire() != true)
+                {
+                    _why = "no lead-in shot to load the granted lance after";
+                    return false;
+                }
+
+                Resolve<ISnipeGuarantee>().GuaranteeNext();
+                Expect(SceneStage.Fire(leadIn));
+                await PassFrames(LeadInFrames);
+                await PassUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
                 var loaded = Resolve<IProjectileRegistry>().Loaded as IWriteableProjectileModel;
                 if (loaded?.IsPiercing.Value != true)
                 {
-                    EndClip();
                     _why = "the ball loaded after the lead-in shot wasn't granted a lance";
                     return false;
                 }
 
                 // The solver reads the loaded ball's shields, so it aims the lance for where they carry it.
                 loaded.ShieldsRemaining.Value += highlight.Shields;
-            }
-            else
-            {
-                await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, LeadInShownFrames);
             }
 
             if (highlight.Aligned)
@@ -1590,12 +1571,12 @@ namespace BalloonParty.Editor
             var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
-                EndClip();
-                _why = $"after the lead-in shot (which set off {SeenList()}) no angle sets off {highlight.Shot}";
+                _why = $"no angle sets off {highlight.Shot}";
                 return false;
             }
 
             Seen.Clear();
+            BeginClip();
 
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
@@ -1603,7 +1584,7 @@ namespace BalloonParty.Editor
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
-                await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
+                await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
                 var then = Aim(highlight.Then);
                 await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
             }
@@ -1631,8 +1612,7 @@ namespace BalloonParty.Editor
         }
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
-        // moment more, or until the last ball lands. A nuke goes on to its blast, cut from there to the last of its
-        // count. The board moves while the aim line is held, so the ball goes at the angle aimed again as it leaves,
+        // moment more, or until the last ball lands. A nuke goes on through its fuse to its blast. The board moves while the aim line is held, so the ball goes at the angle aimed again as it leaves,
         // when there is one.
         private static async Awaitable FilmShotAt(float angle, Func<float> aimAgain, string kinds)
         {
@@ -1664,13 +1644,6 @@ namespace BalloonParty.Editor
             {
                 CheatState.NukeFuseSeconds = 0f;
             }
-        }
-
-        // A wait shown for a moment, the rest of it cut out.
-        private static async Awaitable FilmBriefly(Func<bool> done, int shown)
-        {
-            await FilmUntil(done, shown);
-            await SkipUntil(done, FlightFrames);
         }
 
         // A popped balloon shows its item, or itself when it is a gift.
@@ -1740,13 +1713,11 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Frames cut out of the clip: the game plays them at the clip's pace and their sound is taken and dropped,
-        // so the sound after the cut keeps time with the pictures.
-        private static async Awaitable SkipUntil(Func<bool> done, int frames)
+        // Frames that pass at the clip's pace without being filmed until done, at most frames of them.
+        private static async Awaitable PassUntil(Func<bool> done, int frames)
         {
             for (var frame = 0; frame < frames && !done(); frame++)
             {
-                TakeSound();
                 await Awaitable.NextFrameAsync();
             }
         }
@@ -1803,6 +1774,9 @@ namespace BalloonParty.Editor
             // capture.py reads the frames to end the film on a whole clip.
             Moments.AppendLine(FormattableString.Invariant(
                 $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}, frames {_clipFrom}-{_filmFrame - 1}"));
+
+            // A clip that fails before it begins drops nothing, not this one.
+            _clipFrom = _filmFrame;
         }
 
         // The last frame was written at the end of the frame it was taken in, before this one began.
