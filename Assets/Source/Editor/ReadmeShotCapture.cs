@@ -176,6 +176,9 @@ namespace BalloonParty.Editor
         // Frames past a disco wave's own seconds for its last sweep, before a board it painted is filled again.
         private const int WaveOutFrames = 30;
 
+        // The disco clip's length: the lance breaking the ball and bouncing off it, the wave on its way.
+        private const float DiscoSeconds = 3f;
+
         // How often a line comes in during a full board's shot.
         private const float FullBoardLineSeconds = 0.5f;
 
@@ -287,7 +290,7 @@ namespace BalloonParty.Editor
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
                 granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true,
-                straight: true),
+                straight: true, seconds: DiscoSeconds),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
@@ -1997,7 +2000,11 @@ namespace BalloonParty.Editor
                 }
             }
 
-            if (highlight.PlayOut)
+            if (highlight.Seconds > 0f)
+            {
+                await FilmFrames(Math.Max(0, StepsIn(highlight.Seconds) - (_filmFrame - _clipFrom)));
+            }
+            else if (highlight.PlayOut)
             {
                 var from = _filmFrame;
                 await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0,
@@ -2752,6 +2759,9 @@ namespace BalloonParty.Editor
             // Its shot fired from the cannon straight at its first gift.
             internal readonly bool Straight;
 
+            // Above 0, the clip's whole length in seconds from its aim line, cut there whatever still flies.
+            internal readonly float Seconds;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2810,7 +2820,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false, bool straight = false)
+                bool landed = false, bool straight = false, float seconds = 0f)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2827,6 +2837,7 @@ namespace BalloonParty.Editor
                 Low = low;
                 Landed = landed;
                 Straight = straight;
+                Seconds = seconds;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

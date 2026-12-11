@@ -105,7 +105,8 @@ and the lance is fired straight at it from the cannon, so it pierces it first an
 given six shields on top of its own, so it bounces off the ceiling and the floor on through the rainbow balloons
 at the streak it climbed on the way in (a shot's own paint scores at its streak without climbing it,
 `ShotPaintLedger`). From its shot on a line comes in every half second, with no breather after the clear
-(`CheatState.SpawnLineSeconds`), so the board fills again behind the lance.
+(`CheatState.SpawnLineSeconds`), so the board fills again behind the lance. The clip is cut three seconds from
+its aim line, once the lance has broken the ball and bounced off it, whatever still flies.
 The unbreakables already on the board go off it first (a new deal leaves the last one's line standing), then the
 spinner's five unbreakables are put down (in place of any balloon that carries no item, is no reward and a pop takes away)
 on a diagonal through a slot a spinner can turn round, the one
