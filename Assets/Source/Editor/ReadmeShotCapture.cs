@@ -747,6 +747,7 @@ namespace BalloonParty.Editor
             for (var attempt = 0; attempt < HighlightAttempts; attempt++)
             {
                 CheatState.FormationShapes = highlight.Formation;
+                CheatState.CheapestFormationSpot = highlight.Aligned;
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
@@ -811,6 +812,7 @@ namespace BalloonParty.Editor
             for (var attempt = 0; attempt < HighlightAttempts; attempt++)
             {
                 CheatState.FormationShapes = FormationShapes.None;
+                CheatState.CheapestFormationSpot = false;
                 CheatState.BlockLevelUp = false;
                 Time.captureDeltaTime = Time.fixedDeltaTime;
                 await Build(board);
@@ -1216,7 +1218,7 @@ namespace BalloonParty.Editor
             {
                 if (!MayGiveWay(grid.At(slot)))
                 {
-                    bars.Add($"{grid.At(slot).GetType().Name} on the line");
+                    bars.Add($"{Kind(grid.At(slot))} on the line at {slot.x},{slot.y}");
                 }
             }
 
@@ -1224,7 +1226,7 @@ namespace BalloonParty.Editor
             {
                 if (!SnakeWalk.IsOpen(grid, slot) && !MayGiveWay(grid.At(slot)))
                 {
-                    bars.Add(grid.At(slot)?.GetType().Name ?? "nothing");
+                    bars.Add($"{Kind(grid.At(slot))} at {slot.x},{slot.y}");
                 }
             }
 
@@ -1254,6 +1256,11 @@ namespace BalloonParty.Editor
             {
                 Expect(SceneStage.PlaceActor(nameof(GridActorType.Puff), slot.x, slot.y));
             }
+        }
+
+        private static string Kind(IWriteableSlotActor actor)
+        {
+            return actor is IBalloonModel balloon ? balloon.TypeName.ToString() : actor?.GetType().Name ?? "nothing";
         }
 
         // Every slot a spinner turning round centre passes through.
@@ -2043,6 +2050,7 @@ namespace BalloonParty.Editor
             CheatState.BlockLevelUp = false;
             CheatState.HoldLevelUp = false;
             CheatState.FreeCard = null;
+            CheatState.CheapestFormationSpot = false;
             CheatState.TimeOfDaySpeedScale = 1f;
             CheatState.StartLevel = 1;
             CheatState.AnyCheatUsed = false;

@@ -97,6 +97,12 @@ namespace BalloonParty.Cheats
         /// (<c>Editor/ReadmeShotCapture</c>); read by <c>UnbreakableFormationService</c>.</summary>
         public static FormationShapes FormationShapes;
 
+        /// <summary>While true, a formation stands on the cheapest of the spots it could take, not one of the few
+        /// cheapest at random: where its members already stand, when they stand in its shape. Set by the README
+        /// film (<c>Editor/ReadmeShotCapture</c>) so a spinner it puts down turns where it was put; read by
+        /// <c>UnbreakableFormationService</c>.</summary>
+        public static bool CheapestFormationSpot;
+
         /// <summary>When set, the next free card (a golden balloon's) is this kind's, if the deck can deal it, and
         /// the flag clears. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its golden balloon deals the
         /// card it is about; read by <c>RunUpgrades</c>.</summary>
@@ -146,6 +152,7 @@ namespace BalloonParty.Cheats
             BlockLevelUp = false;
             FreeCard = null;
             HoldLevelUp = false;
+            CheapestFormationSpot = false;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;
             AnyCheatUsed = false;

@@ -1712,6 +1712,13 @@ namespace BalloonParty.Balloon.Formation
 
         private int PickIndex(int count)
         {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            if (BalloonParty.Cheats.CheatState.CheapestFormationSpot)
+            {
+                return 0;
+            }
+#endif
+
             return Mathf.Min((int)(Random01() * count), count - 1);
         }
 
