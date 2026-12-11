@@ -1,5 +1,7 @@
 var NAVTREEINDEX160 =
 {
+"structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a1a64780b183267ee34399417652396fe":[5,0,0,13,18,9],
+"structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a1a64780b183267ee34399417652396fe":[6,0,0,13,18,9],
 "structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a35b3c47e9170a29097d00d3c1049f648":[5,0,0,13,18,2],
 "structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a35b3c47e9170a29097d00d3c1049f648":[6,0,0,13,18,2],
 "structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a3b5176c0b49aa61a951c6e853e80cc17":[5,0,0,13,18,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX160 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverDismissedMessage.html":[5,0,0,13,7,14],
 "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverDismissedMessage.html":[6,0,0,13,7,14],
 "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html":[5,0,0,13,7,15],
-"structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html":[6,0,0,13,7,15],
-"structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a3228ac79361c6409ca062052e6ab6dd2":[5,0,0,13,7,15,3],
-"structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a3228ac79361c6409ca062052e6ab6dd2":[6,0,0,13,7,15,3]
+"structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html":[6,0,0,13,7,15]
 };

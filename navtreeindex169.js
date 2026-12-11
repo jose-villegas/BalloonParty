@@ -1,5 +1,7 @@
 var NAVTREEINDEX169 =
 {
+"style_guide.html#autotoc_md1130":[1,0,8],
+"style_guide.html#autotoc_md1132":[1,0,9],
 "style_guide.html#autotoc_md1134":[1,0,10],
 "style_guide.html#autotoc_md1136":[1,0,11],
 "style_guide.html#autotoc_md1138":[1,0,12],

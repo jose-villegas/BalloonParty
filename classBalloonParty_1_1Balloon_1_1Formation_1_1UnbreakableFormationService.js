@@ -32,6 +32,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService =
     [ "IsTarget", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a2085f1ee04333dd5b839554572931b69", null ],
     [ "IsToughAt", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a4288586bd4e05f8f3873f9d051b2d69d", null ],
     [ "JoinASnakesTail", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a655ae9686aea32f0347cec7060ab8f8b", null ],
+    [ "KeepFormations", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#ac5d5a4cf0e27259fd834fea1959b7728", null ],
     [ "LastSnakeRow", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a8f448104e035aeb0844420db2b42dbd8", null ],
     [ "LeadsBetter", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a93d6ce54d44d94763c8232bf4af0e5d4", null ],
     [ "LetHostGo", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#adf8237df6c2264623930fb308ebc8dd9", null ],

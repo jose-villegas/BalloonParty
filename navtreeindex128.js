@@ -1,5 +1,7 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#aaabc028b19d9d8cf350a2ad5c7afc79b":[6,0,0,17,8,4,14],
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#ab94be0aaead40512d640a2554a403c0b":[5,0,0,17,8,4,1],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#ab94be0aaead40512d640a2554a403c0b":[6,0,0,17,8,4,1],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#ab9a115ddfd6b98aa287a972aefca4ef3":[5,0,0,17,8,4,13],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#ab9a115ddfd6b98aa287a972aefca4ef3":[6,0,0,17,8,4,13],
@@ -247,7 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html":[6,0,0,17,24],
 "classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a46a1474e2e7986898353652cbca7dcd9":[5,0,0,17,24,1],
 "classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a46a1474e2e7986898353652cbca7dcd9":[6,0,0,17,24,1],
-"classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a72de565b921ce2f235ef272c3beab5a2":[5,0,0,17,24,0],
-"classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a72de565b921ce2f235ef272c3beab5a2":[6,0,0,17,24,0],
-"classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a7ab6f8a2cc64b0bf9e89df50498c8bb7":[5,0,0,17,24,5]
+"classBalloonParty_1_1UI_1_1TimeOfDayOrbit.html#a72de565b921ce2f235ef272c3beab5a2":[5,0,0,17,24,0]
 };

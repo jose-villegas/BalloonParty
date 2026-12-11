@@ -1,5 +1,7 @@
 var NAVTREEINDEX148 =
 {
+"plan_localization.html":[3,28],
+"plan_localization.html#autotoc_md830":[3,28,0],
 "plan_localization.html#autotoc_md831":[3,28,0,0],
 "plan_localization.html#autotoc_md832":[3,28,0,1],
 "plan_localization.html#autotoc_md833":[3,28,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX148 =
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad13425be407a24b8e1b6a02fb2597a8c":[5,0,0,0,1,7,5],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad13425be407a24b8e1b6a02fb2597a8c":[6,0,0,0,1,7,5],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad34a59eef0a541879ab88a4605720c74":[5,0,0,0,1,7,2],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad34a59eef0a541879ab88a4605720c74":[6,0,0,0,1,7,2],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afac96fce0d5f659389966eb9aacc5606":[5,0,0,0,1,7,8],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afac96fce0d5f659389966eb9aacc5606":[6,0,0,0,1,7,8]
+"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad34a59eef0a541879ab88a4605720c74":[6,0,0,0,1,7,2]
 };
