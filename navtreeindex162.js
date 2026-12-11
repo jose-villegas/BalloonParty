@@ -1,5 +1,7 @@
 var NAVTREEINDEX162 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileLoadedMessage.html#af305a03533683b446b16637a0a847df7":[5,0,0,13,7,46,2],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileLoadedMessage.html#af305a03533683b446b16637a0a847df7":[6,0,0,13,7,46,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileLoadedMessage.html#afb1a58fd748077609747736dffa36b04":[5,0,0,13,7,46,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileLoadedMessage.html#afb1a58fd748077609747736dffa36b04":[6,0,0,13,7,46,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RestartRiseStartedMessage.html":[5,0,0,13,7,47],
@@ -247,7 +249,5 @@ var NAVTREEINDEX162 =
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a5225abf46c1bf4a9a29674fe4b7b767c":[5,0,0,13,49,3],
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a5225abf46c1bf4a9a29674fe4b7b767c":[6,0,0,13,49,3],
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a61367a373e7f453407b1501689ff0e11":[5,0,0,13,49,6],
-"structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a61367a373e7f453407b1501689ff0e11":[6,0,0,13,49,6],
-"structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a651787b1549430958dd44d405982ea5a":[5,0,0,13,49,7],
-"structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a651787b1549430958dd44d405982ea5a":[6,0,0,13,49,7]
+"structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a61367a373e7f453407b1501689ff0e11":[6,0,0,13,49,6]
 };

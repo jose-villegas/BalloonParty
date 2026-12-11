@@ -10,6 +10,7 @@ var classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock =
     [ "BuildPressure", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#ada90ee6b12dafb48650b32beab4d2dcc", null ],
     [ "Dispose", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a3a2957e3af5c7544c1ef0d8be8a733cd", null ],
     [ "EarnBreather", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#aab5794e259afe21ab74e6ef91a6eab8d", null ],
+    [ "FixedLineSeconds", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a2373bb72dfdd31f2d13facc272f6048f", null ],
     [ "Grant", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#adc15467afb7cbf588affc8d029442154", null ],
     [ "InDanger", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a35fd86ce2d366e05fe8909218dd76b6c", null ],
     [ "IsRunning", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a68cbf55f2f23499013f1cac36a90c0e7", null ],

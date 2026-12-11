@@ -1,5 +1,7 @@
 var NAVTREEINDEX148 =
 {
+"plan_level_up_timing.html#autotoc_md826":[3,18,0,8],
+"plan_level_up_timing.html#autotoc_md827":[3,18,0,9],
 "plan_level_up_timing.html#autotoc_md828":[3,18,0,10],
 "plan_level_up_timing.html#autotoc_md829":[3,18,0,11],
 "plan_localization.html":[3,28],
@@ -247,7 +249,5 @@ var NAVTREEINDEX148 =
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#a8adc8e3111f5c4b1d27fa0d9780e0109":[5,0,0,0,1,7,7],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#a8adc8e3111f5c4b1d27fa0d9780e0109":[6,0,0,0,1,7,7],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#aa39e68ffe029af7595fbaa61d4bb3294":[5,0,0,0,1,7,3],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#aa39e68ffe029af7595fbaa61d4bb3294":[6,0,0,0,1,7,3],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad13425be407a24b8e1b6a02fb2597a8c":[5,0,0,0,1,7,5],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#ad13425be407a24b8e1b6a02fb2597a8c":[6,0,0,0,1,7,5]
+"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#aa39e68ffe029af7595fbaa61d4bb3294":[6,0,0,0,1,7,3]
 };

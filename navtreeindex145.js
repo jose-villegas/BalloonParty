@@ -1,5 +1,7 @@
 var NAVTREEINDEX145 =
 {
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba177cc6188079c2e974bf43abfe6e9121":[5,0,0,6,11,28,17],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba18d738fcf9115cf964d662124b70e55e":[5,0,0,6,11,28,31],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba194da3d12f0bb49a0d58c0121d5330c5":[5,0,0,6,11,28,24],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba2ace9ff96187780aa8b3e2a850080088":[5,0,0,6,11,28,8],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7eba41c7a6874f5cc24e023529f222a47f2b":[5,0,0,6,11,28,16],
@@ -247,7 +249,5 @@ var NAVTREEINDEX145 =
 "namespaceBalloonParty_1_1Shared_1_1SceneLight.html#aba1f92fb89a50c3bfb7903105772e9b9a509820290d57f333403f490dde7316f4":[5,0,0,13,12,7,2],
 "namespaceBalloonParty_1_1Shared_1_1SceneLight.html#aba1f92fb89a50c3bfb7903105772e9b9abbd47109890259c0127154db1af26c75":[5,0,0,13,12,7,0],
 "namespaceBalloonParty_1_1Shared_1_1SceneLight.html#aba1f92fb89a50c3bfb7903105772e9b9aed8e37bad13d76c6dbeb58152440b41e":[5,0,0,13,12,7,1],
-"namespaceBalloonParty_1_1Shared_1_1Thermal.html":[5,0,0,13,13],
-"namespaceBalloonParty_1_1Slots.html":[5,0,0,14],
-"namespaceBalloonParty_1_1Slots_1_1Actor.html":[5,0,0,14,0]
+"namespaceBalloonParty_1_1Shared_1_1Thermal.html":[5,0,0,13,13]
 };
