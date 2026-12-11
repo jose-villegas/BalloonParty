@@ -274,6 +274,10 @@ namespace BalloonParty.Editor
         // What the clip being filmed has set off, named as the highlights name it.
         private static readonly HashSet<string> Seen = new();
 
+        // For a ring that no angle got ten ricochets out of: where its members stood after each turn tried, and the
+        // most ricochets any angle made there.
+        private static readonly StringBuilder TurnsTried = new();
+
         // The sound of the clip being filmed, a frame's worth each, kept only if its shot comes off.
         private static readonly List<byte[]> ClipSound = new();
 
@@ -947,7 +951,8 @@ namespace BalloonParty.Editor
                 var gathered = highlight.Formation == FormationShapes.Ring ? highlight.Members : 1;
                 if (!await WaitUntil(() => InFormation() >= gathered, FormationSeconds))
                 {
-                    _why = $"no formation of {gathered} formed";
+                    _why = $"no formation of {gathered} formed ({MembersStanding()} stood in one, of "
+                        + $"{Count(actor => actor is IBalloonModel { TypeName: BalloonType.Unbreakable })} unbreakables)";
                     return false;
                 }
 
@@ -1562,6 +1567,7 @@ namespace BalloonParty.Editor
         {
             var beat = Resolve<IBoardBeat>();
             var beatFrames = StepsIn(Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds);
+            TurnsTried.Clear();
             for (var turn = 0; turn < RingTurns; turn++)
             {
                 var landed = beat.OffBeats(TurnLandedShare);
@@ -1571,6 +1577,8 @@ namespace BalloonParty.Editor
                 {
                     return angle;
                 }
+
+                TurnsTried.Append($" [{MembersStanding()}: {SceneStage.MostRicochets()}]");
             }
 
             return float.NaN;
@@ -1632,7 +1640,9 @@ namespace BalloonParty.Editor
                 : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
-                _why = $"no angle sets off {highlight.Shot}";
+                _why = highlight.Formation == FormationShapes.Ring
+                    ? $"no angle sets off {highlight.Shot} (members and most ricochets after each turn:{TurnsTried})"
+                    : $"no angle sets off {highlight.Shot}";
                 return false;
             }
 
@@ -1981,6 +1991,25 @@ namespace BalloonParty.Editor
             }
 
             return null;
+        }
+
+        // The slots of the unbreakables standing in a formation.
+        private static string MembersStanding()
+        {
+            var slots = new List<string>();
+            var grid = Resolve<SlotGrid>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IFormationMember { InFormation: { Value: true } })
+                    {
+                        slots.Add($"{col},{row}");
+                    }
+                }
+            }
+
+            return string.Join(" ", slots);
         }
 
         private static int Count(Func<ISlotActor, bool> match)

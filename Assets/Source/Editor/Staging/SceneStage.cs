@@ -1078,6 +1078,32 @@ namespace BalloonParty.Editor.Staging
         }
 
         /// <summary>
+        ///     The longest run of ricochets off balloons, no wall between, that any aim angle's flight makes by the shot
+        ///     solver's reckoning; 0 with no thrower in the scene.
+        /// </summary>
+        internal static int MostRicochets()
+        {
+            var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
+            var thrower = Object.FindAnyObjectByType<ThrowerView>();
+            if (scope == null || thrower == null)
+            {
+                return 0;
+            }
+
+            var config = scope.Container.Resolve<IProjectileFlightConfig>();
+            var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
+            var workingSet = new ShotBalloonState[board.Count];
+            var most = 0;
+            for (var i = 0; i < SweepSamples(config); i++)
+            {
+                most = Math.Max(most,
+                    Fly(context, board, emptyBoard, workingSet, SweepAngle(config, i)).LongestRicochetRun);
+            }
+
+            return most;
+        }
+
+        /// <summary>
         ///     Where to aim for a combination: the angle whose flight sets off every one of <paramref name="kinds" />
         ///     (a comma list, named as <see cref="Foresee" /> names them: <c>snipe,golden</c>, <c>chain,nuke</c>,
         ///     <c>bomb,laser</c>) and scores the most, of those whose <paramref name="margin" /> neighbours on each
