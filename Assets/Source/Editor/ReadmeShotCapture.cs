@@ -15,6 +15,7 @@ using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Level;
 using BalloonParty.Editor.Staging;
 using BalloonParty.Game;
+using BalloonParty.Game.CardReveal;
 using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Item.Snipe;
@@ -165,6 +166,7 @@ namespace BalloonParty.Editor
         private const int PlayOutFrames = 60;
         private const int PlayOutLongestFrames = 75;
         private const int PlayOutLandedFrames = 10;
+        private const int RevealFrames = 400;
 
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
@@ -232,11 +234,12 @@ namespace BalloonParty.Editor
 
         // The film, in order, about 30 s: the frame page's shot, then combinations, each a shot that sets off
         // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
-        // them every item but the shield, a disco ball, a golden balloon and the free card it deals, the
-        // mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations that
-        // hold still, turn and cover, none on the bonus level, which has no threats. Two lances are the
-        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, and the closing
-        // one through a formation's cover into a bomb.
+        // them every item but the shield and the snipe, a disco ball, a golden balloon and the free card it deals,
+        // the mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations
+        // that hold still, turn and cover, none on the bonus level, which has no threats. The other lances are the
+        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, two on the bonus
+        // level, the first popping a disco ball and the next plowing through the balloons it painted rainbow, and
+        // the closing one through a formation's cover into a bomb.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -245,8 +248,8 @@ namespace BalloonParty.Editor
                 items: new[] { ItemType.Lightning, ItemType.Paint }),
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
-            new("snipe-disco", "paper", 7, NightAngle, "snipe", "disco", gifts: new[] { BalloonType.Disco },
-                items: new[] { ItemType.Snipe }, playOut: true),
+            new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
+                granted: true, playOut: true, rainbowRun: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
@@ -827,8 +830,11 @@ namespace BalloonParty.Editor
                     continue;
                 }
 
+                // Fired at once at the angle solved on the board as built, as frame_doc.py fires it: held for an
+                // aim line, the board floats on and the shot solved again parts from the page's.
+                Moments.AppendLine(FormattableString.Invariant($"{highlight.Name}, deal {attempt + 1}: {answer}"));
                 BeginClip();
-                await FilmShotAt(angle, () => Aim(board.Then, board.Lance, board.Spare), board.Then);
+                await FilmFiredAt(angle, board.Then);
                 EndClip();
                 if (Seen.IsSupersetOf(highlight.Shown))
                 {
@@ -1556,6 +1562,11 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
+            if (highlight.RainbowRun)
+            {
+                Resolve<ISnipeGuarantee>().GuaranteeNext();
+            }
+
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
@@ -1564,10 +1575,19 @@ namespace BalloonParty.Editor
                 await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
             }
 
+            if (highlight.RainbowRun && Seen.IsSupersetOf(highlight.Shown) && !await FilmRainbowRun(highlight.Name))
+            {
+                EndClip();
+                return false;
+            }
+
             if (highlight.PlayOut)
             {
                 var from = _filmFrame;
                 await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0, PlayOutLongestFrames);
+                // A card won on the way (the golden balloon's) is revealed over the board: its balloon pops and the
+                // card's ribbons fly off it, all of which plays.
+                await FilmUntil(() => Resolve<ICardReveals>().Current.Value == null, RevealFrames);
                 await FilmFrames(Math.Max(PlayOutLandedFrames, PlayOutFrames - (_filmFrame - from)));
             }
 
@@ -1590,11 +1610,50 @@ namespace BalloonParty.Editor
             Expect(SceneStage.Aim(angle));
             await FilmFrames(AimFrames);
             var again = aimAgain();
-            if (!float.IsNaN(again))
+            await FilmFiredAt(float.IsNaN(again) ? angle : again, kinds);
+        }
+
+        // The ball after a disco ball's pop, a lance as the Sharpshooter grants it, fired once the wave has painted
+        // the board rainbow at the angle that scores the most: each rainbow balloon it plows through climbs its
+        // streak, as the paint can't for the shot that popped the disco ball (ShotPaintLedger). Filmed until its
+        // pierce is spent and a moment more. False when it wasn't a lance or no angle scores; why is in _why.
+        private static async Awaitable<bool> FilmRainbowRun(string name)
+        {
+            // The disco ball popped a tail's frames ago.
+            var waveFrames = Mathf.CeilToInt(Resolve<IBalloonsConfiguration>().DiscoWave.Seconds / Time.fixedDeltaTime);
+            var painted = Time.frameCount + waveFrames - TailFrames;
+            await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
+            await FilmFrames(Math.Max(0, painted - Time.frameCount));
+            var registry = Resolve<IProjectileRegistry>();
+            var lance = registry.Loaded;
+            if (lance?.IsPiercing.Value != true)
             {
-                angle = again;
+                _why = "the ball loaded after the disco ball's pop wasn't granted a lance";
+                return false;
             }
 
+            var answer = SceneStage.BestCombo("");
+            var angle = AngleOf(answer);
+            Moments.AppendLine($"{name}, the lance through the rainbow balloons: {answer}");
+            if (float.IsNaN(angle))
+            {
+                _why = $"no angle for the lance through the rainbow balloons: {answer}";
+                return false;
+            }
+
+            Expect(SceneStage.Aim(angle));
+            await FilmFrames(AimFrames);
+            var again = Aim("");
+            Expect(SceneStage.Fire(float.IsNaN(again) ? angle : again));
+            await FilmUntil(() => registry.IsInFlight(lance), AimFrames);
+            await FilmUntil(() => !registry.IsInFlight(lance) || !lance.IsPiercing.Value, FlightFrames);
+            await FilmFrames(TailFrames);
+            return true;
+        }
+
+        // The ball fired at once and its flight filmed, as FilmShotAt films it after the aim line.
+        private static async Awaitable FilmFiredAt(float angle, string kinds)
+        {
             _fuseLeft = 0;
             Expect(SceneStage.Fire(angle));
             var wanted = new HashSet<string>(kinds.Split(','));
@@ -2193,6 +2252,9 @@ namespace BalloonParty.Editor
             // spinner turns back onto it.
             internal readonly bool Aligned;
 
+            // After its shot pops a disco ball, the next ball, granted a lance, through the balloons it painted.
+            internal readonly bool RainbowRun;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2245,7 +2307,7 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
-                bool seek = false, string setup = "")
+                bool seek = false, string setup = "", bool rainbowRun = false)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2257,6 +2319,7 @@ namespace BalloonParty.Editor
                 Granted = granted;
                 PlayOut = playOut;
                 Aligned = aligned;
+                RainbowRun = rainbowRun;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

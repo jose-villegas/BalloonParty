@@ -61,7 +61,9 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 page's shot (`Tools/frame/glory.json`, see `Tools/frame/README.md`): the meadow at dusk on level 4, its board as
 the setup writes it, built as `frame_doc.py` builds it, and the lance it fires through the silver greens into the
 nuke. As on the frame page, no balloons come on their own (`CheatState.EmptyBoard`), so the board is the
-setup's. Its clip has no lead-in shot: it starts on the board standing, the aim line drawn. Then come
+setup's. Its clip has no lead-in shot and no aim line: it starts as the ball leaves, fired at once at the angle
+solved on the board as built, as `frame_doc.py` fires it (held for an aim line, the board would float on and the
+shot solved again would part from the page's). Then come
 combinations: shots that set off several things at once, or arm the ball for the next shot, aimed for the most
 they can score.
 
@@ -71,7 +73,7 @@ they can score.
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | |
 | The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
-| A snipe, then its lance through a disco ball, on through the board it turns rainbow | Bonus level | Night | |
+| The Sharpshooter's lance through a disco ball, then the next ball's lance through the board it turned rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
@@ -90,10 +92,13 @@ A combination's clip cuts in half a second into the flight of a lead-in shot, th
 combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
 again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
 was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast, cut from there to the last second
-of its count, a few frames before that second's beep. A snipe's goes on to the armed ball's shot,
-the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The spinner's
-and the closing clip's lances are the Sharpshooter card's, granted to the ball loaded after the lead-in shot
-(`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
+of its count, a few frames before that second's beep. The spinner's, the disco's and the closing clip's lances
+are the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as the card's
+own gifts give it), so that whole reload is shown, the lance's whirlwind with it. The disco's clip has a second
+lance, granted to the ball after the one that pops the disco ball: the wave's paint is booked to the shot that
+popped it (`ShotPaintLedger`), so only the next one can climb its streak on the rainbow balloons. It waits for
+the wave to paint the whole board, then fires at the angle that scores the most and stays on until its pierce
+is spent.
 The unbreakables already on the board go off it first (a new deal leaves the last one's line standing), then the
 spinner's five unbreakables are put down (in place of any balloon that carries no item, is no reward and a pop takes away)
 on a diagonal through a slot a spinner can turn round, the one
@@ -109,8 +114,9 @@ when all five shatter (`unbreakables5`, named as the solver names how many unbre
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). The disco's, the golden's and the closing clip play out:
-they stay on until the ball has landed (at most 1.5 s) and at least 1.2 s, so the disco's rainbow board, the free
-card and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.HoldLevelUp`; the
+they stay on until the ball has landed (at most 1.5 s), then until a card won on the way has been revealed over
+the board (`ICardReveals`: its balloon pops and the card's ribbons fly off it), and at least 1.2 s, so the
+rainbow lance's run, the free card's reveal and the bomb's blast are seen through, with level-ups held from the shot on (`CheatState.HoldLevelUp`; the
 score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on
 lasts a physics step (50 a second), so
