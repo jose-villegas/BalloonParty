@@ -97,7 +97,7 @@ namespace BalloonParty.Configuration.Balloons
         [Tooltip("Cycles between the beats on which every ring and every spinner turns the other way. It is one " +
                  "beat for the whole board, so they all turn back together. 0 = they never turn back by " +
                  "themselves.")]
-        [SerializeField] [Min(0)] private int _turnReverseEveryCycles = 4;
+        [SerializeField] [Min(0)] private int _turnReverseEveryCycles = 0;
 
         [Header("Spinner")]
         [Tooltip("Most unbreakables in a spinner, a straight line that turns 60 degrees about the member in its " +

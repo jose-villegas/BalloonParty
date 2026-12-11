@@ -49,9 +49,10 @@ and not on a snake's off-beat step; one formed or re-planned in the balance that
 next beat. The service counts the cycles it arranges in the run (a run reset starts the count over). The run's first
 cycle and every `ReshapeEveryCycles` (6) after it is a **reshape**, one for the whole board: only then does a
 formation change shape or the free unbreakables form up, so one that arrives or is set free between
-reshapes stays red until the next. Turning back is one beat for the whole board too: every
-`TurnReverseEveryCycles` (4) cycles every ring and every spinner standing turns the other way, together. A
-formation formed on that very cycle keeps the way it started. An unbreakable snake steps `SnakeStepsPerBeat`
+reshapes stays red until the next. Turning back can be one beat for the whole board too: every
+`TurnReverseEveryCycles` cycles every ring and every spinner standing turns the other way, together, and a
+formation formed on that very cycle keeps the way it started. It is 0, off: a ring or a spinner turns one way for
+as long as it stands, and the next one formed on the reshape starts its own way. An unbreakable snake steps `SnakeStepsPerBeat`
 times a beat, evenly spaced. On every cycle the balancer asks the service to `ArrangeOnCycle`, then moves one
 lone unbreakable (`RelocateOneRoamer`): the one that has rested longest of those that have stood
 `LoneHoldCycles`, and none while the last one to move is still on its way (`RoamRests` keeps the count).
@@ -89,8 +90,8 @@ bubbles' merging as well as the unbreakables.
    same routine roam jumps use, so the members glide in at their normal speed. Each member is marked
    in formation (`IWriteableFormationMember.SetInFormation`).
 4. **Holding.** Every shape holds until the board's next reshape, `ReshapeEveryCycles` (6) cycles on. In
-   between, nothing moves but a snake's steps and the rings' and spinners' turns. They turn the other way on the
-   board-wide beat (see "The clock").
+   between, nothing moves but a snake's steps and the rings' and spinners' turns, each the one way it started
+   unless boxed in (see "The clock" for the board-wide turn back, which is off).
 5. **Changing.** On the next reshape every formation changes, all of them together. Each member first rolls `JoinSnakeChance` (0.35) to
    leave for the tail of the unbreakable snake with the most room, while it has room (`MaxMembers`), among the
    snakes that have already taken their shape on this reshape (one still to change may turn into something
@@ -184,8 +185,7 @@ direction (`HexCoordinates.Step` numbers the six from east, clockwise) and the r
   centre, clockwise or the other way: each member takes the next neighbour in that direction, and the
   members' heading runs along the ring. A balloon in the slot the arc turns into trades places to the slot the
   arc leaves, as one batch (`SlotMove`), as the snake's walk does through the board. The ring starts the way
-  at random, and it turns the other way on the board-wide beat (see "The clock"), together with every other ring and
-  spinner standing.
+  at random and keeps that way unless boxed in (the board-wide turn back, see "The clock", is off).
 - **Boxed in.** If the next turn meets something the ring cannot pass (a tough, an unbreakable outside the
   ring, an anchored or static actor, anything `SnakeWalk.CanPassThrough` refuses), it turns back at once and
   tries the other way in the same tick, as a boxed-in snake does. Blocked both ways, it misses the beat. A
@@ -216,8 +216,7 @@ the way a clock hand turns about its pin.
   slot two out (`FormationSpinner.TryTurn`). A balloon a member lands on trades places to the slot that member
   left, as one batch (`SlotMove`). Each member glides along its arc round the centre (`TurnArc`), all of them in
   the time the longest arc takes, so the line turns about its middle as one; the balloons traded out go
-  straight. The spinner starts the way at random, and turns the other way on the same
-  board-wide beat as the rings (see "The clock").
+  straight. The spinner starts the way at random and keeps that way unless boxed in, as a ring does.
 - **Boxed in.** As for a ring: blocked one way, it turns back at once and tries the other way in the same tick;
   blocked both ways, it misses the beat. A member a lance plowed stops the whole spinner until the discharge. The
   no-wall rule (see "Rules a formation keeps") applies to each turn.
@@ -231,7 +230,7 @@ the way a clock hand turns about its pin.
 - **Heading.** Each member except the middle one heads along its own arc round the centre, the way it is turning,
   and is marked walking. The middle member keeps the heading it has and is not marked walking.
 - **Holding and changing.** A spinner holds until the board's next reshape (6 cycles are 12 beats, two whole
-  turns, so it stands as it formed unless a turn back fell in between), weighs `SpinnerWeight` (1) in the pick,
+  turns, so it stands as it formed unless it was boxed in on the way), weighs `SpinnerWeight` (1) in the pick,
   then changes shape like any other formation, and drops out of its formation below `MinMembers` like any other.
 
 The shot solver does not predict a spinner's turn either.
@@ -552,8 +551,8 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
 - the ring: `RingMinMembers` (4), `RingMaxMembers` (5; of the six slots round a centre one always stays
   open), and the weights below
 - the spinner: `SpinnerMaxMembers` (5; 3 or 5, a line with as many on each side of its middle member)
-- `TurnReverseEveryCycles` (4: cycles between the beats on which every ring and every spinner turns the other way,
-  all together; 0 never turns back by itself)
+- `TurnReverseEveryCycles` (0: cycles between the beats on which every ring and every spinner turns the other way,
+  all together; 0 never turns back by itself, so each turns one way until the board's reshape)
 - the shape weights: horizontal 1, each diagonal 1, item cover 2 (round an item carrier or a gift), snake 0.25
   (so a snake is the rarest pick), ring `RingWeight` 1, spinner `SpinnerWeight` 1, and `RingWeightAfterSnake` (4: the ring's weight
   multiplier when the formation changing is a snake done walking)
