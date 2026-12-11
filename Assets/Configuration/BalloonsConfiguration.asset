@@ -366,6 +366,7 @@ MonoBehaviour:
     _snakeWeightPerExtraUnbreakable: 0.25
     _maxUnbreakableSnakes: 2
     _joinSnakeChance: 0.35
+    _turnReverseEveryCycles: 0
   _formationGlow:
     _enabled: 1
     _ringRadius: 0.4
