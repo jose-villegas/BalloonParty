@@ -243,7 +243,7 @@ namespace BalloonParty.Editor
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }),
-            new("spinner-lance", "sky", 9, DuskAngle, "unbreakables5", lance: true,
+            new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("snipe-disco", "paper", 7, NightAngle, "snipe", "disco", gifts: new[] { BalloonType.Disco },
                 items: new[] { ItemType.Snipe }, playOut: true),
