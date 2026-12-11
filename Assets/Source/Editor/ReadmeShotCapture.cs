@@ -343,6 +343,7 @@ namespace BalloonParty.Editor
         // and the box round where it hit.
         private static float _ringSeconds;
         private static float _ringReach = float.PositiveInfinity;
+        private static string _ringAnswer = "";
         private static int _ricochetsBefore;
         private static Vector2 _ricochetsMin;
         private static Vector2 _ricochetsMax;
@@ -797,6 +798,11 @@ namespace BalloonParty.Editor
                 SetAngle(highlight.Angle);
                 await Seconds(BoardSettleSeconds);
                 await WarmUp();
+
+                // Dressing pops the balloons the combination takes the place of, which may finish a colour set, and
+                // a level-up would take the loaded ball off the thrower; the shot holds level-ups too.
+                CheatState.HoldLevelUp = true;
+
                 // A full board is dressed after its lead-in shot, which would clear much of it.
                 if (!highlight.Full && !await Dress(highlight))
                 {
@@ -1691,7 +1697,8 @@ namespace BalloonParty.Editor
         // angle makes that many.
         private static float AimForRicochets()
         {
-            return AngleOf(SceneStage.BestRicochets(RingRicochets, _ringSeconds, _ringReach));
+            _ringAnswer = SceneStage.BestRicochets(RingRicochets, _ringSeconds, _ringReach);
+            return AngleOf(_ringAnswer);
         }
 
         // A ring turns on every beat, and only an opening that faces the cannon lets a ball in to ricochet round it:
@@ -1824,7 +1831,8 @@ namespace BalloonParty.Editor
             }
 
             EndClip();
-            _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
+            _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}"
+                + (rings ? $" (the solver's {_ringAnswer})" : "");
             return Seen.IsSupersetOf(highlight.Shown);
         }
 
