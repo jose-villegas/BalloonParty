@@ -9,6 +9,7 @@ var classBalloonParty_1_1Game_1_1Level_1_1LevelController =
     [ "ExcessPoints", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a9f41cca7a9620cf22e0a9d34f07d99c4", null ],
     [ "GetProgress", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a63b39d84f4b051b06e0dfd4650dd537f", null ],
     [ "GetRequiredPoints", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a5fff2c5d206002d75b1672fd1f5ca881", null ],
+    [ "HoldsLevelUp", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a397bc83c7d4efdefa34ffbb7f351f054", null ],
     [ "OnBoardDepleted", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#ab2031bfba5c993b6b8f48035f23326bd", null ],
     [ "OnFlightEnded", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a4638af687e20a8e0725461b360d4fe42", null ],
     [ "OnLevelUpAborted", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a2fa9d0edcb1cbd40650309539930515d", null ],

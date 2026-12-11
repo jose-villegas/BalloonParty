@@ -88,10 +88,11 @@ var searchData=
   ['holdoutgoingcontent_85',['HoldOutgoingContent',['../classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5b41f025adfe44a475567914e81fdcdc',1,'BalloonParty.Game.Cinematics.GameOverLossCinematic.HoldOutgoingContent()'],['../classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a4a2186f8bf9350eaabf1574c8892c686',1,'BalloonParty.Game.Level.LevelTransitionController.HoldOutgoingContent()']]],
   ['holds_86',['Holds',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#ae1d78285e6c51ede05df6322ace948be',1,'BalloonParty::Balloon::Formation::FormationPlanner']]],
   ['holdsheets_87',['HoldSheets',['../classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#aee535847d81c69cede87a4099e59a32a',1,'BalloonParty::UI::CardReveal::CardRevealView']]],
-  ['holdsstrokes_88',['HoldsStrokes',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html#af7d2ccfa09af417fe581f9c45c9682a0',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
-  ['holdtaker_89',['HoldTaker',['../classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#a43a1a7921b2b5574def668c45ec86175',1,'BalloonParty::Balloon::View::RipeBubbleBurstView']]],
-  ['holdupright_90',['HoldUpright',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html#a0b34fa899737852e32e79505a40a0830',1,'BalloonParty::UI::ClothRibbon::RibbonCloth']]],
-  ['holdwithinreach_91',['HoldWithinReach',['../structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCapSpring.html#a7e656b8b7d3588a993432fa54874f97f',1,'BalloonParty::Slots::Actor::Archetype::MushroomCapSpring']]],
-  ['hop_92',['Hop',['../structBalloonParty_1_1Balloon_1_1View_1_1BubbleMergeView_1_1Hop.html#a60864136322cc1566893a24480de2357',1,'BalloonParty::Balloon::View::BubbleMergeView::Hop']]],
-  ['humanize_93',['Humanize',['../classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#afe79c53a22211cd3556701e8ffdc5090',1,'BalloonParty::Editor::MetricBindingDrawer']]]
+  ['holdslevelup_88',['HoldsLevelUp',['../classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a397bc83c7d4efdefa34ffbb7f351f054',1,'BalloonParty::Game::Level::LevelController']]],
+  ['holdsstrokes_89',['HoldsStrokes',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html#af7d2ccfa09af417fe581f9c45c9682a0',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
+  ['holdtaker_90',['HoldTaker',['../classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#a43a1a7921b2b5574def668c45ec86175',1,'BalloonParty::Balloon::View::RipeBubbleBurstView']]],
+  ['holdupright_91',['HoldUpright',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html#a0b34fa899737852e32e79505a40a0830',1,'BalloonParty::UI::ClothRibbon::RibbonCloth']]],
+  ['holdwithinreach_92',['HoldWithinReach',['../structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCapSpring.html#a7e656b8b7d3588a993432fa54874f97f',1,'BalloonParty::Slots::Actor::Archetype::MushroomCapSpring']]],
+  ['hop_93',['Hop',['../structBalloonParty_1_1Balloon_1_1View_1_1BubbleMergeView_1_1Hop.html#a60864136322cc1566893a24480de2357',1,'BalloonParty::Balloon::View::BubbleMergeView::Hop']]],
+  ['humanize_94',['Humanize',['../classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#afe79c53a22211cd3556701e8ffdc5090',1,'BalloonParty::Editor::MetricBindingDrawer']]]
 ];
