@@ -84,7 +84,9 @@ take two of its own best shots on it, so the board is one in play (some of it cl
 then dresses it: the item a cover formation is to gather round first, on the plain balloon nearest the middle,
 then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`; a deal whose cover
 goes round something else is dealt again), then the gifts, the items and the ripe cluster on the plain balloons
-round the one nearest the middle. It asks
+round the one nearest the middle. The laser and the ripe cluster go side by side in the lowest row, nearest the
+middle, and that shot is fired straight at the cluster, so the ball is seen to burst it and the burst to set off
+the laser beside it. For the rest it asks
 the solver for the angle whose flight sets off the whole combination and scores the most
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
@@ -114,10 +116,11 @@ whose line, carried on, passes nearest the cannon, straight or off the side wall
 taken as a mirror), so a lance fired along it takes the whole line in one pass;
 the spinner forms where they stand (on the cheapest of its spots, `CheatState.CheapestFormationSpot`, not one of
 the few cheapest at random), and in the round it turns through the toughs give way to plain balloons and
-the clouds are taken away (a spinner can't turn into either). The clip shows the spinner turning for a beat
-and a half second before the beat whose turn brings it back onto that line (on the board's own beat, each turn planned as the game plans it, a barred turn going back the other
-way; when the plan misses, as it lands there), the aim line already along the line as the spinner swings onto
-it, and fires 0.4 s later. It is kept
+the clouds are taken away (a spinner can't turn into either). The clip starts a fifth of a second before the
+beat whose turn brings it onto that line (on the board's own beat, each turn planned as the game plans it, a barred
+turn going back the other way; when the plan misses, as it lands there), the aim line already along the line, and
+the lance is fired as the turning members come within 0.3 of a slot of their slots, so it reaches them as they
+land. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
 rings are put down whole, as the spinner is, and form where they stand and stay there, still turning
 (`CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on every cycle rather than
@@ -138,16 +141,17 @@ BestRicochets`), and a shot that still falls short is dropped and fired again af
 The rings turn on every beat and only an opening that faces the cannon lets the ball in, while the solver's picture
 of them holds still, so each shot is solved a fifth of a beat after a turn, once the turn has landed (a run may go
 on past the next turn: the solver's has parted from the game's by then anyway); while no angle makes ten, the next
-turn is tried, for up to six. Every other shot's angle
+turn is tried, for up to six. The ring's clip is cut two and a half seconds from its aim line, once the ball has
+ricocheted round the ring, whatever still flies. Every other shot's angle
 must have its neighbours set off the same too. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). Only that clip pops a golden balloon: every other shot is aimed to spare one, so no
-other clip shows a free card's reveal. The golden's, the disco's, the ring's and the closing clip play out:
+other clip shows a free card's reveal. The golden's and the closing clip play out:
 they stay on until the ball has landed (at most 1.5 s). A card won on the way is revealed over the board
 (`ICardReveals`, on `UnscaledClock`, so at its pace though the film is made slower than real time): its balloon
 pops and the clip ends once the card's ribbons have burst out into place. Without one a clip stays on at least
-1.2 s, so the bomb's blast is seen through; the disco's and the ring's are on until the ball has landed, however long it flies.
+1.2 s, so the bomb's blast is seen through.
 Level-ups are held from the board's dressing on (`CheatState.HoldLevelUp`; the score and bars still count, every
 point past a full bar too, so a shot that fills the bars shows all it scores) so a shot that wins the level doesn't
 hand the screen to the level-up. Every frame from the board's deal on

@@ -179,17 +179,20 @@ namespace BalloonParty.Editor
         // The disco clip's length: the lance breaking the ball and bouncing off it, the wave on its way.
         private const float DiscoSeconds = 3f;
 
+        // The ring clip's length: the ball's run of ricochets inside a ring, and a moment after.
+        private const float RingSeconds = 2.5f;
+
         // How often a line comes in during a full board's shot.
         private const float FullBoardLineSeconds = 0.5f;
 
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
-        // longest the clip waits for the spinner to come round to it (six beats), how many beats of its turning
-        // the clip shows before it lines up, and how long the aim line is held along it before the turn back onto
-        // it.
+        // longest the clip waits for the spinner to come round to it (six beats), how long the clip shows the aim
+        // line along it before the turn onto it, and how near their slots (in slot widths) the turning members are
+        // when the lance is fired, to reach them as they land.
         private const float LineTolerance = 0.35f;
         private const int AlignFrames = 900;
-        private const int SpinShownBeats = 1;
-        private const int LineLeadFrames = 25;
+        private const int LineLeadFrames = 10;
+        private const float LandingReach = 0.3f;
 
         // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
         private const int GoldenPlaces = 16;
@@ -292,9 +295,10 @@ namespace BalloonParty.Editor
                 granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true,
                 straight: true, seconds: DiscoSeconds),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
-                formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
+                formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight, low: true,
+                straight: true),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
-                playOut: true, landed: true),
+                playOut: true, landed: true, seconds: RingSeconds),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
@@ -380,6 +384,9 @@ namespace BalloonParty.Editor
         // The angle that fires along the spinner's line.
         private static float _lineAngle;
         private static Vector2Int _lineCentre;
+
+        // The balloon a straight shot is fired at: the first gift, or the ripe cluster when there is none.
+        private static IBalloonModel _straightAt;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -1058,6 +1065,7 @@ namespace BalloonParty.Editor
             }
 
             var next = 0;
+            _straightAt = null;
             foreach (var gift in highlight.Gifts)
             {
                 if (highlight.Seek && gift == BalloonType.Golden)
@@ -1067,6 +1075,7 @@ namespace BalloonParty.Editor
 
                 var slot = places[next++].Slot;
                 Expect(SceneStage.Place(gift.ToString(), slot.x, slot.y, nameof(ItemType.None), true));
+                _straightAt ??= Resolve<SlotGrid>().At(slot) as IBalloonModel;
             }
 
             foreach (var item in highlight.Items)
@@ -1082,6 +1091,7 @@ namespace BalloonParty.Editor
                 if (Resolve<SlotGrid>().At(slot) is BubbleClusterModel cluster)
                 {
                     cluster.SetBubbles(Resolve<IBalloonsConfiguration>().BubbleMergeMax);
+                    _straightAt ??= cluster;
                 }
             }
 
@@ -1648,13 +1658,13 @@ namespace BalloonParty.Editor
             return Line.SetEquals(LineSlots());
         }
 
-        // Films the spinner turning until it is LineLeadFrames from the beat whose turn takes it onto its line,
-        // keeping the last SpinShownBeats of it. On each off-beat that long before a beat (the board's own clock,
+        // Lets the spinner turn, unfilmed, until it is LineLeadFrames from the beat whose turn takes it onto its
+        // line. On each off-beat that long before a beat (the board's own clock,
         // IBoardBeat), the turn about to come is planned as the game plans it (FormationSpinner.TryTurn), the way the
         // last turn went or back the other way when that way is barred; or, when a turn the plan missed takes it
         // there, as it lands, its members only setting off along their arcs. False when none comes within
         // AlignFrames.
-        private static async Awaitable<bool> FilmToTheLine()
+        private static async Awaitable<bool> PassToTheLine()
         {
             var beat = Resolve<IBoardBeat>();
             var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
@@ -1664,8 +1674,7 @@ namespace BalloonParty.Editor
             bool? clockwise = null;
             var due = false;
             Turns.Clear();
-            var shown = LineLeadFrames + StepsIn(SpinShownBeats * beatSeconds);
-            await FilmLastOf(() =>
+            await PassUntil(() =>
             {
                 var now = LineSlots();
                 if (!now.SetEquals(before))
@@ -1714,7 +1723,7 @@ namespace BalloonParty.Editor
                 due = clockwise != null && !now.SetEquals(Line) && Turned(now, TurnsClockwise(clockwise.Value))
                     .SetEquals(Line);
                 return due;
-            }, AlignFrames, shown);
+            }, AlignFrames);
             return due;
         }
 
@@ -1768,12 +1777,13 @@ namespace BalloonParty.Editor
             return turned;
         }
 
-        // The lance along the spinner's line: the aim line held along it as the spinner turns back onto it, then
-        // fired a moment after. True when the whole line went; else why not is in _why.
+        // The lance along the spinner's line: the clip starts with the aim line along it just before the spinner
+        // turns onto it, and the lance is fired as the turning members near their slots, to reach them as they land.
+        // True when the whole line went; else why not is in _why.
         private static async Awaitable<bool> FilmAlongTheLine(Highlight highlight)
         {
             BeginClip();
-            if (!await FilmToTheLine())
+            if (!await PassToTheLine())
             {
                 _why = $"the spinner didn't come round to its line (beats and turns: {Turns})";
                 return false;
@@ -1787,14 +1797,37 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            Seen.Clear();
-            if (!await FilmShotAt(_lineAngle, () => _lineAngle, highlight.Shot))
+            var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
+            await FilmUntil(LineLanding, StepsIn(beatSeconds));
+            if (Thrower()?.IsReadyToFire() != true)
             {
+                _why = "the loaded ball was taken off while it was aimed";
                 return false;
             }
 
+            Seen.Clear();
+            await FilmFiredAt(_lineAngle, highlight.Shot);
             _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
             return Seen.IsSupersetOf(highlight.Shown);
+        }
+
+        // Whether every member of the spinner's line is within LandingReach of its slot.
+        private static bool LineLanding()
+        {
+            var grid = Resolve<SlotGrid>();
+            var reach = LandingReach * Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
+                grid.IndexToWorldPosition(Vector2Int.right));
+            foreach (var member in LineMembers)
+            {
+                var slot = ((IDynamicSlotActor)member).SlotIndex.Value;
+                var view = grid.ViewAt(slot);
+                if (view == null || Vector2.Distance(view.transform.position, grid.IndexToWorldPosition(slot)) > reach)
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
@@ -1804,32 +1837,27 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
-        // The combination's own shot: straight at its gift when it is to be, else the solver's best.
+        // The combination's own shot: straight at the balloon it is for when it is to be, else the solver's best.
         private static float AimFor(Highlight highlight)
         {
             return highlight.Straight
-                ? AngleToward(highlight.Gifts[0])
+                ? AngleTowardStraightAt()
                 : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
         }
 
-        // The aim angle from the cannon straight at the first balloon of a type on the board; NaN when none stands.
-        private static float AngleToward(BalloonType type)
+        // The aim angle from the cannon straight at the balloon a straight shot is for, wherever the board has moved
+        // it; NaN when it has left the board.
+        private static float AngleTowardStraightAt()
         {
             var grid = Resolve<SlotGrid>();
-            Vector2 pivot = Object.FindAnyObjectByType<ThrowerView>().transform.position;
-            for (var col = 0; col < grid.Columns; col++)
+            if (_straightAt == null || grid.At(_straightAt.SlotIndex.Value) != _straightAt)
             {
-                for (var row = 0; row < grid.Rows; row++)
-                {
-                    if (grid.At(new Vector2Int(col, row)) is IBalloonModel balloon && balloon.TypeName == type)
-                    {
-                        var toward = (Vector2)grid.IndexToWorldPosition(new Vector2Int(col, row)) - pivot;
-                        return Mathf.Atan2(toward.y, toward.x) * Mathf.Rad2Deg;
-                    }
-                }
+                return float.NaN;
             }
 
-            return float.NaN;
+            Vector2 pivot = Object.FindAnyObjectByType<ThrowerView>().transform.position;
+            var toward = (Vector2)grid.IndexToWorldPosition(_straightAt.SlotIndex.Value) - pivot;
+            return Mathf.Atan2(toward.y, toward.x) * Mathf.Rad2Deg;
         }
 
         // The rings' shot: the angle that traps the ball best inside one ring, RingRicochets ricochets at least; NaN
@@ -2174,43 +2202,6 @@ namespace BalloonParty.Editor
                 FilmFrame();
                 await Awaitable.NextFrameAsync();
             }
-        }
-
-        // Films until done, at most frames, and keeps only the last shown of them: the clip starts that long before
-        // it was done. Each frame is written at the end of the frame it was taken in, so the ones a frame earlier
-        // are on disk to drop as the wait goes on, and all of them once it is over.
-        private static async Awaitable FilmLastOf(Func<bool> done, int frames, int shown)
-        {
-            for (var frame = 0; frame < frames && !done(); frame++)
-            {
-                FilmFrame();
-                var old = _filmFrame - shown - 2;
-                if (old >= _clipFrom)
-                {
-                    File.Delete(FramePath(old));
-                }
-
-                await Awaitable.NextFrameAsync();
-            }
-
-            var drop = _filmFrame - _clipFrom - shown;
-            if (drop <= 0)
-            {
-                return;
-            }
-
-            for (var frame = _clipFrom; frame < _clipFrom + drop; frame++)
-            {
-                File.Delete(FramePath(frame));
-            }
-
-            for (var frame = _clipFrom + drop; frame < _filmFrame; frame++)
-            {
-                File.Move(FramePath(frame), FramePath(frame - drop));
-            }
-
-            ClipSound.RemoveRange(0, drop);
-            _filmFrame -= drop;
         }
 
         private static string FramePath(int frame)
@@ -2749,14 +2740,14 @@ namespace BalloonParty.Editor
             internal readonly bool Full;
             internal readonly int Shields;
 
-            // Its gifts in the board's lowest row rather than round the middle: a lance pierces them first and flies
-            // on up through the rest.
+            // Its gifts, items and ripe cluster in the board's lowest row rather than round the middle: the shot
+            // reaches them first.
             internal readonly bool Low;
 
             // It stays on until its ball has landed however long it flies, its flight being the clip.
             internal readonly bool Landed;
 
-            // Its shot fired from the cannon straight at its first gift.
+            // Its shot fired from the cannon straight at its first gift, or at its ripe cluster when it has none.
             internal readonly bool Straight;
 
             // Above 0, the clip's whole length in seconds from its aim line, cut there whatever still flies.
