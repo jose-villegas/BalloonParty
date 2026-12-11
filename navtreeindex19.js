@@ -1,5 +1,7 @@
 var NAVTREEINDEX19 =
 {
+"classBalloonParty_1_1Balloon_1_1Reward_1_1BoardDisc.html#a773513de71910de784d4b4e59468459a":[6,0,0,1,3,0,2],
+"classBalloonParty_1_1Balloon_1_1Reward_1_1BoardDisc.html#a84b77fb61a4586332e028645c438a1ed":[5,0,0,1,3,0,0],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1BoardDisc.html#a84b77fb61a4586332e028645c438a1ed":[6,0,0,1,3,0,0],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html":[5,0,0,1,3,1],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html":[6,0,0,1,3,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX19 =
 "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#abb9df1f06fb4afb050f7baf34b57a131":[6,0,0,1,3,9,4],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#ac3ca79b847ae224bccacc90eeb2c33bf":[5,0,0,1,3,9,8],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#ac3ca79b847ae224bccacc90eeb2c33bf":[6,0,0,1,3,9,8],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#accd6b16c3054a22b31b6681306fd2f01":[5,0,0,1,3,9,14],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#accd6b16c3054a22b31b6681306fd2f01":[6,0,0,1,3,9,14],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#acf1a5c59f6329df5e7d6c8de72c62072":[5,0,0,1,3,9,1]
+"classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#accd6b16c3054a22b31b6681306fd2f01":[5,0,0,1,3,9,14]
 };

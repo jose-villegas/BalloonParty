@@ -1,5 +1,7 @@
 var NAVTREEINDEX61 =
 {
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a0f91d3519ddff7fa9fb5812e8a1106a6":[6,0,0,5,7,0,66],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a113e8245dfc07ad635526c60f7f947c6":[5,0,0,5,7,0,31],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a113e8245dfc07ad635526c60f7f947c6":[6,0,0,5,7,0,31],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a136cf1e2edd31935f7fcc6e5b5430852":[5,0,0,5,7,0,29],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a136cf1e2edd31935f7fcc6e5b5430852":[6,0,0,5,7,0,29],
@@ -247,7 +249,5 @@ var NAVTREEINDEX61 =
 "classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a89360faac7e06e8f562327f0fbff4378":[6,0,0,5,59,19],
 "classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a8c4b4468fe029ec826ff05c5ef30d5bd":[5,0,0,5,59,12],
 "classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a8c4b4468fe029ec826ff05c5ef30d5bd":[6,0,0,5,59,12],
-"classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a9c9614ad44c33fdc7e4bf0b7a9c36534":[5,0,0,5,59,24],
-"classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a9c9614ad44c33fdc7e4bf0b7a9c36534":[6,0,0,5,59,24],
-"classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#aa574ea5818386dc970f17d444740b47b":[5,0,0,5,59,17]
+"classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#a9c9614ad44c33fdc7e4bf0b7a9c36534":[5,0,0,5,59,24]
 };
