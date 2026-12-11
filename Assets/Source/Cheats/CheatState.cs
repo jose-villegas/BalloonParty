@@ -105,8 +105,8 @@ namespace BalloonParty.Cheats
 
         /// <summary>While true, a standing formation keeps its shape and its place on a reshape (a ring or a spinner
         /// still turns on the beat), free unbreakables form on every cycle rather than only on a reshape, and no
-        /// reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the rings it puts down
-        /// stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
+        /// reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the formations it puts down
+        /// form at once and stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 
         /// <summary>When above 0, a balloon line comes in every this many seconds of play, whatever the board and

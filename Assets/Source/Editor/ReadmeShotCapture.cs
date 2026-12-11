@@ -824,7 +824,8 @@ namespace BalloonParty.Editor
             {
                 CheatState.FormationShapes = highlight.Formation;
                 CheatState.CheapestFormationSpot = highlight.Aligned || highlight.Formation == FormationShapes.Ring;
-                CheatState.KeepFormations = highlight.Formation == FormationShapes.Ring;
+                // A board reshapes seldom: the unbreakables put down form on the next cycle instead, and stay.
+                CheatState.KeepFormations = highlight.Formation != FormationShapes.None;
                 CheatState.SpawnLineSeconds = 0f;
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
@@ -1026,9 +1027,10 @@ namespace BalloonParty.Editor
 
                 // Unbreakables that come in with new lines while the rings form go: one standing where it would close
                 // a wall with a ring keeps the ring from forming where it was put (CheatState.KeepFormations).
-                var gathered = rings ? Rings * FormationRing.MostMembers : 1;
-                if (!await WaitUntil(() => (!rings || ClearStrayUnbreakables()) && InFormation() >= gathered,
-                        FormationSeconds))
+                // The spinner's line must be the formation, not just any one standing.
+                var gathered = rings ? Rings * FormationRing.MostMembers : highlight.Aligned ? Line.Count : 1;
+                if (!await WaitUntil(() => (!rings || ClearStrayUnbreakables())
+                        && (highlight.Aligned ? LineInFormation() : InFormation() >= gathered), FormationSeconds))
                 {
                     _why = $"no formation of {gathered} formed ({MembersStanding()} stood in one, of "
                         + $"{Count(actor => actor is IBalloonModel { TypeName: BalloonType.Unbreakable })} unbreakables)";

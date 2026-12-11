@@ -82,8 +82,10 @@ they can score.
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
 then dresses it: the item a cover formation is to gather round first, on the plain balloon nearest the middle,
-then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`; a deal whose cover
-goes round something else is dealt again), then the gifts, the items and the ripe cluster on the plain balloons
+then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`, and formed on the
+next cycle and kept there, `CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on
+every cycle rather than waiting for a reshape, and no reinforcements come; a deal whose cover goes round
+something else is dealt again), then the gifts, the items and the ripe cluster on the plain balloons
 round the one nearest the middle. The laser and the ripe cluster go side by side in the lowest row, nearest the
 middle, and that shot is fired straight at the cluster, so the ball is seen to burst it and the burst to set off
 the laser beside it. For the rest it asks
@@ -122,9 +124,7 @@ turn going back the other way; when the plan misses, as it lands there), the aim
 the lance is fired as the turning members come within 0.3 of a slot of their slots, so it reaches them as they
 land. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
-rings are put down whole, as the spinner is, and form where they stand and stay there, still turning
-(`CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on every cycle rather than
-waiting for one, and no reinforcements come): two of five unbreakables round one slot
+rings are put down whole, as the spinner is, and form where they stand and stay there, still turning: two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and five slots apart, so a ball can't
 ricochet from one to the other within a ring's width and together they close no wall (the formation won't stand
 one that does). Unbreakables that come in with new lines are taken off while the rings form and before each shot,
