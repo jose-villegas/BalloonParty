@@ -7,6 +7,7 @@ using System.Text;
 using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
+using BalloonParty.Balloon.Reward;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Cheats;
 using BalloonParty.Cheats.Autoplay;
@@ -171,6 +172,9 @@ namespace BalloonParty.Editor
 
         // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
         private const int DiscoShields = 6;
+
+        // Frames past a disco wave's own seconds for its last sweep, before a board it painted is filled again.
+        private const int WaveOutFrames = 30;
 
         // How often a line comes in during a full board's shot.
         private const float FullBoardLineSeconds = 0.5f;
@@ -1031,9 +1035,9 @@ namespace BalloonParty.Editor
                 }
             }
 
-            if (highlight.Full)
+            if (highlight.Full && !await FillBoardPlain())
             {
-                FillBoard();
+                return false;
             }
 
             var places = highlight.Low ? PlacesAtTheBottom() : PlacesRoundTheMiddle();
@@ -1082,18 +1086,44 @@ namespace BalloonParty.Editor
             return true;
         }
 
+        // The board filled with plain balloons in their own colours (FillBoard). A disco ball dealt on it is popped by
+        // the fill, and its wave would paint the new board rainbow and owe the next lines rainbow: the wave plays out
+        // unfilmed, the board is filled again and the lines are forgotten. A dealt nuke's blast would clear the board,
+        // so such a deal is turned down. False then, with why in _why.
+        private static async Awaitable<bool> FillBoardPlain()
+        {
+            if (Stands(BalloonType.Nuke))
+            {
+                _why = "a nuke stood on the board to be filled";
+                return false;
+            }
+
+            if (!FillBoard())
+            {
+                return true;
+            }
+
+            await PassFrames(StepsIn(Resolve<IBalloonsConfiguration>().DiscoWave.Seconds) + WaveOutFrames);
+            FillBoard();
+            Resolve<RainbowLines>().ResetRun(0);
+            return true;
+        }
+
         // Every slot from the top row down to the lowest a formation may stand in gets a plain balloon with no item,
         // whatever stood there: simple, silver and gold in turn, so two in three score more than one. Items are
-        // taken off first, as a balloon replaced is popped.
-        private static void FillBoard()
+        // taken off first, as a balloon replaced is popped. True when a disco ball was among those replaced.
+        private static bool FillBoard()
         {
             var grid = Resolve<SlotGrid>();
             var lastRow = grid.Rows - 1 - Resolve<IBalloonsConfiguration>().UnbreakableFormation.BottomClearance;
+            var disco = false;
             for (var col = 0; col < grid.Columns; col++)
             {
                 for (var row = 0; row <= lastRow; row++)
                 {
-                    if (grid.At(new Vector2Int(col, row)) is IHasWriteableItemSlot holder)
+                    var actor = grid.At(new Vector2Int(col, row));
+                    disco |= actor is IBalloonModel { TypeName: BalloonType.Disco };
+                    if (actor is IHasWriteableItemSlot holder)
                     {
                         holder.Item.Value = ItemType.None;
                     }
@@ -1102,6 +1132,25 @@ namespace BalloonParty.Editor
                     Expect(SceneStage.Place(type.ToString(), col, row, nameof(ItemType.None), true));
                 }
             }
+
+            return disco;
+        }
+
+        private static bool Stands(BalloonType type)
+        {
+            var grid = Resolve<SlotGrid>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IBalloonModel balloon && balloon.TypeName == type)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         // The golden balloon in the first of the places round the middle where the solver finds the clip's shot

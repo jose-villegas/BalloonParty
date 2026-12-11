@@ -98,7 +98,9 @@ the combination standing (`ISnipeGuarantee`, as the card's own gifts give it). T
 dressed after its lead-in shot has landed, as that shot would clear much of it, and built again: every slot from
 the top down to the lowest a formation may stand in gets a plain balloon with no item, whatever stood there,
 simple, silver and gold in turn (one point, three and seven), so the wave has all of it to paint and two in three
-of its balloons score more than one. The disco ball goes in its lowest row nearest the middle, above the cannon,
+of its balloons score more than one. A disco ball dealt on the board is popped by that fill, and its wave would
+paint the new board rainbow, so the wave plays out off camera, the board is filled again and the rainbow lines it
+owed are forgotten; a board dealt with a nuke is turned down. The disco ball goes in its lowest row nearest the middle, above the cannon,
 and the lance is fired straight at it from the cannon, so it pierces it first and plows on up the board; it is
 given six shields on top of its own, so it bounces off the ceiling and the floor on through the rainbow balloons
 at the streak it climbed on the way in (a shot's own paint scores at its streak without climbing it,
