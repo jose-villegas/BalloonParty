@@ -120,7 +120,8 @@ ricochet from one to the other within a ring's width and together they close no 
 one that does). The lower ring's opening faces the cannon's side and the upper one's the other way. The shot is
 the one that ricochets the most times inside one ring, ten at least, with no wall between (`ricochets10`, named as
 the solver names its longest such run, which the game counts in `DeflectChainMessage`; inside one ring means the
-run's contacts all lie within two slots of each other, as the film also checks of the game's run). The rings turn
+run's contacts all lie within two slots of each other; the game's run is checked by the balloons it bounced off,
+which must all lie within 2.75 slots, corner to corner, of each other, as one ring's do). The rings turn
 on every beat and only an opening that faces the cannon lets the ball in, while the solver's picture of them holds
 still, so the shot is solved a fifth of a beat after a turn, once the turn has landed, from the runs done before
 the next one (`SceneStage.BestRicochets`); while no angle makes ten, the next turn is tried, for up to six. Every

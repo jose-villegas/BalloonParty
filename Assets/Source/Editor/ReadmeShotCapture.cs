@@ -214,6 +214,11 @@ namespace BalloonParty.Editor
         private const int RingsApart = 5;
         private const float RingReachSlots = 2f;
 
+        // The game tells a ricochet by the balloon it bounced off, not by where the ball touched it: one ring's
+        // members lie within about 2.65 slots corner to corner of the box round them, and nearest members of two
+        // rings are farther apart than that.
+        private const float RingMembersReachSlots = 2.75f;
+
         // HexCoordinates' directions toward the cannon below.
         private const int SouthEast = 1;
         private const int SouthWest = 2;
@@ -343,6 +348,7 @@ namespace BalloonParty.Editor
         // and the box round where it hit.
         private static float _ringSeconds;
         private static float _ringReach = float.PositiveInfinity;
+        private static float _ringMembersReach = float.PositiveInfinity;
         private static string _ringAnswer = "";
         private static int _ricochetsBefore;
         private static Vector2 _ricochetsMin;
@@ -1291,8 +1297,10 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            _ringReach = RingReachSlots * Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
+            var slot = Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
                 grid.IndexToWorldPosition(Vector2Int.right));
+            _ringReach = RingReachSlots * slot;
+            _ringMembersReach = RingMembersReachSlots * slot;
             var toCannon = grid.IndexToWorldPosition(low.Value).x < 0f ? SouthEast : SouthWest;
             return PlaceRing(grid, low.Value, toCannon)
                 && PlaceRing(grid, high.Value, (toCannon + HexCoordinates.Directions / 2) % HexCoordinates.Directions);
@@ -1918,7 +1926,7 @@ namespace BalloonParty.Editor
             _ricochetsBefore = run.Count;
             _ricochetsMin = startsOver ? at : Vector2.Min(_ricochetsMin, at);
             _ricochetsMax = startsOver ? at : Vector2.Max(_ricochetsMax, at);
-            if ((_ricochetsMax - _ricochetsMin).magnitude > _ringReach)
+            if ((_ricochetsMax - _ricochetsMin).magnitude > _ringMembersReach)
             {
                 return;
             }
