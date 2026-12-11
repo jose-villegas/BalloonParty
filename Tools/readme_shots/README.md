@@ -115,13 +115,14 @@ when all five shatter (`unbreakables5`, named as the solver names how many unbre
 rings are put down whole, as the spinner is, and form where they stand: two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and one lower than the other, apart, so
 together they close no wall (the formation won't stand one that does). The lower ring's opening faces the cannon's
-side and the upper one's the other way. The shot is the best that ricochets off balloons ten times with no wall
+side and the upper one's the other way. The shot ricochets off balloons ten times with no wall
 between (`ricochets10`, named as the solver names its longest such run, which the game counts in
 `DeflectChainMessage`). The rings turn on every beat and only an opening that faces the cannon lets the ball in to
-ricochet round, so the shot is solved a fifth of a beat after a turn, once the turn has landed, and the ball is in
-a ring before the next one; while no angle does it, the next turn is tried, for up to six. Every other
-shot's angle must have its neighbours set off the same too; the ring's may be the only one, as a run of ricochets
-seldom survives a nudge of the aim. The golden balloon's free card is Lucky Find
+ricochet round, while the solver's picture of them holds still, so the shot is solved a fifth of a beat after a
+turn, once the turn has landed, as the best whose ten ricochets are done before the next one
+(`SceneStage.BestRicochets`); while no angle does it, the next turn is tried, for up to six. Every other shot's
+angle must have its neighbours set off the same too; the ring's may be the only one, as a run of ricochets seldom
+survives a nudge of the aim. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). Only that clip pops a golden balloon: every other shot is aimed to spare one, so no
