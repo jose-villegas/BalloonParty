@@ -1150,15 +1150,9 @@ namespace BalloonParty.Editor
         }
 
         // A balloon of type put in slot in place of what is there. False, and why in _why, when what is there
-        // doesn't go.
+        // doesn't go: a pop only cracks some balloons.
         private static bool Stands(BalloonType type, Vector2Int slot)
         {
-            // A pop doesn't take an unbreakable away: it goes off the board as a cleared board's balloons do.
-            if (Resolve<SlotGrid>().At(slot) is IBalloonModel { TypeName: BalloonType.Unbreakable } unbreakable)
-            {
-                Resolve<BalloonControllerRegistry>().TryPopSingle(unbreakable);
-            }
-
             var reply = SceneStage.Place(type.ToString(), slot.x, slot.y, nameof(ItemType.None), true);
             if (reply.StartsWith("error", StringComparison.Ordinal))
             {
@@ -1274,8 +1268,8 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Nothing, a cloud (ClearCloudsFrom takes it away), or a balloon that carries no item and is no reward: the
-        // spinner's line may take its place.
+        // Nothing, a cloud (ClearCloudsFrom takes it away), or a balloon that carries no item and is no reward, and
+        // that a pop takes away (not an unbreakable): the spinner's line may take its place.
         private static bool MayGiveWay(IWriteableSlotActor actor)
         {
             if (actor is null or PuffObstacleModel)
@@ -1291,7 +1285,7 @@ namespace BalloonParty.Editor
             return actor is IBalloonModel
             {
                 TypeName: BalloonType.Simple or BalloonType.SimpleSilver or BalloonType.SimpleGold
-                or BalloonType.Rainbow or BalloonType.Tough or BalloonType.Tougher or BalloonType.Unbreakable
+                or BalloonType.Rainbow or BalloonType.Tough or BalloonType.Tougher
             };
         }
 
