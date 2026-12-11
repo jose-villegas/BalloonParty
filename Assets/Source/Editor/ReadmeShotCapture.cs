@@ -207,11 +207,12 @@ namespace BalloonParty.Editor
         // a ring is given to bring its opening round to the cannon.
         private const float TurnLandedShare = 0.2f;
         private const int RingTurns = 6;
+        private const int RingRicochets = 10;
 
         // HexCoordinates' directions toward the cannon below.
         private const int SouthEast = 1;
         private const int SouthWest = 2;
-        private const float FormationSeconds = 8f;
+        private const float FormationSeconds = 12f;
 
         // Real seconds the whole film may take.
         private const float FilmTimeout = 7200f;
@@ -268,7 +269,7 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
-                margin: 0, playOut: true, landed: true),
+                playOut: true, landed: true),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
@@ -331,6 +332,9 @@ namespace BalloonParty.Editor
         private static string _filmOutcome;
         private static string _only;
         private static string _why;
+
+        // How long after leaving the cannon the rings' shot has for its ricochets before the rings turn again.
+        private static float _ringSeconds;
 
         // The angle that fires along the spinner's line.
         private static float _lineAngle;
@@ -1663,26 +1667,34 @@ namespace BalloonParty.Editor
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
-        // one), the ball armed as a lance first with lance, and the margin angles on each side doing it too; NaN when
-        // none does.
-        private static float Aim(string kinds, bool lance = false, string spare = "", int margin = 1)
+        // one), the ball armed as a lance first with lance; NaN when none does.
+        private static float Aim(string kinds, bool lance = false, string spare = "")
         {
-            return AngleOf(SceneStage.BestCombo(kinds, lance, spare, margin));
+            return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
+        }
+
+        // The rings' shot: RingRicochets ricochets within _ringSeconds; NaN when no angle does it.
+        private static float AimForRicochets()
+        {
+            return AngleOf(SceneStage.BestRicochets(RingRicochets, _ringSeconds));
         }
 
         // A ring turns on every beat, and only an opening that faces the cannon lets a ball in to ricochet round it:
-        // its shot is solved once a turn has landed, so the ball is in the ring before the next, and on the next turn
-        // again while no angle does it, until the opening has been all the way round. NaN when none does.
-        private static async Awaitable<float> AimAfterATurn(Highlight highlight)
+        // its shot is solved once a turn has landed, for RingRicochets ricochets done before the next turn (the
+        // solver's picture of the rings holds still), and on the next turn again while no angle does it, until the
+        // openings have been all the way round. NaN when none does.
+        private static async Awaitable<float> AimAfterATurn()
         {
             var beat = Resolve<IBoardBeat>();
-            var beatFrames = StepsIn(Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds);
+            var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
+            var beatFrames = StepsIn(beatSeconds);
+            _ringSeconds = (beatSeconds * (1f - TurnLandedShare)) - (AimFrames * Time.fixedDeltaTime);
             TurnsTried.Clear();
             for (var turn = 0; turn < RingTurns; turn++)
             {
                 var landed = beat.OffBeats(TurnLandedShare);
                 await PassUntil(() => beat.OffBeats(TurnLandedShare) != landed, beatFrames + 1);
-                var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare, highlight.Margin);
+                var angle = AimForRicochets();
                 if (!float.IsNaN(angle))
                 {
                     return angle;
@@ -1745,9 +1757,8 @@ namespace BalloonParty.Editor
                 return along;
             }
 
-            var angle = highlight.Formation == FormationShapes.Ring
-                ? await AimAfterATurn(highlight)
-                : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
+            var rings = highlight.Formation == FormationShapes.Ring;
+            var angle = rings ? await AimAfterATurn() : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
                 _why = highlight.Formation == FormationShapes.Ring
@@ -1762,8 +1773,8 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
-            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare, highlight.Margin),
-                highlight.Shot);
+            await FilmShotAt(angle, () => rings ? AimForRicochets() : Aim(highlight.Shot, highlight.Lance,
+                highlight.ShotSpare), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
@@ -2489,10 +2500,6 @@ namespace BalloonParty.Editor
             // It stays on until its ball has landed however long it flies, its flight being the clip.
             internal readonly bool Landed;
 
-            // How many angles on each side of its shot's must set off the same: none for a ricochet run, which one
-            // angle's flight makes and its neighbours' rarely do.
-            internal readonly int Margin;
-
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2551,7 +2558,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false, int margin = 1)
+                bool landed = false)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2567,7 +2574,6 @@ namespace BalloonParty.Editor
                 Shields = shields;
                 Low = low;
                 Landed = landed;
-                Margin = margin;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

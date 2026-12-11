@@ -104,6 +104,19 @@ namespace BalloonParty.Tests.ShotSolver
         }
 
         [Test]
+        public void Simulate_RicochetsFartherApart_EndTheRunLater()
+        {
+            // Two three-hit toughs as above, the lower one small and then moved farther down: the same four ricochets,
+            // the last of them later in the flight.
+            var nearer = RicochetRunBetweenToughsAt(-0.5f);
+            var farther = RicochetRunBetweenToughsAt(-0.9f);
+
+            Assert.AreEqual(4, farther.LongestRicochetRun);
+            Assert.Greater(nearer.LongestRicochetRunEndsAt, 0f);
+            Assert.Greater(farther.LongestRicochetRunEndsAt, nearer.LongestRicochetRunEndsAt);
+        }
+
+        [Test]
         public void Simulate_AWallBetweenRicochets_StartsTheRunAgain()
         {
             // A three-hit tough alone: deflect, bottom wall, deflect, bottom wall, pop. Each wall ends the run at one.
@@ -922,6 +935,19 @@ namespace BalloonParty.Tests.ShotSolver
                 workingSet: workingSet, rippleDamage: 1, dynamics: dynamics, maxEvents: 0);
 
             Assert.IsNotNull(workingSet[0].Actor, "a BalanceProfile-carrying snapshot still gets a live stub");
+        }
+
+        private static ShotSimulationResult RicochetRunBetweenToughsAt(float lowerY)
+        {
+            var walls = new Vector4(1000f, 1000f, -1f, -1000f);
+            var board = new[]
+            {
+                ShotBoardBuilder.Tough(new Vector2(0f, 2f), 0.3f, 4, 3),
+                ShotBoardBuilder.Tough(new Vector2(0f, lowerY), 0.05f, 4, 3)
+            };
+            return ShotSimulator.Simulate(
+                board, walls, Vector2.zero, Vector2.up, startingShields: 1, projectileContactRadius: 0f,
+                workingSet: new ShotBalloonState[board.Length], rippleDamage: 1);
         }
     }
 }

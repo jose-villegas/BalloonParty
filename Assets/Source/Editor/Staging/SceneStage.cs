@@ -1078,6 +1078,53 @@ namespace BalloonParty.Editor.Staging
         }
 
         /// <summary>
+        ///     The highest-scoring aim angle whose flight ricochets off balloons <paramref name="count" /> times in a
+        ///     row, no wall between, within <paramref name="seconds" /> of leaving the cannon, answered as
+        ///     <see cref="BestCombo" /> answers. A lone angle will do: a run of ricochets seldom survives a nudge of the
+        ///     aim, so its neighbours aren't asked to make it too.
+        /// </summary>
+        public static string BestRicochets(int count, float seconds)
+        {
+            var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
+            var thrower = Object.FindAnyObjectByType<ThrowerView>();
+            if (scope == null || thrower == null)
+            {
+                return "error: no thrower in the scene";
+            }
+
+            var config = scope.Container.Resolve<IProjectileFlightConfig>();
+            var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
+            var workingSet = new ShotBalloonState[board.Count];
+            var best = -1;
+            var bestScore = -1;
+            var doing = 0;
+            var samples = SweepSamples(config);
+            for (var i = 0; i < samples; i++)
+            {
+                var flight = Fly(context, board, emptyBoard, workingSet, SweepAngle(config, i));
+                if (flight.LongestRicochetRun < count || flight.LongestRicochetRunEndsAt > seconds)
+                {
+                    continue;
+                }
+
+                doing++;
+                if (flight.RawScore > bestScore)
+                {
+                    best = i;
+                    bestScore = flight.RawScore;
+                }
+            }
+
+            if (best < 0)
+            {
+                return $"error: no angle of {samples} ricochets {count} times within {seconds:0.00} s";
+            }
+
+            return FormattableString.Invariant(
+                $"angle {SweepAngle(config, best):0.###} (scoring {bestScore}; {doing} of {samples} angles ricochet {count} times within {seconds:0.00} s)");
+        }
+
+        /// <summary>
         ///     The longest run of ricochets off balloons, no wall between, that any aim angle's flight makes by the shot
         ///     solver's reckoning; 0 with no thrower in the scene.
         /// </summary>

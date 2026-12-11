@@ -156,11 +156,14 @@ namespace BalloonParty.Solver
         /// <summary>The most ricochets off balloons the ball made in a row, no wall between them.</summary>
         public readonly int LongestRicochetRun;
 
+        /// <summary>Seconds into the flight of that run's last ricochet.</summary>
+        public readonly float LongestRicochetRunEndsAt;
+
         public ShotSimulationResult(
             int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped,
             bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops = 0, string finalColor = null,
             int finalStreak = 0, bool finalPiercing = false, in ShotMushroomTally mushrooms = default,
-            int longestRicochetRun = 0)
+            int longestRicochetRun = 0, float longestRicochetRunEndsAt = 0f)
         {
             RawScore = rawScore;
             Pops = pops;
@@ -179,6 +182,7 @@ namespace BalloonParty.Solver
             FinalPiercing = finalPiercing;
             Mushrooms = mushrooms;
             LongestRicochetRun = longestRicochetRun;
+            LongestRicochetRunEndsAt = longestRicochetRunEndsAt;
         }
     }
 
@@ -387,7 +391,7 @@ namespace BalloonParty.Solver
                 state.RawScore, state.Pops, state.ToughsCleared, activeCount == 0, state.Events, state.Died,
                 state.Capped, state.Absorbed, state.GoldenPops, state.HeartPops, state.DiscoPops,
                 state.NukePops, state.ProjectileColor, state.StreakCount, state.IsPiercing, in state.Mushrooms,
-                state.LongestRicochetRun);
+                state.LongestRicochetRun, state.LongestRicochetRunEndsAt);
         }
 
         // The bombs the last event set off (the one the ball popped, and any its blast chained into)
@@ -1157,7 +1161,11 @@ namespace BalloonParty.Solver
                 DeflectOffBalloon(
                     center, balloon.Radius + projectileContactRadius, contactPosition, ref state.Direction);
                 state.RicochetRun++;
-                state.LongestRicochetRun = Math.Max(state.LongestRicochetRun, state.RicochetRun);
+                if (state.RicochetRun > state.LongestRicochetRun)
+                {
+                    state.LongestRicochetRun = state.RicochetRun;
+                    state.LongestRicochetRunEndsAt = state.Elapsed;
+                }
 
                 // A DEFLECT wipes the taps earned so far, unlike a pop — mirrors
                 // ProjectileView.OnBalloonDeflected ("deflection interrupts free roaming"). Reachable only

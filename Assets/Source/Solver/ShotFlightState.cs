@@ -250,10 +250,11 @@ namespace BalloonParty.Solver
         public int RawScore;
         public int Pops;
 
-        // Ricochets off balloons since the last wall, as DeflectChainController counts them live, and the longest
-        // run of them in the flight.
+        // Ricochets off balloons since the last wall, as DeflectChainController counts them live, the longest run of
+        // them in the flight, and the flight's time at that run's last ricochet.
         public int RicochetRun;
         public int LongestRicochetRun;
+        public float LongestRicochetRunEndsAt;
         public int GoldenPops;
         public int HeartPops;
         public int DiscoPops;
@@ -305,6 +306,7 @@ namespace BalloonParty.Solver
             Pops = 0;
             RicochetRun = 0;
             LongestRicochetRun = 0;
+            LongestRicochetRunEndsAt = 0f;
             GoldenPops = 0;
             HeartPops = 0;
             DiscoPops = 0;
