@@ -371,6 +371,9 @@ namespace BalloonParty.Editor
         private static string _only;
         private static string _why;
 
+        // What a kept clip adds to its line in moments.txt, the way a failed deal says why it failed.
+        private static string _clipNote = "";
+
         // How long after leaving the cannon the rings' shot has for its ricochets before the rings turn again, and
         // how far apart its ricochets may land: inside one ring. A run of them seen in the game so far, its count
         // and the box round where it hit.
@@ -1797,8 +1800,12 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            var onTheLine = _filmFrame - _clipFrom;
+            var farthest = LineFarthest();
             var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
             await FilmUntil(LineLanding, StepsIn(beatSeconds));
+            _clipNote = FormattableString.Invariant(
+                $" (beats and turns: {Turns}; on its line at frame {onTheLine}, its farthest member {farthest:0.00} slots off its slot; fired at frame {_filmFrame - _clipFrom})");
             if (Thrower()?.IsReadyToFire() != true)
             {
                 _why = "the loaded ball was taken off while it was aimed";
@@ -1814,20 +1821,26 @@ namespace BalloonParty.Editor
         // Whether every member of the spinner's line is within LandingReach of its slot.
         private static bool LineLanding()
         {
+            return LineFarthest() <= LandingReach;
+        }
+
+        // How far, in slot widths, the member of the spinner's line farthest from its slot stands from it.
+        private static float LineFarthest()
+        {
             var grid = Resolve<SlotGrid>();
-            var reach = LandingReach * Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
+            var width = Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
                 grid.IndexToWorldPosition(Vector2Int.right));
+            var farthest = 0f;
             foreach (var member in LineMembers)
             {
                 var slot = ((IDynamicSlotActor)member).SlotIndex.Value;
                 var view = grid.ViewAt(slot);
-                if (view == null || Vector2.Distance(view.transform.position, grid.IndexToWorldPosition(slot)) > reach)
-                {
-                    return false;
-                }
+                farthest = view == null
+                    ? float.PositiveInfinity
+                    : Mathf.Max(farthest, Vector2.Distance(view.transform.position, grid.IndexToWorldPosition(slot)) / width);
             }
 
-            return true;
+            return farthest;
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
@@ -2268,7 +2281,8 @@ namespace BalloonParty.Editor
 
             // capture.py reads the frames to end the film on a whole clip.
             Moments.AppendLine(FormattableString.Invariant(
-                $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}, frames {_clipFrom}-{_filmFrame - 1}"));
+                $"{highlight.Name}: {(_filmFrame - _clipFrom) * Time.fixedDeltaTime:0.0} s, {highlight.Scenario} at {highlight.Angle:0} degrees, deal {attempt + 1}, frames {_clipFrom}-{_filmFrame - 1}{_clipNote}"));
+            _clipNote = "";
 
             // A clip that fails before it begins drops nothing, not this one.
             _clipFrom = _filmFrame;
