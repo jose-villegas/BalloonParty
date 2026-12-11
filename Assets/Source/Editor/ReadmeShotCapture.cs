@@ -240,8 +240,8 @@ namespace BalloonParty.Editor
         // the mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations
         // that hold still, turn and cover, none on the bonus level, which has no threats. The other lances are the
         // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, one on the bonus
-        // level's full board through a disco ball, its shields carrying it on through the balloons the ball painted
-        // rainbow, and the closing one through a formation's cover into a bomb.
+        // level's full board through a disco ball in its lowest row, its shields carrying it on through the
+        // balloons the ball painted rainbow, and the closing one through a formation's cover into a bomb.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -251,7 +251,7 @@ namespace BalloonParty.Editor
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
-                granted: true, playOut: true, full: true, shields: DiscoShields),
+                granted: true, playOut: true, full: true, low: true, shields: DiscoShields),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
@@ -954,7 +954,7 @@ namespace BalloonParty.Editor
                 FillBoard();
             }
 
-            var places = PlacesRoundTheMiddle();
+            var places = highlight.Low ? PlacesAtTheBottom() : PlacesRoundTheMiddle();
             var needed = highlight.Gifts.Length + highlight.Items.Length + (highlight.Ripe ? 1 : 0);
             if (places.Count < needed)
             {
@@ -1061,6 +1061,16 @@ namespace BalloonParty.Editor
                 places.Sort((a, b) => (a.Position - anchor).sqrMagnitude.CompareTo((b.Position - anchor).sqrMagnitude));
             }
 
+            return places;
+        }
+
+        // The plain balloons in the board's lowest row first, nearest the middle of the screen first in each row.
+        private static List<(IWriteableSlotActor Actor, Vector3 Position, Vector2Int Slot)> PlacesAtTheBottom()
+        {
+            var places = PlainBalloonsByMiddle();
+            places.Sort((a, b) => a.Slot.y != b.Slot.y
+                ? b.Slot.y.CompareTo(a.Slot.y)
+                : Mathf.Abs(a.Position.x).CompareTo(Mathf.Abs(b.Position.x)));
             return places;
         }
 
@@ -2204,6 +2214,10 @@ namespace BalloonParty.Editor
             internal readonly bool Full;
             internal readonly int Shields;
 
+            // Its gifts in the board's lowest row rather than round the middle: a lance pierces them first and flies
+            // on up through the rest.
+            internal readonly bool Low;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2261,7 +2275,7 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
-                bool seek = false, string setup = "", bool full = false, int shields = 0)
+                bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2275,6 +2289,7 @@ namespace BalloonParty.Editor
                 Aligned = aligned;
                 Full = full;
                 Shields = shields;
+                Low = low;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
