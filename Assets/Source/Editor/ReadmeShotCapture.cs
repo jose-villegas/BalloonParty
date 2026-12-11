@@ -194,6 +194,9 @@ namespace BalloonParty.Editor
         private const int LineLeadFrames = 10;
         private const float LandingReach = 0.3f;
 
+        // How many toughs below the spinner's round stay on its board; the rest give way to plain balloons.
+        private const int ToughsKept = 2;
+
         // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
         private const int GoldenPlaces = 16;
 
@@ -1340,6 +1343,11 @@ namespace BalloonParty.Editor
                 }
             }
 
+            if (!KeepToughsBelow(best[FormationSpinner.Reach]))
+            {
+                return false;
+            }
+
             // The way out of the cannon: along the line, its side turned once for each wall it comes off.
             _lineCentre = best[FormationSpinner.Reach];
             var along = (Vector2)grid.IndexToWorldPosition(_lineCentre) - from.At;
@@ -1573,6 +1581,48 @@ namespace BalloonParty.Editor
             }
 
             return string.Join(", ", bars);
+        }
+
+        // The toughs walk as a snake, and one that walks into the spinner's round bars its turn: those level with
+        // the round or above it give way to plain balloons, and of those below it only the ToughsKept lowest stay.
+        private static bool KeepToughsBelow(Vector2Int centre)
+        {
+            var grid = Resolve<SlotGrid>();
+            var deepest = centre.y;
+            foreach (var slot in Round(centre))
+            {
+                deepest = Math.Max(deepest, slot.y);
+            }
+
+            var toughs = new List<Vector2Int>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is ToughBalloonModel)
+                    {
+                        toughs.Add(new Vector2Int(col, row));
+                    }
+                }
+            }
+
+            toughs.Sort((a, b) => b.y.CompareTo(a.y));
+            var kept = 0;
+            foreach (var slot in toughs)
+            {
+                if (slot.y > deepest && kept < ToughsKept)
+                {
+                    kept++;
+                    continue;
+                }
+
+                if (!Stands(BalloonType.Simple, slot))
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         // The sky's clouds off slots (a spinner can't turn through one), the rest of them put back where they were.

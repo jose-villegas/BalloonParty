@@ -118,7 +118,9 @@ whose line, carried on, passes nearest the cannon, straight or off the side wall
 taken as a mirror), so a lance fired along it takes the whole line in one pass;
 the spinner forms where they stand (on the cheapest of its spots, `CheatState.CheapestFormationSpot`, not one of
 the few cheapest at random), and in the round it turns through the toughs give way to plain balloons and
-the clouds are taken away (a spinner can't turn into either). The clip starts a fifth of a second before the
+the clouds are taken away (a spinner can't turn into either). So do the toughs level with that round or above it,
+and of those below it only the two lowest stay, since the toughs walk as a snake and one that walks into the
+round bars its turns. The clip starts a fifth of a second before the
 beat whose turn brings it onto that line (on the board's own beat, each turn planned as the game plans it, a barred
 turn going back the other way; when the plan misses, as it lands there), the aim line already along the line, and
 the lance is fired as the turning members come within 0.3 of a slot of their slots, so it reaches them as they
