@@ -222,6 +222,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UnitCircleAttribute_8cs.html">UnitCircleAttribute.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UnscaledClock_8cs.html">UnscaledClock.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UpgradeCardText_8cs.html">UpgradeCardText.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="WallLimits_8cs.html">WallLimits.cs</a></td></tr>
@@ -303,6 +305,8 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>IShotOrigin</code>   </td><td class="markdownTableBodyNone">Where shots come from and how big the ball is (<code>IsAvailable</code>, <code>RestingPivot</code>, <code>ProjectileContactRadius</code>), for board-side code that plans or resolves against a flight: the mushrooms' circles are sized by the ball's radius, and their layouts were baked for the resting pivot. <code>RestingPivot</code> is the point the cannon turns about once it has entered and is not recoiling, captured once and not read off the cannon as it stands: a layout is planned for the whole level. Nothing in the game reads <code>RestingPivot</code> any more: the walls are dealt from a catalogue baked ahead of time, and the baker reads the cannon's resting place off the scene and the prefab itself. Implemented by <code>Thrower/ThrowerOriginProvider</code>, which the thrower fills in when it starts    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>UnscaledClock</code>   </td><td class="markdownTableBodyNone">The unscaled clock as a recording sees it: while <code>Time.captureDeltaTime</code> fixes each frame's length, <code>Time.unscaledTime</code> runs on at real time and what plays on it would race through a recording made slower than real time; here a recorded frame lasts its fixed length. Otherwise it is <code>Time.unscaledTime</code>. The card reveal keeps time on it    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>XorShift32</code>   </td><td class="markdownTableBodyNone">A small seeded generator of whole numbers, written out as integer arithmetic so the same seed gives the same sequence on every device and runtime. The mushroom layout shuffles with it   </td></tr>
 </table>
 <p>This table covers the folders and the types other features reach for most; a few small editor-only attributes living alongside these files aren't broken out separately.</p>

@@ -162,7 +162,7 @@ var searchData=
   ['deletes_159',['3. What this deletes',['../plan_level_up_timing.html#autotoc_md814',1,'']]],
   ['deliberately_160',['Deferred, deliberately',['../plan_gameplay_telemetry.html#autotoc_md664',1,'']]],
   ['deliberately_20not_20built_161',['Deliberately not built',['../arch_screen_space_light.html#autotoc_md119',1,'']]],
-  ['deltatime_162',['DeltaTime',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html#a6c8b071564c0826fa70c424df8d102ec',1,'BalloonParty::Item::Snipe::SnipeLanceLines']]],
+  ['deltatime_162',['DeltaTime',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html#a6c8b071564c0826fa70c424df8d102ec',1,'BalloonParty.Item.Snipe.SnipeLanceLines.DeltaTime'],['../classBalloonParty_1_1Shared_1_1UnscaledClock.html#a6e5b610542a940258f96317f8766a392',1,'BalloonParty.Shared.UnscaledClock.DeltaTime']]],
   ['deltatimeid_163',['DeltaTimeId',['../classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a70c627e2f8b2366718e83d7cce4276e8',1,'BalloonParty.Scenario.SmokeFieldService.DeltaTimeId'],['../classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a9f19434b0bf0eef36a754138d4d656fd',1,'BalloonParty.Shared.Disturbance.DisturbanceFieldService.DeltaTimeId'],['../classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#a6652076d0b693cc5f33f413b88d08403',1,'BalloonParty.Slots.Actor.SpeckField.DeltaTimeId']]],
   ['demo_20hosting_164',['Demo Hosting',['../plan_web_demo_hosting.html',1,'Web Demo Hosting'],['../plan_web_demo_hosting.html#autotoc_md1066',1,'Web Demo Hosting']]],
   ['denomination_165',['Denomination',['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1FormationShape.html#a61fa5bcef7c473e75ba0290ad880e40e',1,'BalloonParty::Game::Score::Behaviours::FormationShape']]],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX56 =
 {
+"classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html":[6,0,0,5,28],
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a08718879b445cd15429cb7daf02ef96d":[5,0,0,5,28,22],
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a08718879b445cd15429cb7daf02ef96d":[6,0,0,5,28,22],
 "classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html#a09d3283233c833182d2be7d2806746cd":[5,0,0,5,28,34],
@@ -248,6 +249,5 @@ var NAVTREEINDEX56 =
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad34e7bc39d8fa1a24b29b3c82707832e":[6,0,0,5,30,59],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad56e1130643810c7db835f0760b60b4f":[5,0,0,5,30,55],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad56e1130643810c7db835f0760b60b4f":[6,0,0,5,30,55],
-"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad5da75d1c359c556cfafd7a5a7fc859d":[5,0,0,5,30,34],
-"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad5da75d1c359c556cfafd7a5a7fc859d":[6,0,0,5,30,34]
+"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#ad5da75d1c359c556cfafd7a5a7fc859d":[5,0,0,5,30,34]
 };

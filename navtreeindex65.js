@@ -1,5 +1,6 @@
 var NAVTREEINDEX65 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematic.html#a8994254c0c394a5a740fdd63f7b46f58":[6,0,0,6,2,2,8],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematic.html#a8ac97ff88d06f140e76cd56922fd6e5d":[5,0,0,6,2,2,14],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematic.html#a8ac97ff88d06f140e76cd56922fd6e5d":[6,0,0,6,2,2,14],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematic.html#a8f6ad6eb70469886f64205b0915fa596":[5,0,0,6,2,2,20],
@@ -248,6 +249,5 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#af7bda1a511254b1ff80657d6160465e1":[6,0,0,6,2,9,25],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35":[5,0,0,6,2,9,40],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35":[6,0,0,6,2,9,40],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html":[5,0,0,6,2,10],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html":[6,0,0,6,2,10]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html":[5,0,0,6,2,10]
 };

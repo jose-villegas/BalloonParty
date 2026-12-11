@@ -1,5 +1,16 @@
 var NAVTREEINDEX165 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a21dced0f38dacfb652740369269b3a82":[5,0,0,14,0,22,22],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a21dced0f38dacfb652740369269b3a82":[6,0,0,14,0,22,22],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a4719317a6e3838c9100184a128bee34d":[5,0,0,14,0,22,21],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a4719317a6e3838c9100184a128bee34d":[6,0,0,14,0,22,21],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a4eef41cd45fab8d91e018aa0d83366a6":[5,0,0,14,0,22,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a4eef41cd45fab8d91e018aa0d83366a6":[6,0,0,14,0,22,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a5ec5a41ddc5a179eb6dc962d025c4999":[5,0,0,14,0,22,15],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a5ec5a41ddc5a179eb6dc962d025c4999":[6,0,0,14,0,22,15],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a661c69d857143566e6c068078880d370":[5,0,0,14,0,22,17],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a661c69d857143566e6c068078880d370":[6,0,0,14,0,22,17],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a6a170af8d0fd93f3aa0ad3d5e0708a09":[5,0,0,14,0,22,13],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a6a170af8d0fd93f3aa0ad3d5e0708a09":[6,0,0,14,0,22,13],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a7fa1936237ec91bf441cc4e66b9cded2":[5,0,0,14,0,22,11],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a7fa1936237ec91bf441cc4e66b9cded2":[6,0,0,14,0,22,11],
@@ -238,16 +249,5 @@ var NAVTREEINDEX165 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#ab3b1bf6e11c0bc4f7cae8b00a93b9d05":[5,0,0,14,0,37,3],
 "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#ab3b1bf6e11c0bc4f7cae8b00a93b9d05":[6,0,0,14,0,37,3],
 "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#abbee6f687501bb5cb7ee39f73fc2f844":[5,0,0,14,0,37,2],
-"structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#abbee6f687501bb5cb7ee39f73fc2f844":[6,0,0,14,0,37,2],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html":[5,0,0,14,1,0],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html":[6,0,0,14,1,0],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#a6ef709af93e489f9ced8f5d396c931c0":[5,0,0,14,1,0,1],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#a6ef709af93e489f9ced8f5d396c931c0":[6,0,0,14,1,0,1],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#abd02930e0a7f4542f16df84e5d916ca7":[5,0,0,14,1,0,2],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#abd02930e0a7f4542f16df84e5d916ca7":[6,0,0,14,1,0,2],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac1f3bc689e6b1162bd1e0e540e803a13":[5,0,0,14,1,0,3],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac1f3bc689e6b1162bd1e0e540e803a13":[6,0,0,14,1,0,3],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac4c1cdcbeaff538fe1f28611da415b92":[5,0,0,14,1,0,0],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#ac4c1cdcbeaff538fe1f28611da415b92":[6,0,0,14,1,0,0],
-"structBalloonParty_1_1Slots_1_1Capabilities_1_1DamageContext.html#adcc134f7d8299b549f22cdd93ebee44d":[5,0,0,14,1,0,4]
+"structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#abbee6f687501bb5cb7ee39f73fc2f844":[6,0,0,14,0,37,2]
 };

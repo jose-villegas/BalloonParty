@@ -1,5 +1,6 @@
 var NAVTREEINDEX76 =
 {
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a9e57e209ccd50a53e3859b13a999e695":[6,0,0,6,10,0,16,7],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#ab5203aa776110d5b5b4efaf587f9f24c":[5,0,0,6,10,0,16,8],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#ab5203aa776110d5b5b4efaf587f9f24c":[6,0,0,6,10,0,16,8],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#ab88ee9ad613bfcfddcff3a48de368fdb":[5,0,0,6,10,0,16,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX76 =
 "classBalloonParty_1_1Game_1_1SettingsMenu.html#ac54b7ca247e89a304721fd267975cf6b":[6,0,0,6,38,10],
 "classBalloonParty_1_1Game_1_1SettingsMenu.html#aca16d8659ffbea05f5a970e007205ac6":[5,0,0,6,38,1],
 "classBalloonParty_1_1Game_1_1SettingsMenu.html#aca16d8659ffbea05f5a970e007205ac6":[6,0,0,6,38,1],
-"classBalloonParty_1_1Game_1_1SettingsMenu.html#ad017a7b67437ea26958ecc8a91aa96f0":[5,0,0,6,38,11],
-"classBalloonParty_1_1Game_1_1SettingsMenu.html#ad017a7b67437ea26958ecc8a91aa96f0":[6,0,0,6,38,11]
+"classBalloonParty_1_1Game_1_1SettingsMenu.html#ad017a7b67437ea26958ecc8a91aa96f0":[5,0,0,6,38,11]
 };

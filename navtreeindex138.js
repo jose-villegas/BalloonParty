@@ -1,5 +1,16 @@
 var NAVTREEINDEX138 =
 {
+"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af5cb0ea7b51d5a79e1162c499fd93d65":[6,0,0,3,10,13,17],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html":[5,0,0,3,11,0],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html":[6,0,0,3,11,0],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a00c8189a0fea0669e47a17f278122fdc":[5,0,0,3,11,0,0],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a00c8189a0fea0669e47a17f278122fdc":[6,0,0,3,11,0,0],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a0cf2d0c81555ef5e54ff6a9eb52ba396":[5,0,0,3,11,0,4],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a0cf2d0c81555ef5e54ff6a9eb52ba396":[6,0,0,3,11,0,4],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a5a920a18292a06520b4ae17dfec59c21":[5,0,0,3,11,0,3],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a5a920a18292a06520b4ae17dfec59c21":[6,0,0,3,11,0,3],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378":[5,0,0,3,11,0,2],
+"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378":[6,0,0,3,11,0,2],
 "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#ad319cebf775e56a78b0ef8cae5a871b0":[5,0,0,3,11,0,1],
 "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#ad319cebf775e56a78b0ef8cae5a871b0":[6,0,0,3,11,0,1],
 "interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html":[5,0,0,3,12,2],
@@ -238,16 +249,5 @@ var NAVTREEINDEX138 =
 "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#a9d6e9e9f3055709295100d2d70882613":[6,0,0,6,7,1,4],
 "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#ab8fe2065fe775b3afee88510d892ee08":[5,0,0,6,7,1,2],
 "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#ab8fe2065fe775b3afee88510d892ee08":[6,0,0,6,7,1,2],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#ae371df7e8b1f56bf0bfd84e71056eee7":[5,0,0,6,7,1,3],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#ae371df7e8b1f56bf0bfd84e71056eee7":[6,0,0,6,7,1,3],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html":[5,0,0,6,7,2],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html":[6,0,0,6,7,2],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9433bb2b0d8446058e9468c966e82fc9":[5,0,0,6,7,2,2],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9433bb2b0d8446058e9468c966e82fc9":[6,0,0,6,7,2,2],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9ddb4c9d6d6f392ff03979424fcbc65e":[5,0,0,6,7,2,1],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9ddb4c9d6d6f392ff03979424fcbc65e":[6,0,0,6,7,2,1],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa416920327f7999b19d3b55a20f5ea0d":[5,0,0,6,7,2,0],
-"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa416920327f7999b19d3b55a20f5ea0d":[6,0,0,6,7,2,0],
-"interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html":[5,0,0,6,8,1],
-"interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html":[6,0,0,6,8,1]
+"interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#ae371df7e8b1f56bf0bfd84e71056eee7":[5,0,0,6,7,1,3]
 };

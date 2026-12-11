@@ -1,5 +1,6 @@
 var NAVTREEINDEX49 =
 {
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a95b750aea2c6c5ded030d2041a0b83cb":[6,0,0,4,9,31],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a98e8262a6a81dfb9bdeb4e9ac45ed912":[5,0,0,4,9,27],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a98e8262a6a81dfb9bdeb4e9ac45ed912":[6,0,0,4,9,27],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#aa17982425aa9d851c963083a63983a3c":[5,0,0,4,9,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX49 =
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html":[6,0,0,5,11],
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a0b12c55ac912d5be0b444d41dc18e79e":[5,0,0,5,11,12],
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a0b12c55ac912d5be0b444d41dc18e79e":[6,0,0,5,11,12],
-"classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a2d34cdb83ac4b3561e81bd9c00451479":[5,0,0,5,11,11],
-"classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a2d34cdb83ac4b3561e81bd9c00451479":[6,0,0,5,11,11]
+"classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a2d34cdb83ac4b3561e81bd9c00451479":[5,0,0,5,11,11]
 };

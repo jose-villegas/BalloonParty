@@ -67,10 +67,11 @@ var NAVTREEINDEX5 =
 "UnbreakableFormationSettings_8cs.html":[7,0,3,0,30],
 "UnitCircleAttribute_8cs.html":[7,0,15,52],
 "UnitCircleDrawer_8cs.html":[7,0,6,61],
+"UnscaledClock_8cs.html":[7,0,15,53],
 "UnusedAssetsWindow_8cs.html":[7,0,6,62],
 "UpgradeCardHeldMessage_8cs.html":[7,0,15,7,67],
 "UpgradeCardSlotBuilder_8cs.html":[7,0,6,63],
-"UpgradeCardText_8cs.html":[7,0,15,53],
+"UpgradeCardText_8cs.html":[7,0,15,54],
 "UpgradeCardView_8cs.html":[7,0,19,7,2],
 "UpgradeSettings_8cs.html":[7,0,3,39],
 "VariationPicker_8cs.html":[7,0,0,23],
@@ -80,7 +81,7 @@ var NAVTREEINDEX5 =
 "VoicePlayback_8cs.html":[7,0,0,25],
 "WallBounceEndCondition_8cs.html":[7,0,13,0,3],
 "WallHitMessage_8cs.html":[7,0,15,7,68],
-"WallLimits_8cs.html":[7,0,15,54],
+"WallLimits_8cs.html":[7,0,15,55],
 "WallNetView_8cs.html":[7,0,14,0,5],
 "WallSlotSelectionStrategy_8cs.html":[7,0,16,0,38],
 "WaterCausticBuffer_8cs.html":[7,0,14,0,6],
@@ -95,7 +96,7 @@ var NAVTREEINDEX5 =
 "WorldPolylineGizmo_8cs.html":[7,0,15,11,17],
 "WriteOnMath_8cs.html":[7,0,19,5,3],
 "WriteOnText_8cs.html":[7,0,19,5,4],
-"XorShift32_8cs.html":[7,0,15,55],
+"XorShift32_8cs.html":[7,0,15,56],
 "annotated.html":[6,0],
 "arch_balance_flow.html":[2,4],
 "arch_balance_flow.html#autotoc_md85":[2,4,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#ac29d56522f85f24ef28e1ff63129990f":[6,0,0,0,8,7],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#affd30ab89356f2d2136da6a104e3a08d":[5,0,0,0,8,2],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#affd30ab89356f2d2136da6a104e3a08d":[6,0,0,0,8,2],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html":[5,0,0,0,0,0],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html":[6,0,0,0,0,0]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html":[5,0,0,0,0,0]
 };

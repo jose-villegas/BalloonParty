@@ -1,5 +1,16 @@
 var NAVTREEINDEX137 =
 {
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html#ae552b1dd457ea83599ec9643c2614568":[6,0,0,3,24,4],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html#aff846f201ba1fedc2ee9ef85e7313a53":[5,0,0,3,24,3],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityTier.html#aff846f201ba1fedc2ee9ef85e7313a53":[6,0,0,3,24,3],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html":[5,0,0,3,25],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html":[6,0,0,3,25],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a1114b99a1c76a4e4e03342cae3eec7e8":[5,0,0,3,25,6],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a1114b99a1c76a4e4e03342cae3eec7e8":[6,0,0,3,25,6],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9":[5,0,0,3,25,3],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a46c19e9c58bc776180b234e9cd004cd9":[6,0,0,3,25,3],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a605ac568bbea9bce239a6ecae49b278e":[5,0,0,3,25,1],
+"interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a605ac568bbea9bce239a6ecae49b278e":[6,0,0,3,25,1],
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adb83a6eb0c1daaebca3148a4faafc50b":[5,0,0,3,25,5],
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adb83a6eb0c1daaebca3148a4faafc50b":[6,0,0,3,25,5],
 "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#adf144c4c6d5cd9dda27c91386fb06327":[5,0,0,3,25,4],
@@ -238,16 +249,5 @@ var NAVTREEINDEX137 =
 "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#ad7c8f67def6f82bbb286614f77481981":[6,0,0,3,10,13,1],
 "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af59d50067fb118dc6702ca4e76be767a":[5,0,0,3,10,13,20],
 "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af59d50067fb118dc6702ca4e76be767a":[6,0,0,3,10,13,20],
-"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af5cb0ea7b51d5a79e1162c499fd93d65":[5,0,0,3,10,13,17],
-"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af5cb0ea7b51d5a79e1162c499fd93d65":[6,0,0,3,10,13,17],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html":[5,0,0,3,11,0],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html":[6,0,0,3,11,0],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a00c8189a0fea0669e47a17f278122fdc":[5,0,0,3,11,0,0],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a00c8189a0fea0669e47a17f278122fdc":[6,0,0,3,11,0,0],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a0cf2d0c81555ef5e54ff6a9eb52ba396":[5,0,0,3,11,0,4],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a0cf2d0c81555ef5e54ff6a9eb52ba396":[6,0,0,3,11,0,4],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a5a920a18292a06520b4ae17dfec59c21":[5,0,0,3,11,0,3],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a5a920a18292a06520b4ae17dfec59c21":[6,0,0,3,11,0,3],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378":[5,0,0,3,11,0,2],
-"interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378":[6,0,0,3,11,0,2]
+"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#af5cb0ea7b51d5a79e1162c499fd93d65":[5,0,0,3,10,13,17]
 };

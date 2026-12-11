@@ -2197,6 +2197,7 @@ var hierarchy =
     [ "BalloonParty.Shared.Extensions.TransformExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1TransformExtensions.html", null ],
     [ "BalloonParty.Item.TransformSnapshot", "structBalloonParty_1_1Item_1_1TransformSnapshot.html", null ],
     [ "BalloonParty.Editor.UiTheme", "classBalloonParty_1_1Editor_1_1UiTheme.html", null ],
+    [ "BalloonParty.Shared.UnscaledClock", "classBalloonParty_1_1Shared_1_1UnscaledClock.html", null ],
     [ "BalloonParty.Shared.Messages.UpgradeCardHeldMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1UpgradeCardHeldMessage.html", null ],
     [ "BalloonParty.Editor.UpgradeCardSlotBuilder", "classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html", null ],
     [ "BalloonParty.Shared.UpgradeCardText", "classBalloonParty_1_1Shared_1_1UpgradeCardText.html", null ],
