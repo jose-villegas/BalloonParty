@@ -57,7 +57,7 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` films a reel of about 26 seconds, listed in the driver's `Highlights` table. It opens on the frame
+`--film` films a reel of about 20 seconds, listed in the driver's `Highlights` table. It opens on the frame
 page's shot (`Tools/frame/glory.json`, see `Tools/frame/README.md`): the meadow at dusk on level 4, its board as
 the setup writes it, built as `frame_doc.py` builds it, and the lance it fires through the silver greens into the
 nuke. As on the frame page, no balloons come on their own (`CheatState.EmptyBoard`), so the board is the
