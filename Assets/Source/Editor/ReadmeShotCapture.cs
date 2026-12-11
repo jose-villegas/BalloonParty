@@ -275,9 +275,10 @@ namespace BalloonParty.Editor
         private static readonly HashSet<Vector2Int> Line = new();
         private static readonly HashSet<IWriteableSlotActor> LineMembers = new();
 
-        // What the spinner did while the clip waited for it: '.' an off-beat, 'c' or 'a' a turn clockwise or
-        // not off the line, 'L' one onto it, '?' any other change of its slots, and how many of its members it
-        // stands on when that is not all of them.
+        // What the spinner did while the clip waited for it: '.' an off-beat ('f' after it when a member is out of
+        // formation, 'x' when its slots bar both turns), 'c' or 'a' a turn clockwise or not off the line, 'L' one
+        // onto it, '?' any other change of its slots, and how many of its members it stands on when that is not
+        // all of them.
         private static readonly StringBuilder Turns = new();
 
         private static string _outDir;
@@ -1069,6 +1070,7 @@ namespace BalloonParty.Editor
             var lastRow = grid.Rows - 1 - settings.BottomClearance;
             var lastFlatRow = grid.Rows - 1 - settings.HorizontalBottomClearance;
             var cannons = CannonImages();
+            ClearUnbreakables();
             var width = Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
                 grid.IndexToWorldPosition(Vector2Int.right));
             var nearest = LineTolerance * width;
@@ -1163,6 +1165,24 @@ namespace BalloonParty.Editor
             }
 
             return true;
+        }
+
+        // Every unbreakable off the board, as a cleared board's balloons go (a pop doesn't take one away): a new
+        // deal leaves the last deal's line standing.
+        private static void ClearUnbreakables()
+        {
+            var grid = Resolve<SlotGrid>();
+            var registry = Resolve<BalloonControllerRegistry>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IBalloonModel { TypeName: BalloonType.Unbreakable } held)
+                    {
+                        registry.TryPopSingle(held, false);
+                    }
+                }
+            }
         }
 
         // The cannon's pivot, and where it stands as seen down a path that came off the side walls, each wall a
@@ -1372,6 +1392,16 @@ namespace BalloonParty.Editor
 
                 offBeats = count;
                 Turns.Append('.');
+                if (!LineInFormation())
+                {
+                    Turns.Append('f');
+                }
+
+                if (!CanTurn(true) && !CanTurn(false))
+                {
+                    Turns.Append('x');
+                }
+
                 due = clockwise != null && !now.SetEquals(Line) && Turned(now, TurnsClockwise(clockwise.Value))
                     .SetEquals(Line);
                 return due;
@@ -1381,6 +1411,12 @@ namespace BalloonParty.Editor
 
         // Which way the spinner's next turn goes: clockwise, the way it went last, unless that turn is barred.
         private static bool TurnsClockwise(bool clockwise)
+        {
+            return CanTurn(clockwise) ? clockwise : !clockwise;
+        }
+
+        // Whether the line's slots let it turn that way (FormationSpinner.TryTurn, the wall left out).
+        private static bool CanTurn(bool clockwise)
         {
             var members = new List<IWriteableFormationMember>();
             foreach (var member in LineMembers)
@@ -1392,9 +1428,20 @@ namespace BalloonParty.Editor
             }
 
             var moves = new List<SlotMove>();
-            return FormationSpinner.TryTurn(Resolve<SlotGrid>(), _lineCentre, members, clockwise, null, moves)
-                ? clockwise
-                : !clockwise;
+            return FormationSpinner.TryTurn(Resolve<SlotGrid>(), _lineCentre, members, clockwise, null, moves);
+        }
+
+        private static bool LineInFormation()
+        {
+            foreach (var member in LineMembers)
+            {
+                if (member is not IFormationMember { InFormation: { Value: true } })
+                {
+                    return false;
+                }
+            }
+
+            return true;
         }
 
         // The line's slots one turn round its centre.
