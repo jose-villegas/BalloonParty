@@ -127,8 +127,8 @@ $(function(){initNavTree('structBalloonParty_1_1Solver_1_1ShotSimulationResult.h
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a82a43c45afa34879974883d4caa0fe50" id="r_a82a43c45afa34879974883d4caa0fe50"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82a43c45afa34879974883d4caa0fe50">ShotSimulationResult</a> (int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped, bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops=0, string finalColor=null, int finalStreak=0, bool finalPiercing=false, in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a> mushrooms=default)</td></tr>
-<tr class="separator:a82a43c45afa34879974883d4caa0fe50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d2dab69b47e0595b5b880902e1d4bdc" id="r_a5d2dab69b47e0595b5b880902e1d4bdc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d2dab69b47e0595b5b880902e1d4bdc">ShotSimulationResult</a> (int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped, bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops=0, string finalColor=null, int finalStreak=0, bool finalPiercing=false, in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a> mushrooms=default, int longestRicochetRun=0)</td></tr>
+<tr class="separator:a5d2dab69b47e0595b5b880902e1d4bdc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
@@ -158,6 +158,9 @@ Public Attributes</h2></td></tr>
 <tr class="separator:af118bad95657ceb9aae91533c84bac8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5a491399f7b4457ed099f9a1681af74" id="r_aa5a491399f7b4457ed099f9a1681af74"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5a491399f7b4457ed099f9a1681af74">HeartPops</a></td></tr>
 <tr class="separator:aa5a491399f7b4457ed099f9a1681af74"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abf1d4d5d345752306364f5508098679a" id="r_abf1d4d5d345752306364f5508098679a"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf1d4d5d345752306364f5508098679a">LongestRicochetRun</a></td></tr>
+<tr class="memdesc:abf1d4d5d345752306364f5508098679a"><td class="mdescLeft">&#160;</td><td class="mdescRight">The most ricochets off balloons the ball made in a row, no wall between them.  <br /></td></tr>
+<tr class="separator:abf1d4d5d345752306364f5508098679a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9fb1c83725412164739ac387b628cde2" id="r_a9fb1c83725412164739ac387b628cde2"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9fb1c83725412164739ac387b628cde2">Mushrooms</a></td></tr>
 <tr class="memdesc:a9fb1c83725412164739ac387b628cde2"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the flight's mushrooms did: all zero on a board without them.  <br /></td></tr>
 <tr class="separator:a9fb1c83725412164739ac387b628cde2"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -173,8 +176,8 @@ Public Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Outcome of one deterministic flight — see <a class="el" href="classBalloonParty_1_1Solver_1_1ShotSimulator.html#a25048cb9262c8e3927699dfd800317e9" title="Simulates one aim direction to completion.">ShotSimulator.Simulate</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a82a43c45afa34879974883d4caa0fe50" name="a82a43c45afa34879974883d4caa0fe50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82a43c45afa34879974883d4caa0fe50">&#9670;&#160;</a></span>ShotSimulationResult()</h2>
+<a id="a5d2dab69b47e0595b5b880902e1d4bdc" name="a5d2dab69b47e0595b5b880902e1d4bdc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d2dab69b47e0595b5b880902e1d4bdc">&#9670;&#160;</a></span>ShotSimulationResult()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -257,7 +260,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a></td>          <td class="paramname"><span class="paramname"><em>mushrooms</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>&#160;)</td>
+          <td class="paramtype">in <a class="el" href="structBalloonParty_1_1Solver_1_1ShotMushroomTally.html">ShotMushroomTally</a></td>          <td class="paramname"><span class="paramname"><em>mushrooms</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>longestRicochetRun</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -424,6 +432,22 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="abf1d4d5d345752306364f5508098679a" name="abf1d4d5d345752306364f5508098679a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abf1d4d5d345752306364f5508098679a">&#9670;&#160;</a></span>LongestRicochetRun</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Solver.ShotSimulationResult.LongestRicochetRun</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The most ricochets off balloons the ball made in a row, no wall between them. </p>
 
 </div>
 </div>

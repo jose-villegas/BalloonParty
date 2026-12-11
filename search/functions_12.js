@@ -233,7 +233,7 @@ var searchData=
   ['shotpopcause_230',['ShotPopCause',['../structBalloonParty_1_1Solver_1_1ShotPopCause.html#a32bf10a07554c3733a513efede482862',1,'BalloonParty::Solver::ShotPopCause']]],
   ['shotscorerules_231',['ShotScoreRules',['../structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a970ce58765c07e20532636e45f8a364f',1,'BalloonParty::Solver::ShotScoreRules']]],
   ['shotsimeffectboard_232',['ShotSimEffectBoard',['../classBalloonParty_1_1Solver_1_1ShotSimEffectBoard.html#a11ce51559fb1e267da5fd092d5371cee',1,'BalloonParty::Solver::ShotSimEffectBoard']]],
-  ['shotsimulationresult_233',['ShotSimulationResult',['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a82a43c45afa34879974883d4caa0fe50',1,'BalloonParty::Solver::ShotSimulationResult']]],
+  ['shotsimulationresult_233',['ShotSimulationResult',['../structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a5d2dab69b47e0595b5b880902e1d4bdc',1,'BalloonParty::Solver::ShotSimulationResult']]],
   ['shotslotlattice_234',['ShotSlotLattice',['../structBalloonParty_1_1Solver_1_1ShotSlotLattice.html#aa0b3f2d841a98ccd48c10b3e122ea2f2',1,'BalloonParty::Solver::ShotSlotLattice']]],
   ['shotsolvecontext_235',['ShotSolveContext',['../structBalloonParty_1_1Solver_1_1ShotSolveContext.html#adec8b862a0ae57100c492782def28273',1,'BalloonParty::Solver::ShotSolveContext']]],
   ['shotsolverwindowentry_236',['ShotSolverWindowEntry',['../structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#a60e4c1942977262ed32ec1ea09e4e899',1,'BalloonParty::Editor::ShotSolver::ShotSolverWindow::ShotSolverWindowEntry']]],
