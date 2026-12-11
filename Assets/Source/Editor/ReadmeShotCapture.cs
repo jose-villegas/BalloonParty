@@ -20,6 +20,7 @@ using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Item.Snipe;
 using BalloonParty.Projectile;
+using BalloonParty.Projectile.Model;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
@@ -67,8 +68,8 @@ namespace BalloonParty.Editor
     ///         and the shot that sets it all off for the most score (<c>SceneStage.BestCombo</c>); its clip cuts in
     ///         on the flight of a lead-in shot that spares the combination. Every clip ends a moment after its shot
     ///         has set off what it was aimed for, every frame a picture and the sound each frame made taken from the
-    ///         game's own mix (<c>AudioRenderer</c>) rather than played. Waits are cut short: a long lead-in flight,
-    ///         the wait for the next ball, and a lit nuke's fuse to its last second. A
+    ///         game's own mix (<c>AudioRenderer</c>) rather than played. Waits are cut short: a long lead-in flight and
+    ///         the wait for the next ball; a lit nuke counts a fuse of <see cref="FuseSeconds" />, shown whole. A
     ///         combination the game doesn't set off on the real board is thrown away and the board dealt again.
     ///     </para>
     /// </summary>
@@ -171,6 +172,9 @@ namespace BalloonParty.Editor
         // A golden balloon as the solver names it: only its own clip pops one.
         private const string Golden = "golden";
 
+        // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
+        private const int DiscoShields = 2;
+
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
         // line is held along it before the turn back onto it.
@@ -181,10 +185,9 @@ namespace BalloonParty.Editor
         // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
         private const int GoldenPlaces = 16;
 
-        // After a nuke's flight the film cuts to the last of its count, these seconds of it: the ones before are
-        // waiting. The cut falls this many frames before that second's beep, so the beep is heard whole.
-        private const int FuseKeptSeconds = 1;
-        private const int FuseCutLeadFrames = 5;
+        // The count a nuke the film's shot lights runs, after its heart, instead of the game's: short enough to show
+        // whole (CheatState.NukeFuseSeconds).
+        private const float FuseSeconds = 1f;
 
         // A written board is dealt twice, and each deal let settle this long, as frame_doc.py builds it; then, when
         // the setup doesn't say, its balloons settle and the scene warms as long as frame_doc.py lets them.
@@ -240,9 +243,9 @@ namespace BalloonParty.Editor
         // them every item but the shield and the snipe, a disco ball, a golden balloon and the free card it deals,
         // the mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations
         // that hold still, turn and cover, none on the bonus level, which has no threats. The other lances are the
-        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, two on the bonus
-        // level, the first popping a disco ball and the next plowing through the balloons it painted rainbow, and
-        // the closing one through a formation's cover into a bomb.
+        // Sharpshooter card's: one through a spinner the moment its line lines up with the shot, one on the bonus
+        // level's full board through a disco ball, its shields carrying it on through the balloons the ball painted
+        // rainbow, and the closing one through a formation's cover into a bomb.
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
@@ -252,7 +255,7 @@ namespace BalloonParty.Editor
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
-                granted: true, playOut: true, rainbowRun: true),
+                granted: true, playOut: true, full: true, shields: DiscoShields),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
@@ -317,10 +320,6 @@ namespace BalloonParty.Editor
         // The angle that fires along the spinner's line.
         private static float _lineAngle;
         private static Vector2Int _lineCentre;
-
-        // The lit nuke's count as its counter shows it (0 before one is lit), and the frame it last changed on.
-        private static int _fuseLeft;
-        private static int _fuseChangedAt;
 
         /// <summary>
         ///     Starts the shots into <paramref name="outDir" />; Play mode must be on, at the launch screen or about to
@@ -720,7 +719,6 @@ namespace BalloonParty.Editor
 
                 // Not a combination's own: a lit nuke that hasn't blown yet tells a late blast from a missed nuke.
                 using var lit = Resolve<ISubscriber<NukeArmedMessage>>().Subscribe(_ => Seen.Add("lit"));
-                using var count = Resolve<ISubscriber<NukeCountdownMessage>>().Subscribe(OnCountdown);
                 foreach (var highlight in Highlights)
                 {
                     if (_only.Length > 0 && Array.IndexOf(_only.Split(','), highlight.Name) < 0)
@@ -955,6 +953,11 @@ namespace BalloonParty.Editor
                 }
             }
 
+            if (highlight.Full)
+            {
+                FillBoard();
+            }
+
             var places = PlacesRoundTheMiddle();
             var needed = highlight.Gifts.Length + highlight.Items.Length + (highlight.Ripe ? 1 : 0);
             if (places.Count < needed)
@@ -999,6 +1002,34 @@ namespace BalloonParty.Editor
 
             await Seconds(GiftSettleSeconds);
             return true;
+        }
+
+        // Every empty slot from the top row down to the lowest balloon's gets a plain balloon.
+        private static void FillBoard()
+        {
+            var grid = Resolve<SlotGrid>();
+            var lowest = -1;
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (!grid.IsEmpty(col, row))
+                    {
+                        lowest = Math.Max(lowest, row);
+                    }
+                }
+            }
+
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row <= lowest; row++)
+                {
+                    if (grid.IsEmpty(col, row))
+                    {
+                        Expect(SceneStage.Place(nameof(BalloonType.Simple), col, row));
+                    }
+                }
+            }
         }
 
         // The golden balloon in the first of the places round the middle where the solver finds the clip's shot
@@ -1533,12 +1564,16 @@ namespace BalloonParty.Editor
             if (highlight.Granted)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
-                if (Resolve<IProjectileRegistry>().Loaded?.IsPiercing.Value != true)
+                var loaded = Resolve<IProjectileRegistry>().Loaded as IWriteableProjectileModel;
+                if (loaded?.IsPiercing.Value != true)
                 {
                     EndClip();
                     _why = "the ball loaded after the lead-in shot wasn't granted a lance";
                     return false;
                 }
+
+                // The solver reads the loaded ball's shields, so it aims the lance for where they carry it.
+                loaded.ShieldsRemaining.Value += highlight.Shields;
             }
             else
             {
@@ -1565,11 +1600,6 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
-            if (highlight.RainbowRun)
-            {
-                Resolve<ISnipeGuarantee>().GuaranteeNext();
-            }
-
             await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
@@ -1578,17 +1608,12 @@ namespace BalloonParty.Editor
                 await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
             }
 
-            if (highlight.RainbowRun && Seen.IsSupersetOf(highlight.Shown) && !await FilmRainbowRun(highlight.Name))
+            if (highlight.PlayOut)
             {
-                EndClip();
-                return false;
-            }
-
-            // A rainbow run has played out once its pierce is spent.
-            if (highlight.PlayOut && !highlight.RainbowRun)
-            {
+                // A ball given shields flies on through them: its flight is the clip.
                 var from = _filmFrame;
-                await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0, PlayOutLongestFrames);
+                await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0,
+                    highlight.Shields > 0 ? FlightFrames : PlayOutLongestFrames);
                 // A card won on the way (the golden balloon's) is revealed over the board: its balloon pops and the
                 // card's ribbons fly off it, all of which plays.
                 await FilmUntil(() => Resolve<ICardReveals>().Current.Value == null, RevealFrames);
@@ -1617,59 +1642,27 @@ namespace BalloonParty.Editor
             await FilmFiredAt(float.IsNaN(again) ? angle : again, kinds);
         }
 
-        // The ball after a disco ball's pop, a lance as the Sharpshooter grants it, fired once the wave has painted
-        // the board rainbow at the angle that scores the most: each rainbow balloon it plows through climbs its
-        // streak, as the paint can't for the shot that popped the disco ball (ShotPaintLedger). Filmed until its
-        // pierce is spent and a moment more. False when it wasn't a lance or no angle scores; why is in _why.
-        private static async Awaitable<bool> FilmRainbowRun(string name)
-        {
-            // The disco ball popped a tail's frames ago.
-            var waveFrames = Mathf.CeilToInt(Resolve<IBalloonsConfiguration>().DiscoWave.Seconds / Time.fixedDeltaTime);
-            var painted = Time.frameCount + waveFrames - TailFrames;
-            await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
-            await FilmFrames(Math.Max(0, painted - Time.frameCount));
-            var registry = Resolve<IProjectileRegistry>();
-            var lance = registry.Loaded;
-            if (lance?.IsPiercing.Value != true)
-            {
-                _why = "the ball loaded after the disco ball's pop wasn't granted a lance";
-                return false;
-            }
-
-            var answer = SceneStage.BestCombo("", spare: Golden);
-            var angle = AngleOf(answer);
-            Moments.AppendLine($"{name}, the lance through the rainbow balloons: {answer}");
-            if (float.IsNaN(angle))
-            {
-                _why = $"no angle for the lance through the rainbow balloons: {answer}";
-                return false;
-            }
-
-            Expect(SceneStage.Aim(angle));
-            await FilmFrames(AimFrames);
-            var again = Aim("", spare: Golden);
-            Expect(SceneStage.Fire(float.IsNaN(again) ? angle : again));
-            await FilmUntil(() => registry.IsInFlight(lance), AimFrames);
-            await FilmUntil(() => !registry.IsInFlight(lance) || !lance.IsPiercing.Value, FlightFrames);
-            await FilmFrames(TailFrames);
-            return true;
-        }
-
         // The ball fired at once and its flight filmed, as FilmShotAt films it after the aim line.
         private static async Awaitable FilmFiredAt(float angle, string kinds)
         {
-            _fuseLeft = 0;
-            Expect(SceneStage.Fire(angle));
             var wanted = new HashSet<string>(kinds.Split(','));
             wanted.Remove("");
-            await FilmUntil(() => wanted.Count > 0 && Seen.IsSupersetOf(wanted) || Resolve<IProjectileRegistry>().InFlightCount == 0,
-                FlightFrames);
-            await FilmFrames(TailFrames);
-            if (wanted.Contains("nuke"))
+            CheatState.NukeFuseSeconds = wanted.Contains("nuke") ? FuseSeconds : 0f;
+            try
             {
-                await SkipUntil(() => Seen.Contains("nuke") || NearFuseEnd(), NukeFrames);
-                await FilmUntil(() => Seen.Contains("nuke"), NukeFrames);
-                await FilmFrames(BlastFrames);
+                Expect(SceneStage.Fire(angle));
+                await FilmUntil(() => wanted.Count > 0 && Seen.IsSupersetOf(wanted)
+                    || Resolve<IProjectileRegistry>().InFlightCount == 0, FlightFrames);
+                await FilmFrames(TailFrames);
+                if (wanted.Contains("nuke"))
+                {
+                    await FilmUntil(() => Seen.Contains("nuke"), NukeFrames);
+                    await FilmFrames(BlastFrames);
+                }
+            }
+            finally
+            {
+                CheatState.NukeFuseSeconds = 0f;
             }
         }
 
@@ -1745,30 +1738,6 @@ namespace BalloonParty.Editor
                 FilmFrame();
                 await Awaitable.NextFrameAsync();
             }
-        }
-
-        // Whether the lit nuke's count is within a few frames of its last FuseKeptSeconds: a count steps once a
-        // second, so the step into them is due a second after the one before it.
-        private static bool NearFuseEnd()
-        {
-            if (_fuseLeft <= 0)
-            {
-                return false;
-            }
-
-            if (_fuseLeft <= FuseKeptSeconds)
-            {
-                return true;
-            }
-
-            return _fuseLeft == FuseKeptSeconds + 1
-                && Time.frameCount - _fuseChangedAt >= StepsIn(1f) - FuseCutLeadFrames;
-        }
-
-        private static void OnCountdown(NukeCountdownMessage countdown)
-        {
-            _fuseLeft = countdown.SecondsLeft;
-            _fuseChangedAt = Time.frameCount;
         }
 
         // Frames cut out of the clip: the game plays them at the clip's pace and their sound is taken and dropped,
@@ -2256,8 +2225,10 @@ namespace BalloonParty.Editor
             // spinner turns back onto it.
             internal readonly bool Aligned;
 
-            // After its shot pops a disco ball, the next ball, granted a lance, through the balloons it painted.
-            internal readonly bool RainbowRun;
+            // Its board filled from the top down to its lowest balloon before it is dressed, so a disco ball's wave
+            // has nearly all of it to paint, and the shields its granted lance is given on top of its own.
+            internal readonly bool Full;
+            internal readonly int Shields;
 
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
@@ -2316,7 +2287,7 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
-                bool seek = false, string setup = "", bool rainbowRun = false)
+                bool seek = false, string setup = "", bool full = false, int shields = 0)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2328,7 +2299,8 @@ namespace BalloonParty.Editor
                 Granted = granted;
                 PlayOut = playOut;
                 Aligned = aligned;
-                RainbowRun = rainbowRun;
+                Full = full;
+                Shields = shields;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

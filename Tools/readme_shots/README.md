@@ -73,7 +73,7 @@ they can score.
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | |
 | The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
-| The Sharpshooter's lance through a disco ball, then the next ball's lance through the board it turned rainbow | Bonus level | Night | |
+| The Sharpshooter's lance through a disco ball on a full board, its shields carrying it on through the board the ball turned rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
@@ -91,14 +91,14 @@ one angle sets off).
 A combination's clip cuts in half a second into the flight of a lead-in shot, the best one that leaves the
 combination standing, and shows at most 0.8 s of it. It then holds the combination's aim line for 0.4 s, aims
 again for the board as it has moved since, fires, and stays on the flight until the game has set off what the shot
-was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its blast, cut from there to the last second
-of its count, a few frames before that second's beep. The spinner's, the disco's and the closing clip's lances
+was aimed for and 0.6 s more, then ends. A nuke's clip runs on through its fuse and its blast, uncut: the nuke the
+shot lights counts one second after its heart rather than the game's three (`CheatState.NukeFuseSeconds`). The spinner's, the disco's and the closing clip's lances
 are the Sharpshooter card's, granted to the ball loaded after the lead-in shot (`ISnipeGuarantee`, as the card's
-own gifts give it), so that whole reload is shown, the lance's whirlwind with it. The disco's clip has a second
-lance, granted to the ball after the one that pops the disco ball: the wave's paint is booked to the shot that
-popped it (`ShotPaintLedger`), so only the next one can climb its streak on the rainbow balloons. It waits for
-the wave to paint the whole board, then fires at the angle that scores the most and stays on until its pierce
-is spent.
+own gifts give it), so that whole reload is shown, the lance's whirlwind with it. The disco's board is
+filled first, every empty slot from the top down to its lowest balloon, so the wave has nearly all of it to
+paint, and its lance is given two shields on top of its own: past the wall where its pierce is spent it flies on
+through the rainbow balloons at the streak it climbed on the way in (a shot's own paint scores at its streak
+without climbing it, `ShotPaintLedger`). The solver reads the loaded ball's shields, so it aims for that.
 The unbreakables already on the board go off it first (a new deal leaves the last one's line standing), then the
 spinner's five unbreakables are put down (in place of any balloon that carries no item, is no reward and a pop takes away)
 on a diagonal through a slot a spinner can turn round, the one
@@ -118,7 +118,7 @@ other clip shows a free card's reveal. The golden's and the closing clip play ou
 they stay on until the ball has landed (at most 1.5 s), then until a card won on the way has been revealed over
 the board (`ICardReveals`: its balloon pops and the card's ribbons fly off it, on `UnscaledClock`, so at its
 length though the film is made slower than real time), and at least 1.2 s, so the free card's reveal and the
-bomb's blast are seen through; the disco's is on until a moment after its rainbow lance's pierce is spent. All
+bomb's blast are seen through; the disco's is on until its ball has landed, however long it flies. All
 three hold level-ups from the shot on (`CheatState.HoldLevelUp`; the
 score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. What a clip cuts
 out is played at its pace with its sound dropped, so the sound keeps time. Every frame from the board's deal on

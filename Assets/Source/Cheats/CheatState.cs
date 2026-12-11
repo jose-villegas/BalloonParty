@@ -103,6 +103,11 @@ namespace BalloonParty.Cheats
         /// <c>UnbreakableFormationService</c>.</summary>
         public static bool CheapestFormationSpot;
 
+        /// <summary>When above 0, a lit nuke counts this many seconds to its blast instead of the configured count
+        /// (its heart still flashes first). Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its clip
+        /// shows the whole fuse; read by <c>NukeFuse</c>.</summary>
+        public static float NukeFuseSeconds;
+
         /// <summary>When set, the next free card (a golden balloon's) is this kind's, if the deck can deal it, and
         /// the flag clears. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its golden balloon deals the
         /// card it is about; read by <c>RunUpgrades</c>.</summary>

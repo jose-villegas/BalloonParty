@@ -1439,13 +1439,16 @@ namespace BalloonParty.Editor.Staging
             out bool emptyBoard)
         {
             var itemConfig = container.Resolve<IItemConfiguration>();
+            // The ball in the thrower carries the run's shields, and any given to it since it loaded.
+            var loaded = container.Resolve<IProjectileRegistry>().Loaded;
             var context = ShotBoardGather.Gather(
                 container.Resolve<SlotGrid>(), container.Resolve<IProjectileFlightConfig>(),
-                container.Resolve<IWeaponStats>().StartingShields, container.Resolve<ISlotGridConfig>(),
+                loaded?.ShieldsRemaining.Value ?? container.Resolve<IWeaponStats>().StartingShields,
+                container.Resolve<ISlotGridConfig>(),
                 container.Resolve<IBalloonsConfiguration>(), itemConfig, thrower, container.Resolve<ThrowerSettings>(),
                 container.Resolve<IGamePalette>(), container.Resolve<IActiveLevelParameters>(),
                 container.Resolve<IRunConfig>(), 0f, container.Resolve<BalloonBalancer>().SecondsUntilNextPulse,
-                container.Resolve<IProjectileRegistry>().Loaded,
+                loaded,
                 ShotBumperLayer.Gather(
                     container.Resolve<IBumperField>(), container.Resolve<IBumperBounceRule>(),
                     container.Resolve<IMushroomSettings>(), itemConfig));

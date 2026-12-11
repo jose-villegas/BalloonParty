@@ -55,7 +55,22 @@ namespace BalloonParty.Balloon.Reward
         internal bool IsRunning => _nuke != null;
 
         // From the arming hit to the blast: the heart's flashing, then the count.
-        private float TotalSeconds => _settings.HeartSeconds + _settings.Seconds;
+        private float TotalSeconds => _settings.HeartSeconds + CountSeconds;
+
+        private float CountSeconds
+        {
+            get
+            {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+                if (BalloonParty.Cheats.CheatState.NukeFuseSeconds > 0f)
+                {
+                    return BalloonParty.Cheats.CheatState.NukeFuseSeconds;
+                }
+#endif
+
+                return _settings.Seconds;
+            }
+        }
 
         public NukeFuse(
             ISubscriber<ActorHitMessage> hitSubscriber,
