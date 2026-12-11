@@ -763,7 +763,8 @@ namespace BalloonParty.Editor
                 SetAngle(highlight.Angle);
                 await Seconds(BoardSettleSeconds);
                 await WarmUp();
-                if (!await Dress(highlight))
+                // A full board is dressed after its lead-in shot, which would clear much of it.
+                if (!highlight.Full && !await Dress(highlight))
                 {
                     Missed(highlight, attempt, _why);
                     continue;
@@ -1572,6 +1573,16 @@ namespace BalloonParty.Editor
                 loaded.ShieldsRemaining.Value += highlight.Shields;
             }
 
+            if (highlight.Full)
+            {
+                // Once the lead-in ball has landed, so it can't fly on into the balloons filled in.
+                await PassUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0, FlightFrames);
+                if (!await Dress(highlight))
+                {
+                    return false;
+                }
+            }
+
             if (highlight.Aligned)
             {
                 var along = await FilmAlongTheLine(highlight);
@@ -2218,8 +2229,9 @@ namespace BalloonParty.Editor
             // spinner turns back onto it.
             internal readonly bool Aligned;
 
-            // Its board filled from the top down to its lowest balloon before it is dressed, so a disco ball's wave
-            // has nearly all of it to paint, and the shields its granted lance is given on top of its own.
+            // Its board filled from the top down to its lowest balloon before it is dressed, after the lead-in shot
+            // (off camera), so a disco ball's wave has nearly all of it to paint, and the shields its granted lance
+            // is given on top of its own.
             internal readonly bool Full;
             internal readonly int Shields;
 
