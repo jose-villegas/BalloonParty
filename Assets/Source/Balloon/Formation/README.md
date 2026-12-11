@@ -3,7 +3,7 @@
 Unbreakable balloons keep one clock, the **beat** (`BeatSeconds`, 1.7 s of play), and every
 `BeatsPerCycle` (2) beats make a **cycle** (3.4 s). An unbreakable snake steps `SnakeStepsPerBeat` (2) times
 a beat, on the beat and the off-beat (every 0.85 s), so it walks quicker than the tough snake. When two or more are on the board, they gather into a
-**formation**. The whole board reshapes together, every `ReshapeEveryCycles` (3) cycles (10.2 s): on a reshape
+**formation**. The whole board reshapes together, every `ReshapeEveryCycles` (6) cycles (20.4 s): on a reshape
 every formation switches to a different shape and the free unbreakables form up, and in between every
 formation holds the shape it has, whatever the shape. While a formation stands, its members float in midair: the balloons below rise until they reach the
 formation, and spawn lines stop under it. An unbreakable left alone, in no formation, roams: it jumps toward
@@ -47,7 +47,7 @@ right through it, and a cycle that
 falls due in the glide runs in the balance after it. A ring or a spinner turns once a beat (`TurnOnTheBeat`), on the beat
 and not on a snake's off-beat step; one formed or re-planned in the balance that turns it waits for the
 next beat. The service counts the cycles it arranges in the run (a run reset starts the count over). The run's first
-cycle and every `ReshapeEveryCycles` (3) after it is a **reshape**, one for the whole board: only then does a
+cycle and every `ReshapeEveryCycles` (6) after it is a **reshape**, one for the whole board: only then does a
 formation change shape or the free unbreakables form up, so one that arrives or is set free between
 reshapes stays red until the next. Turning back is one beat for the whole board too: every
 `TurnReverseEveryCycles` (4) cycles every ring and every spinner standing turns the other way, together. A
@@ -88,7 +88,7 @@ bubbles' merging as well as the unbreakables.
 3. **Moving in.** The service hands each member's move to the balancer's relocate routine. That is the
    same routine roam jumps use, so the members glide in at their normal speed. Each member is marked
    in formation (`IWriteableFormationMember.SetInFormation`).
-4. **Holding.** Every shape holds until the board's next reshape, `ReshapeEveryCycles` (3) cycles on. In
+4. **Holding.** Every shape holds until the board's next reshape, `ReshapeEveryCycles` (6) cycles on. In
    between, nothing moves but a snake's steps and the rings' and spinners' turns. They turn the other way on the
    board-wide beat (see "The clock").
 5. **Changing.** On the next reshape every formation changes, all of them together. Each member first rolls `JoinSnakeChance` (0.35) to
@@ -230,8 +230,8 @@ the way a clock hand turns about its pin.
   cover or a ring does, and gets no ring of light.
 - **Heading.** Each member except the middle one heads along its own arc round the centre, the way it is turning,
   and is marked walking. The middle member keeps the heading it has and is not marked walking.
-- **Holding and changing.** A spinner holds until the board's next reshape (3 cycles are 6 beats, a whole
-  turn, so it stands as it formed unless a turn back fell in between), weighs `SpinnerWeight` (1) in the pick,
+- **Holding and changing.** A spinner holds until the board's next reshape (6 cycles are 12 beats, two whole
+  turns, so it stands as it formed unless a turn back fell in between), weighs `SpinnerWeight` (1) in the pick,
   then changes shape like any other formation, and drops out of its formation below `MinMembers` like any other.
 
 The shot solver does not predict a spinner's turn either.
@@ -537,7 +537,7 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
   every `ToughSnakeStepSeconds`, and it keeps out of the bottom `HorizontalBottomClearance` rows)
 - `MinMembers` (2) and `MaxMembers` (5)
 - the clock: `BeatSeconds` (1.7: seconds of play between beats), `BeatsPerCycle` (2, so a cycle is 3.4 s),
-  `ReshapeEveryCycles` (3: cycles between the board's reshapes, 10.2 s) and `SnakeStepsPerBeat` (2: an
+  `ReshapeEveryCycles` (6: cycles between the board's reshapes, 20.4 s) and `SnakeStepsPerBeat` (2: an
   unbreakable snake steps on the beat and the off-beat, every 0.85 s)
 - `LoneHoldCycles` (3, a lone unbreakable's rest between moves)
 - `BottomClearance` (2) and `HorizontalBottomClearance` (4, for horizontal lines)

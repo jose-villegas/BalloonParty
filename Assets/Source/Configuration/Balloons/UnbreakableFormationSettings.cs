@@ -75,7 +75,7 @@ namespace BalloonParty.Configuration.Balloons
 
         [Tooltip("Cycles between the board's reshapes. On a reshape every formation changes shape at once and the " +
                  "free unbreakables form up; in between every formation holds its shape, whatever it is.")]
-        [SerializeField] [Min(1)] private int _reshapeEveryCycles = 3;
+        [SerializeField] [Min(1)] private int _reshapeEveryCycles = 6;
 
         [Tooltip("Steps an unbreakable snake takes each beat, evenly spaced: 2 = on the beat and the off-beat, " +
                  "so it walks quicker than the tough snake while keeping the unbreakables' rhythm.")]

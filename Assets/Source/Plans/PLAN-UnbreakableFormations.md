@@ -212,7 +212,7 @@ playtest. The questions below may change them.
 | `BottomClearance` | 2 | Bottom rows a formation never uses |
 | `ShapeWeights` | per shape | How often each shape is picked (see open questions) |
 | `RingMinMembers` / `RingMaxMembers` | 4 / 5 | Members of a ring; never six, so one slot round the centre stays open |
-| `ReshapeEveryCycles` | 3 | Cycles between the board's reshapes; every shape holds until the next, all changing together |
+| `ReshapeEveryCycles` | 6 | Cycles between the board's reshapes; every shape holds until the next, all changing together |
 | `TurnReverseEveryCycles` | 4 | Cycles between the beats on which every ring and spinner turns the other way, all together (0: never turns back) |
 | `SpinnerMaxMembers` / `SpinnerWeight` | 5 / 1 | A spinner's longest line (3 or 5), and its pick weight |
 | `RingWeight` / `RingWeightAfterSnake` | 1 / 4 | Pick weight, and its multiplier for a snake done walking |

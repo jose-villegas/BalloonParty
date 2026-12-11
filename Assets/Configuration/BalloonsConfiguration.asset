@@ -347,7 +347,7 @@ MonoBehaviour:
     _maxMembers: 5
     _beatSeconds: 1.7
     _beatsPerCycle: 2
-    _reshapeEveryCycles: 3
+    _reshapeEveryCycles: 6
     _snakeStepsPerBeat: 2
     _loneHoldCycles: 3
     _bottomClearance: 2
