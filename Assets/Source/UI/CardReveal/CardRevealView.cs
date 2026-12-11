@@ -159,7 +159,7 @@ namespace BalloonParty.UI.CardReveal
             _cardReveals.AttachStage();
             _attached = true;
             _subscriptions = new CompositeDisposable(
-                _ascendStarted.Subscribe(_ => _ascentStartedAt = Time.unscaledTime),
+                _ascendStarted.Subscribe(_ => _ascentStartedAt = UnscaledClock.Now),
                 _cardReveals.Current.Subscribe(OnReveal));
         }
 
@@ -419,7 +419,7 @@ namespace BalloonParty.UI.CardReveal
             try
             {
                 // From before the sheet's wait: a reveal whose sheet came late still leaves with its ascent.
-                var startedAt = Time.unscaledTime;
+                var startedAt = UnscaledClock.Now;
                 var pop = SheetOf(reveal.Pop);
                 var sheet = await _sheets.GetAsync(pop, token);
                 if (sheet == null)
@@ -483,14 +483,14 @@ namespace BalloonParty.UI.CardReveal
                 }
 
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += UnscaledClock.DeltaTime;
             }
         }
 
         // Moves both ribbons on, and says how far through their exit they are (0 to 1).
         private float FlyRibbons(float revealStartedAt)
         {
-            var now = Time.unscaledTime;
+            var now = UnscaledClock.Now;
             var exitSeconds = Mathf.Max(0.01f, _settings.RibbonExitSeconds);
             if (float.IsNaN(_releasedAt))
             {
@@ -724,7 +724,8 @@ namespace BalloonParty.UI.CardReveal
             return seconds > 0f ? Mathf.Clamp01(elapsed / seconds) : 1f;
         }
 
-        // On unscaled time, like the heads-ups: slow-motion beats don't stretch the reveal.
+        // On unscaled time, like the heads-ups: slow-motion beats don't stretch the reveal. The recorded clock
+        // (UnscaledClock), so a recording slower than real time shows the reveal at its length.
         private static async UniTask AnimateAsync(float seconds, Action<float> step, CancellationToken token)
         {
             var elapsed = 0f;
@@ -732,7 +733,7 @@ namespace BalloonParty.UI.CardReveal
             {
                 step(elapsed / seconds);
                 await UniTask.Yield(PlayerLoopTiming.Update, token);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += UnscaledClock.DeltaTime;
             }
 
             step(1f);
@@ -802,8 +803,7 @@ namespace BalloonParty.UI.CardReveal
         {
             try
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(_settings.BonusRibbonDelaySeconds), DelayType.UnscaledDeltaTime,
-                    PlayerLoopTiming.Update, token);
+                await AnimateAsync(_settings.BonusRibbonDelaySeconds, _ => { }, token);
                 piece.gameObject.SetActive(true);
                 piece.Show(_localizer.Get(LocalizationKeys.Cards.BonusRibbon));
                 var total = _settings.BonusRibbonSeconds;
@@ -813,7 +813,7 @@ namespace BalloonParty.UI.CardReveal
                 {
                     piece.Fly(elapsed, Mathf.Clamp01((elapsed - (total - exitSeconds)) / exitSeconds), _settings);
                     await UniTask.Yield(PlayerLoopTiming.Update, token);
-                    elapsed += Time.unscaledDeltaTime;
+                    elapsed += UnscaledClock.DeltaTime;
                 }
 
                 piece.gameObject.SetActive(false);

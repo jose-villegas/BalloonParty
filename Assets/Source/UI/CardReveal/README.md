@@ -31,7 +31,8 @@ baked too. It doesn't hold the board.
 
 ## A reveal, step by step
 
-All on unscaled time, so slow-motion beats don't stretch it.
+All on unscaled time, so slow-motion beats don't stretch it: `Shared/UnscaledClock`, on which a recording made
+slower than real time (the README's film) still shows it at its length.
 
 1. The balloon is tinted `BalloonColor` (silver), none of the board's colours, so it reads as the prize. It floats up from below the way a balloon let go does (`FloatOffset`, tested): rising like a spring, a little past its place (`RiseOvershoot`) at its highest after `RiseSeconds`, then bobbing back to rest over `HoldBeforePopSeconds`, swaying side to side (`RiseSway`, `RiseSwaySeconds`) and leaning into the sway (`RiseTilt`), the sway dying away. It pops square at its place, so the rubber falls straight down. The ribbons show faintly inside it.
 2. A pushpin pricks it (`PinPose`, tested). The pin is baked as the rubber is (`Tools/art/balloon_pop/bake_pin.py`) and lit by the same shader, its head (`PinHeadColor`, red) and needle (`PinNeedleColor`, steel) tinted apart. It comes in along the angle it was baked at (`PinLean`), from `PinEnterDistance` away, fading in and easing to hover `PinHoverDistance` from the pop's puncture (`PopPunctures`: where the bake's tear starts, which the bake prints), draws back `PinWindupDistance`, and jabs in, speeding up, `PinDepth` into the rubber. The needle goes in as the balloon comes to rest, and the pop starts then, so the tear opens from it. It stays in for `PinStaySeconds` as the rubber tears, then the burst throws it back (`PinRecoilDistance`) as it fades (`PinLeaveSeconds`). With no pin built, the balloon pops on its own.

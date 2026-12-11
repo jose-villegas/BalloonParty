@@ -168,6 +168,9 @@ namespace BalloonParty.Editor
         private const int PlayOutLandedFrames = 10;
         private const int RevealFrames = 400;
 
+        // A golden balloon as the solver names it: only its own clip pops one.
+        private const string Golden = "golden";
+
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits, cut out, for the spinner to come round to it (six beats), and how long the aim
         // line is held along it before the turn back onto it.
@@ -1549,7 +1552,7 @@ namespace BalloonParty.Editor
                 return along;
             }
 
-            var angle = Aim(highlight.Shot, highlight.Lance, highlight.Then);
+            var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
                 EndClip();
@@ -1567,7 +1570,7 @@ namespace BalloonParty.Editor
                 Resolve<ISnipeGuarantee>().GuaranteeNext();
             }
 
-            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.Then), highlight.Shot);
+            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmBriefly(() => Thrower()?.IsReadyToFire() == true, ReloadShownFrames);
@@ -1581,7 +1584,8 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            if (highlight.PlayOut)
+            // A rainbow run has played out once its pierce is spent.
+            if (highlight.PlayOut && !highlight.RainbowRun)
             {
                 var from = _filmFrame;
                 await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0, PlayOutLongestFrames);
@@ -1632,7 +1636,7 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            var answer = SceneStage.BestCombo("");
+            var answer = SceneStage.BestCombo("", spare: Golden);
             var angle = AngleOf(answer);
             Moments.AppendLine($"{name}, the lance through the rainbow balloons: {answer}");
             if (float.IsNaN(angle))
@@ -1643,7 +1647,7 @@ namespace BalloonParty.Editor
 
             Expect(SceneStage.Aim(angle));
             await FilmFrames(AimFrames);
-            var again = Aim("");
+            var again = Aim("", spare: Golden);
             Expect(SceneStage.Fire(float.IsNaN(again) ? angle : again));
             await FilmUntil(() => registry.IsInFlight(lance), AimFrames);
             await FilmUntil(() => !registry.IsInFlight(lance) || !lance.IsPiercing.Value, FlightFrames);
@@ -2270,6 +2274,11 @@ namespace BalloonParty.Editor
             // A frame setup (relative to the repository) whose written board the clip plays; empty for a dealt one.
             internal readonly string Setup;
 
+            // What its shot leaves standing: what the next ball's shot is for, and a golden balloon when the clip
+            // isn't one's, whose free card's reveal belongs to the clip that is.
+            internal string ShotSpare =>
+                Shown.Contains(Golden) ? Then : string.Join(",", Then, Golden).Trim(',');
+
             // What the game must set off for the clip to be kept.
             internal HashSet<string> Shown => SetOf(Shot + "," + Then);
 
@@ -2278,7 +2287,7 @@ namespace BalloonParty.Editor
             {
                 get
                 {
-                    var spare = new HashSet<string>(Shown);
+                    var spare = new HashSet<string>(Shown) { Golden };
                     foreach (var gift in Gifts)
                     {
                         spare.Add(gift.ToString().ToLowerInvariant());
