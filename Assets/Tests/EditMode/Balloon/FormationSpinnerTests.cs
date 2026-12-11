@@ -118,6 +118,20 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
+        public void TryTurn_MembersPivotOnTheCentre_AndTheBalloonsTheyTradeWithGoStraight()
+        {
+            AddLine(Centre, 0, 2);
+            var traded = PlaceBalloon(Along(Centre, 1, 1));
+
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves));
+
+            foreach (var move in _moves)
+            {
+                Assert.AreEqual(ReferenceEquals(move.Actor, traded) ? null : Centre, move.Pivot);
+            }
+        }
+
+        [Test]
         public void TryTurn_BlockedBySomethingItCannotTradeWith_ReturnsFalseWithNoMoves(
             [Values("unbreakable", "tough", "anchored")] string blocker, [Values(1, 2)] int arm)
         {

@@ -31,6 +31,9 @@ namespace BalloonParty.Balloon.Controller
         // (near-)zero-length path makes DOTween's ConvertToConstantPathPerc divide 0/0 into NaN positions.
         private const float DegenerateMoveSqrEpsilon = 1e-6f;
 
+        // The waypoints a pivoting move's arc is drawn through: ten degrees apart over a spinner's 60° turn.
+        private const int TurnArcSteps = 6;
+
         // Higher priority intervenes first; equal priorities keep the sweep's original order.
         private static readonly Comparison<RoamCandidate> ByRoamOrder = (a, b) =>
             a.Priority != b.Priority ? b.Priority - a.Priority : a.Order - b.Order;
@@ -51,7 +54,12 @@ namespace BalloonParty.Balloon.Controller
         private readonly Action<IWriteableDynamicSlotActor, Vector2Int> _relocateActor;
         private readonly Action<IReadOnlyList<SlotMove>> _relocateActors;
         private readonly List<ISlotActorView> _liftedViews = new();
+        private readonly List<Vector2Int> _liftedFrom = new();
         private readonly Dictionary<IWriteableDynamicSlotActor, List<Vector3>> _paths = new();
+
+        // How long the glide of an actor that turns round a pivot this balance takes: the same for every actor of
+        // the turn, so a spinner's line turns as one.
+        private readonly Dictionary<IWriteableDynamicSlotActor, float> _turnSeconds = new();
         private readonly List<PressurePropagation.Move> _pressureMoves = new();
         private readonly List<PressurePropagation.Move> _probeMoves = new();
         private readonly List<BalanceMove> _balanceMoves = new();
@@ -200,8 +208,10 @@ namespace BalloonParty.Balloon.Controller
             view.TweenTracker.Kill();
             viewTransform.DOKill();
 
-            // Direct movers skip the resolve's intermediate waypoints and glide straight to the end.
-            var directMotion = actor is IBalanceInfluence { DirectBalanceMotion: true } && path.Count > 1;
+            // Direct movers skip the resolve's intermediate waypoints and glide straight to the end; a turn keeps
+            // its arc.
+            var turning = _turnSeconds.TryGetValue(actor, out var turnSeconds);
+            var directMotion = !turning && actor is IBalanceInfluence { DirectBalanceMotion: true } && path.Count > 1;
 
             // A (near-)zero-length move has nothing to animate — complete it inline. (The old DOTween
             // path also NaN'd here, but a zero-length Catmull-Rom is simply a stationary point.)
@@ -221,13 +231,10 @@ namespace BalloonParty.Balloon.Controller
 
                 // Distance ÷ speed keeps the settle at a constant speed: a three-cell rise takes three
                 // times as long as a one-cell hop instead of both racing to a fixed duration.
-                var speed = _balloonsConfig.ResolveMoveSpeed(
-                    actor is IBalanceInfluence influence ? influence.MoveSpeed : 0f);
-
                 _motionTicker.StartBalanceMove(
                     (IBalloonMotionView)view,
                     waypoints,
-                    waypoints.PolylineLength() / speed,
+                    turning ? turnSeconds : waypoints.PolylineLength() / MoveSpeed(actor),
                     _disturbanceField,
                     _disturbanceField.GetProfile(StampSource.BalloonPath),
                     _finalizeBalanceMove,
@@ -419,17 +426,29 @@ namespace BalloonParty.Balloon.Controller
 
         // A batch of formation moves at once: every actor leaves its slot before any lands, so the batch may trade
         // slots among its actors (a tough snake walking into a balloon sends it round to the slot its tail leaves).
+        // The moves that pivot (a spinner's members) glide along their arcs round the pivot, all in the time the
+        // longest arc takes, so the line they make turns about its middle as one. One already moving this balance
+        // goes straight on.
         private void RelocateActors(IReadOnlyList<SlotMove> moves)
         {
             _liftedViews.Clear();
+            _liftedFrom.Clear();
+            var turnSeconds = 0f;
             for (var i = 0; i < moves.Count; i++)
             {
                 var actor = moves[i].Actor;
                 var from = actor.SlotIndex.Value;
                 _liftedViews.Add(_grid.ViewAt(from));
+                _liftedFrom.Add(from);
                 _balancePathHolder.Reserve(actor, from);
                 _balancePathHolder.Reserve(actor, moves[i].Target);
                 _grid.Remove(from);
+                if (moves[i].Pivot is { } pivot)
+                {
+                    var arc = TurnArc.Length(_grid.IndexToWorldPosition(pivot), _grid.IndexToWorldPosition(from),
+                        _grid.IndexToWorldPosition(moves[i].Target));
+                    turnSeconds = Mathf.Max(turnSeconds, arc / MoveSpeed(actor));
+                }
             }
 
             for (var i = 0; i < moves.Count; i++)
@@ -437,10 +456,27 @@ namespace BalloonParty.Balloon.Controller
                 var actor = moves[i].Actor;
                 _grid.Place(actor, _liftedViews[i], moves[i].Target);
                 actor.IsStable.Value = false;
-                RecordPath(actor, _grid.IndexToWorldPosition(moves[i].Target));
+                if (moves[i].Pivot is { } pivot && !_paths.ContainsKey(actor))
+                {
+                    var path = ListPool<Vector3>.Get();
+                    TurnArc.Points(_grid.IndexToWorldPosition(pivot), _grid.IndexToWorldPosition(_liftedFrom[i]),
+                        _grid.IndexToWorldPosition(moves[i].Target), TurnArcSteps, path);
+                    _paths[actor] = path;
+                    _turnSeconds[actor] = turnSeconds;
+                }
+                else
+                {
+                    RecordPath(actor, _grid.IndexToWorldPosition(moves[i].Target));
+                }
             }
 
             _liftedViews.Clear();
+            _liftedFrom.Clear();
+        }
+
+        private float MoveSpeed(IWriteableDynamicSlotActor actor)
+        {
+            return _balloonsConfig.ResolveMoveSpeed(actor is IBalanceInfluence influence ? influence.MoveSpeed : 0f);
         }
 
         // Empty slots that need no further settling (row 0 or fully supported) — legal roam destinations.
@@ -571,6 +607,7 @@ namespace BalloonParty.Balloon.Controller
             }
 
             _paths.Clear();
+            _turnSeconds.Clear();
         }
 
         private async UniTaskVoid BalanceNextFrameAsync(int generation)

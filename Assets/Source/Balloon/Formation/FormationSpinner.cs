@@ -95,8 +95,8 @@ namespace BalloonParty.Balloon.Formation
 
         /// <summary>
         ///     Plans one turn into <paramref name="moves" />: the member on <paramref name="centre" /> stays, each
-        ///     other member goes 60° round it at its own distance, and a balloon it lands on takes the slot it
-        ///     left. False, with no moves, when a member stands on none of the lines through the centre, when a
+        ///     other member goes 60° round it at its own distance (a move pivoting on the centre), and a balloon it
+        ///     lands on takes the slot it left. False, with no moves, when a member stands on none of the lines through the centre, when a
         ///     slot the line would turn into is off the board or holds something it can't trade places with
         ///     (<see cref="SnakeWalk.IsOpen" />), or when the turn would close <paramref name="wall" /> (null
         ///     checks nothing).
@@ -130,7 +130,7 @@ namespace BalloonParty.Balloon.Formation
                     return false;
                 }
 
-                moves.Add(new SlotMove(members[i], target));
+                moves.Add(new SlotMove(members[i], target, centre));
             }
 
             if (ClosesWall(members, wall, moves))

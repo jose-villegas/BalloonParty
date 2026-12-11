@@ -28,7 +28,8 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 | `FormationSpinner` | A spinner's geometry, pure: whether a slot can be a spinner's centre, the plan of one turn (each member 60° round the middle member at its own distance, balloons in the way traded out), and where a slot lies on the lines through a centre |
 | `FormationRing` | A ring's geometry, pure: whether a slot can be a ring's centre, the plan of one turn (each member to the next neighbour round the centre, balloons in the way traded out), and which way a snake's head leads a ring |
 | `SnakeBody` | Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left |
-| `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands |
+| `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a `Pivot` (a spinner's member) glides round that slot rather than straight |
+| `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
 | `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it |
 | `FormationAssignment` | One member and the slot it goes to |
 | `StandingFormation` | One standing formation: its members, its shape, the waves it has left to hold, whether a member was pierced since it formed, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (`TurnCentre`) and its turning way |
@@ -213,7 +214,9 @@ the way a clock hand turns about its pin.
   other diagonal, flat again. Six beats bring every member back to its own slot. The middle member stays where it
   is. A member one slot out goes to the next neighbour of the centre, and a member two slots out goes to the next
   slot two out (`FormationSpinner.TryTurn`). A balloon a member lands on trades places to the slot that member
-  left, as one batch (`SlotMove`). The spinner starts the way at random, and turns the other way on the same
+  left, as one batch (`SlotMove`). Each member glides along its arc round the centre (`TurnArc`), all of them in
+  the time the longest arc takes, so the line turns about its middle as one; the balloons traded out go
+  straight. The spinner starts the way at random, and turns the other way on the same
   board-wide beat as the rings (see "The clock").
 - **Boxed in.** As for a ring: blocked one way, it turns back at once and tries the other way in the same tick;
   blocked both ways, it misses the beat. A member a lance plowed stops the whole spinner until the discharge. The
