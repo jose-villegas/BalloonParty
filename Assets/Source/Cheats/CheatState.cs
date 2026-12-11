@@ -103,6 +103,12 @@ namespace BalloonParty.Cheats
         /// <c>UnbreakableFormationService</c>.</summary>
         public static bool CheapestFormationSpot;
 
+        /// <summary>While true, a standing formation keeps its shape and its place on a reshape (a ring or a spinner
+        /// still turns on the beat), free unbreakables form on every cycle rather than only on a reshape, and no
+        /// reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the rings it puts down
+        /// stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
+        public static bool KeepFormations;
+
         /// <summary>When above 0, a lit nuke counts this many seconds to its blast instead of the configured count
         /// (its heart still flashes first). Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its clip
         /// shows the whole fuse; read by <c>NukeFuse</c>.</summary>
@@ -158,6 +164,7 @@ namespace BalloonParty.Cheats
             FreeCard = null;
             HoldLevelUp = false;
             CheapestFormationSpot = false;
+            KeepFormations = false;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;
             AnyCheatUsed = false;

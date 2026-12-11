@@ -785,6 +785,7 @@ namespace BalloonParty.Editor
             {
                 CheatState.FormationShapes = highlight.Formation;
                 CheatState.CheapestFormationSpot = highlight.Aligned || highlight.Formation == FormationShapes.Ring;
+                CheatState.KeepFormations = highlight.Formation == FormationShapes.Ring;
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
@@ -857,6 +858,7 @@ namespace BalloonParty.Editor
             {
                 CheatState.FormationShapes = FormationShapes.None;
                 CheatState.CheapestFormationSpot = false;
+                CheatState.KeepFormations = false;
                 CheatState.BlockLevelUp = false;
                 Time.captureDeltaTime = Time.fixedDeltaTime;
                 await Build(board);
@@ -2432,6 +2434,7 @@ namespace BalloonParty.Editor
             CheatState.HoldLevelUp = false;
             CheatState.FreeCard = null;
             CheatState.CheapestFormationSpot = false;
+            CheatState.KeepFormations = false;
             CheatState.TimeOfDaySpeedScale = 1f;
             CheatState.StartLevel = 1;
             CheatState.AnyCheatUsed = false;

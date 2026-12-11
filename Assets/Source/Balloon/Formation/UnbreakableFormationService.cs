@@ -183,7 +183,7 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal void RollReinforcementsAtWaveStart()
         {
-            if (_settings != null && _settings.Enabled)
+            if (_settings != null && _settings.Enabled && !KeepFormations())
             {
                 RollReinforcements();
             }
@@ -215,9 +215,14 @@ namespace BalloonParty.Balloon.Formation
             {
                 _cycles++;
                 TurnBackOnTheBeat();
-                if ((_cycles - 1) % Mathf.Max(1, _settings.ReshapeEveryCycles) == 0)
+                var reshape = (_cycles - 1) % Mathf.Max(1, _settings.ReshapeEveryCycles) == 0;
+                if (reshape && !KeepFormations())
                 {
                     ChangeFormations(relocate);
+                }
+
+                if (reshape || KeepFormations())
+                {
                     FormFromFreeUnbreakables(relocate);
                 }
 
@@ -1708,6 +1713,15 @@ namespace BalloonParty.Balloon.Formation
             var from = new Vector2Int(2, 2);
             Vector2 step = _grid.IndexToWorldPosition(HexCoordinates.Step(from, direction)) - _grid.IndexToWorldPosition(from);
             return step.sqrMagnitude > 0f ? step.normalized : Vector2.right;
+        }
+
+        private static bool KeepFormations()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return BalloonParty.Cheats.CheatState.KeepFormations;
+#else
+            return false;
+#endif
         }
 
         private int PickIndex(int count)
