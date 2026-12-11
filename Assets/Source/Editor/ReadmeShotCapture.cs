@@ -789,7 +789,8 @@ namespace BalloonParty.Editor
                     continue;
                 }
 
-                if (!highlight.Lance && float.IsNaN(Aim(highlight.Shot)))
+                // The rings' shot is looked for after each of their turns (AimAfterATurn), not only as they stand.
+                if (!highlight.Lance && highlight.Formation != FormationShapes.Ring && float.IsNaN(Aim(highlight.Shot)))
                 {
                     Missed(highlight, attempt, $"no angle sets off {highlight.Shot}");
                     continue;
