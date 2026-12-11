@@ -172,6 +172,10 @@ namespace BalloonParty.Editor
         // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
         private const int DiscoShields = 6;
 
+        // How far from straight up a steep shot may go. Up the middle of a full board, its shields bounce it off the
+        // ceiling and the floor, each pass a little to the side of the last, through the rest of the board.
+        private const float SteepTilt = 15f;
+
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits for the spinner to come round to it (six beats), how many beats of its turning
         // the clip shows before it lines up, and how long the aim line is held along it before the turn back onto
@@ -279,7 +283,7 @@ namespace BalloonParty.Editor
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
-                granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true),
+                granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true, steep: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
@@ -1737,6 +1741,13 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
+        // The combination's own shot, steep when it is to be.
+        private static float AimFor(Highlight highlight)
+        {
+            return AngleOf(SceneStage.BestCombo(highlight.Shot, highlight.Lance, highlight.ShotSpare,
+                tilt: highlight.Steep ? SteepTilt : float.PositiveInfinity));
+        }
+
         // The rings' shot: the angle that traps the ball best inside one ring, RingRicochets ricochets at least; NaN
         // when no angle makes that many. The run may go on past the rings' next turn, which the solver doesn't see:
         // it parts from the game's after a few ricochets anyway.
@@ -1833,7 +1844,7 @@ namespace BalloonParty.Editor
                 return await FilmRingShots(highlight);
             }
 
-            var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
+            var angle = AimFor(highlight);
             if (float.IsNaN(angle))
             {
                 _why = $"no angle sets off {highlight.Shot}";
@@ -1885,8 +1896,7 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
-            await FilmShotAt(angle, () => rings ? AimForRicochets() : Aim(highlight.Shot, highlight.Lance,
-                highlight.ShotSpare), highlight.Shot);
+            await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
@@ -2635,6 +2645,9 @@ namespace BalloonParty.Editor
             // It stays on until its ball has landed however long it flies, its flight being the clip.
             internal readonly bool Landed;
 
+            // Its shot the best within SteepTilt of straight up.
+            internal readonly bool Steep;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2693,7 +2706,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false)
+                bool landed = false, bool steep = false)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2709,6 +2722,7 @@ namespace BalloonParty.Editor
                 Shields = shields;
                 Low = low;
                 Landed = landed;
+                Steep = steep;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
