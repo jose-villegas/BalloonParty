@@ -1,5 +1,7 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1MushroomChainState.html":[5,0,0,13,50],
+"structBalloonParty_1_1Shared_1_1MushroomChainState.html":[6,0,0,13,50],
 "structBalloonParty_1_1Shared_1_1MushroomChainState.html#a0513c0f80ae5c6e7bff2a59d0fcfe188":[5,0,0,13,50,4],
 "structBalloonParty_1_1Shared_1_1MushroomChainState.html#a0513c0f80ae5c6e7bff2a59d0fcfe188":[6,0,0,13,50,4],
 "structBalloonParty_1_1Shared_1_1MushroomChainState.html#a0c9287e78202c6a8bb55f46ffa6de7fc":[5,0,0,13,50,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html":[5,0,0,14,0,0,20],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html":[6,0,0,14,0,0,20],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#a288ad6a0f58b89e5f6e1165fba16fc58":[5,0,0,14,0,0,20,7],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#a288ad6a0f58b89e5f6e1165fba16fc58":[6,0,0,14,0,0,20,7],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#a53b28b0f60e575df6ee3cc1bd302d8d9":[5,0,0,14,0,0,20,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#a53b28b0f60e575df6ee3cc1bd302d8d9":[6,0,0,14,0,0,20,6]
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#a288ad6a0f58b89e5f6e1165fba16fc58":[6,0,0,14,0,0,20,7]
 };

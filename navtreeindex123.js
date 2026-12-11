@@ -1,5 +1,7 @@
 var NAVTREEINDEX123 =
 {
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a1e7af0a72059e77af1abadecb9a738fa":[6,0,0,17,3,0,11],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a1fc0657a6878c2330e4a1a5439aede7c":[5,0,0,17,3,0,27],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a1fc0657a6878c2330e4a1a5439aede7c":[6,0,0,17,3,0,27],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a25f21b6a36ba1ae881c02df2b10a5de3":[5,0,0,17,3,0,25],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a25f21b6a36ba1ae881c02df2b10a5de3":[6,0,0,17,3,0,25],
@@ -247,7 +249,5 @@ var NAVTREEINDEX123 =
 "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#aef0f097cb2a4fb7e7464e5861f7ff002":[6,0,0,17,4,1,2],
 "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af2f7060937b7e7424f68b269a3d5ccc6":[5,0,0,17,4,1,27],
 "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af2f7060937b7e7424f68b269a3d5ccc6":[6,0,0,17,4,1,27],
-"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af7aa91b697cbd059cdce2351dddcc307":[5,0,0,17,4,1,45],
-"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af7aa91b697cbd059cdce2351dddcc307":[6,0,0,17,4,1,45],
-"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#afb8d409e81b752a786408fc4a426f758":[5,0,0,17,4,1,37]
+"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af7aa91b697cbd059cdce2351dddcc307":[5,0,0,17,4,1,45]
 };

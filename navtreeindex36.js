@@ -1,5 +1,7 @@
 var NAVTREEINDEX36 =
 {
+"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[6,0,0,3,4,11,1],
+"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[5,0,0,3,4,11,2],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[6,0,0,3,4,11,2],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#ad43f80b8e44893415d0295b5ec0f0c4c":[5,0,0,3,4,11,0],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#ad43f80b8e44893415d0295b5ec0f0c4c":[6,0,0,3,4,11,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX36 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#aa64c33ead62baa1abae747f315b7f35c":[6,0,0,3,5,3,23],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#ab1db79f99cd69bc7f9e09863993499e4":[5,0,0,3,5,3,32],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#ab1db79f99cd69bc7f9e09863993499e4":[6,0,0,3,5,3,32],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#abbd7ad17299024b66dc94709439d0aaf":[5,0,0,3,5,3,4],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#abbd7ad17299024b66dc94709439d0aaf":[6,0,0,3,5,3,4],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#abdc5e77e2b7dcbdf25ba4ea7699e0e14":[5,0,0,3,5,3,9]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html#abbd7ad17299024b66dc94709439d0aaf":[5,0,0,3,5,3,4]
 };

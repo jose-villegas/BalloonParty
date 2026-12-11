@@ -1,5 +1,7 @@
 var NAVTREEINDEX148 =
 {
+"plan_localization.html#autotoc_md833":[3,28,0,2],
+"plan_meadow_mushrooms.html":[3,12],
 "plan_meadow_mushrooms.html#autotoc_md834":[3,12,0],
 "plan_meadow_mushrooms.html#autotoc_md835":[3,12,0,0],
 "plan_meadow_mushrooms.html#autotoc_md836":[3,12,0,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX148 =
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afac96fce0d5f659389966eb9aacc5606":[5,0,0,0,1,7,8],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afac96fce0d5f659389966eb9aacc5606":[6,0,0,0,1,7,8],
 "structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afb6061994b28b2e5be2435fc3521ce26":[5,0,0,0,1,7,0],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afb6061994b28b2e5be2435fc3521ce26":[6,0,0,0,1,7,0],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxFetchRequest.html":[5,0,0,0,1,9],
-"structBalloonParty_1_1Audio_1_1Editor_1_1SfxFetchRequest.html":[6,0,0,0,1,9]
+"structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#afb6061994b28b2e5be2435fc3521ce26":[6,0,0,0,1,7,0]
 };

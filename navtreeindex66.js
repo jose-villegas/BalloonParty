@@ -1,5 +1,7 @@
 var NAVTREEINDEX66 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35":[6,0,0,6,2,9,40],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html":[5,0,0,6,2,10],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html":[6,0,0,6,2,10],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#a050162049382e6d81f0a35308c81382a":[5,0,0,6,2,10,12],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#a050162049382e6d81f0a35308c81382a":[6,0,0,6,2,10,12],
@@ -247,7 +249,5 @@ var NAVTREEINDEX66 =
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a1b124a7974a5295cb00796d0323f4f0c":[6,0,0,6,4,0,0,0],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a1ee964ac2726316fb1f41e2c68728eb0":[5,0,0,6,4,0,0,5],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a1ee964ac2726316fb1f41e2c68728eb0":[6,0,0,6,4,0,0,5],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a736598631104a70ba2eb5e43a95d23d8":[5,0,0,6,4,0,0,4],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a736598631104a70ba2eb5e43a95d23d8":[6,0,0,6,4,0,0,4],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a90a9f69d854a43f08b719eb8997dce35":[5,0,0,6,4,0,0,8]
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService_1_1FlightRecord.html#a736598631104a70ba2eb5e43a95d23d8":[5,0,0,6,4,0,0,4]
 };

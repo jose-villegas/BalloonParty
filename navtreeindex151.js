@@ -1,5 +1,7 @@
 var NAVTREEINDEX151 =
 {
+"structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1SpiralBubble.html#abd15f270c2b3af8e6413c58928ff0bcf":[5,0,0,1,6,27,4,5],
+"structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1SpiralBubble.html#abd15f270c2b3af8e6413c58928ff0bcf":[6,0,0,1,6,27,4,5],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1SpiralBubble.html#ac684eb2dafd63c20a7c49d834ff45d84":[5,0,0,1,6,27,4,0],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1SpiralBubble.html#ac684eb2dafd63c20a7c49d834ff45d84":[6,0,0,1,6,27,4,0],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1SpiralBubble.html#affe87fbec91847b386f71d3a83cdcb05":[5,0,0,1,6,27,4,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX151 =
 "structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionProfile.html#aff04b6a3b36dfb132bb9211c900c8f62":[5,0,0,3,5,38,3],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckMotionProfile.html#aff04b6a3b36dfb132bb9211c900c8f62":[6,0,0,3,5,38,3],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html":[5,0,0,3,5,41],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html":[6,0,0,3,5,41],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html#a158336f06f63f48b58b2aa78eed535d8":[5,0,0,3,5,41,3],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html#a158336f06f63f48b58b2aa78eed535d8":[6,0,0,3,5,41,3]
+"structBalloonParty_1_1Configuration_1_1Effects_1_1StampProfile.html":[6,0,0,3,5,41]
 };

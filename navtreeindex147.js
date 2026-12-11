@@ -1,5 +1,7 @@
 var NAVTREEINDEX147 =
 {
+"plan_future_ideas.html#autotoc_md539":[3,5,0,0,3],
+"plan_future_ideas.html#autotoc_md540":[3,5,0,0,4],
 "plan_future_ideas.html#autotoc_md542":[3,5,0,1],
 "plan_future_ideas.html#autotoc_md543":[3,5,0,1,0],
 "plan_future_ideas.html#autotoc_md544":[3,5,0,1,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX147 =
 "plan_localization.html":[3,28],
 "plan_localization.html#autotoc_md830":[3,28,0],
 "plan_localization.html#autotoc_md831":[3,28,0,0],
-"plan_localization.html#autotoc_md832":[3,28,0,1],
-"plan_localization.html#autotoc_md833":[3,28,0,2],
-"plan_meadow_mushrooms.html":[3,12]
+"plan_localization.html#autotoc_md832":[3,28,0,1]
 };

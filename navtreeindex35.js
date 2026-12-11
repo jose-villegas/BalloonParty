@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ad5207f6d9b7a0cc494cbfbe3a906b5e8":[6,0,0,3,3,2,0],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae4cc13ea2a43bfeaf783c7bf5e4b7430":[5,0,0,3,3,2,1],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae4cc13ea2a43bfeaf783c7bf5e4b7430":[6,0,0,3,3,2,1],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae7070d64f8e3eb1c0720654da99f9796":[5,0,0,3,3,2,8],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CinematicsSettings.html#ae7070d64f8e3eb1c0720654da99f9796":[6,0,0,3,3,2,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteMaskDrawer.html#ace5523be3c4ee1c8b28b440a894043c0":[6,0,0,3,4,10,2],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html":[5,0,0,3,4,11],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html":[6,0,0,3,4,11],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[5,0,0,3,4,11,1],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[6,0,0,3,4,11,1],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a21d0e9d093b30f0c796dbcb50af8c47e":[5,0,0,3,4,11,2]
+"classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html#a08911aa5d05c16a27b854559f34551b0":[5,0,0,3,4,11,1]
 };
