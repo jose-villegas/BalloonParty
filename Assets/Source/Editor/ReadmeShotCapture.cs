@@ -198,15 +198,19 @@ namespace BalloonParty.Editor
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
         private const int HighlightAttempts = 8;
 
-        // Unbreakables put on the board for a formation to gather (five for a ring, so it leaves one way in), and how
-        // long it may take them: the run's first reshape, then their walk into the shape.
+        // Unbreakables put on the board for a formation to gather, and how long it may take them: the run's first
+        // reshape, then their walk into the shape. Rings are put down whole, two of them.
         private const int FormationMembers = 4;
-        private const int RingMembers = 5;
+        private const int Rings = 2;
 
         // A ring's turn glides for about a fifth of a beat: its shot is solved this far into the beat. How many turns
         // a ring is given to bring its opening round to the cannon.
         private const float TurnLandedShare = 0.2f;
         private const int RingTurns = 6;
+
+        // HexCoordinates' directions toward the cannon below.
+        private const int SouthEast = 1;
+        private const int SouthWest = 2;
         private const float FormationSeconds = 8f;
 
         // Real seconds the whole film may take.
@@ -264,7 +268,7 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
-                members: RingMembers, margin: 0, playOut: true, landed: true),
+                margin: 0, playOut: true, landed: true),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
@@ -764,7 +768,7 @@ namespace BalloonParty.Editor
             for (var attempt = 0; attempt < HighlightAttempts; attempt++)
             {
                 CheatState.FormationShapes = highlight.Formation;
-                CheatState.CheapestFormationSpot = highlight.Aligned;
+                CheatState.CheapestFormationSpot = highlight.Aligned || highlight.Formation == FormationShapes.Ring;
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
@@ -938,17 +942,24 @@ namespace BalloonParty.Editor
 
             if (highlight.Formation != FormationShapes.None)
             {
-                if (!highlight.Aligned)
+                var rings = highlight.Formation == FormationShapes.Ring;
+                if (rings)
                 {
-                    PlaceUnbreakables(highlight.Members);
+                    if (!PlaceRings())
+                    {
+                        return false;
+                    }
+                }
+                else if (!highlight.Aligned)
+                {
+                    PlaceUnbreakables();
                 }
                 else if (!PlaceLine())
                 {
                     return false;
                 }
 
-                // A ring takes as many as it can, so one short of the unbreakables put down would be a ring of four.
-                var gathered = highlight.Formation == FormationShapes.Ring ? highlight.Members : 1;
+                var gathered = rings ? Rings * FormationRing.MostMembers : 1;
                 if (!await WaitUntil(() => InFormation() >= gathered, FormationSeconds))
                 {
                     _why = $"no formation of {gathered} formed ({MembersStanding()} stood in one, of "
@@ -1094,11 +1105,11 @@ namespace BalloonParty.Editor
             return places;
         }
 
-        // Unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
-        private static void PlaceUnbreakables(int members)
+        // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
+        private static void PlaceUnbreakables()
         {
             var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < members; i++)
+            for (var i = 0; i < candidates.Count && i < FormationMembers; i++)
             {
                 Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), candidates[i].Slot.x, candidates[i].Slot.y,
                     nameof(ItemType.None), true));
@@ -1217,6 +1228,104 @@ namespace BalloonParty.Editor
             var along = (Vector2)grid.IndexToWorldPosition(_lineCentre) - from.At;
             _lineAngle = Mathf.Atan2(along.y, from.Mirrored ? -along.x : along.x) * Mathf.Rad2Deg;
             return true;
+        }
+
+        // Two rings of five unbreakables, each round a slot a ring can turn round, as low on the board as they go: one
+        // on each side, so neither stands in the way into the other, and one lower than the other, apart, so together
+        // they close no wall. The lower one's opening faces the cannon's side and the upper one's the other way, so
+        // after any turn one faces down or both face the side walls. Each forms where its members stand. What the
+        // ring takes the place of goes, and its centre and opening give way to plain balloons when a ring couldn't
+        // turn into them. False, and why in _why, when the board has no room for them.
+        private static bool PlaceRings()
+        {
+            var grid = Resolve<SlotGrid>();
+            var lastRow = grid.Rows - 1 - Resolve<IBalloonsConfiguration>().UnbreakableFormation.BottomClearance;
+            ClearUnbreakables();
+            Vector2Int? low = null;
+            Vector2Int? high = null;
+            var lowest = -1;
+            for (var a = 0; a < grid.Columns * grid.Rows; a++)
+            {
+                var first = new Vector2Int(a % grid.Columns, a / grid.Columns);
+                for (var b = 0; b < grid.Columns * grid.Rows; b++)
+                {
+                    var second = new Vector2Int(b % grid.Columns, b / grid.Columns);
+                    if (second.y < first.y || first.y + second.y <= lowest || !RingsFit(grid, first, second, lastRow))
+                    {
+                        continue;
+                    }
+
+                    lowest = first.y + second.y;
+                    high = first;
+                    low = second;
+                }
+            }
+
+            if (low == null)
+            {
+                _why = "no room on the board for two rings apart";
+                return false;
+            }
+
+            var toCannon = grid.IndexToWorldPosition(low.Value).x < 0f ? SouthEast : SouthWest;
+            return PlaceRing(grid, low.Value, toCannon)
+                && PlaceRing(grid, high.Value, (toCannon + HexCoordinates.Directions / 2) % HexCoordinates.Directions);
+        }
+
+        // Both slots a ring can turn round, on either side of the board's middle, their rounds not touching.
+        private static bool RingsFit(SlotGrid grid, Vector2Int first, Vector2Int second, int lastRow)
+        {
+            if (!FormationRing.IsCentre(grid, first, lastRow) || !FormationRing.IsCentre(grid, second, lastRow)
+                || grid.IndexToWorldPosition(first).x < 0f == grid.IndexToWorldPosition(second).x < 0f)
+            {
+                return false;
+            }
+
+            var taken = new HashSet<Vector2Int>(RingRound(first));
+            foreach (var slot in RingRound(second))
+            {
+                foreach (var near in RingRound(slot))
+                {
+                    if (taken.Contains(near))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        // Five unbreakables round centre, every neighbour but the one toward opening.
+        private static bool PlaceRing(SlotGrid grid, Vector2Int centre, int opening)
+        {
+            ClearCloudsFrom(new List<Vector2Int>(RingRound(centre)) { centre });
+            for (var i = 1; i < HexCoordinates.Directions; i++)
+            {
+                var slot = HexCoordinates.Step(centre, (opening + i) % HexCoordinates.Directions);
+                if (!Stands(BalloonType.Unbreakable, slot))
+                {
+                    return false;
+                }
+            }
+
+            foreach (var slot in new[] { centre, HexCoordinates.Step(centre, opening) })
+            {
+                if (!SnakeWalk.IsOpen(grid, slot) && !Stands(BalloonType.Simple, slot))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private static IEnumerable<Vector2Int> RingRound(Vector2Int centre)
+        {
+            for (var direction = 0; direction < HexCoordinates.Directions; direction++)
+            {
+                yield return HexCoordinates.Step(centre, direction);
+            }
         }
 
         // A balloon of type put in slot in place of what is there. False, and why in _why, when what is there
@@ -2379,9 +2488,6 @@ namespace BalloonParty.Editor
             // It stays on until its ball has landed however long it flies, its flight being the clip.
             internal readonly bool Landed;
 
-            // How many unbreakables its formation gathers.
-            internal readonly int Members;
-
             // How many angles on each side of its shot's must set off the same: none for a ricochet run, which one
             // angle's flight makes and its neighbours' rarely do.
             internal readonly int Margin;
@@ -2444,7 +2550,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false, int members = FormationMembers, int margin = 1)
+                bool landed = false, int margin = 1)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2460,7 +2566,6 @@ namespace BalloonParty.Editor
                 Shields = shields;
                 Low = low;
                 Landed = landed;
-                Members = members;
                 Margin = margin;
                 FreeCard = freeCard;
                 Seek = seek;

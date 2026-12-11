@@ -75,7 +75,7 @@ they can score.
 | The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
 | The Sharpshooter's lance through a disco ball on a full board, its shields carrying it on through the board the ball turned rainbow | Bonus level | Night | |
 | A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
-| A ball let into a turning ring of unbreakables, ricocheting round inside it ten times and more | Water | Dawn | The ring |
+| A ball let into one of two turning rings of unbreakables, ricocheting round inside it ten times and more | Water | Dawn | The rings |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
 
@@ -112,11 +112,14 @@ and a half second before the beat whose turn brings it back onto that line (on t
 way; when the plan misses, as it lands there), the aim line already along the line as the spinner swings onto
 it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
-ring is five unbreakables round one slot, leaving one way in, and its shot is the best that ricochets off balloons
-ten times with no wall between (`ricochets10`, named as the solver names its longest such run, which the game
-counts in `DeflectChainMessage`). The ring turns on every beat and only an opening that faces the cannon lets the
-ball in to ricochet round, so its shot is solved a fifth of a beat after a turn, once the turn has landed, and the
-ball is in the ring before the next one; while no angle does it, the next turn is tried, for up to six. Every other
+rings are put down whole, as the spinner is, and form where they stand: two of five unbreakables round one slot
+each, leaving one way in, as low on the board as they go, one on each side and one lower than the other, apart, so
+together they close no wall (the formation won't stand one that does). The lower ring's opening faces the cannon's
+side and the upper one's the other way. The shot is the best that ricochets off balloons ten times with no wall
+between (`ricochets10`, named as the solver names its longest such run, which the game counts in
+`DeflectChainMessage`). The rings turn on every beat and only an opening that faces the cannon lets the ball in to
+ricochet round, so the shot is solved a fifth of a beat after a turn, once the turn has landed, and the ball is in
+a ring before the next one; while no angle does it, the next turn is tried, for up to six. Every other
 shot's angle must have its neighbours set off the same too; the ring's may be the only one, as a run of ricochets
 seldom survives a nudge of the aim. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
