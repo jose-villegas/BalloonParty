@@ -170,13 +170,15 @@ namespace BalloonParty.Editor
         private const string Golden = "golden";
 
         // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
-        private const int DiscoShields = 2;
+        private const int DiscoShields = 6;
 
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
-        // longest the clip waits, off camera, for the spinner to come round to it (six beats), and how long the aim
-        // line is held along it before the turn back onto it.
+        // longest the clip waits for the spinner to come round to it (six beats), how many beats of its turning
+        // the clip shows before it lines up, and how long the aim line is held along it before the turn back onto
+        // it.
         private const float LineTolerance = 0.35f;
         private const int AlignFrames = 900;
+        private const int SpinShownBeats = 1;
         private const int LineLeadFrames = 25;
 
         // How many of the places round the middle a golden balloon that goes where its shot reaches is tried in.
@@ -196,9 +198,10 @@ namespace BalloonParty.Editor
         // A highlight whose shot misses on the real board is dealt again, on the next seed, up to this many times.
         private const int HighlightAttempts = 8;
 
-        // Unbreakables put on the board for a formation to gather, and how long it may take them: the run's first
-        // reshape, then their walk into the shape.
+        // Unbreakables put on the board for a formation to gather (five for a ring, so it leaves one way in), and how
+        // long it may take them: the run's first reshape, then their walk into the shape.
         private const int FormationMembers = 4;
+        private const int RingMembers = 5;
         private const float FormationSeconds = 8f;
 
         // Real seconds the whole film may take.
@@ -252,9 +255,11 @@ namespace BalloonParty.Editor
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
-                granted: true, playOut: true, full: true, low: true, shields: DiscoShields),
+                granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
+            new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
+                members: RingMembers, playOut: true, landed: true),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
@@ -712,6 +717,7 @@ namespace BalloonParty.Editor
                 using var hits = Resolve<ISubscriber<ActorHitMessage>>().Subscribe(OnHit);
                 using var lances = Resolve<ISubscriber<MushroomLanceMessage>>().Subscribe(_ => Seen.Add("chain"));
                 using var bursts = Resolve<ISubscriber<RipeBubbleBurstMessage>>().Subscribe(OnBurst);
+                using var ricochets = Resolve<ISubscriber<DeflectChainMessage>>().Subscribe(OnRicochets);
                 using var blasts = Resolve<ISubscriber<NukeDetonatedMessage>>().Subscribe(_ => Seen.Add("nuke"));
 
                 // Not a combination's own: a lit nuke that hasn't blown yet tells a late blast from a missed nuke.
@@ -925,7 +931,7 @@ namespace BalloonParty.Editor
             {
                 if (!highlight.Aligned)
                 {
-                    PlaceUnbreakables();
+                    PlaceUnbreakables(highlight.Members);
                 }
                 else if (!PlaceLine())
                 {
@@ -1076,11 +1082,11 @@ namespace BalloonParty.Editor
             return places;
         }
 
-        // Four unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
-        private static void PlaceUnbreakables()
+        // Unbreakables in the plain balloons' places nearest the middle, for the formation to gather.
+        private static void PlaceUnbreakables(int members)
         {
             var candidates = PlainBalloonsByMiddle();
-            for (var i = 0; i < candidates.Count && i < FormationMembers; i++)
+            for (var i = 0; i < candidates.Count && i < members; i++)
             {
                 Expect(SceneStage.Place(nameof(BalloonType.Unbreakable), candidates[i].Slot.x, candidates[i].Slot.y,
                     nameof(ItemType.None), true));
@@ -1389,12 +1395,13 @@ namespace BalloonParty.Editor
             return Line.SetEquals(LineSlots());
         }
 
-        // Waits, off camera, until the spinner is LineLeadFrames from the beat whose turn takes it onto its line. On
-        // each off-beat that long before a beat (the board's own clock, IBoardBeat), the turn about to come is
-        // planned as the game plans it (FormationSpinner.TryTurn), the way the last turn went or back the other way
-        // when that way is barred; or, when a turn the plan missed takes it there, as it lands, its members only
-        // setting off along their arcs. False when none comes within AlignFrames.
-        private static async Awaitable<bool> SkipToTheLine()
+        // Films the spinner turning until it is LineLeadFrames from the beat whose turn takes it onto its line,
+        // keeping the last SpinShownBeats of it. On each off-beat that long before a beat (the board's own clock,
+        // IBoardBeat), the turn about to come is planned as the game plans it (FormationSpinner.TryTurn), the way the
+        // last turn went or back the other way when that way is barred; or, when a turn the plan missed takes it
+        // there, as it lands, its members only setting off along their arcs. False when none comes within
+        // AlignFrames.
+        private static async Awaitable<bool> FilmToTheLine()
         {
             var beat = Resolve<IBoardBeat>();
             var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
@@ -1404,7 +1411,8 @@ namespace BalloonParty.Editor
             bool? clockwise = null;
             var due = false;
             Turns.Clear();
-            await PassUntil(() =>
+            var shown = LineLeadFrames + StepsIn(SpinShownBeats * beatSeconds);
+            await FilmLastOf(() =>
             {
                 var now = LineSlots();
                 if (!now.SetEquals(before))
@@ -1453,7 +1461,7 @@ namespace BalloonParty.Editor
                 due = clockwise != null && !now.SetEquals(Line) && Turned(now, TurnsClockwise(clockwise.Value))
                     .SetEquals(Line);
                 return due;
-            }, AlignFrames);
+            }, AlignFrames, shown);
             return due;
         }
 
@@ -1511,13 +1519,13 @@ namespace BalloonParty.Editor
         // fired a moment after. True when the whole line went; else why not is in _why.
         private static async Awaitable<bool> FilmAlongTheLine(Highlight highlight)
         {
-            if (!await SkipToTheLine())
+            BeginClip();
+            if (!await FilmToTheLine())
             {
                 _why = $"the spinner didn't come round to its line (beats and turns: {Turns})";
                 return false;
             }
 
-            BeginClip();
             Expect(SceneStage.Aim(_lineAngle));
             await FilmUntil(OnTheLine, LineLeadFrames * 2);
             if (!OnTheLine())
@@ -1613,10 +1621,9 @@ namespace BalloonParty.Editor
 
             if (highlight.PlayOut)
             {
-                // A ball given shields flies on through them: its flight is the clip.
                 var from = _filmFrame;
                 await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0,
-                    highlight.Shields > 0 ? FlightFrames : PlayOutLongestFrames);
+                    highlight.Landed ? FlightFrames : PlayOutLongestFrames);
                 // A card won on the way (the golden balloon's) is revealed over the board: its balloon pops, and the
                 // clip ends once the card's ribbons have burst out of it into place.
                 var reveals = Resolve<ICardReveals>();
@@ -1708,6 +1715,15 @@ namespace BalloonParty.Editor
             }
         }
 
+        // Named as the solver names them: ricochetsN for every N up to the run's length.
+        private static void OnRicochets(DeflectChainMessage run)
+        {
+            for (var n = 1; n <= run.Count; n++)
+            {
+                Seen.Add("ricochets" + n);
+            }
+        }
+
         private static void OnBurst(RipeBubbleBurstMessage burst)
         {
             if (burst.Kind == RipeBurstKind.Ripple)
@@ -1741,6 +1757,48 @@ namespace BalloonParty.Editor
                 FilmFrame();
                 await Awaitable.NextFrameAsync();
             }
+        }
+
+        // Films until done, at most frames, and keeps only the last shown of them: the clip starts that long before
+        // it was done. Each frame is written at the end of the frame it was taken in, so the ones a frame earlier
+        // are on disk to drop as the wait goes on, and all of them once it is over.
+        private static async Awaitable FilmLastOf(Func<bool> done, int frames, int shown)
+        {
+            for (var frame = 0; frame < frames && !done(); frame++)
+            {
+                FilmFrame();
+                var old = _filmFrame - shown - 2;
+                if (old >= _clipFrom)
+                {
+                    File.Delete(FramePath(old));
+                }
+
+                await Awaitable.NextFrameAsync();
+            }
+
+            var drop = _filmFrame - _clipFrom - shown;
+            if (drop <= 0)
+            {
+                return;
+            }
+
+            for (var frame = _clipFrom; frame < _clipFrom + drop; frame++)
+            {
+                File.Delete(FramePath(frame));
+            }
+
+            for (var frame = _clipFrom + drop; frame < _filmFrame; frame++)
+            {
+                File.Move(FramePath(frame), FramePath(frame - drop));
+            }
+
+            ClipSound.RemoveRange(0, drop);
+            _filmFrame -= drop;
+        }
+
+        private static string FramePath(int frame)
+        {
+            return Path.Combine(_outDir, FormattableString.Invariant($"film_{frame:00000}.png"));
         }
 
         // Frames that pass at the clip's pace without being filmed until done, at most frames of them.
@@ -1777,8 +1835,7 @@ namespace BalloonParty.Editor
         // One frame of the clip: the screen as this frame draws it, and the sound this frame made.
         private static void FilmFrame()
         {
-            ScreenCapture.CaptureScreenshot(Path.Combine(_outDir,
-                FormattableString.Invariant($"film_{_filmFrame:00000}.png")));
+            ScreenCapture.CaptureScreenshot(FramePath(_filmFrame));
             _filmFrame++;
             ClipSound.Add(TakeSound());
         }
@@ -1814,7 +1871,7 @@ namespace BalloonParty.Editor
         {
             for (var frame = _clipFrom; frame < _filmFrame; frame++)
             {
-                File.Delete(Path.Combine(_outDir, FormattableString.Invariant($"film_{frame:00000}.png")));
+                File.Delete(FramePath(frame));
             }
 
             _filmFrame = _clipFrom;
@@ -2239,6 +2296,12 @@ namespace BalloonParty.Editor
             // on up through the rest.
             internal readonly bool Low;
 
+            // It stays on until its ball has landed however long it flies, its flight being the clip.
+            internal readonly bool Landed;
+
+            // How many unbreakables its formation gathers.
+            internal readonly int Members;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2296,7 +2359,8 @@ namespace BalloonParty.Editor
                 string then = "", bool lance = false, BalloonType[] gifts = null, ItemType[] items = null,
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
-                bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false)
+                bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
+                bool landed = false, int members = FormationMembers)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2311,6 +2375,8 @@ namespace BalloonParty.Editor
                 Full = full;
                 Shields = shields;
                 Low = low;
+                Landed = landed;
+                Members = members;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

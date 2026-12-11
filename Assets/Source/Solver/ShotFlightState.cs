@@ -249,6 +249,11 @@ namespace BalloonParty.Solver
 
         public int RawScore;
         public int Pops;
+
+        // Ricochets off balloons since the last wall, as DeflectChainController counts them live, and the longest
+        // run of them in the flight.
+        public int RicochetRun;
+        public int LongestRicochetRun;
         public int GoldenPops;
         public int HeartPops;
         public int DiscoPops;
@@ -298,6 +303,8 @@ namespace BalloonParty.Solver
             ProjectileColor = seed.ProjectileColor;
             RawScore = 0;
             Pops = 0;
+            RicochetRun = 0;
+            LongestRicochetRun = 0;
             GoldenPops = 0;
             HeartPops = 0;
             DiscoPops = 0;

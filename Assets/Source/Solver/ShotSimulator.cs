@@ -153,10 +153,14 @@ namespace BalloonParty.Solver
         /// <summary>What the flight's mushrooms did: all zero on a board without them.</summary>
         public readonly ShotMushroomTally Mushrooms;
 
+        /// <summary>The most ricochets off balloons the ball made in a row, no wall between them.</summary>
+        public readonly int LongestRicochetRun;
+
         public ShotSimulationResult(
             int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped,
             bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops = 0, string finalColor = null,
-            int finalStreak = 0, bool finalPiercing = false, in ShotMushroomTally mushrooms = default)
+            int finalStreak = 0, bool finalPiercing = false, in ShotMushroomTally mushrooms = default,
+            int longestRicochetRun = 0)
         {
             RawScore = rawScore;
             Pops = pops;
@@ -174,6 +178,7 @@ namespace BalloonParty.Solver
             FinalStreak = finalStreak;
             FinalPiercing = finalPiercing;
             Mushrooms = mushrooms;
+            LongestRicochetRun = longestRicochetRun;
         }
     }
 
@@ -381,7 +386,8 @@ namespace BalloonParty.Solver
             return new ShotSimulationResult(
                 state.RawScore, state.Pops, state.ToughsCleared, activeCount == 0, state.Events, state.Died,
                 state.Capped, state.Absorbed, state.GoldenPops, state.HeartPops, state.DiscoPops,
-                state.NukePops, state.ProjectileColor, state.StreakCount, state.IsPiercing, in state.Mushrooms);
+                state.NukePops, state.ProjectileColor, state.StreakCount, state.IsPiercing, in state.Mushrooms,
+                state.LongestRicochetRun);
         }
 
         // The bombs the last event set off (the one the ball popped, and any its blast chained into)
@@ -657,6 +663,7 @@ namespace BalloonParty.Solver
             ShotBoardDynamics dynamics, ShotBumperLayer bumpers, ref ShotFlightState state)
         {
             state.Shields--;
+            state.RicochetRun = 0;
             // Mirrors WallBounceEndCondition (the Shield-item grant): a wall bounce that spends a
             // shield ends the SHIELD-granted rainbow buff, regardless of whether the shot survives it.
             // RainbowBuffUntilPierceEnd (the Snipe-item grant) is untouched here — it live-ends via
@@ -1149,6 +1156,8 @@ namespace BalloonParty.Solver
 
                 DeflectOffBalloon(
                     center, balloon.Radius + projectileContactRadius, contactPosition, ref state.Direction);
+                state.RicochetRun++;
+                state.LongestRicochetRun = Math.Max(state.LongestRicochetRun, state.RicochetRun);
 
                 // A DEFLECT wipes the taps earned so far, unlike a pop — mirrors
                 // ProjectileView.OnBalloonDeflected ("deflection interrupts free roaming"). Reachable only

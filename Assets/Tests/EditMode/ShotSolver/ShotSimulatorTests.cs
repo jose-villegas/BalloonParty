@@ -83,6 +83,42 @@ namespace BalloonParty.Tests.ShotSolver
         }
 
         [Test]
+        public void Simulate_RicochetsBetweenTwoToughs_CountsTheRunUntilAPopEndsIt()
+        {
+            // Fired up between two three-hit toughs with the walls far off: each deflects the shot twice, back and
+            // forth, and the fifth contact pops the top one. Four ricochets with no wall between, as
+            // DeflectChainController counts them.
+            var walls = new Vector4(1000f, 1000f, -1f, -1000f);
+            var board = new[]
+            {
+                ShotBoardBuilder.Tough(new Vector2(0f, 2f), 0.3f, 4, 3),
+                ShotBoardBuilder.Tough(new Vector2(0f, -0.5f), 0.3f, 4, 3)
+            };
+            var workingSet = new ShotBalloonState[board.Length];
+
+            var result = ShotSimulator.Simulate(
+                board, walls, Vector2.zero, Vector2.up, startingShields: 1, projectileContactRadius: 0f,
+                workingSet: workingSet, rippleDamage: 1);
+
+            Assert.AreEqual(4, result.LongestRicochetRun);
+        }
+
+        [Test]
+        public void Simulate_AWallBetweenRicochets_StartsTheRunAgain()
+        {
+            // A three-hit tough alone: deflect, bottom wall, deflect, bottom wall, pop. Each wall ends the run at one.
+            var walls = new Vector4(1000f, 1000f, -1f, -1000f);
+            var board = new[] { ShotBoardBuilder.Tough(new Vector2(0f, 2f), 0.3f, 4, 3) };
+            var workingSet = new ShotBalloonState[board.Length];
+
+            var result = ShotSimulator.Simulate(
+                board, walls, Vector2.zero, Vector2.up, startingShields: 2, projectileContactRadius: 0f,
+                workingSet: workingSet, rippleDamage: 1);
+
+            Assert.AreEqual(1, result.LongestRicochetRun);
+        }
+
+        [Test]
         public void Simulate_BubbleCluster_PassesTheShotThroughAndScoresWhatItHeldEachHit()
         {
             // Fired dead-centre at a 3-bubble cluster between two walls: each surviving hit lets the shot fly on

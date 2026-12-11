@@ -1543,8 +1543,9 @@ namespace BalloonParty.Editor.Staging
         }
 
         // What a flight set off, named as Foresee names it: the lance off the mushrooms, the gifts it popped, the
-        // items whose balloons it popped, the ripe clusters it burst, and unbreakablesN for every N up to how many
-        // unbreakables it shattered (a lance's discharge, a blast), so a combination can ask for at least N.
+        // items whose balloons it popped, the ripe clusters it burst, unbreakablesN for every N up to how many
+        // unbreakables it shattered (a lance's discharge, a blast), and ricochetsN for every N up to its longest
+        // run of ricochets off balloons with no wall between, so a combination can ask for at least N.
         private static void SetOff(
             in ShotSimulationResult flight, IReadOnlyList<ShotBalloonSnapshot> board,
             IReadOnlyList<ShotBalloonState> flown, ISet<string> kinds)
@@ -1581,6 +1582,11 @@ namespace BalloonParty.Editor.Staging
             for (var n = 1; n <= shattered; n++)
             {
                 kinds.Add("unbreakables" + n);
+            }
+
+            for (var n = 1; n <= flight.LongestRicochetRun; n++)
+            {
+                kinds.Add("ricochets" + n);
             }
         }
 
