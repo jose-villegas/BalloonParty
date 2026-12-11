@@ -239,7 +239,7 @@ namespace BalloonParty.Game.Level
             // Cap one level-up per burst — the excess past this level's requirement is dropped from progress
             // but banked run-scoped (see _bankedExcess) for a future per-level currency system to spend.
             var required = _thresholds.PointsRequiredForLevel(_level.Value);
-            var granted = Mathf.Min(points, Mathf.Max(0, required - baseProgress));
+            var granted = HoldsLevelUp() ? points : Mathf.Min(points, Mathf.Max(0, required - baseProgress));
             var overflow = points - granted;
             if (overflow > 0)
             {
@@ -591,6 +591,17 @@ namespace BalloonParty.Game.Level
             _rampingUp = false;
             _timeScale.ReleaseExclusive(TimeScaleSource.LevelUpCeremony);
             _timeScale.Release(TimeScaleSource.LevelUpCeremony);
+        }
+
+        // A held level-up keeps every point a shot scores, past a full bar: the README film's shot that wins the level
+        // shows all it scores. The level can't end while the hold lasts, so the bar's overflow is never a level's.
+        private static bool HoldsLevelUp()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return BalloonParty.Cheats.CheatState.HoldLevelUp;
+#else
+            return false;
+#endif
         }
     }
 }

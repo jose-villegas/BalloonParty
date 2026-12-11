@@ -119,8 +119,9 @@ namespace BalloonParty.Cheats
         /// card it is about; read by <c>RunUpgrades</c>.</summary>
         public static UpgradeKind? FreeCard;
 
-        /// <summary>While true, a level whose bars fill doesn't level up: score and bars count as in play, but
-        /// neither the level-up's flight hold nor its ceremony begins (<c>LevelController</c>). Unlike
+        /// <summary>While true, a level whose bars fill doesn't level up: score and bars count as in play, every
+        /// point past a full bar too, but neither the level-up's flight hold nor its ceremony begins
+        /// (<c>LevelController</c>). Unlike
         /// <see cref="BlockLevelUp" /> nothing else is held. Set by the README film (<c>Editor/ReadmeShotCapture</c>)
         /// so a shot that wins the level plays out on the board.</summary>
         public static bool HoldLevelUp;

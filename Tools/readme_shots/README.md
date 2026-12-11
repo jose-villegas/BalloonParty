@@ -144,8 +144,9 @@ they stay on until the ball has landed (at most 1.5 s). A card won on the way is
 (`ICardReveals`, on `UnscaledClock`, so at its pace though the film is made slower than real time): its balloon
 pops and the clip ends once the card's ribbons have burst out into place. Without one a clip stays on at least
 1.2 s, so the bomb's blast is seen through; the disco's and the ring's are on until the ball has landed, however long it flies.
-All four hold level-ups from the shot on (`CheatState.HoldLevelUp`; the
-score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. Every frame from the board's deal on
+Level-ups are held from the board's dressing on (`CheatState.HoldLevelUp`; the score and bars still count, every
+point past a full bar too, so a shot that fills the bars shows all it scores) so a shot that wins the level doesn't
+hand the screen to the level-up. Every frame from the board's deal on
 lasts a physics step (50 a second), so
 the video plays at the game's own pace. What the shot set off is read from the game's own messages (a pop, a lance, a ripe burst, a
 blast); the real board keeps moving while the solver's picture of it doesn't, so a combination can fail, and
