@@ -11,6 +11,7 @@ using BalloonParty.Balloon.Type;
 using BalloonParty.Cheats;
 using BalloonParty.Cheats.Autoplay;
 using BalloonParty.Configuration.Balloons;
+using BalloonParty.Configuration.CardReveal;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Level;
 using BalloonParty.Editor.Staging;
@@ -1605,10 +1606,18 @@ namespace BalloonParty.Editor
                 var from = _filmFrame;
                 await FilmUntil(() => Resolve<IProjectileRegistry>().InFlightCount == 0,
                     highlight.Shields > 0 ? FlightFrames : PlayOutLongestFrames);
-                // A card won on the way (the golden balloon's) is revealed over the board: its balloon pops and the
-                // card's ribbons fly off it, all of which plays.
-                await FilmUntil(() => Resolve<ICardReveals>().Current.Value == null, RevealFrames);
-                await FilmFrames(Math.Max(PlayOutLandedFrames, PlayOutFrames - (_filmFrame - from)));
+                // A card won on the way (the golden balloon's) is revealed over the board: its balloon pops, and the
+                // clip ends once the card's ribbons have burst out of it into place.
+                var reveals = Resolve<ICardReveals>();
+                if (reveals.Current.Value != null)
+                {
+                    await FilmUntil(() => reveals.Shown.Value, RevealFrames);
+                    await FilmFrames(StepsIn(Resolve<ICardRevealSettings>().RibbonBurstSeconds));
+                }
+                else
+                {
+                    await FilmFrames(Math.Max(PlayOutLandedFrames, PlayOutFrames - (_filmFrame - from)));
+                }
             }
 
             EndClip();

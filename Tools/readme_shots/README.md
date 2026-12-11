@@ -115,10 +115,10 @@ when all five shatter (`unbreakables5`, named as the solver names how many unbre
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). Only that clip pops a golden balloon: every other shot is aimed to spare one, so no
 other clip shows a free card's reveal. The golden's and the closing clip play out:
-they stay on until the ball has landed (at most 1.5 s), then until a card won on the way has been revealed over
-the board (`ICardReveals`: its balloon pops and the card's ribbons fly off it, on `UnscaledClock`, so at its
-length though the film is made slower than real time), and at least 1.2 s, so the free card's reveal and the
-bomb's blast are seen through; the disco's is on until its ball has landed, however long it flies. All
+they stay on until the ball has landed (at most 1.5 s). A card won on the way is revealed over the board
+(`ICardReveals`, on `UnscaledClock`, so at its pace though the film is made slower than real time): its balloon
+pops and the clip ends once the card's ribbons have burst out into place. Without one a clip stays on at least
+1.2 s, so the bomb's blast is seen through; the disco's is on until its ball has landed, however long it flies. All
 three hold level-ups from the shot on (`CheatState.HoldLevelUp`; the
 score and bars still count) so a shot that wins the level doesn't hand the screen to the level-up. Every frame from the board's deal on
 lasts a physics step (50 a second), so
