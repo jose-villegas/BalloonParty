@@ -172,6 +172,9 @@ namespace BalloonParty.Editor
         // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
         private const int DiscoShields = 6;
 
+        // How often a line comes in during a full board's shot.
+        private const float FullBoardLineSeconds = 0.5f;
+
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits for the spinner to come round to it (six beats), how many beats of its turning
         // the clip shows before it lines up, and how long the aim line is held along it before the turn back onto
@@ -805,6 +808,7 @@ namespace BalloonParty.Editor
                 CheatState.FormationShapes = highlight.Formation;
                 CheatState.CheapestFormationSpot = highlight.Aligned || highlight.Formation == FormationShapes.Ring;
                 CheatState.KeepFormations = highlight.Formation == FormationShapes.Ring;
+                CheatState.SpawnLineSeconds = 0f;
 
                 // Unlocked, as in play: the level lock that keeps the stills' boards also holds the score at 0.
                 CheatState.BlockLevelUp = false;
@@ -878,6 +882,7 @@ namespace BalloonParty.Editor
                 CheatState.FormationShapes = FormationShapes.None;
                 CheatState.CheapestFormationSpot = false;
                 CheatState.KeepFormations = false;
+                CheatState.SpawnLineSeconds = 0f;
                 CheatState.BlockLevelUp = false;
                 Time.captureDeltaTime = Time.fixedDeltaTime;
                 await Build(board);
@@ -1914,6 +1919,9 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
+
+            // A full board is kept full: lines come in fast behind the lance that clears it.
+            CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds : 0f;
             await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot);
             if (highlight.Then.Length > 0)
             {
@@ -2555,6 +2563,7 @@ namespace BalloonParty.Editor
             CheatState.FreeCard = null;
             CheatState.CheapestFormationSpot = false;
             CheatState.KeepFormations = false;
+            CheatState.SpawnLineSeconds = 0f;
             CheatState.TimeOfDaySpeedScale = 1f;
             CheatState.StartLevel = 1;
             CheatState.AnyCheatUsed = false;

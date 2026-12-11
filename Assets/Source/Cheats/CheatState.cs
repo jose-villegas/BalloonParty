@@ -109,6 +109,11 @@ namespace BalloonParty.Cheats
         /// stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 
+        /// <summary>When above 0, a balloon line comes in every this many seconds of play, whatever the board and
+        /// with no breather after a big clear. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the board
+        /// its disco clip's lance clears fills again behind it; read by <c>SpawnClock</c>.</summary>
+        public static float SpawnLineSeconds;
+
         /// <summary>When above 0, a lit nuke counts this many seconds to its blast instead of the configured count
         /// (its heart still flashes first). Set by the README film (<c>Editor/ReadmeShotCapture</c>) so its clip
         /// shows the whole fuse; read by <c>NukeFuse</c>.</summary>
@@ -166,6 +171,7 @@ namespace BalloonParty.Cheats
             HoldLevelUp = false;
             CheapestFormationSpot = false;
             KeepFormations = false;
+            SpawnLineSeconds = 0f;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;
             AnyCheatUsed = false;

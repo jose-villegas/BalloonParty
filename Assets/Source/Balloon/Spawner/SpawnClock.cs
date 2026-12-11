@@ -165,6 +165,18 @@ namespace BalloonParty.Balloon.Spawner
             }
 
             _secondsOnLevel += deltaTime;
+            if (FixedLineSeconds() is var fixedSeconds && fixedSeconds > 0f)
+            {
+                _remaining = Mathf.Min(_remaining, fixedSeconds) - deltaTime;
+                if (_remaining <= 0f)
+                {
+                    StartWindow(fixedSeconds);
+                    _linePublisher.Publish(new SpawnBalloonLineMessage(1));
+                }
+
+                return;
+            }
+
             var flightSeconds = AgeFlights(deltaTime);
             TrackClears(deltaTime);
             BuildPressure(deltaTime);
@@ -375,6 +387,15 @@ namespace BalloonParty.Balloon.Spawner
             return _breatherLeft > 0f
                 ? Mathf.SmoothStep(0f, 1f, 1f - _breatherLeft / _settings.BreatherSeconds)
                 : 1f;
+        }
+
+        private static float FixedLineSeconds()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return BalloonParty.Cheats.CheatState.SpawnLineSeconds;
+#else
+            return 0f;
+#endif
         }
 
         private bool IsRunning()
