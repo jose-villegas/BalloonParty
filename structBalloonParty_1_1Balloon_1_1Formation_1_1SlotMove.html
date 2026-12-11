@@ -127,21 +127,24 @@ $(function(){initNavTree('structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:ac27a7264ae3971df3fc9db055602d271" id="r_ac27a7264ae3971df3fc9db055602d271"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac27a7264ae3971df3fc9db055602d271">SlotMove</a> (<a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html">IWriteableDynamicSlotActor</a> actor, Vector2Int target)</td></tr>
-<tr class="separator:ac27a7264ae3971df3fc9db055602d271"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a33d50a6eaf3d4cd52e261aab7698a14a" id="r_a33d50a6eaf3d4cd52e261aab7698a14a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33d50a6eaf3d4cd52e261aab7698a14a">SlotMove</a> (<a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html">IWriteableDynamicSlotActor</a> actor, Vector2Int target, Vector2Int? pivot=null)</td></tr>
+<tr class="separator:a33d50a6eaf3d4cd52e261aab7698a14a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a29a3835f183d4ee50620ca08ddef4a12" id="r_a29a3835f183d4ee50620ca08ddef4a12"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html">IWriteableDynamicSlotActor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29a3835f183d4ee50620ca08ddef4a12">Actor</a></td></tr>
 <tr class="separator:a29a3835f183d4ee50620ca08ddef4a12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61a83b9cffcf02626bb5bd878065ac23" id="r_a61a83b9cffcf02626bb5bd878065ac23"><td class="memItemLeft" align="right" valign="top">readonly? Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61a83b9cffcf02626bb5bd878065ac23">Pivot</a></td></tr>
+<tr class="separator:a61a83b9cffcf02626bb5bd878065ac23"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:affe22447e9899e1940158fcc5c3deca6" id="r_affe22447e9899e1940158fcc5c3deca6"><td class="memItemLeft" align="right" valign="top">readonly Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affe22447e9899e1940158fcc5c3deca6">Target</a></td></tr>
 <tr class="separator:affe22447e9899e1940158fcc5c3deca6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One actor and the slot it moves to, in a batch the balancer carries out at once: every actor leaves its slot before any lands, so actors in the batch may take each other's slots. </p>
+<p>A move with a <a class="el" href="#a61a83b9cffcf02626bb5bd878065ac23">Pivot</a> turns round that slot rather than going straight, as a spinner's members do. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ac27a7264ae3971df3fc9db055602d271" name="ac27a7264ae3971df3fc9db055602d271"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac27a7264ae3971df3fc9db055602d271">&#9670;&#160;</a></span>SlotMove()</h2>
+<a id="a33d50a6eaf3d4cd52e261aab7698a14a" name="a33d50a6eaf3d4cd52e261aab7698a14a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a33d50a6eaf3d4cd52e261aab7698a14a">&#9670;&#160;</a></span>SlotMove()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -154,7 +157,12 @@ Public Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>target</em></span>&#160;)</td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int?</td>          <td class="paramname"><span class="paramname"><em>pivot</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -170,6 +178,20 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html">IWriteableDynamicSlotActor</a> BalloonParty.Balloon.Formation.SlotMove.Actor</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a61a83b9cffcf02626bb5bd878065ac23" name="a61a83b9cffcf02626bb5bd878065ac23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61a83b9cffcf02626bb5bd878065ac23">&#9670;&#160;</a></span>Pivot</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly? Vector2Int BalloonParty.Balloon.Formation.SlotMove.Pivot</td>
         </tr>
       </table>
 </div><div class="memdoc">

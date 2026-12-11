@@ -55,6 +55,7 @@ var NAVTREEINDEX5 =
 "TransformTrailEndpoint_8cs.html":[7,0,15,9,17],
 "TriggerLevelUpCheat_8cs.html":[7,0,2,27],
 "TrueReflectRule_8cs.html":[7,0,15,51],
+"TurnArc_8cs.html":[7,0,1,1,13],
 "TweenOscillator_8cs.html":[7,0,15,0,2],
 "TweenTracker_8cs.html":[7,0,15,0,3],
 "UiSfxEmitter_8cs.html":[7,0,0,3,1],
@@ -62,8 +63,8 @@ var NAVTREEINDEX5 =
 "UnbreakableBalloonModel_8cs.html":[7,0,1,2,20],
 "UnbreakableBalloonVariant_8cs.html":[7,0,1,5,11],
 "UnbreakableFormationLook_8cs.html":[7,0,1,5,12],
-"UnbreakableFormationService_8cs.html":[7,0,1,1,13],
-"UnbreakableFormationService_8cs.html#a832e8f52fca5a678819ec96269dcb532":[7,0,1,1,13,1],
+"UnbreakableFormationService_8cs.html":[7,0,1,1,14],
+"UnbreakableFormationService_8cs.html#a832e8f52fca5a678819ec96269dcb532":[7,0,1,1,14,1],
 "UnbreakableFormationSettings_8cs.html":[7,0,3,0,30],
 "UnitCircleAttribute_8cs.html":[7,0,15,52],
 "UnitCircleDrawer_8cs.html":[7,0,6,61],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#ac29d56522f85f24ef28e1ff63129990f":[5,0,0,0,8,7],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#ac29d56522f85f24ef28e1ff63129990f":[6,0,0,0,8,7],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#affd30ab89356f2d2136da6a104e3a08d":[5,0,0,0,8,2],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#affd30ab89356f2d2136da6a104e3a08d":[6,0,0,0,8,2],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html":[5,0,0,0,0,0]
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#affd30ab89356f2d2136da6a104e3a08d":[6,0,0,0,8,2]
 };

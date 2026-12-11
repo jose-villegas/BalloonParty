@@ -11,27 +11,27 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" target="_top" xlink:title="The best score not yet sent, kept until the leaderboard service has it.">
+<g id="a_Node000000"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" target="_top" xlink:title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,...">
 <polygon fill="white" stroke="#666666" points="175,-33.5 0,-33.5 0,0 175,0 175,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
-<text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">IUnsentScoreStore</text>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ILeaderboardService</text>
 </a>
 </g>
 </g>
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html" target="_top" xlink:title="IUnsentScoreStore as one PlayerPrefs string, board:value.">
+<g id="a_Node000001"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" target="_top" xlink:title="Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): n...">
 <polygon fill="white" stroke="#666666" points="386,-33.5 211,-33.5 211,0 386,0 386,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="219" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
-<text xml:space="preserve" text-anchor="middle" x="298.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">PlayerPrefsUnsentScoreStore</text>
+<text xml:space="preserve" text-anchor="middle" x="298.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">NoLeaderboardService</text>
 </a>
 </g>
 </g>
 <!-- Node0&#45;&gt;Node1 -->
-<g id="edge132_Node000000_Node000001" class="edge">
+<g id="edge131_Node000000_Node000001" class="edge">
 <title>Node0&#45;&gt;Node1</title>
-<g id="a_edge132_Node000000_Node000001"><a xlink:title=" ">
+<g id="a_edge131_Node000000_Node000001"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M186.6,-16.75C194.62,-16.75 202.69,-16.75 210.61,-16.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="186.83,-13.25 176.83,-16.75 186.83,-20.25 186.83,-13.25"/>
 </a>

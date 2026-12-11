@@ -13,6 +13,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
     [ "SnakeBody", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody" ],
     [ "SnakeWalk", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk" ],
     [ "StandingFormation", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation" ],
+    [ "TurnArc", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc" ],
     [ "UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService" ],
     [ "FormationShape", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746", [
       [ "Horizontal", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ac1b5fa03ecdb95d4a45dd1c40b02527f", null ],

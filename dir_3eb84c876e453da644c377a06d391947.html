@@ -146,6 +146,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="StandingFormation_8cs.html">StandingFormation.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="TurnArc_8cs.html">TurnArc.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="UnbreakableFormationService_8cs.html">UnbreakableFormationService.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -171,20 +173,22 @@ Contents</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>SnakeBody</code>   </td><td class="markdownTableBodyNone">Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>SlotMove</code>   </td><td class="markdownTableBodyNone">One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands    </td></tr>
+<td class="markdownTableBodyNone"><code>SlotMove</code>   </td><td class="markdownTableBodyNone">One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a <code>Pivot</code> (a spinner's member) glides round that slot rather than straight    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>TurnArc</code>   </td><td class="markdownTableBodyNone">The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>FormationPlanner</code>   </td><td class="markdownTableBodyNone">Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>FormationAssignment</code>   </td><td class="markdownTableBodyNone">One member and the slot it goes to    </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>StandingFormation</code>   </td><td class="markdownTableBodyNone">One standing formation: its members, its shape, the waves it has left to hold, whether a member was pierced since it formed, whether it is a tough snake (<code>Armoured</code>), the balloon a cover or a ring stands round (<code>Host</code>, and <code>HostLit</code>: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (<code>TurnCentre</code>) and its turning way    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>UnbreakableFormationService</code>   </td><td class="markdownTableBodyNone">The controller. It decides when each formation forms, holds, changes and breaks up, marks members as in formation, rolls for reinforcements, and keeps the toughs' snake: starts it, takes each free tough in at its tail, and walks it through the board    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>IFormationReinforcements</code>   </td><td class="markdownTableBodyNone">The reinforcements the formations have called in. <code>BalloonSpawner</code> takes them at each wave's first line    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>IToughSnakeBody</code>   </td><td class="markdownTableBodyNone">The tough snake's members, head first, for the view that draws its springs (<code>Balloon/View/ToughSnakeSpringView</code>)    </td></tr>
+<td class="markdownTableBodyNone"><code>IFormationReinforcements</code>   </td><td class="markdownTableBodyNone">The reinforcements the formations have called in. <code>BalloonSpawner</code> takes them at each wave's first line    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>IToughSnakeBody</code>   </td><td class="markdownTableBodyNone">The tough snake's members, head first, for the view that draws its springs (<code>Balloon/View/ToughSnakeSpringView</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ICoveredHosts</code>, <code>CoveredHost</code>   </td><td class="markdownTableBodyNone">The balloons item covers stand round now, each with its formation's id and the world centre of its slot, for the view that draws a ring of light over them (<code>Balloon/View/FormationGlowHosts</code>). A ring's centre balloon is not listed. The service holds each host in its slot meanwhile, through <code>Balloon/Model/IWriteableCoverHost</code>   </td></tr>
 </table>
 <h1><a class="anchor" id="autotoc_md25"></a>
@@ -239,7 +243,7 @@ Rings</h1>
 Spinners</h1>
 <p>A spinner is a straight line of three or five unbreakables through one slot, its <b>centre</b>, which the member in the middle holds. On a hex grid a line through a slot is the flat one or one of the two diagonals. It has five members when five or more are free and <code>SpinnerMaxMembers</code> allows, else three. It turns about its middle member, the way a clock hand turns about its pin.</p>
 <ul>
-<li><b>Turning.</b> On every beat (<code>TurnOnTheBeat</code>) the line turns 60° about the middle member: flat, one diagonal, the other diagonal, flat again. Six beats bring every member back to its own slot. The middle member stays where it is. A member one slot out goes to the next neighbour of the centre, and a member two slots out goes to the next slot two out (<code>FormationSpinner.TryTurn</code>). A balloon a member lands on trades places to the slot that member left, as one batch (<code>SlotMove</code>). The spinner starts the way at random, and turns the other way on the same board-wide beat as the rings (see "The clock").</li>
+<li><b>Turning.</b> On every beat (<code>TurnOnTheBeat</code>) the line turns 60° about the middle member: flat, one diagonal, the other diagonal, flat again. Six beats bring every member back to its own slot. The middle member stays where it is. A member one slot out goes to the next neighbour of the centre, and a member two slots out goes to the next slot two out (<code>FormationSpinner.TryTurn</code>). A balloon a member lands on trades places to the slot that member left, as one batch (<code>SlotMove</code>). Each member glides along its arc round the centre (<code>TurnArc</code>), all of them in the time the longest arc takes, so the line turns about its middle as one; the balloons traded out go straight. The spinner starts the way at random, and turns the other way on the same board-wide beat as the rings (see "The clock").</li>
 <li><b>Boxed in.</b> As for a ring: blocked one way, it turns back at once and tries the other way in the same tick; blocked both ways, it misses the beat. A member a lance plowed stops the whole spinner until the discharge. The no-wall rule (see "Rules a formation keeps") applies to each turn.</li>
 <li><b>The centre.</b> A centre needs every slot up to the line's reach (two out, for the line of five) along all six directions on the board and above <code>BottomClearance</code>, so the line can turn all the way round. Its own row must also lie above <code>HorizontalBottomClearance</code>, since its flat phase is a line across the board. The planner (<code>FormationPlanner</code>) offers one spot for each centre, the cheapest of its three lines, so the pick among the cheapest spots does not keep landing on one centre.</li>
 <li><b>No host.</b> Nothing is held at a spinner's centre but its own middle member. It holds no balloon the way a cover or a ring does, and gets no ring of light.</li>

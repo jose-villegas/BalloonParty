@@ -131,7 +131,7 @@ Static Package Functions</h2></td></tr>
 <tr class="memdesc:aebcb6241a9ea64c9f00b822e1df44876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where <em>slot</em>  lies on a line through <em>centre</em> : its direction from the centre and how many steps out, up to <em>reach</em> .  <br /></td></tr>
 <tr class="separator:aebcb6241a9ea64c9f00b822e1df44876"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9f1e63629681522d20907b8bdf5bb57a" id="r_a9f1e63629681522d20907b8bdf5bb57a"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9f1e63629681522d20907b8bdf5bb57a">TryTurn</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, Vector2Int centre, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; members, bool clockwise, <a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html">ShotWall</a> wall, List&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html">SlotMove</a> &gt; moves)</td></tr>
-<tr class="memdesc:a9f1e63629681522d20907b8bdf5bb57a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plans one turn into <em>moves</em> : the member on <em>centre</em>  stays, each other member goes 60° round it at its own distance, and a balloon it lands on takes the slot it left.  <br /></td></tr>
+<tr class="memdesc:a9f1e63629681522d20907b8bdf5bb57a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Plans one turn into <em>moves</em> : the member on <em>centre</em>  stays, each other member goes 60° round it at its own distance (a move pivoting on the centre), and a balloon it lands on takes the slot it left.  <br /></td></tr>
 <tr class="separator:a9f1e63629681522d20907b8bdf5bb57a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
@@ -404,7 +404,7 @@ Static Private Member Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Plans one turn into <em>moves</em> : the member on <em>centre</em>  stays, each other member goes 60° round it at its own distance, and a balloon it lands on takes the slot it left. </p>
+<p>Plans one turn into <em>moves</em> : the member on <em>centre</em>  stays, each other member goes 60° round it at its own distance (a move pivoting on the centre), and a balloon it lands on takes the slot it left. </p>
 <p>False, with no moves, when a member stands on none of the lines through the centre, when a slot the line would turn into is off the board or holds something it can't trade places with (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk.html#a2fe3bcff87776671f4cb5dcc98a17bb0" title="Whether a formation may move into slot : empty, or held by a balloon it trades places with.">SnakeWalk.IsOpen</a>), or when the turn would close <em>wall</em>  (null checks nothing). </p>
 
 </div>
