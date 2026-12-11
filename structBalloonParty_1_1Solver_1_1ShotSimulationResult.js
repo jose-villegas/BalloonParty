@@ -1,6 +1,6 @@
 var structBalloonParty_1_1Solver_1_1ShotSimulationResult =
 [
-    [ "ShotSimulationResult", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a5d2dab69b47e0595b5b880902e1d4bdc", null ],
+    [ "ShotSimulationResult", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a554a9b4e7ac27bbcd054209426aac300", null ],
     [ "Absorbed", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a912b1a1ff3255de9acd1bcfbd1eb712f", null ],
     [ "BoardCleared", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#ac013727e59d0903d2130030feb0232d7", null ],
     [ "Capped", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a13d013506632605b32f4a2f2cfebe3fc", null ],
@@ -13,6 +13,7 @@ var structBalloonParty_1_1Solver_1_1ShotSimulationResult =
     [ "GoldenPops", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#af118bad95657ceb9aae91533c84bac8e", null ],
     [ "HeartPops", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#aa5a491399f7b4457ed099f9a1681af74", null ],
     [ "LongestRicochetRun", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#abf1d4d5d345752306364f5508098679a", null ],
+    [ "LongestRicochetRunEndsAt", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a77c68e83f29e39e7de19c884108440d2", null ],
     [ "Mushrooms", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a9fb1c83725412164739ac387b628cde2", null ],
     [ "NukePops", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a82e844db64461f26d5b3cbdb59c33c0b", null ],
     [ "Pops", "structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#aff4003a39ba14a157101e3ae63cc5888", null ],

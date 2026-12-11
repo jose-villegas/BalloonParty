@@ -297,8 +297,8 @@ var NAVTREEINDEX =
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#a11a69a786bc238c519b9a5c1cdf696c6",
 "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckProfile.html#abbee6f687501bb5cb7ee39f73fc2f844",
 "structBalloonParty_1_1Solver_1_1ShotDynamicActorSnapshot.html#a2536f68ba3059bcfe22528286e023050",
-"structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a5d2dab69b47e0595b5b880902e1d4bdc",
-"style_guide.html#autotoc_md1153"
+"structBalloonParty_1_1Solver_1_1ShotSimulationResult.html#a45e2e9743dceda3ae170e0a6cb89f432",
+"style_guide.html#autotoc_md1147"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

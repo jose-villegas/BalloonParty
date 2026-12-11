@@ -22,6 +22,7 @@ var structBalloonParty_1_1Solver_1_1ShotFlightState =
     [ "LastBouncePosition", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a219fdc0febaf6797d2669e55ef9a7c1b", null ],
     [ "LeftBumper", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#aeb601d29f83f61036063c8c602af094b", null ],
     [ "LongestRicochetRun", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a63e17e3af4261680fe696ad85246fdee", null ],
+    [ "LongestRicochetRunEndsAt", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a83cababd106dba77b0ed9f90f52ce703", null ],
     [ "MushroomChain", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a6073de5464fcd783f5708041eb9fa371", null ],
     [ "Mushrooms", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a8a023ddf8a56990b870d8fd0b3141dc2", null ],
     [ "NukePops", "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a2bdd441a1d3200b8dd0d1460bd9cb2d0", null ],
