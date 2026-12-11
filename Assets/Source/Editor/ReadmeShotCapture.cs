@@ -1731,7 +1731,11 @@ namespace BalloonParty.Editor
             }
 
             Seen.Clear();
-            await FilmShotAt(_lineAngle, () => _lineAngle, highlight.Shot);
+            if (!await FilmShotAt(_lineAngle, () => _lineAngle, highlight.Shot))
+            {
+                return false;
+            }
+
             _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}";
             return Seen.IsSupersetOf(highlight.Shown);
         }
@@ -1922,12 +1926,21 @@ namespace BalloonParty.Editor
 
             // A full board is kept full: lines come in fast behind the lance that clears it.
             CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds : 0f;
-            await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot);
+            if (!await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot))
+            {
+                EndClip();
+                return false;
+            }
+
             if (highlight.Then.Length > 0)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
                 var then = Aim(highlight.Then);
-                await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then);
+                if (!await FilmShotAt(float.IsNaN(then) ? Aim("") : then, () => Aim(highlight.Then), highlight.Then))
+                {
+                    EndClip();
+                    return false;
+                }
             }
 
             if (highlight.PlayOut)
@@ -1973,13 +1986,23 @@ namespace BalloonParty.Editor
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
         // moment more, or until the last ball lands. A nuke goes on through its fuse to its blast. The board moves
-        // while the aim line is held, so the ball goes at the angle aimed again as it leaves, when there is one.
-        private static async Awaitable FilmShotAt(float angle, Func<float> aimAgain, string kinds)
+        // while the aim line is held, so the ball goes at the angle aimed again as it leaves, when there is one. The
+        // board may take the loaded ball off while it is aimed (a line costing a heart, the run ending): false then,
+        // with nothing fired.
+        private static async Awaitable<bool> FilmShotAt(float angle, Func<float> aimAgain, string kinds)
         {
             Expect(SceneStage.Aim(angle));
             await FilmFrames(AimFrames);
+            if (Thrower()?.IsReadyToFire() != true)
+            {
+                _why = "the loaded ball was taken off while it was aimed";
+                TurnsTried.Append(" [no ball loaded]");
+                return false;
+            }
+
             var again = aimAgain();
             await FilmFiredAt(float.IsNaN(again) ? angle : again, kinds);
+            return true;
         }
 
         // The ball fired at once and its flight filmed, as FilmShotAt films it after the aim line.
