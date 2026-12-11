@@ -114,7 +114,11 @@ it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
 ring is five unbreakables round one slot, leaving one way in, and its shot is the best that ricochets off balloons
 ten times with no wall between (`ricochets10`, named as the solver names its longest such run, which the game
-counts in `DeflectChainMessage`). The golden balloon's free card is Lucky Find
+counts in `DeflectChainMessage`). The ring turns on every beat and only an opening that faces the cannon lets the
+ball in to ricochet round, so its shot is solved a fifth of a beat after a turn, once the turn has landed, and the
+ball is in the ring before the next one; while no angle does it, the next turn is tried, for up to six. Every other
+shot's angle must have its neighbours set off the same too; the ring's may be the only one, as a run of ricochets
+seldom survives a nudge of the aim. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). Only that clip pops a golden balloon: every other shot is aimed to spare one, so no

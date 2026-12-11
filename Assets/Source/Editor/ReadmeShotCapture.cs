@@ -202,6 +202,11 @@ namespace BalloonParty.Editor
         // long it may take them: the run's first reshape, then their walk into the shape.
         private const int FormationMembers = 4;
         private const int RingMembers = 5;
+
+        // A ring's turn glides for about a fifth of a beat: its shot is solved this far into the beat. How many turns
+        // a ring is given to bring its opening round to the cannon.
+        private const float TurnLandedShare = 0.2f;
+        private const int RingTurns = 6;
         private const float FormationSeconds = 8f;
 
         // Real seconds the whole film may take.
@@ -259,7 +264,7 @@ namespace BalloonParty.Editor
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
-                members: RingMembers, playOut: true, landed: true),
+                members: RingMembers, margin: 0, playOut: true, landed: true),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
@@ -938,9 +943,11 @@ namespace BalloonParty.Editor
                     return false;
                 }
 
-                if (!await WaitUntil(InFormation, FormationSeconds))
+                // A ring takes as many as it can, so one short of the unbreakables put down would be a ring of four.
+                var gathered = highlight.Formation == FormationShapes.Ring ? highlight.Members : 1;
+                if (!await WaitUntil(() => InFormation() >= gathered, FormationSeconds))
                 {
-                    _why = "no formation formed";
+                    _why = $"no formation of {gathered} formed";
                     return false;
                 }
 
@@ -1106,9 +1113,9 @@ namespace BalloonParty.Editor
             return false;
         }
 
-        private static bool InFormation()
+        private static int InFormation()
         {
-            return Find(actor => actor is IFormationMember { InFormation: { Value: true } }) != null;
+            return Count(actor => actor is IFormationMember { InFormation: { Value: true } });
         }
 
         // Five unbreakables on a diagonal through a slot a spinner can turn round, the diagonal whose own extension
@@ -1541,10 +1548,32 @@ namespace BalloonParty.Editor
         }
 
         // The highest-scoring angle whose flight sets off all of a comma list (the best shot of all for an empty
-        // one), the ball armed as a lance first with lance; NaN when none does.
-        private static float Aim(string kinds, bool lance = false, string spare = "")
+        // one), the ball armed as a lance first with lance, and the margin angles on each side doing it too; NaN when
+        // none does.
+        private static float Aim(string kinds, bool lance = false, string spare = "", int margin = 1)
         {
-            return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
+            return AngleOf(SceneStage.BestCombo(kinds, lance, spare, margin));
+        }
+
+        // A ring turns on every beat, and only an opening that faces the cannon lets a ball in to ricochet round it:
+        // its shot is solved once a turn has landed, so the ball is in the ring before the next, and on the next turn
+        // again while no angle does it, until the opening has been all the way round. NaN when none does.
+        private static async Awaitable<float> AimAfterATurn(Highlight highlight)
+        {
+            var beat = Resolve<IBoardBeat>();
+            var beatFrames = StepsIn(Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds);
+            for (var turn = 0; turn < RingTurns; turn++)
+            {
+                var landed = beat.OffBeats(TurnLandedShare);
+                await PassUntil(() => beat.OffBeats(TurnLandedShare) != landed, beatFrames + 1);
+                var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare, highlight.Margin);
+                if (!float.IsNaN(angle))
+                {
+                    return angle;
+                }
+            }
+
+            return float.NaN;
         }
 
         // The clip: the combination's aim line and its shot (and, after a shield or a snipe, the armed ball's, the
@@ -1598,7 +1627,9 @@ namespace BalloonParty.Editor
                 return along;
             }
 
-            var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
+            var angle = highlight.Formation == FormationShapes.Ring
+                ? await AimAfterATurn(highlight)
+                : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
                 _why = $"no angle sets off {highlight.Shot}";
@@ -1611,7 +1642,8 @@ namespace BalloonParty.Editor
             // A shot that wins the level would hand the screen to the level-up before it has played out.
             CheatState.HoldLevelUp = highlight.PlayOut;
             CheatState.FreeCard = highlight.FreeCard;
-            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare), highlight.Shot);
+            await FilmShotAt(angle, () => Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare, highlight.Margin),
+                highlight.Shot);
             if (highlight.Then.Length > 0)
             {
                 await FilmUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
@@ -1649,8 +1681,8 @@ namespace BalloonParty.Editor
         }
 
         // One shot: the aim line held, the ball fired, and the flight until what it was aimed for is set off and a
-        // moment more, or until the last ball lands. A nuke goes on through its fuse to its blast. The board moves while the aim line is held, so the ball goes at the angle aimed again as it leaves,
-        // when there is one.
+        // moment more, or until the last ball lands. A nuke goes on through its fuse to its blast. The board moves
+        // while the aim line is held, so the ball goes at the angle aimed again as it leaves, when there is one.
         private static async Awaitable FilmShotAt(float angle, Func<float> aimAgain, string kinds)
         {
             Expect(SceneStage.Aim(angle));
@@ -1949,6 +1981,25 @@ namespace BalloonParty.Editor
             }
 
             return null;
+        }
+
+        private static int Count(Func<ISlotActor, bool> match)
+        {
+            var grid = Resolve<SlotGrid>();
+            var count = 0;
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var actor = grid.At(new Vector2Int(col, row));
+                    if (actor != null && match(actor))
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
         }
 
         // A stage call's answer, or what went wrong as an exception.
@@ -2302,6 +2353,10 @@ namespace BalloonParty.Editor
             // How many unbreakables its formation gathers.
             internal readonly int Members;
 
+            // How many angles on each side of its shot's must set off the same: none for a ricochet run, which one
+            // angle's flight makes and its neighbours' rarely do.
+            internal readonly int Margin;
+
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
             internal readonly UpgradeKind? FreeCard;
@@ -2360,7 +2415,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false, int members = FormationMembers)
+                bool landed = false, int members = FormationMembers, int margin = 1)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2377,6 +2432,7 @@ namespace BalloonParty.Editor
                 Low = low;
                 Landed = landed;
                 Members = members;
+                Margin = margin;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();
