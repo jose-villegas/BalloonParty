@@ -94,7 +94,7 @@ of its count, a few frames before that second's beep. A snipe's goes on to the a
 the first shot aimed to spare what the second is for, and shows 0.3 s of the wait for that ball. The spinner's
 and the closing clip's lances are the Sharpshooter card's, granted to the ball loaded after the lead-in shot
 (`ISnipeGuarantee`, as the card's own gifts give it), so that whole reload is shown, the lance's whirlwind with it.
-The spinner's five unbreakables are put down (in place of any balloon that carries no item, is no reward and a pop takes away)
+The spinner's five unbreakables are put down (in place of any balloon that carries no item and is no reward)
 on a diagonal through a slot a spinner can turn round, the one
 whose line, carried on, passes nearest the cannon, straight or off the side walls (up to two bounces, each wall
 taken as a mirror), so a lance fired along it takes the whole line in one pass;
