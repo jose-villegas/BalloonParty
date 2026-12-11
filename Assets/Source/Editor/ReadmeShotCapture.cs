@@ -1694,6 +1694,13 @@ namespace BalloonParty.Editor
             {
                 var landed = beat.OffBeats(TurnLandedShare);
                 await PassUntil(() => beat.OffBeats(TurnLandedShare) != landed, beatFrames + 1);
+                // The board goes on while the rings turn, and may take the loaded ball off it (a wave, the run ending).
+                if (Thrower()?.IsReadyToFire() != true)
+                {
+                    TurnsTried.Append(" [no ball loaded]");
+                    return float.NaN;
+                }
+
                 var angle = AimForRicochets();
                 if (!float.IsNaN(angle))
                 {
