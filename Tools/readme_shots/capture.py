@@ -66,7 +66,7 @@ FILM_WIDTH = 720
 FILM_CRF = 26
 FILM_SOUND_BITRATE = "160k"
 # The film is kept to this long: it ends on the last whole clip that fits.
-FILM_LONGEST = 30
+FILM_LONGEST = 33
 
 
 def unity(code):
