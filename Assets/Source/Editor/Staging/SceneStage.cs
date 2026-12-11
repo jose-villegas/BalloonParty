@@ -72,9 +72,6 @@ namespace BalloonParty.Editor.Staging
         // How finely a sweep for a combination samples the aim angles where the aim is continuous.
         private const int SweepResolution = 1024;
 
-        // The aim angle that fires straight up the board.
-        private const float StraightUp = 90f;
-
         // How many sweep angles to each side of a ricochet shot tell how well its angle traps the ball.
         private const int RicochetSpread = 3;
 
@@ -1179,11 +1176,9 @@ namespace BalloonParty.Editor.Staging
         ///     <c>bomb,laser</c>) and scores the most, of those whose <paramref name="margin" /> neighbours on each
         ///     side do too, passing over any whose flight sets off one of <paramref name="spare" /> (a comma list
         ///     too). With no kinds, the best-scoring angle that spares them. With <paramref name="lance" /> the loaded
-        ///     ball is armed as a lance first. Only angles within <paramref name="tilt" /> degrees of straight up are
-        ///     asked. An error when no angle does it.
+        ///     ball is armed as a lance first. An error when no angle does it.
         /// </summary>
-        public static string BestCombo(string kinds, bool lance = false, string spare = "", int margin = 1,
-            float tilt = float.PositiveInfinity)
+        public static string BestCombo(string kinds, bool lance = false, string spare = "", int margin = 1)
         {
             var wanted = Names(kinds);
             var spared = Names(spare);
@@ -1205,14 +1200,6 @@ namespace BalloonParty.Editor.Staging
             var context = GatherShot(container, thrower, out var board, out var emptyBoard);
             var scores = new int[SweepSamples(config)];
             var doing = Sweep(context, config, board, emptyBoard, wanted, spared, scores);
-            for (var i = 0; i < scores.Length; i++)
-            {
-                if (Mathf.Abs(SweepAngle(config, i) - StraightUp) > tilt)
-                {
-                    scores[i] = -1;
-                }
-            }
-
             var best = Best(scores, Mathf.Max(0, margin));
             if (best < 0)
             {

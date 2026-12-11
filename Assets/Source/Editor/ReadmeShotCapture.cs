@@ -172,10 +172,6 @@ namespace BalloonParty.Editor
         // The shields the disco clip's lance is given on top of its own, to fly on through the board it paints.
         private const int DiscoShields = 6;
 
-        // How far from straight up a steep shot may go. Up the middle of a full board, its shields bounce it off the
-        // ceiling and the floor, each pass a little to the side of the last, through the rest of the board.
-        private const float SteepTilt = 15f;
-
         // The spinner's line: how far from the cannon (in slot widths) the line's own extension may pass, the
         // longest the clip waits for the spinner to come round to it (six beats), how many beats of its turning
         // the clip shows before it lines up, and how long the aim line is held along it before the turn back onto
@@ -283,7 +279,8 @@ namespace BalloonParty.Editor
             new("spinner-lance", "sky", 3, DuskAngle, "unbreakables5", lance: true,
                 formation: FormationShapes.Spinner, granted: true, aligned: true),
             new("disco-rainbows", "paper", 7, NightAngle, "disco", lance: true, gifts: new[] { BalloonType.Disco },
-                granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true, steep: true),
+                granted: true, playOut: true, full: true, low: true, shields: DiscoShields, landed: true,
+                straight: true),
             new("bubbles-laser", "water", 8, DayAngle, "bubbles,laser", items: new[] { ItemType.Laser }, ripe: true,
                 formation: FormationShapes.DiagonalDownLeft | FormationShapes.DiagonalDownRight),
             new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
@@ -296,6 +293,12 @@ namespace BalloonParty.Editor
 
         // What the clip being filmed has set off, named as the highlights name it.
         private static readonly HashSet<string> Seen = new();
+
+        // The plain balloons a full board is filled with: one point, three and seven.
+        private static readonly BalloonType[] PlainMix =
+        {
+            BalloonType.Simple, BalloonType.SimpleSilver, BalloonType.SimpleGold
+        };
 
         // For a ring that no angle got ten ricochets out of: where its members stood after each turn tried, and the
         // most ricochets any angle made there.
@@ -1074,30 +1077,24 @@ namespace BalloonParty.Editor
             return true;
         }
 
-        // Every empty slot from the top row down to the lowest balloon's gets a plain balloon.
+        // Every slot from the top row down to the lowest a formation may stand in gets a plain balloon with no item,
+        // whatever stood there: simple, silver and gold in turn, so two in three score more than one. Items are
+        // taken off first, as a balloon replaced is popped.
         private static void FillBoard()
         {
             var grid = Resolve<SlotGrid>();
-            var lowest = -1;
+            var lastRow = grid.Rows - 1 - Resolve<IBalloonsConfiguration>().UnbreakableFormation.BottomClearance;
             for (var col = 0; col < grid.Columns; col++)
             {
-                for (var row = 0; row < grid.Rows; row++)
+                for (var row = 0; row <= lastRow; row++)
                 {
-                    if (!grid.IsEmpty(col, row))
+                    if (grid.At(new Vector2Int(col, row)) is IHasWriteableItemSlot holder)
                     {
-                        lowest = Math.Max(lowest, row);
+                        holder.Item.Value = ItemType.None;
                     }
-                }
-            }
 
-            for (var col = 0; col < grid.Columns; col++)
-            {
-                for (var row = 0; row <= lowest; row++)
-                {
-                    if (grid.IsEmpty(col, row))
-                    {
-                        Expect(SceneStage.Place(nameof(BalloonType.Simple), col, row));
-                    }
+                    var type = PlainMix[(col + row) % PlainMix.Length];
+                    Expect(SceneStage.Place(type.ToString(), col, row, nameof(ItemType.None), true));
                 }
             }
         }
@@ -1741,11 +1738,32 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
-        // The combination's own shot, steep when it is to be.
+        // The combination's own shot: straight at its gift when it is to be, else the solver's best.
         private static float AimFor(Highlight highlight)
         {
-            return AngleOf(SceneStage.BestCombo(highlight.Shot, highlight.Lance, highlight.ShotSpare,
-                tilt: highlight.Steep ? SteepTilt : float.PositiveInfinity));
+            return highlight.Straight
+                ? AngleToward(highlight.Gifts[0])
+                : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
+        }
+
+        // The aim angle from the cannon straight at the first balloon of a type on the board; NaN when none stands.
+        private static float AngleToward(BalloonType type)
+        {
+            var grid = Resolve<SlotGrid>();
+            Vector2 pivot = Object.FindAnyObjectByType<ThrowerView>().transform.position;
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IBalloonModel balloon && balloon.TypeName == type)
+                    {
+                        var toward = (Vector2)grid.IndexToWorldPosition(new Vector2Int(col, row)) - pivot;
+                        return Mathf.Atan2(toward.y, toward.x) * Mathf.Rad2Deg;
+                    }
+                }
+            }
+
+            return float.NaN;
         }
 
         // The rings' shot: the angle that traps the ball best inside one ring, RingRicochets ricochets at least; NaN
@@ -2645,8 +2663,8 @@ namespace BalloonParty.Editor
             // It stays on until its ball has landed however long it flies, its flight being the clip.
             internal readonly bool Landed;
 
-            // Its shot the best within SteepTilt of straight up.
-            internal readonly bool Steep;
+            // Its shot fired from the cannon straight at its first gift.
+            internal readonly bool Straight;
 
             // The card its golden balloon deals; null for the deal's own. Whether its golden balloon goes where the
             // solver finds its shot reaches one, rather than by the middle.
@@ -2706,7 +2724,7 @@ namespace BalloonParty.Editor
                 bool ripe = false, FormationShapes formation = FormationShapes.None, ItemType cover = ItemType.None,
                 bool granted = false, bool playOut = false, bool aligned = false, UpgradeKind? freeCard = null,
                 bool seek = false, string setup = "", bool full = false, int shields = 0, bool low = false,
-                bool landed = false, bool steep = false)
+                bool landed = false, bool straight = false)
             {
                 Name = name;
                 Scenario = scenario;
@@ -2722,7 +2740,7 @@ namespace BalloonParty.Editor
                 Shields = shields;
                 Low = low;
                 Landed = landed;
-                Steep = steep;
+                Straight = straight;
                 FreeCard = freeCard;
                 Seek = seek;
                 Gifts = gifts ?? Array.Empty<BalloonType>();

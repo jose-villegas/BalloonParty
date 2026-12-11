@@ -95,14 +95,14 @@ what the shot was aimed for and 0.6 s more, then ends. A nuke's clip runs on thr
 shot lights counts one second after its heart rather than the game's three (`CheatState.NukeFuseSeconds`). The spinner's, the disco's and the closing clip's lances
 are the Sharpshooter card's, granted off camera to the ball loaded after a lead-in shot, the best one that leaves
 the combination standing (`ISnipeGuarantee`, as the card's own gifts give it). The disco's board is
-dressed after its lead-in shot has landed, as that shot would clear much of it, and filled first, every empty
-slot from the top down to its lowest balloon, so the wave has nearly all of it to paint; the disco ball goes in
-its lowest row nearest the middle, above the cannon, so the lance pierces it first and plows on up the board; and
-the lance is given six shields on top of its own: past the wall where its pierce is spent it bounces on round the
-rainbow balloons at the streak it climbed on the way in (a shot's own paint scores at its streak without climbing
-it, `ShotPaintLedger`). Its shot is the best within 15 degrees of straight up, so its shields bounce it off the
-ceiling and the floor, each pass up the board a little to the side of the last. The solver reads the loaded ball's
-shields, so it aims for that.
+dressed after its lead-in shot has landed, as that shot would clear much of it, and built again: every slot from
+the top down to the lowest a formation may stand in gets a plain balloon with no item, whatever stood there,
+simple, silver and gold in turn (one point, three and seven), so the wave has all of it to paint and two in three
+of its balloons score more than one. The disco ball goes in its lowest row nearest the middle, above the cannon,
+and the lance is fired straight at it from the cannon, so it pierces it first and plows on up the board; it is
+given six shields on top of its own, so it bounces off the ceiling and the floor on through the rainbow balloons
+at the streak it climbed on the way in (a shot's own paint scores at its streak without climbing it,
+`ShotPaintLedger`).
 The unbreakables already on the board go off it first (a new deal leaves the last one's line standing), then the
 spinner's five unbreakables are put down (in place of any balloon that carries no item, is no reward and a pop takes away)
 on a diagonal through a slot a spinner can turn round, the one
