@@ -209,6 +209,11 @@ namespace BalloonParty.Editor
         private const int RingTurns = 6;
         private const int RingRicochets = 10;
 
+        // Ring centres this many slots apart leave three between their nearest members, farther than across a ring,
+        // so a run that stays within a ring's width (RingReachSlots of them) stays in one.
+        private const int RingsApart = 5;
+        private const float RingReachSlots = 2f;
+
         // HexCoordinates' directions toward the cannon below.
         private const int SouthEast = 1;
         private const int SouthWest = 2;
@@ -333,8 +338,14 @@ namespace BalloonParty.Editor
         private static string _only;
         private static string _why;
 
-        // How long after leaving the cannon the rings' shot has for its ricochets before the rings turn again.
+        // How long after leaving the cannon the rings' shot has for its ricochets before the rings turn again, and
+        // how far apart its ricochets may land: inside one ring. A run of them seen in the game so far, its count
+        // and the box round where it hit.
         private static float _ringSeconds;
+        private static float _ringReach = float.PositiveInfinity;
+        private static int _ricochetsBefore;
+        private static Vector2 _ricochetsMin;
+        private static Vector2 _ricochetsMax;
 
         // The angle that fires along the spinner's line.
         private static float _lineAngle;
@@ -1272,16 +1283,19 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            _ringReach = RingReachSlots * Vector2.Distance(grid.IndexToWorldPosition(Vector2Int.zero),
+                grid.IndexToWorldPosition(Vector2Int.right));
             var toCannon = grid.IndexToWorldPosition(low.Value).x < 0f ? SouthEast : SouthWest;
             return PlaceRing(grid, low.Value, toCannon)
                 && PlaceRing(grid, high.Value, (toCannon + HexCoordinates.Directions / 2) % HexCoordinates.Directions);
         }
 
-        // Both slots a ring can turn round, on either side of the board's middle, their rounds not touching.
+        // Both slots a ring can turn round, on either side of the board's middle, RingsApart slots or more apart.
         private static bool RingsFit(SlotGrid grid, Vector2Int first, Vector2Int second, int lastRow)
         {
             if (!FormationRing.IsCentre(grid, first, lastRow) || !FormationRing.IsCentre(grid, second, lastRow)
-                || grid.IndexToWorldPosition(first).x < 0f == grid.IndexToWorldPosition(second).x < 0f)
+                || grid.IndexToWorldPosition(first).x < 0f == grid.IndexToWorldPosition(second).x < 0f
+                || HexCoordinates.Distance(first, second) < RingsApart)
             {
                 return false;
             }
@@ -1673,10 +1687,11 @@ namespace BalloonParty.Editor
             return AngleOf(SceneStage.BestCombo(kinds, lance, spare));
         }
 
-        // The rings' shot: RingRicochets ricochets within _ringSeconds; NaN when no angle does it.
+        // The rings' shot: the most ricochets inside one ring, RingRicochets at least, within _ringSeconds; NaN when no
+        // angle makes that many.
         private static float AimForRicochets()
         {
-            return AngleOf(SceneStage.BestRicochets(RingRicochets, _ringSeconds));
+            return AngleOf(SceneStage.BestRicochets(RingRicochets, _ringSeconds, _ringReach));
         }
 
         // A ring turns on every beat, and only an opening that faces the cannon lets a ball in to ricochet round it:
@@ -1885,9 +1900,19 @@ namespace BalloonParty.Editor
             }
         }
 
-        // Named as the solver names them: ricochetsN for every N up to the run's length.
+        // Named as the solver names them: ricochetsN for every N up to the run's length, while it stays inside a ring.
         private static void OnRicochets(DeflectChainMessage run)
         {
+            Vector2 at = run.Position;
+            var startsOver = run.Count <= _ricochetsBefore;
+            _ricochetsBefore = run.Count;
+            _ricochetsMin = startsOver ? at : Vector2.Min(_ricochetsMin, at);
+            _ricochetsMax = startsOver ? at : Vector2.Max(_ricochetsMax, at);
+            if ((_ricochetsMax - _ricochetsMin).magnitude > _ringReach)
+            {
+                return;
+            }
+
             for (var n = 1; n <= run.Count; n++)
             {
                 Seen.Add("ricochets" + n);

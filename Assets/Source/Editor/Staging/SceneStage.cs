@@ -1078,12 +1078,14 @@ namespace BalloonParty.Editor.Staging
         }
 
         /// <summary>
-        ///     The highest-scoring aim angle whose flight ricochets off balloons <paramref name="count" /> times in a
-        ///     row, no wall between, within <paramref name="seconds" /> of leaving the cannon, answered as
+        ///     The aim angle whose flight ricochets off balloons the most times in a row, no wall between, and at
+        ///     least <paramref name="count" />, within <paramref name="seconds" /> of leaving the cannon and with all
+        ///     their contacts inside a box whose diagonal is at most <paramref name="reach" />; of those, the
+        ///     highest-scoring. Answered as
         ///     <see cref="BestCombo" /> answers. A lone angle will do: a run of ricochets seldom survives a nudge of the
         ///     aim, so its neighbours aren't asked to make it too.
         /// </summary>
-        public static string BestRicochets(int count, float seconds)
+        public static string BestRicochets(int count, float seconds, float reach)
         {
             var scope = Object.FindAnyObjectByType<ThrowerLifetimeScope>();
             var thrower = Object.FindAnyObjectByType<ThrowerView>();
@@ -1096,21 +1098,25 @@ namespace BalloonParty.Editor.Staging
             var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
             var workingSet = new ShotBalloonState[board.Count];
             var best = -1;
+            var bestRun = 0;
             var bestScore = -1;
             var doing = 0;
             var samples = SweepSamples(config);
             for (var i = 0; i < samples; i++)
             {
                 var flight = Fly(context, board, emptyBoard, workingSet, SweepAngle(config, i));
-                if (flight.LongestRicochetRun < count || flight.LongestRicochetRunEndsAt > seconds)
+                if (flight.LongestRicochetRun < count || flight.LongestRicochetRunEndsAt > seconds
+                    || flight.LongestRicochetRunExtent > reach)
                 {
                     continue;
                 }
 
                 doing++;
-                if (flight.RawScore > bestScore)
+                var run = flight.LongestRicochetRun;
+                if (run > bestRun || (run == bestRun && flight.RawScore > bestScore))
                 {
                     best = i;
+                    bestRun = run;
                     bestScore = flight.RawScore;
                 }
             }
@@ -1121,7 +1127,7 @@ namespace BalloonParty.Editor.Staging
             }
 
             return FormattableString.Invariant(
-                $"angle {SweepAngle(config, best):0.###} (scoring {bestScore}; {doing} of {samples} angles ricochet {count} times within {seconds:0.00} s)");
+                $"angle {SweepAngle(config, best):0.###} ({bestRun} ricochets, scoring {bestScore}; {doing} of {samples} angles ricochet {count} times or more within {seconds:0.00} s)");
         }
 
         /// <summary>

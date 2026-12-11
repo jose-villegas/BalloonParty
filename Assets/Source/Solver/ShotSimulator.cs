@@ -159,11 +159,15 @@ namespace BalloonParty.Solver
         /// <summary>Seconds into the flight of that run's last ricochet.</summary>
         public readonly float LongestRicochetRunEndsAt;
 
+        /// <summary>How far apart that run's contacts lie: the diagonal of the box round them. A run inside one ring
+        /// of balloons stays within the ring; one that crosses to another spans the gap.</summary>
+        public readonly float LongestRicochetRunExtent;
+
         public ShotSimulationResult(
             int rawScore, int pops, int toughsCleared, bool boardCleared, int events, bool died, bool capped,
             bool absorbed, int goldenPops, int heartPops, int discoPops, int nukePops = 0, string finalColor = null,
             int finalStreak = 0, bool finalPiercing = false, in ShotMushroomTally mushrooms = default,
-            int longestRicochetRun = 0, float longestRicochetRunEndsAt = 0f)
+            int longestRicochetRun = 0, float longestRicochetRunEndsAt = 0f, float longestRicochetRunExtent = 0f)
         {
             RawScore = rawScore;
             Pops = pops;
@@ -183,6 +187,7 @@ namespace BalloonParty.Solver
             Mushrooms = mushrooms;
             LongestRicochetRun = longestRicochetRun;
             LongestRicochetRunEndsAt = longestRicochetRunEndsAt;
+            LongestRicochetRunExtent = longestRicochetRunExtent;
         }
     }
 
@@ -391,7 +396,7 @@ namespace BalloonParty.Solver
                 state.RawScore, state.Pops, state.ToughsCleared, activeCount == 0, state.Events, state.Died,
                 state.Capped, state.Absorbed, state.GoldenPops, state.HeartPops, state.DiscoPops,
                 state.NukePops, state.ProjectileColor, state.StreakCount, state.IsPiercing, in state.Mushrooms,
-                state.LongestRicochetRun, state.LongestRicochetRunEndsAt);
+                state.LongestRicochetRun, state.LongestRicochetRunEndsAt, state.LongestRicochetRunExtent);
         }
 
         // The bombs the last event set off (the one the ball popped, and any its blast chained into)
@@ -1160,12 +1165,7 @@ namespace BalloonParty.Solver
 
                 DeflectOffBalloon(
                     center, balloon.Radius + projectileContactRadius, contactPosition, ref state.Direction);
-                state.RicochetRun++;
-                if (state.RicochetRun > state.LongestRicochetRun)
-                {
-                    state.LongestRicochetRun = state.RicochetRun;
-                    state.LongestRicochetRunEndsAt = state.Elapsed;
-                }
+                Ricochet(contactPosition, ref state);
 
                 // A DEFLECT wipes the taps earned so far, unlike a pop — mirrors
                 // ProjectileView.OnBalloonDeflected ("deflection interrupts free roaming"). Reachable only
@@ -1540,6 +1540,19 @@ namespace BalloonParty.Solver
             balloon.ColorId = colorId;
             balloon.IsRainbow = !string.IsNullOrEmpty(rainbowColorId)
                 && string.Equals(colorId, rainbowColorId, StringComparison.Ordinal);
+        }
+
+        private static void Ricochet(Vector2 contact, ref ShotFlightState state)
+        {
+            state.RicochetRun++;
+            state.RicochetRunMin = state.RicochetRun == 1 ? contact : Vector2.Min(state.RicochetRunMin, contact);
+            state.RicochetRunMax = state.RicochetRun == 1 ? contact : Vector2.Max(state.RicochetRunMax, contact);
+            if (state.RicochetRun > state.LongestRicochetRun)
+            {
+                state.LongestRicochetRun = state.RicochetRun;
+                state.LongestRicochetRunEndsAt = state.Elapsed;
+                state.LongestRicochetRunExtent = (state.RicochetRunMax - state.RicochetRunMin).magnitude;
+            }
         }
 
         private static void DeflectOffBalloon(

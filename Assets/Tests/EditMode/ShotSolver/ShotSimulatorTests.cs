@@ -101,6 +101,7 @@ namespace BalloonParty.Tests.ShotSolver
                 workingSet: workingSet, rippleDamage: 1);
 
             Assert.AreEqual(4, result.LongestRicochetRun);
+            Assert.AreEqual(1.9f, result.LongestRicochetRunExtent, 1e-3f, "from the top tough's face to the lower one's");
         }
 
         [Test]
