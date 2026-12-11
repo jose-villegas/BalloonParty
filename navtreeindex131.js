@@ -1,7 +1,5 @@
 var NAVTREEINDEX131 =
 {
-"interfaceBalloonParty_1_1Balloon_1_1Controller_1_1IBoardBeat.html#a93e1f3dfd825c6d6e747d9724e90b67e":[6,0,0,1,0,15,0],
-"interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html":[5,0,0,1,1,6],
 "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html":[6,0,0,1,1,6],
 "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html#a6f0a7532b5c96ce589f3a1fc815f0b2e":[5,0,0,1,1,6,0],
 "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html#a6f0a7532b5c96ce589f3a1fc815f0b2e":[6,0,0,1,1,6,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX131 =
 "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a424d9fa79ad936533e515be2a28f0c3d":[6,0,0,3,0,10,0],
 "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a5b84978197dbde408711bf788aa8a65c":[5,0,0,3,0,10,1],
 "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a5b84978197dbde408711bf788aa8a65c":[6,0,0,3,0,10,1],
-"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a75c3be7b03b325611029a0650970f8aa":[5,0,0,3,0,10,2]
+"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a75c3be7b03b325611029a0650970f8aa":[5,0,0,3,0,10,2],
+"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html#a75c3be7b03b325611029a0650970f8aa":[6,0,0,3,0,10,2],
+"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonSwayLoop.html":[5,0,0,3,0,12]
 };

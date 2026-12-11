@@ -1,7 +1,5 @@
 var NAVTREEINDEX121 =
 {
-"classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#ada78bb1aa514a7ce519745ced9baf9e4":[6,0,0,17,1,0,26],
-"classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#ae4dc3ebb1c7ac6196d6ba4e937d5177b":[5,0,0,17,1,0,25],
 "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#ae4dc3ebb1c7ac6196d6ba4e937d5177b":[6,0,0,17,1,0,25],
 "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#ae59c3eb1f7a1e3a1884c63136f0f36b1":[5,0,0,17,1,0,29],
 "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#ae59c3eb1f7a1e3a1884c63136f0f36b1":[6,0,0,17,1,0,29],
@@ -249,5 +247,7 @@ var NAVTREEINDEX121 =
 "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#ac6e280a3bdf49b99dddd89cbf33628db":[6,0,0,17,2,0,4],
 "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#ae307ce57720bc8c24e1c313718dd47e8":[5,0,0,17,2,0,10],
 "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#ae307ce57720bc8c24e1c313718dd47e8":[6,0,0,17,2,0,10],
-"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#afca487e571592ca5bd05511008921fb5":[5,0,0,17,2,0,7]
+"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#afca487e571592ca5bd05511008921fb5":[5,0,0,17,2,0,7],
+"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#afca487e571592ca5bd05511008921fb5":[6,0,0,17,2,0,7],
+"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html":[5,0,0,17,2,1]
 };

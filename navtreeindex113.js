@@ -1,7 +1,5 @@
 var NAVTREEINDEX113 =
 {
-"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html#a20a3c6610f11f0af0894f9f8f08769aa":[6,0,0,14,0,1,0,11],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html#a22a6f4279ebac407100c844b988a3c94":[5,0,0,14,0,1,0,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html#a22a6f4279ebac407100c844b988a3c94":[6,0,0,14,0,1,0,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html#a2f66e98de749708430770dd3f9ec0b7f":[5,0,0,14,0,1,0,16],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html#a2f66e98de749708430770dd3f9ec0b7f":[6,0,0,14,0,1,0,16],
@@ -249,5 +247,7 @@ var NAVTREEINDEX113 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomWallPicker.html#af87981bae772437fe0fa475583144b4d":[6,0,0,14,0,33,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html":[5,0,0,14,0,34],
 "classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html":[6,0,0,14,0,34],
-"classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html#aa42416b7433bb2fad13f2c43e5f5b3da":[5,0,0,14,0,34,0]
+"classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html#aa42416b7433bb2fad13f2c43e5f5b3da":[5,0,0,14,0,34,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html#aa42416b7433bb2fad13f2c43e5f5b3da":[6,0,0,14,0,34,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1RandomSlotSelectionStrategy.html#ae9e1a8e4ba67084f257e565e64827871":[5,0,0,14,0,34,1]
 };

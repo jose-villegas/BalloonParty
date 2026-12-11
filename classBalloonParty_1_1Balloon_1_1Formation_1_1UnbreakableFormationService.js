@@ -1,7 +1,6 @@
 var classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService =
 [
     [ "UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a136a2706af6e9b8e5c0b91c5f59518a1", null ],
-    [ "AnyAssignmentMoves", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a377db697657f36b247b7a1271f20f5a0", null ],
     [ "Apply", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a09563942ebcfe2731b61f21a4f3ef447", null ],
     [ "ArrangeOnCycle", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a712e1a5de168e7ee63ac4b80fd49083b", null ],
     [ "AwaitsDischarge", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a08863e74233ae515562a08bb81a5d87a", null ],
