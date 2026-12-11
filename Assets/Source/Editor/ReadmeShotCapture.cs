@@ -209,6 +209,10 @@ namespace BalloonParty.Editor
         private const int RingTurns = 6;
         private const int RingRicochets = 10;
 
+        // The game's ball parts from the solver's after a few ricochets, so a ring shot that falls short is fired
+        // again, as many times as this, after a later turn.
+        private const int RingShots = 8;
+
         // Ring centres this many slots apart leave three between their nearest members, farther than across a ring,
         // so a run that stays within a ring's width (RingReachSlots of them) stays in one.
         private const int RingsApart = 5;
@@ -1721,7 +1725,6 @@ namespace BalloonParty.Editor
             var beatSeconds = Resolve<IBalloonsConfiguration>().UnbreakableFormation.BeatSeconds;
             var beatFrames = StepsIn(beatSeconds);
             _ringSeconds = (beatSeconds * (1f - TurnLandedShare)) - (AimFrames * Time.fixedDeltaTime);
-            TurnsTried.Clear();
             for (var turn = 0; turn < RingTurns; turn++)
             {
                 var landed = beat.OffBeats(TurnLandedShare);
@@ -1796,16 +1799,54 @@ namespace BalloonParty.Editor
                 return along;
             }
 
-            var rings = highlight.Formation == FormationShapes.Ring;
-            var angle = rings ? await AimAfterATurn() : Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
+            if (highlight.Formation == FormationShapes.Ring)
+            {
+                return await FilmRingShots(highlight);
+            }
+
+            var angle = Aim(highlight.Shot, highlight.Lance, highlight.ShotSpare);
             if (float.IsNaN(angle))
             {
-                _why = highlight.Formation == FormationShapes.Ring
-                    ? $"no angle sets off {highlight.Shot} (members and most ricochets after each turn:{TurnsTried})"
-                    : $"no angle sets off {highlight.Shot}";
+                _why = $"no angle sets off {highlight.Shot}";
                 return false;
             }
 
+            return await FilmShot(highlight, angle);
+        }
+
+        // Shots into the rings, each after a turn, until one ricochets inside a ring as many times as it is for; each
+        // that falls short is dropped from the clip.
+        private static async Awaitable<bool> FilmRingShots(Highlight highlight)
+        {
+            TurnsTried.Clear();
+            for (var shot = 0; shot < RingShots; shot++)
+            {
+                await PassUntil(() => Thrower()?.IsReadyToFire() == true, FlightFrames);
+                var angle = await AimAfterATurn();
+                if (float.IsNaN(angle))
+                {
+                    _why = $"no angle sets off {highlight.Shot} (members and most ricochets after each turn, and the "
+                        + $"shots that fell short:{TurnsTried})";
+                    return false;
+                }
+
+                if (await FilmShot(highlight, angle))
+                {
+                    return true;
+                }
+
+                TurnsTried.Append($" [shot of {SeenRicochets()}, the solver's {_ringAnswer}]");
+                DropClip();
+            }
+
+            _why = $"no shot of {RingShots} ricochets {RingRicochets} times inside a ring:{TurnsTried}";
+            return false;
+        }
+
+        // The combination's shot from its angle, and its play out; true when the game set off all it is for.
+        private static async Awaitable<bool> FilmShot(Highlight highlight, float angle)
+        {
+            var rings = highlight.Formation == FormationShapes.Ring;
             Seen.Clear();
             BeginClip();
 
@@ -1844,6 +1885,17 @@ namespace BalloonParty.Editor
             _why = $"the shot set off {SeenList()}, not all of {string.Join(",", highlight.Shown)}"
                 + (rings ? $" (the solver's {_ringAnswer})" : "");
             return Seen.IsSupersetOf(highlight.Shown);
+        }
+
+        private static int SeenRicochets()
+        {
+            var n = 0;
+            while (Seen.Contains("ricochets" + (n + 1)))
+            {
+                n++;
+            }
+
+            return n;
         }
 
         private static string SeenList()

@@ -117,16 +117,19 @@ rings are put down whole, as the spinner is, and form where they stand and stay 
 waiting for one, and no reinforcements come): two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and five slots apart, so a ball can't
 ricochet from one to the other within a ring's width and together they close no wall (the formation won't stand
-one that does). The lower ring's opening faces the cannon's side and the upper one's the other way. The shot is
-the one that ricochets the most times inside one ring, ten at least, with no wall between (`ricochets10`, named as
-the solver names its longest such run, which the game counts in `DeflectChainMessage`; inside one ring means the
-run's contacts all lie within two slots of each other; the game's run is checked by the balloons it bounced off,
-which must all lie within 2.75 slots, corner to corner, of each other, as one ring's do). The rings turn
-on every beat and only an opening that faces the cannon lets the ball in, while the solver's picture of them holds
-still, so the shot is solved a fifth of a beat after a turn, once the turn has landed, from the runs done before
-the next one (`SceneStage.BestRicochets`); while no angle makes ten, the next turn is tried, for up to six. Every
-other shot's angle must have its neighbours set off the same too; the ring's may be the only one, as a run of
-ricochets seldom survives a nudge of the aim. The golden balloon's free card is Lucky Find
+one that does). The lower ring's opening faces the cannon's side and the upper one's the other way. The shot
+ricochets inside one ring ten times at least, with no wall between (`ricochets10`, named as the solver names its
+longest such run, which the game counts in `DeflectChainMessage`; inside one ring means the run's contacts all lie
+within two slots of each other; the game's run is checked by the balloons it bounced off, which must all lie within
+2.75 slots, corner to corner, of each other, as one ring's do). A ricochet off a round balloon multiplies any
+difference in the ball's path many times over, so the game's ball parts from the solver's after a few of them: of
+the angles the solver sees ricochet ten times, the shot is the one whose neighbours, three sweep angles to each side,
+ricochet the most on average, which sends the ball deepest into the ring whatever it does after (`SceneStage.
+BestRicochets`), and a shot that still falls short is dropped and fired again after a later turn, up to eight times.
+The rings turn on every beat and only an opening that faces the cannon lets the ball in, while the solver's picture
+of them holds still, so each shot is solved a fifth of a beat after a turn, once the turn has landed, from the runs
+done before the next one; while no angle makes ten, the next turn is tried, for up to six. Every other shot's angle
+must have its neighbours set off the same too. The golden balloon's free card is Lucky Find
 (`CheatState.FreeCard`), more items on the board. The solver can't be asked to lead the mushrooms' lance to a
 slot, so that golden balloon goes in the first of the places round the middle where, with it swapped into the
 solver's picture of the board, an angle sends the lance through it (`SceneStage.GoldenSpot`). Only that clip pops a golden balloon: every other shot is aimed to spare one, so no

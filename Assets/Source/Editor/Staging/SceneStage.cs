@@ -72,6 +72,9 @@ namespace BalloonParty.Editor.Staging
         // How finely a sweep for a combination samples the aim angles where the aim is continuous.
         private const int SweepResolution = 1024;
 
+        // How many sweep angles to each side of a ricochet shot tell how well its angle traps the ball.
+        private const int RicochetSpread = 3;
+
         private static readonly string[] ChainRewards = { "nuke", "golden", "disco", "heart" };
         private static readonly Regex RelativeInclude = new("#include\\s+\"((?:\\.\\./|\\./)[^\"]+)\"");
 
@@ -1078,12 +1081,15 @@ namespace BalloonParty.Editor.Staging
         }
 
         /// <summary>
-        ///     The aim angle whose flight ricochets off balloons the most times in a row, no wall between, and at
-        ///     least <paramref name="count" />, within <paramref name="seconds" /> of leaving the cannon and with all
-        ///     their contacts inside a box whose diagonal is at most <paramref name="reach" />; of those, the
-        ///     highest-scoring. Answered as
-        ///     <see cref="BestCombo" /> answers. A lone angle will do: a run of ricochets seldom survives a nudge of the
-        ///     aim, so its neighbours aren't asked to make it too.
+        ///     The aim angle that traps the ball in a run of ricochets off balloons, no wall between, best. Of the
+        ///     angles whose flight ricochets at least <paramref name="count" /> times in a row within
+        ///     <paramref name="seconds" /> of leaving the cannon, with all the run's contacts inside a box whose
+        ///     diagonal is at most <paramref name="reach" />, the one whose neighbours (<see cref="RicochetSpread" />
+        ///     sweep angles to each side, and itself) ricochet the most times on average inside such a box; of those,
+        ///     the highest-scoring. A ricochet off a round balloon multiplies any difference in the ball's path many
+        ///     times over, so the game's ball parts from the solver's after a few of them: how its neighbours fare
+        ///     tells how well an angle traps the ball whatever it does then. Answered as <see cref="BestCombo" />
+        ///     answers.
         /// </summary>
         public static string BestRicochets(int count, float seconds, float reach)
         {
@@ -1097,27 +1103,35 @@ namespace BalloonParty.Editor.Staging
             var config = scope.Container.Resolve<IProjectileFlightConfig>();
             var context = GatherShot(scope.Container, thrower, out var board, out var emptyBoard);
             var workingSet = new ShotBalloonState[board.Count];
-            var best = -1;
-            var bestRun = 0;
-            var bestScore = -1;
-            var doing = 0;
             var samples = SweepSamples(config);
+            var runs = new int[samples];
+            var scores = new int[samples];
+            var enough = new bool[samples];
             for (var i = 0; i < samples; i++)
             {
                 var flight = Fly(context, board, emptyBoard, workingSet, SweepAngle(config, i));
-                if (flight.LongestRicochetRun < count || flight.LongestRicochetRunEndsAt > seconds
-                    || flight.LongestRicochetRunExtent > reach)
+                var inside = flight.LongestRicochetRunExtent <= reach;
+                runs[i] = inside ? flight.LongestRicochetRun : 0;
+                scores[i] = flight.RawScore;
+                enough[i] = inside && flight.LongestRicochetRun >= count && flight.LongestRicochetRunEndsAt <= seconds;
+            }
+
+            var best = -1;
+            var bestMean = -1f;
+            var doing = 0;
+            for (var i = 0; i < samples; i++)
+            {
+                if (!enough[i])
                 {
                     continue;
                 }
 
                 doing++;
-                var run = flight.LongestRicochetRun;
-                if (run > bestRun || (run == bestRun && flight.RawScore > bestScore))
+                var mean = MeanAround(runs, i, RicochetSpread);
+                if (mean > bestMean || (Mathf.Approximately(mean, bestMean) && scores[i] > scores[best]))
                 {
                     best = i;
-                    bestRun = run;
-                    bestScore = flight.RawScore;
+                    bestMean = mean;
                 }
             }
 
@@ -1127,7 +1141,7 @@ namespace BalloonParty.Editor.Staging
             }
 
             return FormattableString.Invariant(
-                $"angle {SweepAngle(config, best):0.###} ({bestRun} ricochets, scoring {bestScore}; {doing} of {samples} angles ricochet {count} times or more within {seconds:0.00} s)");
+                $"angle {SweepAngle(config, best):0.###} ({runs[best]} ricochets, {bestMean:0.#} on average round it, scoring {scores[best]}; {doing} of {samples} angles ricochet {count} times or more within {seconds:0.00} s)");
         }
 
         /// <summary>
@@ -1576,6 +1590,19 @@ namespace BalloonParty.Editor.Staging
         {
             return AimAngleGrid.ResolveSweepSampleCount(
                 config.AimAngleMinDegrees, config.AimAngleMaxDegrees, config.AimAngleStepDegrees, SweepResolution);
+        }
+
+        private static float MeanAround(IReadOnlyList<int> values, int at, int spread)
+        {
+            var from = Mathf.Max(0, at - spread);
+            var to = Mathf.Min(values.Count - 1, at + spread);
+            var sum = 0;
+            for (var i = from; i <= to; i++)
+            {
+                sum += values[i];
+            }
+
+            return sum / (float)(to - from + 1);
         }
 
         private static float SweepAngle(IProjectileFlightConfig config, int sample)
