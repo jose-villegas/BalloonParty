@@ -114,7 +114,8 @@ it, and fires 0.4 s later. It is kept
 when all five shatter (`unbreakables5`, named as the solver names how many unbreakables a flight shatters). The
 rings are put down whole, as the spinner is, and form where they stand and stay there, still turning
 (`CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on every cycle rather than
-waiting for one, and no reinforcements come): two of five unbreakables round one slot
+waiting for one but only where they already stand in a shape, so none walks up beside the rings, and no
+reinforcements come): two of five unbreakables round one slot
 each, leaving one way in, as low on the board as they go, one on each side and five slots apart, so a ball can't
 ricochet from one to the other within a ring's width and together they close no wall (the formation won't stand
 one that does). The lower ring's opening faces the cannon's side and the upper one's the other way. The shot

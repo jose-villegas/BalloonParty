@@ -104,8 +104,8 @@ namespace BalloonParty.Cheats
         public static bool CheapestFormationSpot;
 
         /// <summary>While true, a standing formation keeps its shape and its place on a reshape (a ring or a spinner
-        /// still turns on the beat), free unbreakables form on every cycle rather than only on a reshape, and no
-        /// reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the rings it puts down
+        /// still turns on the beat), free unbreakables form on every cycle rather than only on a reshape but only
+        /// where they already stand in a shape, never walking into one, and no reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the rings it puts down
         /// stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 
