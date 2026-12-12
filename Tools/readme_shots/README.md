@@ -90,8 +90,9 @@ middle. The bubbles clip's board is dressed on its own: filled with plain balloo
 board doesn't spill, two spinners of three put down apart from each other, each on a diagonal, and every slot
 within two of a spinner's middle a bubble cluster one bubble short of full. One cluster at each field's edge is
 filled to ripen early, timed so its fuse runs out just after the shot and it foams, coating the plain balloons
-beside it in soap; 2.5 s before the shot, three clusters round each spinner ripen, none beside another, so they
-have swollen and taken on their warning colour when the ball reaches them. For every combination it asks
+beside it in soap; 2.5 s before the shot, every other cluster in the fields ripens but those beside a foaming one,
+side by side, so they have swollen and taken on their warning colour when the ball reaches them and the burst of
+one sets off the next through the field. For every combination it asks
 the solver for the angle whose flight sets off the whole combination and scores the most
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
