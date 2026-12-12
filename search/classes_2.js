@@ -72,7 +72,8 @@ var searchData=
   ['compositetelemetrysink_69',['CompositeTelemetrySink',['../classBalloonParty_1_1Game_1_1Telemetry_1_1CompositeTelemetrySink.html',1,'BalloonParty::Game::Telemetry']]],
   ['contactradius_70',['ContactRadius',['../classBalloonParty_1_1Shared_1_1ContactRadius.html',1,'BalloonParty::Shared']]],
   ['contentweightramp_71',['ContentWeightRamp',['../structBalloonParty_1_1Configuration_1_1Level_1_1ContentWeightRamp.html',1,'BalloonParty::Configuration::Level']]],
-  ['coveredbombneed_72',['CoveredBombNeed',['../classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html',1,'BalloonParty::Game::Assist']]],
-  ['coveredhost_73',['CoveredHost',['../structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html',1,'BalloonParty::Balloon::Formation']]],
-  ['cutcap_74',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
+  ['countryboard_72',['CountryBoard',['../structBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings_1_1CountryBoard.html',1,'BalloonParty::Configuration::Leaderboard::LeaderboardSettings']]],
+  ['coveredbombneed_73',['CoveredBombNeed',['../classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html',1,'BalloonParty::Game::Assist']]],
+  ['coveredhost_74',['CoveredHost',['../structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html',1,'BalloonParty::Balloon::Formation']]],
+  ['cutcap_75',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
 ];

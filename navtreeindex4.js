@@ -1,5 +1,8 @@
 var NAVTREEINDEX4 =
 {
+"ReinforcementPlan_8cs.html":[7,0,1,4,9],
+"RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
+"ReleasePublisher_8cs.html":[7,0,6,4,0],
 "ReleaseUploadWindow_8cs.html":[7,0,6,4,1],
 "ReleaseUploadWindow_8cs.html#a0100be52d45f14348918ea69ec09f959":[7,0,6,4,1,2],
 "RendererExtensions_8cs.html":[7,0,15,4,15],
@@ -80,9 +83,9 @@ var NAVTREEINDEX4 =
 "ScoreTrailService_8cs.html":[7,0,7,10,5],
 "ScoreUILifetimeScope_8cs.html":[7,0,19,8,7],
 "ScoreboardBuilder_8cs.html":[7,0,6,48],
-"ScoreboardRowView_8cs.html":[7,0,7,7,12],
-"ScoreboardView_8cs.html":[7,0,7,7,13],
-"Scoreboard_8cs.html":[7,0,7,7,11],
+"ScoreboardRowView_8cs.html":[7,0,7,7,15],
+"ScoreboardView_8cs.html":[7,0,7,7,16],
+"Scoreboard_8cs.html":[7,0,7,7,14],
 "ScoringControlPoint_8cs.html":[7,0,3,10,32],
 "ScreenBuffer_8cs.html":[7,0,15,10,11],
 "ScreenSpaceLightServiceEditor_8cs.html":[7,0,6,49],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "StudioIntroBuilder_8cs.html":[7,0,6,56],
 "StudioIntroView_8cs.html":[7,0,7,40],
 "TailGrowthConfig_8cs.html":[7,0,3,10,35],
-"TailGrowthMode_8cs.html":[7,0,3,10,36],
-"TapRelay_8cs.html":[7,0,19,23],
-"TelemetryEnvelopeSerializer_8cs.html":[7,0,7,11,28],
-"TelemetryEnvelope_8cs.html":[7,0,7,11,27]
+"TailGrowthMode_8cs.html":[7,0,3,10,36]
 };

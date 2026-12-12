@@ -1,12 +1,13 @@
 var classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard =
 [
-    [ "Scoreboard", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a07aa06c0d67400d8e5f638e194439352", null ],
+    [ "Scoreboard", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a6e7a593e7e19a640d1b1a78211092ee2", null ],
     [ "Choose", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a7b0fc984bc46416a96b39c3e8ec1707e", null ],
+    [ "Choose", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a8b54af83368ebfc1ff4f3b1f44333b77", null ],
     [ "Clock", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a6c656c393e2a1f68b6eb834c70f26225", null ],
     [ "Close", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a11135f3b63e06039be3b2c6ce198d09c", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#afd2cfb51a7292f402b8c78818a22f48a", null ],
     [ "Load", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a96d4d0f7c8b7658c6168b43e2d738c63", null ],
-    [ "LoadAsync", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#abb0cf96199102ffcaa9ec734cebaf49e", null ],
+    [ "LoadAsync", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a3357d34629bed93c87ea77974db42f2e", null ],
     [ "Open", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#abcfd24ddd1f94f9b788ae263aed4d594", null ],
     [ "Show", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a05bbba1e885243e11020b8cf9fac766f", null ],
     [ "SignedIn", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a857b59d36faed9b80a8a831ae21554a1", null ],
@@ -15,7 +16,7 @@ var classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard =
     [ "WriteAgain", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a33cacbc26fbbd4528c656c54f731ec76", null ],
     [ "Written", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#aa2916bdfed28f5b3d6683d4ab844a528", null ],
     [ "_asked", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a05c52a0e14f33818bb195d71303c78c5", null ],
-    [ "_board", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a9320e65c93d0f2422470aaced7d29554", null ],
+    [ "_board", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a6373d8a7a3e1d47fae4b14addda8a088", null ],
     [ "_lifetime", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a2e86088eec6091178a7baeb80b8c5f78", null ],
     [ "_localizer", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a2744580a90bd6a9e35cb4b7a12ad66a6", null ],
     [ "_open", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#ada97b0ba51cd9f0004233fa9e7b8e5c3", null ],
@@ -23,6 +24,7 @@ var classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard =
     [ "_shown", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a6f76855366f74b5540a9584242d6e626", null ],
     [ "_span", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#af7ca7284ab9173333a66170fd810f8e8", null ],
     [ "_subscriptions", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a432640e48beb211602b857d73148f82b", null ],
+    [ "_targets", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a51acfa9b6e96f59a4745c60629a7dd7f", null ],
     [ "_view", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#a014554bc7a3967f295c25843077b64f7", null ],
     [ "RowCount", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#af2c68ab17cb596d17be6acc4b4838c18", null ]
 ];

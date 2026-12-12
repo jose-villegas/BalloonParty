@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore" name="BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore">
-<area shape="rect" id="Node000001" title="IUnsentScoreStore as one PlayerPrefs string, board:value." alt="" coords="5,98,239,143"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent, kept until the leaderboard service has it." alt="" coords="5,5,239,50"/>
+<area shape="rect" id="Node000001" title="IUnsentScoreStore as one PlayerPrefs string, each board&#39;s target:value, separated by ; (Live:20000001..." alt="" coords="5,98,239,143"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent to each board, kept until the leaderboard service has it." alt="" coords="5,5,239,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,64,124,99,120,97,120,68"/>
 </map>

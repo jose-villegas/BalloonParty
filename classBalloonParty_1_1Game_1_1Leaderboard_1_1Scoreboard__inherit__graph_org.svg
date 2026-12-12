@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="What the scoreboard screen does: opens on the tab last shown (All time the first time),...">
+<g id="a_Node000001"><a xlink:title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">
 <polygon fill="#999999" stroke="#666666" points="175,-33.5 0,-33.5 0,0 175,0 175,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Scoreboard</text>

@@ -653,6 +653,7 @@ var annotated_dup =
           [ "WaveDeficitCalculator", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator" ]
         ] ],
         [ "Leaderboard", "namespaceBalloonParty_1_1Game_1_1Leaderboard.html", [
+          [ "DeviceCountry", "classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry" ],
           [ "ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService" ],
           [ "IScoreboardView", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView" ],
           [ "IUnsentScoreStore", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore" ],
@@ -662,6 +663,8 @@ var annotated_dup =
           [ "LeaderboardRegistration", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration" ],
           [ "LeaderboardRow", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow" ],
           [ "LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter" ],
+          [ "LeaderboardTarget", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget" ],
+          [ "LeaderboardTargets", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets" ],
           [ "NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService" ],
           [ "PlayerPrefsUnsentScoreStore", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore" ],
           [ "Scoreboard", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard" ],

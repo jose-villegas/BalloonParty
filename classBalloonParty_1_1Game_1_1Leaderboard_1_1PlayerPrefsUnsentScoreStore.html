@@ -109,13 +109,15 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPref
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, <code>board:value</code>.  
+<p><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent to each board, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, each board's <code>target:value</code>, separated by <code>;</code> (<code>Live:2000000123;Live/BR:2000000123</code>).  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore:</div>
@@ -134,12 +136,29 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPref
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:acd8e120fd77e11456b80e00393697996" id="r_acd8e120fd77e11456b80e00393697996"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd8e120fd77e11456b80e00393697996">Clear</a> ()</td></tr>
-<tr class="separator:acd8e120fd77e11456b80e00393697996"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6266e271a263df8ceed5286623759ecd" id="r_a6266e271a263df8ceed5286623759ecd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6266e271a263df8ceed5286623759ecd">TryLoad</a> (out <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, out long value)</td></tr>
-<tr class="separator:a6266e271a263df8ceed5286623759ecd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a82f36d37dc70723086e8899a1542035d" id="r_a82f36d37dc70723086e8899a1542035d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82f36d37dc70723086e8899a1542035d">Write</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, long value)</td></tr>
-<tr class="separator:a82f36d37dc70723086e8899a1542035d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac4969ae1c0c8f5d28747a8d11fd69ec0" id="r_ac4969ae1c0c8f5d28747a8d11fd69ec0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac4969ae1c0c8f5d28747a8d11fd69ec0">Clear</a> (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a> target)</td></tr>
+<tr class="separator:ac4969ae1c0c8f5d28747a8d11fd69ec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fa1ce4717e6414fa4076618184beb66" id="r_a5fa1ce4717e6414fa4076618184beb66"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fa1ce4717e6414fa4076618184beb66">TryLoad</a> (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a> target, out long value)</td></tr>
+<tr class="separator:a5fa1ce4717e6414fa4076618184beb66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab46643d1c624d5e6da2ed30dc5c3ac39" id="r_ab46643d1c624d5e6da2ed30dc5c3ac39"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab46643d1c624d5e6da2ed30dc5c3ac39">Write</a> (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a> target, long value)</td></tr>
+<tr class="separator:ab46643d1c624d5e6da2ed30dc5c3ac39"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:aaae2ab5a15dd76e36a8318c6e73c9f99" id="r_aaae2ab5a15dd76e36a8318c6e73c9f99"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaae2ab5a15dd76e36a8318c6e73c9f99">Format</a> (IReadOnlyDictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt; kept)</td></tr>
+<tr class="separator:aaae2ab5a15dd76e36a8318c6e73c9f99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa4bb75f52699c236399dd013418aebd" id="r_aaa4bb75f52699c236399dd013418aebd"><td class="memItemLeft" align="right" valign="top">static Dictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4bb75f52699c236399dd013418aebd">Parse</a> (string stored)</td></tr>
+<tr class="memdesc:aaa4bb75f52699c236399dd013418aebd"><td class="mdescLeft">&#160;</td><td class="mdescRight">The kept scores in a stored string; an entry that doesn't read is skipped.  <br /></td></tr>
+<tr class="separator:aaa4bb75f52699c236399dd013418aebd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a129376a2fd42145b995c63b9952ac5d1" id="r_a129376a2fd42145b995c63b9952ac5d1"><td class="memItemLeft" align="right" valign="top">static Dictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a129376a2fd42145b995c63b9952ac5d1">Read</a> ()</td></tr>
+<tr class="separator:a129376a2fd42145b995c63b9952ac5d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49aab2f906e2b4316eb97af13679562d" id="r_a49aab2f906e2b4316eb97af13679562d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49aab2f906e2b4316eb97af13679562d">Save</a> (IReadOnlyDictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt; kept)</td></tr>
+<tr class="separator:a49aab2f906e2b4316eb97af13679562d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2634a091595ccca3df7fa6b9e34f8a93" id="r_a2634a091595ccca3df7fa6b9e34f8a93"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2634a091595ccca3df7fa6b9e34f8a93">TryParseTarget</a> (string text, out <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a> target)</td></tr>
+<tr class="separator:a2634a091595ccca3df7fa6b9e34f8a93"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
@@ -147,10 +166,11 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a92b5ff9336e271c9be854fc26a68c19e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, <code>board:value</code>. </p>
+<div class="textblock"><p><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent to each board, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, each board's <code>target:value</code>, separated by <code>;</code> (<code>Live:2000000123;Live/BR:2000000123</code>). </p>
+<p>The string of a single <code>board:value</code> kept before country boards reads as that board's world target. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="acd8e120fd77e11456b80e00393697996" name="acd8e120fd77e11456b80e00393697996"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd8e120fd77e11456b80e00393697996">&#9670;&#160;</a></span>Clear()</h2>
+<a id="ac4969ae1c0c8f5d28747a8d11fd69ec0" name="ac4969ae1c0c8f5d28747a8d11fd69ec0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4969ae1c0c8f5d28747a8d11fd69ec0">&#9670;&#160;</a></span>Clear()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -158,18 +178,120 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Clear </td>
           <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa416920327f7999b19d3b55a20f5ea0d">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa6f16ac0021e79e5ada97e2c0f1d7860">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
 
 </div>
 </div>
-<a id="a6266e271a263df8ceed5286623759ecd" name="a6266e271a263df8ceed5286623759ecd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6266e271a263df8ceed5286623759ecd">&#9670;&#160;</a></span>TryLoad()</h2>
+<a id="aaae2ab5a15dd76e36a8318c6e73c9f99" name="aaae2ab5a15dd76e36a8318c6e73c9f99"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaae2ab5a15dd76e36a8318c6e73c9f99">&#9670;&#160;</a></span>Format()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static string BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Format </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyDictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt;</td>          <td class="paramname"><span class="paramname"><em>kept</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa4bb75f52699c236399dd013418aebd" name="aaa4bb75f52699c236399dd013418aebd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa4bb75f52699c236399dd013418aebd">&#9670;&#160;</a></span>Parse()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Dictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt; BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Parse </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>stored</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The kept scores in a stored string; an entry that doesn't read is skipped. </p>
+
+</div>
+</div>
+<a id="a129376a2fd42145b995c63b9952ac5d1" name="a129376a2fd42145b995c63b9952ac5d1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a129376a2fd42145b995c63b9952ac5d1">&#9670;&#160;</a></span>Read()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Dictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt; BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Read </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a49aab2f906e2b4316eb97af13679562d" name="a49aab2f906e2b4316eb97af13679562d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49aab2f906e2b4316eb97af13679562d">&#9670;&#160;</a></span>Save()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Save </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyDictionary&lt; <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a>, long &gt;</td>          <td class="paramname"><span class="paramname"><em>kept</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5fa1ce4717e6414fa4076618184beb66" name="a5fa1ce4717e6414fa4076618184beb66"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fa1ce4717e6414fa4076618184beb66">&#9670;&#160;</a></span>TryLoad()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -177,7 +299,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">bool BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.TryLoad </td>
           <td>(</td>
-          <td class="paramtype">out <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -187,12 +309,41 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9ddb4c9d6d6f392ff03979424fcbc65e">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#af5662867cae1a2e16508cb46ce43cd9d">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
 
 </div>
 </div>
-<a id="a82f36d37dc70723086e8899a1542035d" name="a82f36d37dc70723086e8899a1542035d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82f36d37dc70723086e8899a1542035d">&#9670;&#160;</a></span>Write()</h2>
+<a id="a2634a091595ccca3df7fa6b9e34f8a93" name="a2634a091595ccca3df7fa6b9e34f8a93"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2634a091595ccca3df7fa6b9e34f8a93">&#9670;&#160;</a></span>TryParseTarget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.TryParseTarget </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab46643d1c624d5e6da2ed30dc5c3ac39" name="ab46643d1c624d5e6da2ed30dc5c3ac39"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab46643d1c624d5e6da2ed30dc5c3ac39">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -200,7 +351,7 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Game.Leaderboard.PlayerPrefsUnsentScoreStore.Write </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -210,7 +361,7 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9433bb2b0d8446058e9468c966e82fc9">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a11da592cd3b3ca2ce19ead424c265fea">BalloonParty.Game.Leaderboard.IUnsentScoreStore</a>.</p>
 
 </div>
 </div>

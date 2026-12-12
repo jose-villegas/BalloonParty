@@ -114,7 +114,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1Leaderboar
 </div><!--header-->
 <div class="contents">
 
-<p>Which board a build sends to, and its id.  
+<p>Which board a build sends to, and each target's id.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
@@ -122,12 +122,15 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:a143dc61acf655dcffc811f5e067d8e5c" id="r_a143dc61acf655dcffc811f5e067d8e5c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a143dc61acf655dcffc811f5e067d8e5c">ForThisBuild</a> ()</td></tr>
 <tr class="memdesc:a143dc61acf655dcffc811f5e067d8e5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">The test board for a build with cheats, so no cheat run reaches the players' board; the live one otherwise.  <br /></td></tr>
 <tr class="separator:a143dc61acf655dcffc811f5e067d8e5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae9b906a6e54c3356aee57d5eef59b5ce" id="r_ae9b906a6e54c3356aee57d5eef59b5ce"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9b906a6e54c3356aee57d5eef59b5ce">IdIn</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a> settings, <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board)</td></tr>
-<tr class="memdesc:ae9b906a6e54c3356aee57d5eef59b5ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">The board's id in the settings, empty when it has none.  <br /></td></tr>
-<tr class="separator:ae9b906a6e54c3356aee57d5eef59b5ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a449616c1d7d72dba7e952cc3a8cc0297" id="r_a449616c1d7d72dba7e952cc3a8cc0297"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a449616c1d7d72dba7e952cc3a8cc0297">HasCountryBoard</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a> settings, <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a> board, string country)</td></tr>
+<tr class="memdesc:a449616c1d7d72dba7e952cc3a8cc0297"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the country has a board on this build's board: listed with an id, or in a build with cheats listed at all, since its scores go to the test board.  <br /></td></tr>
+<tr class="separator:a449616c1d7d72dba7e952cc3a8cc0297"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac254aec6ea85cf58db0998c81f705b9d" id="r_ac254aec6ea85cf58db0998c81f705b9d"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac254aec6ea85cf58db0998c81f705b9d">IdIn</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a> settings, <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a> target)</td></tr>
+<tr class="memdesc:ac254aec6ea85cf58db0998c81f705b9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The target's id in the settings, empty when it has none.  <br /></td></tr>
+<tr class="separator:ac254aec6ea85cf58db0998c81f705b9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Which board a build sends to, and its id. </p>
+<div class="textblock"><p>Which board a build sends to, and each target's id. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a143dc61acf655dcffc811f5e067d8e5c" name="a143dc61acf655dcffc811f5e067d8e5c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a143dc61acf655dcffc811f5e067d8e5c">&#9670;&#160;</a></span>ForThisBuild()</h2>
@@ -156,8 +159,44 @@ Static Package Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ae9b906a6e54c3356aee57d5eef59b5ce" name="ae9b906a6e54c3356aee57d5eef59b5ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9b906a6e54c3356aee57d5eef59b5ce">&#9670;&#160;</a></span>IdIn()</h2>
+<a id="a449616c1d7d72dba7e952cc3a8cc0297" name="a449616c1d7d72dba7e952cc3a8cc0297"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a449616c1d7d72dba7e952cc3a8cc0297">&#9670;&#160;</a></span>HasCountryBoard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Game.Leaderboard.LeaderboardBoards.HasCountryBoard </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>country</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the country has a board on this build's board: listed with an id, or in a build with cheats listed at all, since its scores go to the test board. </p>
+
+</div>
+</div>
+<a id="ac254aec6ea85cf58db0998c81f705b9d" name="ac254aec6ea85cf58db0998c81f705b9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac254aec6ea85cf58db0998c81f705b9d">&#9670;&#160;</a></span>IdIn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -173,7 +212,7 @@ Static Package Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a6b662b2499f0899d327a153cca836dae">LeaderboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td>          <td class="paramname"><span class="paramname"><em>target</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -183,7 +222,8 @@ Static Package Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The board's id in the settings, empty when it has none. </p>
+<p>The target's id in the settings, empty when it has none. </p>
+<p>A build with cheats sends every score, its country's too, to the test board, so no cheat run reaches a live country board either. </p>
 
 </div>
 </div>

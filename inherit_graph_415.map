@@ -1,3 +1,3 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classBalloonParty_1_1Localization_1_1Language.html" title="One language the game is written in, as its table&#39;s header declares it: its code (pt&#45;BR),..." alt="" coords="5,5,193,50"/>
+<area shape="rect" id="Node000000" href="$classBalloonParty_1_1Localization_1_1DeviceLocale.html" title="The device&#39;s locale as a language tag (pt&#45;BR, zh&#45;Hant&#45;TW), which LanguageSet.Match turns into a langu..." alt="" coords="5,5,193,50"/>
 </map>

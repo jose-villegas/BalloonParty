@@ -116,17 +116,20 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Game_1_1Leaderboard.html','')
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry.html">DeviceCountry</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The player's country, as the phone says: its SIM's, else its mobile network's, else the region of its locale, as an upper-case ISO 3166 code (<code>BR</code>).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html">ILeaderboardService</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The seam a leaderboard service (Google Play Games) plugs into: the game sends to it, and the launch screen's scoreboard reads it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the tab last shown (All time the first time),...">Scoreboard</a> sees it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> sees it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html">IUnsentScoreStore</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The best score not yet sent, kept until the leaderboard service has it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The best score not yet sent to each board, kept until the leaderboard service has it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html">LeaderboardBoards</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which board a build sends to, and its id.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which board a build sends to, and each target's id.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html">LeaderboardEntry</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run's place on the leaderboard: the level it reached and the run clock when it got there, packed into the one whole number a leaderboard ranks, higher better.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html#details">More...</a><br /></td></tr>
@@ -135,7 +138,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A page of the board: the top rows in rank order, and the player's own row wherever they stand, which may be among the top rows or far below them.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html">LeaderboardRegistration</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app scope's leaderboard: the service the game sends to and the launch screen reads.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The app scope's leaderboard: the service the game sends to and the launch screen reads, and the boards both use (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html" title="The boards this build sends to and the scoreboard reads: the world&#39;s, and the player&#39;s country&#39;s when...">LeaderboardTargets</a>, the world's and the player's country's).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow.html">LeaderboardRow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One player's place on a page: their rank, their name and their packed <a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow.html#details">More...</a><br /></td></tr>
@@ -143,14 +146,20 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html">LeaderboardSubmitter</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the run's place to the leaderboard as each level from the second on begins: the level and the run clock then (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html">LeaderboardTarget</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where a score goes: the build's board (<a class="el" href="#a6b662b2499f0899d327a153cca836dae" title="Which leaderboard a score goes to.">LeaderboardBoard</a>), the world's or one country's.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html">LeaderboardTargets</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The boards this build sends to and the scoreboard reads: the world's, and the player's country's when the settings give that country a board (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html#a449616c1d7d72dba7e952cc3a8cc0297" title="Whether the country has a board on this build&#39;s board: listed with an id, or in a build with cheats l...">LeaderboardBoards.HasCountryBoard</a>).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html">NoLeaderboardService</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where there is no leaderboard (the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>, a run that plays itself, a build whose board has no id): no one signs in, and a score goes nowhere and counts as sent, so nothing waits to be sent again.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html">PlayerPrefsUnsentScoreStore</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, <code>board:value</code>.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html" title="The best score not yet sent to each board, kept until the leaderboard service has it.">IUnsentScoreStore</a> as one <code>PlayerPrefs</code> string, each board's <code>target:value</code>, separated by <code>;</code> (<code>Live:2000000123;Live/BR:2000000123</code>).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html">Scoreboard</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the scoreboard screen does: opens on the tab last shown (All time the first time), loads that tab's page through <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,...">ILeaderboardService</a> with a loading line meanwhile, and shows its rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>): rank, name, and the level reached with the time it took.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the scoreboard screen does: opens on the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html" title="The boards this build sends to and the scoreboard reads: the world&#39;s, and the player&#39;s country&#39;s when...">LeaderboardTargets</a>), loads that tab's page through <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html" title="The seam a leaderboard service (Google Play Games) plugs into: the game sends to it,...">ILeaderboardService</a> with a loading line meanwhile, and shows its rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>): rank, name, and the level reached with the time it took.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html">ScoreboardRow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row as the scoreboard shows it: each part written out, the player's own marked.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html#details">More...</a><br /></td></tr>
@@ -159,7 +168,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One row of the scoreboard: rank, name, and the level reached with its time; the player's own marked.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player's own pinned under it when they are off it, and in the list's place one line where there are no rows to show, with a sign-in button under it where signing in would show them, over a backdrop that closes it.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen: two board tabs (World, and the player's country, its flag beside its code), three time tabs (Today, This week, All time), a list of rows with the player's own pinned under it when they are off it, and in the list's place one line where there are no rows to show, with a sign-in button under it where signing in would show them, over a backdrop that closes it.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -182,6 +191,11 @@ Enumerations</h2></td></tr>
  }</td></tr>
 <tr class="memdesc:a006fbbfa91395dabc92616c60ecde485"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a page's loading went.  <a href="#a006fbbfa91395dabc92616c60ecde485">More...</a><br /></td></tr>
 <tr class="separator:a006fbbfa91395dabc92616c60ecde485"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a31c3554140e5a17a3ad8dafa658b1765" id="r_a31c3554140e5a17a3ad8dafa658b1765"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> { <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6">World</a>
+, <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d">Country</a>
+ }</td></tr>
+<tr class="memdesc:a31c3554140e5a17a3ad8dafa658b1765"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard's two boards: the world's, and the player's country's.  <a href="#a31c3554140e5a17a3ad8dafa658b1765">More...</a><br /></td></tr>
+<tr class="separator:a31c3554140e5a17a3ad8dafa658b1765"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="a6b662b2499f0899d327a153cca836dae" name="a6b662b2499f0899d327a153cca836dae"></a>
@@ -273,6 +287,34 @@ Enumerations</h2></td></tr>
 </td></tr>
 <tr><td class="fieldname"><a id="a006fbbfa91395dabc92616c60ecde485a453e6aa38d87b28ccae545967c53004f" name="a006fbbfa91395dabc92616c60ecde485a453e6aa38d87b28ccae545967c53004f"></a>Unavailable&#160;</td><td class="fielddoc"><p>There is no board here: no service, or none set up for this build. </p>
 </td></tr>
+</table>
+
+</div>
+</div>
+<a id="a31c3554140e5a17a3ad8dafa658b1765" name="a31c3554140e5a17a3ad8dafa658b1765"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a31c3554140e5a17a3ad8dafa658b1765">&#9670;&#160;</a></span>ScoreboardBoard</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765">BalloonParty.Game.Leaderboard.ScoreboardBoard</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The scoreboard's two boards: the world's, and the player's country's. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6" name="a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6"></a>World&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d" name="a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d"></a>Country&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>

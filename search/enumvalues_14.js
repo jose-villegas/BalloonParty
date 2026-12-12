@@ -15,5 +15,6 @@ var searchData=
   ['wildcardstreak_12',['WildcardStreak',['../namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ab3fb6cd550a52ce3f69b60a4261937fa',1,'BalloonParty::Slots::Capabilities']]],
   ['windloop_13',['WindLoop',['../namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a1132018798d67c0560eab02d41351bc5',1,'BalloonParty::Audio']]],
   ['withoverride_14',['WithOverride',['../classBalloonParty_1_1Editor_1_1TextureAuditWindow.html#afea50b1b4489df1732b43dacd5e498b5ab4950f5aff1ad58d2905ee02a0ab03c8',1,'BalloonParty::Editor::TextureAuditWindow']]],
-  ['writing_15',['Writing',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6',1,'BalloonParty::UI::HeadsUp::HandwrittenHeadsUp']]]
+  ['world_15',['World',['../namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6',1,'BalloonParty::Game::Leaderboard']]],
+  ['writing_16',['Writing',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6',1,'BalloonParty::UI::HeadsUp::HandwrittenHeadsUp']]]
 ];

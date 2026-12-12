@@ -1,6 +1,6 @@
 var interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore =
 [
-    [ "Clear", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa416920327f7999b19d3b55a20f5ea0d", null ],
-    [ "TryLoad", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9ddb4c9d6d6f392ff03979424fcbc65e", null ],
-    [ "Write", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a9433bb2b0d8446058e9468c966e82fc9", null ]
+    [ "Clear", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#aa6f16ac0021e79e5ada97e2c0f1d7860", null ],
+    [ "TryLoad", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#af5662867cae1a2e16508cb46ce43cd9d", null ],
+    [ "Write", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html#a11da592cd3b3ca2ce19ead424c265fea", null ]
 ];

@@ -116,7 +116,7 @@ $(function(){initNavTree('classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html'
 </div><!--header-->
 <div class="contents">
 
-<p>Builds the scoreboard screen (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player&#39;s own ...">ScoreboardView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the settings menu's pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding the three tabs (Today, This week, All time; All time chosen to start with) over the board, and Done as the card's one green button.  
+<p>Builds the scoreboard screen (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),...">ScoreboardView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the settings menu's pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding a row of two board tabs (World, chosen to start with, and the player's country, its flag beside its code, hidden until the view shows it) and three time tabs (Today, This week, All time; All time chosen to start with) over the board, and Done as the card's one green button.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
@@ -128,12 +128,18 @@ Static Package Functions</h2></td></tr>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:aeaf88124f22feed7cc91bd3238da2cee" id="r_aeaf88124f22feed7cc91bd3238da2cee"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaf88124f22feed7cc91bd3238da2cee">Backdrop</a> (Transform root, <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a> view)</td></tr>
 <tr class="separator:aeaf88124f22feed7cc91bd3238da2cee"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a032706df3a3f412d8f404159c58a2470" id="r_a032706df3a3f412d8f404159c58a2470"><td class="memItemLeft" align="right" valign="top">static GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a032706df3a3f412d8f404159c58a2470">Boards</a> (Transform well, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a> view, out GameObject countryTab, out Image flag, out TMP_Text[] codes)</td></tr>
+<tr class="separator:a032706df3a3f412d8f404159c58a2470"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac145066ae0876a0a3bc3acf4edb96f44" id="r_ac145066ae0876a0a3bc3acf4edb96f44"><td class="memItemLeft" align="right" valign="top">static Sprite[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac145066ae0876a0a3bc3acf4edb96f44">Flags</a> ()</td></tr>
+<tr class="separator:ac145066ae0876a0a3bc3acf4edb96f44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3574d26694f978067eef267a1a124b1c" id="r_a3574d26694f978067eef267a1a124b1c"><td class="memItemLeft" align="right" valign="top">static GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3574d26694f978067eef267a1a124b1c">List</a> (Transform board, Kit kit, out <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html">ScoreboardRowView</a>[] rows, out GameObject pinned, out <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html">ScoreboardRowView</a> pinnedRow)</td></tr>
 <tr class="separator:a3574d26694f978067eef267a1a124b1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0189e938adc3f82b0f8bd1c3b13fc030" id="r_a0189e938adc3f82b0f8bd1c3b13fc030"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html">ScoreboardRowView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0189e938adc3f82b0f8bd1c3b13fc030">Row</a> (Transform parent, Kit kit, string name, string rank, string player, string reached)</td></tr>
 <tr class="separator:a0189e938adc3f82b0f8bd1c3b13fc030"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad694a262a2798c02e4ac7911a023ca30" id="r_ad694a262a2798c02e4ac7911a023ca30"><td class="memItemLeft" align="right" valign="top">static TMP_Text&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad694a262a2798c02e4ac7911a023ca30">RowText</a> (Transform row, Kit kit, string name, string text, Color color, TextAlignmentOptions alignment, float width)</td></tr>
 <tr class="separator:ad694a262a2798c02e4ac7911a023ca30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b0a4649029f76fa424ec5f2bd456115" id="r_a2b0a4649029f76fa424ec5f2bd456115"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b0a4649029f76fa424ec5f2bd456115">SetArray</a> (SerializedProperty field, IReadOnlyList&lt; <a class="el" href="CardRevealBuilder_8cs.html#aef19bab18b9814edeef255c43e4f6bbc">Object</a> &gt; values)</td></tr>
+<tr class="separator:a2b0a4649029f76fa424ec5f2bd456115"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af128b85492a6ab6e9f0c6dfdc3e412f4" id="r_af128b85492a6ab6e9f0c6dfdc3e412f4"><td class="memItemLeft" align="right" valign="top">static GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af128b85492a6ab6e9f0c6dfdc3e412f4">State</a> (Transform board, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a> view, out TMP_Text text, out GameObject signIn)</td></tr>
 <tr class="separator:af128b85492a6ab6e9f0c6dfdc3e412f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad0eeac3f112f39fa61c60731b0c95c99" id="r_ad0eeac3f112f39fa61c60731b0c95c99"><td class="memItemLeft" align="right" valign="top">static GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0eeac3f112f39fa61c60731b0c95c99">Tabs</a> (Transform well, Kit kit, <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a> view)</td></tr>
@@ -145,10 +151,18 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a4cdea6308961e49c3b6c4aa231cd08b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11317d080517d6bb4a8400a571194b55" id="r_a11317d080517d6bb4a8400a571194b55"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11317d080517d6bb4a8400a571194b55">BoardHeight</a> = (Scoreboard.RowCount + 1) * <a class="el" href="#a95b8bba2003004c3b0a45e963e550322">RowHeight</a> + <a class="el" href="#a5ed49418a223e725d41c3603fca87d63">DividerHeight</a> + <a class="el" href="#adca2e63c2489ac571d9ef222b561c0e0">DividerGap</a> * 2f</td></tr>
 <tr class="separator:a11317d080517d6bb4a8400a571194b55"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a935285ca4488865e3281bbf0478bae4b" id="r_a935285ca4488865e3281bbf0478bae4b"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a935285ca4488865e3281bbf0478bae4b">CountryTextPadding</a> = 3f</td></tr>
+<tr class="separator:a935285ca4488865e3281bbf0478bae4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adca2e63c2489ac571d9ef222b561c0e0" id="r_adca2e63c2489ac571d9ef222b561c0e0"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adca2e63c2489ac571d9ef222b561c0e0">DividerGap</a> = 2f</td></tr>
 <tr class="separator:adca2e63c2489ac571d9ef222b561c0e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ed49418a223e725d41c3603fca87d63" id="r_a5ed49418a223e725d41c3603fca87d63"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ed49418a223e725d41c3603fca87d63">DividerHeight</a> = 1.5f</td></tr>
 <tr class="separator:a5ed49418a223e725d41c3603fca87d63"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a779db46c381eec695af28fe9521a287e" id="r_a779db46c381eec695af28fe9521a287e"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a779db46c381eec695af28fe9521a287e">FlagGap</a> = 3f</td></tr>
+<tr class="separator:a779db46c381eec695af28fe9521a287e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a509a1da2bd84f13d69adeeb9b657814d" id="r_a509a1da2bd84f13d69adeeb9b657814d"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a509a1da2bd84f13d69adeeb9b657814d">FlagHeight</a> = 13f</td></tr>
+<tr class="separator:a509a1da2bd84f13d69adeeb9b657814d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae5c1f3009e51741613d7df98074bfed1" id="r_ae5c1f3009e51741613d7df98074bfed1"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5c1f3009e51741613d7df98074bfed1">FlagsFolder</a> = &quot;Assets/Sprites/UI/Flags&quot;</td></tr>
+<tr class="separator:ae5c1f3009e51741613d7df98074bfed1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a91f2dd10c6faa3bbab9666d310c39499" id="r_a91f2dd10c6faa3bbab9666d310c39499"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91f2dd10c6faa3bbab9666d310c39499">RankWidth</a> = 18f</td></tr>
 <tr class="separator:a91f2dd10c6faa3bbab9666d310c39499"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34cc53566df002511d36adab7e7f053f" id="r_a34cc53566df002511d36adab7e7f053f"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34cc53566df002511d36adab7e7f053f">ReachedWidth</a> = 76f</td></tr>
@@ -179,7 +193,7 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a4d3ee537b71786496942ffc8d581c9bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Builds the scoreboard screen (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player&#39;s own ...">ScoreboardView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the settings menu's pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding the three tabs (Today, This week, All time; All time chosen to start with) over the board, and Done as the card's one green button. </p>
+<div class="textblock"><p>Builds the scoreboard screen (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),...">ScoreboardView</a>) in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme, from the settings menu's pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding a row of two board tabs (World, chosen to start with, and the player's country, its flag beside its code, hidden until the view shows it) and three time tabs (Today, This week, All time; All time chosen to start with) over the board, and Done as the card's one green button. </p>
 <p>The board is a fixed height, so the card doesn't change size with what it shows: a list of <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#af2c68ab17cb596d17be6acc4b4838c18" title="How many of the top rows a page shows.">Scoreboard.RowCount</a> rows (rank, name, and the level reached with its time, the player's own on a pale band) with, under a line, the player's own row from below the list; or in the list's place one line, with a green Sign in button under it. The dim and Done close it. It starts hidden. Every fixed label gets its string-table key; the rows and the line are written by code. <a class="el" href="classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html" title="Builds the launch screen&#39;s four drifting balloons, the scoreboard and the settings menu in the Launch...">LaunchBalloonsBuilder</a> calls it for the launch screen, before the settings menu, so the menu stays the launch canvas's last child. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="aeaf88124f22feed7cc91bd3238da2cee" name="aeaf88124f22feed7cc91bd3238da2cee"></a>
@@ -200,6 +214,55 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a032706df3a3f412d8f404159c58a2470" name="a032706df3a3f412d8f404159c58a2470"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a032706df3a3f412d8f404159c58a2470">&#9670;&#160;</a></span>Boards()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static GameObject[] BalloonParty.Editor.ScoreboardBuilder.Boards </td>
+          <td>(</td>
+          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>well</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a></td>          <td class="paramname"><span class="paramname"><em>view</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out GameObject</td>          <td class="paramname"><span class="paramname"><em>countryTab</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out Image</td>          <td class="paramname"><span class="paramname"><em>flag</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out TMP_Text[]</td>          <td class="paramname"><span class="paramname"><em>codes</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -234,6 +297,31 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac145066ae0876a0a3bc3acf4edb96f44" name="ac145066ae0876a0a3bc3acf4edb96f44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac145066ae0876a0a3bc3acf4edb96f44">&#9670;&#160;</a></span>Flags()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Sprite[] BalloonParty.Editor.ScoreboardBuilder.Flags </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -387,6 +475,35 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a2b0a4649029f76fa424ec5f2bd456115" name="a2b0a4649029f76fa424ec5f2bd456115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b0a4649029f76fa424ec5f2bd456115">&#9670;&#160;</a></span>SetArray()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.ScoreboardBuilder.SetArray </td>
+          <td>(</td>
+          <td class="paramtype">SerializedProperty</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="CardRevealBuilder_8cs.html#aef19bab18b9814edeef255c43e4f6bbc">Object</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>values</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="af128b85492a6ab6e9f0c6dfdc3e412f4" name="af128b85492a6ab6e9f0c6dfdc3e412f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af128b85492a6ab6e9f0c6dfdc3e412f4">&#9670;&#160;</a></span>State()</h2>
 
@@ -510,6 +627,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a935285ca4488865e3281bbf0478bae4b" name="a935285ca4488865e3281bbf0478bae4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a935285ca4488865e3281bbf0478bae4b">&#9670;&#160;</a></span>CountryTextPadding</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.ScoreboardBuilder.CountryTextPadding = 3f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="adca2e63c2489ac571d9ef222b561c0e0" name="adca2e63c2489ac571d9ef222b561c0e0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adca2e63c2489ac571d9ef222b561c0e0">&#9670;&#160;</a></span>DividerGap</h2>
 
@@ -543,6 +682,72 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">const float BalloonParty.Editor.ScoreboardBuilder.DividerHeight = 1.5f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a779db46c381eec695af28fe9521a287e" name="a779db46c381eec695af28fe9521a287e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a779db46c381eec695af28fe9521a287e">&#9670;&#160;</a></span>FlagGap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.ScoreboardBuilder.FlagGap = 3f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a509a1da2bd84f13d69adeeb9b657814d" name="a509a1da2bd84f13d69adeeb9b657814d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a509a1da2bd84f13d69adeeb9b657814d">&#9670;&#160;</a></span>FlagHeight</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Editor.ScoreboardBuilder.FlagHeight = 13f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae5c1f3009e51741613d7df98074bfed1" name="ae5c1f3009e51741613d7df98074bfed1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae5c1f3009e51741613d7df98074bfed1">&#9670;&#160;</a></span>FlagsFolder</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.Editor.ScoreboardBuilder.FlagsFolder = &quot;Assets/Sprites/UI/Flags&quot;</td>
         </tr>
       </table>
   </td>

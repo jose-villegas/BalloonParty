@@ -234,6 +234,7 @@ var NAVTREEINDEX0 =
 "DeflectChainRule_8cs.html":[7,0,15,20],
 "DeflectorActorModel_8cs.html":[7,0,16,0,0,10],
 "DevLogConsole_8cs.html":[7,0,2,9],
+"DeviceCountry_8cs.html":[7,0,7,7,0],
 "DeviceLocale_8cs.html":[7,0,9,1],
 "DeviceProfile_8cs.html":[7,0,15,10,0],
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DisturbanceFieldResources_8cs.html":[7,0,15,3,1],
 "DisturbanceFieldService_8cs.html":[7,0,15,3,2],
 "DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
-"DisturbancePulseExtensions_8cs.html":[7,0,15,4,7],
-"DisturbanceStampCheat_8cs.html":[7,0,2,10]
+"DisturbancePulseExtensions_8cs.html":[7,0,15,4,7]
 };

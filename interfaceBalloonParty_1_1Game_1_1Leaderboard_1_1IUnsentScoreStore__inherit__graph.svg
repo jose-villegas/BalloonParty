@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The best score not yet sent, kept until the leaderboard service has it.">
+<g id="a_Node000001"><a xlink:title="The best score not yet sent to each board, kept until the leaderboard service has it.">
 <polygon fill="#999999" stroke="#666666" points="175,-103 0,-103 0,-69.5 175,-69.5 175,-103"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">IUnsentScoreStore</text>
@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html" target="_top" xlink:title="IUnsentScoreStore as one PlayerPrefs string, board:value.">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html" target="_top" xlink:title="IUnsentScoreStore as one PlayerPrefs string, each board&#39;s target:value, separated by ; (Live:20000001...">
 <polygon fill="white" stroke="#666666" points="175,-33.5 0,-33.5 0,0 175,0 175,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">PlayerPrefsUnsentScoreStore</text>

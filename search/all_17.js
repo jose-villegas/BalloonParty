@@ -47,7 +47,7 @@ var searchData=
   ['maps_20onto_20it_44',['2. First: text organised so any language maps onto it',['../plan_localization.html#autotoc_md841',1,'']]],
   ['maptexid_45',['MapTexId',['../classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#abcfcbeb56021f31aaa39cbdb21cb095e',1,'BalloonParty::Display::EffectsMapCompositor']]],
   ['maptexture_46',['MapTexture',['../classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a7143a452ce84ddc37321ed7c73da91a1',1,'BalloonParty::Display::EffectsMapCompositor']]],
-  ['markchosen_47',['MarkChosen',['../classBalloonParty_1_1Game_1_1SettingsMenuView.html#a51373027a60d940a606a0f1dac8d034b',1,'BalloonParty::Game::SettingsMenuView']]],
+  ['markchosen_47',['MarkChosen',['../classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a9ccafcedb95108942c9340b4570d54ab',1,'BalloonParty.Game.Leaderboard.ScoreboardView.MarkChosen()'],['../classBalloonParty_1_1Game_1_1SettingsMenuView.html#a51373027a60d940a606a0f1dac8d034b',1,'BalloonParty.Game.SettingsMenuView.MarkChosen()']]],
   ['markcompleted_48',['MarkCompleted',['../classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlight.html#a1dad57d1c4d7141256e413a1d42ecb4e',1,'BalloonParty::Shared::Pool::TrailFlight']]],
   ['markflight_49',['MarkFlight',['../classBalloonParty_1_1Item_1_1Shield_1_1ShieldReachabilityField.html#a5f04c8471b4d26fb750a822b06f641fb',1,'BalloonParty::Item::Shield::ShieldReachabilityField']]],
   ['markoverrangeid_50',['MarkOverRangeId',['../classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a95c0a740acc187849b456dc93df751f8',1,'BalloonParty::Editor::Maps::GameRenderMapsWindow']]],

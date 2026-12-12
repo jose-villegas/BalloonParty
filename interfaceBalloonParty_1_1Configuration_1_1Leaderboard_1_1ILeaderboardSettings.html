@@ -108,6 +108,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Configuration_1_1Leaderboard_
 
 <div class="header">
   <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
 <a href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Configuration.Leaderboard.ILeaderboardSettings Interface Reference</div></div>
@@ -124,19 +125,51 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Configuration_1_1Leaderboard_
 <div class="center"><iframe scrolling="no" frameborder="0" src="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings__inherit__graph.svg" width="255" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a7e895cdd66c68b45b101a7e250107d40" id="r_a7e895cdd66c68b45b101a7e250107d40"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e895cdd66c68b45b101a7e250107d40">TryGetCountryBoard</a> (string country, out string boardId)</td></tr>
+<tr class="memdesc:a7e895cdd66c68b45b101a7e250107d40"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the country (an ISO 3166 code, <code>BR</code>) is listed for a board of its own, and that board's id: empty until the board is made in the Play Console.  <br /></td></tr>
+<tr class="separator:a7e895cdd66c68b45b101a7e250107d40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="memitem:a1ede0c0d6cb7a76cfe2273a790e83e33" id="r_a1ede0c0d6cb7a76cfe2273a790e83e33"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ede0c0d6cb7a76cfe2273a790e83e33">LiveBoardId</a><code> [get]</code></td></tr>
 <tr class="memdesc:a1ede0c0d6cb7a76cfe2273a790e83e33"><td class="mdescLeft">&#160;</td><td class="mdescRight">The players' board, sent to by builds without cheats.  <br /></td></tr>
 <tr class="separator:a1ede0c0d6cb7a76cfe2273a790e83e33"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acc9aeb9f6271c83af080c34bc8a2d0c5" id="r_acc9aeb9f6271c83af080c34bc8a2d0c5"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc9aeb9f6271c83af080c34bc8a2d0c5">TestBoardId</a><code> [get]</code></td></tr>
-<tr class="memdesc:acc9aeb9f6271c83af080c34bc8a2d0c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The board builds with cheats send to.  <br /></td></tr>
+<tr class="memdesc:acc9aeb9f6271c83af080c34bc8a2d0c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The board builds with cheats send to, their country scores too.  <br /></td></tr>
 <tr class="separator:acc9aeb9f6271c83af080c34bc8a2d0c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The leaderboards' ids from the Play Console (see <code><a class="el" href="Game_2Leaderboard_2README_8md.html">Game/Leaderboard/README.md</a></code>). </p>
 <p>A board without an id leaves the build that sends to it without an online leaderboard. </p>
-</div><h2 class="groupheader">Property Documentation</h2>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a7e895cdd66c68b45b101a7e250107d40" name="a7e895cdd66c68b45b101a7e250107d40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e895cdd66c68b45b101a7e250107d40">&#9670;&#160;</a></span>TryGetCountryBoard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Configuration.Leaderboard.ILeaderboardSettings.TryGetCountryBoard </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>country</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out string</td>          <td class="paramname"><span class="paramname"><em>boardId</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the country (an ISO 3166 code, <code>BR</code>) is listed for a board of its own, and that board's id: empty until the board is made in the Play Console. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#a0e170f92fcd9c358aabe9e1d198640f1">BalloonParty.Configuration.Leaderboard.LeaderboardSettings</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Property Documentation</h2>
 <a id="a1ede0c0d6cb7a76cfe2273a790e83e33" name="a1ede0c0d6cb7a76cfe2273a790e83e33"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1ede0c0d6cb7a76cfe2273a790e83e33">&#9670;&#160;</a></span>LiveBoardId</h2>
 
@@ -183,7 +216,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The board builds with cheats send to. </p>
+<p>The board builds with cheats send to, their country scores too. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html#ac9ab8e8a56bde718b147bbb1004e76fb">BalloonParty.Configuration.Leaderboard.LeaderboardSettings</a>.</p>
 

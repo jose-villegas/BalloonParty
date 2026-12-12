@@ -5,7 +5,7 @@ var searchData=
   ['keep_20it_2',['Why keep it',['../plan_web_demo_hosting.html#autotoc_md1077',1,'']]],
   ['keep_20the_20watchdog_20regardless_3',['11. Keep the watchdog regardless',['../plan_level_up_timing.html#autotoc_md838',1,'']]],
   ['keep_20tipping_20identity_20as_20presentation_4',['4. Detect on projected progress; keep tipping identity as presentation',['../plan_level_up_timing.html#autotoc_md824',1,'']]],
-  ['keepbest_5',['KeepBest',['../classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html#a3279bc7ecebbe44a0dea70d7aa314263',1,'BalloonParty::Game::Leaderboard::LeaderboardSubmitter']]],
+  ['keepbest_5',['KeepBest',['../classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html#a975758f66e61726fe0eff6e5d95544c9',1,'BalloonParty::Game::Leaderboard::LeaderboardSubmitter']]],
   ['keepformations_6',['KeepFormations',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#ac5d5a4cf0e27259fd834fea1959b7728',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
   ['keeponlylabel_7',['KeepOnlyLabel',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#ae5ba0c22629520e7ff5e88302b0ecea9',1,'BalloonParty::Editor::GameOverLayoutBuilder']]],
   ['keepout_8',['KeepOut',['../structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html',1,'BalloonParty.UI.ClothRibbon.KeepOut'],['../structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html#a0e1f05c0ad94b4ddb31015e38847f9be',1,'BalloonParty.UI.ClothRibbon.KeepOut.KeepOut()']]],

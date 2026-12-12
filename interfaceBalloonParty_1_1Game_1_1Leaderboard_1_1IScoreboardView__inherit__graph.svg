@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" target="_top" xlink:title="The scoreboard screen: three tabs (Today, This week, All time), a list of rows with the player&#39;s own ...">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" target="_top" xlink:title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),...">
 <polygon fill="white" stroke="#666666" points="175,-33.5 0,-33.5 0,0 175,0 175,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
 <text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ScoreboardView</text>

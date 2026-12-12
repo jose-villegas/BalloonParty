@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Leaderboard.LeaderboardTarget" name="BalloonParty.Game.Leaderboard.LeaderboardTarget">
+<area shape="rect" id="Node000001" title="Where a score goes: the build&#39;s board (LeaderboardBoard), the world&#39;s or one country&#39;s." alt="" coords="5,81,239,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="77,5,167,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,47,124,81,120,79,120,51"/>
+</map>

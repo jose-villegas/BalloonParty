@@ -10,5 +10,6 @@ var classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard =
     [ "Title", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#aa6388a2d1792987022b82f4c13a0bad4", null ],
     [ "Today", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a", null ],
     [ "Unavailable", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#ae1d1625a20146a65dd91bf69dfa00567", null ],
-    [ "Week", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a6f20027d798ae88f40293eb0ed5a4adf", null ]
+    [ "Week", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a6f20027d798ae88f40293eb0ed5a4adf", null ],
+    [ "World", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a15ff06c5c230fc076490f17303525f3b", null ]
 ];
