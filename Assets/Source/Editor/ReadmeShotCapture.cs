@@ -1129,12 +1129,12 @@ namespace BalloonParty.Editor
         // The bubbles clip's board, filled with plain balloons (FillBoardPlain), with no line coming in. Two spinners
         // of three on it (SpinnerCentres), each on a diagonal and put down only once the one before has formed, so
         // that each forms a spinner of three rather than all six one of five. Every other slot within FieldReach of
-        // a centre gets a bubble cluster of two to five bubbles (the clusters then merge on the board's beat, as on
-        // any water board). One cluster at each field's edge, the one with the most plain balloons beside it,
-        // ripens first, and the board waits until its fuse has FoamLeadSeconds left when the ball is fired; then
-        // RipeNearSpinners of the clusters still standing at each field's edge ripen, the lowest first and none
-        // beside another or within reach of a foaming one's burst. False, and why in _why, when the board has no
-        // room for the spinners or one doesn't form.
+        // a centre gets a bubble cluster one bubble short of full, at once: with two full clusters on the board no
+        // merge fills another (RipeRoom), so the field stays as it is put down. One cluster at each field's edge,
+        // the one with the most plain balloons beside it, is full and ripens, and the board waits until its fuse
+        // has FoamLeadSeconds left when the ball is fired; then RipeNearSpinners of the clusters still standing at
+        // each field's edge ripen, the lowest first and none beside another or within reach of a foaming one's
+        // burst. False, and why in _why, when the board has no room for the spinners or one doesn't form.
         private static async Awaitable<bool> DressBubbleField()
         {
             CheatState.SpawnLineSeconds = QuietLineSeconds;
@@ -1174,16 +1174,19 @@ namespace BalloonParty.Editor
                 }
             }
 
-            await Seconds(ItemAppearSeconds);
-            var full = Resolve<IBalloonsConfiguration>().BubbleMergeMax;
-            foreach (var slot in field)
-            {
-                Expect(SceneStage.Bubbles(slot.x, slot.y, 2 + (slot.x * 3 + slot.y * 5) % (full - 2)));
-            }
-
             var edge = field.FindAll(slot => NearestCentre(centres, slot).Distance == FieldReach);
             var foamingSlots = new List<Vector2Int>();
             var foaming = RipenFoaming(grid, centres, edge, foamingSlots);
+            var nearlyFull = Resolve<IBalloonsConfiguration>().BubbleMergeMax - 1;
+            foreach (var slot in field)
+            {
+                if (!foamingSlots.Contains(slot))
+                {
+                    Expect(SceneStage.Bubbles(slot.x, slot.y, nearlyFull));
+                }
+            }
+
+            await Seconds(ItemAppearSeconds);
             var lead = FoamLeadSeconds + AimFrames * Time.fixedDeltaTime;
             var fuse = Resolve<IBalloonsConfiguration>().RipeBubble.FuseSeconds;
             if (!await WaitUntil(() => foaming.TrueForAll(cluster => cluster.Ripe.Value), ItemAppearSeconds)
