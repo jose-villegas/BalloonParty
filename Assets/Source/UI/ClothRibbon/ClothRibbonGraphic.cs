@@ -125,15 +125,18 @@ namespace BalloonParty.UI.ClothRibbon
             var point = middle + (_cloth.ClothPoint(column, row) - middle) * (1f + _shadowSpread);
             if (column == 0 || column == columns - 1)
             {
-                var inward = column == 0 ? 1 : columns - 2;
-                var outward = (middle - _cloth.ClothPoint(inward, 1)).normalized;
-                point += outward * (_shadowSpread * _cloth.Height * 0.5f);
+                // Along the ribbon as drawn (the cloth swings in depth), over two segments: at a notched end the
+                // middle's last one is the notch, too short to give a direction.
+                var inward = column == 0 ? Mathf.Min(2, columns - 1) : Mathf.Max(columns - 3, 0);
+                var outward = ((Vector2)middle - (Vector2)_cloth.ClothPoint(inward, 1)).normalized;
+                point += (Vector3)(outward * (_shadowSpread * _cloth.Height * 0.5f));
             }
 
             return point;
         }
 
-        // Each column's distance along the shadow's middle from its nearer end, in halves of the shadow's height.
+        // Each column's distance along the shadow's middle from its nearer end, in halves of the shadow's height, as
+        // drawn: a ribbon swung edge-on is short on screen, and its shadow's ends fade over what is left of it.
         private void MeasureFromEnds(int columns)
         {
             if (_fromEnd.Length != columns)
@@ -145,7 +148,7 @@ namespace BalloonParty.UI.ClothRibbon
             _fromEnd[0] = 0f;
             for (var column = 1; column < columns; column++)
             {
-                along += Vector3.Distance(_cloth.ClothPoint(column - 1, 1), _cloth.ClothPoint(column, 1));
+                along += Vector2.Distance(_cloth.ClothPoint(column - 1, 1), _cloth.ClothPoint(column, 1));
                 _fromEnd[column] = along;
             }
 
