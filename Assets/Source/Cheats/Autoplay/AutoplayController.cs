@@ -8,6 +8,7 @@ using BalloonParty.Game.Run;
 using BalloonParty.Projectile;
 using BalloonParty.Shared;
 using BalloonParty.Shared.GameState;
+using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.Thermal;
 using BalloonParty.Solver;
 using BalloonParty.Thrower;
@@ -48,6 +49,7 @@ namespace BalloonParty.Cheats.Autoplay
         private readonly FireBestShotCheat _solver;
         private readonly ThermalFrameRateGovernor _governor;
         private readonly IFailureOffers _offers;
+        private readonly ITimeOfDayNight _night;
         private readonly System.Random _random;
 
         private AutoplayTickWriter _writer;
@@ -75,8 +77,10 @@ namespace BalloonParty.Cheats.Autoplay
             IProjectileFlightConfig flight,
             FireBestShotCheat solver,
             ThermalFrameRateGovernor governor,
-            IFailureOffers offers)
+            IFailureOffers offers,
+            ITimeOfDayNight night)
         {
+            _night = night;
             _settings = settings;
             _progress = progress;
             _health = health;
@@ -360,7 +364,8 @@ namespace BalloonParty.Cheats.Autoplay
                 _progress.Phase.Value.ToString(),
                 _shots,
                 _fill.Occupancy,
-                _projectiles.InFlightCount));
+                _projectiles.InFlightCount,
+                _night.IsNight));
         }
 
         private float NextUniform()

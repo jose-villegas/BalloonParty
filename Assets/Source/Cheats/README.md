@@ -57,7 +57,7 @@ ships.
   animation), a covered button isn't tapped through, and the bot goes through the same screens a player does
   instead of calling into the game behind them.
 - `AutoplayTickWriter` writes `persistentDataPath/autoplay/ticks.jsonl` (the Editor bot's tick fields, twice a
-  second) and a `done` file at the end, which is what the runner waits for.
+  second, and whether it is night, `ITimeOfDayNight.IsNight`) and a `done` file at the end, which is what the runner waits for.
 
 ## VContainer registration
 
