@@ -1,5 +1,10 @@
 var NAVTREEINDEX64 =
 {
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#ae7296f648237e235e67ddea1792987f8":[5,0,0,6,0,1,1],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#ae7296f648237e235e67ddea1792987f8":[6,0,0,6,0,1,1],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#ae75ed21f5c38d95b1b6b3fb0407d8fb5":[5,0,0,6,0,1,7],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#ae75ed21f5c38d95b1b6b3fb0407d8fb5":[6,0,0,6,0,1,7],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#af233dfaabe1aec8eb1159322aa4cd369":[5,0,0,6,0,1,12],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#af233dfaabe1aec8eb1159322aa4cd369":[6,0,0,6,0,1,12],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#afc673f9f94a7a59c442a2ebb22f31bb1":[5,0,0,6,0,1,3],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#afc673f9f94a7a59c442a2ebb22f31bb1":[6,0,0,6,0,1,3],
@@ -244,10 +249,5 @@ var NAVTREEINDEX64 =
 "classBalloonParty_1_1Game_1_1CardReveal_1_1RevealedCard.html#afc453e466e834d6dd6f1c124eb3eb014":[5,0,0,6,1,3,5],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1RevealedCard.html#afc453e466e834d6dd6f1c124eb3eb014":[6,0,0,6,1,3,5],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html":[5,0,0,6,2,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html":[6,0,0,6,2,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[5,0,0,6,2,0,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[6,0,0,6,2,0,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[5,0,0,6,2,0,4],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[6,0,0,6,2,0,4],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a4bb50bbe64453581ba7f36e1515ce0cc":[5,0,0,6,2,0,2]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html":[6,0,0,6,2,0]
 };

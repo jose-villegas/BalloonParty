@@ -1,5 +1,10 @@
 var NAVTREEINDEX65 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[5,0,0,6,2,0,0],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a28b3cd29e27fb200c76717842a6fa971":[6,0,0,6,2,0,0],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[5,0,0,6,2,0,4],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a3ba1bbb012fcc791269a704c85ee0251":[6,0,0,6,2,0,4],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a4bb50bbe64453581ba7f36e1515ce0cc":[5,0,0,6,2,0,2],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a4bb50bbe64453581ba7f36e1515ce0cc":[6,0,0,6,2,0,2],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a5cb2044afb68045ba46e42e943b80a8a":[5,0,0,6,2,0,1],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a5cb2044afb68045ba46e42e943b80a8a":[6,0,0,6,2,0,1],
@@ -244,10 +249,5 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a2e6087e1fde2221714f6bb0b58feb":[5,0,0,6,2,9,29],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a2e6087e1fde2221714f6bb0b58feb":[6,0,0,6,2,9,29],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a448eafde53af4cbed428fdab65582":[5,0,0,6,2,9,32],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a448eafde53af4cbed428fdab65582":[6,0,0,6,2,9,32],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a4532e595db9aee4376bce7857a9d3816":[5,0,0,6,2,9,12],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a4532e595db9aee4376bce7857a9d3816":[6,0,0,6,2,9,12],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a46120ba05acfc1ad5b647dce68480b43":[5,0,0,6,2,9,26],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a46120ba05acfc1ad5b647dce68480b43":[6,0,0,6,2,9,26],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5483f8d6d3306a37c76200c205a95798":[5,0,0,6,2,9,14]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a448eafde53af4cbed428fdab65582":[6,0,0,6,2,9,32]
 };

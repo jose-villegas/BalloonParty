@@ -1,5 +1,6 @@
 var NAVTREEINDEX46 =
 {
+"classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a6d6d7d4251561bf03ce4ec9eee25fc71":[5,0,0,3,12,0,4],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a6d6d7d4251561bf03ce4ec9eee25fc71":[6,0,0,3,12,0,4],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a715a284a3f4d729f7cfd950a1d70fa3a":[5,0,0,3,12,0,21],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html#a715a284a3f4d729f7cfd950a1d70fa3a":[6,0,0,3,12,0,21],
@@ -248,6 +249,5 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac3b7f460bac8bf66958da027958c26ab":[5,0,0,3,36,39],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac3b7f460bac8bf66958da027958c26ab":[6,0,0,3,36,39],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac599d84be556fce823409f0dd8f05feb":[5,0,0,3,36,57],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac599d84be556fce823409f0dd8f05feb":[6,0,0,3,36,57],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aca717c7ab73b2cea13500060c5efef9f":[5,0,0,3,36,14]
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac599d84be556fce823409f0dd8f05feb":[6,0,0,3,36,57]
 };

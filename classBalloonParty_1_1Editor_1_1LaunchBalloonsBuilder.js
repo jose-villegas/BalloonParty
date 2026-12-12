@@ -2,6 +2,7 @@ var classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder =
 [
     [ "Ribbon", "structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html", "structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon" ],
     [ "AddBuilt< T >", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a951be48d5ed27143f89375a5f603721c", null ],
+    [ "AddRibbonShadows", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a3d139476db89f2c0a3380b5225c97695", null ],
     [ "AddView", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#add067837eb4c126143ad707a3adce1bb", null ],
     [ "Build", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a6b15cfc57b1d89cc19882abd54cbf6a4", null ],
     [ "BuildMain", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#ad57c86eaf10a1c66bb0c8504aaa42035", null ],
@@ -22,6 +23,7 @@ var classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder =
     [ "RemoveLabel", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a9d8aa0c0f1efaa2ddeb735398a94746f", null ],
     [ "RewirePress", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a0a45b5c9e5beae5e99ba87a98661f25e", null ],
     [ "RibbonMaterial", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a3916101dcf12b8c0ef8e5a24815db5c4", null ],
+    [ "SetPart", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a38c5de8c9e31cd92f6e184622c763249", null ],
     [ "Stack", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#aa769b1ca6a3b6416d30d0463279399b6", null ],
     [ "TryBuild", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#abac55171e33d104fa622b1acaadc4381", null ],
     [ "BalloonShadowName", "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a788bb344ad86723b9647e0a876e6d8c0", null ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DisturbancePulseExtensions_8cs.html":[7,0,15,4,7],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
 "DisturbanceTweenExtensions_8cs.html":[7,0,15,4,8],
 "EditModeTestRunner_8cs.html":[7,0,6,10,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "IHeadsUps_8cs.html":[7,0,7,5,8],
 "IHeldCards_8cs.html":[7,0,7,12,1],
 "IHitDispatcher_8cs.html":[7,0,15,7,16],
-"IHitable_8cs.html":[7,0,16,1,12],
-"IHostsSpinningItem_8cs.html":[7,0,8,14]
+"IHitable_8cs.html":[7,0,16,1,12]
 };

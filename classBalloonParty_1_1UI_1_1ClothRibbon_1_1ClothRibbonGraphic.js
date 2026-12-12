@@ -11,6 +11,7 @@ var classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic =
     [ "Turn", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#a8235f0c6dc5ab39ca8b77b71f0ad4b11", null ],
     [ "_cloth", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#a1c7a235db4d1b9ad35c571b48faf1301", null ],
     [ "_foldShading", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#ae307ce57720bc8c24e1c313718dd47e8", null ],
+    [ "_part", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#a5051bc5ea0e77c53ea6230e44a673a5f", null ],
     [ "_tapMargin", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#a069058dc59f0ae88bd14b268dbe7afa5", null ],
     [ "Rows", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html#a68866157f58423a54199403d250d1e33", null ]
 ];

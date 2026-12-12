@@ -195,7 +195,8 @@ var NAVTREEINDEX0 =
 "ClipPickMode_8cs.html":[7,0,0,0,2],
 "ClipWrapMode_8cs.html":[7,0,0,0,3],
 "ClothRibbonGraphic_8cs.html":[7,0,19,2,0],
-"ClothRibbonWriting_8cs.html":[7,0,19,2,1],
+"ClothRibbonPart_8cs.html":[7,0,19,2,1],
+"ClothRibbonWriting_8cs.html":[7,0,19,2,2],
 "CloudNoiseTextureGenerator_8cs.html":[7,0,6,19],
 "ClusterSlotSelectionStrategy_8cs.html":[7,0,16,0,3],
 "ClusterViewController_8cs.html":[7,0,16,0,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DisturbanceFieldCoordinates_8cs.html":[7,0,15,3,0],
 "DisturbanceFieldResources_8cs.html":[7,0,15,3,1],
 "DisturbanceFieldService_8cs.html":[7,0,15,3,2],
-"DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
-"DisturbancePulseExtensions_8cs.html":[7,0,15,4,7]
+"DisturbanceFieldSettings_8cs.html":[7,0,3,5,3]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IHostsSpinningItem_8cs.html":[7,0,8,14],
 "IItemConfiguration_8cs.html":[7,0,3,8,0],
 "IItemPreviewConfig_8cs.html":[7,0,3,24],
 "IItemRangePreview_8cs.html":[7,0,8,5,2],
@@ -188,7 +189,7 @@ var NAVTREEINDEX2 =
 "ItemVisualView_8cs.html":[7,0,8,25],
 "JsonLinesTelemetrySink_8cs.html":[7,0,7,11,14],
 "JumpToScenarioCheat_8cs.html":[7,0,2,16],
-"KeepOut_8cs.html":[7,0,19,2,2],
+"KeepOut_8cs.html":[7,0,19,2,3],
 "LabelSource_8cs.html":[7,0,9,0,0],
 "LanguageOptionView_8cs.html":[7,0,7,27],
 "LanguageSelection_8cs.html":[7,0,9,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "LevelRangeEntry_8cs.html":[7,0,3,10,23],
 "LevelScoringCurve_8cs.html":[7,0,3,10,24],
 "LevelSeedHash_8cs.html":[7,0,3,10,25],
-"LevelSteps_8cs.html":[7,0,3,10,26],
-"LevelTransitionCompletedMessage_8cs.html":[7,0,15,7,21]
+"LevelSteps_8cs.html":[7,0,3,10,26]
 };

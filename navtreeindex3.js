@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"LevelTransitionCompletedMessage_8cs.html":[7,0,15,7,21],
 "LevelTransitionController_8cs.html":[7,0,7,8,8],
 "LevelUpAbandonedMessage_8cs.html":[7,0,15,7,22],
 "LevelUpAbortedMessage_8cs.html":[7,0,15,7,23],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "ReactivePropertyBinder_8cs.html":[7,0,19,0,3],
 "ReadmeShotCapture_8cs.html":[7,0,6,45],
 "RecordField_8cs.html":[7,0,19,10,7],
-"RecordKind_8cs.html":[7,0,7,11,24],
-"RectAnchorMath_8cs.html":[7,0,19,20]
+"RecordKind_8cs.html":[7,0,7,11,24]
 };

@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 1114;
+var viewWidth = 1146;
 var viewHeight = 390;
 var sectionId = 'dynsection-1';
 </script>
@@ -59,9 +59,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="The launch screen&#39;s balloons and what their ribbons say.">
-<polygon fill="#999999" stroke="#666666" points="1106,-229.5 960.25,-229.5 960.25,-196 1106,-196 1106,-229.5"/>
-<text xml:space="preserve" text-anchor="start" x="968.25" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
-<text xml:space="preserve" text-anchor="middle" x="1033.12" y="-203.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChoiceView</text>
+<polygon fill="#999999" stroke="#666666" points="1138.25,-229.5 992.5,-229.5 992.5,-196 1138.25,-196 1138.25,-229.5"/>
+<text xml:space="preserve" text-anchor="start" x="1000.5" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
+<text xml:space="preserve" text-anchor="middle" x="1065.38" y="-203.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChoiceView</text>
 </a>
 </g>
 </g>
@@ -78,8 +78,8 @@ var sectionId = 'dynsection-1';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node2&#45;&gt;Node1</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M374.62,-225.89C474.08,-235.72 686.34,-252.54 865,-238.75 896.33,-236.33 930.66,-231.39 960.02,-226.46"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="375.15,-222.42 364.85,-224.91 374.45,-229.39 375.15,-222.42"/>
+<path fill="none" stroke="#63b8ff" d="M374.54,-225.73C478.36,-235.76 705.99,-253.52 897.25,-238.75 928.58,-236.33 962.91,-231.39 992.27,-226.46"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="375.19,-222.27 364.9,-224.78 374.51,-229.24 375.19,-222.27"/>
 </a>
 </g>
 </g>
@@ -87,9 +87,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html" target="_top" xlink:title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri...">
-<polygon fill="white" stroke="#666666" points="863.5,-147.5 717.75,-147.5 717.75,-114 863.5,-114 863.5,-147.5"/>
-<text xml:space="preserve" text-anchor="start" x="725.75" y="-134" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
-<text xml:space="preserve" text-anchor="middle" x="790.62" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonView</text>
+<polygon fill="white" stroke="#666666" points="895.75,-147.5 750,-147.5 750,-114 895.75,-114 895.75,-147.5"/>
+<text xml:space="preserve" text-anchor="start" x="758" y="-134" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Launch</text>
+<text xml:space="preserve" text-anchor="middle" x="822.88" y="-121.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonView</text>
 </a>
 </g>
 </g>
@@ -97,8 +97,8 @@ var sectionId = 'dynsection-1';
 <g id="edge4_Node000004_Node000002" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge4_Node000004_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M374.68,-217.57C439.24,-214.16 547.46,-205.63 638.25,-184.75 677,-175.84 719.51,-160.11 749.59,-147.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="374.85,-214.05 365.04,-218.05 375.21,-221.04 374.85,-214.05"/>
+<path fill="none" stroke="#63b8ff" d="M374.75,-217.63C455.38,-213.4 606.88,-200.95 730.5,-164.75 746.74,-159.99 764.24,-153.76 779.53,-147.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="374.7,-214.13 364.89,-218.12 375.05,-221.12 374.7,-214.13"/>
 </a>
 </g>
 </g>
@@ -125,9 +125,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" target="_top" xlink:title="The launch screen&#39;s balloons as LaunchChoiceController sees them.">
-<polygon fill="white" stroke="#666666" points="865,-229.5 716.25,-229.5 716.25,-196 865,-196 865,-229.5"/>
-<text xml:space="preserve" text-anchor="start" x="724.25" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.ILaunch</text>
-<text xml:space="preserve" text-anchor="middle" x="790.62" y="-203.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChoiceView</text>
+<polygon fill="white" stroke="#666666" points="897.25,-229.5 748.5,-229.5 748.5,-196 897.25,-196 897.25,-229.5"/>
+<text xml:space="preserve" text-anchor="start" x="756.5" y="-216" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.ILaunch</text>
+<text xml:space="preserve" text-anchor="middle" x="822.88" y="-203.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChoiceView</text>
 </a>
 </g>
 </g>
@@ -135,8 +135,8 @@ var sectionId = 'dynsection-1';
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node3&#45;&gt;Node1</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M876.9,-212.75C904.12,-212.75 933.95,-212.75 960.12,-212.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="876.93,-209.25 866.93,-212.75 876.93,-216.25 876.93,-209.25"/>
+<path fill="none" stroke="#63b8ff" d="M909.15,-212.75C936.37,-212.75 966.2,-212.75 992.37,-212.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="909.18,-209.25 899.18,-212.75 909.18,-216.25 909.18,-209.25"/>
 </a>
 </g>
 </g>
@@ -144,24 +144,24 @@ var sectionId = 'dynsection-1';
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node4&#45;&gt;Node1</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M875.11,-140.04C897.38,-144.04 921.11,-149.71 942.25,-157.75 966.87,-167.11 992.23,-183.34 1009.71,-195.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="875.91,-136.62 865.46,-138.41 874.74,-143.53 875.91,-136.62"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M907.36,-140.04C929.63,-144.04 953.36,-149.71 974.5,-157.75 999.12,-167.11 1024.48,-183.34 1041.96,-195.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="908.16,-136.62 897.71,-138.41 906.99,-143.53 908.16,-136.62"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="912.62" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _main</text>
-<text xml:space="preserve" text-anchor="middle" x="912.62" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_scoreboard</text>
-<text xml:space="preserve" text-anchor="middle" x="912.62" y="-173.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_settings</text>
-<text xml:space="preserve" text-anchor="middle" x="912.62" y="-161" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_startOver</text>
+<text xml:space="preserve" text-anchor="middle" x="944.88" y="-199.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _main</text>
+<text xml:space="preserve" text-anchor="middle" x="944.88" y="-186.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_scoreboard</text>
+<text xml:space="preserve" text-anchor="middle" x="944.88" y="-173.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_settings</text>
+<text xml:space="preserve" text-anchor="middle" x="944.88" y="-161" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_startOver</text>
 </g>
 <!-- Node4&#45;&gt;Node4 -->
 <g id="edge5_Node000004_Node000004" class="edge">
 <title>Node4&#45;&gt;Node4</title>
 <g id="a_edge5_Node000004_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M771.85,-159.22C775.04,-162.99 781.3,-165.5 790.62,-165.5 807.68,-165.5 814.47,-157.12 811.01,-147.91"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="775.33,-158.82 770.46,-149.41 768.4,-159.81 775.33,-158.82"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M802.68,-159.22C806.11,-162.99 812.84,-165.5 822.88,-165.5 841.22,-165.5 848.53,-157.12 844.81,-147.91"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="806.15,-158.76 801.17,-149.41 799.23,-159.83 806.15,-158.76"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="790.62" y="-168.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _others</text>
+<text xml:space="preserve" text-anchor="middle" x="822.88" y="-168.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _others</text>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
@@ -177,11 +177,11 @@ var sectionId = 'dynsection-1';
 <g id="edge6_Node000004_Node000005" class="edge">
 <title>Node5&#45;&gt;Node4</title>
 <g id="a_edge6_Node000004_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M649.72,-76.38C666.04,-78.95 682.81,-82.4 698.25,-87 719.82,-93.43 742.67,-104.37 760.12,-113.7"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="650.41,-72.94 640.01,-74.95 649.39,-79.87 650.41,-72.94"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M649.61,-72.58C675.97,-75.24 704.73,-79.67 730.5,-87 752.32,-93.21 775.35,-104.27 792.84,-113.72"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="650.26,-69.13 639.98,-71.69 649.61,-76.1 650.26,-69.13"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="677.25" y="-90.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _line</text>
+<text xml:space="preserve" text-anchor="middle" x="693.38" y="-90.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _line</text>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
@@ -224,11 +224,12 @@ var sectionId = 'dynsection-1';
 <g id="edge8_Node000004_Node000007" class="edge">
 <title>Node7&#45;&gt;Node4</title>
 <g id="a_edge8_Node000004_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M641.17,-37.48C660.37,-43.84 680.48,-51.68 698.25,-61 725.82,-75.46 753.72,-98.19 771.31,-113.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="642.33,-34.18 631.74,-34.46 640.2,-40.84 642.33,-34.18"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M650.06,-21.14C676.92,-25.07 705.85,-32.04 730.5,-44.25 763.78,-60.73 793.15,-93.47 809.13,-113.6"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="650.56,-17.68 640.19,-19.84 649.65,-24.62 650.56,-17.68"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="677.25" y="-64.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _ribbon</text>
+<text xml:space="preserve" text-anchor="middle" x="693.38" y="-60.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _ribbon</text>
+<text xml:space="preserve" text-anchor="middle" x="693.38" y="-47.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_ribbonShadow</text>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
@@ -264,11 +265,11 @@ var sectionId = 'dynsection-1';
 <g id="edge16_Node000004_Node000009" class="edge">
 <title>Node9&#45;&gt;Node4</title>
 <g id="a_edge16_Node000004_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M166.42,-90.44C308.6,-99.64 586.07,-117.59 717.41,-126.08"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="166.88,-86.97 156.68,-89.81 166.43,-93.95 166.88,-86.97"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M166.44,-90.2C314.99,-99.39 612.53,-117.8 749.64,-126.28"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="166.85,-86.72 156.65,-89.59 166.42,-93.7 166.85,-86.72"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="438.88" y="-112.59" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _cloth</text>
+<text xml:space="preserve" text-anchor="middle" x="438.88" y="-111.53" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _cloth</text>
 </g>
 <!-- Node9&#45;&gt;Node8 -->
 <g id="edge11_Node000008_Node000009" class="edge">
@@ -284,11 +285,11 @@ var sectionId = 'dynsection-1';
 <g id="edge12_Node000004_Node000010" class="edge">
 <title>Node10&#45;&gt;Node4</title>
 <g id="a_edge12_Node000004_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M649.85,-147.93C672.19,-145.19 695.94,-142.27 717.4,-139.63"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="649.66,-144.43 640.17,-149.12 650.52,-151.38 649.66,-144.43"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M649.81,-149.28C682.36,-145.77 718.85,-141.84 749.83,-138.51"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="649.55,-145.79 639.98,-150.34 650.3,-152.75 649.55,-145.79"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="677.25" y="-149.68" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _writing</text>
+<text xml:space="preserve" text-anchor="middle" x="693.38" y="-151.33" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _writing</text>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
@@ -325,11 +326,11 @@ var sectionId = 'dynsection-1';
 <g id="edge15_Node000004_Node000012" class="edge">
 <title>Node12&#45;&gt;Node4</title>
 <g id="a_edge15_Node000004_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M163.06,-295.99C273.93,-284.41 473.54,-258.65 638.25,-210.75 665.67,-202.78 672.68,-200.48 698.25,-187.75 721.85,-176 747.17,-159.9 765.16,-147.81"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="162.72,-292.51 153.14,-297.01 163.44,-299.47 162.72,-292.51"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M162.8,-293.54C272.99,-279.41 471.43,-251.23 638.25,-212.75 679.64,-203.2 691.56,-204.73 730.5,-187.75 755.18,-176.99 781.01,-160.3 798.88,-147.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="162.42,-290.06 152.94,-294.79 163.31,-297 162.42,-290.06"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="438.88" y="-264.13" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _wander</text>
+<text xml:space="preserve" text-anchor="middle" x="438.88" y="-259.67" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _wander</text>
 </g>
 <!-- Node14 -->
 <g id="Node000014" class="node">
@@ -365,11 +366,11 @@ var sectionId = 'dynsection-1';
 <g id="edge17_Node000004_Node000013" class="edge">
 <title>Node13&#45;&gt;Node4</title>
 <g id="a_edge17_Node000004_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M646.29,-337.57C665.74,-332.86 684.68,-324.42 698.25,-309.75 735.76,-269.19 688.22,-234.36 716.25,-186.75 725.84,-170.46 742.18,-157.28 757.01,-147.82"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="645.7,-334.11 636.62,-339.56 647.12,-340.97 645.7,-334.11"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M646.33,-344.57C676.76,-341.45 708.88,-332.17 730.5,-309.75 768.85,-269.98 720.47,-234.36 748.5,-186.75 758.09,-170.46 774.43,-157.28 789.26,-147.82"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="646.42,-341.05 636.73,-345.34 646.98,-348.03 646.42,-341.05"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="677.25" y="-337.69" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _drift</text>
+<text xml:space="preserve" text-anchor="middle" x="693.38" y="-346.43" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _drift</text>
 </g>
 <!-- Node14&#45;&gt;Node13 -->
 <g id="edge18_Node000013_Node000014" class="edge">

@@ -1,5 +1,10 @@
 var NAVTREEINDEX68 =
 {
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[5,0,0,6,5,5,10],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[6,0,0,6,5,5,10],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[5,0,0,6,5,5,2],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[6,0,0,6,5,5,2],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[5,0,0,6,5,5,6],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a3ed39e35d202724203c1fad03f0b916a":[6,0,0,6,5,5,6],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[5,0,0,6,5,5,15],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a519355487955a283ab72fbf9cd1b0bc0":[6,0,0,6,5,5,15],
@@ -244,10 +249,5 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[5,0,0,6,6,5,18],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[6,0,0,6,6,5,18],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[5,0,0,6,6,5,17],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[6,0,0,6,6,5,17],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#afb7259a5b5727a6cac4a5246bf836e9c":[5,0,0,6,6,5,5],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#afb7259a5b5727a6cac4a5246bf836e9c":[6,0,0,6,6,5,5],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html":[5,0,0,6,6,7],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html":[6,0,0,6,6,7],
-"classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html#af2f922dd59a8926fbd5ce65ac3b16e20":[5,0,0,6,6,7,0]
+"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[6,0,0,6,6,5,17]
 };

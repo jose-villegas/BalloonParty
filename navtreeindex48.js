@@ -1,5 +1,6 @@
 var NAVTREEINDEX48 =
 {
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a872268b93be311dd2839b324f39774cf":[5,0,0,3,45,2],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a872268b93be311dd2839b324f39774cf":[6,0,0,3,45,2],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a93601cc2320d4e42d06ef8b7f4ed0bfc":[5,0,0,3,45,13],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a93601cc2320d4e42d06ef8b7f4ed0bfc":[6,0,0,3,45,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX48 =
 "classBalloonParty_1_1Display_1_1EffectsClearingStamps.html#ae3836bb71bb42a14c07dfe8b923473df":[5,0,0,4,8,2],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamps.html#ae3836bb71bb42a14c07dfe8b923473df":[6,0,0,4,8,2],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html":[5,0,0,4,9],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html":[6,0,0,4,9],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a0bc1296b9e5ec54cc3cb433d848dfae8":[5,0,0,4,9,17]
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html":[6,0,0,4,9]
 };

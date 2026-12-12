@@ -1,5 +1,10 @@
 var NAVTREEINDEX60 =
 {
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#adca2e63c2489ac571d9ef222b561c0e0":[5,0,0,5,49,13],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#adca2e63c2489ac571d9ef222b561c0e0":[6,0,0,5,49,13],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ae3f34b6b847c266f4fd5aad5ca6eb83c":[5,0,0,5,49,30],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ae3f34b6b847c266f4fd5aad5ca6eb83c":[6,0,0,5,49,30],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ae5c1f3009e51741613d7df98074bfed1":[5,0,0,5,49,17],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ae5c1f3009e51741613d7df98074bfed1":[6,0,0,5,49,17],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aeaf88124f22feed7cc91bd3238da2cee":[5,0,0,5,49,0],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aeaf88124f22feed7cc91bd3238da2cee":[6,0,0,5,49,0],
@@ -244,10 +249,5 @@ var NAVTREEINDEX60 =
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a4718555ae7b469eae14fbe868708cee4":[5,0,0,5,5,2,0,0],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a4718555ae7b469eae14fbe868708cee4":[6,0,0,5,5,2,0,0],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a99ed1d1fc4bdb4229574432dc486267d":[5,0,0,5,5,2,0,2],
-"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a99ed1d1fc4bdb4229574432dc486267d":[6,0,0,5,5,2,0,2],
-"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#aae833b457d81eecd1e1d46741ed755f4":[5,0,0,5,5,2,0,1],
-"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#aae833b457d81eecd1e1d46741ed755f4":[6,0,0,5,5,2,0,1],
-"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#acd1788e1727696e00bac725ce4bb6137":[5,0,0,5,5,2,0,3],
-"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#acd1788e1727696e00bac725ce4bb6137":[6,0,0,5,5,2,0,3],
-"classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html":[5,0,0,5,6,0]
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a99ed1d1fc4bdb4229574432dc486267d":[6,0,0,5,5,2,0,2]
 };

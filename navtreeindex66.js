@@ -1,5 +1,10 @@
 var NAVTREEINDEX66 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a4532e595db9aee4376bce7857a9d3816":[5,0,0,6,2,9,12],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a4532e595db9aee4376bce7857a9d3816":[6,0,0,6,2,9,12],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a46120ba05acfc1ad5b647dce68480b43":[5,0,0,6,2,9,26],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a46120ba05acfc1ad5b647dce68480b43":[6,0,0,6,2,9,26],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5483f8d6d3306a37c76200c205a95798":[5,0,0,6,2,9,14],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5483f8d6d3306a37c76200c205a95798":[6,0,0,6,2,9,14],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a588a9ba7bd4b95ee675b742431e46594":[5,0,0,6,2,9,31],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a588a9ba7bd4b95ee675b742431e46594":[6,0,0,6,2,9,31],
@@ -244,10 +249,5 @@ var NAVTREEINDEX66 =
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad3fa439c09ff897b273669ec18095d2a":[5,0,0,6,3,1,2],
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad3fa439c09ff897b273669ec18095d2a":[6,0,0,6,3,1,2],
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad5abd0782e6c22a033e4df7b741b428a":[5,0,0,6,3,1,15],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad5abd0782e6c22a033e4df7b741b428a":[6,0,0,6,3,1,15],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad7f9cc03a695e4756162827f060d9d68":[5,0,0,6,3,1,4],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad7f9cc03a695e4756162827f060d9d68":[6,0,0,6,3,1,4],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#adeb53fdb6518950a67009a0b4364a1b0":[5,0,0,6,3,1,14],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#adeb53fdb6518950a67009a0b4364a1b0":[6,0,0,6,3,1,14],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#af53e461a4f92fe676bfaff8f849af699":[5,0,0,6,3,1,1]
+"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#ad5abd0782e6c22a033e4df7b741b428a":[6,0,0,6,3,1,15]
 };

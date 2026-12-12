@@ -1,5 +1,10 @@
 var NAVTREEINDEX61 =
 {
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#aae833b457d81eecd1e1d46741ed755f4":[5,0,0,5,5,2,0,1],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#aae833b457d81eecd1e1d46741ed755f4":[6,0,0,5,5,2,0,1],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#acd1788e1727696e00bac725ce4bb6137":[5,0,0,5,5,2,0,3],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#acd1788e1727696e00bac725ce4bb6137":[6,0,0,5,5,2,0,3],
+"classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html":[5,0,0,5,6,0],
 "classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html":[6,0,0,5,6,0],
 "classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html#a182bd8838f7ffe8393c1f25f42569a8b":[5,0,0,5,6,0,15],
 "classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html#a182bd8838f7ffe8393c1f25f42569a8b":[6,0,0,5,6,0,15],
@@ -244,10 +249,5 @@ var NAVTREEINDEX61 =
 "classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#a8f7f18a7fd3f28e0fc54875bf84e29fc":[5,0,0,5,57,5],
 "classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#a8f7f18a7fd3f28e0fc54875bf84e29fc":[6,0,0,5,57,5],
 "classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#aa0c983c8f4f3700dd14916a5b5a00f3a":[5,0,0,5,57,0],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#aa0c983c8f4f3700dd14916a5b5a00f3a":[6,0,0,5,57,0],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#ac0dab8089287d8be5afb8332d637072c":[5,0,0,5,57,2],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#ac0dab8089287d8be5afb8332d637072c":[6,0,0,5,57,2],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#ae651dc2c5c9f401f4f47f2b3ec226d57":[5,0,0,5,57,7],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#ae651dc2c5c9f401f4f47f2b3ec226d57":[6,0,0,5,57,7],
-"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#af19770685d4f32572c8f9bae855c17dc":[5,0,0,5,57,4]
+"classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#aa0c983c8f4f3700dd14916a5b5a00f3a":[6,0,0,5,57,0]
 };

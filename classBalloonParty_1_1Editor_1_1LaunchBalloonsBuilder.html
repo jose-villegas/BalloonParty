@@ -141,6 +141,8 @@ Static Package Functions</h2></td></tr>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:a951be48d5ed27143f89375a5f603721c" id="r_a951be48d5ed27143f89375a5f603721c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a951be48d5ed27143f89375a5f603721c">AddBuilt&lt; T &gt;</a> (GameObject root, HashSet&lt; GameObject &gt; built)</td></tr>
 <tr class="separator:a951be48d5ed27143f89375a5f603721c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d139476db89f2c0a3380b5225c97695" id="r_a3d139476db89f2c0a3380b5225c97695"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3d139476db89f2c0a3380b5225c97695">AddRibbonShadows</a> (GameObject root, HashSet&lt; GameObject &gt; built)</td></tr>
+<tr class="separator:a3d139476db89f2c0a3380b5225c97695"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:add067837eb4c126143ad707a3adce1bb" id="r_add067837eb4c126143ad707a3adce1bb"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add067837eb4c126143ad707a3adce1bb">AddView</a> (GameObject root, RectTransform balloon, <a class="el" href="structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html">Ribbon</a> label)</td></tr>
 <tr class="separator:add067837eb4c126143ad707a3adce1bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad57c86eaf10a1c66bb0c8504aaa42035" id="r_ad57c86eaf10a1c66bb0c8504aaa42035"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad57c86eaf10a1c66bb0c8504aaa42035">BuildMain</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html">ScaleDownButton</a> button, out <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html">LaunchChoiceView</a> choice)</td></tr>
@@ -179,6 +181,8 @@ Static Private Member Functions</h2></td></tr>
 <tr class="separator:a0a45b5c9e5beae5e99ba87a98661f25e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3916101dcf12b8c0ef8e5a24815db5c4" id="r_a3916101dcf12b8c0ef8e5a24815db5c4"><td class="memItemLeft" align="right" valign="top">static Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3916101dcf12b8c0ef8e5a24815db5c4">RibbonMaterial</a> (RectTransform balloon)</td></tr>
 <tr class="separator:a3916101dcf12b8c0ef8e5a24815db5c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a38c5de8c9e31cd92f6e184622c763249" id="r_a38c5de8c9e31cd92f6e184622c763249"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a38c5de8c9e31cd92f6e184622c763249">SetPart</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html">ClothRibbonGraphic</a> graphic, <a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184">ClothRibbonPart</a> part)</td></tr>
+<tr class="separator:a38c5de8c9e31cd92f6e184622c763249"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa769b1ca6a3b6416d30d0463279399b6" id="r_aa769b1ca6a3b6416d30d0463279399b6"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa769b1ca6a3b6416d30d0463279399b6">Stack</a> (<a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> view, int rank, int column, params <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>[] others)</td></tr>
 <tr class="separator:aa769b1ca6a3b6416d30d0463279399b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abac55171e33d104fa622b1acaadc4381" id="r_abac55171e33d104fa622b1acaadc4381"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abac55171e33d104fa622b1acaadc4381">TryBuild</a> (Scene scene)</td></tr>
@@ -257,7 +261,7 @@ Static Private Attributes</h2></td></tr>
 <p>Start over is a root of its own, drawn over the big balloon: a <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri...">LaunchBalloonView</a>, the line, the ribbon saying "start over", and a small white copy of the big balloon. The copy keeps the big balloon's press actions (hide, title out, scene activation), with <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ae6fa7ab266f05de133bca2c1443d71a2">LaunchChoiceView.Main</a> swapped for <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d">LaunchChoiceView.StartOver</a>; its hide hides the whole of Start over, and its scene activation is the big balloon's own. Starts inactive: it shows only while a run is saved, when the big balloon's ribbon says "continue". It is built white, Continue's colour, and the big balloon in Play's blue; while a run is saved the two trade colours (<a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html" title="The launch screen&#39;s balloons and what their ribbons say.">LaunchChoiceView</a>), so each colour stays with its role. </p>
 <p>Settings is another small copy with its own root, drawn last, its ribbon saying "settings", in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme's vermilion (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>), the colour of the menu's title plaque: the balloon with cream glows, the ribbon written in white. Its press does one thing, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a2d2b84dbf1faea7f5f07499c33f11842">LaunchChoiceView.Settings</a>, and the balloon springs back after it, as it stays on the screen. It always shows. The menu it opens (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,...">SettingsMenuView</a>) is the launch canvas's last child, over everything, built in the game-over screen's theme by <a class="el" href="classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html" title="Builds a settings menu (SettingsMenuView) in the UI theme, from the same pieces as the game-over scre...">SettingsMenuBuilder</a>. It starts hidden. </p>
 <p><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> is built as Settings is, its ribbon saying "scores", in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme's plum. Its press does <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#aeab8116f4839c7ac56f552a20accd7ba">LaunchChoiceView.Scoreboard</a>, which opens the scoreboard (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),...">ScoreboardView</a>, built by <a class="el" href="classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html" title="Builds the scoreboard screen (ScoreboardView) in the UI theme, from the settings menu&#39;s pieces: the t...">ScoreboardBuilder</a> just before the menu, so the menu stays the canvas's last child). It always shows. </p>
-<p>Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's button (<a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>). The balloons share the screen stacked while they show: <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> and Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and Start over at the bottom. A balloon's line and ribbon are drawn after the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the ribbon hanging under it. The ribbons' material (<code>LaunchRibbon</code>) is the card reveal's ribbon with its drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight: made from the card reveal's when missing and given the shadow's two values at each build. <a class="el" href="#a6b15cfc57b1d89cc19882abd54cbf6a4">Build</a> is the menu item's and automation's entry point. </p>
+<p>Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's button (<a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>). The balloons share the screen stacked while they show: <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> and Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and Start over at the bottom. A balloon's line and ribbon are drawn after the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the ribbon hanging under it; a ribbon's own shadow is a graphic of its own just before its balloon, so it falls under the balloon. The ribbons' material (<code>LaunchRibbon</code>) is the card reveal's ribbon with its drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight: made from the card reveal's when missing and given the shadow's two values at each build. <a class="el" href="#a6b15cfc57b1d89cc19882abd54cbf6a4">Build</a> is the menu item's and automation's entry point. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a951be48d5ed27143f89375a5f603721c" name="a951be48d5ed27143f89375a5f603721c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a951be48d5ed27143f89375a5f603721c">&#9670;&#160;</a></span>AddBuilt&lt; T &gt;()</h2>
@@ -293,6 +297,35 @@ Static Private Attributes</h2></td></tr>
 </dd>
 </dl>
 </div>
+
+</div>
+</div>
+<a id="a3d139476db89f2c0a3380b5225c97695" name="a3d139476db89f2c0a3380b5225c97695"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d139476db89f2c0a3380b5225c97695">&#9670;&#160;</a></span>AddRibbonShadows()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.LaunchBalloonsBuilder.AddRibbonShadows </td>
+          <td>(</td>
+          <td class="paramtype">GameObject</td>          <td class="paramname"><span class="paramname"><em>root</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">HashSet&lt; GameObject &gt;</td>          <td class="paramname"><span class="paramname"><em>built</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -915,6 +948,35 @@ Static Private Attributes</h2></td></tr>
           <td>(</td>
           <td class="paramtype">RectTransform</td>          <td class="paramname"><span class="paramname"><em>balloon</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a38c5de8c9e31cd92f6e184622c763249" name="a38c5de8c9e31cd92f6e184622c763249"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a38c5de8c9e31cd92f6e184622c763249">&#9670;&#160;</a></span>SetPart()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Editor.LaunchBalloonsBuilder.SetPart </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html">ClothRibbonGraphic</a></td>          <td class="paramname"><span class="paramname"><em>graphic</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184">ClothRibbonPart</a></td>          <td class="paramname"><span class="paramname"><em>part</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
