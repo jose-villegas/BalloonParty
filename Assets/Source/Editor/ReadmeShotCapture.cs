@@ -184,15 +184,15 @@ namespace BalloonParty.Editor
         private const float RingSeconds = 2.5f;
 
         // The bubbles clip: two spinners of three, their centres SpinnersApart slots apart or more, each in a field
-        // of bubble clusters that reaches FieldReach slots round it. RipeNearSpinners clusters round each spinner
-        // ripen RipeAheadSeconds before the shot, long enough to swell and take on their warning colour; one
-        // cluster at each field's edge ripens earlier, so that its fuse runs out FoamLeadSeconds into the ball's
+        // of bubble clusters that reaches FieldReach slots round it. The fields' clusters ripen side by side
+        // RipeAheadSeconds before the shot, long enough to swell and take on their warning colour, so the one the
+        // ball bursts sets off the next and the chain runs on through the field; one cluster at each field's edge
+        // ripens earlier, so that its fuse runs out FoamLeadSeconds into the ball's
         // flight and it coats the balloons beside it in soap while the clip runs. Lines come in only every
         // QuietLineSeconds from the dressing to the clip's end, as one would find the full board with no room and
         // cost a heart. The clip's length from its aim line.
         private const int SpinnersApart = 4;
         private const int FieldReach = 2;
-        private const int RipeNearSpinners = 3;
         private const float FoamLeadSeconds = 0.8f;
         private const float RipeAheadSeconds = 2.5f;
         private const float QuietLineSeconds = 600f;
@@ -1134,8 +1134,8 @@ namespace BalloonParty.Editor
         // bubble cluster one bubble short of full, at once: with two full clusters on the board no merge fills
         // another (RipeRoom), so the field stays as it is put down. One cluster at each field's edge, the one with
         // the most plain balloons beside it, is full and ripens, and the board waits until its fuse has
-        // FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that, RipeNearSpinners of the
-        // clusters still standing in each field ripen, the lowest first and none beside another or a foaming one.
+        // FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that, every cluster still standing in
+        // the fields ripens but those beside a foaming one, which the chain would burst before they foam.
         // While it waits, an unbreakable a new line brings goes before it can join a spinner, and what the lines
         // brought below the field leaves the board unpopped at the end. False, and why in _why, when the board has
         // no room for the spinners or one doesn't form.
@@ -1187,7 +1187,7 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            var ripe = RipenNearSpinners(grid, centres, field, foamingSlots);
+            var ripe = RipenFields(grid, field, foamingSlots);
             await WaitUntil(() => ClearStrayUnbreakables()
                 && foaming.TrueForAll(cluster => cluster.FuseLeft.Value <= lead), RipeAheadSeconds);
             LeaveBelow(grid, lastRow);
@@ -1292,26 +1292,19 @@ namespace BalloonParty.Editor
             return foaming;
         }
 
-        // RipeNearSpinners clusters in each field filled to ripen, the lowest first, none beside another or beside a
-        // foaming cluster; their slots.
-        private static List<Vector2Int> RipenNearSpinners(SlotGrid grid, Vector2Int[] centres,
-            IEnumerable<Vector2Int> field, IReadOnlyList<Vector2Int> foaming)
+        // Every cluster in the fields filled to ripen but those beside a foaming cluster; their slots.
+        private static List<Vector2Int> RipenFields(SlotGrid grid, IEnumerable<Vector2Int> field,
+            IReadOnlyList<Vector2Int> foaming)
         {
-            var places = field.OrderByDescending(slot => slot.y).ToList();
             var ripened = new List<Vector2Int>();
-            var near = new int[centres.Length];
-            foreach (var slot in places)
+            foreach (var slot in field)
             {
-                var index = NearestCentre(centres, slot).Index;
-                if (near[index] == RipeNearSpinners || grid.At(slot) is not BubbleClusterModel
-                    || ripened.Exists(other => HexCoordinates.Distance(other, slot) < 2)
-                    || foaming.Any(other => HexCoordinates.Distance(other, slot) < 2))
+                if (grid.At(slot) is not BubbleClusterModel || foaming.Any(other => HexCoordinates.Distance(other, slot) < 2))
                 {
                     continue;
                 }
 
                 ripened.Add(slot);
-                near[index]++;
                 Expect(SceneStage.Bubbles(slot.x, slot.y));
             }
 
