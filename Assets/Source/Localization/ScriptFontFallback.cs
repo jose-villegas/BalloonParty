@@ -228,8 +228,7 @@ namespace BalloonParty.Localization
                 any = true;
                 if (missing.Length > 0)
                 {
-                    installed.Font.TryAddCharacters(missing, out var notAdded);
-                    missing = notAdded ?? string.Empty;
+                    missing = AddTo(installed.Font, missing);
                 }
             }
 
@@ -237,6 +236,19 @@ namespace BalloonParty.Localization
             {
                 Log.Error(LogTag, $"No {language.Code} font for {(face != null ? face.name : "every face")} can draw: {missing}");
             }
+        }
+
+        // The characters the font still can't draw. TMP's own list of those it didn't add holds every character when
+        // it added none, so a font serving two faces would report the second face's characters, already drawn, missing.
+        private static string AddTo(TMP_FontAsset font, string characters)
+        {
+            font.TryAddCharacters(characters, out _);
+            if (!font.HasCharacters(characters, out List<char> missing))
+            {
+                return missing != null ? new string(missing.ToArray()) : characters;
+            }
+
+            return string.Empty;
         }
 
         private TMP_FontAsset First(Language language, TMP_FontAsset face)
