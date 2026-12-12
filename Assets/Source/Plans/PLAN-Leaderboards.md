@@ -6,9 +6,10 @@
 > our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console.
 
 **Status:** steps 1 to 4 built: the run clock (`Game/Run/RunClock`), the ranked value with its sending, Play
-Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's setup (§6)
+Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's setup (§7)
 has put the board ids in `LeaderboardSettings`, and the Scoreboard balloon with its screen. The Launcher scene
-takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 5 to come.
+takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 5 to come. Country
+boards (§6) proposed on 2026-12-12, awaiting the owner's go-ahead.
 
 ## 1. What is ranked
 
@@ -133,7 +134,56 @@ with `LeaderboardEntry` and hands the view rows to show. Every label carries a `
 (`launch.scoreboard`, `scoreboard.*`) go into all the language tables, which the localization tests enforce.
 Times are written as numbers, `m:ss` or `h:mm:ss`, the same in every language.
 
-## 6. What the owner does
+## 6. Country boards
+
+Play Games reads a board only as Public or Social (friends), by day, week or all time; it has no country filter.
+So each country gets a board of its own, and a run sends to the global board and to its country's.
+
+**Which countries.** A game has at most 70 leaderboards, and the live and test boards take two, so up to 68
+countries; a player from a country without a board sees only the global tab. The first list covers the
+countries whose players read the game's languages, without China, which has no Play Store:
+
+| Language | Countries |
+|---|---|
+| English | US, GB, CA, AU, IE, NZ, IN, PH, ZA, NG |
+| Spanish | ES, MX, AR, CO, CL, PE |
+| Portuguese | BR, PT |
+| French, German, Italian, Dutch | FR, BE, CH, DE, AT, IT, NL |
+| Polish, Russian, Turkish, Finnish | PL, RU, UA, TR, FI |
+| Indonesian, Vietnamese | ID, VN |
+| Japanese, Korean, Chinese | JP, KR, TW, HK |
+
+**The player's country** is the phone's: the SIM's country, else the mobile network's, else the region of the
+phone's locale, read once at launch through Android's `TelephonyManager` (`CountryOf`, plain C#, takes the
+three as inputs so it is tested without a device). A phone with none of them (a tablet on Wi-Fi with a locale
+without a region) has no country tab. It is the phone's to say: a player who changes their region joins that
+country's board.
+
+**Sending.** `LeaderboardSubmitter` sends each value to the global board and, when the player's country has
+one, to the country's. The unsent store keeps the best unsent value per board, so a failure on one doesn't
+hold back the other. A build with cheats sends both to the test board, so its country tab can be tried on a
+device without a cheat run reaching a live country board.
+
+**The screen.** Over the three time tabs, a row of two board tabs: **World**, then the player's country, shown
+as its flag with the country's code under it. World is chosen to start with; the country tab shows only when
+the player's country has a board. Each board tab keeps the time tab chosen. The rows, the player's own row and
+the state lines are as on the global board.
+
+**Flags** are sprites, one per listed country, cut from flag-icons (MIT licence, by Panayiotis Lipiridis), by a
+tool beside the fonts' (`Tools/art/flags.py`): each flag's SVG rendered to a small rounded PNG, packed into one
+sprite atlas with the licence beside it. Adding a country is a row in `LeaderboardSettings` (its code, its
+board id) and a rerun of the tool.
+
+**Settings.** `ILeaderboardSettings` gains `CountryBoardId(country)`, from a list of country code and board id
+pairs on the asset; a country with an empty id has no board.
+
+**Making 40 boards.** Creating each by hand in the Play Console is slow and easy to get wrong. The Play Games
+Services publishing API (`gamesConfiguration`'s `leaderboardConfigurations.insert`) creates them from a script,
+with the global board's type, order and limits; `Tools/leaderboards/create_country_boards.py` would make the
+missing ones and write their ids into `LeaderboardSettings.asset`. The owner runs it with their own Google
+sign-in: it needs their Play Console access, which nothing in the repo holds.
+
+## 7. What the owner does
 
 These steps are the owner's; nothing in them can be done from code:
 
@@ -152,7 +202,7 @@ These steps are the owner's; nothing in them can be done from code:
 7. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
    shown to other players.
 
-## 7. Steps
+## 8. Steps
 
 1. **Run clock**: `IRunClock`, its pauses, retry and restart keeping it, the snapshot's `RunSeconds` and
    `Clocked`, the pause-time write and resume. EditMode tests for each.
@@ -160,8 +210,11 @@ These steps are the owner's; nothing in them can be done from code:
    submission policy (from level 2, unsent best kept and resent, cheat builds to the test board, autoplay
    never) against `NoLeaderboardService`, with tests.
 3. **Play Games**: the plugin, `PlayGamesLeaderboardService`, `LeaderboardSettings`, sign-in at launch, and a
-   kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§6).
+   kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§7).
 4. **The balloon and the screen**: the fourth balloon and its fit, the scoreboard screen and its builder, the
    localized keys, the READMEs (`Game/README.md`, `Game/Run/README.md`, the Localization README).
-5. **On a device**: the owner's Play Console setup (§6), then a checked build on the internal test track
+5. **On a device**: the owner's Play Console setup (§7), then a checked build on the internal test track
    submits to the test board and shows it. The look of the balloon and the screen is the owner's call.
+6. **Country boards** (§6): `CountryOf` and its Android read, the settings' country list, sending to both
+   boards with the unsent store per board, the board tabs with the flag, the flags tool and atlas, the keys
+   (`scoreboard.world`) in every table, and the board-making script; tests for each.
