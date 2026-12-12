@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IHitable_8cs.html":[7,0,16,1,12],
 "IHostsSpinningItem_8cs.html":[7,0,8,14],
 "IItemConfiguration_8cs.html":[7,0,3,8,0],
 "IItemPreviewConfig_8cs.html":[7,0,3,24],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "LevelRangeEntryDrawer_8cs.html":[7,0,6,33],
 "LevelRangeEntry_8cs.html":[7,0,3,10,23],
 "LevelScoringCurve_8cs.html":[7,0,3,10,24],
-"LevelSeedHash_8cs.html":[7,0,3,10,25],
-"LevelSteps_8cs.html":[7,0,3,10,26]
+"LevelSeedHash_8cs.html":[7,0,3,10,25]
 };

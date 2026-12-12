@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
 "DisturbancePulseExtensions_8cs.html":[7,0,15,4,7],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
 "DisturbanceTweenExtensions_8cs.html":[7,0,15,4,8],
@@ -22,7 +23,7 @@ var NAVTREEINDEX1 =
 "EnumIndexedDrawer_8cs.html":[7,0,6,21],
 "ExtraColorLevelSettings_8cs.html":[7,0,3,10,6],
 "FPSCounter_8cs.html":[7,0,15,2,1],
-"FadeImage_8cs.html":[7,0,19,16],
+"FadeImage_8cs.html":[7,0,19,17],
 "FailureOffers_8cs.html":[7,0,7,9,2],
 "FireBestShotCheat_8cs.html":[7,0,2,11],
 "FlightMetricsSnapshot_8cs.html":[7,0,7,11,6],
@@ -50,7 +51,7 @@ var NAVTREEINDEX1 =
 "FormationShape_8cs.html":[7,0,1,1,3],
 "FormationShapes_8cs.html":[7,0,1,1,4],
 "FormationSpinner_8cs.html":[7,0,1,1,5],
-"FormattedLabel_8cs.html":[7,0,19,17],
+"FormattedLabel_8cs.html":[7,0,19,18],
 "FrameBreakdown_8cs.html":[7,0,6,9,0],
 "FrameDebuggerDumper_8cs.html":[7,0,6,2,0],
 "FrameDebuggerEventReader_8cs.html":[7,0,6,2,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "IHeadsUpSettings_8cs.html":[7,0,3,7,5],
 "IHeadsUps_8cs.html":[7,0,7,5,8],
 "IHeldCards_8cs.html":[7,0,7,12,1],
-"IHitDispatcher_8cs.html":[7,0,15,7,16],
-"IHitable_8cs.html":[7,0,16,1,12]
+"IHitDispatcher_8cs.html":[7,0,15,7,16]
 };

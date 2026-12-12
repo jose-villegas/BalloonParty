@@ -1,15 +1,15 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
 <area shape="rect" id="Node000000" title=" " alt="" coords="5,187,96,215"/>
 <area shape="rect" id="Node000001" href="$structBalloonParty_1_1Audio_1_1SoundHandle.html" title="Identifies one play of a voice slot — the only way to ISoundPlayer.Stop a loop." alt="" coords="167,5,354,50"/>
-<area shape="poly" id="edge909_Node000000_Node000001" title=" " alt="" coords="61,172,92,115,115,86,142,60,168,47,165,51,145,64,119,89,96,118,66,174"/>
+<area shape="poly" id="edge910_Node000000_Node000001" title=" " alt="" coords="61,172,92,115,115,86,142,60,168,47,165,51,145,64,119,89,96,118,66,174"/>
 <area shape="rect" id="Node000002" href="$structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpHandle.html" title="One showing heads&#45;up: its slot in the queue and that slot&#39;s generation, so a handle kept past its lin..." alt="" coords="155,75,366,119"/>
-<area shape="poly" id="edge910_Node000000_Node000002" title=" " alt="" coords="76,175,107,151,142,129,173,118,169,122,145,134,110,155,80,179"/>
+<area shape="poly" id="edge911_Node000000_Node000002" title=" " alt="" coords="76,175,107,151,142,129,173,118,169,122,145,134,110,155,80,179"/>
 <area shape="rect" id="Node000003" href="$structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpMergeKey.html" title="What makes two heads&#45;ups of one style the same line: a showing line with the same style and key is re..." alt="" coords="155,144,366,189"/>
-<area shape="poly" id="edge911_Node000000_Node000003" title=" " alt="" coords="110,189,156,182,152,186,112,193"/>
+<area shape="poly" id="edge912_Node000000_Node000003" title=" " alt="" coords="110,189,156,182,152,186,112,193"/>
 <area shape="rect" id="Node000004" href="$structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html" title="Where a score goes: the build&#39;s board (LeaderboardBoard), the world&#39;s or one country&#39;s." alt="" coords="144,213,377,258"/>
-<area shape="poly" id="edge912_Node000000_Node000004" title=" " alt="" coords="110,208,145,215,141,218,112,213"/>
+<area shape="poly" id="edge913_Node000000_Node000004" title=" " alt="" coords="110,208,145,215,141,218,112,213"/>
 <area shape="rect" id="Node000005" href="$structBalloonParty_1_1Game_1_1Score_1_1TrailId.html" title="Uniquely identifies a score trail by color and score value; no level component since a trail is only ..." alt="" coords="166,283,354,327"/>
-<area shape="poly" id="edge913_Node000000_Node000005" title=" " alt="" coords="78,222,110,247,145,268,173,281,168,283,142,273,107,251,79,228"/>
+<area shape="poly" id="edge914_Node000000_Node000005" title=" " alt="" coords="78,222,110,247,145,268,173,281,168,283,142,273,107,251,79,228"/>
 <area shape="rect" id="Node000006" href="$structBalloonParty_1_1Scenario_1_1ScenarioShift.html" title="A switch of the backdrop to Kind: a cut when Seconds is 0, otherwise the mist reveal played over that..." alt="" coords="150,352,371,397"/>
-<area shape="poly" id="edge914_Node000000_Node000006" title=" " alt="" coords="64,226,96,284,119,313,145,338,166,351,161,351,142,342,115,316,92,287,62,231"/>
+<area shape="poly" id="edge915_Node000000_Node000006" title=" " alt="" coords="64,226,96,284,119,313,145,338,166,351,161,351,142,342,115,316,92,287,62,231"/>
 </map>

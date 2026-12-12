@@ -1,5 +1,8 @@
 var NAVTREEINDEX120 =
 {
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8c3750a461fb7b77d7c57f704d5364c7":[6,0,0,16,2,53],
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8e3f00a6f56a45e0b6962ec3536d9f00":[5,0,0,16,2,57],
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8e3f00a6f56a45e0b6962ec3536d9f00":[6,0,0,16,2,57],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8ec10410bc6d1ad249410f8cf0891488":[5,0,0,16,2,11],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8ec10410bc6d1ad249410f8cf0891488":[6,0,0,16,2,11],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a9224a8ef01db5bb0d9b64ec8f6c5d60f":[5,0,0,16,2,24],
@@ -246,8 +249,5 @@ var NAVTREEINDEX120 =
 "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#a81f3506680599493ff57b5efd3a67416":[6,0,0,17,13,8],
 "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#a9f91fe5edbae2ea0f5e1bc77e8e1a667":[5,0,0,17,13,5],
 "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#a9f91fe5edbae2ea0f5e1bc77e8e1a667":[6,0,0,17,13,5],
-"classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#aa04244c9ddae6b31f3a2ee7ce32a4c89":[5,0,0,17,13,3],
-"classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#aa04244c9ddae6b31f3a2ee7ce32a4c89":[6,0,0,17,13,3],
-"classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#abe1536883460897b38a79022e5e1a4c9":[5,0,0,17,13,4],
-"classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#abe1536883460897b38a79022e5e1a4c9":[6,0,0,17,13,4]
+"classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#aa04244c9ddae6b31f3a2ee7ce32a4c89":[5,0,0,17,13,3]
 };

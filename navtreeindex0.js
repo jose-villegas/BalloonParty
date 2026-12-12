@@ -159,6 +159,7 @@ var NAVTREEINDEX0 =
 "CannonHeadsUpRouter_8cs.html":[7,0,7,5,0,1],
 "CanvasCameraBinder_8cs.html":[7,0,19,14],
 "CapCut_8cs.html":[7,0,13,1,3],
+"CardFit_8cs.html":[7,0,19,15],
 "CardIconSpriteAssetBuilder_8cs.html":[7,0,6,14],
 "CardRevealBoardHold_8cs.html":[7,0,7,1,0],
 "CardRevealBuilder_8cs.html":[7,0,6,15],
@@ -168,7 +169,7 @@ var NAVTREEINDEX0 =
 "CardRevealSettings_8cs.html":[7,0,3,2,0],
 "CardRevealShredsBuilder_8cs.html":[7,0,6,16],
 "CardRevealView_8cs.html":[7,0,19,1,0],
-"CarouselSnap_8cs.html":[7,0,19,15],
+"CarouselSnap_8cs.html":[7,0,19,16],
 "ChainLightningGeometry_8cs.html":[7,0,8,3,0],
 "ChainLightningPreviewModule_8cs.html":[7,0,6,1,0],
 "ChainLightningViewEditor_8cs.html":[7,0,6,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoWave_8cs.html":[7,0,1,3,1],
 "DisturbanceFieldCoordinates_8cs.html":[7,0,15,3,0],
 "DisturbanceFieldResources_8cs.html":[7,0,15,3,1],
-"DisturbanceFieldService_8cs.html":[7,0,15,3,2],
-"DisturbanceFieldSettings_8cs.html":[7,0,3,5,3]
+"DisturbanceFieldService_8cs.html":[7,0,15,3,2]
 };

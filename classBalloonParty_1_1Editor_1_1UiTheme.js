@@ -34,6 +34,7 @@ var classBalloonParty_1_1Editor_1_1UiTheme =
     [ "Danger", "classBalloonParty_1_1Editor_1_1UiTheme.html#a20444ef5a8a5f1a7773a8f8c61993664", null ],
     [ "Dim", "classBalloonParty_1_1Editor_1_1UiTheme.html#ad22ae6f37543c663764a808ad1c46832", null ],
     [ "FaceTint", "classBalloonParty_1_1Editor_1_1UiTheme.html#a30cd752c0a43c0fcbd55f67bfbb7d344", null ],
+    [ "FitName", "classBalloonParty_1_1Editor_1_1UiTheme.html#a2358d07fd0c28123db1ff0b2d8e21f9e", null ],
     [ "FontFolder", "classBalloonParty_1_1Editor_1_1UiTheme.html#ac7900d986ab96b5a59f53f08ee12fc4e", null ],
     [ "GlowPad", "classBalloonParty_1_1Editor_1_1UiTheme.html#a4ac1c7abe03c538e8907c4d6254876ea", null ],
     [ "Graphite", "classBalloonParty_1_1Editor_1_1UiTheme.html#a9da9126f4433128301c213b3e9016327", null ],

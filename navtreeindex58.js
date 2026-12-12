@@ -1,5 +1,6 @@
 var NAVTREEINDEX58 =
 {
+"classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a7b6808bf0d1649dbbdaccab991ad23f5":[6,0,0,5,32,10],
 "classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a7c77a9eea9399a65975ae09ea4bdbc17":[5,0,0,5,32,12],
 "classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a7c77a9eea9399a65975ae09ea4bdbc17":[6,0,0,5,32,12],
 "classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a8f5131362fd1d60c6b5ddfac3bbf9052":[5,0,0,5,32,11],
@@ -248,6 +249,5 @@ var NAVTREEINDEX58 =
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#a94cdd84b1f633b10d41717e00dfed545":[6,0,0,5,42,0],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#aa2cc758c14186e7270faaaff4b6da5dc":[5,0,0,5,42,4],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#aa2cc758c14186e7270faaaff4b6da5dc":[6,0,0,5,42,4],
-"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#acd1c7f9e7df6527c8fdc3b0eeb22a3a5":[5,0,0,5,42,6],
-"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#acd1c7f9e7df6527c8fdc3b0eeb22a3a5":[6,0,0,5,42,6]
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#acd1c7f9e7df6527c8fdc3b0eeb22a3a5":[5,0,0,5,42,6]
 };

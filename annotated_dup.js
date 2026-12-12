@@ -1569,6 +1569,7 @@ var annotated_dup =
         [ "AnimatorGameEntryGate", "classBalloonParty_1_1UI_1_1AnimatorGameEntryGate.html", "classBalloonParty_1_1UI_1_1AnimatorGameEntryGate" ],
         [ "CameraFittedCanvas", "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html", "classBalloonParty_1_1UI_1_1CameraFittedCanvas" ],
         [ "CanvasCameraBinder", "classBalloonParty_1_1UI_1_1CanvasCameraBinder.html", "classBalloonParty_1_1UI_1_1CanvasCameraBinder" ],
+        [ "CardFit", "classBalloonParty_1_1UI_1_1CardFit.html", "classBalloonParty_1_1UI_1_1CardFit" ],
         [ "CarouselSnap", "classBalloonParty_1_1UI_1_1CarouselSnap.html", "classBalloonParty_1_1UI_1_1CarouselSnap" ],
         [ "FadeImage", "classBalloonParty_1_1UI_1_1FadeImage.html", "classBalloonParty_1_1UI_1_1FadeImage" ],
         [ "FormattedLabel", "structBalloonParty_1_1UI_1_1FormattedLabel.html", "structBalloonParty_1_1UI_1_1FormattedLabel" ],

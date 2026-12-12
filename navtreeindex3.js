@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"LevelSteps_8cs.html":[7,0,3,10,26],
 "LevelTransitionCompletedMessage_8cs.html":[7,0,15,7,21],
 "LevelTransitionController_8cs.html":[7,0,7,8,8],
 "LevelUpAbandonedMessage_8cs.html":[7,0,15,7,22],
@@ -161,7 +162,7 @@ var NAVTREEINDEX3 =
 "PierceWallReachedMessage_8cs.html":[7,0,15,7,37],
 "PityRoll_8cs.html":[7,0,7,0,5],
 "PitySettings_8cs.html":[7,0,3,30],
-"PlainCounterDisplay_8cs.html":[7,0,19,18],
+"PlainCounterDisplay_8cs.html":[7,0,19,19],
 "PlatedBalloonModel_8cs.html":[7,0,1,2,18],
 "PlatedRewardSchedule_8cs.html":[7,0,1,3,11],
 "PlatedRewardTuning_8cs.html":[7,0,1,3,12],
@@ -245,9 +246,8 @@ var NAVTREEINDEX3 =
 "RangedInt_8cs.html":[7,0,3,13,2],
 "RangedLevelParameters_8cs.html":[7,0,3,10,27],
 "ReactiveBinderRegistration_8cs.html":[7,0,19,0,2],
-"ReactiveCounterLabel_8cs.html":[7,0,19,19],
+"ReactiveCounterLabel_8cs.html":[7,0,19,20],
 "ReactivePropertyBinder_8cs.html":[7,0,19,0,3],
 "ReadmeShotCapture_8cs.html":[7,0,6,45],
-"RecordField_8cs.html":[7,0,19,10,7],
-"RecordKind_8cs.html":[7,0,7,11,24]
+"RecordField_8cs.html":[7,0,19,10,7]
 };

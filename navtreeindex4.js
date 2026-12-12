@@ -1,6 +1,7 @@
 var NAVTREEINDEX4 =
 {
-"RectAnchorMath_8cs.html":[7,0,19,20],
+"RecordKind_8cs.html":[7,0,7,11,24],
+"RectAnchorMath_8cs.html":[7,0,19,21],
 "ReinforcementPlan_8cs.html":[7,0,1,4,9],
 "RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
 "ReleasePublisher_8cs.html":[7,0,6,4,0],
@@ -31,7 +32,7 @@ var NAVTREEINDEX4 =
 "RipeFuseBeatMessage_8cs.html":[7,0,15,7,49],
 "RipeRoom_8cs.html":[7,0,1,0,18],
 "RoamRests_8cs.html":[7,0,1,0,19],
-"RollingCounterDisplay_8cs.html":[7,0,19,21],
+"RollingCounterDisplay_8cs.html":[7,0,19,22],
 "RollingTextAnimator_8cs.html":[7,0,15,0,1],
 "RunClock_8cs.html":[7,0,7,9,24],
 "RunConfig_8cs.html":[7,0,3,33],
@@ -47,7 +48,7 @@ var NAVTREEINDEX4 =
 "RunSeed_8cs.html":[7,0,7,9,31],
 "RunSnapshot_8cs.html":[7,0,7,9,32],
 "RunUpgrades_8cs.html":[7,0,7,12,5],
-"ScaleDownButton_8cs.html":[7,0,19,22],
+"ScaleDownButton_8cs.html":[7,0,19,23],
 "ScenarioContentRoot_8cs.html":[7,0,16,0,31],
 "ScenarioController_8cs.html":[7,0,7,8,10],
 "ScenarioGradeCheat_8cs.html":[7,0,2,20],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "StringTable_8cs.html":[7,0,9,18],
 "StubThermalSource_8cs.html":[7,0,15,13,2],
 "StudioIntroBuilder_8cs.html":[7,0,6,56],
-"StudioIntroView_8cs.html":[7,0,7,40],
-"TailGrowthConfig_8cs.html":[7,0,3,10,35]
+"StudioIntroView_8cs.html":[7,0,7,40]
 };
