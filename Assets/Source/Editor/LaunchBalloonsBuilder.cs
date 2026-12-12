@@ -545,13 +545,13 @@ namespace BalloonParty.Editor
             }
         }
 
-        // The big balloon's ribbon shadow is the button's sibling, outside its view's root.
+        // The big balloon's ribbon shadow is the button's sibling, outside its view's root; the others go with theirs.
         private static void AddRibbonShadows(GameObject root, HashSet<GameObject> built)
         {
             foreach (var view in root.GetComponentsInChildren<LaunchBalloonView>(true))
             {
                 var shadow = new SerializedObject(view).FindProperty("_ribbonShadow").objectReferenceValue;
-                if (shadow is Component component)
+                if (shadow is Component component && !component.transform.IsChildOf(view.transform))
                 {
                     built.Add(component.gameObject);
                 }
