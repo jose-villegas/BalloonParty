@@ -43,6 +43,7 @@ namespace BalloonParty.Editor
         private const string TitleFontPath = FontFolder + "/Rounds Black SDF.asset";
         private const string HandFontPath = FontFolder + "/PatrickHand-Regular SDF.asset";
         internal const string PanelName = "Panel";
+        internal const string FitName = "Fit";
         private const float ShadowDrop = 5f;
         private const float SpriteCornerPixels = 64f;
 
@@ -82,10 +83,12 @@ namespace BalloonParty.Editor
         // The card: a soft shadow, a dark blurred edge that smears into what is behind it, the blue gradient body,
         // its sheen and the specular. It sizes to its content, so nothing it holds can spill out. The body is
         // see-through, so the layers behind it are hollow; the shadow's sprite is drawn for this corner and
-        // drop.
+        // drop. It sits in a Fit over the whole screen that shrinks it when the screen is too short for it.
         internal static Transform Card(Transform root, Kit kit)
         {
-            var panel = Node(PanelName, root);
+            var fit = Node(FitName, root);
+            Stretch((RectTransform)fit, 0f);
+            var panel = Node(PanelName, fit);
             var rect = (RectTransform)panel;
             rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
             rect.pivot = new Vector2(0.5f, 0.5f);
@@ -106,6 +109,9 @@ namespace BalloonParty.Editor
             Column(layout, TextAnchor.UpperCenter);
             layout.childForceExpandWidth = true;
             panel.gameObject.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+            var fitter = new SerializedObject(fit.gameObject.AddComponent<CardFit>());
+            fitter.FindProperty("_card").objectReferenceValue = panel;
+            fitter.ApplyModifiedPropertiesWithoutUndo();
             return panel;
         }
 

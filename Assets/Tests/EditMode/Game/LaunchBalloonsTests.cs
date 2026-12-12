@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BalloonParty.Game;
 using BalloonParty.Game.Leaderboard;
 using BalloonParty.Shared.GameState;
@@ -37,6 +38,7 @@ namespace BalloonParty.Tests.Game
     {
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
         private const string GameOverPath = "Assets/Prefabs/GameOver/UI/GameOver.prefab";
+        private const string GameCanvasPath = "Assets/Prefabs/Game/GameCanvas.prefab";
         private const float Frame = 1f / 60f;
 
         // The room that must be left between two balloons wherever each is in its room, in canvas units. The scene
@@ -167,7 +169,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void Settings_IsInTheUiThemesColour()
         {
-            var plaque = _menu.transform.Find("Panel/Plaque/Face").GetComponent<Image>().color;
+            var plaque = _menu.transform.Find("Fit/Panel/Plaque/Face").GetComponent<Image>().color;
             var body = IconOf(_settings);
             var ribbon = Reference<Graphic>(_settings, "_ribbon").color;
 
@@ -389,8 +391,8 @@ namespace BalloonParty.Tests.Game
         {
             var gameOver = AssetDatabase.LoadAssetAtPath<GameObject>(GameOverPath);
             Assert.That(gameOver, Is.Not.Null, GameOverPath);
-            var gameOverCard = gameOver.transform.Find("Panel");
-            var card = _menu.transform.Find("Panel");
+            var gameOverCard = gameOver.transform.Find("Fit/Panel");
+            var card = _menu.transform.Find("Fit/Panel");
             Assert.That(card, Is.Not.Null, "the menu has a card");
 
             foreach (var layer in new[] { "Body", "Smear", "Shadow" })
@@ -422,7 +424,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void TheMenusSliders_SpanTheWell()
         {
-            var card = Object.Instantiate(_menu.transform.Find("Panel").gameObject);
+            var card = Object.Instantiate(_menu.transform.Find("Fit/Panel").gameObject);
             try
             {
                 var rect = (RectTransform)card.transform;
@@ -440,6 +442,20 @@ namespace BalloonParty.Tests.Game
             {
                 Object.DestroyImmediate(card);
             }
+        }
+
+        // A card taller than a short screen is shrunk to fit it, its title plaque and shadow included: on a 16:9
+        // phone (the shortest canvas, 225 by 400) and on the 9:20 one's area below its camera cutout.
+        [TestCase(225f, 400f)]
+        [TestCase(208f, 432f)]
+        public void OnAShortScreen_EachCard_FitsOnIt(float width, float height)
+        {
+            var gameCanvas = AssetDatabase.LoadAssetAtPath<GameObject>(GameCanvasPath);
+            var gameOver = AssetDatabase.LoadAssetAtPath<GameObject>(GameOverPath);
+            AssertFits(_menu.transform.Find("Fit"), "the launch screen's settings", width, height);
+            AssertFits(_board.transform.Find("Fit"), "the scoreboard", width, height);
+            AssertFits(gameCanvas.transform.Find("SettingsMenu/Fit"), "the game's settings", width, height);
+            AssertFits(gameOver.transform.Find("Fit"), "the game-over screen", width, height);
         }
 
         // Width over height, portrait: tall phones, a 9:16 phone, a 10:16 tablet and a 3:4 tablet.
@@ -839,6 +855,49 @@ namespace BalloonParty.Tests.Game
                     bottom = Mathf.Min(bottom, y);
                     top = Mathf.Max(top, y);
                 }
+            }
+        }
+
+        // A copy of the card's fit, laid out on a screen of that size and fitted, keeps all of the card on it.
+        private static void AssertFits(Transform source, string card, float width, float height)
+        {
+            Assert.That(source, Is.Not.Null, $"{card} has a fit");
+            var screen = new GameObject("Screen", typeof(RectTransform));
+            try
+            {
+                var area = (RectTransform)screen.transform;
+                area.sizeDelta = new Vector2(width, height);
+                var fit = Object.Instantiate(source.gameObject, area, false).GetComponent<CardFit>();
+                var panel = (RectTransform)fit.transform.Find("Panel");
+                LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+                fit.Fit();
+
+                var parts = new List<RectTransform> { panel };
+                foreach (Transform child in panel)
+                {
+                    if (child.gameObject.activeSelf)
+                    {
+                        parts.Add((RectTransform)child);
+                    }
+                }
+
+                var corners = new Vector3[4];
+                foreach (var part in parts)
+                {
+                    part.GetWorldCorners(corners);
+                    foreach (var corner in corners)
+                    {
+                        var onScreen = area.InverseTransformPoint(corner);
+                        Assert.That(Mathf.Abs(onScreen.x), Is.LessThanOrEqualTo(width * 0.5f + 0.01f),
+                            $"{card}'s {part.name} on a {width} by {height} screen");
+                        Assert.That(Mathf.Abs(onScreen.y), Is.LessThanOrEqualTo(height * 0.5f + 0.01f),
+                            $"{card}'s {part.name} on a {width} by {height} screen");
+                    }
+                }
+            }
+            finally
+            {
+                Object.DestroyImmediate(screen);
             }
         }
     }

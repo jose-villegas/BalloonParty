@@ -145,6 +145,7 @@ namespace BalloonParty.Editor
             }
 
             DestroyChild(root.transform, PanelName);
+            DestroyChild(root.transform, FitName);
             DestroyChild(root.transform, LooseBonusName, bonus.transform);
             Backdrop(root.transform);
 
