@@ -1155,7 +1155,7 @@ MonoBehaviour:
       _allowedColorsMask: 15
   _thresholdRounding: 50
   _spawnClock:
-    _firstLevelInterval: 1.7
+    _firstLevelInterval: 1.42
     _intervalDecayPerLevel: 0.95
     _minInterval: 0.9
     _lateIntervalDecayPerLevel: 0.98

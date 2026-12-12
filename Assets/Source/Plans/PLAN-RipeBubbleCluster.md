@@ -106,7 +106,7 @@ A cluster is ripe when its count reaches `BubbleMergeMax`: the existing cap is t
 second number. Ripening starts a fuse of `FuseSeconds` (6) on `ISpawnClock.SecondsOnLevel`, held as a
 deadline.
 
-The fuse is in seconds on the level clock, not in spawn lines. Lines arrive anywhere from 0.55 s to 1.7 s
+The fuse is in seconds on the level clock, not in spawn lines. Lines arrive anywhere from 0.55 s to 1.42 s
 apart, and their rate is multiplied by things the player cannot see (up to 8 times faster on a sparse
 board, 3 times faster in flight, slower in a breather). The level clock holds through exactly the moments
 a timed threat would be unfair: pause, the level-up cinematic, game over.
