@@ -56,9 +56,9 @@ namespace BalloonParty.Editor
     ///     the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the
     ///     ribbon hanging under it; a ribbon's own shadow is a graphic of its own just before its balloon, so it falls
     ///     under the balloon. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
-    ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight:
-    ///     made from the card reveal's when missing, with the balloon shadow's strength and a soft edge, and given
-    ///     the shadow's two values at each build. Each ribbon's shadow reaches past the ribbon by half its height.
+    ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their smoke weight: made from
+    ///     the card reveal's when missing, with the balloon shadow's strength, a soft edge and a floor that all but
+    ///     hides it between the clouds, and given the shadow's smoke weight at each build. Each ribbon's shadow reaches past the ribbon by half its height.
     ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
@@ -76,6 +76,9 @@ namespace BalloonParty.Editor
         // fades past the balloon.
         private const float RibbonShadowSpread = 1f;
         private const float RibbonShadowSoftness = 1f;
+
+        // Between the clouds a ribbon's shadow all but goes: lower than the balloons' floor.
+        private const float RibbonShadowFloor = 0.05f;
 
         // Stacked top to bottom while they share the screen; Scoreboard and Settings share the top row, left and right.
         private const int TopRank = 0;
@@ -329,8 +332,8 @@ namespace BalloonParty.Editor
             return balloon;
         }
 
-        // The launch ribbons' material, its drop shadow fading by the cloud field with the balloon's shadow's floor and
-        // smoke weight, so a ribbon's shadow lies on the clouds as its balloon's does. Every launch balloon is a copy
+        // The launch ribbons' material, its drop shadow fading by the cloud field with the balloon's shadow's smoke
+        // weight, so a ribbon's shadow lies on the clouds and the smoke as its balloon's does. Every launch balloon is a copy
         // of the same art with the same shadow material, so whichever balloon gives the values gives the same ones.
         private static Material RibbonMaterial(RectTransform balloon)
         {
@@ -347,6 +350,7 @@ namespace BalloonParty.Editor
                 material = new Material(card);
                 material.SetColor(ShadowColorId, RibbonShadowColor);
                 material.SetFloat(ShadowSoftnessId, RibbonShadowSoftness);
+                material.SetFloat(CloudShadowFloorId, RibbonShadowFloor);
                 AssetDatabase.CreateAsset(material, RibbonMaterialPath);
             }
 
@@ -362,9 +366,8 @@ namespace BalloonParty.Editor
 
             material.SetFloat(CloudShadowFadeId, 1f);
             material.EnableKeyword(CloudFadeKeyword);
-            if (shadow != null && shadow.HasProperty(CloudShadowFloorId) && shadow.HasProperty(SmokeReceiveWeightId))
+            if (shadow != null && shadow.HasProperty(SmokeReceiveWeightId))
             {
-                material.SetFloat(CloudShadowFloorId, shadow.GetFloat(CloudShadowFloorId));
                 material.SetFloat(SmokeReceiveWeightId, shadow.GetFloat(SmokeReceiveWeightId));
             }
 
