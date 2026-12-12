@@ -54,12 +54,18 @@ namespace BalloonParty.Editor
     ///     Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and
     ///     Start over at the bottom. A balloon's line and ribbon are drawn after
     ///     the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the
-    ///     ribbon hanging under it. <see cref="Build" /> is the menu item's and automation's entry point.
+    ///     ribbon hanging under it. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
+    ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight:
+    ///     made from the card reveal's when missing and given the shadow's two values at each build.
+    ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
     {
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
-        private const string RibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
+        private const string RibbonMaterialPath = "Assets/Materials/UI/LaunchRibbon.mat";
+        private const string CardRibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
+        private const string BalloonShadowName = "BakedShadow";
+        private const string CloudFadeKeyword = "_CLOUD_FADE_ON";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
@@ -83,6 +89,9 @@ namespace BalloonParty.Editor
         private const float SettingsRibbonHeight = 12f;
         private const float SettingsLineLength = 10f;
 
+        private static readonly int CloudShadowFadeId = Shader.PropertyToID("_CloudShadowFade");
+        private static readonly int CloudShadowFloorId = Shader.PropertyToID("_CloudShadowFloor");
+        private static readonly int SmokeReceiveWeightId = Shader.PropertyToID("_SmokeReceiveWeight");
         private static readonly Ribbon MainRibbon = new("play", 14f);
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
         private static readonly Ribbon SettingsRibbon = new("settings", 9f);
@@ -307,6 +316,45 @@ namespace BalloonParty.Editor
             return balloon;
         }
 
+        // The launch ribbons' material, its drop shadow fading by the cloud field with the balloon's shadow's floor and
+        // smoke weight, so a ribbon's shadow lies on the clouds as its balloon's does.
+        private static Material RibbonMaterial(RectTransform balloon)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(RibbonMaterialPath);
+            if (material == null)
+            {
+                var card = AssetDatabase.LoadAssetAtPath<Material>(CardRibbonMaterialPath);
+                if (card == null)
+                {
+                    return null;
+                }
+
+                material = new Material(card);
+                AssetDatabase.CreateAsset(material, RibbonMaterialPath);
+            }
+
+            Material shadow = null;
+            foreach (var image in balloon.GetComponentsInChildren<Image>(true))
+            {
+                if (image.name == BalloonShadowName)
+                {
+                    shadow = image.material;
+                    break;
+                }
+            }
+
+            material.SetFloat(CloudShadowFadeId, 1f);
+            material.EnableKeyword(CloudFadeKeyword);
+            if (shadow != null && shadow.HasProperty(CloudShadowFloorId))
+            {
+                material.SetFloat(CloudShadowFloorId, shadow.GetFloat(CloudShadowFloorId));
+                material.SetFloat(SmokeReceiveWeightId, shadow.GetFloat(SmokeReceiveWeightId));
+            }
+
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
         // The view with its line, ribbon and the writing on both of the ribbon's faces, on a root already made.
         private static LaunchBalloonView AddView(GameObject root, RectTransform balloon, Ribbon label)
         {
@@ -315,7 +363,7 @@ namespace BalloonParty.Editor
             line.raycastTarget = false;
 
             var ribbon = NewChild("Ribbon", root.transform).AddComponent<ClothRibbonGraphic>();
-            ribbon.material = AssetDatabase.LoadAssetAtPath<Material>(RibbonMaterialPath);
+            ribbon.material = RibbonMaterial(balloon);
             ribbon.color = RibbonColor;
             ribbon.raycastTarget = false;
             var writing = ribbon.gameObject.AddComponent<ClothRibbonWriting>();

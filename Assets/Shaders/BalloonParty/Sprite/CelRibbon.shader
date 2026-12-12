@@ -1,6 +1,7 @@
 Shader "BalloonParty/Sprite/CelRibbon"
 {
-    // The card reveal's ribbons (UI/CardReveal/RibbonGraphic), cel shaded in the scene's light. The mesh carries
+    // The card reveal's ribbons (UI/CardReveal/RibbonGraphic) and the launch balloons' (UI/ClothRibbon), cel shaded
+    // in the scene's light. The mesh carries
     // no texture, only what the shading needs in its first UV: x is how far the ribbon's fold at that vertex
     // turns to the right (-1 left, 1 right, from the wave's slope: the ribbon twisting along its length), y is 1
     // along the ribbon's middle and 0 at its edges, and -1 marks the copy of the strip that draws its drop
@@ -8,10 +9,12 @@ Shader "BalloonParty/Sprite/CelRibbon"
     // A fold facing the light is drawn in the ribbon's colour, one facing away in the shadow tone, with a hard
     // step between, and a satin sheen runs along the middle of the lit folds. The light is the scene light field's
     // at each vertex, as on Sprite/LitFlipbook: the time-of-day light as the balloons' bodies take it, plus local
-    // lights, which add their colour and turn the lit side toward them (target 3.5, for the vertex reads). For a
-    // canvas: the batch's object space is the canvas's, so the shadow's distance is in canvas units. Not
-    // mask-safe: it has no UI clip rect or stencil, so under a RectMask2D or Mask it draws unclipped (PencilText's
-    // block is the one to copy).
+    // lights, which add their colour and turn the lit side toward them (target 3.5, for the vertex reads). With Fade
+    // By Cloud Field on, the drop shadow fades by the shared cloud field as the balloons' shadows do
+    // (Sprite/SpriteLightDriven's shadow archetype): it lies on the clouds and the smoke and dissolves to its floor
+    // between them. For a canvas: the batch's object space is the canvas's, so the shadow's distance is in canvas
+    // units. Not mask-safe: it has no UI clip rect or stencil, so under a RectMask2D or Mask it draws unclipped
+    // (PencilText's block is the one to copy).
     Properties
     {
         [PerRendererData] _MainTex ("Unused", 2D) = "white" {}
@@ -30,6 +33,12 @@ Shader "BalloonParty/Sprite/CelRibbon"
         _ShadowColor ("Color", Color) = (0.12, 0.1, 0.14, 0.28)
         // How far the shadow falls away from the light, in canvas units.
         _ShadowReach ("Distance", Range(0, 12)) = 3
+
+        [Header(Cloud Field)]
+        // The drop shadow lies on the clouds (and the smoke, by its weight) and fades to the floor between them.
+        [Toggle(_CLOUD_FADE_ON)] _CloudShadowFade ("Fade By Cloud Field", Float) = 0
+        _CloudShadowFloor ("Cloud Fade Floor", Range(0, 1)) = 0.0
+        _SmokeReceiveWeight ("Smoke Shadow Receive", Range(0, 1)) = 0
 
         [Header(Scene Light)]
         _AmbientHue ("Ambient Hue", Range(0, 1)) = 0.25
@@ -59,8 +68,12 @@ Shader "BalloonParty/Sprite/CelRibbon"
             #pragma vertex vert
             #pragma fragment frag
             #pragma target 3.5
+            #pragma shader_feature_local _CLOUD_FADE_ON
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
+            #include "../Include/BackgroundField.cginc"
+            #include "../Include/SmokeField.cginc"
+            #include "../Include/Ground.cginc"
 
             struct appdata_t
             {
@@ -78,6 +91,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 float  lightSide : TEXCOORD2;
                 float  isShadow  : TEXCOORD3;
                 float  shadowFade : TEXCOORD4;
+                #ifdef _CLOUD_FADE_ON
+                float2 cloudWorld : TEXCOORD5;
+                #endif
             };
 
             half4 _Color;
@@ -91,6 +107,8 @@ Shader "BalloonParty/Sprite/CelRibbon"
             float _AmbientHue;
             float _AmbientDimming;
             float _AmbientDesaturation;
+            float _CloudShadowFloor;
+            float _SmokeReceiveWeight;
 
             v2f vert(appdata_t IN)
             {
@@ -108,6 +126,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 float4 position = IN.vertex;
                 position.xy -= SceneLightDirection() * _ShadowReach * OUT.isShadow;
                 OUT.vertex = UnityObjectToClipPos(position);
+                #ifdef _CLOUD_FADE_ON
+                OUT.cloudWorld = mul(unity_ObjectToWorld, position).xy;
+                #endif
                 OUT.color = IN.color * _Color;
                 OUT.color.rgb = SceneLightDesaturate(OUT.color.rgb, _AmbientDesaturation);
                 OUT.shading = IN.texcoord;
@@ -120,6 +141,14 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 if (IN.isShadow > 0.5)
                 {
                     float shadow = _ShadowColor.a * alpha * IN.shadowFade;
+                    #ifdef _CLOUD_FADE_ON
+                    // As on the balloons' shadows: the denser of cloud and smoke at the texel catches it, and on
+                    // ground levels the ground catches all of it.
+                    float receive = BackgroundFieldDensity(IN.cloudWorld);
+                    receive = max(receive, SmokeFieldSample(IN.cloudWorld).a * _SmokeReceiveWeight);
+                    receive = max(receive, GroundCoverageAt(IN.cloudWorld));
+                    shadow *= lerp(_CloudShadowFloor, 1.0, receive);
+                    #endif
                     return half4(_ShadowColor.rgb * shadow, shadow);
                 }
 
