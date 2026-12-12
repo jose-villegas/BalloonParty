@@ -8,7 +8,10 @@ namespace BalloonParty.Localization
     /// </summary>
     internal interface IScriptFonts
     {
-        /// <summary>The first of the language's fonts (its table's <c>@fonts</c>), or null when the game's own draw it.</summary>
-        TMP_FontAsset FontOf(Language language);
+        /// <summary>
+        ///     The first of the language's fonts (its table's <c>@fonts</c>) that serves <paramref name="face" />, else
+        ///     the first that serves every face; null when the game's own fonts draw it, or the face has its whole name.
+        /// </summary>
+        TMP_FontAsset FontOf(Language language, TMP_FontAsset face);
     }
 }

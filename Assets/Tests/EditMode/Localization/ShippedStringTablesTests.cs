@@ -261,6 +261,33 @@ namespace BalloonParty.Tests.Localization
             CollectionAssert.IsEmpty(missing, "characters no font draws: run Tools/fonts/subset_fonts.py");
         }
 
+        [Test]
+        public void EveryScriptCharacter_IsInItsLanguagesFontsForEachFaceTheyServe()
+        {
+            var glyphs = _settings.Fonts.Where(f => f.Font != null)
+                .ToDictionary(f => f.Id, f => FontCharacters(f.Font, AllScriptCharacters()));
+            var missing = new List<string>();
+            foreach (var language in _languages.All)
+            {
+                var fonts = _settings.Fonts.Where(f => language.Fonts.Contains(f.Id) && glyphs.ContainsKey(f.Id))
+                    .ToList();
+                // A face's own fallback list holds only the fonts that serve it, ahead of those for every face.
+                foreach (var face in fonts.SelectMany(f => f.Faces).Distinct())
+                {
+                    var own = new HashSet<char>(fonts.Where(f => f.Faces.Contains(face)).SelectMany(f => glyphs[f.Id]));
+                    var lacking = ScriptCharacters(language.Table)
+                        .Concat(language.Name.Where(ScriptFontFallback.IsScriptCharacter))
+                        .Where(c => !own.Contains(c)).Distinct().ToArray();
+                    if (lacking.Length > 0)
+                    {
+                        missing.Add($"{language} in {face.name}: {new string(lacking)}");
+                    }
+                }
+            }
+
+            CollectionAssert.IsEmpty(missing, "characters a face's script fonts lack: run Tools/fonts/subset_fonts.py");
+        }
+
         private static IEnumerable<string> AssetPaths(string pattern)
         {
             return Directory.GetFiles("Assets", pattern, SearchOption.AllDirectories)

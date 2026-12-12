@@ -21,10 +21,10 @@ The design and its reasons are in `Plans/PLAN-Localization.md`.
 | `fi` | Suomi | one | |
 | `id` | Bahasa Indonesia | none | |
 | `vi` | Tiếng Việt | none | |
-| `ja` | 日本語 | none | lxgw-bright |
-| `zh-Hans` | 简体中文 | none | zcool-kuaile, lxgw-bright |
-| `zh-Hant` | 繁體中文 | none | lxgw-bright |
-| `ko` | 한국어 | none | jua |
+| `ja` | 日本語 | none | lxgw-bright, rhr-jp |
+| `zh-Hans` | 简体中文 | none | zcool-kuaile, lxgw-bright, rhr-sc |
+| `zh-Hant` | 繁體中文 | none | lxgw-bright, rhr-tc |
+| `ko` | 한국어 | none | jua, rhr-kr |
 
 ## Where the text lives
 
@@ -114,8 +114,8 @@ Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro d
 | `DeviceLocale` | The device's locale tag: Android's `Locale.getDefault()`, elsewhere the .NET culture where its language agrees with `Application.systemLanguage`, else that system language's code |
 | `ILanguageSelection` / `LanguageSelection` | The player's choice (Model): a language, or null for Auto. Reads the kept choice when the app starts and lays it on the localizer before any text is written; `Choose` switches at once and keeps it, `Save` flushes it. A kept code no table has any more reads as Auto. The settings menu (`Game/SettingsMenu`) drives it |
 | `ILanguageStore` / `PlayerPrefsLanguageStore` | Keeps the chosen language's code between launches, in `PlayerPrefs` under `Language`; empty is Auto |
-| `IScriptFonts` | A language's first script font as a TMP font, for the language list, which draws each language's name in its own |
-| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Every language's name goes into its own fonts at install. Restores the list when disposed |
+| `IScriptFonts` | A language's first script font for a face as a TMP font, for the language list, which draws each language's name in its own; none when the row's face has the name's letters (Русский in Rounds Black) |
+| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, or of the fallback lists of the faces a font names (Rounds Black's), the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Every language's name goes into its own fonts at install. Restores the lists when disposed |
 | `LocalizerHost` | The app's localizer, for the labels: they sit in prefabs and scenes no scope injects |
 | `LocalizationRegistration` | `RegisterLocalization`, called from `AppLifetimeScope`: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills `LocalizerHost` |
 | `View/LocalizedText`, `View/LabelSource` | The one component on every TMP label, as above |
@@ -136,7 +136,10 @@ accented capitals (Latin and Vietnamese) and the inverted ! and ? are drawn from
 in it too. TMP's default, Liberation Sans, is the last fallback. Cyrillic in the other faces, kana, Han and
 Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by `Tools/fonts/subset_fonts.py`
 (`Assets/Fonts/Scripts/`, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese,
-ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on `LocalizationSettings`.
+ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. Rounds Black has its own: Resource Han Rounded at its heaviest
+and roundest, one subset per region (Japanese, Simplified, Traditional, Korean), in its font assets' own fallback
+lists, which TMP looks in before the global one, so a menu in Japanese is as heavy and round as one in English while
+Patrick Hand's lines keep the handwritten faces. The atlas size, padding and sampling size are on `LocalizationSettings`.
 
 ## Tests
 
@@ -146,4 +149,4 @@ choice; and the shipped tables (`ShippedStringTablesTests`): every table in the 
 source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder
 names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a
 `LocalizedText` on every TMP label in the scenes and prefabs, and every script character, the language's name's too, in
-its language's fonts.
+its language's fonts, and in its fonts for each face they serve alone.

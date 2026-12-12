@@ -38,6 +38,14 @@ and goes under its own family name (`... BalloonParty`), as the SIL Open Font Li
 | `lxgw-bright` | LXGW Bright (Ysabeau, LXGW WenKai, Klee) | Cyrillic, kana, Han (Japanese and Traditional forms) | ja, zh-Hant, ru | SIL OFL 1.1 |
 | `zcool-kuaile` | ZCOOL KuaiLe | Han in GB2312, CJK punctuation | zh-Hans (LXGW Bright behind it) | SIL OFL 1.1 |
 | `jua` | Jua (The Jua Project Authors) | Hangul: 2,367 common syllables, not all 11,172 | ko | SIL OFL 1.1 |
+| `rhr-jp`, `rhr-sc`, `rhr-tc`, `rhr-kr` | Resource Han Rounded Heavy (Cyano Hao, from Adobe's Source Han Sans) | Rounds Black's kana, Han and Hangul, each in its region's forms | ja, zh-Hans, zh-Hant, ko | SIL OFL 1.1 |
+
+The Resource Han Rounded subsets take only the characters of the tables that name them, and serve only Rounds
+Black's font assets (`LocalizationSettings` lists them as each entry's faces). Their sources are static instances
+of the variable fonts at weight 900 and full roundness, with the layout tables dropped and cut to their region's
+character set (JIS X 0208, GB 2312, Big5, and KS X 1001's Hangul), so the full font is one rerun of
+`subset_fonts.py` away from any table: the variable release (v1.910, github.com/CyanoHao/Resource-Han-Rounded)
+runs to 35-68 MB a region.
 
 A font for a new script goes in `source/` with its licence, in `FONTS` in `subset_fonts.py`, and in
 `LocalizationSettings`' Script fonts under its id; a table names it in `@fonts`. Its licence must allow bundling

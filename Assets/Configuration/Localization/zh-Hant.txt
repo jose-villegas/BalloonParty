@@ -4,7 +4,7 @@
 @name = 繁體中文
 @matches = zh-TW zh-HK zh-MO zh-Hant
 @plural = none
-@fonts = lxgw-bright
+@fonts = lxgw-bright rhr-tc
 
 # Launch screen ribbons
 launch.play = 開始

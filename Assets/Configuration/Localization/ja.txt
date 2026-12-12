@@ -4,7 +4,7 @@
 @name = 日本語
 @matches = ja
 @plural = none
-@fonts = lxgw-bright
+@fonts = lxgw-bright rhr-jp
 
 # Launch screen ribbons
 launch.play = プレイ

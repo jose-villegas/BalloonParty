@@ -12,7 +12,10 @@ namespace BalloonParty.Configuration.Localization
         /// <summary>Every language's table; the first is the source (English), which every other falls back to.</summary>
         IReadOnlyList<TextAsset> Tables { get; }
 
-        /// <summary>The script fonts a table's <c>@fonts</c> names by id, each made into a TMP fallback at startup.</summary>
+        /// <summary>
+        ///     The script fonts a table's <c>@fonts</c> names by id, each made into a TMP fallback at startup: for every
+        ///     font, or for the faces it names.
+        /// </summary>
         IReadOnlyList<ScriptFont> Fonts { get; }
 
         /// <summary>The size, in points, the script fonts' glyphs are rendered into their atlases at.</summary>

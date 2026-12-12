@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 915d911ded3b4c98ad7ae02ef1f03424
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontName: Resource Han Rounded JP Heavy BalloonParty
+  fontNames:
+  - Resource Han Rounded JP Heavy BalloonParty
+  fallbackFontReferences: []
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

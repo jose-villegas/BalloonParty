@@ -13,8 +13,9 @@ namespace BalloonParty.Configuration.Localization
         [SerializeField] private TextAsset[] _tables;
 
         [Header("Script fonts")]
-        [Tooltip("Made into dynamic TMP fonts when the app starts and put in TMP's global fallback list, the current " +
-                 "language's first, so every font in the game draws the scripts it lacks in them.")]
+        [Tooltip("Made into dynamic TMP fonts when the app starts and put in TMP's global fallback list, or in the " +
+                 "fallback lists of the faces an entry names, the current language's first, so every font in the " +
+                 "game draws the scripts it lacks in them.")]
         [SerializeField] private ScriptFont[] _fonts;
 
         [Tooltip("Points each glyph is rendered at in the atlas; near Patrick Hand's 90 keeps the edges as crisp.")]

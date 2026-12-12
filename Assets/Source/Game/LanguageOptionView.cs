@@ -26,6 +26,9 @@ namespace BalloonParty.Game
 
         internal IObservable<Unit> Pressed => _button.OnClickAsObservable();
 
+        /// <summary>The row's own font, whatever script font it shows now: the face a script font is picked for.</summary>
+        internal TMP_FontAsset OwnFont => _labelFace.Font != null ? _labelFace.Font : _label != null ? _label.font : null;
+
         /// <summary>Writes the row. A null font leaves the row's own; a script font keeps the row's look on it.</summary>
         internal void Show(string text, TMP_FontAsset font, bool chosen)
         {

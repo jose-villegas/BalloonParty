@@ -4,7 +4,7 @@
 @name = 简体中文
 @matches = zh zh-CN zh-SG zh-Hans
 @plural = none
-@fonts = zcool-kuaile lxgw-bright
+@fonts = zcool-kuaile lxgw-bright rhr-sc
 
 # Launch screen ribbons
 launch.play = 开始

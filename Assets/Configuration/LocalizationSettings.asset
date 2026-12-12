@@ -35,10 +35,33 @@ MonoBehaviour:
   _fonts:
   - _id: lxgw-bright
     _font: {fileID: 12800000, guid: 8d6dbca70805466b8f0064a3975987fc, type: 3}
+    _faces: []
   - _id: zcool-kuaile
     _font: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
+    _faces: []
   - _id: jua
     _font: {fileID: 12800000, guid: 617d68d8e5b94d4698d17ea1f0e32a74, type: 3}
+    _faces: []
+  - _id: rhr-jp
+    _font: {fileID: 12800000, guid: 915d911ded3b4c98ad7ae02ef1f03424, type: 3}
+    _faces:
+    - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
+    - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
+  - _id: rhr-sc
+    _font: {fileID: 12800000, guid: d18bcde49098424a938567dc93d588da, type: 3}
+    _faces:
+    - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
+    - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
+  - _id: rhr-tc
+    _font: {fileID: 12800000, guid: 2d400c275c7a4a4bb7dfe162980f0121, type: 3}
+    _faces:
+    - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
+    - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
+  - _id: rhr-kr
+    _font: {fileID: 12800000, guid: d0e6d2629ae944beaa8dd5bcd22d223b, type: 3}
+    _faces:
+    - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
+    - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
   _samplingPointSize: 72
   _atlasPadding: 7
   _atlasSize: 1024

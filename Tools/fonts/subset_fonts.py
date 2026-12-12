@@ -35,11 +35,21 @@ HANGUL = [range(0x1100, 0x1200), range(0x3130, 0x3190), range(0xA960, 0xA980), r
           range(0xD7B0, 0xD800)]
 
 # id (a table's @fonts names it), source file, subset file, family name the subset is renamed to, the code
-# points it may take (None: every script character it has).
+# points it may take (None: every script character it has), and whether it takes only the characters of the
+# tables that name it rather than every table's.
 FONTS = [
-    ("lxgw-bright", "LXGWBright-Regular.ttf", "LXGWBright-Subset.ttf", "LXGW Bright BalloonParty", None),
-    ("zcool-kuaile", "ZCOOLKuaiLe-Regular.ttf", "ZCOOLKuaiLe-Subset.ttf", "ZCOOL KuaiLe BalloonParty", CJK),
-    ("jua", "Jua-Regular.ttf", "Jua-Subset.ttf", "Jua BalloonParty", HANGUL),
+    ("lxgw-bright", "LXGWBright-Regular.ttf", "LXGWBright-Subset.ttf", "LXGW Bright BalloonParty", None, False),
+    ("zcool-kuaile", "ZCOOLKuaiLe-Regular.ttf", "ZCOOLKuaiLe-Subset.ttf", "ZCOOL KuaiLe BalloonParty", CJK, False),
+    ("jua", "Jua-Regular.ttf", "Jua-Subset.ttf", "Jua BalloonParty", HANGUL, False),
+    # Rounds Black's own (LocalizationSettings gives them its font assets): one region's forms each.
+    ("rhr-jp", "ResourceHanRoundedJP-Heavy.otf", "ResourceHanRoundedJP-Subset.otf",
+     "Resource Han Rounded JP Heavy BalloonParty", None, True),
+    ("rhr-sc", "ResourceHanRoundedCN-Heavy.otf", "ResourceHanRoundedSC-Subset.otf",
+     "Resource Han Rounded SC Heavy BalloonParty", None, True),
+    ("rhr-tc", "ResourceHanRoundedTW-Heavy.otf", "ResourceHanRoundedTC-Subset.otf",
+     "Resource Han Rounded TC Heavy BalloonParty", None, True),
+    ("rhr-kr", "ResourceHanRoundedKR-Heavy.otf", "ResourceHanRoundedKR-Subset.otf",
+     "Resource Han Rounded KR Heavy BalloonParty", None, True),
 ]
 
 
@@ -67,10 +77,11 @@ def read_tables():
     return tables
 
 
-def wanted(tables, allowed):
+def wanted(tables, allowed, font_id=None):
     chars = set()
-    for _, _, _, table_chars in tables:
-        chars |= table_chars
+    for _, fonts, _, table_chars in tables:
+        if font_id is None or font_id in fonts:
+            chars |= table_chars
     if allowed is not None:
         chars = {c for c in chars if any(c in r for r in allowed)}
     return chars
@@ -104,12 +115,14 @@ def write_subset(source, target, family, chars):
 
 
 def check(tables):
-    """Every script character a table writes, its language's name among them, is in one of its own fonts."""
+    """Every script character a table writes, its language's name among them, is in one of its own fonts, and in
+    its own fonts for a face alone (Rounds Black's) when it names any."""
     cmaps = {}
-    for font_id, _, target, _, _ in FONTS:
+    for font_id, _, target, _, _, _ in FONTS:
         path = os.path.join(OUT, target)
         cmaps[font_id] = set(TTFont(path, lazy=True).getBestCmap()) if os.path.exists(path) else set()
     every_font = set().union(*cmaps.values())
+    face_fonts = {font_id for font_id, _, _, _, _, own in FONTS if own}
     missing = 0
     for code, fonts, _, chars in tables:
         own = set().union(*(cmaps.get(font_id, set()) for font_id in fonts)) if fonts else every_font
@@ -117,6 +130,13 @@ def check(tables):
         if lacking:
             missing += len(lacking)
             print(f"{code}: no font for " + "".join(chr(c) for c in lacking))
+        for_face = [font_id for font_id in fonts if font_id in face_fonts]
+        if for_face:
+            own = set().union(*(cmaps.get(font_id, set()) for font_id in for_face))
+            lacking = sorted(c for c in chars if c not in own)
+            if lacking:
+                missing += len(lacking)
+                print(f"{code}: no {' '.join(for_face)} glyph for " + "".join(chr(c) for c in lacking))
     return missing
 
 
@@ -127,9 +147,9 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     tables = read_tables()
     if not args.check:
-        for font_id, source, target, family, allowed in FONTS:
+        for font_id, source, target, family, allowed, own in FONTS:
             count = write_subset(os.path.join(SOURCE, source), os.path.join(OUT, target), family,
-                                 wanted(tables, allowed))
+                                 wanted(tables, allowed, font_id if own else None))
             size = os.path.getsize(os.path.join(OUT, target))
             print(f"{font_id}: {count} characters, {size / 1024:.0f} KB -> {os.path.relpath(os.path.join(OUT, target), ROOT)}")
     missing = check(tables)

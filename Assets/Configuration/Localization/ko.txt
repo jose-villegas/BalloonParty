@@ -4,7 +4,7 @@
 @name = 한국어
 @matches = ko
 @plural = none
-@fonts = jua
+@fonts = jua rhr-kr
 
 # Launch screen ribbons
 launch.play = 플레이

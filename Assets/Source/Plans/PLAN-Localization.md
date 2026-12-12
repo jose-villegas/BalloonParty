@@ -131,26 +131,31 @@ so a long word shows whole; the in-editor look (§11) finds those.
 | LXGW Bright (subset) | script fallback | | | yes | yes | |
 | ZCOOL KuaiLe (subset) | script fallback | | | | Han (GB2312) | |
 | Jua (subset) | script fallback | | | | | yes |
+| Resource Han Rounded Heavy (four subsets) | Rounds Black's own fallback | | | | yes, one region each | yes |
 
-The fallback chain is TMP's: a character a label's font lacks is looked up in the global fallback list, then in
-TMP's default font. `ScriptFontFallback` puts the script fonts at the end of the global list, the current
+The fallback chain is TMP's: a character a label's font lacks is looked up in that font asset's own fallback list,
+then in the global fallback list, then in TMP's default font. Rounds Black's own list takes Resource Han Rounded
+at weight 900 and full roundness, the region of the current language's `@fonts` first, so menus in Japanese,
+Chinese and Korean are heavy and round like the Latin around them; the global list serves Patrick Hand. `ScriptFontFallback` puts the script fonts at the end of the global list, the current
 language's `@fonts` first, so Japanese kanji are drawn in LXGW Bright's Japanese forms and Simplified Chinese in
 ZCOOL KuaiLe, with LXGW Bright behind it for anything outside GB2312. Rounds Black has ASCII and Cyrillic of
 its own; `Tools/fonts/rounds_accents.py` draws its accented capitals from its own marks (the font is all
 capitals, so one glyph serves both cases), and its static atlas holds them and the Cyrillic, so its text keeps
 its own face in every language that writes Latin or Cyrillic.
 
-**Licences.** The three script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold
-app; none declares a Reserved Font Name, and each subset still goes under its own family name (`… BalloonParty`)
+**Licences.** The script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold
+app. Resource Han Rounded keeps Adobe's Reserved Font Name 'Source' from Source Han Sans, which it is built on, and
+its subsets' names don't use it; each subset still goes under its own family name (`… BalloonParty`)
 and keeps the copyright and licence records, as the licence asks of a changed font. The licences ship beside the
 fonts (`Assets/Fonts/Scripts/`). LXGW Bright is LXGW WenKai's Han and kana with Ysabeau's Latin and Cyrillic
-and Klee's Japanese forms. Jua, a rounded Korean face by The Jua Project Authors, is from Google Fonts. System
+and Klee's Japanese forms. Jua, a rounded Korean face by The Jua Project Authors, is from Google Fonts. Resource Han Rounded, by
+Cyano Hao, rounds Source Han Sans' corners. System
 fonts (Windows, Android) are not redistributable, and MiSans' licence is
 unclear, so neither is used.
 
-**Size.** The full fonts are megabytes (LXGW Bright 13.5 MB, ZCOOL KuaiLe 3.2 MB, Jua 2.1 MB). The game ships subsets cut
+**Size.** The full fonts are megabytes (LXGW Bright 13.5 MB, ZCOOL KuaiLe 3.2 MB, Jua 2.1 MB, Resource Han Rounded 35-68 MB a region). The game ships subsets cut
 to the characters the tables write, by `Tools/fonts/subset_fonts.py`, which keeps the full fonts in
-`Tools/fonts/source/` outside the build: about 125 KB, 55 KB and 85 KB. The TMP font assets are dynamic, made at
+`Tools/fonts/source/` outside the build: about 155 KB, 70 KB and 105 KB, and 35-80 KB a Resource Han Rounded region. The TMP font assets are dynamic, made at
 startup from the subsets, so no static atlas of thousands of glyphs ships either; when a language is first used
 its table's characters are rendered into the atlas at once, so its first line has no hitch. A test fails while a
 table writes a character none of its fonts has; rerunning the subset tool fixes it.
@@ -197,7 +202,8 @@ These need eyes:
    its own font beside the menu's, and the language tab in the card on small screens.
 3. Every language on every screen, for fit: the shrink-to-fit labels at their smallest (Finnish, German,
    French, Russian), and any that still overflow; the launch ribbons and the card ribbons in long languages.
-4. LXGW Bright, ZCOOL KuaiLe and Jua beside Patrick Hand and Rounds Black: size, baseline, and in the pencil
+4. LXGW Bright, ZCOOL KuaiLe and Jua beside Patrick Hand, and Resource Han Rounded beside Rounds Black's Latin
+   in the menus, buttons and HUD numbers: size, baseline, and in the pencil
    write-on and the cloth ribbons; Cyrillic in LXGW Bright among Latin digits.
 5. Accented Latin and Vietnamese in Rounds Black text (§8): the accents drawn from its own marks, and the
    stacked Vietnamese marks, which rise above its ascent, against the line above.

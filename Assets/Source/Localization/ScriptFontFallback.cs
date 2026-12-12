@@ -11,15 +11,18 @@ using Object = UnityEngine.Object;
 namespace BalloonParty.Localization
 {
     /// <summary>
-    ///     Draws the scripts the game's own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes a dynamic
-    ///     TMP font from each <see cref="ILocalizationSettings.Fonts" /> entry and puts them at the end of TMP's global
-    ///     fallback list, the current language's (its table's <c>@fonts</c>) first, so Japanese kanji are drawn in the
-    ///     Japanese font and not in the Simplified Chinese one. When a language is first used it renders its table's
-    ///     characters into the atlases at once, so its first line costs no hitch, and logs any character no font has.
-    ///     Every language's name goes into its own fonts as it installs, for the language list, which names each
-    ///     language in its own script's font (<see cref="IScriptFonts" />).
-    ///     The global list is swapped for a copy, never edited, and put back on dispose, so play in the Editor never
-    ///     leaves a runtime font in TMP's settings asset.
+    ///     Draws the scripts the game's own fonts lack (Cyrillic, kana, Han, Hangul): makes a dynamic TMP font from each
+    ///     <see cref="ILocalizationSettings.Fonts" /> entry. One that serves every face goes at the end of TMP's global
+    ///     fallback list; one that serves some faces (<see cref="ScriptFont.Faces" />) goes in those font assets' own
+    ///     fallback lists, which TMP looks in first, so Rounds Black's menus draw Han in a heavy rounded face while
+    ///     Patrick Hand's lines keep the handwritten one. In each list the current language's fonts (its table's
+    ///     <c>@fonts</c>) come first, so Japanese kanji are drawn in the Japanese font and not in the Simplified Chinese
+    ///     one. When a language is first used it renders its table's characters into the atlases at once, so its first
+    ///     line costs no hitch, and logs any character a list of its fonts lacks. Every language's name goes into its
+    ///     own fonts as it installs, for the language list, which names each language in its own script's font
+    ///     (<see cref="IScriptFonts" />).
+    ///     Each list is swapped for a copy, never edited, and put back on dispose, so play in the Editor never leaves a
+    ///     runtime font in TMP's settings asset or in a font asset.
     /// </summary>
     internal sealed class ScriptFontFallback : IScriptFonts, IDisposable
     {
@@ -32,7 +35,8 @@ namespace BalloonParty.Localization
 
         private readonly ILocalizationSettings _settings;
         private readonly ILocalizer _localizer;
-        private readonly List<(string Id, TMP_FontAsset Font)> _fonts = new();
+        private readonly List<Installed> _fonts = new();
+        private readonly Dictionary<TMP_FontAsset, List<TMP_FontAsset>> _originalFaceFallbacks = new();
         private readonly HashSet<Language> _filled = new();
         private readonly CompositeDisposable _subscriptions = new();
 
@@ -45,18 +49,15 @@ namespace BalloonParty.Localization
             _localizer = localizer;
         }
 
-        public TMP_FontAsset FontOf(Language language)
+        public TMP_FontAsset FontOf(Language language, TMP_FontAsset face)
         {
-            foreach (var id in language.Fonts)
+            // A face that has the whole name already draws it in its own letters: Русский in Rounds Black.
+            if (face != null && language.Fonts.Count > 0 && face.HasCharacters(language.Name, out List<char> _))
             {
-                var font = FontFor(id);
-                if (font != null)
-                {
-                    return font;
-                }
+                return null;
             }
 
-            return null;
+            return First(language, face) ?? First(language, null);
         }
 
         public void Dispose()
@@ -68,12 +69,18 @@ namespace BalloonParty.Localization
             }
 
             TMP_Settings.fallbackFontAssets = _originalFallbacks;
-            foreach (var (_, font) in _fonts)
+            foreach (var (face, original) in _originalFaceFallbacks)
             {
-                Object.Destroy(font);
+                face.fallbackFontAssetTable = original;
+            }
+
+            foreach (var installed in _fonts)
+            {
+                Object.Destroy(installed.Font);
             }
 
             _fonts.Clear();
+            _originalFaceFallbacks.Clear();
             _installed = false;
         }
 
@@ -98,7 +105,20 @@ namespace BalloonParty.Localization
                 }
 
                 font.name = scriptFont.Font.name + " (script fallback)";
-                _fonts.Add((scriptFont.Id, font));
+                var faces = new List<TMP_FontAsset>();
+                foreach (var face in scriptFont.Faces)
+                {
+                    if (face != null)
+                    {
+                        faces.Add(face);
+                        if (!_originalFaceFallbacks.ContainsKey(face))
+                        {
+                            _originalFaceFallbacks.Add(face, face.fallbackFontAssetTable);
+                        }
+                    }
+                }
+
+                _fonts.Add(new Installed(scriptFont.Id, font, faces));
             }
 
             _originalFallbacks = TMP_Settings.fallbackFontAssets;
@@ -119,32 +139,41 @@ namespace BalloonParty.Localization
 
         private void Use(Language language)
         {
-            var fallbacks = _originalFallbacks != null
-                ? new List<TMP_FontAsset>(_originalFallbacks)
-                : new List<TMP_FontAsset>();
-            foreach (var id in language.Fonts)
+            TMP_Settings.fallbackFontAssets = Fallbacks(language, null, _originalFallbacks);
+            foreach (var (face, original) in _originalFaceFallbacks)
             {
-                var font = FontFor(id);
-                if (font != null && !fallbacks.Contains(font))
-                {
-                    fallbacks.Add(font);
-                }
+                face.fallbackFontAssetTable = Fallbacks(language, face, original);
             }
 
-            // The rest still draw what the language's fonts lack: the language picker names every language in its own.
-            foreach (var (_, font) in _fonts)
-            {
-                if (!fallbacks.Contains(font))
-                {
-                    fallbacks.Add(font);
-                }
-            }
-
-            TMP_Settings.fallbackFontAssets = fallbacks;
             if (_filled.Add(language))
             {
                 Fill(language);
             }
+        }
+
+        // A list's own fonts, then the language's that serve it, then the rest that do: the language picker names
+        // every language in its own.
+        private List<TMP_FontAsset> Fallbacks(Language language, TMP_FontAsset face, List<TMP_FontAsset> original)
+        {
+            var fallbacks = original != null ? new List<TMP_FontAsset>(original) : new List<TMP_FontAsset>();
+            foreach (var id in language.Fonts)
+            {
+                var installed = Find(id);
+                if (installed != null && installed.Serves(face) && !fallbacks.Contains(installed.Font))
+                {
+                    fallbacks.Add(installed.Font);
+                }
+            }
+
+            foreach (var installed in _fonts)
+            {
+                if (installed.Serves(face) && !fallbacks.Contains(installed.Font))
+                {
+                    fallbacks.Add(installed.Font);
+                }
+            }
+
+            return fallbacks;
         }
 
         private void Fill(Language language)
@@ -159,35 +188,64 @@ namespace BalloonParty.Localization
             AddCharacters(language, ScriptCharacters(characters.ToString()));
         }
 
-        // Each character goes into the first of the language's fonts that has it, as TMP would look it up.
+        // Each list the language's fonts make, the global one and each face's, takes every character: each goes into
+        // the first of the list's fonts that has it, as TMP would look it up.
         private void AddCharacters(Language language, string characters)
         {
+            AddCharacters(language, null, characters);
+            foreach (var face in _originalFaceFallbacks.Keys)
+            {
+                AddCharacters(language, face, characters);
+            }
+        }
+
+        private void AddCharacters(Language language, TMP_FontAsset face, string characters)
+        {
             var missing = characters;
+            var any = false;
             foreach (var id in language.Fonts)
             {
-                var font = FontFor(id);
-                if (font == null || missing.Length == 0)
+                var installed = Find(id);
+                if (installed == null || !installed.Serves(face))
                 {
                     continue;
                 }
 
-                font.TryAddCharacters(missing, out var notAdded);
-                missing = notAdded ?? string.Empty;
+                any = true;
+                if (missing.Length > 0)
+                {
+                    installed.Font.TryAddCharacters(missing, out var notAdded);
+                    missing = notAdded ?? string.Empty;
+                }
             }
 
-            if (language.Fonts.Count > 0 && missing.Length > 0)
+            if (any && missing.Length > 0)
             {
-                Log.Error(LogTag, $"No {language.Code} font can draw: {missing}");
+                Log.Error(LogTag, $"No {language.Code} font for {(face != null ? face.name : "every face")} can draw: {missing}");
             }
         }
 
-        private TMP_FontAsset FontFor(string id)
+        private TMP_FontAsset First(Language language, TMP_FontAsset face)
         {
-            foreach (var (fontId, font) in _fonts)
+            foreach (var id in language.Fonts)
             {
-                if (string.Equals(fontId, id, StringComparison.Ordinal))
+                var installed = Find(id);
+                if (installed != null && installed.Serves(face))
                 {
-                    return font;
+                    return installed.Font;
+                }
+            }
+
+            return null;
+        }
+
+        private Installed Find(string id)
+        {
+            foreach (var installed in _fonts)
+            {
+                if (string.Equals(installed.Id, id, StringComparison.Ordinal))
+                {
+                    return installed;
                 }
             }
 
@@ -207,6 +265,28 @@ namespace BalloonParty.Localization
             }
 
             return characters.ToString();
+        }
+
+        // A script font made into a TMP font, and the faces it serves: none for every face.
+        private sealed class Installed
+        {
+            private readonly List<TMP_FontAsset> _faces;
+
+            internal string Id { get; }
+            internal TMP_FontAsset Font { get; }
+
+            internal Installed(string id, TMP_FontAsset font, List<TMP_FontAsset> faces)
+            {
+                Id = id;
+                Font = font;
+                _faces = faces;
+            }
+
+            // Whether it belongs in a list: the global one (face null) takes those that serve every face.
+            internal bool Serves(TMP_FontAsset face)
+            {
+                return face == null ? _faces.Count == 0 : _faces.Contains(face);
+            }
         }
     }
 }

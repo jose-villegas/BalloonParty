@@ -128,7 +128,8 @@ namespace BalloonParty.Game
             for (var i = 0; i < languages.Count; i++)
             {
                 var chosen = languages[i] == choice;
-                Option(i + 1).Show(languages[i].Name, _scriptFonts?.FontOf(languages[i]), chosen);
+                var option = Option(i + 1);
+                option.Show(languages[i].Name, _scriptFonts?.FontOf(languages[i], option.OwnFont), chosen);
                 if (chosen)
                 {
                     _chosenLanguage = i + 1;
