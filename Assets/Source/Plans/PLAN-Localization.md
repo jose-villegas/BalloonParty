@@ -88,7 +88,8 @@ Spain `es`; mainland China, Singapore and a bare `zh` Simplified Chinese, Taiwan
 Traditional. A locale no table fits reads English. The settings menu shows the chosen language's name for itself
 (or "Auto: Español (España)"); pressing it opens a list over the menu of Auto and every language, each in its own
 words and its own script's font, so a player stuck in a language they can't read finds theirs at a glance. The
-list opens with the choice across its middle, scrolls, and settles a row across the middle like a carousel; one
+list opens with the choice across its middle, scrolls, stretches past either end and springs back, and settles
+a row across the middle like a carousel (a row near an end rests the list on that end); one
 tap picks a row, switches at once and closes the list; closing the menu keeps the choice in
 `PlayerPrefs` by code, and a kept code no table has any more reads as Auto.
 

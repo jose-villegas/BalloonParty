@@ -9,9 +9,8 @@ namespace BalloonParty.UI
     /// <summary>
     ///     Settles a vertical <see cref="ScrollRect" />'s list with a row across the middle of its viewport, as a
     ///     carousel does: once a drag lets go and the list slows below <c>_settleSpeed</c>, the nearest row eases to
-    ///     the middle. The rows are the content's active children; the content is anchored to the viewport's top with
-    ///     its pivot there, and padded so its first and last rows can reach the middle (half the viewport less half a
-    ///     row, top and bottom).
+    ///     the middle, or a row near either end rests the list on that end. The rows are the content's active
+    ///     children; the content is anchored to the viewport's top with its pivot there.
     /// </summary>
     [RequireComponent(typeof(ScrollRect))]
     public class CarouselSnap : MonoBehaviour, IBeginDragHandler, IEndDragHandler

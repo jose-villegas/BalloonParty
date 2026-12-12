@@ -60,15 +60,15 @@ namespace BalloonParty.Editor
         private const float ActionLip = 2.5f;
         private const float ActionTextSize = 10f;
 
-        // The language list: a well's width, five rows tall, its rows inset from its edge. The content is padded so
-        // its first and last rows can come to the middle.
+        // The language list: a well's width, five rows tall, its rows inset from its edge. The content's ends are
+        // half a gap from its first and last rows, so the list rests on them with no empty space above or below.
         private const float ListWidth = PanelWidth - 28f;
         private const int ListRows = 5;
         private const float ListInset = 6f;
         private const float ListSidePad = 4f;
         private const float ListFade = 8f;
         private const float ListViewportHeight = ListRows * ChoiceHeight + (ListRows - 1) * ChoiceGap;
-        private const float ListEndPad = (ListViewportHeight - ChoiceHeight) * 0.5f;
+        private const float ListEndPad = ChoiceGap * 0.5f;
 
         internal static SettingsMenuView Build(Transform canvas, Kit kit, bool withRunActions)
         {
@@ -353,7 +353,7 @@ namespace BalloonParty.Editor
             scroll.viewport = viewport;
             scroll.horizontal = false;
             scroll.vertical = true;
-            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.movementType = ScrollRect.MovementType.Elastic;
             var carousel = box.gameObject.AddComponent<CarouselSnap>();
             var carouselFields = new SerializedObject(carousel);
             carouselFields.FindProperty("_scroll").objectReferenceValue = scroll;
