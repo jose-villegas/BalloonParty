@@ -150,11 +150,14 @@ namespace BalloonParty.UI.ClothRibbon
             }
 
             var halfHeight = Mathf.Max(_cloth.Height * 0.5f, 1e-3f);
+            // The end columns are pushed out past the ribbon's ends by the spread, so they are the shadow's ends.
             var past = _shadowSpread * halfHeight;
             for (var column = 0; column < columns; column++)
             {
-                _fromEnd[column] = (Mathf.Min(_fromEnd[column], along - _fromEnd[column]) + past) /
-                    (halfHeight + past);
+                var atEnd = column == 0 || column == columns - 1;
+                _fromEnd[column] = atEnd
+                    ? 0f
+                    : (Mathf.Min(_fromEnd[column], along - _fromEnd[column]) + past) / (halfHeight + past);
             }
         }
 
