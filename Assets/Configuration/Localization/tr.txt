@@ -29,6 +29,7 @@ settings.quality.high = Yüksek
 
 # Scoreboard
 scoreboard.title = Skor Tablosu
+scoreboard.world = Dünya
 scoreboard.today = Bugün
 scoreboard.week = Bu hafta
 scoreboard.all_time = Tüm zamanlar

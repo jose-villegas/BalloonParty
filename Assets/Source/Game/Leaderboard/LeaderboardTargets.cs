@@ -22,7 +22,7 @@ namespace BalloonParty.Game.Leaderboard
         /// <summary>The world's, then the country's when there is one.</summary>
         internal IReadOnlyList<LeaderboardTarget> All => _all;
 
-        /// <summary>A country that is empty has no board of its own.</summary>
+        /// <summary>An empty <paramref name="country" /> means no country board; <see cref="For" /> asks the settings.</summary>
         internal LeaderboardTargets(LeaderboardBoard board, string country)
         {
             World = LeaderboardTarget.World(board);

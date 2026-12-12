@@ -29,6 +29,7 @@ settings.quality.high = Korkea
 
 # Scoreboard
 scoreboard.title = Tulostaulu
+scoreboard.world = Maailma
 scoreboard.today = Tänään
 scoreboard.week = Tällä viikolla
 scoreboard.all_time = Kaikki ajat

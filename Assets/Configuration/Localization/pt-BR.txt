@@ -29,6 +29,7 @@ settings.quality.high = Alto
 
 # Scoreboard
 scoreboard.title = Placar
+scoreboard.world = Mundo
 scoreboard.today = Hoje
 scoreboard.week = Esta semana
 scoreboard.all_time = Sempre

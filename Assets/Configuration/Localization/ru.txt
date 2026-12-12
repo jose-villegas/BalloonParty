@@ -30,6 +30,7 @@ settings.quality.high = Высокое
 
 # Scoreboard
 scoreboard.title = Рекорды
+scoreboard.world = Мир
 scoreboard.today = Сегодня
 scoreboard.week = Эта неделя
 scoreboard.all_time = Всё время

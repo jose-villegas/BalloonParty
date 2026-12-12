@@ -29,6 +29,7 @@ settings.quality.high = Tinggi
 
 # Scoreboard
 scoreboard.title = Papan Skor
+scoreboard.world = Dunia
 scoreboard.today = Hari ini
 scoreboard.week = Minggu ini
 scoreboard.all_time = Sepanjang masa

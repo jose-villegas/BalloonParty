@@ -31,6 +31,7 @@ settings.quality.high = High
 
 # Scoreboard
 scoreboard.title = Scoreboard
+scoreboard.world = World
 scoreboard.today = Today
 scoreboard.week = This week
 scoreboard.all_time = All time

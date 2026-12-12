@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.IO;
 using BalloonParty.Game.Leaderboard;
 using BalloonParty.Localization;
 using TMPro;
@@ -11,9 +13,10 @@ namespace BalloonParty.Editor
 {
     /// <summary>
     ///     Builds the scoreboard screen (<see cref="ScoreboardView" />) in the UI theme, from the settings menu's
-    ///     pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding the
-    ///     three tabs (Today, This week, All time; All time chosen to start with) over the board, and Done as the
-    ///     card's one green button. The board is a fixed height, so the card doesn't change size with what it shows:
+    ///     pieces: the theme's dim over the screen, a card with "Scoreboard" on its plaque, one cream well holding a row
+    ///     of two board tabs (World, chosen to start with, and the player's country, its flag beside its code, hidden
+    ///     until the view shows it) and three time tabs (Today, This week, All time; All time chosen to start with)
+    ///     over the board, and Done as the card's one green button. The board is a fixed height, so the card doesn't change size with what it shows:
     ///     a list of <see cref="Scoreboard.RowCount" /> rows (rank, name, and the level reached with its time, the
     ///     player's own on a pale band) with, under a line, the player's own row from below the list; or in the list's
     ///     place one line, with a green Sign in button under it. The dim and Done close it. It starts hidden. Every
@@ -24,6 +27,12 @@ namespace BalloonParty.Editor
     internal static class ScoreboardBuilder
     {
         private const string RootName = "Scoreboard";
+        private const string FlagsFolder = "Assets/Sprites/UI/Flags";
+
+        // The country tab's flag, 4:3, and the gap between it and the code beside it.
+        private const float FlagHeight = 13f;
+        private const float FlagGap = 3f;
+        private const float CountryTextPadding = 3f;
 
         // Canvas units: a row is a line of small type, the board as tall as its rows and the pinned one.
         private const float RowHeight = 17f;
@@ -57,6 +66,7 @@ namespace BalloonParty.Editor
             Plaque(panel, kit, "Scoreboard", LocalizationKeys.Scoreboard.Title);
             var well = Well(panel, kit, "Board");
             well.GetComponent<VerticalLayoutGroup>().spacing = WellGap;
+            var boards = Boards(well, kit, view, out var countryTab, out var flag, out var codes);
             var tabs = Tabs(well, kit, view);
 
             var board = Node("Rows", well);
@@ -76,6 +86,11 @@ namespace BalloonParty.Editor
                 tabsField.GetArrayElementAtIndex(i).objectReferenceValue = tabs[i];
             }
 
+            SetArray(fields.FindProperty("_boardChosen"), boards);
+            fields.FindProperty("_countryTab").objectReferenceValue = countryTab;
+            fields.FindProperty("_countryFlag").objectReferenceValue = flag;
+            SetArray(fields.FindProperty("_countryCodes"), codes);
+            SetArray(fields.FindProperty("_flags"), Flags());
             fields.FindProperty("_list").objectReferenceValue = list;
             var rowsField = fields.FindProperty("_rows");
             rowsField.arraySize = rows.Length;
@@ -107,6 +122,73 @@ namespace BalloonParty.Editor
             button.targetGraphic = image;
             button.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(button.onClick, view.Close);
+        }
+
+        // World, then the player's country, each pressing ChooseBoard with its own, in the order of ScoreboardBoard.
+        // Returns each one's chosen look; World's is shown to start with. The country's tab starts hidden, World
+        // taking the whole row, and its flag lies over both its looks, left of the middle, its code right of it.
+        private static GameObject[] Boards(Transform well, Kit kit, ScoreboardView view, out GameObject countryTab,
+            out Image flag, out TMP_Text[] codes)
+        {
+            var row = SettingsMenuBuilder.ChoiceRow(SettingsMenuBuilder.ChoiceColumn(well, "Boards"), "BoardRow");
+            var world = SettingsMenuBuilder.Tab(row, kit, "World", "World");
+            UnityEventTools.AddIntPersistentListener(world.Button.onClick, view.ChooseBoard, (int)ScoreboardBoard.World);
+            Localize(world.Label, LocalizationKeys.Scoreboard.World);
+            Localize(world.ChosenLabel, LocalizationKeys.Scoreboard.World);
+            world.Chosen.SetActive(true);
+
+            var country = SettingsMenuBuilder.Tab(row, kit, "Country", "BR");
+            UnityEventTools.AddIntPersistentListener(country.Button.onClick, view.ChooseBoard,
+                (int)ScoreboardBoard.Country);
+            codes = new[] { country.Label, country.ChosenLabel };
+            foreach (var code in codes)
+            {
+                Verbatim(code);
+                code.alignment = TextAlignmentOptions.MidlineLeft;
+                var rect = (RectTransform)code.transform;
+                rect.anchorMin = new Vector2(0.5f, 0f);
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = new Vector2(FlagGap * 0.5f, CountryTextPadding);
+                rect.offsetMax = new Vector2(-CountryTextPadding, -CountryTextPadding);
+            }
+
+            var flagNode = (RectTransform)Node("Flag", country.Button.transform);
+            flagNode.anchorMin = flagNode.anchorMax = new Vector2(0.5f, 0.5f);
+            flagNode.pivot = new Vector2(1f, 0.5f);
+            flagNode.sizeDelta = new Vector2(FlagHeight * 4f / 3f, FlagHeight);
+            flagNode.anchoredPosition = new Vector2(-FlagGap * 0.5f, 0f);
+            flag = flagNode.gameObject.AddComponent<Image>();
+            flag.raycastTarget = false;
+            flag.preserveAspect = true;
+
+            countryTab = country.Button.gameObject;
+            countryTab.SetActive(false);
+            return new[] { world.Chosen, country.Chosen };
+        }
+
+        // Every flag the flags tool made (Tools/art/make_flags.py), each named by its country's code.
+        private static Sprite[] Flags()
+        {
+            var flags = new List<Sprite>();
+            foreach (var file in Directory.GetFiles(FlagsFolder, "*.png"))
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(file.Replace('\\', '/'));
+                if (sprite != null)
+                {
+                    flags.Add(sprite);
+                }
+            }
+
+            return flags.ToArray();
+        }
+
+        private static void SetArray(SerializedProperty field, IReadOnlyList<Object> values)
+        {
+            field.arraySize = values.Count;
+            for (var i = 0; i < values.Count; i++)
+            {
+                field.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+            }
         }
 
         // A tab for each span, in the order of LeaderboardSpan, each pressing ChooseTab with its own. Returns each

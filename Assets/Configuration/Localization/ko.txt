@@ -30,6 +30,7 @@ settings.quality.high = 높음
 
 # Scoreboard
 scoreboard.title = 순위표
+scoreboard.world = 세계
 scoreboard.today = 오늘
 scoreboard.week = 이번 주
 scoreboard.all_time = 전체

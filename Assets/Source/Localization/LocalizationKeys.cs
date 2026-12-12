@@ -28,6 +28,7 @@ namespace BalloonParty.Localization
         internal static class Scoreboard
         {
             internal const string Title = "scoreboard.title";
+            internal const string World = "scoreboard.world";
             internal const string Today = "scoreboard.today";
             internal const string Week = "scoreboard.week";
             internal const string AllTime = "scoreboard.all_time";

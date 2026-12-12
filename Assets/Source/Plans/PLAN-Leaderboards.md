@@ -8,8 +8,8 @@
 **Status:** steps 1 to 4 built: the run clock (`Game/Run/RunClock`), the ranked value with its sending, Play
 Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's setup (§7)
 has put the board ids in `LeaderboardSettings`, and the Scoreboard balloon with its screen. The Launcher scene
-takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 5 to come. Country
-boards (§6) proposed on 2026-12-12, awaiting the owner's go-ahead.
+takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 6 built too: the
+country boards (§6), which take scores once the owner has made them (§7). Step 5 to come.
 
 ## 1. What is ranked
 
@@ -165,22 +165,24 @@ hold back the other. A build with cheats sends both to the test board, so its co
 device without a cheat run reaching a live country board.
 
 **The screen.** Over the three time tabs, a row of two board tabs: **World**, then the player's country, shown
-as its flag with the country's code under it. World is chosen to start with; the country tab shows only when
+as its flag with the country's code beside it. World is chosen to start with; the country tab shows only when
 the player's country has a board. Each board tab keeps the time tab chosen. The rows, the player's own row and
 the state lines are as on the global board.
 
-**Flags** are sprites, one per listed country, cut from flag-icons (MIT licence, by Panayiotis Lipiridis), by a
-tool beside the fonts' (`Tools/art/flags.py`): each flag's SVG rendered to a small rounded PNG, packed into one
-sprite atlas with the licence beside it. Adding a country is a row in `LeaderboardSettings` (its code, its
-board id) and a rerun of the tool.
+**Flags** are sprites, one per listed country (`Assets/Sprites/UI/Flags/<cc>.png`), from flag-icons (MIT
+licence, by Panayiotis Lipiridis), made by `Tools/art/make_flags.py`: each flag's SVG (kept in
+`Tools/art/flags/source/`) rendered to a small rounded PNG, with the licence beside them. Adding a country is a
+row in `LeaderboardSettings` (its code, its board id), its SVG beside the others, a rerun of the tool and of
+Build Balloons.
 
-**Settings.** `ILeaderboardSettings` gains `CountryBoardId(country)`, from a list of country code and board id
-pairs on the asset; a country with an empty id has no board.
+**Settings.** `ILeaderboardSettings.TryGetCountryBoard(country, out id)`, from a list of country code and board
+id pairs on the asset. A country with an empty id has no board, except in a build with cheats, which sends
+every country's scores to the test board.
 
-**Making 40 boards.** Creating each by hand in the Play Console is slow and easy to get wrong. The Play Games
+**Making 36 boards.** Creating each by hand in the Play Console is slow and easy to get wrong. The Play Games
 Services publishing API (`gamesConfiguration`'s `leaderboardConfigurations.insert`) creates them from a script,
-with the global board's type, order and limits; `Tools/leaderboards/create_country_boards.py` would make the
-missing ones and write their ids into `LeaderboardSettings.asset`. The owner runs it with their own Google
+with the global board's type, order and limits; `Tools/leaderboards/create_country_boards.py` makes the
+missing ones and writes their ids into `LeaderboardSettings.asset`. The owner runs it with their own Google
 sign-in: it needs their Play Console access, which nothing in the repo holds.
 
 ## 7. What the owner does
@@ -191,7 +193,9 @@ These steps are the owner's; nothing in them can be done from code:
 2. Create the OAuth credentials with the SHA-1 of the upload key and of Play App Signing's key.
 3. Create the two leaderboards (live and test) as in §3, and put their ids in
    `Assets/Configuration/LeaderboardSettings.asset` (already on the `AppLifetimeScope` prefab). Until the
-   build's board has an id, the build has no online leaderboard.
+   build's board has an id, the build has no online leaderboard. Then make the country boards with
+   `python Tools/leaderboards/create_country_boards.py <application id>` (its header says how to get the
+   access token), which writes their ids into the same asset.
 4. In the Editor, **Window > Google Play Games > Setup > Android setup**, with the resources XML the Play
    Console gives under the leaderboards (Get resources). It writes
    `Assets/Plugins/Android/GooglePlayGamesManifest.androidlib`, which carries the app id Play Games v2 needs;
@@ -216,5 +220,5 @@ These steps are the owner's; nothing in them can be done from code:
 5. **On a device**: the owner's Play Console setup (§7), then a checked build on the internal test track
    submits to the test board and shows it. The look of the balloon and the screen is the owner's call.
 6. **Country boards** (§6): `CountryOf` and its Android read, the settings' country list, sending to both
-   boards with the unsent store per board, the board tabs with the flag, the flags tool and atlas, the keys
+   boards with the unsent store per board, the board tabs with the flag, the flags tool and sprites, the keys
    (`scoreboard.world`) in every table, and the board-making script; tests for each.

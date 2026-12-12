@@ -29,6 +29,7 @@ settings.quality.high = Hoog
 
 # Scoreboard
 scoreboard.title = Scorebord
+scoreboard.world = Wereld
 scoreboard.today = Vandaag
 scoreboard.week = Deze week
 scoreboard.all_time = Altijd

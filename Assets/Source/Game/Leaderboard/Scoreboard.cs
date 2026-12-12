@@ -17,8 +17,9 @@ namespace BalloonParty.Game.Leaderboard
     ///     (<see cref="LeaderboardEntry" />): rank, name, and the level reached with the time it took. The player's own
     ///     row is marked, and pinned under the list when they stand below it. A page that didn't load shows one line
     ///     in its place: not signed in, with the sign-in button; no connection; no board here; or no scores yet. The
-    ///     tab loads again whenever the player signs in while it shows, from the button or the sign-in at launch. Only the answer for the tab last asked for is shown, and none
-    ///     once the screen is closed. What it wrote is written again in a new language.
+    ///     tab loads again whenever the player signs in while it shows, from the button or the sign-in at launch.
+    ///     Only the answer for the tab last asked for is shown, and none once the screen is closed. What it wrote is
+    ///     written again in a new language.
     /// </summary>
     internal sealed class Scoreboard : IDisposable
     {

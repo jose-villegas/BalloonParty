@@ -8,6 +8,7 @@ using BalloonParty.Shared.Messages;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UniRx;
+using VContainer;
 using VContainer.Unity;
 
 namespace BalloonParty.Game.Leaderboard
@@ -38,6 +39,7 @@ namespace BalloonParty.Game.Leaderboard
         private readonly CancellationTokenSource _lifetime = new();
         private readonly CompositeDisposable _subscriptions = new();
 
+        [Inject]
         public LeaderboardSubmitter(
             ILeaderboardService service,
             IUnsentScoreStore unsent,

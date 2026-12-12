@@ -29,6 +29,7 @@ settings.quality.high = Cao
 
 # Scoreboard
 scoreboard.title = Bảng xếp hạng
+scoreboard.world = Thế giới
 scoreboard.today = Hôm nay
 scoreboard.week = Tuần này
 scoreboard.all_time = Mọi lúc

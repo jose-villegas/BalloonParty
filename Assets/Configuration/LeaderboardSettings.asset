@@ -14,3 +14,76 @@ MonoBehaviour:
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Configuration.Leaderboard.LeaderboardSettings
   _liveBoardId: 
   _testBoardId: 
+  _countryBoards:
+  - _country: US
+    _boardId: 
+  - _country: GB
+    _boardId: 
+  - _country: CA
+    _boardId: 
+  - _country: AU
+    _boardId: 
+  - _country: IE
+    _boardId: 
+  - _country: NZ
+    _boardId: 
+  - _country: IN
+    _boardId: 
+  - _country: PH
+    _boardId: 
+  - _country: ZA
+    _boardId: 
+  - _country: NG
+    _boardId: 
+  - _country: ES
+    _boardId: 
+  - _country: MX
+    _boardId: 
+  - _country: AR
+    _boardId: 
+  - _country: CO
+    _boardId: 
+  - _country: CL
+    _boardId: 
+  - _country: PE
+    _boardId: 
+  - _country: BR
+    _boardId: 
+  - _country: PT
+    _boardId: 
+  - _country: FR
+    _boardId: 
+  - _country: BE
+    _boardId: 
+  - _country: CH
+    _boardId: 
+  - _country: DE
+    _boardId: 
+  - _country: AT
+    _boardId: 
+  - _country: IT
+    _boardId: 
+  - _country: NL
+    _boardId: 
+  - _country: PL
+    _boardId: 
+  - _country: RU
+    _boardId: 
+  - _country: UA
+    _boardId: 
+  - _country: TR
+    _boardId: 
+  - _country: FI
+    _boardId: 
+  - _country: ID
+    _boardId: 
+  - _country: VN
+    _boardId: 
+  - _country: JP
+    _boardId: 
+  - _country: KR
+    _boardId: 
+  - _country: TW
+    _boardId: 
+  - _country: HK
+    _boardId: 

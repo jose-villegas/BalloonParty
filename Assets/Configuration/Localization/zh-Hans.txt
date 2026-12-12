@@ -30,6 +30,7 @@ settings.quality.high = 高
 
 # Scoreboard
 scoreboard.title = 排行榜
+scoreboard.world = 世界
 scoreboard.today = 今天
 scoreboard.week = 本周
 scoreboard.all_time = 总榜
