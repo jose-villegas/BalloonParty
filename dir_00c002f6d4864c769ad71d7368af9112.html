@@ -147,7 +147,7 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>The graphics quality: <b>Low</b>, <b>Medium</b> or <b>High</b>, so the game can hold a steady frame rate on phones weaker than the ones it is made on. High is the game as it is made; Medium and Low each draw the same scene for less. The player picks one in the launch screen's settings menu, or leaves it on <b>Auto</b>, which gives the quality the phone was found to get when the game started, and a quality lower if play then stays too slow.</p>
-<h1><a class="anchor" id="autotoc_md1235"></a>
+<h1><a class="anchor" id="autotoc_md1243"></a>
 What a quality changes</h1>
 <p>Each quality is a set of shares on top of the base config (<code>Configuration/GraphicsQualitySettings</code>, read as <code>IGraphicsQualityTier</code>). None of them replaces a base value: High is 1 everywhere, with no frame-rate cap.</p>
 <table class="markdownTable">
@@ -165,7 +165,7 @@ What a quality changes</h1>
 <td class="markdownTableBodyNone"><code>SpeckShare</code>   </td><td class="markdownTableBodyNone">The share of the dust specks (<code>Slots/Actor/SpeckField</code>) that may be alive at once. The buffer still holds them all   </td><td class="markdownTableBodyNone">0.5 / 0.25   </td></tr>
 </table>
 <p>All of these follow a change at once: the buffers are resized the next time they are drawn, and the render scale and the cap are laid on as the quality changes. The fields sized in world units (the disturbance, the cloud bake, the smoke, the light field) are small and are left as they are.</p>
-<h1><a class="anchor" id="autotoc_md1236"></a>
+<h1><a class="anchor" id="autotoc_md1244"></a>
 How Auto picks</h1>
 <p><code>GraphicsQualityDetection.Pick</code> reads the device once, at launch (<code>DeviceProfile.Current</code>: the GPU's name, the memory, and whether the game fell back to OpenGL ES):</p>
 <ol type="1">
@@ -175,7 +175,7 @@ How Auto picks</h1>
 <li>OpenGL ES keeps it to at most <code>FallbackApiCap</code> (Medium): the game falls back to it when the device has no Vulkan or a driver Unity won't run Vulkan on, an older or cheaper phone either way.</li>
 </ol>
 <p>The shipped rules give the Pixel 9 (Mali-G715) and the Legion tablet (Adreno 750) High; <code>Tests/EditMode/Configuration/ShippedGraphicsQualityTests</code> holds them to it. The pick is logged at launch (<code>[GraphicsQuality]</code>), with the device it read.</p>
-<h1><a class="anchor" id="autotoc_md1237"></a>
+<h1><a class="anchor" id="autotoc_md1245"></a>
 When Auto steps down in play</h1>
 <p>The pick reads only names and sizes, so a phone the rules rate too high, or one that runs hot, could get a quality it can't hold. <code>GraphicsQualityWatcher</code> (plain C#, <code>ITickable</code>, in the game scope) watches the frames while the player is on Auto, and steps Auto down one quality when play stays slow:</p>
 <ul>
@@ -184,7 +184,7 @@ When Auto steps down in play</h1>
 <li>Only play counts: the game screen, unpaused, with no cinematic. A frame longer than <code>HitchSeconds</code> (0.25 s) is a load or a return from the background and is left out. After play starts or resumes, or the quality changes, <code>SettleSeconds</code> (3) are left out while shaders warm and buffers resize. A pause drops the window under way but keeps the streak of slow windows.</li>
 </ul>
 <p>The step is a <b>ceiling</b> on what Auto gives this device, written to the store and flushed at once, so the next launch starts under it; the menu's "Auto: ..." shows it. It is never raised on its own. The player can still pick any quality, which the ceiling doesn't touch. Off a phone or tablet the watcher is off, as the pick is: the Editor would otherwise lower its own Auto under the profiler. Each step is logged as a warning (<code>[GraphicsQuality] Auto stepped down ...</code>), so it shows in a release build's logcat.</p>
-<h1><a class="anchor" id="autotoc_md1238"></a>
+<h1><a class="anchor" id="autotoc_md1246"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -210,7 +210,7 @@ Contents</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>ScreenBuffer</code>   </td><td class="markdownTableBodyNone">The size of a screen-sized buffer at a downscale, as the quality shares it   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md1239"></a>
+<h1><a class="anchor" id="autotoc_md1247"></a>
 Wiring</h1>
 <p><code>Game/AppLifetimeScope</code> registers the settings (<code>_graphicsQualitySettings</code>, falling back to the class's defaults when unassigned), the store, the device (<code>DeviceProfile.Current</code>, read once), the model (as both interfaces) and the controller, first, so every scope resolves the one quality from the app's root. The settings menu (<code>Game/SettingsMenu</code>, on the launch screen and in play) shows and sets it. <code>Game/GameScopeRegistration</code> registers the watcher beside the thermal governor, as it reads the game's navigation, pause and cinematic state. </p>
 </div><!-- contents -->

@@ -119,7 +119,7 @@ $(function(){initNavTree('classBalloonParty_1_1UI_1_1CarouselSnap.html',''); ini
 </div><!--header-->
 <div class="contents">
 
-<p>Settles a vertical ScrollRect's list with a row across the middle of its viewport, as a carousel does: once a drag lets go and the list slows below <code>_settleSpeed</code>, the nearest row eases to the middle.  
+<p>Settles a vertical ScrollRect's list with a row across the middle of its viewport, as a carousel does: once a drag lets go and the list slows below <code>_settleSpeed</code>, the nearest row eases to the middle, or a row near either end rests the list on that end.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.UI.CarouselSnap:</div>
@@ -188,8 +188,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a8ba5cd7c3fab67c2acb0297793d565a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Settles a vertical ScrollRect's list with a row across the middle of its viewport, as a carousel does: once a drag lets go and the list slows below <code>_settleSpeed</code>, the nearest row eases to the middle. </p>
-<p>The rows are the content's active children; the content is anchored to the viewport's top with its pivot there, and padded so its first and last rows can reach the middle (half the viewport less half a row, top and bottom). </p>
+<div class="textblock"><p>Settles a vertical ScrollRect's list with a row across the middle of its viewport, as a carousel does: once a drag lets go and the list slows below <code>_settleSpeed</code>, the nearest row eases to the middle, or a row near either end rests the list on that end. </p>
+<p>The rows are the content's active children; the content is anchored to the viewport's top with its pivot there. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ac9f8e428fb81190c96745119af5e74f3" name="ac9f8e428fb81190c96745119af5e74f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac9f8e428fb81190c96745119af5e74f3">&#9670;&#160;</a></span>Centre()</h2>

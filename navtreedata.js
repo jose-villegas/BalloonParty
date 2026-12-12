@@ -31,57 +31,57 @@ var NAVTREE =
       [ "Quick Links", "index.html#autotoc_md330", null ]
     ] ],
     [ "Code Style Guide", "style_guide.html", [
-      [ "Code Style Guide", "style_guide.html#autotoc_md1103", [
-        [ "Architecture — MVC", "style_guide.html#autotoc_md1105", null ],
-        [ "Stack", "style_guide.html#autotoc_md1107", null ],
-        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1109", [
-          [ "Scopes", "style_guide.html#autotoc_md1110", null ],
-          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1111", null ],
-          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1112", null ],
-          [ "Injection timing", "style_guide.html#autotoc_md1113", null ]
+      [ "Code Style Guide", "style_guide.html#autotoc_md1111", [
+        [ "Architecture — MVC", "style_guide.html#autotoc_md1113", null ],
+        [ "Stack", "style_guide.html#autotoc_md1115", null ],
+        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1117", [
+          [ "Scopes", "style_guide.html#autotoc_md1118", null ],
+          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1119", null ],
+          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1120", null ],
+          [ "Injection timing", "style_guide.html#autotoc_md1121", null ]
         ] ],
-        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1115", null ],
-        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1117", [
-          [ "Message design rules", "style_guide.html#autotoc_md1118", null ]
+        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1123", null ],
+        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1125", [
+          [ "Message design rules", "style_guide.html#autotoc_md1126", null ]
         ] ],
-        [ "Async — UniTask", "style_guide.html#autotoc_md1120", null ],
-        [ "Navigation State", "style_guide.html#autotoc_md1122", [
-          [ "States", "style_guide.html#autotoc_md1123", null ],
-          [ "Scene preloading flow", "style_guide.html#autotoc_md1124", null ],
-          [ "Editor standalone play", "style_guide.html#autotoc_md1125", null ]
+        [ "Async — UniTask", "style_guide.html#autotoc_md1128", null ],
+        [ "Navigation State", "style_guide.html#autotoc_md1130", [
+          [ "States", "style_guide.html#autotoc_md1131", null ],
+          [ "Scene preloading flow", "style_guide.html#autotoc_md1132", null ],
+          [ "Editor standalone play", "style_guide.html#autotoc_md1133", null ]
         ] ],
-        [ "Cinematic State", "style_guide.html#autotoc_md1126", [
-          [ "States", "style_guide.html#autotoc_md1127", null ],
-          [ "Pause Integration", "style_guide.html#autotoc_md1128", null ]
+        [ "Cinematic State", "style_guide.html#autotoc_md1134", [
+          [ "States", "style_guide.html#autotoc_md1135", null ],
+          [ "Pause Integration", "style_guide.html#autotoc_md1136", null ]
         ] ],
-        [ "Object Pooling", "style_guide.html#autotoc_md1130", null ],
-        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1132", null ],
-        [ "Animation", "style_guide.html#autotoc_md1134", null ],
-        [ "Unity Project Settings", "style_guide.html#autotoc_md1136", null ],
-        [ "Code Quality Constraints", "style_guide.html#autotoc_md1138", [
-          [ "Comments", "style_guide.html#autotoc_md1139", null ],
-          [ "Naming & Readability", "style_guide.html#autotoc_md1140", null ],
-          [ "Visibility", "style_guide.html#autotoc_md1141", null ],
-          [ "Architecture & Reuse", "style_guide.html#autotoc_md1142", null ],
-          [ "Formatting", "style_guide.html#autotoc_md1143", null ]
+        [ "Object Pooling", "style_guide.html#autotoc_md1138", null ],
+        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1140", null ],
+        [ "Animation", "style_guide.html#autotoc_md1142", null ],
+        [ "Unity Project Settings", "style_guide.html#autotoc_md1144", null ],
+        [ "Code Quality Constraints", "style_guide.html#autotoc_md1146", [
+          [ "Comments", "style_guide.html#autotoc_md1147", null ],
+          [ "Naming & Readability", "style_guide.html#autotoc_md1148", null ],
+          [ "Visibility", "style_guide.html#autotoc_md1149", null ],
+          [ "Architecture & Reuse", "style_guide.html#autotoc_md1150", null ],
+          [ "Formatting", "style_guide.html#autotoc_md1151", null ]
         ] ],
-        [ "Member Ordering", "style_guide.html#autotoc_md1145", [
-          [ "Fields & Properties", "style_guide.html#autotoc_md1146", null ],
-          [ "Methods", "style_guide.html#autotoc_md1147", null ],
-          [ "Canonical Example", "style_guide.html#autotoc_md1148", null ]
+        [ "Member Ordering", "style_guide.html#autotoc_md1153", [
+          [ "Fields & Properties", "style_guide.html#autotoc_md1154", null ],
+          [ "Methods", "style_guide.html#autotoc_md1155", null ],
+          [ "Canonical Example", "style_guide.html#autotoc_md1156", null ]
         ] ],
-        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1150", null ],
-        [ "UI Scope Architecture", "style_guide.html#autotoc_md1152", [
-          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1153", null ]
+        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1158", null ],
+        [ "UI Scope Architecture", "style_guide.html#autotoc_md1160", [
+          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1161", null ]
         ] ],
-        [ "Cheat Console", "style_guide.html#autotoc_md1155", null ],
-        [ "Logging", "style_guide.html#autotoc_md1157", null ],
-        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1159", [
-          [ "Build-stripping rules", "style_guide.html#autotoc_md1160", null ]
+        [ "Cheat Console", "style_guide.html#autotoc_md1163", null ],
+        [ "Logging", "style_guide.html#autotoc_md1165", null ],
+        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1167", [
+          [ "Build-stripping rules", "style_guide.html#autotoc_md1168", null ]
         ] ],
-        [ "Living Documentation", "style_guide.html#autotoc_md1162", null ],
-        [ "Enforcement Tooling", "style_guide.html#autotoc_md1164", [
-          [ "Quick reference", "style_guide.html#autotoc_md1165", null ]
+        [ "Living Documentation", "style_guide.html#autotoc_md1170", null ],
+        [ "Enforcement Tooling", "style_guide.html#autotoc_md1172", [
+          [ "Quick reference", "style_guide.html#autotoc_md1173", null ]
         ] ]
       ] ]
     ] ],
@@ -278,27 +278,27 @@ var NAVTREEINDEX =
 "namespaceBalloonParty_1_1Shared_1_1Messages.html#a1a885ac3fd6e8e290b39752bfe7e21c5ae38f161f104780d651e487674b3130ac",
 "plan_content_production.html#autotoc_md451",
 "plan_hdr_color_pipeline.html#autotoc_md767",
-"plan_unbreakable_formations.html#autotoc_md1029",
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a92dd8567405eb8be4fee9ece815b7ce0",
-"structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a51f7b79ca2f6827cdcf6ad98348c70f3",
-"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4f61e2233f24ecbbad463efeec0425c8",
-"structBalloonParty_1_1Configuration_1_1Level_1_1GridActorContentEntry.html#a68beadc3ae869b74d9e4609a9fe4cb84",
-"structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a6ed00e0ed47547611af701f6841f0278",
-"structBalloonParty_1_1Editor_1_1MushroomWallMeasure.html#a09780bff3c7e39a2ea325c15d69f7176",
-"structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html#a2f36c7ddd7935daf0832bbd723368357",
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#aa84c7ed4455179b0d833b96860d1b534",
-"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#adca91bb1c4df0747fa12fdbd04799476",
-"structBalloonParty_1_1Projectile_1_1Controller_1_1ActiveProjectilePierce_1_1Tracked.html#af868e6fe41ff1d7ecee870ed1517b6c8",
-"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a5a6ec46cff78da312a5bdcb46c177c28",
-"structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html",
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileBuffGainedMessage.html#af9fb16f10432f05e542a905c2d005a87",
-"structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html#a0f330f3c3e0e8d9a5f4a916cf4bc21a9",
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1fc24d6ef4228667fc3fe373812fa631",
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomLayoutBand.html#a2dfd7c16b01f7259c443c3028137bdc7",
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#ad029e42e919e551cf9c998975d04a95f",
-"structBalloonParty_1_1Solver_1_1ShotBalloonState.html#aab6e10986ec4511c9a1f6e9989d42d00",
-"structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a47113923dab86c11b4d323284edf4576",
-"structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a19813b38b32e24d0c8b08061b061b98e"
+"plan_terrain_biomes.html#autotoc_md1027",
+"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a4ca15d03ea30656bd52a7198bd1e2e9a",
+"structBalloonParty_1_1Balloon_1_1View_1_1FormationGlowBeam.html#aeea22211e78580291263be4ee0500107",
+"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a2fa0cbd9b8a67fcc4e3942e992538324",
+"structBalloonParty_1_1Configuration_1_1Level_1_1GridActorContentEntry.html#a471764b354af613e8ded1e53cfbe7380",
+"structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a264faacc4aa585769e5978a428397789",
+"structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a76c6746e4cf6fabbf382bd031b1c5a28",
+"structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#ad8460242ba3c60097420a49fa8a409b3",
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#a179e29d0e79fa6413ba872dcd0c4080b",
+"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a56d55977d47cb7e6cfb6720d7e08c524",
+"structBalloonParty_1_1Projectile_1_1Buffs_1_1ProjectileBuffService_1_1Entry.html#abc6f8169b47ddb39a3400d98ef3265a5",
+"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#aeb1ebf8db781711889e5e22ba6df479c",
+"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#a1a5b6cb75c05fb08093a3821aba1580b",
+"structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html#aad4bf7ff352e17085c928bf70a7ee6c4",
+"structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#a947248f12dd6d6b42cbaaa5741fbbca5",
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a0b184e63d3d3e4b0128884099acda21d",
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomIdleTuning.html#af713e81f8da768efffeeb4483bd06477",
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a636bba373fc3feed49d705dffe728374",
+"structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a6d4a3621ea83575e8312e07c7c3c28fc",
+"structBalloonParty_1_1Solver_1_1ShotItemOutcome.html#ac869314e6afa99e243a638c43aec8ae8",
+"structBalloonParty_1_1UI_1_1Score_1_1ShapeInkFrame.html#a99ad6c61fda6a39f614a164655719672"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';
