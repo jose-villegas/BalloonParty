@@ -74,7 +74,7 @@ they can score.
 | Lightning and paint in one shot | Bonus level | Day | |
 | The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
 | The Sharpshooter's lance through a disco ball on a full board, its shields carrying it on through the board the ball turned rainbow | Bonus level | Night | |
-| A ripe bubble cluster burst with a laser | Water | Day | A diagonal of unbreakables |
+| A ball through a field of bubble clusters round two spinners, bursting the ripe ones one into the next while ripe ones at its edge foam, soaping the balloons beside them | Water | Day | Two spinners of three |
 | A ball let into one of two turning rings of unbreakables, ricocheting round inside it ten times and more | Water | Dawn | The rings |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
@@ -85,10 +85,13 @@ then dresses it: the item a cover formation is to gather round first, on the pla
 then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`, and formed on the
 next cycle and kept there, `CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on
 every cycle rather than waiting for a reshape, and no reinforcements come; a deal whose cover goes round
-something else is dealt again), then the gifts, the items and the ripe cluster on the plain balloons
-round the one nearest the middle. The laser and the ripe cluster go side by side in the lowest row, nearest the
-middle, and that shot is fired straight at the cluster, so the ball is seen to burst it and the burst to set off
-the laser beside it. For the rest it asks
+something else is dealt again), then the gifts and the items on the plain balloons round the one nearest the
+middle. The bubbles clip's board is dressed on its own: filled with plain balloons, lines held back so the full
+board doesn't spill, two spinners of three put down apart from each other, each on a diagonal, and every slot
+within two of a spinner's middle a bubble cluster one bubble short of full. One cluster at each field's edge is
+filled to ripen early, timed so its fuse runs out just after the shot and it foams, coating the plain balloons
+beside it in soap; 2.5 s before the shot, three clusters round each spinner ripen, none beside another, so they
+have swollen and taken on their warning colour when the ball reaches them. For every combination it asks
 the solver for the angle whose flight sets off the whole combination and scores the most
 (`SceneStage.BestCombo`, which sweeps every aim angle through the shot solver; `SceneStage.Foresee` names what
 one angle sets off).
