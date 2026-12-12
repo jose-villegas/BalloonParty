@@ -4,6 +4,7 @@ var classBalloonParty_1_1Localization_1_1ScriptFontFallback =
     [ "ScriptFontFallback", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a6726e9187e19bb915779ba4f466083e9", null ],
     [ "AddCharacters", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#ac87981e84958a3998555a6734edfc5e9", null ],
     [ "AddCharacters", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a86f57728516192f852e120a4f439f02c", null ],
+    [ "AddTo", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a28505e50915afd7ddfd1cde63791f63b", null ],
     [ "Dispose", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a5daa0450f0fa6ca4fe3a7e10255fc60e", null ],
     [ "Fallbacks", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#aed10c9dac49416095f7eab408c28642e", null ],
     [ "Fill", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a32e499cb5c3c55266f6bd9b42d976f90", null ],

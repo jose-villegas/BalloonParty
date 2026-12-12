@@ -1,5 +1,7 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html#a0f330f3c3e0e8d9a5f4a916cf4bc21a9":[6,0,0,13,7,64,1],
+"structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html#acb960f9d1314e7ef5af9bf4cb828007f":[5,0,0,13,7,64,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html#acb960f9d1314e7ef5af9bf4cb828007f":[6,0,0,13,7,64,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1TransformCapturedMessage.html":[5,0,0,13,7,65],
 "structBalloonParty_1_1Shared_1_1Messages_1_1TransformCapturedMessage.html":[6,0,0,13,7,65],
@@ -247,7 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1a0ad9498ed2607f11488fac3ca18a15":[6,0,0,14,0,0,19,26],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1aefd0437bff67b9455223e2ffcef82c":[5,0,0,14,0,0,19,1],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1aefd0437bff67b9455223e2ffcef82c":[6,0,0,14,0,0,19,1],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1fc24d6ef4228667fc3fe373812fa631":[5,0,0,14,0,0,19,28],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1fc24d6ef4228667fc3fe373812fa631":[6,0,0,14,0,0,19,28],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a3ddb27a1fcf10d293a32ad7f7d93ed9e":[5,0,0,14,0,0,19,29]
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#a1fc24d6ef4228667fc3fe373812fa631":[5,0,0,14,0,0,19,28]
 };

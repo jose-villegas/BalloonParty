@@ -1,5 +1,7 @@
 var NAVTREEINDEX148 =
 {
+"plan_hdr_color_pipeline.html#autotoc_md767":[3,8,0,2,2,5],
+"plan_hdr_color_pipeline.html#autotoc_md768":[3,8,0,2,2,6],
 "plan_hdr_color_pipeline.html#autotoc_md769":[3,8,0,2,3],
 "plan_hdr_color_pipeline.html#autotoc_md770":[3,8,0,3],
 "plan_headsup.html":[3,21],
@@ -247,7 +249,5 @@ var NAVTREEINDEX148 =
 "plan_terrain_biomes.html#autotoc_md1024":[3,9,0,6],
 "plan_terrain_biomes.html#autotoc_md1026":[3,9,0,7],
 "plan_unbreakable_formations.html":[3,1],
-"plan_unbreakable_formations.html#autotoc_md1027":[3,1,0],
-"plan_unbreakable_formations.html#autotoc_md1029":[3,1,0,0],
-"plan_unbreakable_formations.html#autotoc_md1031":[3,1,0,1]
+"plan_unbreakable_formations.html#autotoc_md1027":[3,1,0]
 };

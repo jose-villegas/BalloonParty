@@ -1,5 +1,7 @@
 var NAVTREEINDEX151 =
 {
+"structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a51f7b79ca2f6827cdcf6ad98348c70f3":[6,0,0,1,6,27,0,4],
+"structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a6903fcdf382d42d837e67ee3df3afc5f":[5,0,0,1,6,27,0,8],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a6903fcdf382d42d837e67ee3df3afc5f":[6,0,0,1,6,27,0,8],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a91d53c318d0c278435924f9608571ac2":[5,0,0,1,6,27,0,0],
 "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1BlastBubble.html#a91d53c318d0c278435924f9608571ac2":[6,0,0,1,6,27,0,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX151 =
 "structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a3d4989fd70cc0b2fafffdad0d2912ba2":[6,0,0,3,5,37,23],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4ac1bac998bd8ec7009d03d5334df1a6":[5,0,0,3,5,37,0],
 "structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4ac1bac998bd8ec7009d03d5334df1a6":[6,0,0,3,5,37,0],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4f61e2233f24ecbbad463efeec0425c8":[5,0,0,3,5,37,18],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4f61e2233f24ecbbad463efeec0425c8":[6,0,0,3,5,37,18],
-"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a773dd6e5c010e964e4af4d6b9825516a":[5,0,0,3,5,37,19]
+"structBalloonParty_1_1Configuration_1_1Effects_1_1SpeckLookProfile.html#a4f61e2233f24ecbbad463efeec0425c8":[5,0,0,3,5,37,18]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX149 =
 {
+"plan_unbreakable_formations.html#autotoc_md1029":[3,1,0,0],
+"plan_unbreakable_formations.html#autotoc_md1031":[3,1,0,1],
 "plan_unbreakable_formations.html#autotoc_md1033":[3,1,0,2],
 "plan_unbreakable_formations.html#autotoc_md1035":[3,1,0,3],
 "plan_unbreakable_formations.html#autotoc_md1037":[3,1,0,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX149 =
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a699756d54f97d3cf080419c9534e26fe":[6,0,0,1,0,9,6],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a889ef989155bd499b9bc19df3b54b543":[5,0,0,1,0,9,2],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a889ef989155bd499b9bc19df3b54b543":[6,0,0,1,0,9,2],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a92dd8567405eb8be4fee9ece815b7ce0":[5,0,0,1,0,9,4],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a92dd8567405eb8be4fee9ece815b7ce0":[6,0,0,1,0,9,4],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a94b5a1fd4bcb4e77fce6c0a5427bd1db":[5,0,0,1,0,9,1]
+"structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a92dd8567405eb8be4fee9ece815b7ce0":[5,0,0,1,0,9,4]
 };

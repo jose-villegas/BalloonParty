@@ -1,5 +1,7 @@
 var NAVTREEINDEX144 =
 {
+"namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a019ab7836f5099ea569c66d84c37a366":[5,0,0,0,25,45],
+"namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a109e22cbaad5a9a6ae628b000541a377":[5,0,0,0,25,5],
 "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a1111dd00c16590ad6204f851cd126178":[5,0,0,0,25,35],
 "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a1132018798d67c0560eab02d41351bc5":[5,0,0,0,25,32],
 "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a12177cdf486aa4773a0d694c89017851":[5,0,0,0,25,46],
@@ -247,7 +249,5 @@ var NAVTREEINDEX144 =
 "namespaceBalloonParty_1_1Game_1_1CardReveal.html":[5,0,0,6,1],
 "namespaceBalloonParty_1_1Game_1_1Cinematics.html":[5,0,0,6,2],
 "namespaceBalloonParty_1_1Game_1_1Danger.html":[5,0,0,6,3],
-"namespaceBalloonParty_1_1Game_1_1Flight.html":[5,0,0,6,4],
-"namespaceBalloonParty_1_1Game_1_1HeadsUp.html":[5,0,0,6,5],
-"namespaceBalloonParty_1_1Game_1_1HeadsUp.html#a1a709e3252ec1c2f9caf67fa7f935995":[5,0,0,6,5,10]
+"namespaceBalloonParty_1_1Game_1_1Flight.html":[5,0,0,6,4]
 };
