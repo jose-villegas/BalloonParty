@@ -191,7 +191,7 @@ namespace BalloonParty.Editor
         // with no room. The clip's length from its aim line.
         private const int SpinnersApart = 4;
         private const int FieldReach = 2;
-        private const int RipeNearSpinners = 2;
+        private const int RipeNearSpinners = 3;
         private const float FoamLeadSeconds = 0.8f;
         private const float QuietLineSeconds = 600f;
         private const float BubbleSeconds = 3.5f;
@@ -1165,7 +1165,9 @@ namespace BalloonParty.Editor
                 for (var row = 0; row <= lastRow; row++)
                 {
                     var slot = new Vector2Int(col, row);
-                    if (!members.Contains(slot) && NearestCentre(centres, slot).Distance <= FieldReach)
+                    // The spinners turn on the beat, so a member may stand anywhere in its round by now.
+                    if (grid.At(slot) is not IBalloonModel { TypeName: BalloonType.Unbreakable }
+                        && NearestCentre(centres, slot).Distance <= FieldReach)
                     {
                         field.Add(slot);
                         Expect(SceneStage.Place(nameof(BalloonType.BubbleCluster), col, row, nameof(ItemType.None),
