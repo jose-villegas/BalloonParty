@@ -35,15 +35,16 @@ Material:
     - _AmbientHue: 0.25
     - _BandSoftness: 0.04
     - _CloudShadowFade: 1
-    - _CloudShadowFloor: 0.3
+    - _CloudShadowFloor: 0.05
     - _LitEdge: -0.1
     - _ShadowReach: 3
+    - _ShadowSoftness: 1
     - _ShadowTone: 0.74
     - _Sheen: 0.35
     - _SheenWidth: 0.22
     - _SmokeReceiveWeight: 0.9
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
-    - _ShadowColor: {r: 0.12, g: 0.1, b: 0.14, a: 0.28}
+    - _ShadowColor: {r: 0.15, g: 0.15, b: 0.17, a: 0.75}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
