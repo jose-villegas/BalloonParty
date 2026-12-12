@@ -34,7 +34,7 @@ namespace BalloonParty.UI.ClothRibbon
         [SerializeField] [Min(0f)] private float _shadowSpread;
 
         private RibbonCloth _cloth;
-        private float[] _fromEnd = { };
+        private float[] _fromEnd = System.Array.Empty<float>();
 
         public override bool Raycast(Vector2 sp, Camera eventCamera)
         {

@@ -58,7 +58,8 @@ namespace BalloonParty.Editor
     ///     under the balloon. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
     ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their smoke weight: made from
     ///     the card reveal's when missing, with the balloon shadow's strength, a soft edge and a floor that all but
-    ///     hides it between the clouds, and given the shadow's smoke weight at each build. Each ribbon's shadow reaches past the ribbon by half its height.
+    ///     hides it between the clouds, and given the shadow's smoke weight at each build. Each ribbon's shadow
+    ///     reaches past the ribbon by half its height.
     ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
