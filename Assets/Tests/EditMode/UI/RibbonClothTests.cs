@@ -91,6 +91,17 @@ namespace BalloonParty.Tests.UI
         }
 
         [Test]
+        public void PlacedNearAnEdge_TheRibbonLiesTowardTheRoom()
+        {
+            var cloth = new RibbonCloth(_settings, Length);
+            cloth.SetRoom(-200f, 100f);
+            cloth.Place(new Vector3(90f, 0f, 0f));
+
+            Assert.That(cloth.Heading, Is.EqualTo(-1f));
+            Assert.That(cloth.Surface(1f, 0f).x, Is.LessThan(90f));
+        }
+
+        [Test]
         public void SlowDrift_DoesNotTurnTheBreeze()
         {
             var cloth = new RibbonCloth(_settings, Length);

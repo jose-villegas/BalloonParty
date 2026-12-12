@@ -94,11 +94,21 @@ namespace BalloonParty.UI.ClothRibbon
             _roomRight = right;
         }
 
-        /// <summary>Lays the line straight down from <paramref name="anchor" /> and the ribbon out flat, at rest.</summary>
+        /// <summary>
+        ///     Lays the line straight down from <paramref name="anchor" /> and the ribbon out flat, at rest, toward
+        ///     the side with room for it.
+        /// </summary>
         internal void Place(Vector3 anchor)
         {
             _anchor = anchor;
             _accumulator = 0f;
+            if (RoomToward(_headingTarget, anchor.x) < Length
+                && RoomToward(-_headingTarget, anchor.x) > RoomToward(_headingTarget, anchor.x))
+            {
+                _headingTarget = -_headingTarget;
+                _heading = _headingTarget;
+            }
+
             Lay(anchor);
             _placed = true;
         }
