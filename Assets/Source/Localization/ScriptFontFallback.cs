@@ -22,7 +22,8 @@ namespace BalloonParty.Localization
     ///     own fonts as it installs, for the language list, which names each language in its own script's font
     ///     (<see cref="IScriptFonts" />).
     ///     Each list is swapped for a copy, never edited, and put back on dispose, so play in the Editor never leaves a
-    ///     runtime font in TMP's settings asset or in a font asset.
+    ///     runtime font in TMP's settings asset or in a font asset; every font's fallback lookups are forgotten with each
+    ///     swap.
     /// </summary>
     internal sealed class ScriptFontFallback : IScriptFonts, IDisposable
     {
@@ -74,6 +75,7 @@ namespace BalloonParty.Localization
                 face.fallbackFontAssetTable = original;
             }
 
+            ForgetFallbackLookups();
             foreach (var installed in _fonts)
             {
                 Object.Destroy(installed.Font);
@@ -145,6 +147,7 @@ namespace BalloonParty.Localization
                 face.fallbackFontAssetTable = Fallbacks(language, face, original);
             }
 
+            ForgetFallbackLookups();
             if (_filled.Add(language))
             {
                 Fill(language);
@@ -174,6 +177,17 @@ namespace BalloonParty.Localization
             }
 
             return fallbacks;
+        }
+
+        // TMP keeps each character it finds in a fallback in the lookup of the label's font, which would go on drawing
+        // the last language's forms (Japanese kanji under Chinese), and in the Editor would point at fonts destroyed
+        // with play mode; rebuilding a font's lookup from its own characters forgets them.
+        private static void ForgetFallbackLookups()
+        {
+            foreach (var font in UnityEngine.Resources.FindObjectsOfTypeAll<TMP_FontAsset>())
+            {
+                font.ReadFontAssetDefinition();
+            }
         }
 
         private void Fill(Language language)
