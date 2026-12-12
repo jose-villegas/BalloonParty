@@ -1,5 +1,9 @@
 var NAVTREEINDEX146 =
 {
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7ebaf16f1e40f839a226cfbad7299ba17083":[5,0,0,6,11,28,32],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7ebaf31fb13dd0dafafdc5080928bdb92f8d":[5,0,0,6,11,28,37],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7ebaf8fed9f975697e26feccf5fbda9125f2":[5,0,0,6,11,28,19],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#a70fd8bf1148bf059d1e9549b680d3a18":[5,0,0,6,11,27],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a70fd8bf1148bf059d1e9549b680d3a18a29a3922237fd0263dff4affed9b7a637":[5,0,0,6,11,27,2],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a70fd8bf1148bf059d1e9549b680d3a18a5c760ea42fb8dc6b21f4023967f109a8":[5,0,0,6,11,27,1],
 "namespaceBalloonParty_1_1Game_1_1Telemetry.html#a70fd8bf1148bf059d1e9549b680d3a18acb5feb1b7314637725a2e73bdc9f7295":[5,0,0,6,11,27,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX146 =
 "namespaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster.html#afcdc13988dd8dbdd7b8ab7bd2bb92146":[5,0,0,14,0,1,8],
 "namespaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster.html#afcdc13988dd8dbdd7b8ab7bd2bb92146a0eceeb45861f9585dd7a97a3e36f85c6":[5,0,0,14,0,1,8,0],
 "namespaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster.html#afcdc13988dd8dbdd7b8ab7bd2bb92146a22995988de764d7a8cb4165fbff371cb":[5,0,0,14,0,1,8,1],
-"namespaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster.html#afcdc13988dd8dbdd7b8ab7bd2bb92146a93f07b720ebf7d1246512569761a5804":[5,0,0,14,0,1,8,2],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html":[5,0,0,14,1],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#aa3168d8dae75a73e4dd43b5f53db4675":[5,0,0,14,1,19],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#aa3168d8dae75a73e4dd43b5f53db4675a0ae61bd0474e04c9f1195d4baa0213a0":[5,0,0,14,1,19,3],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#aa3168d8dae75a73e4dd43b5f53db4675a46c85769d351aab8660c128825634828":[5,0,0,14,1,19,1]
+"namespaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster.html#afcdc13988dd8dbdd7b8ab7bd2bb92146a93f07b720ebf7d1246512569761a5804":[5,0,0,14,0,1,8,2]
 };

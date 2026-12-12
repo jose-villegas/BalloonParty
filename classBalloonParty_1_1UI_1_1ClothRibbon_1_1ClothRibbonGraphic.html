@@ -166,6 +166,8 @@ Static Package Functions</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a6105f822e535e7d38be1a4417c13d45a" id="r_a6105f822e535e7d38be1a4417c13d45a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6105f822e535e7d38be1a4417c13d45a">AddStrip</a> (VertexHelper vh, bool shadow)</td></tr>
 <tr class="separator:a6105f822e535e7d38be1a4417c13d45a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f44d8011bfc94f874e76b24cd6a688d" id="r_a7f44d8011bfc94f874e76b24cd6a688d"><td class="memItemLeft" align="right" valign="top">Vector2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f44d8011bfc94f874e76b24cd6a688d">EndPush</a> (int column, int columns)</td></tr>
+<tr class="separator:a7f44d8011bfc94f874e76b24cd6a688d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0c725789f875821a74b603cf6f362034" id="r_a0c725789f875821a74b603cf6f362034"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c725789f875821a74b603cf6f362034">MeasureFromEnds</a> (int columns)</td></tr>
 <tr class="separator:a0c725789f875821a74b603cf6f362034"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8dde6d02cfe5bf8cdea08ed381beeda8" id="r_a8dde6d02cfe5bf8cdea08ed381beeda8"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8dde6d02cfe5bf8cdea08ed381beeda8">ShadowPoint</a> (int column, int row, int columns)</td></tr>
@@ -192,6 +194,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a5051bc5ea0e77c53ea6230e44a673a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a49f05e583c8aa3ce14057c14c42708ad" id="r_a49f05e583c8aa3ce14057c14c42708ad"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49f05e583c8aa3ce14057c14c42708ad">_shadowSpread</a></td></tr>
 <tr class="separator:a49f05e583c8aa3ce14057c14c42708ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36cfef4923dcb5131ce14791d380a075" id="r_a36cfef4923dcb5131ce14791d380a075"><td class="memItemLeft" align="right" valign="top">float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36cfef4923dcb5131ce14791d380a075">_span</a> = System.Array.Empty&lt;float&gt;()</td></tr>
+<tr class="separator:a36cfef4923dcb5131ce14791d380a075"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a069058dc59f0ae88bd14b268dbe7afa5" id="r_a069058dc59f0ae88bd14b268dbe7afa5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a069058dc59f0ae88bd14b268dbe7afa5">_tapMargin</a> = 4f</td></tr>
 <tr class="separator:a069058dc59f0ae88bd14b268dbe7afa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -366,6 +370,35 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f44d8011bfc94f874e76b24cd6a688d" name="a7f44d8011bfc94f874e76b24cd6a688d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f44d8011bfc94f874e76b24cd6a688d">&#9670;&#160;</a></span>EndPush()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector2 BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.EndPush </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>column</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -647,6 +680,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._shadowSpread</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a36cfef4923dcb5131ce14791d380a075" name="a36cfef4923dcb5131ce14791d380a075"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36cfef4923dcb5131ce14791d380a075">&#9670;&#160;</a></span>_span</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float [] BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._span = System.Array.Empty&lt;float&gt;()</td>
         </tr>
       </table>
   </td>
