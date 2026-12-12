@@ -187,13 +187,15 @@ namespace BalloonParty.Editor
         // of bubble clusters that reaches FieldReach slots round it. RipeNearSpinners clusters round each spinner
         // ripen RipeAheadSeconds before the shot, long enough to swell and take on their warning colour; one
         // cluster at each field's edge ripens earlier, so that its fuse runs out FoamLeadSeconds into the ball's
-        // flight and it coats the balloons beside it in soap while the clip runs. The clip's length from its aim
-        // line.
+        // flight and it coats the balloons beside it in soap while the clip runs. Lines come in only every
+        // QuietLineSeconds from the dressing to the clip's end, as one would find the full board with no room and
+        // cost a heart. The clip's length from its aim line.
         private const int SpinnersApart = 4;
         private const int FieldReach = 2;
         private const int RipeNearSpinners = 3;
         private const float FoamLeadSeconds = 0.8f;
         private const float RipeAheadSeconds = 2.5f;
+        private const float QuietLineSeconds = 600f;
         private const float BubbleSeconds = 3.5f;
 
         // How often a line comes in during a full board's shot.
@@ -1139,6 +1141,7 @@ namespace BalloonParty.Editor
         // no room for the spinners or one doesn't form.
         private static async Awaitable<bool> DressBubbleField()
         {
+            CheatState.SpawnLineSeconds = QuietLineSeconds;
             if (!await FillBoardPlain())
             {
                 return false;
@@ -2350,7 +2353,8 @@ namespace BalloonParty.Editor
             CheatState.FreeCard = highlight.FreeCard;
 
             // A full board is kept full: lines come in fast behind the lance that clears it.
-            CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds : 0f;
+            CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds
+                : highlight.BubbleField ? QuietLineSeconds : 0f;
             if (!await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot))
             {
                 EndClip();
