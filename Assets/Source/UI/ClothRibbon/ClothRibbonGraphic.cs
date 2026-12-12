@@ -35,6 +35,7 @@ namespace BalloonParty.UI.ClothRibbon
 
         private RibbonCloth _cloth;
         private float[] _fromEnd = System.Array.Empty<float>();
+        private float[] _span = System.Array.Empty<float>();
 
         public override bool Raycast(Vector2 sp, Camera eventCamera)
         {
@@ -123,33 +124,53 @@ namespace BalloonParty.UI.ClothRibbon
         {
             var middle = _cloth.ClothPoint(column, 1);
             var point = middle + (_cloth.ClothPoint(column, row) - middle) * (1f + _shadowSpread);
-            if (column == 0 || column == columns - 1)
-            {
-                // Along the ribbon as drawn (the cloth swings in depth), over two segments: at a notched end the
-                // middle's last one is the notch, too short to give a direction.
-                var inward = column == 0 ? Mathf.Min(2, columns - 1) : Mathf.Max(columns - 3, 0);
-                var outward = ((Vector2)middle - (Vector2)_cloth.ClothPoint(inward, 1)).normalized;
-                point += (Vector3)(outward * (_shadowSpread * _cloth.Height * 0.5f));
-            }
-
-            return point;
+            return point + (Vector3)EndPush(column, columns);
         }
 
-        // Each column's distance along the shadow's middle from its nearer end, in halves of the shadow's height, as
-        // drawn: a ribbon swung edge-on is short on screen, and its shadow's ends fade over what is left of it.
+        // How far an end column of the shadow is pushed out past the ribbon's end: along the ribbon as drawn (the
+        // cloth swings in depth), over two segments, since at a notched end the middle's last one is the notch.
+        private Vector2 EndPush(int column, int columns)
+        {
+            if (column != 0 && column != columns - 1)
+            {
+                return Vector2.zero;
+            }
+
+            var inward = column == 0 ? Mathf.Min(2, columns - 1) : Mathf.Max(columns - 3, 0);
+            var outward = ((Vector2)_cloth.ClothPoint(column, 1) - (Vector2)_cloth.ClothPoint(inward, 1)).normalized;
+            return outward * (_shadowSpread * _cloth.Height * 0.5f);
+        }
+
+        // Each column's distance from the shadow's nearer end, in halves of the shadow's height, as drawn: a ribbon
+        // swung edge-on is short on screen, and its shadow's ends fade over what is left of it. The lesser of the
+        // distance along the ribbon and that across the shadow's span on screen, so where an end folds back over
+        // the ribbon the fold, now the shadow's end, fades out too.
         private void MeasureFromEnds(int columns)
         {
             if (_fromEnd.Length != columns)
             {
                 _fromEnd = new float[columns];
+                _span = new float[columns];
             }
 
+            var last = columns - 1;
+            var axis = (Vector2)_cloth.ClothPoint(last, 1) + EndPush(last, columns) -
+                ((Vector2)_cloth.ClothPoint(0, 1) + EndPush(0, columns));
+            axis = axis.sqrMagnitude > 1e-6f ? axis.normalized : Vector2.right;
             var along = 0f;
-            _fromEnd[0] = 0f;
-            for (var column = 1; column < columns; column++)
+            var low = float.MaxValue;
+            var high = float.MinValue;
+            for (var column = 0; column < columns; column++)
             {
-                along += Vector2.Distance(_cloth.ClothPoint(column - 1, 1), _cloth.ClothPoint(column, 1));
+                if (column > 0)
+                {
+                    along += Vector2.Distance(_cloth.ClothPoint(column - 1, 1), _cloth.ClothPoint(column, 1));
+                }
+
                 _fromEnd[column] = along;
+                _span[column] = Vector2.Dot((Vector2)_cloth.ClothPoint(column, 1) + EndPush(column, columns), axis);
+                low = Mathf.Min(low, _span[column]);
+                high = Mathf.Max(high, _span[column]);
             }
 
             var halfHeight = Mathf.Max(_cloth.Height * 0.5f, 1e-3f);
@@ -157,10 +178,11 @@ namespace BalloonParty.UI.ClothRibbon
             var past = _shadowSpread * halfHeight;
             for (var column = 0; column < columns; column++)
             {
-                var atEnd = column == 0 || column == columns - 1;
-                _fromEnd[column] = atEnd
+                var alongEnd = column == 0 || column == last
                     ? 0f
-                    : (Mathf.Min(_fromEnd[column], along - _fromEnd[column]) + past) / (halfHeight + past);
+                    : Mathf.Min(_fromEnd[column], along - _fromEnd[column]) + past;
+                var spanEnd = Mathf.Min(_span[column] - low, high - _span[column]);
+                _fromEnd[column] = Mathf.Min(alongEnd, spanEnd) / (halfHeight + past);
             }
         }
 
