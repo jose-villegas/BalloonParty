@@ -54,7 +54,8 @@ namespace BalloonParty.Editor
     ///     Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and
     ///     Start over at the bottom. A balloon's line and ribbon are drawn after
     ///     the balloon, whose first child is its shadow: the shadow shifts with the light and must never darken the
-    ///     ribbon hanging under it. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
+    ///     ribbon hanging under it; a ribbon's own shadow is a graphic of its own just before its balloon, so it falls
+    ///     under the balloon. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
     ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight:
     ///     made from the card reveal's when missing and given the shadow's two values at each build.
     ///     <see cref="Build" /> is the menu item's and automation's entry point.
@@ -365,10 +366,22 @@ namespace BalloonParty.Editor
             line.color = White;
             line.raycastTarget = false;
 
+            var material = RibbonMaterial(balloon);
             var ribbon = NewChild("Ribbon", root.transform).AddComponent<ClothRibbonGraphic>();
-            ribbon.material = RibbonMaterial(balloon);
+            ribbon.material = material;
             ribbon.color = RibbonColor;
             ribbon.raycastTarget = false;
+            SetPart(ribbon, ClothRibbonPart.Ribbon);
+
+            // The ribbon's shadow just before the balloon, so it falls under the balloon as the balloon's own does.
+            // The balloon's parent is the root's or the root itself, both centred where the ribbon is.
+            var shadow = NewChild("RibbonShadow", balloon.parent).AddComponent<ClothRibbonGraphic>();
+            shadow.transform.SetSiblingIndex(balloon.GetSiblingIndex());
+            Undo.RegisterCreatedObjectUndo(shadow.gameObject, UndoName);
+            shadow.material = material;
+            shadow.color = RibbonColor;
+            shadow.raycastTarget = false;
+            SetPart(shadow, ClothRibbonPart.Shadow);
             var writing = ribbon.gameObject.AddComponent<ClothRibbonWriting>();
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             var writingObject = new SerializedObject(writing);
@@ -381,9 +394,17 @@ namespace BalloonParty.Editor
             viewObject.FindProperty("_balloon").objectReferenceValue = balloon;
             viewObject.FindProperty("_line").objectReferenceValue = line;
             viewObject.FindProperty("_ribbon").objectReferenceValue = ribbon;
+            viewObject.FindProperty("_ribbonShadow").objectReferenceValue = shadow;
             viewObject.FindProperty("_writing").objectReferenceValue = writing;
             viewObject.ApplyModifiedPropertiesWithoutUndo();
             return view;
+        }
+
+        private static void SetPart(ClothRibbonGraphic graphic, ClothRibbonPart part)
+        {
+            var fields = new SerializedObject(graphic);
+            fields.FindProperty("_part").enumValueIndex = (int)part;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void Stack(LaunchBalloonView view, int rank, int column, params LaunchBalloonView[] others)
@@ -493,6 +514,7 @@ namespace BalloonParty.Editor
                 AddBuilt<LaunchChoiceView>(root, built);
                 AddBuilt<SettingsMenuView>(root, built);
                 AddBuilt<ScoreboardView>(root, built);
+                AddRibbonShadows(root, built);
             }
 
             if (mainButton.OnScaleComplete is UnityEvent press)
@@ -520,6 +542,19 @@ namespace BalloonParty.Editor
             foreach (var root in built)
             {
                 Undo.DestroyObjectImmediate(root);
+            }
+        }
+
+        // The big balloon's ribbon shadow is the button's sibling, outside its view's root.
+        private static void AddRibbonShadows(GameObject root, HashSet<GameObject> built)
+        {
+            foreach (var view in root.GetComponentsInChildren<LaunchBalloonView>(true))
+            {
+                var shadow = new SerializedObject(view).FindProperty("_ribbonShadow").objectReferenceValue;
+                if (shadow is Component component)
+                {
+                    built.Add(component.gameObject);
+                }
             }
         }
 

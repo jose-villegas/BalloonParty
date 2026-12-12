@@ -15,12 +15,16 @@ namespace BalloonParty.Game
     ///     column's share of the width, its ribbon streaming within it. Sits stretched over the launch canvas,
     ///     centred on it, so its own space is the canvas's and
     ///     the balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child
-    ///     or a sibling: the big one's is the Play button itself, where the launch canvas has it.
+    ///     or a sibling: the big one's is the Play button itself, where the launch canvas has it. The ribbon's
+    ///     shadow is a graphic of its own, just before the balloon among its siblings, so it falls under the
+    ///     balloon as the balloon's own shadow does; it falls as far as the balloon's (<c>_shadowShift</c>) and
+    ///     shows while this does.
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
     {
         private static readonly int RotationPivotId = Shader.PropertyToID("_RotationPivot");
         private static readonly int OrbitDistanceId = Shader.PropertyToID("_OrbitDistance");
+        private static readonly int ShadowReachId = Shader.PropertyToID("_ShadowReach");
 
         [Tooltip("The balloon this moves: a child, or a sibling under the same parent.")]
         [SerializeField] private RectTransform _balloon;
@@ -38,6 +42,11 @@ namespace BalloonParty.Game
 
         [SerializeField] private SpringLineGraphic _line;
         [SerializeField] private ClothRibbonGraphic _ribbon;
+
+        [Tooltip("The ribbon's shadow, drawing the same cloth before the balloon; where the ribbon is, in the same " +
+                 "space.")]
+        [SerializeField] private ClothRibbonGraphic _ribbonShadow;
+
         [SerializeField] private ClothRibbonWriting _writing;
 
         [Tooltip("Where the line is tied on, in the balloon's own units from its centre.")]
@@ -83,6 +92,7 @@ namespace BalloonParty.Game
         private int _sharing;
         private Vector2 _balloonAt;
         private float _shadowScale = -1f;
+        private Material _ribbonMaterial;
 
         /// <summary>The room this balloon takes up around its body's centre, in canvas units.</summary>
         internal BalloonReach Reach =>
@@ -110,10 +120,12 @@ namespace BalloonParty.Game
             var canvas = GetComponentInParent<Canvas>(true);
             _canvas = canvas != null ? canvas.rootCanvas.transform : transform;
             CopyLitMaterials();
+            CopyRibbonMaterial();
         }
 
         private void OnEnable()
         {
+            ShowRibbonShadow(true);
             Begin();
         }
 
@@ -130,11 +142,21 @@ namespace BalloonParty.Game
             Tick(Time.deltaTime);
         }
 
+        private void OnDisable()
+        {
+            ShowRibbonShadow(false);
+        }
+
         private void OnDestroy()
         {
             foreach (var lit in _lit)
             {
                 Destroy(lit.Material);
+            }
+
+            if (_ribbonMaterial != null)
+            {
+                Destroy(_ribbonMaterial);
             }
         }
 
@@ -352,13 +374,47 @@ namespace BalloonParty.Game
                     lit.Material.SetFloat(OrbitDistanceId, _shadowShift * scale);
                 }
             }
+
+            // The ribbon's shadow moves in the canvas's space too, so it falls as far as the balloon's.
+            if (_ribbonMaterial != null)
+            {
+                _ribbonMaterial.SetFloat(ShadowReachId, _shadowShift * scale);
+            }
         }
 
         private void Draw()
         {
             _line.Draw(_drift.Cloth);
             _ribbon.Draw(_drift.Cloth);
+            if (_ribbonShadow != null)
+            {
+                _ribbonShadow.Draw(_drift.Cloth);
+            }
+
             _writing.Bend(_drift.Cloth);
+        }
+
+        // The ribbon and its shadow share a copy of their material, whose shadow distance is this balloon's.
+        private void CopyRibbonMaterial()
+        {
+            if (_ribbonShadow == null)
+            {
+                return;
+            }
+
+            _ribbonMaterial = new Material(_ribbonShadow.material) { name = $"{_ribbonShadow.material.name} ({name})" };
+            _ribbon.material = _ribbonMaterial;
+            _ribbonShadow.material = _ribbonMaterial;
+        }
+
+        // The ribbon's shadow is not under this view when it falls under the big balloon, a sibling of the view: it
+        // shows and hides with the view.
+        private void ShowRibbonShadow(bool shown)
+        {
+            if (_ribbonShadow != null)
+            {
+                _ribbonShadow.enabled = shown;
+            }
         }
 
         // The balloon art's light-driven materials turn their highlights about a pivot in the canvas's space, authored

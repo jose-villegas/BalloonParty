@@ -30,8 +30,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
 
         [Header(Drop Shadow)]
         _ShadowColor ("Color", Color) = (0.12, 0.1, 0.14, 0.28)
-        // How far the shadow falls away from the light, in canvas units.
-        _ShadowReach ("Distance", Range(0, 12)) = 3
+        // How far the shadow falls away from the light, in canvas units. A launch ribbon's is set at run time to
+        // its balloon's shadow shift.
+        _ShadowReach ("Distance", Range(0, 64)) = 3
 
         [Header(Cloud Field)]
         // The drop shadow lies on the clouds (and the smoke, by its weight) and fades to the floor between them.

@@ -7,7 +7,9 @@ namespace BalloonParty.UI.ClothRibbon
     ///     Draws a <see cref="RibbonCloth" />'s ribbon: its three rows of points as a strip, notched at both ends,
     ///     seen from whichever side faces the screen. It feeds <c>BalloonParty/Sprite/CelRibbon</c> what
     ///     <c>RibbonGraphic</c> does (how far each fold turns, the row, and a copy of the strip for the drop shadow),
-    ///     the turn read from the cloth's normal. The cloth is simulated in this graphic's own local space.
+    ///     the turn read from the cloth's normal, or only one of the two (<see cref="ClothRibbonPart" />). The cloth
+    ///     is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where
+    ///     this one does.
     /// </summary>
     [RequireComponent(typeof(CanvasRenderer))]
     public class ClothRibbonGraphic : MaskableGraphic
@@ -20,6 +22,9 @@ namespace BalloonParty.UI.ClothRibbon
         [Tooltip("As a raycast target, how far past its long edges the ribbon still takes a tap, in canvas units. " +
                  "The rect must cover wherever the ribbon goes: the raycaster tests that first.")]
         [SerializeField] [Min(0f)] private float _tapMargin = 4f;
+
+        [Tooltip("The ribbon with its shadow under it, the ribbon alone, or the shadow alone.")]
+        [SerializeField] private ClothRibbonPart _part = ClothRibbonPart.RibbonAndShadow;
 
         private RibbonCloth _cloth;
 
@@ -75,8 +80,15 @@ namespace BalloonParty.UI.ClothRibbon
             }
 
             // The shadow's copy first, so it draws under the ribbon; BalloonParty/Sprite/CelRibbon moves it.
-            AddStrip(vh, true);
-            AddStrip(vh, false);
+            if (_part != ClothRibbonPart.Ribbon)
+            {
+                AddStrip(vh, true);
+            }
+
+            if (_part != ClothRibbonPart.Shadow)
+            {
+                AddStrip(vh, false);
+            }
         }
 
         // A column's two edge points, flat on the screen, each pushed out across the ribbon by the margin.
