@@ -198,7 +198,7 @@ The mechanic</h2>
 </div><!-- fragment --><h3><a class="anchor" id="autotoc_md981"></a>
 Ripening and the fuse</h3>
 <p>A cluster is ripe when its count reaches <code>BubbleMergeMax</code>: the existing cap is the threshold, with no second number. Ripening starts a fuse of <code>FuseSeconds</code> (6) on <code>ISpawnClock.SecondsOnLevel</code>, held as a deadline.</p>
-<p>The fuse is in seconds on the level clock, not in spawn lines. Lines arrive anywhere from 0.55 s to 1.7 s apart, and their rate is multiplied by things the player cannot see (up to 8 times faster on a sparse board, 3 times faster in flight, slower in a breather). The level clock holds through exactly the moments a timed threat would be unfair: pause, the level-up cinematic, game over.</p>
+<p>The fuse is in seconds on the level clock, not in spawn lines. Lines arrive anywhere from 0.55 s to 1.42 s apart, and their rate is multiplied by things the player cannot see (up to 8 times faster on a sparse board, 3 times faster in flight, slower in a breather). The level clock holds through exactly the moments a timed threat would be unfair: pause, the level-up cinematic, game over.</p>
 <h3><a class="anchor" id="autotoc_md982"></a>
 Merging on the beat</h3>
 <p>Clusters merge on the board's rhythm (decision 19), the one the unbreakables keep: a beat is <code>IUnbreakableFormationSettings.BeatSeconds</code> (1.7 s of play), an unbreakable snake steps on the beat and half a beat in, and two beats make a cycle. The bubbles' <b>off-beat</b> falls <code>MergeOffBeat</code> (0.25) of a beat after each beat: a quarter beat, between the snake's two steps, so a merge never lands on a snake's step.</p>
