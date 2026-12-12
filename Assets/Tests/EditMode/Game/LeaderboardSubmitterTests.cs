@@ -21,6 +21,9 @@ namespace BalloonParty.Tests.Game
     [TestFixture]
     public class LeaderboardSubmitterTests
     {
+        private static readonly LeaderboardTarget World = LeaderboardTarget.World(LeaderboardBoard.Live);
+        private static readonly LeaderboardTarget Brazil = LeaderboardTarget.In(LeaderboardBoard.Live, "BR");
+
         private readonly ReactiveProperty<int> _level = new(1);
         private readonly ReactiveProperty<int> _hearts = new(3);
 
@@ -51,7 +54,7 @@ namespace BalloonParty.Tests.Game
             CollectionAssert.AreEqual(
                 new[] { LeaderboardEntry.Reached(2, 61.5d).Pack(), LeaderboardEntry.Reached(3, 140d).Pack() },
                 _service.Sent);
-            Assert.IsFalse(_unsent.TryLoad(out _, out _), "sent, so nothing waits");
+            Assert.IsFalse(_unsent.TryLoad(World, out _), "sent, so nothing waits");
         }
 
         [Test]
@@ -95,8 +98,7 @@ namespace BalloonParty.Tests.Game
             Begin(level: 4, seconds: 200d);
             Begin(level: 5, seconds: 260d);
 
-            Assert.IsTrue(_unsent.TryLoad(out var board, out var kept));
-            Assert.AreEqual(LeaderboardBoard.Live, board);
+            Assert.IsTrue(_unsent.TryLoad(World, out var kept));
             Assert.AreEqual(LeaderboardEntry.Reached(5, 260d).Pack(), kept);
         }
 
@@ -104,13 +106,13 @@ namespace BalloonParty.Tests.Game
         public void AWorseScore_DoesNotReplaceTheKeptOne()
         {
             var better = LeaderboardEntry.Reached(9, 500d).Pack();
-            _unsent.Write(LeaderboardBoard.Live, better);
+            _unsent.Write(World, better);
             _service.Accepts = false;
             NewSubmitter();
 
             Begin(level: 3, seconds: 100d);
 
-            Assert.IsTrue(_unsent.TryLoad(out _, out var kept));
+            Assert.IsTrue(_unsent.TryLoad(World, out var kept));
             Assert.AreEqual(better, kept);
         }
 
@@ -118,7 +120,7 @@ namespace BalloonParty.Tests.Game
         public void AWorseScore_SendsTheKeptBetterOneInstead()
         {
             var better = LeaderboardEntry.Reached(9, 500d).Pack();
-            _unsent.Write(LeaderboardBoard.Live, better);
+            _unsent.Write(World, better);
             _service.Accepts = false;
             NewSubmitter();
             _service.Accepts = true;
@@ -126,7 +128,7 @@ namespace BalloonParty.Tests.Game
             Begin(level: 3, seconds: 100d);
 
             CollectionAssert.AreEqual(new[] { better }, _service.Sent);
-            Assert.IsFalse(_unsent.TryLoad(out _, out _));
+            Assert.IsFalse(_unsent.TryLoad(World, out _));
         }
 
         [Test]
@@ -142,7 +144,7 @@ namespace BalloonParty.Tests.Game
             Begin(level: 5, seconds: 260d);
             firstSend.TrySetResult(true);
 
-            Assert.IsTrue(_unsent.TryLoad(out _, out var kept), "level 5 wasn't sent: it must wait");
+            Assert.IsTrue(_unsent.TryLoad(World, out var kept), "level 5 wasn't sent: it must wait");
             Assert.AreEqual(LeaderboardEntry.Reached(5, 260d).Pack(), kept);
         }
 
@@ -150,19 +152,19 @@ namespace BalloonParty.Tests.Game
         public void TheNextLaunch_SignedIn_SendsTheKeptScore_AndLetsItGoOnceSent()
         {
             var kept = LeaderboardEntry.Reached(7, 420d).Pack();
-            _unsent.Write(LeaderboardBoard.Live, kept);
+            _unsent.Write(World, kept);
 
             NewSubmitter();
 
             CollectionAssert.AreEqual(new[] { kept }, _service.Sent);
-            Assert.IsFalse(_unsent.TryLoad(out _, out _));
+            Assert.IsFalse(_unsent.TryLoad(World, out _));
         }
 
         [Test]
         public void AKeptScore_WaitsWhileSignedOut_AndGoesAtSignIn()
         {
             var kept = LeaderboardEntry.Reached(7, 420d).Pack();
-            _unsent.Write(LeaderboardBoard.Live, kept);
+            _unsent.Write(World, kept);
             _service.Signed.Value = false;
             NewSubmitter();
             Assert.IsEmpty(_service.Sent);
@@ -170,7 +172,7 @@ namespace BalloonParty.Tests.Game
             _service.Signed.Value = true;
 
             CollectionAssert.AreEqual(new[] { kept }, _service.Sent);
-            Assert.IsFalse(_unsent.TryLoad(out _, out _));
+            Assert.IsFalse(_unsent.TryLoad(World, out _));
         }
 
         [Test]
@@ -194,7 +196,7 @@ namespace BalloonParty.Tests.Game
 
             Begin(level: 4, seconds: 200d);
 
-            Assert.IsTrue(_unsent.TryLoad(out _, out var kept));
+            Assert.IsTrue(_unsent.TryLoad(World, out var kept));
             Assert.AreEqual(LeaderboardEntry.Reached(4, 200d).Pack(), kept);
         }
 
@@ -205,10 +207,64 @@ namespace BalloonParty.Tests.Game
 
             Begin(level: 2, seconds: 30d);
 
-            CollectionAssert.AreEqual(new[] { LeaderboardBoard.Test }, _service.Boards);
+            CollectionAssert.AreEqual(new[] { LeaderboardTarget.World(LeaderboardBoard.Test) }, _service.Targets);
         }
 
-        private void NewSubmitter(LeaderboardBoard board = LeaderboardBoard.Live)
+        [Test]
+        public void APlayerInACountryWithABoard_SendsToTheWorldsAndTheCountrys()
+        {
+            NewSubmitter(country: "BR");
+
+            Begin(level: 2, seconds: 30d);
+
+            CollectionAssert.AreEqual(new[] { World, Brazil }, _service.Targets);
+            CollectionAssert.AreEqual(new[] { LeaderboardEntry.Reached(2, 30d).Pack(), LeaderboardEntry.Reached(2, 30d).Pack() },
+                _service.Sent);
+        }
+
+        [Test]
+        public void ACountryBoardThatCantBeSentTo_KeepsItsScore_WhileTheWorldsIsDone()
+        {
+            _service.Refused.Add(Brazil);
+            NewSubmitter(country: "BR");
+
+            Begin(level: 4, seconds: 200d);
+
+            Assert.IsFalse(_unsent.TryLoad(World, out _), "the world's board has it");
+            Assert.IsTrue(_unsent.TryLoad(Brazil, out var kept), "the country's waits");
+            Assert.AreEqual(LeaderboardEntry.Reached(4, 200d).Pack(), kept);
+        }
+
+        [Test]
+        public void AtSignIn_EachBoardsKeptScoreGoesToItsBoard()
+        {
+            var world = LeaderboardEntry.Reached(7, 420d).Pack();
+            var brazil = LeaderboardEntry.Reached(6, 300d).Pack();
+            _unsent.Write(World, world);
+            _unsent.Write(Brazil, brazil);
+            _service.Signed.Value = false;
+            NewSubmitter(country: "BR");
+
+            _service.Signed.Value = true;
+
+            CollectionAssert.AreEqual(new[] { World, Brazil }, _service.Targets);
+            CollectionAssert.AreEqual(new[] { world, brazil }, _service.Sent);
+            Assert.IsFalse(_unsent.TryLoad(Brazil, out _));
+        }
+
+        [Test]
+        public void AScoreKeptForACountryThePhoneHasLeft_StaysUnsent()
+        {
+            var unitedStates = LeaderboardTarget.In(LeaderboardBoard.Live, "US");
+            _unsent.Write(unitedStates, LeaderboardEntry.Reached(7, 420d).Pack());
+
+            NewSubmitter(country: "BR");
+
+            Assert.IsEmpty(_service.Sent);
+            Assert.IsTrue(_unsent.TryLoad(unitedStates, out _));
+        }
+
+        private void NewSubmitter(LeaderboardBoard board = LeaderboardBoard.Live, string country = "")
         {
             var levelProgress = Substitute.For<ILevelProgress>();
             levelProgress.Level.Returns(_level);
@@ -221,7 +277,7 @@ namespace BalloonParty.Tests.Game
                 .Returns(Substitute.For<IDisposable>());
 
             var submitter = new LeaderboardSubmitter(_service, _unsent, _clock, levelProgress, health, subscriber,
-                board);
+                new LeaderboardTargets(board, country));
             submitter.Start();
         }
 
@@ -235,7 +291,10 @@ namespace BalloonParty.Tests.Game
         private sealed class FakeService : ILeaderboardService
         {
             internal readonly List<long> Sent = new();
-            internal readonly List<LeaderboardBoard> Boards = new();
+            internal readonly List<LeaderboardTarget> Targets = new();
+
+            // Boards that turn a score away, as one unreachable would.
+            internal readonly HashSet<LeaderboardTarget> Refused = new();
             internal readonly ReactiveProperty<bool> Signed = new(true);
 
             internal bool Accepts { get; set; } = true;
@@ -253,7 +312,7 @@ namespace BalloonParty.Tests.Game
             }
 
             // As the service does, nothing goes while the player is signed out.
-            public UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct)
+            public UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
             {
                 if (Throws)
                 {
@@ -270,16 +329,17 @@ namespace BalloonParty.Tests.Game
                     return Pending.Task;
                 }
 
-                if (Accepts)
+                var accepts = Accepts && !Refused.Contains(target);
+                if (accepts)
                 {
                     Sent.Add(value);
-                    Boards.Add(board);
+                    Targets.Add(target);
                 }
 
-                return UniTask.FromResult(Accepts);
+                return UniTask.FromResult(accepts);
             }
 
-            public UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+            public UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
                 CancellationToken ct)
             {
                 return UniTask.FromResult(LeaderboardPage.Without(LeaderboardStatus.Unavailable));
@@ -288,25 +348,21 @@ namespace BalloonParty.Tests.Game
 
         private sealed class MemoryUnsentStore : IUnsentScoreStore
         {
-            private LeaderboardBoard _board;
-            private long? _value;
+            private readonly Dictionary<LeaderboardTarget, long> _kept = new();
 
-            public bool TryLoad(out LeaderboardBoard board, out long value)
+            public bool TryLoad(LeaderboardTarget target, out long value)
             {
-                board = _board;
-                value = _value ?? 0L;
-                return _value.HasValue;
+                return _kept.TryGetValue(target, out value);
             }
 
-            public void Write(LeaderboardBoard board, long value)
+            public void Write(LeaderboardTarget target, long value)
             {
-                _board = board;
-                _value = value;
+                _kept[target] = value;
             }
 
-            public void Clear()
+            public void Clear(LeaderboardTarget target)
             {
-                _value = null;
+                _kept.Remove(target);
             }
         }
     }

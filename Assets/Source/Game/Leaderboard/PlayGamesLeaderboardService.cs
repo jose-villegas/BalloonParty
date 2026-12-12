@@ -59,17 +59,17 @@ namespace BalloonParty.Game.Leaderboard
             return done.Task.AttachExternalCancellation(ct);
         }
 
-        public UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct)
+        public UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
         {
             if (!_signedIn.Value)
             {
                 return UniTask.FromResult(false);
             }
 
-            var id = LeaderboardBoards.IdIn(_settings, board);
+            var id = LeaderboardBoards.IdIn(_settings, target);
             if (string.IsNullOrWhiteSpace(id))
             {
-                Log.Warn("Leaderboard", $"No id for the {board} board in the leaderboard settings: nothing sent");
+                Log.Warn("Leaderboard", $"No id for the {target} board in the leaderboard settings: nothing sent");
                 return UniTask.FromResult(false);
             }
 
@@ -78,7 +78,7 @@ namespace BalloonParty.Game.Leaderboard
             return done.Task.AttachExternalCancellation(ct);
         }
 
-        public async UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+        public async UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
             CancellationToken ct)
         {
             if (!_signedIn.Value)
@@ -86,7 +86,7 @@ namespace BalloonParty.Game.Leaderboard
                 return LeaderboardPage.Without(LeaderboardStatus.SignedOut);
             }
 
-            var id = LeaderboardBoards.IdIn(_settings, board);
+            var id = LeaderboardBoards.IdIn(_settings, target);
             if (string.IsNullOrWhiteSpace(id))
             {
                 return LeaderboardPage.Without(LeaderboardStatus.Unavailable);
@@ -106,7 +106,7 @@ namespace BalloonParty.Game.Leaderboard
                 scores = await loaded.Task.AttachExternalCancellation(waiting.Token);
                 if (scores == null || !scores.Valid)
                 {
-                    Log.Warn("Leaderboard", $"Play Games couldn't load the {board} board: {scores?.Status}");
+                    Log.Warn("Leaderboard", $"Play Games couldn't load the {target} board: {scores?.Status}");
                     return LeaderboardPage.Without(LeaderboardStatus.Failed);
                 }
 
@@ -115,7 +115,7 @@ namespace BalloonParty.Game.Leaderboard
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
-                Log.Warn("Leaderboard", $"Play Games didn't answer for the {board} board in {LoadTimeoutSeconds} s");
+                Log.Warn("Leaderboard", $"Play Games didn't answer for the {target} board in {LoadTimeoutSeconds} s");
                 return LeaderboardPage.Without(LeaderboardStatus.Failed);
             }
 

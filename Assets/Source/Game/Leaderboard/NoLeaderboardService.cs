@@ -9,12 +9,16 @@ namespace BalloonParty.Game.Leaderboard
     /// <summary>
     ///     Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): no one
     ///     signs in, and a score goes nowhere and counts as sent, so nothing waits to be sent again. In the Editor and
-    ///     a build with checks it serves a made-up page, the same every time, so the scoreboard can be seen and tried
-    ///     without a device; a release build has no board to show (<see cref="LeaderboardStatus.Unavailable" />).
+    ///     a build with checks it serves a made-up page, the same every time (a country's shorter than the world's),
+    ///     so the scoreboard can be seen and tried without a device; a release build has no board to show
+    ///     (<see cref="LeaderboardStatus.Unavailable" />).
     /// </summary>
     internal sealed class NoLeaderboardService : ILeaderboardService
     {
         private const long SamplePlayerRank = 23;
+
+        // A country's made-up page has fewer players than the world's, so a switch between them shows.
+        private const int CountryPlayers = 4;
 
         // The made-up page's players, top first.
         private static readonly string[] SampleNames =
@@ -31,18 +35,18 @@ namespace BalloonParty.Game.Leaderboard
             return UniTask.FromResult(false);
         }
 
-        public UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct)
+        public UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
         {
             var entry = LeaderboardEntry.Unpack(value);
-            Log.Info("Leaderboard", $"No leaderboard: level {entry.Level} at {entry.Seconds:0.0} s to {board} goes nowhere");
+            Log.Info("Leaderboard", $"No leaderboard: level {entry.Level} at {entry.Seconds:0.0} s to {target} goes nowhere");
             return UniTask.FromResult(true);
         }
 
-        public UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+        public UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
             CancellationToken ct)
         {
 #if UNITY_EDITOR || UNITY_ENABLE_CHECKS
-            return UniTask.FromResult(SamplePage(span, count));
+            return UniTask.FromResult(SamplePage(span, target.IsWorld ? count : Math.Min(count, CountryPlayers)));
 #else
             return UniTask.FromResult(LeaderboardPage.Without(LeaderboardStatus.Unavailable));
 #endif

@@ -8,7 +8,6 @@ using BalloonParty.Shared.Messages;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
 using UniRx;
-using VContainer;
 using VContainer.Unity;
 
 namespace BalloonParty.Game.Leaderboard
@@ -18,10 +17,11 @@ namespace BalloonParty.Game.Leaderboard
     ///     clock then (<see cref="LeaderboardEntry" />). The service keeps each player's best, so sending every level
     ///     costs nothing and a run that is never finished still counts. A run resumed from a save written before the
     ///     clock (<see cref="IRunClock.Ranked" /> false) sends nothing, and a level begun after the loss doesn't
-    ///     count. Each score is kept as the best unsent one (<see cref="IUnsentScoreStore" />) before it goes, and let
-    ///     go once the service has it, so one that can't be sent goes again once the player is signed in, at this
-    ///     launch or a later one. A build with cheats sends to the test board. Not registered in a run that plays
-    ///     itself.
+    ///     count. Each score goes to the world's board and, when the player's country has one, to the country's
+    ///     (<see cref="LeaderboardTargets" />). For each board it is kept as the best unsent one
+    ///     (<see cref="IUnsentScoreStore" />) before it goes, and let go once the service has it, so one that can't be
+    ///     sent goes again once the player is signed in, at this launch or a later one. A build with cheats sends to
+    ///     the test board. Not registered in a run that plays itself.
     /// </summary>
     internal sealed class LeaderboardSubmitter : IStartable, IDisposable
     {
@@ -34,30 +34,18 @@ namespace BalloonParty.Game.Leaderboard
         private readonly ILevelProgress _levelProgress;
         private readonly IPlayerHealth _health;
         private readonly ISubscriber<LevelTransitionCompletedMessage> _transitionSubscriber;
-        private readonly LeaderboardBoard _board;
+        private readonly LeaderboardTargets _targets;
         private readonly CancellationTokenSource _lifetime = new();
         private readonly CompositeDisposable _subscriptions = new();
 
-        [Inject]
         public LeaderboardSubmitter(
             ILeaderboardService service,
             IUnsentScoreStore unsent,
             IRunClock clock,
             ILevelProgress levelProgress,
             IPlayerHealth health,
-            ISubscriber<LevelTransitionCompletedMessage> transitionSubscriber)
-            : this(service, unsent, clock, levelProgress, health, transitionSubscriber, LeaderboardBoards.ForThisBuild())
-        {
-        }
-
-        internal LeaderboardSubmitter(
-            ILeaderboardService service,
-            IUnsentScoreStore unsent,
-            IRunClock clock,
-            ILevelProgress levelProgress,
-            IPlayerHealth health,
             ISubscriber<LevelTransitionCompletedMessage> transitionSubscriber,
-            LeaderboardBoard board)
+            LeaderboardTargets targets)
         {
             _service = service;
             _unsent = unsent;
@@ -65,7 +53,7 @@ namespace BalloonParty.Game.Leaderboard
             _levelProgress = levelProgress;
             _health = health;
             _transitionSubscriber = transitionSubscriber;
-            _board = board;
+            _targets = targets;
         }
 
         public void Start()
@@ -82,11 +70,16 @@ namespace BalloonParty.Game.Leaderboard
             _subscriptions.Dispose();
         }
 
+        // A score kept for a board this launch doesn't send to (the other build's, or a country the phone has left)
+        // stays where it is.
         private void SendKept()
         {
-            if (_unsent.TryLoad(out var board, out var value))
+            foreach (var target in _targets.All)
             {
-                SendAsync(board, value).Forget();
+                if (_unsent.TryLoad(target, out var value))
+                {
+                    SendAsync(target, value).Forget();
+                }
             }
         }
 
@@ -100,40 +93,42 @@ namespace BalloonParty.Game.Leaderboard
             }
 
             var value = LeaderboardEntry.Reached(level, _clock.Seconds).Pack();
-            long best;
-            try
+            foreach (var target in _targets.All)
             {
-                best = KeepBest(_board, value);
-            }
-            catch (Exception e)
-            {
-                // Inside the transition's own publish: a failed write must not keep the level from starting.
-                Log.Warn("Leaderboard", $"Keeping the score failed, sending it anyway: {e.Message}");
-                best = value;
-            }
+                long best;
+                try
+                {
+                    best = KeepBest(target, value);
+                }
+                catch (Exception e)
+                {
+                    // Inside the transition's own publish: a failed write must not keep the level from starting.
+                    Log.Warn("Leaderboard", $"Keeping the score failed, sending it anyway: {e.Message}");
+                    best = value;
+                }
 
-            SendAsync(_board, best).Forget();
+                SendAsync(target, best).Forget();
+            }
         }
 
-        // One slot: a build sends to one board, so a score kept for the other came from another build and gives way.
         // Returns the best score for this board, kept or new, as the one worth sending.
-        private long KeepBest(LeaderboardBoard board, long value)
+        private long KeepBest(LeaderboardTarget target, long value)
         {
-            if (_unsent.TryLoad(out var keptBoard, out var kept) && keptBoard == board && kept >= value)
+            if (_unsent.TryLoad(target, out var kept) && kept >= value)
             {
                 return kept;
             }
 
-            _unsent.Write(board, value);
+            _unsent.Write(target, value);
             return value;
         }
 
-        private async UniTaskVoid SendAsync(LeaderboardBoard board, long value)
+        private async UniTaskVoid SendAsync(LeaderboardTarget target, long value)
         {
             bool sent;
             try
             {
-                sent = await _service.SubmitAsync(board, value, _lifetime.Token);
+                sent = await _service.SubmitAsync(target, value, _lifetime.Token);
             }
             catch (OperationCanceledException)
             {
@@ -141,7 +136,7 @@ namespace BalloonParty.Game.Leaderboard
             }
             catch (Exception e)
             {
-                Log.Warn("Leaderboard", $"Sending to {board} failed, kept for later: {e.Message}");
+                Log.Warn("Leaderboard", $"Sending to {target} failed, kept for later: {e.Message}");
                 return;
             }
 
@@ -151,9 +146,9 @@ namespace BalloonParty.Game.Leaderboard
             }
 
             // Only a kept score no better than this one is done with: a better one may have come in meanwhile.
-            if (_unsent.TryLoad(out var keptBoard, out var kept) && keptBoard == board && kept <= value)
+            if (_unsent.TryLoad(target, out var kept) && kept <= value)
             {
-                _unsent.Clear();
+                _unsent.Clear(target);
             }
         }
     }

@@ -27,6 +27,9 @@ namespace BalloonParty.Tests.Game
             "scoreboard.offline = Sin conexión\nscoreboard.signed_out = Sin sesión\nscoreboard.empty = Vacío\n" +
             "scoreboard.unavailable = No disponible";
 
+        private static readonly LeaderboardTarget World = LeaderboardTarget.World(LeaderboardBoard.Live);
+        private static readonly LeaderboardTarget Brazil = LeaderboardTarget.In(LeaderboardBoard.Live, "BR");
+
         private FakeView _view;
         private FakeService _service;
         private Localizer _localizer;
@@ -38,7 +41,7 @@ namespace BalloonParty.Tests.Game
             _view = new FakeView();
             _service = new FakeService();
             _localizer = TestLocalizer.Create(English, Spanish);
-            _scoreboard = new Scoreboard(_view, _service, _localizer, LeaderboardBoard.Live);
+            _scoreboard = new Scoreboard(_view, _service, _localizer, new LeaderboardTargets(LeaderboardBoard.Live, ""));
         }
 
         [TearDown]
@@ -64,6 +67,68 @@ namespace BalloonParty.Tests.Game
             Assert.That(_view.Rows[0].Name, Is.EqualTo("Mango"));
             Assert.That(_view.Rows[0].Reached, Is.EqualTo("Level 14 in 12:31"), "the time is cut to the second");
             Assert.That(_view.State, Is.Null, "no line in the list's place");
+        }
+
+        [Test]
+        public void Opening_WithoutACountryBoard_ShowsTheWorldsAlone()
+        {
+            _scoreboard.Open();
+
+            Assert.That(_view.Country, Is.Empty, "no country tab");
+            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
+        }
+
+        [Test]
+        public void Opening_WithACountryBoard_ShowsItsTab_AndStartsOnTheWorlds()
+        {
+            WithCountry("BR");
+
+            _scoreboard.Open();
+
+            Assert.That(_view.Country, Is.EqualTo("BR"));
+            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
+        }
+
+        [Test]
+        public void ChoosingTheCountry_LoadsItsBoard_OnTheSpanChosen()
+        {
+            WithCountry("BR");
+            _scoreboard.Open();
+            _view.Tabs.OnNext(LeaderboardSpan.Today);
+
+            _view.Boards.OnNext(ScoreboardBoard.Country);
+
+            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.Country));
+            Assert.That(_view.Tab, Is.EqualTo(LeaderboardSpan.Today));
+            Assert.That(_service.Targets[^1], Is.EqualTo(Brazil));
+            Assert.That(_service.Asked[^1], Is.EqualTo(LeaderboardSpan.Today));
+        }
+
+        [Test]
+        public void ChoosingTheCountry_WithoutABoard_DoesNothing()
+        {
+            _scoreboard.Open();
+
+            _view.Boards.OnNext(ScoreboardBoard.Country);
+
+            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
+        }
+
+        [Test]
+        public void Reopening_ShowsTheBoardLastChosen()
+        {
+            WithCountry("BR");
+            _scoreboard.Open();
+            _view.Boards.OnNext(ScoreboardBoard.Country);
+            _scoreboard.Close();
+
+            _scoreboard.Open();
+
+            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.Country));
+            Assert.That(_service.Targets[^1], Is.EqualTo(Brazil));
         }
 
         [Test]
@@ -345,19 +410,30 @@ namespace BalloonParty.Tests.Game
             return new LeaderboardPage(rows, false, default);
         }
 
+        private void WithCountry(string country)
+        {
+            _scoreboard.Dispose();
+            _scoreboard = new Scoreboard(_view, _service, _localizer, new LeaderboardTargets(LeaderboardBoard.Live, country));
+        }
+
         private sealed class FakeView : IScoreboardView
         {
+            internal readonly Subject<ScoreboardBoard> Boards = new();
             internal readonly Subject<LeaderboardSpan> Tabs = new();
             internal readonly Subject<Unit> SignIn = new();
             internal readonly Subject<Unit> Done = new();
 
             internal bool Shown { get; private set; }
+            internal string Country { get; private set; }
+            internal ScoreboardBoard Board { get; private set; }
             internal LeaderboardSpan Tab { get; private set; }
             internal IReadOnlyList<ScoreboardRow> Rows { get; private set; }
             internal bool HasPinned { get; private set; }
             internal ScoreboardRow Pinned { get; private set; }
             internal string State { get; private set; }
             internal bool OffersSignIn { get; private set; }
+
+            public IObservable<ScoreboardBoard> BoardChosen => Boards;
 
             public IObservable<LeaderboardSpan> TabChosen => Tabs;
 
@@ -373,6 +449,16 @@ namespace BalloonParty.Tests.Game
             public void Hide()
             {
                 Shown = false;
+            }
+
+            public void ShowBoards(string country)
+            {
+                Country = country;
+            }
+
+            public void ShowBoard(ScoreboardBoard board)
+            {
+                Board = board;
             }
 
             public void ShowTab(LeaderboardSpan span)
@@ -398,6 +484,7 @@ namespace BalloonParty.Tests.Game
 
         private sealed class FakeService : ILeaderboardService
         {
+            internal readonly List<LeaderboardTarget> Targets = new();
             internal readonly List<LeaderboardSpan> Asked = new();
             internal readonly List<int> Counts = new();
             internal readonly ReactiveProperty<bool> Signed = new(false);
@@ -421,14 +508,15 @@ namespace BalloonParty.Tests.Game
                 return UniTask.FromResult(SignsIn);
             }
 
-            public UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct)
+            public UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
             {
                 return UniTask.FromResult(true);
             }
 
-            public UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+            public UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
                 CancellationToken ct)
             {
+                Targets.Add(target);
                 Asked.Add(span);
                 Counts.Add(count);
                 if (Throws)

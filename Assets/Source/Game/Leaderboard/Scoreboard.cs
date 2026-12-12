@@ -10,8 +10,10 @@ using UniRx;
 namespace BalloonParty.Game.Leaderboard
 {
     /// <summary>
-    ///     What the scoreboard screen does: opens on the tab last shown (All time the first time), loads that tab's
-    ///     page through <see cref="ILeaderboardService" /> with a loading line meanwhile, and shows its rows unpacked
+    ///     What the scoreboard screen does: opens on the board and the tab last shown (the world's and All time the
+    ///     first time; the player's country's board has a tab beside the world's when it has one,
+    ///     <see cref="LeaderboardTargets" />), loads that tab's page through <see cref="ILeaderboardService" /> with a
+    ///     loading line meanwhile, and shows its rows unpacked
     ///     (<see cref="LeaderboardEntry" />): rank, name, and the level reached with the time it took. The player's own
     ///     row is marked, and pinned under the list when they stand below it. A page that didn't load shows one line
     ///     in its place: not signed in, with the sign-in button; no connection; no board here; or no scores yet. The
@@ -26,22 +28,24 @@ namespace BalloonParty.Game.Leaderboard
         private readonly IScoreboardView _view;
         private readonly ILeaderboardService _service;
         private readonly ILocalizer _localizer;
-        private readonly LeaderboardBoard _board;
+        private readonly LeaderboardTargets _targets;
         private readonly CompositeDisposable _subscriptions = new();
         private readonly CancellationTokenSource _lifetime = new();
 
+        private ScoreboardBoard _board = ScoreboardBoard.World;
         private LeaderboardSpan _span = LeaderboardSpan.AllTime;
         private bool _open;
         private int _asked;
         private Action _shown;
 
         internal Scoreboard(IScoreboardView view, ILeaderboardService service, ILocalizer localizer,
-            LeaderboardBoard board)
+            LeaderboardTargets targets)
         {
             _view = view;
             _service = service;
             _localizer = localizer;
-            _board = board;
+            _targets = targets;
+            _view.BoardChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.TabChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.SignInPressed.Subscribe(_ => SignInAsync().Forget()).AddTo(_subscriptions);
             _service.SignedIn.Skip(1).Where(signedIn => signedIn).Subscribe(_ => SignedIn()).AddTo(_subscriptions);
@@ -60,6 +64,7 @@ namespace BalloonParty.Game.Leaderboard
         {
             _open = true;
             _view.Show();
+            _view.ShowBoards(_targets.HasCountry ? _targets.Country.Country : string.Empty);
             Load();
         }
 
@@ -83,6 +88,17 @@ namespace BalloonParty.Game.Leaderboard
                 : string.Format(CultureInfo.InvariantCulture, "{0}:{1:00}", minutes, rest);
         }
 
+        private void Choose(ScoreboardBoard board)
+        {
+            if (!_open || (board == ScoreboardBoard.Country && !_targets.HasCountry))
+            {
+                return;
+            }
+
+            _board = board;
+            Load();
+        }
+
         private void Choose(LeaderboardSpan span)
         {
             if (!_open)
@@ -97,17 +113,19 @@ namespace BalloonParty.Game.Leaderboard
         private void Load()
         {
             var asked = ++_asked;
+            var target = _board == ScoreboardBoard.Country && _targets.HasCountry ? _targets.Country : _targets.World;
+            _view.ShowBoard(target.IsWorld ? ScoreboardBoard.World : ScoreboardBoard.Country);
             _view.ShowTab(_span);
             Show(() => _view.ShowState(_localizer.Get(LocalizationKeys.Scoreboard.Loading), false));
-            LoadAsync(asked, _span).Forget();
+            LoadAsync(asked, target, _span).Forget();
         }
 
-        private async UniTaskVoid LoadAsync(int asked, LeaderboardSpan span)
+        private async UniTaskVoid LoadAsync(int asked, LeaderboardTarget target, LeaderboardSpan span)
         {
             LeaderboardPage page;
             try
             {
-                page = await _service.LoadAsync(_board, span, RowCount, _lifetime.Token);
+                page = await _service.LoadAsync(target, span, RowCount, _lifetime.Token);
             }
             catch (OperationCanceledException)
             {

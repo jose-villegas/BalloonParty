@@ -34,14 +34,14 @@ namespace BalloonParty.Game.Leaderboard
         ///     Sends a packed <see cref="LeaderboardEntry" />. True once the service has it; false when it couldn't be
         ///     sent (offline, not signed in), for the caller to send again later.
         /// </summary>
-        UniTask<bool> SubmitAsync(LeaderboardBoard board, long value, CancellationToken ct);
+        UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct);
 
         /// <summary>
-        ///     Reads the top <paramref name="count" /> rows of <paramref name="span" /> on the board, with the player's
+        ///     Reads the top <paramref name="count" /> rows of <paramref name="span" /> on the target, with the player's
         ///     own row wherever they stand. A page that couldn't be read says why (<see cref="LeaderboardPage.Status" />)
         ///     rather than throwing.
         /// </summary>
-        UniTask<LeaderboardPage> LoadAsync(LeaderboardBoard board, LeaderboardSpan span, int count,
+        UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
             CancellationToken ct);
     }
 }

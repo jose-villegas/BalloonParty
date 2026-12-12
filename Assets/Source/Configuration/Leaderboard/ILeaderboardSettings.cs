@@ -9,7 +9,13 @@ namespace BalloonParty.Configuration.Leaderboard
         /// <summary>The players' board, sent to by builds without cheats.</summary>
         string LiveBoardId { get; }
 
-        /// <summary>The board builds with cheats send to.</summary>
+        /// <summary>The board builds with cheats send to, their country scores too.</summary>
         string TestBoardId { get; }
+
+        /// <summary>
+        ///     Whether the country (an ISO 3166 code, <c>BR</c>) is listed for a board of its own, and that board's id:
+        ///     empty until the board is made in the Play Console.
+        /// </summary>
+        bool TryGetCountryBoard(string country, out string boardId);
     }
 }
