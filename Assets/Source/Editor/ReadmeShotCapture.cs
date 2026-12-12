@@ -187,15 +187,13 @@ namespace BalloonParty.Editor
         // of bubble clusters that reaches FieldReach slots round it. RipeNearSpinners clusters round each spinner
         // ripen RipeAheadSeconds before the shot, long enough to swell and take on their warning colour; one
         // cluster at each field's edge ripens earlier, so that its fuse runs out FoamLeadSeconds into the ball's
-        // flight and it coats the balloons beside it in soap while the clip runs. Lines come in only every
-        // QuietLineSeconds from the dressing to the clip's end, as one would find the full board with no room. The
-        // clip's length from its aim line.
+        // flight and it coats the balloons beside it in soap while the clip runs. The clip's length from its aim
+        // line.
         private const int SpinnersApart = 4;
         private const int FieldReach = 2;
         private const int RipeNearSpinners = 3;
         private const float FoamLeadSeconds = 0.8f;
         private const float RipeAheadSeconds = 2.5f;
-        private const float QuietLineSeconds = 600f;
         private const float BubbleSeconds = 3.5f;
 
         // How often a line comes in during a full board's shot.
@@ -1128,19 +1126,19 @@ namespace BalloonParty.Editor
             return true;
         }
 
-        // The bubbles clip's board, filled with plain balloons (FillBoardPlain), lines held back (QuietLineSeconds).
-        // Two spinners of three on it (SpinnerCentres), each on a diagonal and put down only once the one before
-        // has formed, so that each forms a spinner of three rather than all six one of five. Every other slot within
-        // FieldReach of a centre gets a bubble cluster one bubble short of full, at once: with two full clusters on
-        // the board no merge fills another (RipeRoom), so the field stays as it is put down. One cluster at each
-        // field's edge, the one with the most plain balloons beside it, is full and ripens, and the board waits
-        // until its fuse has FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that,
-        // RipeNearSpinners of the clusters still standing in each field ripen, the lowest first and none beside
-        // another or a foaming one. False, and why in _why, when the board has no
-        // room for the spinners or one doesn't form.
+        // The bubbles clip's board, filled with plain balloons (FillBoardPlain). Two spinners of three on it
+        // (SpinnerCentres), each on a diagonal and put down only once the one before has formed, so that each forms
+        // a spinner of three rather than all six one of five. Every other slot within FieldReach of a centre gets a
+        // bubble cluster one bubble short of full, at once: with two full clusters on the board no merge fills
+        // another (RipeRoom), so the field stays as it is put down. One cluster at each field's edge, the one with
+        // the most plain balloons beside it, is full and ripens, and the board waits until its fuse has
+        // FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that, RipeNearSpinners of the
+        // clusters still standing in each field ripen, the lowest first and none beside another or a foaming one.
+        // While it waits, an unbreakable a new line brings goes before it can join a spinner, and what the lines
+        // brought below the field goes at the end. False, and why in _why, when the board has no room for the
+        // spinners or one doesn't form.
         private static async Awaitable<bool> DressBubbleField()
         {
-            CheatState.SpawnLineSeconds = QuietLineSeconds;
             if (!await FillBoardPlain())
             {
                 return false;
@@ -1162,6 +1160,42 @@ namespace BalloonParty.Editor
                 return false;
             }
 
+            var field = PlaceField(grid, centres, lastRow);
+            var edge = field.FindAll(slot => NearestCentre(centres, slot).Distance == FieldReach);
+            var foamingSlots = new List<Vector2Int>();
+            var foaming = RipenFoaming(grid, centres, edge, foamingSlots);
+            var nearlyFull = Resolve<IBalloonsConfiguration>().BubbleMergeMax - 1;
+            foreach (var slot in field)
+            {
+                if (!foamingSlots.Contains(slot))
+                {
+                    Expect(SceneStage.Bubbles(slot.x, slot.y, nearlyFull));
+                }
+            }
+
+            await Seconds(ItemAppearSeconds);
+            var lead = FoamLeadSeconds + AimFrames * Time.fixedDeltaTime;
+            var fuse = Resolve<IBalloonsConfiguration>().RipeBubble.FuseSeconds;
+            if (!await WaitUntil(() => foaming.TrueForAll(cluster => cluster.Ripe.Value), ItemAppearSeconds)
+                || !await WaitUntil(() => ClearStrayUnbreakables() && foaming.TrueForAll(
+                    cluster => cluster.FuseLeft.Value <= lead + RipeAheadSeconds), fuse))
+            {
+                _why = "the clusters at the fields' edges didn't ripen";
+                return false;
+            }
+
+            var ripe = RipenNearSpinners(grid, centres, field, foamingSlots);
+            await WaitUntil(() => ClearStrayUnbreakables()
+                && foaming.TrueForAll(cluster => cluster.FuseLeft.Value <= lead), RipeAheadSeconds);
+            Expect(SceneStage.Clear(0, lastRow + 1, grid.Columns - 1, grid.Rows - 1));
+            _clipNote = $" (spinners round {centres[0]} and {centres[1]}, {InFormation()} unbreakables in formation;"
+                + $" {field.Count} clusters, foaming at {string.Join(" ", foamingSlots)}, ripe at {string.Join(" ", ripe)})";
+            return true;
+        }
+
+        // A bubble cluster on every slot within FieldReach of a centre that no unbreakable stands in; their slots.
+        private static List<Vector2Int> PlaceField(SlotGrid grid, Vector2Int[] centres, int lastRow)
+        {
             var field = new List<Vector2Int>();
             for (var col = 0; col < grid.Columns; col++)
             {
@@ -1179,34 +1213,7 @@ namespace BalloonParty.Editor
                 }
             }
 
-            var edge = field.FindAll(slot => NearestCentre(centres, slot).Distance == FieldReach);
-            var foamingSlots = new List<Vector2Int>();
-            var foaming = RipenFoaming(grid, centres, edge, foamingSlots);
-            var nearlyFull = Resolve<IBalloonsConfiguration>().BubbleMergeMax - 1;
-            foreach (var slot in field)
-            {
-                if (!foamingSlots.Contains(slot))
-                {
-                    Expect(SceneStage.Bubbles(slot.x, slot.y, nearlyFull));
-                }
-            }
-
-            await Seconds(ItemAppearSeconds);
-            var lead = FoamLeadSeconds + AimFrames * Time.fixedDeltaTime;
-            var fuse = Resolve<IBalloonsConfiguration>().RipeBubble.FuseSeconds;
-            if (!await WaitUntil(() => foaming.TrueForAll(cluster => cluster.Ripe.Value), ItemAppearSeconds)
-                || !await WaitUntil(() => foaming.TrueForAll(
-                    cluster => cluster.FuseLeft.Value <= lead + RipeAheadSeconds), fuse))
-            {
-                _why = "the clusters at the fields' edges didn't ripen";
-                return false;
-            }
-
-            var ripe = RipenNearSpinners(grid, centres, field, foamingSlots);
-            await WaitUntil(() => foaming.TrueForAll(cluster => cluster.FuseLeft.Value <= lead), RipeAheadSeconds);
-            _clipNote = $" (spinners round {centres[0]} and {centres[1]}, {InFormation()} unbreakables in formation;"
-                + $" {field.Count} clusters, foaming at {string.Join(" ", foamingSlots)}, ripe at {string.Join(" ", ripe)})";
-            return true;
+            return field;
         }
 
         // Three unbreakables on a diagonal through each centre, the second spinner's put down once the first has
@@ -2326,8 +2333,7 @@ namespace BalloonParty.Editor
             CheatState.FreeCard = highlight.FreeCard;
 
             // A full board is kept full: lines come in fast behind the lance that clears it.
-            CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds
-                : highlight.BubbleField ? QuietLineSeconds : 0f;
+            CheatState.SpawnLineSeconds = highlight.Full ? FullBoardLineSeconds : 0f;
             if (!await FilmShotAt(angle, () => rings ? AimForRicochets() : AimFor(highlight), highlight.Shot))
             {
                 EndClip();
