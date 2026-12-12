@@ -92,6 +92,13 @@ namespace BalloonParty.Configuration.Level
         /// </summary>
         float PressureSpeedup { get; }
 
+        /// <summary>
+        ///     How much faster the clock runs at night (<c>ITimeOfDayNight.IsNight</c>), when every pop scores double,
+        ///     so the richest stretch of the day is also the tensest: 1.5 = lines come half as often again. 1 = night
+        ///     runs at day's pace.
+        /// </summary>
+        float NightSpeedup { get; }
+
         /// <summary>Seconds of comfortable play (no need) that build pressure from none to full; need slows it.</summary>
         float PressureBuildSeconds { get; }
 

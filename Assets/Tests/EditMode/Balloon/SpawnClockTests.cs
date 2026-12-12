@@ -12,6 +12,7 @@ using BalloonParty.Shared;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pause;
+using BalloonParty.Shared.SceneLight;
 using MessagePipe;
 using NSubstitute;
 using NUnit.Framework;
@@ -38,6 +39,7 @@ namespace BalloonParty.Tests.Balloon
         private IDangerLevel _dangerLevel;
         private IPlayerNeed _need;
         private IPlayerHealth _health;
+        private ITimeOfDayNight _night;
         private ReactiveProperty<int> _hearts;
         private int _draws;
         private ISubscriber<WaveDamageMessage> _damageSubscriber;
@@ -93,6 +95,7 @@ namespace BalloonParty.Tests.Balloon
             _health = Substitute.For<IPlayerHealth>();
             _health.Current.Returns(_hearts);
             _health.Max.Returns(3);
+            _night = Substitute.For<ITimeOfDayNight>();
             _draws = 0;
             _damageSubscriber = Substitute.For<ISubscriber<WaveDamageMessage>>();
             _damageSubscriber
@@ -131,6 +134,27 @@ namespace BalloonParty.Tests.Balloon
             _clock.Advance(0.5f);
 
             Assert.AreEqual(1, _lines);
+        }
+
+        [Test]
+        public void Night_RunsTheClockFasterByTheNightSpeedup()
+        {
+            BuildClock(new SpawnClockSettings(3f, 0.5f, 1f, 4f, nightSpeedup: 2f));
+            _night.IsNight.Returns(true);
+
+            Run(2.1f);
+
+            Assert.AreEqual(1, _lines, "the 4s grace runs out in 2s at night");
+        }
+
+        [Test]
+        public void Day_RunsTheClockAtItsUsualPace()
+        {
+            BuildClock(new SpawnClockSettings(3f, 0.5f, 1f, 4f, nightSpeedup: 2f));
+
+            Run(3.9f);
+
+            Assert.AreEqual(0, _lines);
         }
 
         [Test]
@@ -1107,7 +1131,7 @@ namespace BalloonParty.Tests.Balloon
             pacing.SpawnClock.Returns(settings);
             _clock = new SpawnClock(pacing, _progress, _pauseService, _registry, _boardFill, _publisher,
                 _firedSubscriber, levelParams ?? UsualLevel(), _shapeCover, _flightConfig, _dangerLevel, _need,
-                _damageSubscriber, _health);
+                _damageSubscriber, _health, _night);
             _clock.Start();
         }
 

@@ -1180,6 +1180,7 @@ MonoBehaviour:
     _pressureBuildSeconds: 120
     _pressureHoldOccupancy: 0.85
     _pressureKeptOnHeartLoss: 0.5
+    _nightSpeedup: 1.5
   _scoringCurve:
     _controlPoints:
     - _level: 1

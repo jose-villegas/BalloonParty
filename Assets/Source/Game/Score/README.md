@@ -43,7 +43,8 @@ double — a flat ×2 stacked on top of the streak multiplier in `PublishAttribu
 `ClaimProgress` caps the total at the level threshold. A ×3 streak during the night window awards ×6.
 Night is a global time-of-day state, not tied to any one color or balloon, so it applies uniformly
 to whatever a pop attributes. `ColorProgressBar` shows a "2x" badge while it's active (see
-`UI/Score/README.md`).
+`UI/Score/README.md`). The lines come faster through it too (`SpawnClock`'s `NightSpeedup`, see
+`Balloon/Spawner/README.md`), so the doubled points are earned under pressure.
 
 ## Trail Identity
 

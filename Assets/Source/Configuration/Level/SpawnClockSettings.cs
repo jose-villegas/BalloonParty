@@ -132,6 +132,11 @@ namespace BalloonParty.Configuration.Level
                  "the push without giving all of it back.")]
         [SerializeField] [Range(0f, 1f)] private float _pressureKeptOnHeartLoss = 0.5f;
 
+        [Tooltip("How much faster the clock runs at night, when every pop scores double, so the window is tense as " +
+                 "well as rich: 1.5 = lines come half as often again. It multiplies the board's, the flight's and " +
+                 "the pressure's pace. 1 = night runs at day's pace.")]
+        [SerializeField] [Min(1f)] private float _nightSpeedup = 1.5f;
+
         public float GraceSeconds => _graceSeconds;
         public float OverlapShotPull => _overlapShotPull;
         public float SparseBoardSpeedup => Mathf.Max(1f, _sparseBoardSpeedup);
@@ -152,6 +157,7 @@ namespace BalloonParty.Configuration.Level
         public float PressureBuildSeconds => Mathf.Max(1f, _pressureBuildSeconds);
         public float PressureHoldOccupancy => Mathf.Clamp(_pressureHoldOccupancy, 0.05f, 1f);
         public float PressureKeptOnHeartLoss => Mathf.Clamp01(_pressureKeptOnHeartLoss);
+        public float NightSpeedup => Mathf.Max(1f, _nightSpeedup);
 
         public SpawnClockSettings()
         {
@@ -165,8 +171,9 @@ namespace BalloonParty.Configuration.Level
             float breatherPace = 0.2f, float breatherCooldownSeconds = 0f, float breatherShapeCover = 0f,
             float breatherDanger = 0f, float pressureSpeedup = 1f, float pressureBuildSeconds = 120f,
             float pressureHoldOccupancy = 0.85f, float pressureKeptOnHeartLoss = 0.5f,
-            float breatherChanceLostPerExtraHeart = 0f)
+            float breatherChanceLostPerExtraHeart = 0f, float nightSpeedup = 1f)
         {
+            _nightSpeedup = nightSpeedup;
             _breatherChanceLostPerExtraHeart = breatherChanceLostPerExtraHeart;
             _pressureSpeedup = pressureSpeedup;
             _pressureBuildSeconds = pressureBuildSeconds;

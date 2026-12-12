@@ -13,6 +13,7 @@ using BalloonParty.Shared;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pause;
+using BalloonParty.Shared.SceneLight;
 using MessagePipe;
 using UniRx;
 using UnityEngine;
@@ -44,7 +45,8 @@ namespace BalloonParty.Balloon.Spawner
     ///     Pressure pushes back on a comfortable player: while the board stays under
     ///     <see cref="ISpawnClockSettings.PressureHoldOccupancy" /> and the player is not in need, it builds toward
     ///     <see cref="ISpawnClockSettings.PressureSpeedup" />, so a strong build is pushed until its board climbs. It
-    ///     holds above that line and partly goes when a line costs a heart.
+    ///     holds above that line and partly goes when a line costs a heart. Night, when every pop scores double,
+    ///     runs it faster again (<see cref="ISpawnClockSettings.NightSpeedup" />).
     /// </summary>
     internal sealed class SpawnClock : IStartable, ITickable, IRunResettable, IDisposable, ISpawnClock, IBreatherGrant
     {
@@ -62,6 +64,7 @@ namespace BalloonParty.Balloon.Spawner
         private readonly IPlayerNeed _need;
         private readonly IPlayerHealth _health;
         private readonly ISubscriber<WaveDamageMessage> _damageSubscriber;
+        private readonly ITimeOfDayNight _night;
         private readonly CompositeDisposable _subscriptions = new();
 
         // Each in-flight ball's flight time while the clock runs; dropped when the ball retires.
@@ -103,8 +106,10 @@ namespace BalloonParty.Balloon.Spawner
             IDangerLevel danger,
             IPlayerNeed need,
             ISubscriber<WaveDamageMessage> damageSubscriber,
-            IPlayerHealth health)
+            IPlayerHealth health,
+            ITimeOfDayNight night)
         {
+            _night = night;
             _danger = danger;
             _need = need;
             _health = health;
@@ -181,7 +186,8 @@ namespace BalloonParty.Balloon.Spawner
             TrackClears(deltaTime);
             BuildPressure(deltaTime);
             _remaining -= deltaTime * Mathf.Lerp(_settings.BreatherPace, 1f, BreatherBlend()) * Pace(flightSeconds)
-                          * Mathf.Lerp(1f, _settings.PressureSpeedup, _pressure);
+                          * Mathf.Lerp(1f, _settings.PressureSpeedup, _pressure)
+                          * (_night.IsNight ? _settings.NightSpeedup : 1f);
             if (_remaining > 0f)
             {
                 return;
