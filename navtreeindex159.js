@@ -1,5 +1,6 @@
 var NAVTREEINDEX159 =
 {
+"structBalloonParty_1_1Projectile_1_1Buffs_1_1ProjectileBuffService_1_1Entry.html#a5502f35c15528c15a21722692149b947":[6,0,0,11,0,2,0,2],
 "structBalloonParty_1_1Projectile_1_1Buffs_1_1ProjectileBuffService_1_1Entry.html#abc6f8169b47ddb39a3400d98ef3265a5":[5,0,0,11,0,2,0,0],
 "structBalloonParty_1_1Projectile_1_1Buffs_1_1ProjectileBuffService_1_1Entry.html#abc6f8169b47ddb39a3400d98ef3265a5":[6,0,0,11,0,2,0,0],
 "structBalloonParty_1_1Projectile_1_1Controller_1_1ActiveProjectilePierce_1_1Tracked.html":[5,0,0,11,1,0,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX159 =
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#a64b6c23c8a89162519a393738fc0736a":[6,0,0,12,0,9,0,3],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#acb8fd656d73aa6eafeaf9766fdd104c9":[5,0,0,12,0,9,0,2],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#acb8fd656d73aa6eafeaf9766fdd104c9":[6,0,0,12,0,9,0,2],
-"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#ad3c0f0cd7e64eb00ec70e7c04cb04c0a":[5,0,0,12,0,9,0,1],
-"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#ad3c0f0cd7e64eb00ec70e7c04cb04c0a":[6,0,0,12,0,9,0,1]
+"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#ad3c0f0cd7e64eb00ec70e7c04cb04c0a":[5,0,0,12,0,9,0,1]
 };

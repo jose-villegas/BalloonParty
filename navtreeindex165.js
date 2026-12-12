@@ -1,5 +1,6 @@
 var NAVTREEINDEX165 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomIdleTuning.html#af4ef7eb3d1313e18a7af30b789308e65":[6,0,0,14,0,19,3],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomIdleTuning.html#af713e81f8da768efffeeb4483bd06477":[5,0,0,14,0,19,6],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomIdleTuning.html#af713e81f8da768efffeeb4483bd06477":[6,0,0,14,0,19,6],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomLayoutBand.html":[5,0,0,14,0,20],
@@ -248,6 +249,5 @@ var NAVTREEINDEX165 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a4ad275db6779406c2616fe28fec4d6c6":[6,0,0,14,0,28,7],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a50491c4f63fb29e73b096460f8565edf":[5,0,0,14,0,28,8],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a50491c4f63fb29e73b096460f8565edf":[6,0,0,14,0,28,8],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a58f2077498fa399bb9995c398c07ec15":[5,0,0,14,0,28,9],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a58f2077498fa399bb9995c398c07ec15":[6,0,0,14,0,28,9]
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomThrowTuning.html#a58f2077498fa399bb9995c398c07ec15":[5,0,0,14,0,28,9]
 };

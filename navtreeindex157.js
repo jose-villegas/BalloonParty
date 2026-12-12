@@ -1,5 +1,6 @@
 var NAVTREEINDEX157 =
 {
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html":[6,0,0,6,11,14,0],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#a179e29d0e79fa6413ba872dcd0c4080b":[5,0,0,6,11,14,0,4],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#a179e29d0e79fa6413ba872dcd0c4080b":[6,0,0,6,11,14,0,4],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#a2ac120e752657dea9221c687c43f116e":[5,0,0,6,11,14,0,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX157 =
 "structBalloonParty_1_1Item_1_1Laser_1_1LaserCrossParams.html#a88ffc9de9e6a8d240e593cafdef3b2c9":[6,0,0,7,2,1,1],
 "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html":[5,0,0,7,3,1,0],
 "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html":[6,0,0,7,3,1,0],
-"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a1d37c7abd8dc5a7d09494c7f9180498e":[5,0,0,7,3,1,0,6],
-"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a1d37c7abd8dc5a7d09494c7f9180498e":[6,0,0,7,3,1,0,6]
+"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a1d37c7abd8dc5a7d09494c7f9180498e":[5,0,0,7,3,1,0,6]
 };

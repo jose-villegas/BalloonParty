@@ -1,5 +1,6 @@
 var NAVTREEINDEX156 =
 {
+"structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#acfda2b9494f9acc414975075cad3c6a3":[6,0,0,6,6,6,2],
 "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#ad8460242ba3c60097420a49fa8a409b3":[5,0,0,6,6,6,0],
 "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#ad8460242ba3c60097420a49fa8a409b3":[6,0,0,6,6,6,0],
 "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#ae8450cf991507fbb40dd5c01404c1f4a":[5,0,0,6,6,6,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX156 =
 "structBalloonParty_1_1Game_1_1Telemetry_1_1ItemActivationCount.html#a835a52b4272d0f5de2425f107bba9136":[6,0,0,6,11,12,0],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1ItemActivationCount.html#a9b010fbcf7067231925eecacbba7afed":[5,0,0,6,11,12,2],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1ItemActivationCount.html#a9b010fbcf7067231925eecacbba7afed":[6,0,0,6,11,12,2],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html":[5,0,0,6,11,14,0],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html":[6,0,0,6,11,14,0]
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html":[5,0,0,6,11,14,0]
 };

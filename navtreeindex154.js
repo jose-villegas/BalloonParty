@@ -1,5 +1,6 @@
 var NAVTREEINDEX154 =
 {
+"structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a2286c5ec6a347fa3d7631b7300c1b432":[6,0,0,3,40,8],
 "structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a264faacc4aa585769e5978a428397789":[5,0,0,3,40,3],
 "structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a264faacc4aa585769e5978a428397789":[6,0,0,3,40,3],
 "structBalloonParty_1_1Configuration_1_1ShapeInkSettings.html#a3c83771bb52b291e72f60a477042cfd1":[5,0,0,3,40,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX154 =
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html":[6,0,0,5,35],
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a11db33225eafafdc20566571f74694fb":[5,0,0,5,35,0],
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a11db33225eafafdc20566571f74694fb":[6,0,0,5,35,0],
-"structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a5cf3a8275dc14b9f71fcc6ccf1b28363":[5,0,0,5,35,3],
-"structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a5cf3a8275dc14b9f71fcc6ccf1b28363":[6,0,0,5,35,3]
+"structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a5cf3a8275dc14b9f71fcc6ccf1b28363":[5,0,0,5,35,3]
 };

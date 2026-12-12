@@ -8,6 +8,6 @@ var searchData=
   ['9_205_20open_20questions_5',['9.5 Open Questions',['../plan_future_ideas.html#autotoc_md600',1,'']]],
   ['9_20open_20questions_6',['9. Open questions',['../plan_coins.html#autotoc_md428',1,'']]],
   ['9_20risks_7',['9 Risks',['../plan_fast_paced.html#autotoc_md531',1,'9. Risks'],['../plan_headsup.html#autotoc_md783',1,'9. Risks']]],
-  ['9_20risks_20—_20playtest_20not_20compile_8',['9. Risks — playtest, not compile',['../plan_level_up_timing.html#autotoc_md835',1,'']]],
-  ['90s_20perfetto_20capture_20during_20live_20play_9',['Findings — second pass, 2026-07-23 evening (90s perfetto capture during live play)',['../plan_performance_recovery.html#autotoc_md923',1,'']]]
+  ['9_20risks_20—_20playtest_20not_20compile_8',['9. Risks — playtest, not compile',['../plan_level_up_timing.html#autotoc_md836',1,'']]],
+  ['90s_20perfetto_20capture_20during_20live_20play_9',['Findings — second pass, 2026-07-23 evening (90s perfetto capture during live play)',['../plan_performance_recovery.html#autotoc_md924',1,'']]]
 ];

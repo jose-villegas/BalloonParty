@@ -115,7 +115,7 @@ Leaderboards</h1>
 <blockquote class="doxtable">
 <p>Plan for an online scoreboard: what it ranks, how a run is timed, where scores are kept without a server of our own, what the launch screen's scoreboard balloon opens, and what the owner sets up in the Play Console. </p>
 </blockquote>
-<p><b>Status:</b> steps 1 to 4 built: the run clock (<code>Game/Run/RunClock</code>), the ranked value with its sending, Play Games (<code>Game/Leaderboard/</code>, see each folder's README), which an Android build uses once the owner's setup (§6) has put the board ids in <code>LeaderboardSettings</code>, and the Scoreboard balloon with its screen. The Launcher scene takes the balloon and the screen when <code>Tools/BalloonParty/Launch/Build Balloons</code> runs. Step 5 to come.</p>
+<p><b>Status:</b> steps 1 to 4 built: the run clock (<code>Game/Run/RunClock</code>), the ranked value with its sending, Play Games (<code>Game/Leaderboard/</code>, see each folder's README), which an Android build uses once the owner's setup (§7) has put the board ids in <code>LeaderboardSettings</code>, and the Scoreboard balloon with its screen. The Launcher scene takes the balloon and the screen when <code>Tools/BalloonParty/Launch/Build Balloons</code> runs. Step 5 to come. Country boards (§6) proposed on 2026-12-12, awaiting the owner's go-ahead.</p>
 <h2><a class="anchor" id="autotoc_md807"></a>
 1. What is ranked</h2>
 <p>One board: <b>the level a run reached, and how fast it got there.</b> A higher level always ranks above a lower one; between two players on the same level, the one who reached it sooner ranks higher. Score is not ranked: two runs rarely end on the same score, so a time beside it would never decide anything, while the same level is common and the time tells those players apart.</p>
@@ -166,7 +166,35 @@ When a run submits</h3>
 </ul>
 <p>Logic and view split as the menus are: <code>ScoreboardView</code> (MonoBehaviour, shows rows and reports tab, sign-in and close presses) and <code>Scoreboard</code> (plain C#) which loads a tab's page through <code>ILeaderboardService</code>, unpacks it with <code>LeaderboardEntry</code> and hands the view rows to show. Every label carries a <code>LocalizedText</code>; the new keys (<code>launch.scoreboard</code>, <code>scoreboard.*</code>) go into all the language tables, which the localization tests enforce. Times are written as numbers, <code>m:ss</code> or <code>h:mm:ss</code>, the same in every language.</p>
 <h2><a class="anchor" id="autotoc_md815"></a>
-6. What the owner does</h2>
+6. Country boards</h2>
+<p>Play Games reads a board only as Public or Social (friends), by day, week or all time; it has no country filter. So each country gets a board of its own, and a run sends to the global board and to its country's.</p>
+<p><b>Which countries.</b> A game has at most 70 leaderboards, and the live and test boards take two, so up to 68 countries; a player from a country without a board sees only the global tab. The first list covers the countries whose players read the game's languages, without China, which has no Play Store:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Language   </th><th class="markdownTableHeadNone">Countries    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">English   </td><td class="markdownTableBodyNone">US, GB, CA, AU, IE, NZ, IN, PH, ZA, NG    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Spanish   </td><td class="markdownTableBodyNone">ES, MX, AR, CO, CL, PE    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Portuguese   </td><td class="markdownTableBodyNone">BR, PT    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">French, German, Italian, Dutch   </td><td class="markdownTableBodyNone">FR, BE, CH, DE, AT, IT, NL    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Polish, Russian, Turkish, Finnish   </td><td class="markdownTableBodyNone">PL, RU, UA, TR, FI    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Indonesian, Vietnamese   </td><td class="markdownTableBodyNone">ID, VN    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Japanese, Korean, Chinese   </td><td class="markdownTableBodyNone">JP, KR, TW, HK   </td></tr>
+</table>
+<p><b>The player's country</b> is the phone's: the SIM's country, else the mobile network's, else the region of the phone's locale, read once at launch through Android's <code>TelephonyManager</code> (<code>CountryOf</code>, plain C#, takes the three as inputs so it is tested without a device). A phone with none of them (a tablet on Wi-Fi with a locale without a region) has no country tab. It is the phone's to say: a player who changes their region joins that country's board.</p>
+<p><b>Sending.</b> <code>LeaderboardSubmitter</code> sends each value to the global board and, when the player's country has one, to the country's. The unsent store keeps the best unsent value per board, so a failure on one doesn't hold back the other. A build with cheats sends both to the test board, so its country tab can be tried on a device without a cheat run reaching a live country board.</p>
+<p><b>The screen.</b> Over the three time tabs, a row of two board tabs: <b>World</b>, then the player's country, shown as its flag with the country's code under it. World is chosen to start with; the country tab shows only when the player's country has a board. Each board tab keeps the time tab chosen. The rows, the player's own row and the state lines are as on the global board.</p>
+<p><b>Flags</b> are sprites, one per listed country, cut from flag-icons (MIT licence, by Panayiotis Lipiridis), by a tool beside the fonts' (<code>Tools/art/flags.py</code>): each flag's SVG rendered to a small rounded PNG, packed into one sprite atlas with the licence beside it. Adding a country is a row in <code>LeaderboardSettings</code> (its code, its board id) and a rerun of the tool.</p>
+<p><b>Settings.</b> <code>ILeaderboardSettings</code> gains <code>CountryBoardId(country)</code>, from a list of country code and board id pairs on the asset; a country with an empty id has no board.</p>
+<p><b>Making 40 boards.</b> Creating each by hand in the Play Console is slow and easy to get wrong. The Play Games Services publishing API (<code>gamesConfiguration</code>'s <code>leaderboardConfigurations.insert</code>) creates them from a script, with the global board's type, order and limits; <code>Tools/leaderboards/create_country_boards.py</code> would make the missing ones and write their ids into <code>LeaderboardSettings.asset</code>. The owner runs it with their own Google sign-in: it needs their Play Console access, which nothing in the repo holds.</p>
+<h2><a class="anchor" id="autotoc_md816"></a>
+7. What the owner does</h2>
 <p>These steps are the owner's; nothing in them can be done from code:</p>
 <ol type="1">
 <li>In the Play Console, set up Play Games Services for the game and link the app.</li>
@@ -181,15 +209,16 @@ When a run submits</h3>
 <li><b>Update the store listing's Data safety form: the player's Play Games name and their best level and time are shown to other players.</b></li>
 </ol>
 <p><b></b></p>
-<h2><a class="anchor" id="autotoc_md816"></a>
-<b>7. Steps</b></h2>
+<h2><a class="anchor" id="autotoc_md817"></a>
+<b>8. Steps</b></h2>
 <p><b></b></p>
 <p><b></p><ol type="1">
 <li><b>Run clock</b>: <code>IRunClock</code>, its pauses, retry and restart keeping it, the snapshot's <code>RunSeconds</code> and <code>Clocked</code>, the pause-time write and resume. EditMode tests for each.</li>
 <li><b>The ranked value</b>: <code>LeaderboardEntry</code> pack and unpack, its clamp and ordering, with tests; the submission policy (from level 2, unsent best kept and resent, cheat builds to the test board, autoplay never) against <code>NoLeaderboardService</code>, with tests.</li>
-<li><b>Play Games</b>: the plugin, <code>PlayGamesLeaderboardService</code>, <code>LeaderboardSettings</code>, sign-in at launch, and a kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§6).</li>
+<li><b>Play Games</b>: the plugin, <code>PlayGamesLeaderboardService</code>, <code>LeaderboardSettings</code>, sign-in at launch, and a kept score sent again at sign-in. Its Gradle dependencies have to resolve beside Google Mobile Ads' (§7).</li>
 <li><b>The balloon and the screen</b>: the fourth balloon and its fit, the scoreboard screen and its builder, the localized keys, the READMEs (<code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>, <code><a class="el" href="Game_2Run_2README_8md.html">Game/Run/README.md</a></code>, the Localization README).</li>
-<li><b>On a device</b>: the owner's Play Console setup (§6), then a checked build on the internal test track submits to the test board and shows it. The look of the balloon and the screen is the owner's call. </li>
+<li><b>On a device</b>: the owner's Play Console setup (§7), then a checked build on the internal test track submits to the test board and shows it. The look of the balloon and the screen is the owner's call.</li>
+<li><b>Country boards</b> (§6): <code>CountryOf</code> and its Android read, the settings' country list, sending to both boards with the unsent store per board, the board tabs with the flag, the flags tool and atlas, the keys (<code>scoreboard.world</code>) in every table, and the board-making script; tests for each. </li>
 </ol>
 <p></b></p>
 </div></div><!-- contents -->

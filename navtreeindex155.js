@@ -1,5 +1,6 @@
 var NAVTREEINDEX155 =
 {
+"structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a5cf3a8275dc14b9f71fcc6ccf1b28363":[6,0,0,5,35,3],
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a76c6746e4cf6fabbf382bd031b1c5a28":[5,0,0,5,35,1],
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html#a76c6746e4cf6fabbf382bd031b1c5a28":[6,0,0,5,35,1],
 "structBalloonParty_1_1Editor_1_1MushroomCannonView.html#ae6a6221c0323472fba30f387772160ea":[5,0,0,5,35,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX155 =
 "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpRequest.html#afd177696079acd0ce177c29a0b15bfa0":[6,0,0,6,5,6,1],
 "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html":[5,0,0,6,6,6],
 "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html":[6,0,0,6,6,6],
-"structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#acfda2b9494f9acc414975075cad3c6a3":[5,0,0,6,6,6,2],
-"structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#acfda2b9494f9acc414975075cad3c6a3":[6,0,0,6,6,6,2]
+"structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html#acfda2b9494f9acc414975075cad3c6a3":[5,0,0,6,6,6,2]
 };

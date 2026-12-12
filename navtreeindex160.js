@@ -1,5 +1,6 @@
 var NAVTREEINDEX160 =
 {
+"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#ad3c0f0cd7e64eb00ec70e7c04cb04c0a":[6,0,0,12,0,9,0,1],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#aeb1ebf8db781711889e5e22ba6df479c":[5,0,0,12,0,9,0,4],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Blast.html#aeb1ebf8db781711889e5e22ba6df479c":[6,0,0,12,0,9,0,4],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html":[5,0,0,12,0,9,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX160 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1BoardClearMessage.html#a771b2dc6ace11503a10882168e469e3f":[6,0,0,13,7,3,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BoardDepletedMessage.html":[5,0,0,13,7,4],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BoardDepletedMessage.html":[6,0,0,13,7,4],
-"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html":[5,0,0,13,7,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html":[6,0,0,13,7,5]
+"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html":[5,0,0,13,7,5]
 };

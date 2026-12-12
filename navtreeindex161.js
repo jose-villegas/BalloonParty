@@ -1,5 +1,6 @@
 var NAVTREEINDEX161 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html":[6,0,0,13,7,5],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#a1a5b6cb75c05fb08093a3821aba1580b":[5,0,0,13,7,5,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#a1a5b6cb75c05fb08093a3821aba1580b":[6,0,0,13,7,5,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#ab494a2079fbea98efb848505178ec22e":[5,0,0,13,7,5,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX161 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1PierceWallReachedMessage.html#ae656064e24069c1f64bb198d5456b397":[6,0,0,13,7,37,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html":[5,0,0,13,7,38],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html":[6,0,0,13,7,38],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html#a6571ed5a55c2599b5a7f2f9ee8e808ad":[5,0,0,13,7,38,1],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html#a6571ed5a55c2599b5a7f2f9ee8e808ad":[6,0,0,13,7,38,1]
+"structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html#a6571ed5a55c2599b5a7f2f9ee8e808ad":[5,0,0,13,7,38,1]
 };

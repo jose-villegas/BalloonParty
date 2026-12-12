@@ -110,13 +110,13 @@ $(function(){initNavTree('plan_localization.html',''); initResizable(true); });
   <div class="headertitle"><div class="title">Localization</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md838"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md839"></a>
 Localization</h1>
 <blockquote class="doxtable">
 <p>Plan for showing the game's text in as many languages as are standard for a mobile game: how the text is organised so it maps onto any language, where it lives, how a language is chosen and kept, how text built from parts is worded, which scripts the game draws and in which fonts, and which it leaves out. </p>
 </blockquote>
 <p><b>Status:</b> built on 2026-12-10, awaiting the owner's in-editor and on-device look (§11). The code lives in <code>Assets/Source/Localization/</code> (see its README).</p>
-<h2><a class="anchor" id="autotoc_md839"></a>
+<h2><a class="anchor" id="autotoc_md840"></a>
 1. What the game writes</h2>
 <p>Every string a player can see, found by surveying scenes, prefabs, configuration assets and code, and what writes it:</p>
 <table class="markdownTable">
@@ -140,7 +140,7 @@ Localization</h1>
 <td class="markdownTableBodyNone">Colour names   </td><td class="markdownTableBodyNone">Green, Red, Blue, Purple, in "{colour} done"   </td><td class="markdownTableBodyNone"><code>HeadsUpLayer</code> (<code>palette.*</code>)   </td></tr>
 </table>
 <p>Not text to translate: the "Balloon Party!" logo (the brand, drawn letter by letter in colours), numbers and times, the <code>x</code> of the night bonus and streak notices, the game-over <code>?</code> mark, the telemetry placeholder <code>--</code>, log lines and the cheat console (which compiles out of release builds). Item and gift balloon names are not shown as text anywhere, and the game has no tutorial or lesson text, so neither has strings. The game writes about seventy strings, short ones: that is what makes a wide set of languages cheap.</p>
-<h2><a class="anchor" id="autotoc_md840"></a>
+<h2><a class="anchor" id="autotoc_md841"></a>
 2. First: text organised so any language maps onto it</h2>
 <p>Before any table is written, every string has one place it comes from and one name:</p>
 <ul>
@@ -150,7 +150,7 @@ Localization</h1>
 <li><b>Text built from parts uses named placeholders</b>: <code>Level {level}: {card}</code>, never <code>{0}: {1}</code>, so a translator sees what each value is and a language can order them as its grammar wants (<code>第{level}关：{card}</code>). The names are <code>LocalizationArgs</code>; a test fails on a translation whose names differ from the source's.</li>
 <li><b>The naming scheme is documented</b> in the Localization README, with how to add a language and what the tests check.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md841"></a>
+<h2><a class="anchor" id="autotoc_md842"></a>
 3. Approach: a string-table service of the game's own</h2>
 <p><code>com.unity.localization</code> is not installed. It would bring Addressables and string tables authored as assets in the Editor's own windows, so nothing about it could be built or checked outside the Editor. The game keeps a small service instead:</p>
 <ul>
