@@ -1,11 +1,10 @@
 Shader "BalloonParty/Sprite/CelRibbon"
 {
     // The card reveal's ribbons (UI/CardReveal/RibbonGraphic) and the launch balloons' (UI/ClothRibbon), cel shaded
-    // in the scene's light. The mesh carries
-    // no texture, only what the shading needs in its first UV: x is how far the ribbon's fold at that vertex
-    // turns to the right (-1 left, 1 right, from the wave's slope: the ribbon twisting along its length), y is 1
-    // along the ribbon's middle and 0 at its edges, and -1 marks the copy of the strip that draws its drop
-    // shadow, which this shader moves away from the light.
+    // in the scene's light. The mesh carries no texture, only what the shading needs in its first UV: x is how far
+    // the ribbon's fold at that vertex turns to the right (-1 left, 1 right, from the wave's slope: the ribbon
+    // twisting along its length), y is 1 along the ribbon's middle and 0 at its edges, and -1 marks the copy of the
+    // strip that draws its drop shadow, which this shader moves away from the light.
     // A fold facing the light is drawn in the ribbon's colour, one facing away in the shadow tone, with a hard
     // step between, and a satin sheen runs along the middle of the lit folds. The light is the scene light field's
     // at each vertex, as on Sprite/LitFlipbook: the time-of-day light as the balloons' bodies take it, plus local

@@ -22,6 +22,7 @@ import os
 import re
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def boards(application, token):
     found, page = [], None
     while True:
         url = f"{API}/applications/{application}/leaderboards?maxResults=200"
-        answer = call("GET", url + (f"&pageToken={page}" if page else ""), token)
+        answer = call("GET", url + (f"&pageToken={urllib.parse.quote(page)}" if page else ""), token)
         found += answer.get("items", [])
         page = answer.get("nextPageToken")
         if not page:
@@ -67,7 +68,8 @@ def boards(application, token):
 def name_of(board):
     detail = board.get("draft") or board.get("published") or {}
     translations = (detail.get("name") or {}).get("translations") or []
-    return translations[0]["value"] if translations else ""
+    english = [t for t in translations if t.get("locale") == "en-US"]
+    return (english or translations)[0]["value"] if translations else ""
 
 
 def settings():
@@ -119,6 +121,8 @@ def main():
         })
         made = call("POST", f"{API}/applications/{application}/leaderboards", token, body)
         ids[country] = made["id"]
+        # Written at once, so a run stopped by a failure later keeps the boards it made.
+        write_ids(text, ids)
         print(f"{country}: made {name}, {made['id']}")
 
     if ids and not dry:

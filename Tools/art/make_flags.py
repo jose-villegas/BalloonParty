@@ -174,7 +174,7 @@ def render(codes, work):
                      .encode("utf-8"))
     shot = work / "flags.png"
     subprocess.run([chrome(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--allow-file-access-from-files",
-                    f"--window-size={COLUMNS * cell_w},{rows * cell_h}", "--force-device-scale-factor=1",
+                    f"--window-size={COLUMNS * cell_w},{rows * cell_h}", "--force-device-scale-factor=1", "--virtual-time-budget=2000",
                     f"--screenshot={shot}", page.as_uri()], check=True, timeout=120,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return Image.open(shot).convert("RGBA"), cell_w, cell_h

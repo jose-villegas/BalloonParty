@@ -317,7 +317,8 @@ namespace BalloonParty.Editor
         }
 
         // The launch ribbons' material, its drop shadow fading by the cloud field with the balloon's shadow's floor and
-        // smoke weight, so a ribbon's shadow lies on the clouds as its balloon's does.
+        // smoke weight, so a ribbon's shadow lies on the clouds as its balloon's does. Every launch balloon is a copy
+        // of the same art with the same shadow material, so whichever balloon gives the values gives the same ones.
         private static Material RibbonMaterial(RectTransform balloon)
         {
             var material = AssetDatabase.LoadAssetAtPath<Material>(RibbonMaterialPath);
@@ -326,6 +327,7 @@ namespace BalloonParty.Editor
                 var card = AssetDatabase.LoadAssetAtPath<Material>(CardRibbonMaterialPath);
                 if (card == null)
                 {
+                    Debug.LogWarning($"Build Balloons: no {CardRibbonMaterialPath} to make the ribbons' material from");
                     return null;
                 }
 
@@ -345,13 +347,14 @@ namespace BalloonParty.Editor
 
             material.SetFloat(CloudShadowFadeId, 1f);
             material.EnableKeyword(CloudFadeKeyword);
-            if (shadow != null && shadow.HasProperty(CloudShadowFloorId))
+            if (shadow != null && shadow.HasProperty(CloudShadowFloorId) && shadow.HasProperty(SmokeReceiveWeightId))
             {
                 material.SetFloat(CloudShadowFloorId, shadow.GetFloat(CloudShadowFloorId));
                 material.SetFloat(SmokeReceiveWeightId, shadow.GetFloat(SmokeReceiveWeightId));
             }
 
             EditorUtility.SetDirty(material);
+            AssetDatabase.SaveAssetIfDirty(material);
             return material;
         }
 
@@ -535,7 +538,7 @@ namespace BalloonParty.Editor
             DestroyLabel(balloon);
             foreach (var image in balloon.GetComponentsInChildren<Image>(true))
             {
-                if (image.name is "Icon" or "BakedShadow")
+                if (image.name is "Icon" or BalloonShadowName)
                 {
                     image.color = body;
                 }
