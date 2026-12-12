@@ -34,7 +34,7 @@ Shader "BalloonParty/Sprite/CelRibbon"
         // How far the shadow falls away from the light, in canvas units. A launch ribbon's is set at run time to
         // its balloon's shadow shift.
         _ShadowReach ("Distance", Range(0, 64)) = 3
-        // How far in from its edges and ends the shadow fades from nothing to full, as a share of half the ribbon's
+        // How far in from its edges and ends the shadow fades from nothing to full, as a share of half the shadow's
         // height: 0 keeps it hard. Only for a mesh whose shadow copy carries its distances (UI/ClothRibbon).
         _ShadowSoftness ("Softness", Range(0, 1)) = 0
 
@@ -148,8 +148,8 @@ Shader "BalloonParty/Sprite/CelRibbon"
                     float shadow = _ShadowColor.a * alpha * IN.shadowFade;
                     if (_ShadowSoftness > 0.0)
                     {
-                        // The copy's x is its distance from the nearer end and its y -1 at the edges, -2 along the
-                        // middle, both in halves of the ribbon's height: soft all round, as a blurred shadow is.
+                        // The copy's x is its distance from the nearer end, in halves of its height, and its y -1 at
+                        // the edges, -2 along the middle: soft all round, as a blurred shadow is.
                         float across = saturate(-IN.shading.y - 1.0);
                         shadow *= smoothstep(0.0, _ShadowSoftness, across) * smoothstep(0.0, _ShadowSoftness, IN.shading.x);
                     }

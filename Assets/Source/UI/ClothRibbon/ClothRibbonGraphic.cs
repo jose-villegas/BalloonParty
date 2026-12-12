@@ -7,8 +7,9 @@ namespace BalloonParty.UI.ClothRibbon
     ///     Draws a <see cref="RibbonCloth" />'s ribbon: its three rows of points as a strip, notched at both ends,
     ///     seen from whichever side faces the screen. It feeds <c>BalloonParty/Sprite/CelRibbon</c> what
     ///     <c>RibbonGraphic</c> does (how far each fold turns, the row, and a copy of the strip for the drop shadow,
-    ///     which carries in place of the turn how far each point is from the nearer end, and in its row whether it
-    ///     is on the middle, both in halves of the ribbon's height, for the shader to soften its edges),
+    ///     which carries in place of the turn how far each point is from the nearer end, in halves of the shadow's
+    ///     own height, and in its row whether it is on the middle, for the shader to soften its edges; the copy can
+    ///     reach past the ribbon, <c>_shadowSpread</c>),
     ///     the turn read from the cloth's normal, or only one of the two (<see cref="ClothRibbonPart" />). The cloth
     ///     is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where
     ///     this one does.
@@ -27,6 +28,10 @@ namespace BalloonParty.UI.ClothRibbon
 
         [Tooltip("The ribbon with its shadow under it, the ribbon alone, or the shadow alone.")]
         [SerializeField] private ClothRibbonPart _part = ClothRibbonPart.RibbonAndShadow;
+
+        [Tooltip("How far the shadow reaches past the ribbon's edges and ends, in halves of the ribbon's height, for " +
+                 "a soft shadow (the material's Softness) to fade out past the ribbon as a blurred one does.")]
+        [SerializeField] [Min(0f)] private float _shadowSpread;
 
         private RibbonCloth _cloth;
         private float[] _fromEnd = { };
@@ -112,7 +117,23 @@ namespace BalloonParty.UI.ClothRibbon
             return (ab >= 0f && bc >= 0f && ca >= 0f) || (ab <= 0f && bc <= 0f && ca <= 0f);
         }
 
-        // Each column's distance along the ribbon's middle from the nearer end, in halves of the ribbon's height.
+        // A point of the shadow's copy: the ribbon's, its edges pushed out from the middle and its ends along the
+        // ribbon by the spread.
+        private Vector3 ShadowPoint(int column, int row, int columns)
+        {
+            var middle = _cloth.ClothPoint(column, 1);
+            var point = middle + (_cloth.ClothPoint(column, row) - middle) * (1f + _shadowSpread);
+            if (column == 0 || column == columns - 1)
+            {
+                var inward = column == 0 ? 1 : columns - 2;
+                var outward = (middle - _cloth.ClothPoint(inward, 1)).normalized;
+                point += outward * (_shadowSpread * _cloth.Height * 0.5f);
+            }
+
+            return point;
+        }
+
+        // Each column's distance along the shadow's middle from its nearer end, in halves of the shadow's height.
         private void MeasureFromEnds(int columns)
         {
             if (_fromEnd.Length != columns)
@@ -129,9 +150,11 @@ namespace BalloonParty.UI.ClothRibbon
             }
 
             var halfHeight = Mathf.Max(_cloth.Height * 0.5f, 1e-3f);
+            var past = _shadowSpread * halfHeight;
             for (var column = 0; column < columns; column++)
             {
-                _fromEnd[column] = Mathf.Min(_fromEnd[column], along - _fromEnd[column]) / halfHeight;
+                _fromEnd[column] = (Mathf.Min(_fromEnd[column], along - _fromEnd[column]) + past) /
+                    (halfHeight + past);
             }
         }
 
@@ -155,7 +178,7 @@ namespace BalloonParty.UI.ClothRibbon
                 var turn = shadow ? _fromEnd[column] : Turn(_cloth.Normal((float)column / (columns - 1)), _foldShading);
                 for (var row = 0; row < Rows; row++)
                 {
-                    var point = _cloth.ClothPoint(column, row);
+                    var point = shadow ? ShadowPoint(column, row, columns) : _cloth.ClothPoint(column, row);
                     var shading = shadow ? row == 1 ? -2f : -1f : row == 1 ? 1f : 0f;
                     vh.AddVert(new Vector3(point.x, point.y, 0f), tint, new Vector2(turn, shading));
                 }
