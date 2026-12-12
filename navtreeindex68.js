@@ -1,5 +1,17 @@
 var NAVTREEINDEX68 =
 {
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351":[5,0,0,6,20,2],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351":[6,0,0,6,20,2],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#af85c1bb5e6f15eeab87d2c01ec7fcefc":[5,0,0,6,20,16],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#af85c1bb5e6f15eeab87d2c01ec7fcefc":[6,0,0,6,20,16],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afd52286c6d3fe970dcedf9aab046e22f":[5,0,0,6,20,5],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afd52286c6d3fe970dcedf9aab046e22f":[6,0,0,6,20,5],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afdf444e0adcb67fcc46621b112acf836":[5,0,0,6,20,0],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afdf444e0adcb67fcc46621b112acf836":[6,0,0,6,20,0],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html":[5,0,0,6,5,5],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html":[6,0,0,6,5,5],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a019bf480b27923515b8c9e354a9e4c81":[5,0,0,6,5,5,1],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a019bf480b27923515b8c9e354a9e4c81":[6,0,0,6,5,5,1],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[5,0,0,6,5,5,10],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8":[6,0,0,6,5,5,10],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a39b832150011ae57b0d198092a896776":[5,0,0,6,5,5,2],
@@ -237,17 +249,5 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aa6b17d398d9cb064b59cc2d3412ae8ea":[5,0,0,6,6,5,16],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aa6b17d398d9cb064b59cc2d3412ae8ea":[6,0,0,6,6,5,16],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aa75c6a842194986d6c754bb730c52e3b":[5,0,0,6,6,5,8],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aa75c6a842194986d6c754bb730c52e3b":[6,0,0,6,6,5,8],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aab0a3fcc4229f6ac990fd84ee8ebb9c9":[5,0,0,6,6,5,1],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aab0a3fcc4229f6ac990fd84ee8ebb9c9":[6,0,0,6,6,5,1],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ab47687f74ed650a00a2fe658f4612c4c":[5,0,0,6,6,5,19],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ab47687f74ed650a00a2fe658f4612c4c":[6,0,0,6,6,5,19],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ac43097cff606cd94f2f456b8759b7841":[5,0,0,6,6,5,9],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ac43097cff606cd94f2f456b8759b7841":[6,0,0,6,6,5,9],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae1c6b47e01a6e823cdd93714f45871cd":[5,0,0,6,6,5,10],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae1c6b47e01a6e823cdd93714f45871cd":[6,0,0,6,6,5,10],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[5,0,0,6,6,5,18],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[6,0,0,6,6,5,18],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[5,0,0,6,6,5,17],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[6,0,0,6,6,5,17]
+"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#aa75c6a842194986d6c754bb730c52e3b":[6,0,0,6,6,5,8]
 };

@@ -1,5 +1,17 @@
 var NAVTREEINDEX169 =
 {
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html":[5,0,0,15,22],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html":[6,0,0,15,22],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a02814ad7c50320ffdb7e0eb89cdfecb7":[5,0,0,15,22,2],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a02814ad7c50320ffdb7e0eb89cdfecb7":[6,0,0,15,22,2],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a1104452934b6ac299c219844d8120d39":[5,0,0,15,22,6],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a1104452934b6ac299c219844d8120d39":[6,0,0,15,22,6],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a305c42b757c79463df39bd3a16072cd0":[5,0,0,15,22,3],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a305c42b757c79463df39bd3a16072cd0":[6,0,0,15,22,3],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a970ce58765c07e20532636e45f8a364f":[5,0,0,15,22,0],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#a970ce58765c07e20532636e45f8a364f":[6,0,0,15,22,0],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#ab6f7f606563809f8c89d75839741ceaa":[5,0,0,15,22,1],
+"structBalloonParty_1_1Solver_1_1ShotScoreRules.html#ab6f7f606563809f8c89d75839741ceaa":[6,0,0,15,22,1],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html#ac3d05ed9907bb6acb89b4f290e227ed8":[5,0,0,15,22,5],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html#ac3d05ed9907bb6acb89b4f290e227ed8":[6,0,0,15,22,5],
 "structBalloonParty_1_1Solver_1_1ShotScoreRules.html#ad64ac771537462c7ba066ad511d4fdd5":[5,0,0,15,22,4],
@@ -237,17 +249,5 @@ var NAVTREEINDEX169 =
 "style_guide.html#autotoc_md1114":[1,0,0],
 "style_guide.html#autotoc_md1116":[1,0,1],
 "style_guide.html#autotoc_md1118":[1,0,2],
-"style_guide.html#autotoc_md1119":[1,0,2,0],
-"style_guide.html#autotoc_md1120":[1,0,2,1],
-"style_guide.html#autotoc_md1121":[1,0,2,2],
-"style_guide.html#autotoc_md1122":[1,0,2,3],
-"style_guide.html#autotoc_md1124":[1,0,3],
-"style_guide.html#autotoc_md1126":[1,0,4],
-"style_guide.html#autotoc_md1127":[1,0,4,0],
-"style_guide.html#autotoc_md1129":[1,0,5],
-"style_guide.html#autotoc_md1131":[1,0,6],
-"style_guide.html#autotoc_md1132":[1,0,6,0],
-"style_guide.html#autotoc_md1133":[1,0,6,1],
-"style_guide.html#autotoc_md1134":[1,0,6,2],
-"style_guide.html#autotoc_md1135":[1,0,7]
+"style_guide.html#autotoc_md1119":[1,0,2,0]
 };

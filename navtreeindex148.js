@@ -1,5 +1,17 @@
 var NAVTREEINDEX148 =
 {
+"plan_future_ideas.html#autotoc_md572":[3,5,0,5,2],
+"plan_future_ideas.html#autotoc_md574":[3,5,0,6],
+"plan_future_ideas.html#autotoc_md576":[3,5,0,7],
+"plan_future_ideas.html#autotoc_md577":[3,5,0,7,0],
+"plan_future_ideas.html#autotoc_md578":[3,5,0,7,1],
+"plan_future_ideas.html#autotoc_md579":[3,5,0,7,2],
+"plan_future_ideas.html#autotoc_md580":[3,5,0,7,3],
+"plan_future_ideas.html#autotoc_md581":[3,5,0,7,4],
+"plan_future_ideas.html#autotoc_md582":[3,5,0,7,5],
+"plan_future_ideas.html#autotoc_md583":[3,5,0,7,6],
+"plan_future_ideas.html#autotoc_md585":[3,5,0,8],
+"plan_future_ideas.html#autotoc_md587":[3,5,0,9],
 "plan_future_ideas.html#autotoc_md588":[3,5,0,9,0],
 "plan_future_ideas.html#autotoc_md589":[3,5,0,9,1],
 "plan_future_ideas.html#autotoc_md590":[3,5,0,9,1,0],
@@ -237,17 +249,5 @@ var NAVTREEINDEX148 =
 "plan_meadow_mushrooms.html#autotoc_md855":[3,12,0,2,8],
 "plan_meadow_mushrooms.html#autotoc_md856":[3,12,0,2,9],
 "plan_meadow_mushrooms.html#autotoc_md857":[3,12,0,2,10],
-"plan_meadow_mushrooms.html#autotoc_md858":[3,12,0,2,11],
-"plan_meadow_mushrooms.html#autotoc_md859":[3,12,0,2,12],
-"plan_meadow_mushrooms.html#autotoc_md860":[3,12,0,3],
-"plan_meadow_mushrooms.html#autotoc_md861":[3,12,0,3,0],
-"plan_meadow_mushrooms.html#autotoc_md862":[3,12,0,3,1],
-"plan_meadow_mushrooms.html#autotoc_md863":[3,12,0,3,2],
-"plan_meadow_mushrooms.html#autotoc_md864":[3,12,0,3,3],
-"plan_meadow_mushrooms.html#autotoc_md865":[3,12,0,3,4],
-"plan_meadow_mushrooms.html#autotoc_md866":[3,12,0,3,5],
-"plan_meadow_mushrooms.html#autotoc_md867":[3,12,0,4],
-"plan_meadow_mushrooms.html#autotoc_md868":[3,12,0,5],
-"plan_meadow_mushrooms.html#autotoc_md869":[3,12,0,6],
-"plan_meadow_mushrooms.html#autotoc_md870":[3,12,0,6,0]
+"plan_meadow_mushrooms.html#autotoc_md858":[3,12,0,2,11]
 };

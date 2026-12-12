@@ -1,5 +1,17 @@
 var NAVTREEINDEX125 =
 {
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69":[5,0,0,17,5,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69":[6,0,0,17,5,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09462a0d784f710178c34eaba146810d":[5,0,0,17,5,0,0,2],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09462a0d784f710178c34eaba146810d":[6,0,0,17,5,0,0,2],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09b43b300d21b48ec64a94a9dab2f407":[5,0,0,17,5,0,0,4],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09b43b300d21b48ec64a94a9dab2f407":[6,0,0,17,5,0,0,4],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a6a721e41ff5405c89da7927ffbc15351":[5,0,0,17,5,0,0,5],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a6a721e41ff5405c89da7927ffbc15351":[6,0,0,17,5,0,0,5],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a7acdf85c69cc3c5305456a293524386e":[5,0,0,17,5,0,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a7acdf85c69cc3c5305456a293524386e":[6,0,0,17,5,0,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6":[5,0,0,17,5,0,0,1],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6":[6,0,0,17,5,0,0,1],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[5,0,0,17,5,0,0,3],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[6,0,0,17,5,0,0,3],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a388a9aa65bd3be56ccc2d676f508a8b0":[5,0,0,17,5,0,25],
@@ -237,17 +249,5 @@ var NAVTREEINDEX125 =
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a56288ac071b175c68ac46f376fee791f":[5,0,0,17,6,0,7],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a56288ac071b175c68ac46f376fee791f":[6,0,0,17,6,0,7],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[5,0,0,17,6,0,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[6,0,0,17,6,0,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a8d5793b443106b64e922677277a8ab28":[5,0,0,17,6,0,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a8d5793b443106b64e922677277a8ab28":[6,0,0,17,6,0,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#ad31f216a2f0295b8f5df01c07aa44152":[5,0,0,17,6,0,5],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#ad31f216a2f0295b8f5df01c07aa44152":[6,0,0,17,6,0,5],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#adc9b5dd707cd81c86b1f0b0cedd59a1a":[5,0,0,17,6,0,3],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#adc9b5dd707cd81c86b1f0b0cedd59a1a":[6,0,0,17,6,0,3],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#ae30ce3bedc1c68b0f3dafd8c41d12a86":[5,0,0,17,6,0,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#ae30ce3bedc1c68b0f3dafd8c41d12a86":[6,0,0,17,6,0,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#af568f2e3c4d675c241a6a63e43190abd":[5,0,0,17,6,0,4],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#af568f2e3c4d675c241a6a63e43190abd":[6,0,0,17,6,0,4],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html":[5,0,0,17,6,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html":[6,0,0,17,6,1]
+"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[6,0,0,17,6,0,1]
 };
