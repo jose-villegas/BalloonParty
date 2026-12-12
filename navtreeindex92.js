@@ -1,5 +1,11 @@
 var NAVTREEINDEX92 =
 {
+"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#ac397e2dd8e8ea98e59659a6db1dcc84b":[5,0,0,8,17,0,0],
+"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#ac397e2dd8e8ea98e59659a6db1dcc84b":[6,0,0,8,17,0,0],
+"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html":[5,0,0,8,0,0],
+"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html":[6,0,0,8,0,0],
+"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a018e3e6d382a27e8130c7e8bbb6adffd":[5,0,0,8,0,0,3],
+"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a018e3e6d382a27e8130c7e8bbb6adffd":[6,0,0,8,0,0,3],
 "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a3941982d6105aa36f3d9c1a02ee37cd6":[5,0,0,8,0,0,6],
 "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a3941982d6105aa36f3d9c1a02ee37cd6":[6,0,0,8,0,0,6],
 "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a502b4d94aa33d0a15bcca3feab05d671":[5,0,0,8,0,0,9],
@@ -243,11 +249,5 @@ var NAVTREEINDEX92 =
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a0677556d445caf8ef9abe6f4ef17ab98":[5,0,0,10,5,8],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a0677556d445caf8ef9abe6f4ef17ab98":[6,0,0,10,5,8],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a0731608a7bb712aabfb1b6e7e289bbff":[5,0,0,10,5,5],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a0731608a7bb712aabfb1b6e7e289bbff":[6,0,0,10,5,5],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a1bf30b5f9caa3939f28c80c140f700f3":[5,0,0,10,5,24],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a1bf30b5f9caa3939f28c80c140f700f3":[6,0,0,10,5,24],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a1e5aa691bac0c9726fa97288993370cf":[5,0,0,10,5,12],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a1e5aa691bac0c9726fa97288993370cf":[6,0,0,10,5,12],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a22fbbc4edeee806e3e23c5deb4c5605d":[5,0,0,10,5,26],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a22fbbc4edeee806e3e23c5deb4c5605d":[6,0,0,10,5,26]
+"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a0731608a7bb712aabfb1b6e7e289bbff":[6,0,0,10,5,5]
 };

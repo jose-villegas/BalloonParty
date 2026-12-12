@@ -1,5 +1,11 @@
 var NAVTREEINDEX67 =
 {
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a910966b66f3c648f6ab6f558bd58fa10":[5,0,0,6,4,0,23],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a910966b66f3c648f6ab6f558bd58fa10":[6,0,0,6,4,0,23],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a9406d4b644b107c740fa65352611222b":[5,0,0,6,4,0,17],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a9406d4b644b107c740fa65352611222b":[6,0,0,6,4,0,17],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#ab78f13f65a3476e23d4a32fe04489c41":[5,0,0,6,4,0,6],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#ab78f13f65a3476e23d4a32fe04489c41":[6,0,0,6,4,0,6],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#abd8ed3a8bf82f9912d3a0c8470a61e81":[5,0,0,6,4,0,21],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#abd8ed3a8bf82f9912d3a0c8470a61e81":[6,0,0,6,4,0,21],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#ac1726491e451cb4236df21ec8cb3f127":[5,0,0,6,4,0,20],
@@ -243,11 +249,5 @@ var NAVTREEINDEX67 =
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a26d7d0a3cbfa43bf85c2abedbff421fb":[5,0,0,6,5,7,8],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a26d7d0a3cbfa43bf85c2abedbff421fb":[6,0,0,6,5,7,8],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2c0122b91d3c813ea6524c80b86c2dd3":[5,0,0,6,5,7,9],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2c0122b91d3c813ea6524c80b86c2dd3":[6,0,0,6,5,7,9],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2d5ffbbb944c8ba16043995ceffcbf93":[5,0,0,6,5,7,11],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2d5ffbbb944c8ba16043995ceffcbf93":[6,0,0,6,5,7,11],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5381194ba3aeddfd4eb5876dda7c94c2":[5,0,0,6,5,7,17],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5381194ba3aeddfd4eb5876dda7c94c2":[6,0,0,6,5,7,17],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5582573f65931835acade54864b90615":[5,0,0,6,5,7,3],
-"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5582573f65931835acade54864b90615":[6,0,0,6,5,7,3]
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2c0122b91d3c813ea6524c80b86c2dd3":[6,0,0,6,5,7,9]
 };

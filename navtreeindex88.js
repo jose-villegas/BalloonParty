@@ -1,5 +1,11 @@
 var NAVTREEINDEX88 =
 {
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html":[5,0,0,7,32],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html":[6,0,0,7,32],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a006b12819976bcb8877e5ad1aa91e94f":[5,0,0,7,32,3],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a006b12819976bcb8877e5ad1aa91e94f":[6,0,0,7,32,3],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1656a62ab5437dfde1ddcf843971964b":[5,0,0,7,32,12],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1656a62ab5437dfde1ddcf843971964b":[6,0,0,7,32,12],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[5,0,0,7,32,4],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[6,0,0,7,32,4],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a2fdba97a813ffef3b841ca4f2058f5ec":[5,0,0,7,32,6],
@@ -243,11 +249,5 @@ var NAVTREEINDEX88 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#ad39469bb60e9202a3c43664338b4e3df":[5,0,0,7,7,10,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#ad39469bb60e9202a3c43664338b4e3df":[6,0,0,7,7,10,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#aed4fd5147aa98f666de2c641450800eb":[5,0,0,7,7,10,6],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#aed4fd5147aa98f666de2c641450800eb":[6,0,0,7,7,10,6],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#af263acb3c8076e5d252f1f760d4a0941":[5,0,0,7,7,10,0],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#af263acb3c8076e5d252f1f760d4a0941":[6,0,0,7,7,10,0],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[5,0,0,7,7,10,8],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[6,0,0,7,7,10,8],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[5,0,0,7,7,11],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[6,0,0,7,7,11]
+"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#aed4fd5147aa98f666de2c641450800eb":[6,0,0,7,7,10,6]
 };

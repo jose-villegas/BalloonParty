@@ -1,5 +1,7 @@
 var NAVTREEINDEX43 =
 {
+"classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html":[5,0,0,3,8,8],
+"classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html":[6,0,0,3,8,8],
 "classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html#a02dc92ab54016f01e3a97d3cf57682f2":[5,0,0,3,8,8,4],
 "classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html#a02dc92ab54016f01e3a97d3cf57682f2":[6,0,0,3,8,8,4],
 "classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html#a0dffe418b1500c3a06d59206e2fad72a":[5,0,0,3,8,8,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX43 =
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a79089996b5c2330cb5a831d27f8391a8":[5,0,0,3,10,19,19],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a79089996b5c2330cb5a831d27f8391a8":[6,0,0,3,10,19,19],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a7aeb56bc6ae9acacda76b647b60a2df6":[5,0,0,3,10,19,11],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a7aeb56bc6ae9acacda76b647b60a2df6":[6,0,0,3,10,19,11],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a8d290d62171d080d25071f52f8ae93b1":[5,0,0,3,10,19,6],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a8d290d62171d080d25071f52f8ae93b1":[6,0,0,3,10,19,6]
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html#a7aeb56bc6ae9acacda76b647b60a2df6":[6,0,0,3,10,19,11]
 };

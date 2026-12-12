@@ -1,7 +1,7 @@
 var classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings =
 [
     [ "SpawnClockSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#adc7a21c25e3338aedefe03ff6c239c72", null ],
-    [ "SpawnClockSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a7afa1df864afa65469132bb6cd72dad7", null ],
+    [ "SpawnClockSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a4848b019b9586afa7dc9566e06fd18b5", null ],
     [ "IntervalForLevel", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a64697f030cf1338f753efbfc0d5cc1cc", null ],
     [ "StepsToMinInterval", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a4ad7d504412e5515c1d039db9374fd71", null ],
     [ "_breatherChanceLostPerExtraHeart", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a916e9b228e9581e28cb87af57f8c143e", null ],
@@ -21,6 +21,7 @@ var classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings =
     [ "_lateMinInterval", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#ade6be35adb1aeda83537053043da8714", null ],
     [ "_linesPerWave", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2d24dfc44864fe625827082fcefd028f", null ],
     [ "_minInterval", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a2efaf17c8640d9935d5871171e417d6c", null ],
+    [ "_nightSpeedup", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#aaa4fd5e79c7d53d6a2ce56f81b3f4fce", null ],
     [ "_occupancyWeight", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#ade80ff796109e3a3916ad6a8fd6aa1dc", null ],
     [ "_overlapShotPull", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a334649a339ac588a676ba1393d49f7ab", null ],
     [ "_pressureBuildSeconds", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#ac7ede047ba477d4c1432ac3dd91dc044", null ],
@@ -41,6 +42,7 @@ var classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings =
     [ "FlightSpeedup", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#ae36359fcb49134eddbe1472e83b963d6", null ],
     [ "GraceSeconds", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a4d2f7447147617b1d526c55b6e1860b1", null ],
     [ "LinesPerWave", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a12faa55ede98a8df67e7db5cf337f6bc", null ],
+    [ "NightSpeedup", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a8438cfa99fd6ff10d29cd10b8242bda8", null ],
     [ "OccupancyWeight", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a8503d0555bbd85e3953332e25ca61ae3", null ],
     [ "OverlapShotPull", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a1c7080dbc36603b8731f85e0e5ab259a", null ],
     [ "PressureBuildSeconds", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a4059149f542b128119dcca5004581e83", null ],

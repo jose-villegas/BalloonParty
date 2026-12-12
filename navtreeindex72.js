@@ -1,5 +1,11 @@
 var NAVTREEINDEX72 =
 {
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a6709c1338217e77ffee74f0620de98c1":[5,0,0,6,8,8,11],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a6709c1338217e77ffee74f0620de98c1":[6,0,0,6,8,8,11],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a80e37957d149339b187f04fe7492b4fa":[5,0,0,6,8,8,1],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a80e37957d149339b187f04fe7492b4fa":[6,0,0,6,8,8,1],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a8188bd55a843f320fd6d839b6bcb1225":[5,0,0,6,8,8,4],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a8188bd55a843f320fd6d839b6bcb1225":[6,0,0,6,8,8,4],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#ab2e71faee49be90087db34e5e9f48ac4":[5,0,0,6,8,8,20],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#ab2e71faee49be90087db34e5e9f48ac4":[6,0,0,6,8,8,20],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#abbf177e36feca4525d4eba31c11c53df":[5,0,0,6,8,8,17],
@@ -243,11 +249,5 @@ var NAVTREEINDEX72 =
 "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aa32ecb3d45193513a0126be8ddf84fc6":[5,0,0,6,9,25,14],
 "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aa32ecb3d45193513a0126be8ddf84fc6":[6,0,0,6,9,25,14],
 "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aa61efb131191e71593fa7cf2f36553f3":[5,0,0,6,9,25,7],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aa61efb131191e71593fa7cf2f36553f3":[6,0,0,6,9,25,7],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#ac5661281fe8fbb0a6f93e8929b9bd20b":[5,0,0,6,9,25,4],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#ac5661281fe8fbb0a6f93e8929b9bd20b":[6,0,0,6,9,25,4],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aca4a1ea37438892f1f400cb5d522a4e1":[5,0,0,6,9,25,3],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aca4a1ea37438892f1f400cb5d522a4e1":[6,0,0,6,9,25,3],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#ae388e9ab216d9b4fc0b4c73b898853ba":[5,0,0,6,9,25,16],
-"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#ae388e9ab216d9b4fc0b4c73b898853ba":[6,0,0,6,9,25,16]
+"classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#aa61efb131191e71593fa7cf2f36553f3":[6,0,0,6,9,25,7]
 };

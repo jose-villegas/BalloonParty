@@ -1,5 +1,11 @@
 var NAVTREEINDEX48 =
 {
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#ab57fe9025da0ea84e1ca20a0604d5190":[5,0,0,3,45,3],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#ab57fe9025da0ea84e1ca20a0604d5190":[6,0,0,3,45,3],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[5,0,0,3,45,5],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[6,0,0,3,45,5],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[5,0,0,3,45,1],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[6,0,0,3,45,1],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html":[5,0,0,4,0],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html":[6,0,0,4,0],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a03e5163665f8ba4139a7bf1a51f1ab2f":[5,0,0,4,0,4],
@@ -243,11 +249,5 @@ var NAVTREEINDEX48 =
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a277b80eeb705b4fafcb62154934be9bb":[5,0,0,4,9,10],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a277b80eeb705b4fafcb62154934be9bb":[6,0,0,4,9,10],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a31598b141d2908d34b3acedd792543c7":[5,0,0,4,9,8],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a31598b141d2908d34b3acedd792543c7":[6,0,0,4,9,8],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a3ac7a6f0f56194c7bef44830735bcae3":[5,0,0,4,9,24],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a3ac7a6f0f56194c7bef44830735bcae3":[6,0,0,4,9,24],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4206b9db6b1f538339957c72b79613e4":[5,0,0,4,9,2],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4206b9db6b1f538339957c72b79613e4":[6,0,0,4,9,2],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a43614774e7e9d72bf08ce260e7b4ceb6":[5,0,0,4,9,13],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a43614774e7e9d72bf08ce260e7b4ceb6":[6,0,0,4,9,13]
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a31598b141d2908d34b3acedd792543c7":[6,0,0,4,9,8]
 };

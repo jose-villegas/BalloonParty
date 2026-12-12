@@ -1,5 +1,11 @@
 var NAVTREEINDEX47 =
 {
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ada502af29a40e8b15aa93f26038ac01d":[5,0,0,3,36,24],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ada502af29a40e8b15aa93f26038ac01d":[6,0,0,3,36,24],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ae54c4b090adb5d12e79c416a35c9097c":[5,0,0,3,36,58],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ae54c4b090adb5d12e79c416a35c9097c":[6,0,0,3,36,58],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aea34e666c66c5a8fb6780b7792a7fd07":[5,0,0,3,36,44],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aea34e666c66c5a8fb6780b7792a7fd07":[6,0,0,3,36,44],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af3802a27f5dd5c63043bccd20abec192":[5,0,0,3,36,64],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af3802a27f5dd5c63043bccd20abec192":[6,0,0,3,36,64],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af99d14316205f479911eee67668aa5b4":[5,0,0,3,36,36],
@@ -243,11 +249,5 @@ var NAVTREEINDEX47 =
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a9ba582abbdc53585ec3b40808988fbb9":[5,0,0,3,45,0],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a9ba582abbdc53585ec3b40808988fbb9":[6,0,0,3,45,0],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aa0730b84d05c1596ec73dab1b66c45ef":[5,0,0,3,45,6],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aa0730b84d05c1596ec73dab1b66c45ef":[6,0,0,3,45,6],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#ab57fe9025da0ea84e1ca20a0604d5190":[5,0,0,3,45,3],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#ab57fe9025da0ea84e1ca20a0604d5190":[6,0,0,3,45,3],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[5,0,0,3,45,5],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[6,0,0,3,45,5],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[5,0,0,3,45,1],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[6,0,0,3,45,1]
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aa0730b84d05c1596ec73dab1b66c45ef":[6,0,0,3,45,6]
 };

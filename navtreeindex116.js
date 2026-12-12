@@ -1,5 +1,11 @@
 var NAVTREEINDEX116 =
 {
+"classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#afc824321a5eedfa7cdb9ef6886900038":[5,0,0,14,2,4,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#afc824321a5eedfa7cdb9ef6886900038":[6,0,0,14,2,4,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html":[5,0,0,14,2,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html":[6,0,0,14,2,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#a2620a994a956ffed729236708d670168":[5,0,0,14,2,5,10],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#a2620a994a956ffed729236708d670168":[6,0,0,14,2,5,10],
 "classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#a296ac7f2ecc8056535f6396bf98381ec":[5,0,0,14,2,5,24],
 "classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#a296ac7f2ecc8056535f6396bf98381ec":[6,0,0,14,2,5,24],
 "classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#a2a4ef180f8ac6829c9fc81324b9605e8":[5,0,0,14,2,5,22],
@@ -243,11 +249,5 @@ var NAVTREEINDEX116 =
 "classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#adcdb2da3d37c34d374c06e176bd178e7":[5,0,0,15,5,3],
 "classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#adcdb2da3d37c34d374c06e176bd178e7":[6,0,0,15,5,3],
 "classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#ae9e6bf63d3fd3d4276732ddee8191705":[5,0,0,15,5,14],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#ae9e6bf63d3fd3d4276732ddee8191705":[6,0,0,15,5,14],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#aee0636e4a51715400af4d8db5674a4c0":[5,0,0,15,5,9],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#aee0636e4a51715400af4d8db5674a4c0":[6,0,0,15,5,9],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#af08ab58a91bda30db104d3cab50fc5e5":[5,0,0,15,5,27],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#af08ab58a91bda30db104d3cab50fc5e5":[6,0,0,15,5,27],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#af47fef5acb12480e740a98db10d89388":[5,0,0,15,5,32],
-"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#af47fef5acb12480e740a98db10d89388":[6,0,0,15,5,32]
+"classBalloonParty_1_1Solver_1_1ShotBoardDynamics.html#ae9e6bf63d3fd3d4276732ddee8191705":[6,0,0,15,5,14]
 };

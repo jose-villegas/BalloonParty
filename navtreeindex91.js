@@ -1,5 +1,11 @@
 var NAVTREEINDEX91 =
 {
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html#abb9c62ce50d120d0a1f98418787c0785":[5,0,0,8,10,6,0],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html#abb9c62ce50d120d0a1f98418787c0785":[6,0,0,8,10,6,0],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[5,0,0,8,10,7],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[6,0,0,8,10,7],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[5,0,0,8,10,7,8],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[6,0,0,8,10,7,8],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a3a74322222b574708390faae738ad63a":[5,0,0,8,10,7,0],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a3a74322222b574708390faae738ad63a":[6,0,0,8,10,7,0],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a4411d10f4af41908cb27e4ca9f8a3449":[5,0,0,8,10,7,5],
@@ -243,11 +249,5 @@ var NAVTREEINDEX91 =
 "classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#a6a8de9b0adf244f507183edda6dccedb":[5,0,0,8,17,0,3],
 "classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#a6a8de9b0adf244f507183edda6dccedb":[6,0,0,8,17,0,3],
 "classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#a7b2ac53613014d63a0306f73ec44a8e0":[5,0,0,8,17,0,2],
-"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#a7b2ac53613014d63a0306f73ec44a8e0":[6,0,0,8,17,0,2],
-"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#ac397e2dd8e8ea98e59659a6db1dcc84b":[5,0,0,8,17,0,0],
-"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#ac397e2dd8e8ea98e59659a6db1dcc84b":[6,0,0,8,17,0,0],
-"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html":[5,0,0,8,0,0],
-"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html":[6,0,0,8,0,0],
-"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a018e3e6d382a27e8130c7e8bbb6adffd":[5,0,0,8,0,0,3],
-"classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html#a018e3e6d382a27e8130c7e8bbb6adffd":[6,0,0,8,0,0,3]
+"classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html#a7b2ac53613014d63a0306f73ec44a8e0":[6,0,0,8,17,0,2]
 };

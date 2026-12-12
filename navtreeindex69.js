@@ -1,5 +1,11 @@
 var NAVTREEINDEX69 =
 {
+"classBalloonParty_1_1Game_1_1LanguageOptionView.html#ad7b21d0e41efc44f6d3851cc94c23708":[5,0,0,6,27,8],
+"classBalloonParty_1_1Game_1_1LanguageOptionView.html#ad7b21d0e41efc44f6d3851cc94c23708":[6,0,0,6,27,8],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html":[5,0,0,6,28],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html":[6,0,0,6,28],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a00ff245b1581a6283a8cece72cd7f1c7":[5,0,0,6,28,42],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a00ff245b1581a6283a8cece72cd7f1c7":[6,0,0,6,28,42],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a02314bf29134e1d5829ba1e844ddff85":[5,0,0,6,28,18],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a02314bf29134e1d5829ba1e844ddff85":[6,0,0,6,28,18],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a028d7b5b725b01dbb3d2961ee76b1c01":[5,0,0,6,28,48],
@@ -243,11 +249,5 @@ var NAVTREEINDEX69 =
 "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#abcea3bf58d4bab010a9ff87141249d83":[5,0,0,6,35,4],
 "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#abcea3bf58d4bab010a9ff87141249d83":[6,0,0,6,35,4],
 "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad6a48136b3ab054e0e13c33d3aa7fc59":[5,0,0,6,35,0],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad6a48136b3ab054e0e13c33d3aa7fc59":[6,0,0,6,35,0],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad8e56d69c5408f8212ba9af9a3d599c1":[5,0,0,6,35,3],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad8e56d69c5408f8212ba9af9a3d599c1":[6,0,0,6,35,3],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#adfe6644856f969a0181aa2205ad1e900":[5,0,0,6,35,2],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#adfe6644856f969a0181aa2205ad1e900":[6,0,0,6,35,2],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#af2ed6239535929c19a87f1fa37356e1a":[5,0,0,6,35,6],
-"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#af2ed6239535929c19a87f1fa37356e1a":[6,0,0,6,35,6]
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad6a48136b3ab054e0e13c33d3aa7fc59":[6,0,0,6,35,0]
 };

@@ -1,5 +1,11 @@
 var NAVTREEINDEX89 =
 {
+"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#af263acb3c8076e5d252f1f760d4a0941":[5,0,0,7,7,10,0],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#af263acb3c8076e5d252f1f760d4a0941":[6,0,0,7,7,10,0],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[5,0,0,7,7,10,8],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[6,0,0,7,7,10,8],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[5,0,0,7,7,11],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[6,0,0,7,7,11],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[5,0,0,7,7,11,4],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[6,0,0,7,7,11,4],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a140e3502add28003bbda891f5c7d5c5f":[5,0,0,7,7,11,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX89 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#ac54d5bef0026a36aa274f47afbf80b61":[5,0,0,7,7,20,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#ac54d5bef0026a36aa274f47afbf80b61":[6,0,0,7,7,20,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#af510c822dc49506e6ac43515af9a22e5":[5,0,0,7,7,20,10],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#af510c822dc49506e6ac43515af9a22e5":[6,0,0,7,7,20,10],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html":[5,0,0,8,1],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html":[6,0,0,8,1],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[5,0,0,8,1,0],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[6,0,0,8,1,0],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[5,0,0,8,1,1],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[6,0,0,8,1,1]
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html#af510c822dc49506e6ac43515af9a22e5":[6,0,0,7,7,20,10]
 };

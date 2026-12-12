@@ -145,8 +145,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a7afa1df864afa65469132bb6cd72dad7" id="r_a7afa1df864afa65469132bb6cd72dad7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7afa1df864afa65469132bb6cd72dad7">SpawnClockSettings</a> (float firstLevelInterval, float intervalDecayPerLevel, float minInterval, float graceSeconds, int linesPerWave=1, float overlapShotPull=0f, float sparseBoardSpeedup=1f, float targetOccupancy=0.5f, float occupancyWeight=0f, float flightSpeedup=1f, float flightPressureSeconds=6f, float lateIntervalDecayPerLevel=1f, float lateMinInterval=0.1f, float breatherClear=0f, float breatherClearWindow=2f, float breatherSeconds=6f, float breatherPace=0.2f, float breatherCooldownSeconds=0f, float breatherShapeCover=0f, float breatherDanger=0f, float pressureSpeedup=1f, float pressureBuildSeconds=120f, float pressureHoldOccupancy=0.85f, float pressureKeptOnHeartLoss=0.5f, float breatherChanceLostPerExtraHeart=0f)</td></tr>
-<tr class="separator:a7afa1df864afa65469132bb6cd72dad7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4848b019b9586afa7dc9566e06fd18b5" id="r_a4848b019b9586afa7dc9566e06fd18b5"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4848b019b9586afa7dc9566e06fd18b5">SpawnClockSettings</a> (float firstLevelInterval, float intervalDecayPerLevel, float minInterval, float graceSeconds, int linesPerWave=1, float overlapShotPull=0f, float sparseBoardSpeedup=1f, float targetOccupancy=0.5f, float occupancyWeight=0f, float flightSpeedup=1f, float flightPressureSeconds=6f, float lateIntervalDecayPerLevel=1f, float lateMinInterval=0.1f, float breatherClear=0f, float breatherClearWindow=2f, float breatherSeconds=6f, float breatherPace=0.2f, float breatherCooldownSeconds=0f, float breatherShapeCover=0f, float breatherDanger=0f, float pressureSpeedup=1f, float pressureBuildSeconds=120f, float pressureHoldOccupancy=0.85f, float pressureKeptOnHeartLoss=0.5f, float breatherChanceLostPerExtraHeart=0f, float nightSpeedup=1f)</td></tr>
+<tr class="separator:a4848b019b9586afa7dc9566e06fd18b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -186,6 +186,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a12faa55ede98a8df67e7db5cf337f6bc" id="r_a12faa55ede98a8df67e7db5cf337f6bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a12faa55ede98a8df67e7db5cf337f6bc">LinesPerWave</a><code> [get]</code></td></tr>
 <tr class="memdesc:a12faa55ede98a8df67e7db5cf337f6bc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lines grouped as one wave.  <br /></td></tr>
 <tr class="separator:a12faa55ede98a8df67e7db5cf337f6bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8438cfa99fd6ff10d29cd10b8242bda8" id="r_a8438cfa99fd6ff10d29cd10b8242bda8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8438cfa99fd6ff10d29cd10b8242bda8">NightSpeedup</a><code> [get]</code></td></tr>
+<tr class="memdesc:a8438cfa99fd6ff10d29cd10b8242bda8"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much faster the clock runs at night (<code>ITimeOfDayNight.IsNight</code>), when every pop scores double, so the richest stretch of the day is also the tensest: 1.5 = lines come half as often again.  <br /></td></tr>
+<tr class="separator:a8438cfa99fd6ff10d29cd10b8242bda8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8503d0555bbd85e3953332e25ca61ae3" id="r_a8503d0555bbd85e3953332e25ca61ae3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8503d0555bbd85e3953332e25ca61ae3">OccupancyWeight</a><code> [get]</code></td></tr>
 <tr class="memdesc:a8503d0555bbd85e3953332e25ca61ae3"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much the board's fill is read as occupancy against <a class="el" href="#a5998c743f39e1e857d4f5b68c4cf5ed0" title="Share of the board&#39;s open slots the clock pushes balloons towards, 0–1.">TargetOccupancy</a> rather than against the level's starting fill: 0 = starting fill only, 1 = occupancy only.  <br /></td></tr>
 <tr class="separator:a8503d0555bbd85e3953332e25ca61ae3"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -252,6 +255,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a2d24dfc44864fe625827082fcefd028f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2efaf17c8640d9935d5871171e417d6c" id="r_a2efaf17c8640d9935d5871171e417d6c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2efaf17c8640d9935d5871171e417d6c">_minInterval</a> = 1.25f</td></tr>
 <tr class="separator:a2efaf17c8640d9935d5871171e417d6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa4fd5e79c7d53d6a2ce56f81b3f4fce" id="r_aaa4fd5e79c7d53d6a2ce56f81b3f4fce"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4fd5e79c7d53d6a2ce56f81b3f4fce">_nightSpeedup</a> = 1.5f</td></tr>
+<tr class="separator:aaa4fd5e79c7d53d6a2ce56f81b3f4fce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade80ff796109e3a3916ad6a8fd6aa1dc" id="r_ade80ff796109e3a3916ad6a8fd6aa1dc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade80ff796109e3a3916ad6a8fd6aa1dc">_occupancyWeight</a> = 0.5f</td></tr>
 <tr class="separator:ade80ff796109e3a3916ad6a8fd6aa1dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a334649a339ac588a676ba1393d49f7ab" id="r_a334649a339ac588a676ba1393d49f7ab"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a334649a339ac588a676ba1393d49f7ab">_overlapShotPull</a> = 0.35f</td></tr>
@@ -290,8 +295,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7afa1df864afa65469132bb6cd72dad7" name="a7afa1df864afa65469132bb6cd72dad7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7afa1df864afa65469132bb6cd72dad7">&#9670;&#160;</a></span>SpawnClockSettings() <span class="overload">[2/2]</span></h2>
+<a id="a4848b019b9586afa7dc9566e06fd18b5" name="a4848b019b9586afa7dc9566e06fd18b5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4848b019b9586afa7dc9566e06fd18b5">&#9670;&#160;</a></span>SpawnClockSettings() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -422,7 +427,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>breatherChanceLostPerExtraHeart</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>breatherChanceLostPerExtraHeart</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>nightSpeedup</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1f</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -845,6 +855,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.Configuration.Level.SpawnClockSettings._minInterval = 1.25f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa4fd5e79c7d53d6a2ce56f81b3f4fce" name="aaa4fd5e79c7d53d6a2ce56f81b3f4fce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa4fd5e79c7d53d6a2ce56f81b3f4fce">&#9670;&#160;</a></span>_nightSpeedup</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Level.SpawnClockSettings._nightSpeedup = 1.5f</td>
         </tr>
       </table>
   </td>
@@ -1348,6 +1380,33 @@ Private Attributes</h2></td></tr>
 <p>Wave quotas, roamer jumps and the item cadence were tuned per multi-line turn, so they count waves, not single lines. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#a2fb27416a2c93f3b00f21f5dc005f3fa">BalloonParty.Configuration.Level.ISpawnClockSettings</a>.</p>
+
+</div>
+</div>
+<a id="a8438cfa99fd6ff10d29cd10b8242bda8" name="a8438cfa99fd6ff10d29cd10b8242bda8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8438cfa99fd6ff10d29cd10b8242bda8">&#9670;&#160;</a></span>NightSpeedup</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Level.SpawnClockSettings.NightSpeedup</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much faster the clock runs at night (<code>ITimeOfDayNight.IsNight</code>), when every pop scores double, so the richest stretch of the day is also the tensest: 1.5 = lines come half as often again. </p>
+<p>1 = night runs at day's pace. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#afa2a92f65b59266eebaec4f7013f5c52">BalloonParty.Configuration.Level.ISpawnClockSettings</a>.</p>
 
 </div>
 </div>

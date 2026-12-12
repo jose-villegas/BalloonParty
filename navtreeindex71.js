@@ -1,5 +1,11 @@
 var NAVTREEINDEX71 =
 {
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad8acd24cbf2f2a00b1d630d028779109":[5,0,0,6,8,0,4],
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad8acd24cbf2f2a00b1d630d028779109":[6,0,0,6,8,0,4],
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad99d408636c7cc894e3a8515988ff694":[5,0,0,6,8,0,0],
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad99d408636c7cc894e3a8515988ff694":[6,0,0,6,8,0,0],
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae22fc0a50825c9c6585312caa3d9a409":[5,0,0,6,8,0,1],
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae22fc0a50825c9c6585312caa3d9a409":[6,0,0,6,8,0,1],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae5f3bc5e238af45ca86b5051ae50adc5":[5,0,0,6,8,0,8],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae5f3bc5e238af45ca86b5051ae50adc5":[6,0,0,6,8,0,8],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelCompletion.html":[5,0,0,6,8,5],
@@ -243,11 +249,5 @@ var NAVTREEINDEX71 =
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a4a2186f8bf9350eaabf1574c8892c686":[5,0,0,6,8,8,2],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a4a2186f8bf9350eaabf1574c8892c686":[6,0,0,6,8,8,2],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a5e12945efef3481b85d3bc2f7aefaab1":[5,0,0,6,8,8,14],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a5e12945efef3481b85d3bc2f7aefaab1":[6,0,0,6,8,8,14],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a6709c1338217e77ffee74f0620de98c1":[5,0,0,6,8,8,11],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a6709c1338217e77ffee74f0620de98c1":[6,0,0,6,8,8,11],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a80e37957d149339b187f04fe7492b4fa":[5,0,0,6,8,8,1],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a80e37957d149339b187f04fe7492b4fa":[6,0,0,6,8,8,1],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a8188bd55a843f320fd6d839b6bcb1225":[5,0,0,6,8,8,4],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a8188bd55a843f320fd6d839b6bcb1225":[6,0,0,6,8,8,4]
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a5e12945efef3481b85d3bc2f7aefaab1":[6,0,0,6,8,8,14]
 };

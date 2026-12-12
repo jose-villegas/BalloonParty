@@ -1,5 +1,11 @@
 var NAVTREEINDEX80 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#ae0390ebcd01256fe5f9cef6f6ff81e86":[5,0,0,6,11,22,16],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#ae0390ebcd01256fe5f9cef6f6ff81e86":[6,0,0,6,11,22,16],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#afada434974ad3160fe5d6f3188209aa7":[5,0,0,6,11,22,4],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#afada434974ad3160fe5d6f3188209aa7":[6,0,0,6,11,22,4],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html":[5,0,0,6,11,23],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html":[6,0,0,6,11,23],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html#a034c014c7aeb2b1e718b204c8de9e452":[5,0,0,6,11,23,4],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html#a034c014c7aeb2b1e718b204c8de9e452":[6,0,0,6,11,23,4],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html#a0d7c489a2c51307f42a5cc22db24ac48":[5,0,0,6,11,23,10],
@@ -243,11 +249,5 @@ var NAVTREEINDEX80 =
 "classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#a32b3824721e53136a49ec905a75a18b5":[5,0,0,7,0,0,1],
 "classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#a32b3824721e53136a49ec905a75a18b5":[6,0,0,7,0,0,1],
 "classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#a6ed69024c320b8c9152c62325a1fa0b8":[5,0,0,7,0,0,6],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#a6ed69024c320b8c9152c62325a1fa0b8":[6,0,0,7,0,0,6],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#aab0e6d7b610ece0b71cd30c52afb3a36":[5,0,0,7,0,0,5],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#aab0e6d7b610ece0b71cd30c52afb3a36":[6,0,0,7,0,0,5],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#ae081e8c3ccf64cc8469e7d4f2d5b72d1":[5,0,0,7,0,0,7],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#ae081e8c3ccf64cc8469e7d4f2d5b72d1":[6,0,0,7,0,0,7],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#af234468d24fbfc2e89591135fe9f6bd9":[5,0,0,7,0,0,4],
-"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#af234468d24fbfc2e89591135fe9f6bd9":[6,0,0,7,0,0,4]
+"classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html#a6ed69024c320b8c9152c62325a1fa0b8":[6,0,0,7,0,0,6]
 };

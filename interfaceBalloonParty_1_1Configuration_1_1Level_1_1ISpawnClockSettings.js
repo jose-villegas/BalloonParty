@@ -13,6 +13,7 @@ var interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings =
     [ "FlightSpeedup", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#abe600f412b0b06d955d15040eb82f18f", null ],
     [ "GraceSeconds", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#a10248f2f3b3368901fa91bff8fbcd508", null ],
     [ "LinesPerWave", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#a2fb27416a2c93f3b00f21f5dc005f3fa", null ],
+    [ "NightSpeedup", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#afa2a92f65b59266eebaec4f7013f5c52", null ],
     [ "OccupancyWeight", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#a54219a76f4b1150caecaf1540b48f71c", null ],
     [ "OverlapShotPull", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#a37c8f81313b27845d06db758f98f865a", null ],
     [ "PressureBuildSeconds", "interfaceBalloonParty_1_1Configuration_1_1Level_1_1ISpawnClockSettings.html#abe037710257d9a098c47c317921fae47", null ],

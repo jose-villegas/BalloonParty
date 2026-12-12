@@ -1,5 +1,11 @@
 var NAVTREEINDEX68 =
 {
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2d5ffbbb944c8ba16043995ceffcbf93":[5,0,0,6,5,7,11],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a2d5ffbbb944c8ba16043995ceffcbf93":[6,0,0,6,5,7,11],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5381194ba3aeddfd4eb5876dda7c94c2":[5,0,0,6,5,7,17],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5381194ba3aeddfd4eb5876dda7c94c2":[6,0,0,6,5,7,17],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5582573f65931835acade54864b90615":[5,0,0,6,5,7,3],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5582573f65931835acade54864b90615":[6,0,0,6,5,7,3],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5b9819f6b538637170e8320bd20a3b47":[5,0,0,6,5,7,5],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a5b9819f6b538637170e8320bd20a3b47":[6,0,0,6,5,7,5],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html#a6bd8c964278bbc1d492e9e99c7f55370":[5,0,0,6,5,7,15],
@@ -243,11 +249,5 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a8d00e414f9998f7319c2f3d192323f6f":[5,0,0,6,27,1],
 "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a8d00e414f9998f7319c2f3d192323f6f":[6,0,0,6,27,1],
 "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a9d8e4ed452b5ff87798e9305a1689ca6":[5,0,0,6,27,10],
-"classBalloonParty_1_1Game_1_1LanguageOptionView.html#a9d8e4ed452b5ff87798e9305a1689ca6":[6,0,0,6,27,10],
-"classBalloonParty_1_1Game_1_1LanguageOptionView.html#ad7b21d0e41efc44f6d3851cc94c23708":[5,0,0,6,27,8],
-"classBalloonParty_1_1Game_1_1LanguageOptionView.html#ad7b21d0e41efc44f6d3851cc94c23708":[6,0,0,6,27,8],
-"classBalloonParty_1_1Game_1_1LaunchBalloonView.html":[5,0,0,6,28],
-"classBalloonParty_1_1Game_1_1LaunchBalloonView.html":[6,0,0,6,28],
-"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a00ff245b1581a6283a8cece72cd7f1c7":[5,0,0,6,28,42],
-"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a00ff245b1581a6283a8cece72cd7f1c7":[6,0,0,6,28,42]
+"classBalloonParty_1_1Game_1_1LanguageOptionView.html#a9d8e4ed452b5ff87798e9305a1689ca6":[6,0,0,6,27,10]
 };

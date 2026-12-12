@@ -1,5 +1,11 @@
 var NAVTREEINDEX113 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a0c1fd040ac538217f25bd66a63ad42da":[5,0,0,14,0,0,27,3],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a0c1fd040ac538217f25bd66a63ad42da":[6,0,0,14,0,0,27,3],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a13d2601304b0dbb3023514b6e8e9583d":[5,0,0,14,0,0,27,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a13d2601304b0dbb3023514b6e8e9583d":[6,0,0,14,0,0,27,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8":[5,0,0,14,0,0,27,2],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8":[6,0,0,14,0,0,27,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#aa2f60064334fbb69a372b1fcbc1cf30c":[5,0,0,14,0,0,27,4],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#aa2f60064334fbb69a372b1fcbc1cf30c":[6,0,0,14,0,0,27,4],
 "classBalloonParty_1_1Slots_1_1Actor_1_1ClusterSlotSelectionStrategy.html":[5,0,0,14,0,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX113 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#ab9d15374ac983885787b67126423427e":[5,0,0,14,0,23,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#ab9d15374ac983885787b67126423427e":[6,0,0,14,0,23,2],
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#adc0b7847776f51ef03ab5f4060fef390":[5,0,0,14,0,23,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#adc0b7847776f51ef03ab5f4060fef390":[6,0,0,14,0,23,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html":[5,0,0,14,0,24],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html":[6,0,0,14,0,24],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#a2ee7024d653a9b0bc0a99c07780a7f38":[5,0,0,14,0,24,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#a2ee7024d653a9b0bc0a99c07780a7f38":[6,0,0,14,0,24,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#ae05ffb48a1843dd3eb436032dace906c":[5,0,0,14,0,24,1],
-"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#ae05ffb48a1843dd3eb436032dace906c":[6,0,0,14,0,24,1]
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#adc0b7847776f51ef03ab5f4060fef390":[6,0,0,14,0,23,0]
 };

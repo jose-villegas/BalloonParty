@@ -1,5 +1,11 @@
 var NAVTREEINDEX70 =
 {
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad8e56d69c5408f8212ba9af9a3d599c1":[5,0,0,6,35,3],
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad8e56d69c5408f8212ba9af9a3d599c1":[6,0,0,6,35,3],
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#adfe6644856f969a0181aa2205ad1e900":[5,0,0,6,35,2],
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#adfe6644856f969a0181aa2205ad1e900":[6,0,0,6,35,2],
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#af2ed6239535929c19a87f1fa37356e1a":[5,0,0,6,35,6],
+"classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#af2ed6239535929c19a87f1fa37356e1a":[6,0,0,6,35,6],
 "classBalloonParty_1_1Game_1_1LaunchSettingsController.html":[5,0,0,6,36],
 "classBalloonParty_1_1Game_1_1LaunchSettingsController.html":[6,0,0,6,36],
 "classBalloonParty_1_1Game_1_1LaunchSettingsController.html#a09e96179592da1ddb10536bce23ca082":[5,0,0,6,36,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX70 =
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad5c84a060b35d503c41e7d15cdb5eb87":[5,0,0,6,8,0,5],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad5c84a060b35d503c41e7d15cdb5eb87":[6,0,0,6,8,0,5],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad5feb64c7d4c9e8548e3d4e16c694d26":[5,0,0,6,8,0,3],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad5feb64c7d4c9e8548e3d4e16c694d26":[6,0,0,6,8,0,3],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad8acd24cbf2f2a00b1d630d028779109":[5,0,0,6,8,0,4],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad8acd24cbf2f2a00b1d630d028779109":[6,0,0,6,8,0,4],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad99d408636c7cc894e3a8515988ff694":[5,0,0,6,8,0,0],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad99d408636c7cc894e3a8515988ff694":[6,0,0,6,8,0,0],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae22fc0a50825c9c6585312caa3d9a409":[5,0,0,6,8,0,1],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ae22fc0a50825c9c6585312caa3d9a409":[6,0,0,6,8,0,1]
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#ad5feb64c7d4c9e8548e3d4e16c694d26":[6,0,0,6,8,0,3]
 };

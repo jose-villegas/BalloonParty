@@ -1,5 +1,11 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af4d0eeca4945769b84684573e7c75e65":[5,0,0,17,8,3,16],
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af4d0eeca4945769b84684573e7c75e65":[6,0,0,17,8,3,16],
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af5781ea970169949f56cb48d64afc97a":[5,0,0,17,8,3,7],
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af5781ea970169949f56cb48d64afc97a":[6,0,0,17,8,3,7],
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af90597365e9143296f9e5e31e0b83f45":[5,0,0,17,8,3,3],
+"classBalloonParty_1_1UI_1_1Score_1_1LevelLabel.html#af90597365e9143296f9e5e31e0b83f45":[6,0,0,17,8,3,3],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html":[5,0,0,17,8,4],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html":[6,0,0,17,8,4],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a04e3fa2744968c9ef1bd157df4c9e040":[5,0,0,17,8,4,21],
@@ -243,11 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#aae041173f21132101afdb83885cbcd1c":[5,0,0,17,10,1,4],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#aae041173f21132101afdb83885cbcd1c":[6,0,0,17,10,1,4],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ad55a9ebd542ce5fa5c33cf48d7778951":[5,0,0,17,10,1,10],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ad55a9ebd542ce5fa5c33cf48d7778951":[6,0,0,17,10,1,10],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#adc02eabd90611f0c907ae1a379d07517":[5,0,0,17,10,1,7],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#adc02eabd90611f0c907ae1a379d07517":[6,0,0,17,10,1,7],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ae523054709a3462ca37cbe015442e689":[5,0,0,17,10,1,6],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ae523054709a3462ca37cbe015442e689":[6,0,0,17,10,1,6],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#afb582ba718982271b2197b68c2bc3d04":[5,0,0,17,10,1,2],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#afb582ba718982271b2197b68c2bc3d04":[6,0,0,17,10,1,2]
+"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ad55a9ebd542ce5fa5c33cf48d7778951":[6,0,0,17,10,1,10]
 };

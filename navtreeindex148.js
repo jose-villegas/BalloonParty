@@ -1,5 +1,13 @@
 var NAVTREEINDEX148 =
 {
+"plan_hdr_color_pipeline.html#autotoc_md769":[3,8,0,2,3],
+"plan_hdr_color_pipeline.html#autotoc_md770":[3,8,0,3],
+"plan_headsup.html":[3,21],
+"plan_headsup.html#autotoc_md771":[3,21,0],
+"plan_headsup.html#autotoc_md773":[3,21,0,0],
+"plan_headsup.html#autotoc_md774":[3,21,0,1],
+"plan_headsup.html#autotoc_md775":[3,21,0,2],
+"plan_headsup.html#autotoc_md776":[3,21,0,3],
 "plan_headsup.html#autotoc_md777":[3,21,0,3,0],
 "plan_headsup.html#autotoc_md778":[3,21,0,3,1],
 "plan_headsup.html#autotoc_md779":[3,21,0,4],
@@ -241,13 +249,5 @@ var NAVTREEINDEX148 =
 "plan_unbreakable_formations.html":[3,1],
 "plan_unbreakable_formations.html#autotoc_md1027":[3,1,0],
 "plan_unbreakable_formations.html#autotoc_md1029":[3,1,0,0],
-"plan_unbreakable_formations.html#autotoc_md1031":[3,1,0,1],
-"plan_unbreakable_formations.html#autotoc_md1033":[3,1,0,2],
-"plan_unbreakable_formations.html#autotoc_md1035":[3,1,0,3],
-"plan_unbreakable_formations.html#autotoc_md1037":[3,1,0,4],
-"plan_unbreakable_formations.html#autotoc_md1038":[3,1,0,4,0],
-"plan_unbreakable_formations.html#autotoc_md1039":[3,1,0,4,1],
-"plan_unbreakable_formations.html#autotoc_md1040":[3,1,0,4,2],
-"plan_unbreakable_formations.html#autotoc_md1041":[3,1,0,4,3],
-"plan_unbreakable_formations.html#autotoc_md1043":[3,1,0,5]
+"plan_unbreakable_formations.html#autotoc_md1031":[3,1,0,1]
 };

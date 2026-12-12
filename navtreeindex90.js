@@ -1,5 +1,11 @@
 var NAVTREEINDEX90 =
 {
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html":[5,0,0,8,1],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html":[6,0,0,8,1],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[5,0,0,8,1,0],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[6,0,0,8,1,0],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[5,0,0,8,1,1],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[6,0,0,8,1,1],
 "classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[5,0,0,8,1,2],
 "classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[6,0,0,8,1,2],
 "classBalloonParty_1_1Localization_1_1Language.html":[5,0,0,8,6],
@@ -243,11 +249,5 @@ var NAVTREEINDEX90 =
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Palette.html#a64fe923975316b1a8d130a5a8ca23f65":[5,0,0,8,10,5,1],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Palette.html#a64fe923975316b1a8d130a5a8ca23f65":[6,0,0,8,10,5,1],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html":[5,0,0,8,10,6],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html":[6,0,0,8,10,6],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html#abb9c62ce50d120d0a1f98418787c0785":[5,0,0,8,10,6,0],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html#abb9c62ce50d120d0a1f98418787c0785":[6,0,0,8,10,6,0],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[5,0,0,8,10,7],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[6,0,0,8,10,7],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[5,0,0,8,10,7,8],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[6,0,0,8,10,7,8]
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Popup.html":[6,0,0,8,10,6]
 };

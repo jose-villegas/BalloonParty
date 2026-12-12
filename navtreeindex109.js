@@ -1,5 +1,11 @@
 var NAVTREEINDEX109 =
 {
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html":[5,0,0,13,13,2],
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html":[6,0,0,13,13,2],
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a24b48013b9ba96315ea966090013fa53":[5,0,0,13,13,2,12],
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a24b48013b9ba96315ea966090013fa53":[6,0,0,13,13,2,12],
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a26ba029024b565eaf189d156bb244bdc":[5,0,0,13,13,2,4],
+"classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a26ba029024b565eaf189d156bb244bdc":[6,0,0,13,13,2,4],
 "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a299dfd0979626195d09e48636c9ff611":[5,0,0,13,13,2,1],
 "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a299dfd0979626195d09e48636c9ff611":[6,0,0,13,13,2,1],
 "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html#a3745746c0862b7418557cf0abc14537a":[5,0,0,13,13,2,19],
@@ -243,11 +249,5 @@ var NAVTREEINDEX109 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a02b008674c98d01ca838b3874ebb88b9":[5,0,0,14,0,0,7,1],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a02b008674c98d01ca838b3874ebb88b9":[6,0,0,14,0,0,7,1],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a0a6599c2cb6ea6f485a66f4bbd185235":[5,0,0,14,0,0,7,21],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a0a6599c2cb6ea6f485a66f4bbd185235":[6,0,0,14,0,0,7,21],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a11e27b0a9629adc7e50699d1de83943e":[5,0,0,14,0,0,7,14],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a11e27b0a9629adc7e50699d1de83943e":[6,0,0,14,0,0,7,14],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a135a875fe2f98264279d852f5f7cbf1c":[5,0,0,14,0,0,7,18],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a135a875fe2f98264279d852f5f7cbf1c":[6,0,0,14,0,0,7,18],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a391725082be512d3fc87c5d1c689865f":[5,0,0,14,0,0,7,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a391725082be512d3fc87c5d1c689865f":[6,0,0,14,0,0,7,0]
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushShaderProperties.html#a0a6599c2cb6ea6f485a66f4bbd185235":[6,0,0,14,0,0,7,21]
 };

@@ -166,6 +166,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a2fb27416a2c93f3b00f21f5dc005f3fa" id="r_a2fb27416a2c93f3b00f21f5dc005f3fa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2fb27416a2c93f3b00f21f5dc005f3fa">LinesPerWave</a><code> [get]</code></td></tr>
 <tr class="memdesc:a2fb27416a2c93f3b00f21f5dc005f3fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lines grouped as one wave.  <br /></td></tr>
 <tr class="separator:a2fb27416a2c93f3b00f21f5dc005f3fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afa2a92f65b59266eebaec4f7013f5c52" id="r_afa2a92f65b59266eebaec4f7013f5c52"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa2a92f65b59266eebaec4f7013f5c52">NightSpeedup</a><code> [get]</code></td></tr>
+<tr class="memdesc:afa2a92f65b59266eebaec4f7013f5c52"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much faster the clock runs at night (<code>ITimeOfDayNight.IsNight</code>), when every pop scores double, so the richest stretch of the day is also the tensest: 1.5 = lines come half as often again.  <br /></td></tr>
+<tr class="separator:afa2a92f65b59266eebaec4f7013f5c52"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54219a76f4b1150caecaf1540b48f71c" id="r_a54219a76f4b1150caecaf1540b48f71c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54219a76f4b1150caecaf1540b48f71c">OccupancyWeight</a><code> [get]</code></td></tr>
 <tr class="memdesc:a54219a76f4b1150caecaf1540b48f71c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much the board's fill is read as occupancy against <a class="el" href="#af59d50067fb118dc6702ca4e76be767a" title="Share of the board&#39;s open slots the clock pushes balloons towards, 0–1.">TargetOccupancy</a> rather than against the level's starting fill: 0 = starting fill only, 1 = occupancy only.  <br /></td></tr>
 <tr class="separator:a54219a76f4b1150caecaf1540b48f71c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -529,6 +532,33 @@ Properties</h2></td></tr>
 <p>Wave quotas, roamer jumps and the item cadence were tuned per multi-line turn, so they count waves, not single lines. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a12faa55ede98a8df67e7db5cf337f6bc">BalloonParty.Configuration.Level.SpawnClockSettings</a>.</p>
+
+</div>
+</div>
+<a id="afa2a92f65b59266eebaec4f7013f5c52" name="afa2a92f65b59266eebaec4f7013f5c52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afa2a92f65b59266eebaec4f7013f5c52">&#9670;&#160;</a></span>NightSpeedup</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Level.ISpawnClockSettings.NightSpeedup</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much faster the clock runs at night (<code>ITimeOfDayNight.IsNight</code>), when every pop scores double, so the richest stretch of the day is also the tensest: 1.5 = lines come half as often again. </p>
+<p>1 = night runs at day's pace. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a8438cfa99fd6ff10d29cd10b8242bda8">BalloonParty.Configuration.Level.SpawnClockSettings</a>.</p>
 
 </div>
 </div>

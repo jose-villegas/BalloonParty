@@ -1,5 +1,11 @@
 var NAVTREEINDEX114 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html":[5,0,0,14,0,24],
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html":[6,0,0,14,0,24],
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#a2ee7024d653a9b0bc0a99c07780a7f38":[5,0,0,14,0,24,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#a2ee7024d653a9b0bc0a99c07780a7f38":[6,0,0,14,0,24,0],
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#ae05ffb48a1843dd3eb436032dace906c":[5,0,0,14,0,24,1],
+"classBalloonParty_1_1Slots_1_1Actor_1_1MushroomQuadRoom.html#ae05ffb48a1843dd3eb436032dace906c":[6,0,0,14,0,24,1],
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomWallCatalogue.html":[5,0,0,14,0,30],
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomWallCatalogue.html":[6,0,0,14,0,30],
 "classBalloonParty_1_1Slots_1_1Actor_1_1MushroomWallCatalogue.html#a1ba1a12ae6a64066345cb0350a9db7b5":[5,0,0,14,0,30,9],
@@ -243,11 +249,5 @@ var NAVTREEINDEX114 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abb10f07267d937862295f8dec12fe1c9":[5,0,0,14,0,36,48],
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abb10f07267d937862295f8dec12fe1c9":[6,0,0,14,0,36,48],
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe3a0c11631b4fd35d4e35ddf84a7375":[5,0,0,14,0,36,95],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe3a0c11631b4fd35d4e35ddf84a7375":[6,0,0,14,0,36,95],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe77aafbde083fee4a7969591a8a0be3":[5,0,0,14,0,36,106],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe77aafbde083fee4a7969591a8a0be3":[6,0,0,14,0,36,106],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac0705fdf91ac0cf5079c7ba17be10f78":[5,0,0,14,0,36,99],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac0705fdf91ac0cf5079c7ba17be10f78":[6,0,0,14,0,36,99],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac36c81d0d1b06ace6fd7db9e1a446ac8":[5,0,0,14,0,36,52],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac36c81d0d1b06ace6fd7db9e1a446ac8":[6,0,0,14,0,36,52]
+"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#abe3a0c11631b4fd35d4e35ddf84a7375":[6,0,0,14,0,36,95]
 };

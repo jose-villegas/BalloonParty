@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock =
 [
-    [ "SpawnClock", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#ac686ee3b4029ddbe5e92d7a25799993e", null ],
+    [ "SpawnClock", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a8b652c3122f6e9fdcab1477ef9ccc24f", null ],
     [ "Advance", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a0fdff0c4fd714ec4ffdaa872eea5ecbd", null ],
     [ "AgeFlights", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a9db27699abea2c79bb4f8a14479b1de8", null ],
     [ "AnotherBallInFlight", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a609377121378f09bc17a5d24c71bccdd", null ],
@@ -39,6 +39,7 @@ var classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock =
     [ "_levelProgress", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a35c3bc06aee0c0b6343156e8a1fa80ad", null ],
     [ "_linePublisher", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a97c3f25ce790c4493b90e42c65de0621", null ],
     [ "_need", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#aeb15632f9b04a544a5b54116b9541ec3", null ],
+    [ "_night", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a60aeb287ad90160718dbc1a9773b740c", null ],
     [ "_pauseService", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a32d24623089aa1cfc71f1192480cdc46", null ],
     [ "_pressure", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a86a12c7c1a038eac5a5d3c46c58b1760", null ],
     [ "_projectiles", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#aff6d549dc83d23fddf4841326e031005", null ],
