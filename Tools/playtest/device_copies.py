@@ -40,13 +40,17 @@ def adb(serial, *args, timeout=120):
     for attempt in range(2):
         try:
             done = subprocess.run([ADB, "-s", serial, *args], capture_output=True, text=True, timeout=timeout)
-        except subprocess.TimeoutExpired:
+        except (subprocess.TimeoutExpired, OSError):
+            # OSError: Windows refuses a new process while the PC is short of memory; a copy waits it out.
             done = None
         if done is not None and done.returncode == 0:
             return done.stdout.strip()
         if done is not None and "not found" not in done.stderr and "offline" not in done.stderr and attempt == 0:
             return done.stdout.strip() if done.stdout.strip() else ""
-        subprocess.run([ADB, "connect", serial], capture_output=True, text=True, timeout=30)
+        try:
+            subprocess.run([ADB, "connect", serial], capture_output=True, text=True, timeout=30)
+        except (subprocess.TimeoutExpired, OSError):
+            pass
         time.sleep(3)
     return None
 
