@@ -130,8 +130,10 @@ the heads-up layer drops its cached lines.
 
 ## Fonts
 
-Patrick Hand draws Latin with its accents and Vietnamese; Rounds Black, the menus' face, has no accented
-letters, so those fall back to TMP's default (Liberation Sans), which also has Vietnamese. Cyrillic, kana, Han and
+Patrick Hand draws Latin with its accents and Vietnamese. Rounds Black, the menus' face, is all capitals; its
+accented capitals (Latin and Vietnamese) and the inverted ! and ? are drawn from its own marks by
+`Tools/fonts/rounds_accents.py`, and its static atlas holds them with the Cyrillic it has, so menus in Russian draw
+in it too. TMP's default, Liberation Sans, is the last fallback. Cyrillic in the other faces, kana, Han and
 Hangul come from the script fonts, OFL-licensed subsets cut to the tables' characters by `Tools/fonts/subset_fonts.py`
 (`Assets/Fonts/Scripts/`, their licences beside them): LXGW Bright for Russian, Japanese and Traditional Chinese,
 ZCOOL KuaiLe for Simplified Chinese, Jua for Korean. The atlas size, padding and sampling size are on `LocalizationSettings`.

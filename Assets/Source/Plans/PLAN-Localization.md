@@ -126,7 +126,7 @@ so a long word shows whole; the in-editor look (§11) finds those.
 | Font | Used for | Latin and accents | Vietnamese | Cyrillic | Kana and Han | Hangul |
 |---|---|---|---|---|---|---|
 | Patrick Hand SDF (dynamic) | heads-ups, tooltip, card ribbons, launch ribbons, the best line | yes | yes | no | no | no |
-| Rounds Black SDF (static, 96 glyphs) | menus, buttons, HUD numbers, game-over titles | ASCII only | no | no | no | no |
+| Rounds Black SDF (static) | menus, buttons, HUD numbers, game-over titles | yes (capitals, accents drawn from its own marks) | yes | yes | no | no |
 | Liberation Sans SDF | TMP's default, the last fallback | yes | yes | yes | no | no |
 | LXGW Bright (subset) | script fallback | | | yes | yes | |
 | ZCOOL KuaiLe (subset) | script fallback | | | | Han (GB2312) | |
@@ -135,9 +135,10 @@ so a long word shows whole; the in-editor look (§11) finds those.
 The fallback chain is TMP's: a character a label's font lacks is looked up in the global fallback list, then in
 TMP's default font. `ScriptFontFallback` puts the script fonts at the end of the global list, the current
 language's `@fonts` first, so Japanese kanji are drawn in LXGW Bright's Japanese forms and Simplified Chinese in
-ZCOOL KuaiLe, with LXGW Bright behind it for anything outside GB2312. Accented Latin in Rounds Black text falls
-to Liberation Sans: readable, but thinner than the letters around it; a Rounds Black with Latin Extended, or
-another rounded heavy face with it, would fix that, and it is the owner's call (§11).
+ZCOOL KuaiLe, with LXGW Bright behind it for anything outside GB2312. Rounds Black has ASCII and Cyrillic of
+its own; `Tools/fonts/rounds_accents.py` draws its accented capitals from its own marks (the font is all
+capitals, so one glyph serves both cases), and its static atlas holds them and the Cyrillic, so its text keeps
+its own face in every language that writes Latin or Cyrillic.
 
 **Licences.** The three script fonts are under the SIL Open Font License 1.1, which allows bundling in a sold
 app; none declares a Reserved Font Name, and each subset still goes under its own family name (`… BalloonParty`)
@@ -198,7 +199,8 @@ These need eyes:
    French, Russian), and any that still overflow; the launch ribbons and the card ribbons in long languages.
 4. LXGW Bright, ZCOOL KuaiLe and Jua beside Patrick Hand and Rounds Black: size, baseline, and in the pencil
    write-on and the cloth ribbons; Cyrillic in LXGW Bright among Latin digits.
-5. Accented Latin and Vietnamese in Rounds Black text (§8): whether the Liberation Sans letters are acceptable.
+5. Accented Latin and Vietnamese in Rounds Black text (§8): the accents drawn from its own marks, and the
+   stacked Vietnamese marks, which rise above its ascent, against the line above.
 6. On a device: that the device locale picks the language on a fresh install (a Brazilian and a Portuguese
    locale, a Taiwanese one, a Latin American Spanish one, a Korean one), and a chosen language survives a restart. On iOS the
    locale comes from the .NET culture, which is untested there.

@@ -4,6 +4,22 @@ The fonts the game draws scripts past Latin in: Cyrillic, kana, Han and Hangul. 
 Rounds Black, and TMP's Liberation Sans behind them) draw Latin with its accents and Vietnamese; these draw the
 rest, as TMP fallbacks (`Assets/Source/Localization/ScriptFontFallback.cs`).
 
+## Rounds Black's accents
+
+Rounds Black, the menus' face, has ASCII and Cyrillic of its own. `rounds_accents.py` gives it the accented
+capitals (the font is all capitals: both cases map to one glyph) for Latin-1, Latin Extended-A and B and
+Vietnamese, and the inverted ! and ?, each drawn from the font's own marks (`` ` ^ ~ . , ' `` and the degree
+sign) scaled and placed on the letter; the breve and the bars of Ł and Đ are drawn in the same round-ended
+stroke. A code point the font already maps is left alone, so a rerun changes nothing; to change a mark, build
+again from the font without them (`--from`, from git history) and rebuild the static atlases of
+`Rounds Black SDF` and `Rounds Black Streak` with the tables' characters.
+
+```bash
+python3 Tools/fonts/rounds_accents.py
+```
+
+## Script fonts
+
 `source/` holds each full font with its licence. The game ships subsets of them in `Assets/Fonts/Scripts/`,
 cut to the characters the string tables write, so a few hundred kilobytes go into the build instead of
 megabytes. After editing a table:
