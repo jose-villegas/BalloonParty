@@ -1135,8 +1135,8 @@ namespace BalloonParty.Editor
         // FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that, RipeNearSpinners of the
         // clusters still standing in each field ripen, the lowest first and none beside another or a foaming one.
         // While it waits, an unbreakable a new line brings goes before it can join a spinner, and what the lines
-        // brought below the field goes at the end. False, and why in _why, when the board has no room for the
-        // spinners or one doesn't form.
+        // brought below the field leaves the board unpopped at the end. False, and why in _why, when the board has
+        // no room for the spinners or one doesn't form.
         private static async Awaitable<bool> DressBubbleField()
         {
             if (!await FillBoardPlain())
@@ -1187,10 +1187,27 @@ namespace BalloonParty.Editor
             var ripe = RipenNearSpinners(grid, centres, field, foamingSlots);
             await WaitUntil(() => ClearStrayUnbreakables()
                 && foaming.TrueForAll(cluster => cluster.FuseLeft.Value <= lead), RipeAheadSeconds);
-            Expect(SceneStage.Clear(0, lastRow + 1, grid.Columns - 1, grid.Rows - 1));
+            LeaveBelow(grid, lastRow);
             _clipNote = $" (spinners round {centres[0]} and {centres[1]}, {InFormation()} unbreakables in formation;"
                 + $" {field.Count} clusters, foaming at {string.Join(" ", foamingSlots)}, ripe at {string.Join(" ", ripe)})";
             return true;
+        }
+
+        // Every balloon below a row taken out of play with no hit and no pop, so a reward balloon among them sets
+        // nothing off.
+        private static void LeaveBelow(SlotGrid grid, int lastRow)
+        {
+            var registry = Resolve<BalloonControllerRegistry>();
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = lastRow + 1; row < grid.Rows; row++)
+                {
+                    if (grid.At(new Vector2Int(col, row)) is IBalloonModel balloon)
+                    {
+                        registry.TryLeave(balloon, 0f);
+                    }
+                }
+            }
         }
 
         // A bubble cluster on every slot within FieldReach of a centre that no unbreakable stands in; their slots.
