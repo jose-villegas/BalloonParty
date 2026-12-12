@@ -57,7 +57,8 @@ namespace BalloonParty.Editor
     ///     ribbon hanging under it; a ribbon's own shadow is a graphic of its own just before its balloon, so it falls
     ///     under the balloon. The ribbons' material (<c>LaunchRibbon</c>) is the card reveal's ribbon with its
     ///     drop shadow fading by the cloud field as the balloons' shadows do, taking their floor and smoke weight:
-    ///     made from the card reveal's when missing and given the shadow's two values at each build.
+    ///     made from the card reveal's when missing, with the balloon shadow's strength and a soft edge, and given
+    ///     the shadow's two values at each build. Each ribbon's shadow reaches past the ribbon by half its height.
     ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class LaunchBalloonsBuilder
@@ -70,6 +71,11 @@ namespace BalloonParty.Editor
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
+
+        // A ribbon's shadow reaches past it by half its height, soft all the way in, as the balloon's blurred one
+        // fades past the balloon.
+        private const float RibbonShadowSpread = 1f;
+        private const float RibbonShadowSoftness = 1f;
 
         // Stacked top to bottom while they share the screen; Scoreboard and Settings share the top row, left and right.
         private const int TopRank = 0;
@@ -93,6 +99,12 @@ namespace BalloonParty.Editor
         private static readonly int CloudShadowFadeId = Shader.PropertyToID("_CloudShadowFade");
         private static readonly int CloudShadowFloorId = Shader.PropertyToID("_CloudShadowFloor");
         private static readonly int SmokeReceiveWeightId = Shader.PropertyToID("_SmokeReceiveWeight");
+        private static readonly int ShadowColorId = Shader.PropertyToID("_ShadowColor");
+        private static readonly int ShadowSoftnessId = Shader.PropertyToID("_ShadowSoftness");
+
+        // The balloon shadow art's core: a dark grey at three quarters opacity, so the cloud fade shows on a ribbon's
+        // shadow as it does on the balloon's.
+        private static readonly Color RibbonShadowColor = new(0.15f, 0.15f, 0.17f, 0.75f);
         private static readonly Ribbon MainRibbon = new("play", 14f);
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
         private static readonly Ribbon SettingsRibbon = new("settings", 9f);
@@ -333,6 +345,8 @@ namespace BalloonParty.Editor
                 }
 
                 material = new Material(card);
+                material.SetColor(ShadowColorId, RibbonShadowColor);
+                material.SetFloat(ShadowSoftnessId, RibbonShadowSoftness);
                 AssetDatabase.CreateAsset(material, RibbonMaterialPath);
             }
 
@@ -382,6 +396,9 @@ namespace BalloonParty.Editor
             shadow.color = RibbonColor;
             shadow.raycastTarget = false;
             SetPart(shadow, ClothRibbonPart.Shadow);
+            var shadowFields = new SerializedObject(shadow);
+            shadowFields.FindProperty("_shadowSpread").floatValue = RibbonShadowSpread;
+            shadowFields.ApplyModifiedPropertiesWithoutUndo();
             var writing = ribbon.gameObject.AddComponent<ClothRibbonWriting>();
             var font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontPath);
             var writingObject = new SerializedObject(writing);
