@@ -99,6 +99,20 @@ def place(serial, package, bounds):
     log(f"{package}: no task found to place")
 
 
+def claim_run_dir(curve, skill, round_number):
+    # Copies with the same label can start in the same second; creating the folder claims its name, so a
+    # later copy steps its stamp on instead of pulling its run over the first one's.
+    moment = datetime.datetime.now()
+    while True:
+        stamp = moment.strftime("%Y%m%d_%H%M%S")
+        out_dir = os.path.join(REPO, "Logs", "playtest", f"{stamp}-{curve}-{skill}-r{round_number}")
+        try:
+            os.makedirs(out_dir)
+            return out_dir
+        except FileExistsError:
+            moment += datetime.timedelta(seconds=1)
+
+
 def play(serial, package, curve, bounds, adopt, skills, seconds):
     files = f"/sdcard/Android/data/{package}/files"
     for index, skill in enumerate(skills):
@@ -107,8 +121,7 @@ def play(serial, package, curve, bounds, adopt, skills, seconds):
             out_dir, started = adopt, time.time()
             log(f"{package}: adopting the run already playing -> {os.path.basename(out_dir)}")
         else:
-            stamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-            out_dir = os.path.join(REPO, "Logs", "playtest", f"{stamp}-{curve}-{skill}-r{round_number}")
+            out_dir = claim_run_dir(curve, skill, round_number)
             activity = None
             for attempt in range(10):
                 resolved = adb(serial, "shell", "cmd", "package", "resolve-activity", "--brief", package)
