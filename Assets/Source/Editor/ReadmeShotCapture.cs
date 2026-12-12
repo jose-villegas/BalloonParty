@@ -1196,7 +1196,9 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            RipenNearSpinners(grid, centres, edge, foamingSlots);
+            var ripe = RipenNearSpinners(grid, centres, edge, foamingSlots);
+            _clipNote = $" (spinners round {centres[0]} and {centres[1]}, {InFormation()} unbreakables in formation;"
+                + $" {field.Count} clusters, foaming at {string.Join(" ", foamingSlots)}, ripe at {string.Join(" ", ripe)})";
             return true;
         }
 
@@ -1257,8 +1259,8 @@ namespace BalloonParty.Editor
         }
 
         // RipeNearSpinners clusters on each field's edge filled to ripen, the lowest first, none beside another and
-        // none within reach of a foaming cluster's burst.
-        private static void RipenNearSpinners(SlotGrid grid, Vector2Int[] centres, List<Vector2Int> edge,
+        // none within reach of a foaming cluster's burst; their slots.
+        private static List<Vector2Int> RipenNearSpinners(SlotGrid grid, Vector2Int[] centres, List<Vector2Int> edge,
             IReadOnlyList<Vector2Int> foaming)
         {
             edge.Sort((a, b) => b.y.CompareTo(a.y));
@@ -1278,6 +1280,8 @@ namespace BalloonParty.Editor
                 near[index]++;
                 Expect(SceneStage.Bubbles(slot.x, slot.y));
             }
+
+            return ripened;
         }
 
         // Two slots a spinner of three can turn round with a row of balloons below its round, on either side of the
