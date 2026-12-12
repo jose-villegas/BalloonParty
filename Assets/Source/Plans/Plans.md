@@ -36,4 +36,5 @@ Working design plans and roadmaps for upcoming features.
 - @subpage plan_nuke_balloon
 - @subpage plan_effects_layer_clearing
 - @subpage plan_localization
+- @subpage plan_language_packs
 - @subpage plan_leaderboards
