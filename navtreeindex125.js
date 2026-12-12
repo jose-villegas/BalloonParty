@@ -1,5 +1,9 @@
 var NAVTREEINDEX125 =
 {
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[5,0,0,17,5,0,0,3],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[6,0,0,17,5,0,0,3],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a388a9aa65bd3be56ccc2d676f508a8b0":[5,0,0,17,5,0,25],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a388a9aa65bd3be56ccc2d676f508a8b0":[6,0,0,17,5,0,25],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3c1dfb313621b8add3418de05756ffff":[5,0,0,17,5,0,41],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3c1dfb313621b8add3418de05756ffff":[6,0,0,17,5,0,41],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3cf7bd7c3d54458714c75d1d0318067a":[5,0,0,17,5,0,6],
@@ -245,9 +249,5 @@ var NAVTREEINDEX125 =
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#af568f2e3c4d675c241a6a63e43190abd":[5,0,0,17,6,0,4],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#af568f2e3c4d675c241a6a63e43190abd":[6,0,0,17,6,0,4],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html":[5,0,0,17,6,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html":[6,0,0,17,6,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a1c6c137be83ab243f7c90ff255c9ec83":[5,0,0,17,6,1,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a1c6c137be83ab243f7c90ff255c9ec83":[6,0,0,17,6,1,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a683f1c60cf9bf3db0ebfeb6a90f0c20f":[5,0,0,17,6,1,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a683f1c60cf9bf3db0ebfeb6a90f0c20f":[6,0,0,17,6,1,0]
+"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html":[6,0,0,17,6,1]
 };

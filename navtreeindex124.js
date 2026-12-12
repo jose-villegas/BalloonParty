@@ -1,5 +1,9 @@
 var NAVTREEINDEX124 =
 {
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#adc4d9a1c7bd0bd3dfbfe0a7afcc22aeb":[5,0,0,17,3,0,9],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#adc4d9a1c7bd0bd3dfbfe0a7afcc22aeb":[6,0,0,17,3,0,9],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#add11abfaa12673c9699fbca7322a88c4":[5,0,0,17,3,0,8],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#add11abfaa12673c9699fbca7322a88c4":[6,0,0,17,3,0,8],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#afc94dc1a656ae1e6065bc370bf4642a9":[5,0,0,17,3,0,33],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#afc94dc1a656ae1e6065bc370bf4642a9":[6,0,0,17,3,0,33],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#afd00b25c8e2ab1d3f73592f7534fa52d":[5,0,0,17,3,0,20],
@@ -245,9 +249,5 @@ var NAVTREEINDEX124 =
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a7acdf85c69cc3c5305456a293524386e":[5,0,0,17,5,0,0,0],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a7acdf85c69cc3c5305456a293524386e":[6,0,0,17,5,0,0,0],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6":[5,0,0,17,5,0,0,1],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6":[6,0,0,17,5,0,0,1],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[5,0,0,17,5,0,0,3],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aeffe06cc3bbfdd18fa0d95a403cd2d3f":[6,0,0,17,5,0,0,3],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a388a9aa65bd3be56ccc2d676f508a8b0":[5,0,0,17,5,0,25],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a388a9aa65bd3be56ccc2d676f508a8b0":[6,0,0,17,5,0,25]
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69aaf96ab416602c6852b1ba5201feaacf6":[6,0,0,17,5,0,0,1]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX151 =
 {
+"structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Pair.html#a7ec376ac3ce7eb694ea788e77f0dd3b8":[5,0,0,1,1,2,0,1],
+"structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Pair.html#a7ec376ac3ce7eb694ea788e77f0dd3b8":[6,0,0,1,1,2,0,1],
+"structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Pair.html#ab0f245ab270f99f70aad8c76729abe0d":[5,0,0,1,1,2,0,0],
+"structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Pair.html#ab0f245ab270f99f70aad8c76729abe0d":[6,0,0,1,1,2,0,0],
 "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html":[5,0,0,1,1,2,2],
 "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html":[6,0,0,1,1,2,2],
 "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html#aa224f70f5ef12608574dd54be170f3a8":[5,0,0,1,1,2,2,2],
@@ -245,9 +249,5 @@ var NAVTREEINDEX151 =
 "structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#a99b3a9967c0a4b4449ecd012f011a20d":[5,0,0,3,0,5,8],
 "structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#a99b3a9967c0a4b4449ecd012f011a20d":[6,0,0,3,0,5,8],
 "structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#acf0adbcdd8c89e79fb8e339b6a4f4300":[5,0,0,3,0,5,9],
-"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#acf0adbcdd8c89e79fb8e339b6a4f4300":[6,0,0,3,0,5,9],
-"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#ad75867bfa01e5c0d11a6933eb183b6af":[5,0,0,3,0,5,10],
-"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#ad75867bfa01e5c0d11a6933eb183b6af":[6,0,0,3,0,5,10],
-"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#af7f3bf25e7a39f59f01b8e05b41a5ed9":[5,0,0,3,0,5,1],
-"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#af7f3bf25e7a39f59f01b8e05b41a5ed9":[6,0,0,3,0,5,1]
+"structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html#acf0adbcdd8c89e79fb8e339b6a4f4300":[6,0,0,3,0,5,9]
 };
