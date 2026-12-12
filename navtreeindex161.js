@@ -1,5 +1,7 @@
 var NAVTREEINDEX161 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html#ac579beb0a0bc0481919c545731ccda3a":[6,0,0,13,7,6,5],
+"structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html#ad68a70a542e73269924f3f776b46360c":[5,0,0,13,7,6,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html#ad68a70a542e73269924f3f776b46360c":[6,0,0,13,7,6,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html#ad68d9f53fd88b879514c1acdbea8c57d":[5,0,0,13,7,6,6],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html#ad68d9f53fd88b879514c1acdbea8c57d":[6,0,0,13,7,6,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX161 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html#a6a818758be68f53eb3e1f91879dcdadd":[6,0,0,13,7,40,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html#ae6bdf77b18fbe40b0a8f46d37e0ad0f0":[5,0,0,13,7,40,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html#ae6bdf77b18fbe40b0a8f46d37e0ad0f0":[6,0,0,13,7,40,2],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseStartedMessage.html":[5,0,0,13,7,41],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseStartedMessage.html":[6,0,0,13,7,41],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseStartedMessage.html#a265be059aa52952cba26f79ea96a416b":[5,0,0,13,7,41,3]
+"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseStartedMessage.html":[5,0,0,13,7,41]
 };

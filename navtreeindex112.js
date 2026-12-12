@@ -1,5 +1,7 @@
 var NAVTREEINDEX112 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a79b98ebc79847cabd6ce28638232bc22":[5,0,0,14,0,0,23,44],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a79b98ebc79847cabd6ce28638232bc22":[6,0,0,14,0,0,23,44],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a7d3925eaf6350017cbcc6b8e320a9410":[5,0,0,14,0,0,23,51],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a7d3925eaf6350017cbcc6b8e320a9410":[6,0,0,14,0,0,23,51],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a83d70b2629325a468256bb061b1d65cb":[5,0,0,14,0,0,23,74],
@@ -247,7 +249,5 @@ var NAVTREEINDEX112 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a13d2601304b0dbb3023514b6e8e9583d":[5,0,0,14,0,0,27,0],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a13d2601304b0dbb3023514b6e8e9583d":[6,0,0,14,0,0,27,0],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8":[5,0,0,14,0,0,27,2],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8":[6,0,0,14,0,0,27,2],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#aa2f60064334fbb69a372b1fcbc1cf30c":[5,0,0,14,0,0,27,4],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#aa2f60064334fbb69a372b1fcbc1cf30c":[6,0,0,14,0,0,27,4]
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8":[6,0,0,14,0,0,27,2]
 };

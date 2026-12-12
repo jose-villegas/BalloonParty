@@ -1,5 +1,7 @@
 var NAVTREEINDEX118 =
 {
+"classBalloonParty_1_1Solver_1_1ShotSimulator.html#a0129f8b8bf715af04092120345fafa95":[5,0,0,15,27,9],
+"classBalloonParty_1_1Solver_1_1ShotSimulator.html#a0129f8b8bf715af04092120345fafa95":[6,0,0,15,27,9],
 "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a04a459efc0dd878bee2d32bc8e426678":[5,0,0,15,27,65],
 "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a04a459efc0dd878bee2d32bc8e426678":[6,0,0,15,27,65],
 "classBalloonParty_1_1Solver_1_1ShotSimulator.html#a06bcf8dab927941f9397ef54942e987e":[5,0,0,15,27,62],
@@ -247,7 +249,5 @@ var NAVTREEINDEX118 =
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html":[5,0,0,16,2],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html":[6,0,0,16,2],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a02930293b10d19627f15ddb4abbc0f61":[5,0,0,16,2,21],
-"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a02930293b10d19627f15ddb4abbc0f61":[6,0,0,16,2,21],
-"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a05cdfcae7b7b514f9eb473f292b9bc94":[5,0,0,16,2,51],
-"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a05cdfcae7b7b514f9eb473f292b9bc94":[6,0,0,16,2,51]
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#a02930293b10d19627f15ddb4abbc0f61":[6,0,0,16,2,21]
 };

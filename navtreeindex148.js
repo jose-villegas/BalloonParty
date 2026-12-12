@@ -1,5 +1,7 @@
 var NAVTREEINDEX148 =
 {
+"plan_headsup.html#autotoc_md777":[3,21,0,3,0],
+"plan_headsup.html#autotoc_md778":[3,21,0,3,1],
 "plan_headsup.html#autotoc_md779":[3,21,0,4],
 "plan_headsup.html#autotoc_md780":[3,21,0,5],
 "plan_headsup.html#autotoc_md781":[3,21,0,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX148 =
 "plan_unbreakable_formations.html#autotoc_md1039":[3,1,0,4,1],
 "plan_unbreakable_formations.html#autotoc_md1040":[3,1,0,4,2],
 "plan_unbreakable_formations.html#autotoc_md1041":[3,1,0,4,3],
-"plan_unbreakable_formations.html#autotoc_md1043":[3,1,0,5],
-"plan_unbreakable_formations.html#autotoc_md1044":[3,1,0,6],
-"plan_unbreakable_formations.html#autotoc_md1046":[3,1,0,7]
+"plan_unbreakable_formations.html#autotoc_md1043":[3,1,0,5]
 };

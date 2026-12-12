@@ -1,5 +1,7 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html":[5,0,0,17,8,4],
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html":[6,0,0,17,8,4],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a04e3fa2744968c9ef1bd157df4c9e040":[5,0,0,17,8,4,21],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a04e3fa2744968c9ef1bd157df4c9e040":[6,0,0,17,8,4,21],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a0994d4edf74e1ef416a68f0a36ef5e5d":[5,0,0,17,8,4,30],
@@ -247,7 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ae523054709a3462ca37cbe015442e689":[5,0,0,17,10,1,6],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#ae523054709a3462ca37cbe015442e689":[6,0,0,17,10,1,6],
 "classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#afb582ba718982271b2197b68c2bc3d04":[5,0,0,17,10,1,2],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#afb582ba718982271b2197b68c2bc3d04":[6,0,0,17,10,1,2],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html":[5,0,0,17,10,2],
-"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabelBinder.html":[6,0,0,17,10,2]
+"classBalloonParty_1_1UI_1_1Telemetry_1_1MetricLabel.html#afb582ba718982271b2197b68c2bc3d04":[6,0,0,17,10,1,2]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX93 =
 {
+"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a254c90cc0b65cc8c12e592db928c37c3":[5,0,0,10,5,16],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a254c90cc0b65cc8c12e592db928c37c3":[6,0,0,10,5,16],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a2a398823ba0ae17759bd6846a18d02ac":[5,0,0,10,5,13],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a2a398823ba0ae17759bd6846a18d02ac":[6,0,0,10,5,13],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a3a5eb7adc287b56259da4a8975ac618a":[5,0,0,10,5,31],
@@ -247,7 +249,5 @@ var NAVTREEINDEX93 =
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7647fd6d1e8f72dfb301360e2abac4c5":[5,0,0,11,1,9,2],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7647fd6d1e8f72dfb301360e2abac4c5":[6,0,0,11,1,9,2],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#acd2a7b284b4b987070ae6267292f1d0c":[5,0,0,11,1,9,0],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#acd2a7b284b4b987070ae6267292f1d0c":[6,0,0,11,1,9,0],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileDoomedTimeScaleController.html":[5,0,0,11,1,10],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileDoomedTimeScaleController.html":[6,0,0,11,1,10]
+"classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#acd2a7b284b4b987070ae6267292f1d0c":[6,0,0,11,1,9,0]
 };

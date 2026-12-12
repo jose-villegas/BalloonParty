@@ -1,5 +1,7 @@
 var NAVTREEINDEX104 =
 {
+"classBalloonParty_1_1Shared_1_1GameState_1_1Navigation.html":[5,0,0,13,5,7],
+"classBalloonParty_1_1Shared_1_1GameState_1_1Navigation.html":[6,0,0,13,5,7],
 "classBalloonParty_1_1Shared_1_1GameState_1_1Navigation.html#a28c91e4c1f8ba284902a09bb12fb8859":[5,0,0,13,5,7,0],
 "classBalloonParty_1_1Shared_1_1GameState_1_1Navigation.html#a28c91e4c1f8ba284902a09bb12fb8859":[6,0,0,13,5,7,0],
 "classBalloonParty_1_1Shared_1_1GameState_1_1Navigation.html#ac3a991177e22e784f1e40751419afe84":[5,0,0,13,5,7,3],
@@ -247,7 +249,5 @@ var NAVTREEINDEX104 =
 "classBalloonParty_1_1Shared_1_1Pool_1_1EffectView.html#ad9d3043cdeeeed208f06c51c152292a8":[5,0,0,13,9,1,5],
 "classBalloonParty_1_1Shared_1_1Pool_1_1EffectView.html#ad9d3043cdeeeed208f06c51c152292a8":[6,0,0,13,9,1,5],
 "classBalloonParty_1_1Shared_1_1Pool_1_1EffectView.html#afdf333754150b4aa44307842499db588":[5,0,0,13,9,1,6],
-"classBalloonParty_1_1Shared_1_1Pool_1_1EffectView.html#afdf333754150b4aa44307842499db588":[6,0,0,13,9,1,6],
-"classBalloonParty_1_1Shared_1_1Pool_1_1InjectingPoolChannel-1-g.html":[5,0,0,13,9,2],
-"classBalloonParty_1_1Shared_1_1Pool_1_1InjectingPoolChannel-1-g.html":[6,0,0,13,9,2]
+"classBalloonParty_1_1Shared_1_1Pool_1_1EffectView.html#afdf333754150b4aa44307842499db588":[6,0,0,13,9,1,6]
 };

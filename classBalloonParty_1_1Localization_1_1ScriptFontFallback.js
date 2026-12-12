@@ -10,6 +10,7 @@ var classBalloonParty_1_1Localization_1_1ScriptFontFallback =
     [ "Find", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a47c52d7c15eb544930774146dea97993", null ],
     [ "First", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#ac405ad87c788963172a594cec1963994", null ],
     [ "FontOf", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a421b1f93ade0e720eccb4b7af8d882e9", null ],
+    [ "ForgetFallbackLookups", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a137e430a2ce282d4f79540af74b8851d", null ],
     [ "Install", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#ac3a058f5f3dec3ac86191552cf6e6edc", null ],
     [ "IsScriptCharacter", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a3e5d7fb59fb7013ae835c10a5441f510", null ],
     [ "ScriptCharacters", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a98c868ca1dc366245f60a910552f8db1", null ],
