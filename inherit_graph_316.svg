@@ -2684,7 +2684,7 @@
 <!-- Node289 -->
 <g id="Node000289" class="node">
 <title>Node289</title>
-<g id="a_Node000289"><a xlink:href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html" target="_top" xlink:title="Draws the scripts the game&#39;s own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes ...">
+<g id="a_Node000289"><a xlink:href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html" target="_top" xlink:title="Draws the scripts the game&#39;s own fonts lack (Cyrillic, kana, Han, Hangul): makes a dynamic TMP font f...">
 <polygon fill="white" stroke="#666666" points="568.88,-7192.5 428.38,-7192.5 428.38,-7159 568.88,-7159 568.88,-7192.5"/>
 <text xml:space="preserve" text-anchor="start" x="436.38" y="-7179" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Localization.</text>
 <text xml:space="preserve" text-anchor="middle" x="498.62" y="-7166.25" font-family="Helvetica,sans-Serif" font-size="10.00">ScriptFontFallback</text>

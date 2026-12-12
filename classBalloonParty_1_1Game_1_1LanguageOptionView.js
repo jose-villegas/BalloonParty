@@ -9,5 +9,6 @@ var classBalloonParty_1_1Game_1_1LanguageOptionView =
     [ "_chosenLabel", "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a4c38b4d76ba6ac24488e5261dfc84404", null ],
     [ "_label", "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a33e8ef342b766ae91af1bc422168216f", null ],
     [ "_labelFace", "classBalloonParty_1_1Game_1_1LanguageOptionView.html#ad7b21d0e41efc44f6d3851cc94c23708", null ],
+    [ "OwnFont", "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a5cd22933a0c1ebea5b85b9551ad246d0", null ],
     [ "Pressed", "classBalloonParty_1_1Game_1_1LanguageOptionView.html#a9d8e4ed452b5ff87798e9305a1689ca6", null ]
 ];

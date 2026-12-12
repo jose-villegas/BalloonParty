@@ -108,6 +108,7 @@ $(function(){initNavTree('classBalloonParty_1_1Localization_1_1ScriptFontFallbac
 
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pac-methods">Package Functions</a> &#124;
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
@@ -120,7 +121,7 @@ $(function(){initNavTree('classBalloonParty_1_1Localization_1_1ScriptFontFallbac
 </div><!--header-->
 <div class="contents">
 
-<p>Draws the scripts the game's own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes a dynamic TMP font from each <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378" title="The script fonts a table&#39;s @fonts names by id, each made into a TMP fallback at startup.">ILocalizationSettings.Fonts</a> entry and puts them at the end of TMP's global fallback list, the current language's (its table's <code>@fonts</code>) first, so Japanese kanji are drawn in the Japanese font and not in the Simplified Chinese one.  
+<p>Draws the scripts the game's own fonts lack (Cyrillic, kana, Han, Hangul): makes a dynamic TMP font from each <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378" title="The script fonts a table&#39;s @fonts names by id, each made into a TMP fallback at startup: for every fo...">ILocalizationSettings.Fonts</a> entry.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Localization.ScriptFontFallback:</div>
@@ -137,15 +138,20 @@ $(function(){initNavTree('classBalloonParty_1_1Localization_1_1ScriptFontFallbac
 <div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Localization_1_1ScriptFontFallback__coll__graph.svg" width="551" height="246"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html">Installed</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6726e9187e19bb915779ba4f466083e9" id="r_a6726e9187e19bb915779ba4f466083e9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6726e9187e19bb915779ba4f466083e9">ScriptFontFallback</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html">ILocalizationSettings</a> settings, <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a> localizer)</td></tr>
 <tr class="separator:a6726e9187e19bb915779ba4f466083e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5daa0450f0fa6ca4fe3a7e10255fc60e" id="r_a5daa0450f0fa6ca4fe3a7e10255fc60e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5daa0450f0fa6ca4fe3a7e10255fc60e">Dispose</a> ()</td></tr>
 <tr class="separator:a5daa0450f0fa6ca4fe3a7e10255fc60e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a960a29a94f61ef5d3a08f18973b0ae9e" id="r_a960a29a94f61ef5d3a08f18973b0ae9e"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a960a29a94f61ef5d3a08f18973b0ae9e">FontOf</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language)</td></tr>
-<tr class="memdesc:a960a29a94f61ef5d3a08f18973b0ae9e"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first of the language's fonts (its table's <code>@fonts</code>), or null when the game's own draw it.  <br /></td></tr>
-<tr class="separator:a960a29a94f61ef5d3a08f18973b0ae9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a421b1f93ade0e720eccb4b7af8d882e9" id="r_a421b1f93ade0e720eccb4b7af8d882e9"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a421b1f93ade0e720eccb4b7af8d882e9">FontOf</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, TMP_FontAsset face)</td></tr>
+<tr class="memdesc:a421b1f93ade0e720eccb4b7af8d882e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first of the language's fonts (its table's <code>@fonts</code>) that serves <em>face</em> , else the first that serves every face; null when the game's own fonts draw it, or the face has its whole name.  <br /></td></tr>
+<tr class="separator:a421b1f93ade0e720eccb4b7af8d882e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
@@ -163,10 +169,16 @@ Static Package Functions</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:ac87981e84958a3998555a6734edfc5e9" id="r_ac87981e84958a3998555a6734edfc5e9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac87981e84958a3998555a6734edfc5e9">AddCharacters</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, string characters)</td></tr>
 <tr class="separator:ac87981e84958a3998555a6734edfc5e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a86f57728516192f852e120a4f439f02c" id="r_a86f57728516192f852e120a4f439f02c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a86f57728516192f852e120a4f439f02c">AddCharacters</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, TMP_FontAsset face, string characters)</td></tr>
+<tr class="separator:a86f57728516192f852e120a4f439f02c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed10c9dac49416095f7eab408c28642e" id="r_aed10c9dac49416095f7eab408c28642e"><td class="memItemLeft" align="right" valign="top">List&lt; TMP_FontAsset &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed10c9dac49416095f7eab408c28642e">Fallbacks</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, TMP_FontAsset face, List&lt; TMP_FontAsset &gt; original)</td></tr>
+<tr class="separator:aed10c9dac49416095f7eab408c28642e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32e499cb5c3c55266f6bd9b42d976f90" id="r_a32e499cb5c3c55266f6bd9b42d976f90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a32e499cb5c3c55266f6bd9b42d976f90">Fill</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language)</td></tr>
 <tr class="separator:a32e499cb5c3c55266f6bd9b42d976f90"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2be876a2ba63ad7331a4b78bb4abe99" id="r_ac2be876a2ba63ad7331a4b78bb4abe99"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2be876a2ba63ad7331a4b78bb4abe99">FontFor</a> (string id)</td></tr>
-<tr class="separator:ac2be876a2ba63ad7331a4b78bb4abe99"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a47c52d7c15eb544930774146dea97993" id="r_a47c52d7c15eb544930774146dea97993"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html">Installed</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a47c52d7c15eb544930774146dea97993">Find</a> (string id)</td></tr>
+<tr class="separator:a47c52d7c15eb544930774146dea97993"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac405ad87c788963172a594cec1963994" id="r_ac405ad87c788963172a594cec1963994"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac405ad87c788963172a594cec1963994">First</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, TMP_FontAsset face)</td></tr>
+<tr class="separator:ac405ad87c788963172a594cec1963994"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2767438db3d5734c8460220201acbd1a" id="r_a2767438db3d5734c8460220201acbd1a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2767438db3d5734c8460220201acbd1a">Use</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language)</td></tr>
 <tr class="separator:a2767438db3d5734c8460220201acbd1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -179,12 +191,14 @@ Static Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ac87f19f5eee9a01ba3d98f0b40d91f97" id="r_ac87f19f5eee9a01ba3d98f0b40d91f97"><td class="memItemLeft" align="right" valign="top">readonly HashSet&lt; <a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac87f19f5eee9a01ba3d98f0b40d91f97">_filled</a> = new()</td></tr>
 <tr class="separator:ac87f19f5eee9a01ba3d98f0b40d91f97"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af65055bf5535309e8cf2850e64fb302d" id="r_af65055bf5535309e8cf2850e64fb302d"><td class="memItemLeft" align="right" valign="top">readonly List&lt;(string Id, TMP_FontAsset Font)&gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af65055bf5535309e8cf2850e64fb302d">_fonts</a> = new()</td></tr>
-<tr class="separator:af65055bf5535309e8cf2850e64fb302d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abc5e4f6df8ffdd300c9510191315481c" id="r_abc5e4f6df8ffdd300c9510191315481c"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html">Installed</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc5e4f6df8ffdd300c9510191315481c">_fonts</a> = new()</td></tr>
+<tr class="separator:abc5e4f6df8ffdd300c9510191315481c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0a7cac96c7d2930c1d9d733798f40676" id="r_a0a7cac96c7d2930c1d9d733798f40676"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a7cac96c7d2930c1d9d733798f40676">_installed</a></td></tr>
 <tr class="separator:a0a7cac96c7d2930c1d9d733798f40676"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a061f850b5811277b224fd2cec292d612" id="r_a061f850b5811277b224fd2cec292d612"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a061f850b5811277b224fd2cec292d612">_localizer</a></td></tr>
 <tr class="separator:a061f850b5811277b224fd2cec292d612"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34e5ac2cf771f0f90cdca6cd2868bf30" id="r_a34e5ac2cf771f0f90cdca6cd2868bf30"><td class="memItemLeft" align="right" valign="top">readonly Dictionary&lt; TMP_FontAsset, List&lt; TMP_FontAsset &gt; &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34e5ac2cf771f0f90cdca6cd2868bf30">_originalFaceFallbacks</a> = new()</td></tr>
+<tr class="separator:a34e5ac2cf771f0f90cdca6cd2868bf30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0a508f3bd5d728c637529f42eb48ee0a" id="r_a0a508f3bd5d728c637529f42eb48ee0a"><td class="memItemLeft" align="right" valign="top">List&lt; TMP_FontAsset &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a508f3bd5d728c637529f42eb48ee0a">_originalFallbacks</a></td></tr>
 <tr class="separator:a0a508f3bd5d728c637529f42eb48ee0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1bf97c1f41433d742f4bae636be4fb4a" id="r_a1bf97c1f41433d742f4bae636be4fb4a"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html">ILocalizationSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bf97c1f41433d742f4bae636be4fb4a">_settings</a></td></tr>
@@ -204,8 +218,8 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a396d5d601dd68fcd16e40947773fb1ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Draws the scripts the game's own fonts lack (Cyrillic, kana, Han) in every font the game uses: makes a dynamic TMP font from each <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378" title="The script fonts a table&#39;s @fonts names by id, each made into a TMP fallback at startup.">ILocalizationSettings.Fonts</a> entry and puts them at the end of TMP's global fallback list, the current language's (its table's <code>@fonts</code>) first, so Japanese kanji are drawn in the Japanese font and not in the Simplified Chinese one. </p>
-<p>When a language is first used it renders its table's characters into the atlases at once, so its first line costs no hitch, and logs any character no font has. Every language's name goes into its own fonts as it installs, for the language list, which names each language in its own script's font (<a class="el" href="interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html" title="The script fonts as TMP fonts, for text that names a language in its own words whatever the current l...">IScriptFonts</a>). The global list is swapped for a copy, never edited, and put back on dispose, so play in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> never leaves a runtime font in TMP's settings asset. </p>
+<div class="textblock"><p>Draws the scripts the game's own fonts lack (Cyrillic, kana, Han, Hangul): makes a dynamic TMP font from each <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html#a9293f81778b68f5a9a2683fc1e35b378" title="The script fonts a table&#39;s @fonts names by id, each made into a TMP fallback at startup: for every fo...">ILocalizationSettings.Fonts</a> entry. </p>
+<p>One that serves every face goes at the end of TMP's global fallback list; one that serves some faces (<a class="el" href="classBalloonParty_1_1Configuration_1_1Localization_1_1ScriptFont.html#a8e3e69bee4f6cf08e23bfabfcc7989d1">ScriptFont.Faces</a>) goes in those font assets' own fallback lists, which TMP looks in first, so Rounds Black's menus draw Han in a heavy rounded face while Patrick Hand's lines keep the handwritten one. In each list the current language's fonts (its table's <code>@fonts</code>) come first, so Japanese kanji are drawn in the Japanese font and not in the Simplified Chinese one. When a language is first used it renders its table's characters into the atlases at once, so its first line costs no hitch, and logs any character a list of its fonts lacks. Every language's name goes into its own fonts as it installs, for the language list, which names each language in its own script's font (<a class="el" href="interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html" title="The script fonts as TMP fonts, for text that names a language in its own words whatever the current l...">IScriptFonts</a>). Each list is swapped for a copy, never edited, and put back on dispose, so play in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> never leaves a runtime font in TMP's settings asset or in a font asset. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6726e9187e19bb915779ba4f466083e9" name="a6726e9187e19bb915779ba4f466083e9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6726e9187e19bb915779ba4f466083e9">&#9670;&#160;</a></span>ScriptFontFallback()</h2>
@@ -230,7 +244,7 @@ Static Private Attributes</h2></td></tr>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
 <a id="ac87981e84958a3998555a6734edfc5e9" name="ac87981e84958a3998555a6734edfc5e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac87981e84958a3998555a6734edfc5e9">&#9670;&#160;</a></span>AddCharacters()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac87981e84958a3998555a6734edfc5e9">&#9670;&#160;</a></span>AddCharacters() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -242,6 +256,40 @@ Static Private Attributes</h2></td></tr>
           <td class="memname">void BalloonParty.Localization.ScriptFontFallback.AddCharacters </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>characters</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a86f57728516192f852e120a4f439f02c" name="a86f57728516192f852e120a4f439f02c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a86f57728516192f852e120a4f439f02c">&#9670;&#160;</a></span>AddCharacters() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Localization.ScriptFontFallback.AddCharacters </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TMP_FontAsset</td>          <td class="paramname"><span class="paramname"><em>face</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -275,6 +323,40 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aed10c9dac49416095f7eab408c28642e" name="aed10c9dac49416095f7eab408c28642e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed10c9dac49416095f7eab408c28642e">&#9670;&#160;</a></span>Fallbacks()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; TMP_FontAsset &gt; BalloonParty.Localization.ScriptFontFallback.Fallbacks </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TMP_FontAsset</td>          <td class="paramname"><span class="paramname"><em>face</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; TMP_FontAsset &gt;</td>          <td class="paramname"><span class="paramname"><em>original</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a32e499cb5c3c55266f6bd9b42d976f90" name="a32e499cb5c3c55266f6bd9b42d976f90"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a32e499cb5c3c55266f6bd9b42d976f90">&#9670;&#160;</a></span>Fill()</h2>
 
@@ -300,8 +382,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ac2be876a2ba63ad7331a4b78bb4abe99" name="ac2be876a2ba63ad7331a4b78bb4abe99"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2be876a2ba63ad7331a4b78bb4abe99">&#9670;&#160;</a></span>FontFor()</h2>
+<a id="a47c52d7c15eb544930774146dea97993" name="a47c52d7c15eb544930774146dea97993"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47c52d7c15eb544930774146dea97993">&#9670;&#160;</a></span>Find()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -310,7 +392,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">TMP_FontAsset BalloonParty.Localization.ScriptFontFallback.FontFor </td>
+          <td class="memname"><a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html">Installed</a> BalloonParty.Localization.ScriptFontFallback.Find </td>
           <td>(</td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
           <td></td>
@@ -325,8 +407,37 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a960a29a94f61ef5d3a08f18973b0ae9e" name="a960a29a94f61ef5d3a08f18973b0ae9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a960a29a94f61ef5d3a08f18973b0ae9e">&#9670;&#160;</a></span>FontOf()</h2>
+<a id="ac405ad87c788963172a594cec1963994" name="ac405ad87c788963172a594cec1963994"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac405ad87c788963172a594cec1963994">&#9670;&#160;</a></span>First()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">TMP_FontAsset BalloonParty.Localization.ScriptFontFallback.First </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">TMP_FontAsset</td>          <td class="paramname"><span class="paramname"><em>face</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a421b1f93ade0e720eccb4b7af8d882e9" name="a421b1f93ade0e720eccb4b7af8d882e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a421b1f93ade0e720eccb4b7af8d882e9">&#9670;&#160;</a></span>FontOf()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -334,15 +445,19 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">TMP_FontAsset BalloonParty.Localization.ScriptFontFallback.FontOf </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">TMP_FontAsset</td>          <td class="paramname"><span class="paramname"><em>face</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>The first of the language's fonts (its table's <code>@fonts</code>), or null when the game's own draw it. </p>
+<p>The first of the language's fonts (its table's <code>@fonts</code>) that serves <em>face</em> , else the first that serves every face; null when the game's own fonts draw it, or the face has its whole name. </p>
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html#a3622218ff472db7d5ff01768acc7a040">BalloonParty.Localization.IScriptFonts</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html#a510160805af9e978413f16c55316c1b3">BalloonParty.Localization.IScriptFonts</a>.</p>
 
 </div>
 </div>
@@ -473,8 +588,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="af65055bf5535309e8cf2850e64fb302d" name="af65055bf5535309e8cf2850e64fb302d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af65055bf5535309e8cf2850e64fb302d">&#9670;&#160;</a></span>_fonts</h2>
+<a id="abc5e4f6df8ffdd300c9510191315481c" name="abc5e4f6df8ffdd300c9510191315481c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc5e4f6df8ffdd300c9510191315481c">&#9670;&#160;</a></span>_fonts</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -483,7 +598,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly List&lt;(string Id, TMP_FontAsset Font)&gt; BalloonParty.Localization.ScriptFontFallback._fonts = new()</td>
+          <td class="memname">readonly List&lt;<a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html">Installed</a>&gt; BalloonParty.Localization.ScriptFontFallback._fonts = new()</td>
         </tr>
       </table>
   </td>
@@ -528,6 +643,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Localization_1_1ILocalizer.html">ILocalizer</a> BalloonParty.Localization.ScriptFontFallback._localizer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a34e5ac2cf771f0f90cdca6cd2868bf30" name="a34e5ac2cf771f0f90cdca6cd2868bf30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34e5ac2cf771f0f90cdca6cd2868bf30">&#9670;&#160;</a></span>_originalFaceFallbacks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly Dictionary&lt;TMP_FontAsset, List&lt;TMP_FontAsset&gt; &gt; BalloonParty.Localization.ScriptFontFallback._originalFaceFallbacks = new()</td>
         </tr>
       </table>
   </td>

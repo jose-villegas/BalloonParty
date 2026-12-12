@@ -1,5 +1,11 @@
 var NAVTREEINDEX89 =
 {
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[5,0,0,7,7,11,4],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[6,0,0,7,7,11,4],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a140e3502add28003bbda891f5c7d5c5f":[5,0,0,7,7,11,1],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a140e3502add28003bbda891f5c7d5c5f":[6,0,0,7,7,11,1],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a207b1eeb3b602a1a9d76332fce7e86cc":[5,0,0,7,7,11,5],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a207b1eeb3b602a1a9d76332fce7e86cc":[6,0,0,7,7,11,5],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a4ac5500bcafe9b6897e6cf1ced73c3b0":[5,0,0,7,7,11,15],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a4ac5500bcafe9b6897e6cf1ced73c3b0":[6,0,0,7,7,11,15],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a55c6b356ebebdbff50b3a78087461b55":[5,0,0,7,7,11,10],
@@ -243,11 +249,5 @@ var NAVTREEINDEX89 =
 "classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[5,0,0,8,1,0],
 "classBalloonParty_1_1Localization_1_1DeviceLocale.html#a235c023441772cbbca30b3cf080a3af4":[6,0,0,8,1,0],
 "classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[5,0,0,8,1,1],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[6,0,0,8,1,1],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[5,0,0,8,1,2],
-"classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[6,0,0,8,1,2],
-"classBalloonParty_1_1Localization_1_1Language.html":[5,0,0,8,6],
-"classBalloonParty_1_1Localization_1_1Language.html":[6,0,0,8,6],
-"classBalloonParty_1_1Localization_1_1Language.html#a0a6f13d5d17a978400f12a7ba6784917":[5,0,0,8,6,2],
-"classBalloonParty_1_1Localization_1_1Language.html#a0a6f13d5d17a978400f12a7ba6784917":[6,0,0,8,6,2]
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#a25894829300655f861a1a8793cde69a7":[6,0,0,8,1,1]
 };

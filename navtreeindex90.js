@@ -1,5 +1,11 @@
 var NAVTREEINDEX90 =
 {
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[5,0,0,8,1,2],
+"classBalloonParty_1_1Localization_1_1DeviceLocale.html#aa0106f3426a55020c0daa64162dc5ebf":[6,0,0,8,1,2],
+"classBalloonParty_1_1Localization_1_1Language.html":[5,0,0,8,6],
+"classBalloonParty_1_1Localization_1_1Language.html":[6,0,0,8,6],
+"classBalloonParty_1_1Localization_1_1Language.html#a0a6f13d5d17a978400f12a7ba6784917":[5,0,0,8,6,2],
+"classBalloonParty_1_1Localization_1_1Language.html#a0a6f13d5d17a978400f12a7ba6784917":[6,0,0,8,6,2],
 "classBalloonParty_1_1Localization_1_1Language.html#a212286755948de7f747a7b2502a252b2":[5,0,0,8,6,7],
 "classBalloonParty_1_1Localization_1_1Language.html#a212286755948de7f747a7b2502a252b2":[6,0,0,8,6,7],
 "classBalloonParty_1_1Localization_1_1Language.html#a259b03811c54f306a196ef89a1839161":[5,0,0,8,6,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX90 =
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[5,0,0,8,10,7],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html":[6,0,0,8,10,7],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[5,0,0,8,10,7,8],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[6,0,0,8,10,7,8],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a3a74322222b574708390faae738ad63a":[5,0,0,8,10,7,0],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a3a74322222b574708390faae738ad63a":[6,0,0,8,10,7,0],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a4411d10f4af41908cb27e4ca9f8a3449":[5,0,0,8,10,7,5],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a4411d10f4af41908cb27e4ca9f8a3449":[6,0,0,8,10,7,5],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a6f20027d798ae88f40293eb0ed5a4adf":[5,0,0,8,10,7,10],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a6f20027d798ae88f40293eb0ed5a4adf":[6,0,0,8,10,7,10]
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a31bae7f4b3a4c24c79276d5e94f1368a":[6,0,0,8,10,7,8]
 };

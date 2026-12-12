@@ -1,5 +1,11 @@
 var NAVTREEINDEX88 =
 {
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[5,0,0,7,32,4],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[6,0,0,7,32,4],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a2fdba97a813ffef3b841ca4f2058f5ec":[5,0,0,7,32,6],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a2fdba97a813ffef3b841ca4f2058f5ec":[6,0,0,7,32,6],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a338785acab94763d9fd85297f66d14f7":[5,0,0,7,32,9],
+"classBalloonParty_1_1Item_1_1SightShakeReaction.html#a338785acab94763d9fd85297f66d14f7":[6,0,0,7,32,9],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a3e0c694ea83dd1a0cb69ff450ea5523c":[5,0,0,7,32,2],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a3e0c694ea83dd1a0cb69ff450ea5523c":[6,0,0,7,32,2],
 "classBalloonParty_1_1Item_1_1SightShakeReaction.html#a4c0a5f490cbf8739c3b3cd54e27ede9e":[5,0,0,7,32,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX88 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[5,0,0,7,7,10,8],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SharpshooterSnipeGift.html#afea35f9e96a0554dc537759070d8915a":[6,0,0,7,7,10,8],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[5,0,0,7,7,11],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[6,0,0,7,7,11],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[5,0,0,7,7,11,4],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a072d07e6213b003714886eceb063d30e":[6,0,0,7,7,11,4],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a140e3502add28003bbda891f5c7d5c5f":[5,0,0,7,7,11,1],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a140e3502add28003bbda891f5c7d5c5f":[6,0,0,7,7,11,1],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a207b1eeb3b602a1a9d76332fce7e86cc":[5,0,0,7,7,11,5],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#a207b1eeb3b602a1a9d76332fce7e86cc":[6,0,0,7,7,11,5]
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html":[6,0,0,7,7,11]
 };

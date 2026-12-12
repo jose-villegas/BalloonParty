@@ -126,15 +126,15 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Localization_1_1IScriptFonts.
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a3622218ff472db7d5ff01768acc7a040" id="r_a3622218ff472db7d5ff01768acc7a040"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3622218ff472db7d5ff01768acc7a040">FontOf</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language)</td></tr>
-<tr class="memdesc:a3622218ff472db7d5ff01768acc7a040"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first of the language's fonts (its table's <code>@fonts</code>), or null when the game's own draw it.  <br /></td></tr>
-<tr class="separator:a3622218ff472db7d5ff01768acc7a040"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a510160805af9e978413f16c55316c1b3" id="r_a510160805af9e978413f16c55316c1b3"><td class="memItemLeft" align="right" valign="top">TMP_FontAsset&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a510160805af9e978413f16c55316c1b3">FontOf</a> (<a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a> language, TMP_FontAsset face)</td></tr>
+<tr class="memdesc:a510160805af9e978413f16c55316c1b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The first of the language's fonts (its table's <code>@fonts</code>) that serves <em>face</em> , else the first that serves every face; null when the game's own fonts draw it, or the face has its whole name.  <br /></td></tr>
+<tr class="separator:a510160805af9e978413f16c55316c1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The script fonts as TMP fonts, for text that names a language in its own words whatever the current language is: the language list draws each name in its own script's font, so 日本語 takes Japanese forms under Chinese. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a3622218ff472db7d5ff01768acc7a040" name="a3622218ff472db7d5ff01768acc7a040"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3622218ff472db7d5ff01768acc7a040">&#9670;&#160;</a></span>FontOf()</h2>
+<a id="a510160805af9e978413f16c55316c1b3" name="a510160805af9e978413f16c55316c1b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a510160805af9e978413f16c55316c1b3">&#9670;&#160;</a></span>FontOf()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -142,15 +142,19 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="memname">TMP_FontAsset BalloonParty.Localization.IScriptFonts.FontOf </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Localization_1_1Language.html">Language</a></td>          <td class="paramname"><span class="paramname"><em>language</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">TMP_FontAsset</td>          <td class="paramname"><span class="paramname"><em>face</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>The first of the language's fonts (its table's <code>@fonts</code>), or null when the game's own draw it. </p>
+<p>The first of the language's fonts (its table's <code>@fonts</code>) that serves <em>face</em> , else the first that serves every face; null when the game's own fonts draw it, or the face has its whole name. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a960a29a94f61ef5d3a08f18973b0ae9e">BalloonParty.Localization.ScriptFontFallback</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Localization_1_1ScriptFontFallback.html#a421b1f93ade0e720eccb4b7af8d882e9">BalloonParty.Localization.ScriptFontFallback</a>.</p>
 
 </div>
 </div>

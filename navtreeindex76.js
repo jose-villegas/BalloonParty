@@ -1,5 +1,11 @@
 var NAVTREEINDEX76 =
 {
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a0bff1f63c9332ecbfbd66fc743bea941":[5,0,0,6,10,0,16,20],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a0bff1f63c9332ecbfbd66fc743bea941":[6,0,0,6,10,0,16,20],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a1307c663cb23fd5ea64777170969c22e":[5,0,0,6,10,0,16,1],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a1307c663cb23fd5ea64777170969c22e":[6,0,0,6,10,0,16,1],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a31f4ab557909b467a178fcba91f598d4":[5,0,0,6,10,0,16,2],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a31f4ab557909b467a178fcba91f598d4":[6,0,0,6,10,0,16,2],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a33f173e0a1e787d873f4dcc2f2e64bad":[5,0,0,6,10,0,16,5],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a33f173e0a1e787d873f4dcc2f2e64bad":[6,0,0,6,10,0,16,5],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkPool.html#a42bf48364c23618b24aff5f1eabb4e94":[5,0,0,6,10,0,16,12],
@@ -243,11 +249,5 @@ var NAVTREEINDEX76 =
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a4943457398ca5071e75e380179efd503":[5,0,0,6,10,5,0,0],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a4943457398ca5071e75e380179efd503":[6,0,0,6,10,5,0,0],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a613fdc36f2469c7ca2ebc30c7775945d":[5,0,0,6,10,5,0,1],
-"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a613fdc36f2469c7ca2ebc30c7775945d":[6,0,0,6,10,5,0,1],
-"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a6c8eef7fdb071245172ee00c716fb258":[5,0,0,6,10,5,0,2],
-"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a6c8eef7fdb071245172ee00c716fb258":[6,0,0,6,10,5,0,2],
-"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#ad22a8db4eeb8e86f290831b00a6dedec":[5,0,0,6,10,5,0,4],
-"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#ad22a8db4eeb8e86f290831b00a6dedec":[6,0,0,6,10,5,0,4],
-"classBalloonParty_1_1Game_1_1SettingsButtonView.html":[5,0,0,6,37],
-"classBalloonParty_1_1Game_1_1SettingsButtonView.html":[6,0,0,6,37]
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a613fdc36f2469c7ca2ebc30c7775945d":[6,0,0,6,10,5,0,1]
 };

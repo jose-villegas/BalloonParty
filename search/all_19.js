@@ -439,6 +439,7 @@ var searchData=
   ['owner_3a_20what_20was_20decided_20for_20him_20in_20the_20blasts_436',['Open for the owner: what was decided for him in the blasts',['../plan_meadow_mushrooms.html#autotoc_md844',1,'']]],
   ['owner_3a_20what_20was_20decided_20for_20him_20in_20the_20lance_20s_20cut_437',['Open for the owner: what was decided for him in the lance&apos;s cut',['../plan_meadow_mushrooms.html#autotoc_md843',1,'']]],
   ['ownership_20map_438',['Ownership map',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Nudge/README.md#autotoc_md337',1,'']]],
-  ['ownpaint_439',['OwnPaint',['../structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a1f69a8ccd3973163322749a5402a6469',1,'BalloonParty.Solver.ShotBalloonState.OwnPaint'],['../namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762a3afe0d7cdba2953d9d9538360d4ad4bc',1,'BalloonParty.Slots.Capabilities.OwnPaint']]],
-  ['owns_440',['What the library owns',['../plan_gameplay_telemetry.html#autotoc_md650',1,'']]]
+  ['ownfont_439',['OwnFont',['../classBalloonParty_1_1Game_1_1LanguageOptionView.html#a5cd22933a0c1ebea5b85b9551ad246d0',1,'BalloonParty::Game::LanguageOptionView']]],
+  ['ownpaint_440',['OwnPaint',['../structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a1f69a8ccd3973163322749a5402a6469',1,'BalloonParty.Solver.ShotBalloonState.OwnPaint'],['../namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762a3afe0d7cdba2953d9d9538360d4ad4bc',1,'BalloonParty.Slots.Capabilities.OwnPaint']]],
+  ['owns_441',['What the library owns',['../plan_gameplay_telemetry.html#autotoc_md650',1,'']]]
 ];

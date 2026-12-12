@@ -936,6 +936,7 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Balloon.Spawner.InitialLayerPlan", "classBalloonParty_1_1Balloon_1_1Spawner_1_1InitialLayerPlan.html", null ],
     [ "BalloonParty.Shared.Extensions.InputHelper", "classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelper.html", null ],
+    [ "BalloonParty.Localization.ScriptFontFallback.Installed", "classBalloonParty_1_1Localization_1_1ScriptFontFallback_1_1Installed.html", null ],
     [ "BalloonParty.Nudge.INudgeable", "interfaceBalloonParty_1_1Nudge_1_1INudgeable.html", [
       [ "BalloonParty.Balloon.View.BalloonView", "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html", null ]
     ] ],

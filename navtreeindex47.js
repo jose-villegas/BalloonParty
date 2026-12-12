@@ -1,5 +1,9 @@
 var NAVTREEINDEX47 =
 {
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af3802a27f5dd5c63043bccd20abec192":[5,0,0,3,36,64],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af3802a27f5dd5c63043bccd20abec192":[6,0,0,3,36,64],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af99d14316205f479911eee67668aa5b4":[5,0,0,3,36,36],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#af99d14316205f479911eee67668aa5b4":[6,0,0,3,36,36],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html":[5,0,0,3,37],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html":[6,0,0,3,37],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a00b23f79bdf559143f4d79ed1bd7015d":[5,0,0,3,37,24],
@@ -245,9 +249,5 @@ var NAVTREEINDEX47 =
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[5,0,0,3,45,5],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#acc3cfbfae54a2e0be429eb2b01344910":[6,0,0,3,45,5],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[5,0,0,3,45,1],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[6,0,0,3,45,1],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html":[5,0,0,4,0],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html":[6,0,0,4,0],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a03e5163665f8ba4139a7bf1a51f1ab2f":[5,0,0,4,0,4],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a03e5163665f8ba4139a7bf1a51f1ab2f":[6,0,0,4,0,4]
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#aee34641b7cc8bcd2c2c9216e9709fbf8":[6,0,0,3,45,1]
 };
