@@ -1135,8 +1135,8 @@ namespace BalloonParty.Editor
         // the board no merge fills another (RipeRoom), so the field stays as it is put down. One cluster at each
         // field's edge, the one with the most plain balloons beside it, is full and ripens, and the board waits
         // until its fuse has FoamLeadSeconds left when the ball is fired; RipeAheadSeconds before that,
-        // RipeNearSpinners of the clusters still standing at each field's edge ripen, the lowest first and none
-        // beside another or within reach of a foaming one's burst. False, and why in _why, when the board has no
+        // RipeNearSpinners of the clusters still standing in each field ripen, the lowest first and none beside
+        // another or a foaming one. False, and why in _why, when the board has no
         // room for the spinners or one doesn't form.
         private static async Awaitable<bool> DressBubbleField()
         {
@@ -1202,7 +1202,7 @@ namespace BalloonParty.Editor
                 return false;
             }
 
-            var ripe = RipenNearSpinners(grid, centres, edge, foamingSlots);
+            var ripe = RipenNearSpinners(grid, centres, field, foamingSlots);
             await WaitUntil(() => foaming.TrueForAll(cluster => cluster.FuseLeft.Value <= lead), RipeAheadSeconds);
             _clipNote = $" (spinners round {centres[0]} and {centres[1]}, {InFormation()} unbreakables in formation;"
                 + $" {field.Count} clusters, foaming at {string.Join(" ", foamingSlots)}, ripe at {string.Join(" ", ripe)})";
@@ -1265,20 +1265,20 @@ namespace BalloonParty.Editor
             return foaming;
         }
 
-        // RipeNearSpinners clusters on each field's edge filled to ripen, the lowest first, none beside another and
-        // none within reach of a foaming cluster's burst; their slots.
-        private static List<Vector2Int> RipenNearSpinners(SlotGrid grid, Vector2Int[] centres, List<Vector2Int> edge,
-            IReadOnlyList<Vector2Int> foaming)
+        // RipeNearSpinners clusters in each field filled to ripen, the lowest first, none beside another or beside a
+        // foaming cluster; their slots.
+        private static List<Vector2Int> RipenNearSpinners(SlotGrid grid, Vector2Int[] centres,
+            IEnumerable<Vector2Int> field, IReadOnlyList<Vector2Int> foaming)
         {
-            edge.Sort((a, b) => b.y.CompareTo(a.y));
+            var places = field.OrderByDescending(slot => slot.y).ToList();
             var ripened = new List<Vector2Int>();
             var near = new int[centres.Length];
-            foreach (var slot in edge)
+            foreach (var slot in places)
             {
                 var index = NearestCentre(centres, slot).Index;
                 if (near[index] == RipeNearSpinners || grid.At(slot) is not BubbleClusterModel
                     || ripened.Exists(other => HexCoordinates.Distance(other, slot) < 2)
-                    || foaming.Any(other => HexCoordinates.Distance(other, slot) <= FieldReach))
+                    || foaming.Any(other => HexCoordinates.Distance(other, slot) < 2))
                 {
                     continue;
                 }
