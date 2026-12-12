@@ -166,6 +166,8 @@ Static Package Functions</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a6105f822e535e7d38be1a4417c13d45a" id="r_a6105f822e535e7d38be1a4417c13d45a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6105f822e535e7d38be1a4417c13d45a">AddStrip</a> (VertexHelper vh, bool shadow)</td></tr>
 <tr class="separator:a6105f822e535e7d38be1a4417c13d45a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0c725789f875821a74b603cf6f362034" id="r_a0c725789f875821a74b603cf6f362034"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0c725789f875821a74b603cf6f362034">MeasureFromEnds</a> (int columns)</td></tr>
+<tr class="separator:a0c725789f875821a74b603cf6f362034"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -182,6 +184,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a1c7a235db4d1b9ad35c571b48faf1301"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae307ce57720bc8c24e1c313718dd47e8" id="r_ae307ce57720bc8c24e1c313718dd47e8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae307ce57720bc8c24e1c313718dd47e8">_foldShading</a> = 2.5f</td></tr>
 <tr class="separator:ae307ce57720bc8c24e1c313718dd47e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9ffe1ff890cf0181274c05570f3add6" id="r_ab9ffe1ff890cf0181274c05570f3add6"><td class="memItemLeft" align="right" valign="top">float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9ffe1ff890cf0181274c05570f3add6">_fromEnd</a> = { }</td></tr>
+<tr class="separator:ab9ffe1ff890cf0181274c05570f3add6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5051bc5ea0e77c53ea6230e44a673a5f" id="r_a5051bc5ea0e77c53ea6230e44a673a5f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184">ClothRibbonPart</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5051bc5ea0e77c53ea6230e44a673a5f">_part</a> = <a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184aea7afd196a702f5fc92259b0249fd96a">ClothRibbonPart.RibbonAndShadow</a></td></tr>
 <tr class="separator:a5051bc5ea0e77c53ea6230e44a673a5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a069058dc59f0ae88bd14b268dbe7afa5" id="r_a069058dc59f0ae88bd14b268dbe7afa5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a069058dc59f0ae88bd14b268dbe7afa5">_tapMargin</a> = 4f</td></tr>
@@ -194,7 +198,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Draws a <a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s...">RibbonCloth</a>'s ribbon: its three rows of points as a strip, notched at both ends, seen from whichever side faces the screen. </p>
-<p>It feeds <code>BalloonParty/Sprite/CelRibbon</code> what <code>RibbonGraphic</code> does (how far each fold turns, the row, and a copy of the strip for the drop shadow), the turn read from the cloth's normal, or only one of the two (<a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184" title="What a ClothRibbonGraphic draws: the ribbon with its drop shadow under it, the ribbon alone,...">ClothRibbonPart</a>). The cloth is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where this one does. </p>
+<p>It feeds <code>BalloonParty/Sprite/CelRibbon</code> what <code>RibbonGraphic</code> does (how far each fold turns, the row, and a copy of the strip for the drop shadow, which carries in place of the turn how far each point is from the nearer end, and in its row whether it is on the middle, both in halves of the ribbon's height, for the shader to soften its edges), the turn read from the cloth's normal, or only one of the two (<a class="el" href="namespaceBalloonParty_1_1UI_1_1ClothRibbon.html#a161dbb53ad99fdaf827496ac112dd184" title="What a ClothRibbonGraphic draws: the ribbon with its drop shadow under it, the ribbon alone,...">ClothRibbonPart</a>). The cloth is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where this one does. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a6105f822e535e7d38be1a4417c13d45a" name="a6105f822e535e7d38be1a4417c13d45a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6105f822e535e7d38be1a4417c13d45a">&#9670;&#160;</a></span>AddStrip()</h2>
@@ -403,6 +407,31 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0c725789f875821a74b603cf6f362034" name="a0c725789f875821a74b603cf6f362034"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0c725789f875821a74b603cf6f362034">&#9670;&#160;</a></span>MeasureFromEnds()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.UI.ClothRibbon.ClothRibbonGraphic.MeasureFromEnds </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>columns</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a2425cc106d7802eb211c82b2e92d9626" name="a2425cc106d7802eb211c82b2e92d9626"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2425cc106d7802eb211c82b2e92d9626">&#9670;&#160;</a></span>OnPopulateMesh()</h2>
 
@@ -514,6 +543,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._foldShading = 2.5f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab9ffe1ff890cf0181274c05570f3add6" name="ab9ffe1ff890cf0181274c05570f3add6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9ffe1ff890cf0181274c05570f3add6">&#9670;&#160;</a></span>_fromEnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float [] BalloonParty.UI.ClothRibbon.ClothRibbonGraphic._fromEnd = { }</td>
         </tr>
       </table>
   </td>

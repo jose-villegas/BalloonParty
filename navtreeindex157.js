@@ -1,5 +1,9 @@
 var NAVTREEINDEX157 =
 {
+"structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a5bdfa3406f22e66d3dab2b6ab6a0ed97":[5,0,0,6,9,2,3],
+"structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a5bdfa3406f22e66d3dab2b6ab6a0ed97":[6,0,0,6,9,2,3],
+"structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a77b35428197a2480b3c9b1ef2533ad62":[5,0,0,6,9,2,0],
+"structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a77b35428197a2480b3c9b1ef2533ad62":[6,0,0,6,9,2,0],
 "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a87a6bdcd74b39a9351db293033b64111":[5,0,0,6,9,2,5],
 "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#a87a6bdcd74b39a9351db293033b64111":[6,0,0,6,9,2,5],
 "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#aa2003963a7a253fd1940ad4687872885":[5,0,0,6,9,2,2],
@@ -245,9 +249,5 @@ var NAVTREEINDEX157 =
 "structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html":[5,0,0,6,11,25,0],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html":[6,0,0,6,11,25,0],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#a140970d711e91a1354ec52311aa0abfa":[5,0,0,6,11,25,0,0],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#a140970d711e91a1354ec52311aa0abfa":[6,0,0,6,11,25,0,0],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#aa032e640474a79c68815c18efdaf7299":[5,0,0,6,11,25,0,2],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#aa032e640474a79c68815c18efdaf7299":[6,0,0,6,11,25,0,2],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#aa4a3b56b4a1ae87caf78dea8063fe208":[5,0,0,6,11,25,0,1],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#aa4a3b56b4a1ae87caf78dea8063fe208":[6,0,0,6,11,25,0,1]
+"structBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog_1_1Entry.html#a140970d711e91a1354ec52311aa0abfa":[6,0,0,6,11,25,0,0]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7ac34fa1cd9ac48fe2636fdc1b24ad06":[5,0,0,17,8,1,6],
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7ac34fa1cd9ac48fe2636fdc1b24ad06":[6,0,0,17,8,1,6],
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7d1bef2398f6cffa415f134a07e2d9d5":[5,0,0,17,8,1,14],
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7d1bef2398f6cffa415f134a07e2d9d5":[6,0,0,17,8,1,14],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7f2e49ced2b745fc0bc283ab7fef3805":[5,0,0,17,8,1,24],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7f2e49ced2b745fc0bc283ab7fef3805":[6,0,0,17,8,1,24],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a8393fd4d4b568afb3b6322bc813c7e93":[5,0,0,17,8,1,43],
@@ -245,9 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#adecd6990e9992f0b39cc3f059115ae93":[5,0,0,17,8,5,11],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#adecd6990e9992f0b39cc3f059115ae93":[6,0,0,17,8,5,11],
 "classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#af0ed3235d3589a13cd5195e746f39e02":[5,0,0,17,8,5,14],
-"classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#af0ed3235d3589a13cd5195e746f39e02":[6,0,0,17,8,5,14],
-"classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#af3fc70f880b2765ac053c8807707a31c":[5,0,0,17,8,5,2],
-"classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#af3fc70f880b2765ac053c8807707a31c":[6,0,0,17,8,5,2],
-"classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html":[5,0,0,17,8,6],
-"classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html":[6,0,0,17,8,6]
+"classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html#af0ed3235d3589a13cd5195e746f39e02":[6,0,0,17,8,5,14]
 };

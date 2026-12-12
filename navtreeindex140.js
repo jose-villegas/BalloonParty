@@ -1,5 +1,9 @@
 var NAVTREEINDEX140 =
 {
+"interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html#a347699f041bd2f73a8326aa24a351d81":[5,0,0,6,9,7,1],
+"interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html#a347699f041bd2f73a8326aa24a351d81":[6,0,0,6,9,7,1],
+"interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html#aec1cf0f6798b207b14f85f1fce54e2dd":[5,0,0,6,9,7,0],
+"interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html#aec1cf0f6798b207b14f85f1fce54e2dd":[6,0,0,6,9,7,0],
 "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html":[5,0,0,6,9,8],
 "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html":[6,0,0,6,9,8],
 "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html#af4b96207890dca21e1305ba4e4ca0879":[5,0,0,6,9,8,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX140 =
 "interfaceBalloonParty_1_1Item_1_1Preview_1_1IItemRangePreview.html#a35974d30f55a1039f48d55c93e32b3f1":[5,0,0,7,5,2,0],
 "interfaceBalloonParty_1_1Item_1_1Preview_1_1IItemRangePreview.html#a35974d30f55a1039f48d55c93e32b3f1":[6,0,0,7,5,2,0],
 "interfaceBalloonParty_1_1Item_1_1Preview_1_1IItemRangePreview.html#a9ec70daf0b01e1e35349ee867d76da0f":[5,0,0,7,5,2,1],
-"interfaceBalloonParty_1_1Item_1_1Preview_1_1IItemRangePreview.html#a9ec70daf0b01e1e35349ee867d76da0f":[6,0,0,7,5,2,1],
-"interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html":[5,0,0,7,7,2],
-"interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html":[6,0,0,7,7,2],
-"interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html#af55d2c6152bca4bc42e6a5e2ab58cd9c":[5,0,0,7,7,2,0],
-"interfaceBalloonParty_1_1Item_1_1Snipe_1_1INukeAftermath.html#af55d2c6152bca4bc42e6a5e2ab58cd9c":[6,0,0,7,7,2,0]
+"interfaceBalloonParty_1_1Item_1_1Preview_1_1IItemRangePreview.html#a9ec70daf0b01e1e35349ee867d76da0f":[6,0,0,7,5,2,1]
 };
