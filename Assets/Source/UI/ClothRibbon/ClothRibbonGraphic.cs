@@ -6,7 +6,9 @@ namespace BalloonParty.UI.ClothRibbon
     /// <summary>
     ///     Draws a <see cref="RibbonCloth" />'s ribbon: its three rows of points as a strip, notched at both ends,
     ///     seen from whichever side faces the screen. It feeds <c>BalloonParty/Sprite/CelRibbon</c> what
-    ///     <c>RibbonGraphic</c> does (how far each fold turns, the row, and a copy of the strip for the drop shadow),
+    ///     <c>RibbonGraphic</c> does (how far each fold turns, the row, and a copy of the strip for the drop shadow,
+    ///     which carries in place of the turn how far each point is from the nearer end, and in its row whether it
+    ///     is on the middle, both in halves of the ribbon's height, for the shader to soften its edges),
     ///     the turn read from the cloth's normal, or only one of the two (<see cref="ClothRibbonPart" />). The cloth
     ///     is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where
     ///     this one does.
@@ -27,6 +29,7 @@ namespace BalloonParty.UI.ClothRibbon
         [SerializeField] private ClothRibbonPart _part = ClothRibbonPart.RibbonAndShadow;
 
         private RibbonCloth _cloth;
+        private float[] _fromEnd = { };
 
         public override bool Raycast(Vector2 sp, Camera eventCamera)
         {
@@ -109,6 +112,29 @@ namespace BalloonParty.UI.ClothRibbon
             return (ab >= 0f && bc >= 0f && ca >= 0f) || (ab <= 0f && bc <= 0f && ca <= 0f);
         }
 
+        // Each column's distance along the ribbon's middle from the nearer end, in halves of the ribbon's height.
+        private void MeasureFromEnds(int columns)
+        {
+            if (_fromEnd.Length != columns)
+            {
+                _fromEnd = new float[columns];
+            }
+
+            var along = 0f;
+            _fromEnd[0] = 0f;
+            for (var column = 1; column < columns; column++)
+            {
+                along += Vector3.Distance(_cloth.ClothPoint(column - 1, 1), _cloth.ClothPoint(column, 1));
+                _fromEnd[column] = along;
+            }
+
+            var halfHeight = Mathf.Max(_cloth.Height * 0.5f, 1e-3f);
+            for (var column = 0; column < columns; column++)
+            {
+                _fromEnd[column] = Mathf.Min(_fromEnd[column], along - _fromEnd[column]) / halfHeight;
+            }
+        }
+
         private static float Cross(Vector2 a, Vector2 b, Vector2 p)
         {
             return (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
@@ -119,13 +145,18 @@ namespace BalloonParty.UI.ClothRibbon
             var columns = _cloth.Columns;
             var first = vh.currentVertCount;
             Color32 tint = color;
+            if (shadow)
+            {
+                MeasureFromEnds(columns);
+            }
+
             for (var column = 0; column < columns; column++)
             {
-                var turn = Turn(_cloth.Normal((float)column / (columns - 1)), _foldShading);
+                var turn = shadow ? _fromEnd[column] : Turn(_cloth.Normal((float)column / (columns - 1)), _foldShading);
                 for (var row = 0; row < Rows; row++)
                 {
                     var point = _cloth.ClothPoint(column, row);
-                    var shading = shadow ? -1f : row == 1 ? 1f : 0f;
+                    var shading = shadow ? row == 1 ? -2f : -1f : row == 1 ? 1f : 0f;
                     vh.AddVert(new Vector3(point.x, point.y, 0f), tint, new Vector2(turn, shading));
                 }
             }

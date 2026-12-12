@@ -3,8 +3,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
     // The card reveal's ribbons (UI/CardReveal/RibbonGraphic) and the launch balloons' (UI/ClothRibbon), cel shaded
     // in the scene's light. The mesh carries no texture, only what the shading needs in its first UV: x is how far
     // the ribbon's fold at that vertex turns to the right (-1 left, 1 right, from the wave's slope: the ribbon
-    // twisting along its length), y is 1 along the ribbon's middle and 0 at its edges, and -1 marks the copy of the
-    // strip that draws its drop shadow, which this shader moves away from the light.
+    // twisting along its length), y is 1 along the ribbon's middle and 0 at its edges, and -1 or below marks the
+    // copy of the strip that draws its drop shadow, which this shader moves away from the light (with Softness,
+    // its edges and ends fade in from the distances the copy carries).
     // A fold facing the light is drawn in the ribbon's colour, one facing away in the shadow tone, with a hard
     // step between, and a satin sheen runs along the middle of the lit folds. The light is the scene light field's
     // at each vertex, as on Sprite/LitFlipbook: the time-of-day light as the balloons' bodies take it, plus local
@@ -33,6 +34,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
         // How far the shadow falls away from the light, in canvas units. A launch ribbon's is set at run time to
         // its balloon's shadow shift.
         _ShadowReach ("Distance", Range(0, 64)) = 3
+        // How far in from its edges and ends the shadow fades from nothing to full, as a share of half the ribbon's
+        // height: 0 keeps it hard. Only for a mesh whose shadow copy carries its distances (UI/ClothRibbon).
+        _ShadowSoftness ("Softness", Range(0, 1)) = 0
 
         [Header(Cloud Field)]
         // The drop shadow lies on the clouds (and the smoke, by its weight) and fades to the floor between them.
@@ -104,6 +108,7 @@ Shader "BalloonParty/Sprite/CelRibbon"
             float _Sheen;
             fixed4 _ShadowColor;
             float _ShadowReach;
+            float _ShadowSoftness;
             float _AmbientHue;
             float _AmbientDimming;
             float _AmbientDesaturation;
@@ -141,6 +146,13 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 if (IN.isShadow > 0.5)
                 {
                     float shadow = _ShadowColor.a * alpha * IN.shadowFade;
+                    if (_ShadowSoftness > 0.0)
+                    {
+                        // The copy's x is its distance from the nearer end and its y -1 at the edges, -2 along the
+                        // middle, both in halves of the ribbon's height: soft all round, as a blurred shadow is.
+                        float across = saturate(-IN.shading.y - 1.0);
+                        shadow *= smoothstep(0.0, _ShadowSoftness, across) * smoothstep(0.0, _ShadowSoftness, IN.shading.x);
+                    }
                     #ifdef _CLOUD_FADE_ON
                     // As on the balloons' shadows: the denser of cloud and smoke at the texel catches it, and on
                     // ground levels the ground catches all of it.
