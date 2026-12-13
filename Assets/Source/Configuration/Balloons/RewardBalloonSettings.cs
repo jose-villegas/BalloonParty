@@ -94,15 +94,15 @@ namespace BalloonParty.Configuration.Balloons
                  "2%, 4%, ... 12%, about one level in three that lost its first roll.")]
         [SerializeField] [Range(0f, 1f)] private float _discoPityChancePerStep = 0.02f;
 
-        [Tooltip("Chance per spawn line of a heart balloon while one heart is missing, off a purple level. Full " +
-                 "hearts never roll one.")]
-        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingOne = 0.0075f;
+        [Tooltip("Chance per second of play of a heart balloon while one heart is missing, off a purple level, " +
+                 "rolled as each spawn line comes for the seconds since the one before. Full hearts never roll one.")]
+        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingOne = 0.0053f;
 
-        [Tooltip("Chance per spawn line of a heart balloon while two or more hearts are missing.")]
-        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingTwo = 0.0225f;
+        [Tooltip("Chance per second of play of a heart balloon while two or more hearts are missing.")]
+        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingTwo = 0.016f;
 
-        [Tooltip("Spawn lines after a heart balloon is placed before another can roll.")]
-        [SerializeField] [Min(0)] private int _heartCooldownLines = 12;
+        [Tooltip("Seconds of play after a heart balloon is placed before another can roll.")]
+        [SerializeField] [Min(0f)] private float _heartCooldownSeconds = 17f;
 
         [Tooltip("How every heart balloon's chance eases off over a run, a purple level's too: halved this many " +
                  "levels in, a third at twice that. 0 is never.")]
@@ -130,7 +130,7 @@ namespace BalloonParty.Configuration.Balloons
         public IReadOnlyList<float> PurpleDiscoChances => _purpleDiscoChances;
         public float HeartChanceMissingOne => _heartChanceMissingOne;
         public float HeartChanceMissingTwo => _heartChanceMissingTwo;
-        public int HeartCooldownLines => _heartCooldownLines;
+        public float HeartCooldownSeconds => _heartCooldownSeconds;
         public int HeartChanceHalvedAfterLevels => _heartChanceHalvedAfterLevels;
     }
 }

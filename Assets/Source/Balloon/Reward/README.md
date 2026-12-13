@@ -123,10 +123,13 @@ has an entry for.
   (2%), the second at twice that, the third at three times, eased over the run like the level's own roll. A
   won one comes on the next line. So a long level is likelier to get its disco ball the nearer its end. The
   golden balloon has no such roll.
-- **Heart, elsewhere.** A roll per line while a heart is missing: `HeartChanceMissingOne`, or
-  `HeartChanceMissingTwo` with two or more missing. After one is placed, `HeartCooldownLines` lines pass
-  before the next roll. Each line rolled without one while the player is in need raises the next line's
-  chance (`IAssistSettings.HeartPity`, a `Game/Assist/PityRoll`: on the last heart 2.25%, 3.375%, 4.5%…). A heart
+- **Heart, elsewhere.** A chance per second of play while a heart is missing: `HeartChanceMissingOne`
+  (0.53%), or `HeartChanceMissingTwo` (1.6%) with two or more missing. Each line rolls for the seconds since
+  the one before (`Spawner/ISpawnClock.SecondsOnLevel`), so a faster spawn clock rolls more often, each roll
+  for less, and brings hearts no sooner. After one is placed, `HeartCooldownSeconds` (17) pass before the next
+  roll. Each second rolled without one while the player is in need raises the chance
+  (`IAssistSettings.HeartPity`, a `Game/Assist/PityRoll`: on the last heart 1.6% a second, 2.7% after 2 s
+  without one, 4.4% after 5 s). A heart
   rolled for a line with no room for it is owed to the next line, unless the player has healed to full in
   between. Extra hearts past the maximum count as full.
 - **Hearts grow rarer over a run.** Every heart roll, a purple level's too, is multiplied by

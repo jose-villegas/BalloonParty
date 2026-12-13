@@ -93,7 +93,7 @@ MonoBehaviour:
       _growthPerMiss: 4
       _maxChance: 0.5
     _heartPity:
-      _growthPerMiss: 0.5
+      _growthPerMiss: 0.35
       _maxChance: 0.5
     _itemPity:
       _growthPerMiss: 0.5

@@ -397,9 +397,9 @@ MonoBehaviour:
     - 0.3
     - 0.15
     - 0.06
-    _heartChanceMissingOne: 0.0075
-    _heartChanceMissingTwo: 0.0225
-    _heartCooldownLines: 12
+    _heartChanceMissingOne: 0.0053
+    _heartChanceMissingTwo: 0.016
+    _heartCooldownSeconds: 17
     _heartChanceHalvedAfterLevels: 12
   _discoWave:
     _seconds: 0.9

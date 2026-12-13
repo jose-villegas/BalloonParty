@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Reflection;
 using BalloonParty.Balloon.Reward;
+using BalloonParty.Balloon.Spawner;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Balloons;
@@ -44,7 +45,11 @@ namespace BalloonParty.Tests.Balloon
         private IWeaponStats _weapon;
         private INukeOddsSettings _nukeSettings;
         private INukeOdds _nukeOdds;
+        private ISpawnClock _spawnClock;
         private RewardBalloonService _service;
+        // The spawn clock's seconds on the level, read once a line, and how far each line moves it.
+        private float _clockSeconds;
+        private float _lineSeconds;
         private float _roll;
         private int _draws;
 
@@ -60,10 +65,17 @@ namespace BalloonParty.Tests.Balloon
             _settings.PurpleHeartChances.Returns(Empty);
             _settings.HeartChanceMissingOne.Returns(0.04f);
             _settings.HeartChanceMissingTwo.Returns(0.12f);
-            _settings.HeartCooldownLines.Returns(Cooldown);
+            _settings.HeartCooldownSeconds.Returns(Cooldown);
             _settings.GoldenAtCompletion.Returns(0.75f);
 
             _levelNumber = new ReactiveProperty<int>(1);
+            // As the spawn clock does, each level counts from 0; subscribed before the service, so it is 0 by the
+            // time the service forgets the level.
+            _clockSeconds = 0f;
+            _lineSeconds = 1f;
+            _levelNumber.Subscribe(_ => _clockSeconds = 0f);
+            _spawnClock = Substitute.For<ISpawnClock>();
+            _spawnClock.SecondsOnLevel.Returns(_ => _clockSeconds += _lineSeconds);
             _phase = new ReactiveProperty<LevelUpPhase>(LevelUpPhase.Playing);
             _progress.Clear();
             _levelProgress = Substitute.For<ILevelProgress>();
@@ -797,10 +809,56 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(BalloonType.Heart, type);
         }
 
+        // 4% a second missing one heart: a line two seconds after the one before rolls 8%, half a second after 2%.
+        [TestCase(2f, 0.079f, true)]
+        [TestCase(2f, 0.081f, false)]
+        [TestCase(0.5f, 0.019f, true)]
+        [TestCase(0.5f, 0.021f, false)]
+        public void Heart_RollsForTheSecondsSinceTheLineBefore(float lineSeconds, float roll, bool due)
+        {
+            _level.IsExtraColorLevel.Returns(false);
+            _hearts.Value = StartingHearts - 1;
+            _lineSeconds = lineSeconds;
+            _roll = roll;
+
+            Assert.AreEqual(due, _service.TryTakeDue(out _));
+        }
+
+        [Test]
+        public void Heart_NewLevel_FirstLineRollsForTheSecondsSinceTheLevelBegan()
+        {
+            _level.IsExtraColorLevel.Returns(false);
+            _hearts.Value = StartingHearts - 1;
+            _roll = 0.1f;
+            Assert.IsFalse(_service.TryTakeDue(out _), "4%");
+
+            _levelNumber.Value++;
+            _lineSeconds = 3f;
+
+            Assert.IsTrue(_service.TryTakeDue(out _), "three seconds into the level: 12%");
+        }
+
+        [Test]
+        public void Heart_InNeed_PityBuildsPerSecond_NotPerLine()
+        {
+            // The last heart, 12% a second. Half-second lines roll half of it, and each miss at full need adds a
+            // quarter of the 12% to the rate.
+            _level.IsExtraColorLevel.Returns(false);
+            _hearts.Value = 1;
+            _need.Need.Returns(1f);
+            _lineSeconds = 0.5f;
+            _roll = 0.085f;
+
+            Assert.IsFalse(_service.TryTakeDue(out _), "6%");
+            Assert.IsFalse(_service.TryTakeDue(out _), "7.5%");
+            Assert.IsTrue(_service.TryTakeDue(out _), "9%");
+        }
+
         [Test]
         public void Heart_InNeed_EachLineRolledWithoutOne_RaisesTheNextLinesChance()
         {
-            // The last heart: 12% from the settings, and each miss at full need adds half of that.
+            // The last heart: 12% a second from the settings, a line a second, and each miss at full need adds half
+            // of that.
             _level.IsExtraColorLevel.Returns(false);
             _hearts.Value = 1;
             _need.Need.Returns(1f);
@@ -851,7 +909,25 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Heart_AfterItLeaves_WaitsTheCooldownLines()
+        public void Heart_AfterItLeaves_WaitsTheCooldownSeconds_NotLines()
+        {
+            _level.IsExtraColorLevel.Returns(false);
+            _hearts.Value = 1;
+            _lineSeconds = 0.5f;
+            _roll = 0f;
+            _service.TryTakeDue(out _);
+            _service.Placed(BalloonType.Heart)();
+
+            for (var i = 1; i < Cooldown * 2; i++)
+            {
+                Assert.IsFalse(_service.TryTakeDue(out _), $"half-second line {i} of the cooldown");
+            }
+
+            Assert.IsTrue(_service.TryTakeDue(out _));
+        }
+
+        [Test]
+        public void Heart_AfterItLeaves_WaitsTheCooldown()
         {
             _level.IsExtraColorLevel.Returns(false);
             _hearts.Value = 1;
@@ -913,6 +989,7 @@ namespace BalloonParty.Tests.Balloon
             _service.TryTakeDue(out _);
 
             _service.ResetRun(1);
+            _clockSeconds = 0f;
 
             Assert.IsFalse(_service.TryTakeDue(out _), "a new run starts at the settings' 12%");
         }
@@ -1773,7 +1850,7 @@ namespace BalloonParty.Tests.Balloon
             balloons.NukeOdds.Returns(_nukeSettings);
 
             var service = new RewardBalloonService(
-                balloons, _levelProgress, _levelParams, _health, _need, _assist, _weapon, _nukeOdds)
+                balloons, _levelProgress, _levelParams, _health, _need, _assist, _weapon, _nukeOdds, _spawnClock)
             {
                 Random01 = () =>
                 {

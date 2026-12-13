@@ -1,4 +1,5 @@
 using System;
+using BalloonParty.Balloon.Spawner;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Level;
@@ -27,7 +28,8 @@ namespace BalloonParty.Balloon.Reward
     ///     <para>
     ///         The heart, on a purple level, is rolled every few lines from the level's start (at full hearts too),
     ///         each further one rarer (<see cref="IRewardBalloonSettings.PurpleHeartChances" />). Elsewhere it comes from
-    ///         a roll on every line while a heart is missing, likelier the more are, after a cooldown since the last.
+    ///         a chance per second of play while a heart is missing, likelier the more are, after a cooldown since the
+    ///         last: each line rolls for the seconds since the one before, so a faster spawn clock brings it no sooner.
     ///     </para>
     ///     <para>
     ///         The nuke (PLAN-NukeBalloon) rolls on every line from its first level, its chance raised by the trouble
@@ -46,6 +48,7 @@ namespace BalloonParty.Balloon.Reward
         private readonly IPlayerHealth _health;
         private readonly IPlayerNeed _need;
         private readonly IWeaponStats _weapon;
+        private readonly ISpawnClock _spawnClock;
         private readonly PityRoll _heartPity;
         private readonly PlatedRewardSchedule _golden;
         private readonly PlatedRewardSchedule _disco;
@@ -63,7 +66,10 @@ namespace BalloonParty.Balloon.Reward
         private bool _heartAlive;
         // A heart rolled for a line that had no room for it, still owed to the next.
         private bool _heartPending;
-        private int _linesSinceHeart;
+        private float _secondsSinceHeart;
+        // The spawn clock's seconds on the level at the last line, and the seconds since the one before it.
+        private float _lastLineAt;
+        private float _lineSeconds;
         // Which placement a leave callback belongs to; a stale one (an earlier balloon, or one from before a run
         // reset) must not clear the flag of the balloon on the board now.
         private int _heartPlacement;
@@ -87,7 +93,8 @@ namespace BalloonParty.Balloon.Reward
             IPlayerNeed need,
             IAssistSettings assist,
             IWeaponStats weapon,
-            INukeOdds nukeOdds)
+            INukeOdds nukeOdds,
+            ISpawnClock spawnClock)
         {
             _settings = balloons.RewardBalloons;
             _levelProgress = levelProgress;
@@ -95,6 +102,7 @@ namespace BalloonParty.Balloon.Reward
             _health = health;
             _need = need;
             _weapon = weapon;
+            _spawnClock = spawnClock;
             _heartPity = new PityRoll(assist.HeartPity);
             // Through the property each draw, so a test's seam set after construction still reaches the schedules.
             _golden = new PlatedRewardSchedule(() => Random01());
@@ -104,7 +112,7 @@ namespace BalloonParty.Balloon.Reward
             _discoPlaceable = HasEntry(balloons, BalloonType.Disco);
             _heartPlaceable = HasEntry(balloons, BalloonType.Heart);
             _nukePlaceable = HasEntry(balloons, BalloonType.Nuke);
-            _linesSinceHeart = _settings.HeartCooldownLines;
+            _secondsSinceHeart = _settings.HeartCooldownSeconds;
         }
 
         public void Start()
@@ -121,7 +129,10 @@ namespace BalloonParty.Balloon.Reward
                 return false;
             }
 
-            _linesSinceHeart++;
+            var now = _spawnClock.SecondsOnLevel;
+            _lineSeconds = Math.Max(0f, now - _lastLineAt);
+            _lastLineAt = now;
+            _secondsSinceHeart += _lineSeconds;
             if (_nukePlaceable && _nuke.Due(_levelProgress.Level.Value, Odds))
             {
                 type = BalloonType.Nuke;
@@ -165,7 +176,7 @@ namespace BalloonParty.Balloon.Reward
                     _heartAlive = true;
                     _heartPending = false;
                     _purpleHeartOwed = false;
-                    _linesSinceHeart = 0;
+                    _secondsSinceHeart = 0f;
                     var placement = ++_heartPlacement;
                     return () => HeartLeft(placement);
                 }
@@ -183,7 +194,8 @@ namespace BalloonParty.Balloon.Reward
             ForgetHeartsLevel();
             _heartAlive = false;
             _heartPending = false;
-            _linesSinceHeart = _settings.HeartCooldownLines;
+            _secondsSinceHeart = _settings.HeartCooldownSeconds;
+            _lastLineAt = 0f;
             _heartPity.Clear();
         }
 
@@ -193,8 +205,8 @@ namespace BalloonParty.Balloon.Reward
         }
 
         /// <summary>
-        ///     The heart balloon's chance on a line off a purple level: none at full hearts (or past them), more the
-        ///     more are missing.
+        ///     The heart balloon's chance per second of play off a purple level: none at full hearts (or past them),
+        ///     more the more are missing.
         /// </summary>
         internal static float HeartChance(IRewardBalloonSettings settings, int missingHearts)
         {
@@ -246,6 +258,8 @@ namespace BalloonParty.Balloon.Reward
 
         private void ForgetHeartsLevel()
         {
+            // The spawn clock counts each level from 0.
+            _lastLineAt = 0f;
             _heartsThisLevel = 0;
             _purpleHeartOwed = false;
             // Primed so the heart's first line on a purple level rolls.
@@ -280,15 +294,30 @@ namespace BalloonParty.Balloon.Reward
                 return _heartPending;
             }
 
-            if (_linesSinceHeart < _settings.HeartCooldownLines)
+            if (_secondsSinceHeart < _settings.HeartCooldownSeconds)
             {
                 return false;
             }
 
-            // Pity forgives the lines rolled without a heart while in trouble (IAssistSettings.HeartPity).
-            var chance = Math.Min(1f, HeartChance(_settings, missing) * Odds * HeartRunEase(_settings, LevelNumber));
-            _heartPending = chance > 0f && _heartPity.Roll(chance, _need.Need, Random01());
+            var perSecond = Math.Min(1f, HeartChance(_settings, missing) * Odds * HeartRunEase(_settings, LevelNumber));
+            _heartPending = RollHeart(perSecond);
             return _heartPending;
+        }
+
+        // The line rolls for the seconds since the one before, and a miss builds that many seconds of pity
+        // (IAssistSettings.HeartPity): a faster spawn clock rolls more often, each roll for less.
+        private bool RollHeart(float perSecond)
+        {
+            var need = _need.Need;
+            var chance = Math.Min(1f, _heartPity.ChanceFor(perSecond, need) * _lineSeconds);
+            if (chance <= 0f)
+            {
+                return false;
+            }
+
+            var hit = chance >= 1f || Random01() < chance;
+            _heartPity.Record(hit, need, _lineSeconds);
+            return hit;
         }
 
         private void HeartLeft(int placement)

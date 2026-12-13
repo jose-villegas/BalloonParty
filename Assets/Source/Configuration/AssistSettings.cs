@@ -56,9 +56,10 @@ namespace BalloonParty.Configuration
             "reach. Waits for one to stand if none does. 0 = never.")]
         [SerializeField] [Range(0f, 1f)] private float _firstBonusSnipeAtCompletion = 0.8f;
 
-        [Tooltip("The heart balloon's roll on an ordinary level: each line rolled without one while in need raises " +
-            "the next line's chance. Its base chance already grows with the hearts missing, so its growth is gentler.")]
-        [SerializeField] private PitySettings _heartPity = new(0.5f, 0.5f);
+        [Tooltip("The heart balloon's roll on an ordinary level, which counts seconds rather than lines: each " +
+            "second rolled without one while in need raises the chance per second. Its base chance already grows " +
+            "with the hearts missing, so its growth is gentler.")]
+        [SerializeField] private PitySettings _heartPity = new(0.35f, 0.5f);
 
         [Tooltip("A cadence wave's roll for any item at all (the level's item-count curve landing on more than 0): " +
             "each such wave gone without one while in need raises the next one's chance. The initial board never " +

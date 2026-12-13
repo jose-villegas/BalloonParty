@@ -113,14 +113,17 @@ namespace BalloonParty.Configuration.Balloons
         /// </summary>
         IReadOnlyList<float> PurpleDiscoChances { get; }
 
-        /// <summary>Chance per spawn line of a heart balloon while one heart is missing, off a purple level.</summary>
+        /// <summary>
+        ///     Chance per second of play of a heart balloon while one heart is missing, off a purple level, rolled as
+        ///     each spawn line comes for the seconds since the one before.
+        /// </summary>
         float HeartChanceMissingOne { get; }
 
-        /// <summary>Chance per spawn line of a heart balloon while two or more hearts are missing.</summary>
+        /// <summary>Chance per second of play of a heart balloon while two or more hearts are missing.</summary>
         float HeartChanceMissingTwo { get; }
 
-        /// <summary>Spawn lines after a heart balloon is placed before another can roll.</summary>
-        int HeartCooldownLines { get; }
+        /// <summary>Seconds of play after a heart balloon is placed before another can roll.</summary>
+        float HeartCooldownSeconds { get; }
 
         /// <summary>
         ///     How every heart balloon's chance eases off over a run, a purple level's too: halved this many levels

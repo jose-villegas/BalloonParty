@@ -47,11 +47,11 @@ namespace BalloonParty.Game.Assist
             return hit;
         }
 
-        // For a roll drawn elsewhere (one with more outcomes than hit or miss): a hit clears the pity, a miss in
-        // need adds that need.
-        internal void Record(bool hit, float need)
+        // For a roll drawn elsewhere (one with more outcomes than hit or miss, or one that stands for several
+        // misses, such as a few seconds' worth): a hit clears the pity, a miss in need adds that need per miss.
+        internal void Record(bool hit, float need, float misses = 1f)
         {
-            _pity = hit ? 0f : _pity + Mathf.Clamp01(need);
+            _pity = hit ? 0f : _pity + Mathf.Clamp01(need) * misses;
         }
 
         internal void Clear()
