@@ -450,15 +450,20 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void ShippedCatalog_EveryTemplateFitsAnEmptyBoard_OnItsFirstLevel()
+        public void ShippedCatalog_EverySkyAndWaterTemplateFitsAnEmptyBoard_OnItsFirstLevel()
         {
             var settings = Shipped();
             BuildGrid(6, 11);
             PlaceItem(new Vector2Int(2, 3));
             foreach (var template in settings.Templates)
             {
-                var scenario = template.Scenarios.Includes(ScenarioKind.Sky) ? ScenarioKind.Sky : ScenarioKind.Ground;
-                var query = new TemplateQuery(scenario, template.FromLevel, MostOnTheBoard, null);
+                // The meadow's templates deal out its walking snakes rather than find room on the board.
+                if (!template.Scenarios.Includes(ScenarioKind.Sky) && !template.Scenarios.Includes(ScenarioKind.Water))
+                {
+                    continue;
+                }
+
+                var query = new TemplateQuery(ScenarioKind.Sky, template.FromLevel, MostOnTheBoard, null);
                 Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
                     _ => 0, () => 0f, new TemplatePlan()), template.Name);
             }
@@ -545,6 +550,20 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(1, slots.Take(3).Select(s => s.y).Distinct().Count(), "the first line");
             Assert.AreEqual(2, Mathf.Abs(slots[3].y - slots[0].y), "then the second, a free row between");
             CollectionAssert.AreEqual(slots.Take(3).Select(s => s.x), slots.Skip(3).Select(s => s.x));
+        }
+
+        [Test]
+        public void ShippedCatalog_MeadowTemplatesAreSnakesOnly_OfTwoOrMore_AndNoOthersHaveSnakes()
+        {
+            foreach (var template in Shipped().Templates)
+            {
+                var meadow = template.Scenarios.Includes(ScenarioKind.Ground);
+                foreach (var part in template.Parts)
+                {
+                    Assert.AreEqual(meadow, part.Shape == FormationShape.Snake, template.Name);
+                    Assert.IsTrue(!meadow || part.Length >= 2, $"{template.Name}: a snake of two or more");
+                }
+            }
         }
 
         private static IUnbreakableFormationSettings Shipped()
