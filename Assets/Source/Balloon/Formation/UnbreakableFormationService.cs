@@ -226,9 +226,7 @@ namespace BalloonParty.Balloon.Formation
                 {
                     var formation = formations[i];
                     if (formation.Shape == FormationShape.Snake && !formation.Armoured
-                        && formation.MemberList.Count > 0
-                        && !(afterArranging && formation.ArrangedOnPass == _roster.ArrangePass)
-                        && !_roster.AwaitsACalledMember(formation))
+                        && _roster.MovesNow(formation, afterArranging))
                     {
                         _stepper.Walk(formation, lastRow, relocate);
                     }
@@ -258,9 +256,7 @@ namespace BalloonParty.Balloon.Formation
                 for (var i = 0; i < formations.Count; i++)
                 {
                     var formation = formations[i];
-                    if (FormationTurner.TurnsOnBeat(formation.Shape) && formation.MemberList.Count > 0
-                        && !(afterArranging && formation.ArrangedOnPass == _roster.ArrangePass)
-                        && !_roster.AwaitsACalledMember(formation))
+                    if (FormationTurner.TurnsOnBeat(formation.Shape) && _roster.MovesNow(formation, afterArranging))
                     {
                         _turner.Turn(formation, relocate);
                     }

@@ -81,7 +81,8 @@ namespace BalloonParty.Balloon.Formation
             // The covers' balloons are free while the template is planned, so a line may trade one out; a cover
             // planned again, round it or another, holds whichever it chose.
             _covers.LetHostsGo();
-            if (!_selector.TryPick(_grid, Catalog(), Query(), _candidates, _settings, _pickIndex, _random01, _plan))
+            if (!_selector.TryPick(
+                    _grid, Catalog(), Query(), _candidates, _settings, _pickIndex, _random01, _plan, _roster.Formations))
             {
                 _covers.HoldHostsAgain();
                 return;
@@ -210,10 +211,11 @@ namespace BalloonParty.Balloon.Formation
             return Mathf.Min((int)(_random01() * count), count - 1);
         }
 
-        // The template's parts take over the formations standing now, in order, each keeping its id; a part past
-        // them takes up a new one, and a formation past the parts is let go, its members all given to the parts. A
-        // member that stays in a formation never dips out of it. Every part's moves, and the balloons sent out of
-        // their way, go to the balancer as one batch: a part may stand where another part's member leaves.
+        // The template's parts take over the formations standing now, each keeping its id: a dealt snake the one it
+        // goes on as, the others the rest in order. A part past them takes up a new one, and a formation past the
+        // parts is let go, its members all given to the parts. A member that stays in a formation never dips out of
+        // it. Every part's moves, and the balloons sent out of their way, go to the balancer as one batch: a part may
+        // stand where another part's member leaves.
         private void ApplyTemplate(Action<IReadOnlyList<SlotMove>> relocate)
         {
             // A called member in a formation that never steps or turns is only let go of here, once it has landed.
@@ -224,13 +226,24 @@ namespace BalloonParty.Balloon.Formation
             _moves.Clear();
             for (var p = 0; p < _plan.PartCount; p++)
             {
-                var formation = p < _retiring.Count ? _retiring[p] : _roster.TakeSpareFormation();
+                var predecessor = _plan.Part(p).Predecessor;
+                _partFormations.Add(predecessor != null && _retiring.Remove(predecessor) ? predecessor : null);
+            }
+
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var formation = _partFormations[p];
+                if (formation == null)
+                {
+                    formation = _retiring.Count > 0 ? TakeFirstRetiring() : _roster.TakeSpareFormation();
+                    _partFormations[p] = formation;
+                }
+
                 _roster.Add(formation);
-                _partFormations.Add(formation);
                 TakeUp(formation, _plan.Part(p));
             }
 
-            for (var i = _plan.PartCount; i < _retiring.Count; i++)
+            for (var i = 0; i < _retiring.Count; i++)
             {
                 _roster.Release(_retiring[i]);
             }
@@ -240,7 +253,7 @@ namespace BalloonParty.Balloon.Formation
             for (var p = 0; p < _plan.PartCount; p++)
             {
                 var formation = _partFormations[p];
-                if (formation.Shape == FormationShape.Snake)
+                if (formation.Shape == FormationShape.Snake && !_plan.Part(p).Heading.HasValue)
                 {
                     LineUpSnake(formation);
                 }
@@ -256,11 +269,29 @@ namespace BalloonParty.Balloon.Formation
             CallUnbreakables();
         }
 
+        private StandingFormation TakeFirstRetiring()
+        {
+            var formation = _retiring[0];
+            _retiring.RemoveAt(0);
+            return formation;
+        }
+
         private void TakeUp(StandingFormation formation, PartPlan part)
         {
             var shape = part.Part.Shape;
             formation.Shape = shape;
-            formation.ArrangedOnPass = _roster.ArrangePass;
+
+            // A snake going on as itself walks on in the same balance; any other is arranged afresh.
+            if (formation != part.Predecessor)
+            {
+                formation.ArrangedOnPass = _roster.ArrangePass;
+            }
+
+            if (part.Heading.HasValue)
+            {
+                TakeUpDealt(formation, part);
+                return;
+            }
 
             // Before any member sets off: the balance that follows this arrangement must already find the cover's
             // balloon held, or it floats up out of an open cover while the members are on their way.
@@ -280,6 +311,31 @@ namespace BalloonParty.Balloon.Formation
                 member.SetFormationId(formation.Id);
                 if (member.SlotIndex.Value != assignments[i].Target)
                 {
+                    _moves.Add(new SlotMove(member, assignments[i].Target));
+                }
+            }
+        }
+
+        // A dealt snake takes its members head to tail as dealt, its heading with them. One staying where it stands
+        // keeps walking as it was; one coming from another snake glides to its slot, red, and the snake waits for
+        // it before its next step.
+        private void TakeUpDealt(StandingFormation formation, PartPlan part)
+        {
+            formation.Heading = part.Heading.GetValueOrDefault();
+            var heading = _stepper.DirectionHeading(formation.Heading);
+            var assignments = part.Assignments;
+            for (var i = 0; i < assignments.Count; i++)
+            {
+                var member = assignments[i].Member;
+                member.SetFormationHeading(heading);
+                member.SetInFormation(true);
+                formation.MemberList.Add(member);
+                _roster.Enlist(member, formation);
+                member.SetFormationId(formation.Id);
+                if (member.SlotIndex.Value != assignments[i].Target)
+                {
+                    member.SetWalking(false);
+                    _roster.AddArriving(member);
                     _moves.Add(new SlotMove(member, assignments[i].Target));
                 }
             }
@@ -416,7 +472,7 @@ namespace BalloonParty.Balloon.Formation
                     var member = _caller.Call(slot);
                     if (member != null)
                     {
-                        TakeCalled(_partFormations[p], member);
+                        TakeCalled(_partFormations[p], _plan.Part(p), member);
                     }
                 }
             }
@@ -433,16 +489,20 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        private void TakeCalled(StandingFormation formation, IWriteableFormationMember member)
+        // A dealt snake's called members come on behind its tail in the order they were called; a snake laid out as
+        // a row is ordered along it again.
+        private void TakeCalled(StandingFormation formation, PartPlan part, IWriteableFormationMember member)
         {
             member.SetInFormation(true);
             member.SetWalking(false);
             member.SetFormationId(formation.Id);
-            member.SetFormationHeading(HeadingFor(formation.Shape));
+            member.SetFormationHeading(part.Heading.HasValue
+                ? _stepper.DirectionHeading(formation.Heading)
+                : HeadingFor(formation.Shape));
             formation.MemberList.Add(member);
             _roster.Enlist(member, formation);
-            _roster.AddRising(member);
-            if (formation.Shape == FormationShape.Snake)
+            _roster.AddArriving(member);
+            if (formation.Shape == FormationShape.Snake && !part.Heading.HasValue)
             {
                 OrderSnake(formation);
             }

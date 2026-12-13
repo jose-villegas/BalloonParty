@@ -7,8 +7,8 @@ namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
     ///     The formations standing on the board and who is in them: hands out formation objects and ids, keeps the
-    ///     flat list of every member, the members called from the spawner still rising to their slots, and lets a
-    ///     formation's members go when it ends or they leave the board. Owned by
+    ///     flat list of every member, the members still on their way into a formation (called from the spawner, or
+    ///     dealt to another snake), and lets a formation's members go when it ends or they leave the board. Owned by
     ///     <see cref="UnbreakableFormationService" />.
     /// </summary>
     internal sealed class FormationRoster
@@ -21,8 +21,9 @@ namespace BalloonParty.Balloon.Formation
         private readonly List<StandingFormation> _formations = new();
         private readonly List<StandingFormation> _spareFormations = new();
         private readonly Dictionary<IWriteableFormationMember, StandingFormation> _formationOf = new();
-        // Members called from the spawner that may still be rising to their slots.
-        private readonly HashSet<IWriteableFormationMember> _rising = new();
+        // Members on their way into a formation, called from the spawner or dealt to another snake: they may still
+        // be rising or gliding to their slots.
+        private readonly HashSet<IWriteableFormationMember> _arriving = new();
 
         // The last formation id handed out; each formation taken up gets the next.
         private int _lastFormationId;
@@ -115,21 +116,32 @@ namespace BalloonParty.Balloon.Formation
             _formations.RemoveAll(OfUnbreakables);
         }
 
-        internal void AddRising(IWriteableFormationMember member)
+        internal void AddArriving(IWriteableFormationMember member)
         {
-            _rising.Add(member);
+            _arriving.Add(member);
         }
 
         internal void ForgetLanded()
         {
-            _rising.RemoveWhere(Landed);
+            _arriving.RemoveWhere(Landed);
         }
 
-        // A member called from the spawner is still rising to its slot: its formation takes no step or turn till it
-        // lands, so the rise and the step never pull it two ways.
-        internal bool AwaitsACalledMember(StandingFormation formation)
+        /// <summary>
+        ///     Whether <paramref name="formation" /> steps or turns now: it has members, was not arranged in this
+        ///     balance (when <paramref name="afterArranging" />), and none is still on its way to its slot.
+        /// </summary>
+        internal bool MovesNow(StandingFormation formation, bool afterArranging)
         {
-            if (_rising.Count == 0)
+            return formation.MemberList.Count > 0
+                   && !(afterArranging && formation.ArrangedOnPass == ArrangePass)
+                   && !AwaitsAnArrival(formation);
+        }
+
+        // A member is still on its way to its slot: its formation takes no step or turn till it lands, so the way in
+        // and the step never pull it two ways.
+        private bool AwaitsAnArrival(StandingFormation formation)
+        {
+            if (_arriving.Count == 0)
             {
                 return false;
             }
@@ -138,14 +150,14 @@ namespace BalloonParty.Balloon.Formation
             var members = formation.MemberList;
             for (var i = 0; i < members.Count; i++)
             {
-                if (!_rising.Contains(members[i]))
+                if (!_arriving.Contains(members[i]))
                 {
                     continue;
                 }
 
                 if (members[i].IsStable.Value)
                 {
-                    _rising.Remove(members[i]);
+                    _arriving.Remove(members[i]);
                 }
                 else
                 {
@@ -178,7 +190,7 @@ namespace BalloonParty.Balloon.Formation
                     {
                         member.SetInFormation(false);
                         _formationOf.Remove(member);
-                        _rising.Remove(member);
+                        _arriving.Remove(member);
                         members.RemoveAt(i);
                         lost = true;
                     }
@@ -226,7 +238,7 @@ namespace BalloonParty.Balloon.Formation
             {
                 members[i].SetInFormation(false);
                 _formationOf.Remove(members[i]);
-                _rising.Remove(members[i]);
+                _arriving.Remove(members[i]);
             }
 
             Covers.LetHostGo(formation);
@@ -253,7 +265,7 @@ namespace BalloonParty.Balloon.Formation
         internal void ResetRun()
         {
             ReleaseAll();
-            _rising.Clear();
+            _arriving.Clear();
         }
 
         internal void RebuildMemberList()

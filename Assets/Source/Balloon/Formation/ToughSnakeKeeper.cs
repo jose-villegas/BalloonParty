@@ -65,7 +65,7 @@ namespace BalloonParty.Balloon.Formation
                 return;
             }
 
-            if (snake.MemberList.Count > 0 && !(afterArranging && snake.ArrangedOnPass == _roster.ArrangePass))
+            if (_roster.MovesNow(snake, afterArranging))
             {
                 _stepper.Walk(snake, _stepper.LastSnakeRow(), relocate);
             }

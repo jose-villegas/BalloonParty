@@ -33,13 +33,14 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
 | `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. `TryPlan` plans a shape alone, from `MinMembers` to `MaxMembers`; only its tests use it |
 | `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line |
+| `SnakeDealer` | Pure: deals a snakes-only template (the meadow's) from the snakes walking, longest to longest, a long snake's tail left behind turned round, a short one grown on from its tail by leftovers and then calls; `TemplateSelector` uses it for every such template |
 | `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). See "Templates" below |
 | `FormationAssignment` | One member and the slot it goes to |
 | `StandingFormation` | One standing formation: its members, its shape, its id, a snake's heading, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (`TurnCentre`) and its turning way |
 | `UnbreakableFormationService` | The controller, and the only one of these the rest of the game sees. The balancer calls it on the clock (`ArrangeOnCycle`, `StepSnakes`, `TurnOnTheBeat`, `StepToughSnake`, `GatherToughSnake`); it counts the run's cycles, watches the grid for members lost, and hands each call to the plain classes below, which it makes itself (they are not in the DI container). While they move members it tells the grid's changes apart from a member being lost |
-| `FormationRoster` | The formations standing now and who is in them: hands out formation objects and their ids, keeps the flat list of every member and the called members still rising to their slots, and lets members go when their formation ends or they leave the board. It owns the `CoverHolds` |
+| `FormationRoster` | The formations standing now and who is in them: hands out formation objects and their ids, keeps the flat list of every member and the members still on their way to their slots (called, or dealt to another snake), and lets members go when their formation ends or they leave the board. It owns the `CoverHolds` |
 | `CoverHolds` | Holds the balloon a cover or a ring stands round in its slot for as long as the formation stands round it, lets it go when that ends, and keeps the list `ICoveredHosts` hands the views |
-| `TemplateApplier` | The reshape: picks the template (`TemplateSelector`), hands each of its parts the standing formations in order (keeping their ids), moves every unbreakable into its slot and the balloons out of the way in one batch, lines up the snakes, starts the rings and spinners turning, and calls the unbreakables the template lacks (`IUnbreakableCaller`) |
+| `TemplateApplier` | The reshape: picks the template (`TemplateSelector`), hands each of its parts the standing formations in order (keeping their ids), moves every unbreakable into its slot and the balloons out of the way in one batch, lines up the snakes laid out as rows (a dealt snake goes on as dealt), starts the rings and spinners turning, and calls the unbreakables the template lacks (`IUnbreakableCaller`) |
 | `ToughSnakeKeeper` | The toughs' snake: starts it from the biggest group of touching toughs, takes each free tough in at its tail, closes the gaps a popped member leaves, and steps it on its own clock |
 | `SnakeStepper` | Steps a snake, unbreakable or tough, once along the board (`SnakeWalk`), and answers what every formation's moves ask: whether a member is held for a lance's discharge, the shot wall a move must not close, and a direction's heading in world space |
 | `FormationTurner` | Turns a ring or a spinner once about its centre (`FormationRing`, `FormationSpinner`), turning back when it can't pass, and turns every one standing the other way on the board's turn-back beat |
@@ -94,7 +95,8 @@ bubbles' merging as well as the unbreakables.
    marked in formation (`IWriteableFormationMember.SetInFormation`) and is never marked out on the way, even for a
    moment. A balloon on a slot of the template goes, in the same batch, to the nearest slot a member left or empty
    slot the template doesn't use; those on the members' slots go first, so every member lands on a free slot, and
-   one on a slot called from the spawner (below) takes what is left. A snake part lines up as a row and sets off east or west at random; a ring or a spinner starts
+   one on a slot called from the spawner (below) takes what is left. A snake part laid out as a row sets off along
+   it east or west at random (a dealt one walks on as dealt, see "The meadow's snakes"); a ring or a spinner starts
    turning, either way at random.
 4. **Calling.** A part may have more slots than the board has unbreakables for. For each such slot that is empty
    the service asks `IUnbreakableCaller.Call(slot)`, which makes an unbreakable at once that rises from below the
@@ -121,8 +123,22 @@ snakes only (`Plans/PLAN-MeadowMushrooms.md`), the sky's and the water's every o
 reads it with the level's number each time it picks. A level the generator didn't make (a debug preset) plays on
 the sky.
 
-On the meadow a snake part is laid as a row, like a horizontal line, and sets off along it, so each reshape lines
-the snakes up again rather than carrying the walking ones through.
+### The meadow's snakes
+
+A template of snakes alone (the meadow's) is not laid out on the board but dealt from the snakes walking on it
+(`SnakeDealer`), so they keep walking through a reshape:
+
+- The longest snakes go on as the longest parts, each keeping its formation, its id, its members where they stand,
+  and its heading. It walks on in the same balance, its members blue throughout.
+- A snake longer than its part leaves the rest of its body behind, turned round so its old tail leads away: that is
+  the start of another part, or members for the tails of others.
+- A snake shorter than its part grows on from its tail, slot by slot, straight on or turning as little as it can,
+  through empty slots and balloons a snake walks through: first with members left over (from the shortest
+  leftover), which glide there red, then with ones called from the spawner. It takes no step until they have all
+  arrived.
+- A part no snake is left for is laid out as a row and called whole, as on any other scenario.
+
+A template whose tails can't grow to their length is not dealt; the reshape picks another, or the snakes hold.
 
 Where the cheats compile in, `CheatState.FormationShapes`, when set, keeps the board to the templates made of
 those shapes alone, on any level: the README film (`Editor/ReadmeShotCapture`) pins each formation shot's shape
@@ -134,12 +150,14 @@ level still gather. A meadow level brings no toughs of its own.
 
 ## Snakes
 
-A snake forms as a row, like a horizontal line, of its part's length. It sets off along the row,
-east or west at random, led by the member at that end. From then on it takes `SnakeStepsPerBeat` (2) steps
+A snake laid out by a template forms as a row, like a horizontal line, of its part's length, and sets off along the
+row, east or west at random, led by the member at that end; one dealt from the snakes walking goes on its way (see
+"The meadow's snakes"). From then on it takes `SnakeStepsPerBeat` (2) steps
 a beat, on the beat and the off-beat (every 0.85 s of play), quicker than the tough snake: the balancer asks the service to `StepSnakes`, right before that
 balance's race, or at once in a doomed shot's last glide. The beat is apart from the balancer's 4 s pulse,
 which a pause or a doomed glide starts over; a pause only holds the beat. A snake formed or re-planned on a
-cycle takes its first step on the next tick, and a snake with a called member still rising waits for it to land.
+cycle takes its first step on the next tick, one going on as itself steps in that same balance, and a snake with a
+member still on its way (called, or dealt from another snake) waits for it to land.
 
 - The head steps one slot along the snake's heading (`HexCoordinates.Step`, six directions numbered from
   east, clockwise). A balloon there trades places with it, going round the snake to the slot the tail

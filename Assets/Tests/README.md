@@ -994,6 +994,18 @@ Phase 2 of `Plans/PLAN-FormationCatalog.md`: a reshape takes a template from the
 | The clock: a cycle falls due on an empty board, and the template it picks is arranged in the balance that follows | 2 | No first template ever called |
 | The tough snake is never taken into a template; no debug preset or catalogue piece deals the unbreakable | 2 | Lone unbreakables back on the board |
 
+### The meadow's snakes, dealt (`SnakeDealerTests`, and cases in `UnbreakableFormationServiceTests`) — 30 cases
+
+Phase 3 of `Plans/PLAN-FormationCatalog.md`: a snakes-only template is dealt from the snakes walking (`SnakeDealer`), so they keep walking through a reshape.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Which templates are dealt (snakes alone); a snake of its part's length goes on as itself; the longest snake to the longest part; equal snakes by id; toughs never dealt from | 6 | A walking snake swapped for another, or the toughs' snake taken into a template |
+| A short snake grows on from its tail: one called slot straight on, through a balloon a snake walks through, bending round what it doesn't; never below the snakes' last row; two tails never onto one slot; back the way it heads past a gap; refused where it would close a shot wall | 9 | A tail into a slot another part holds, below the rows, or walling the board |
+| No room to grow fails the template | 1 | A part standing short, or a member left out of every snake |
+| A long snake's tail left behind turned round, the old tail leading away, also when cut twice and down to one member; a loose unbreakable or a leftover walks to a dealt snake's tail; a part no snake is left for is a row called whole; dealt from the unbreakables alone with no snakes standing | 8 | A leftover heading back into the snake it was cut from |
+| On the board: a walking snake keeps its id and members and steps in the same balance; a longer part calls behind the tail in order; a member dealt to another snake glides red and its snake waits for it; a cut tail stands as its own snake heading the other way; a row laid and called whole; a snake with a popped member dealt what is left | 6 | Snakes lining up as rows again, a pause on every reshape, or a step pulling a member that is still gliding |
+
 ### `FormationGlowFieldTests` — 24 tests
 
 The formation glow's field (`Balloon/View/FormationGlowField`): which rings light and how brightly, how a disconnected ring dissolves instead of vanishing, where the shader's rings join, and that they join only within a formation.

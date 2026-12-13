@@ -1192,14 +1192,17 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void ASnake_FormsAsALine_LedFromOneEnd()
         {
+            // No snake walks yet: the westmost unbreakable leads (Random01 0 sends it east) and the others line up
+            // behind it, west of it.
             _settings.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
-            AddUnbreakables(new Vector2Int(1, 0), new Vector2Int(3, 0), new Vector2Int(5, 0));
+            AddUnbreakables(new Vector2Int(2, 0), new Vector2Int(4, 0), new Vector2Int(5, 0));
 
             Arrange();
 
             Assert.AreEqual(FormationShape.Snake, _service.CurrentShape);
             var snake = _service.Formations[0];
             Assert.AreEqual(0, snake.Heading, "Random01 0 sends it east");
+            Assert.AreEqual(new Vector2Int(2, 0), snake.Members[0].SlotIndex.Value, "the westmost leads, where it stood");
             var columns = snake.Members.Select(m => m.SlotIndex.Value.x).ToList();
             CollectionAssert.AreEqual(columns.OrderByDescending(x => x).ToList(), columns, "led by its eastmost");
         }
@@ -1417,7 +1420,7 @@ namespace BalloonParty.Tests.Balloon
         public void ASnakeWithACalledMemberStillRising_TakesNoStep_UntilItLands()
         {
             _settings.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
-            AddUnbreakables(new Vector2Int(0, 2), new Vector2Int(1, 2));
+            AddUnbreakables(new Vector2Int(2, 2), new Vector2Int(3, 2));
             _caller.ArriveOnCall(stable: false);
             Arrange();
             var snake = _service.Formations[0];
@@ -1439,7 +1442,7 @@ namespace BalloonParty.Tests.Balloon
         public void ACalledSnakeMember_IsOrderedHeadToTail_WithTheRest()
         {
             _settings.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
-            AddUnbreakables(new Vector2Int(0, 2), new Vector2Int(1, 2));
+            AddUnbreakables(new Vector2Int(2, 2), new Vector2Int(3, 2));
             _caller.ArriveOnCall();
 
             Arrange();
@@ -1452,7 +1455,7 @@ namespace BalloonParty.Tests.Balloon
         public void ACalledSnakeMemberPoppedWhileRising_LeavesTheSnake_AndItWalksOnWithoutIt()
         {
             _settings.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
-            AddUnbreakables(new Vector2Int(0, 2), new Vector2Int(1, 2));
+            AddUnbreakables(new Vector2Int(2, 2), new Vector2Int(3, 2));
             _caller.ArriveOnCall(stable: false);
             Arrange();
             var snake = _service.Formations[0];
@@ -1526,14 +1529,219 @@ namespace BalloonParty.Tests.Balloon
                 "none lost: the board is full");
         }
 
+        // On the meadow a snakes-only template is dealt out of the snakes walking (plan_formation_catalog, section 7):
+        // each part goes on as a snake, so a reshape moves as few members as it can.
+        [Test]
+        public void AWalkingSnake_ReshapedOnTheMeadow_KeepsItsIdAndMembers_AndStepsInTheSameBalance()
+        {
+            var snake = FormMeadowSnakes(
+                MeadowTemplate(Part(FormationShape.Snake, 3)),
+                new Vector2Int(2, 2), new Vector2Int(3, 2),
+                new Vector2Int(4, 2)).Single();
+            _service.StepSnakes(Relocate);
+            var id = snake.Id;
+            var members = snake.Members.ToList();
+            var slots = members.Select(m => m.SlotIndex.Value).ToList();
+            var relocations = _relocations;
+            Assert.IsTrue(_unbreakables.All(u => u.Walking), "control: walking before the reshape");
+
+            Arrange();
+
+            Assert.AreSame(snake, _service.Formations.Single());
+            Assert.AreEqual(id, snake.Id, "it keeps its id");
+            CollectionAssert.AreEqual(members, snake.Members, "and its members, head to tail");
+            CollectionAssert.AreEqual(slots, snake.Members.Select(m => m.SlotIndex.Value).ToList(), "where they stand");
+            Assert.AreEqual(relocations, _relocations, "no one moved");
+            Assert.AreEqual(0, _caller.Calls.Count);
+            Assert.IsTrue(_unbreakables.All(u => u.Walking && u.InFormation.Value), "still walking");
+            Assert.IsTrue(members.All(m => m.FormationId == id));
+
+            _service.StepSnakes(Relocate, afterArranging: true);
+
+            Assert.AreEqual(HexCoordinates.Step(slots[0], 0), snake.Members[0].SlotIndex.Value,
+                "it steps in the balance that reshaped it, as it was heading");
+        }
+
+        [Test]
+        public void ASnakeDealtALongerPart_CallsTheMembersItLacks_BehindItsTail_InTheOrderCalled()
+        {
+            var snake = FormMeadowSnakes(
+                MeadowTemplate(Part(FormationShape.Snake, 3)),
+                new Vector2Int(2, 2), new Vector2Int(3, 2),
+                new Vector2Int(4, 2)).Single();
+            var members = snake.Members.ToList();
+            _settings.Catalog(MeadowTemplate(Part(FormationShape.Snake, 5)));
+            _caller.ArriveOnCall(stable: false);
+
+            Arrange();
+
+            Assert.AreSame(snake, _service.Formations.Single());
+            Assert.AreEqual(2, _caller.Calls.Count);
+            Assert.AreEqual(5, snake.Members.Count);
+            CollectionAssert.AreEqual(members, snake.Members.Take(3), "the members it had keep their places");
+            CollectionAssert.AreEqual(_caller.Arrivals, snake.Members.Skip(3), "the called come on behind, in call order");
+            CollectionAssert.AreEqual(_caller.Calls, snake.Members.Skip(3).Select(m => m.SlotIndex.Value));
+            Assert.IsTrue(_caller.Arrivals.All(a => !a.Walking && a.InFormation.Value));
+            var relocations = _relocations;
+
+            _service.StepSnakes(Relocate);
+
+            Assert.AreEqual(relocations, _relocations, "the snake waits for the last to rise");
+        }
+
+        [Test]
+        public void AMemberDealtToAnotherSnake_Glides_AndItsSnakeWaitsForItToLand_ThenWalks()
+        {
+            var two = FormMeadowSnakes(
+                MeadowTemplate(Part(FormationShape.Snake, 2), Part(FormationShape.Snake, 2)),
+                new Vector2Int(2, 1), new Vector2Int(4, 1),
+                new Vector2Int(2, 4), new Vector2Int(4, 4));
+            _service.StepSnakes(Relocate);
+            var keeper = two.OrderBy(f => f.Id).First();
+            var other = two.OrderBy(f => f.Id).Last();
+            var keepers = keeper.Members.ToList();
+            var gliders = other.Members.ToList();
+            _settings.Catalog(MeadowTemplate(Part(FormationShape.Snake, 4)));
+
+            Arrange();
+
+            Assert.AreSame(keeper, _service.Formations.Single(), "the lower id of the two goes on");
+            CollectionAssert.AreEqual(keepers.Concat(gliders), keeper.Members, "the other's, head first, behind its tail");
+            Assert.IsTrue(keepers.All(m => ((UnbreakableBalloonModel)m).Walking), "the ones that stayed walk on");
+            Assert.IsTrue(gliders.All(m => !((UnbreakableBalloonModel)m).Walking), "the ones that moved glide");
+            Assert.IsTrue(gliders.All(m => m.FormationId == keeper.Id));
+            foreach (var glider in gliders)
+            {
+                ((UnbreakableBalloonModel)glider).IsStable.Value = false;
+            }
+
+            var relocations = _relocations;
+            _service.StepSnakes(Relocate);
+
+            Assert.AreEqual(relocations, _relocations, "the snake takes no step till they land");
+
+            foreach (var glider in gliders)
+            {
+                ((UnbreakableBalloonModel)glider).IsStable.Value = true;
+            }
+
+            _service.StepSnakes(Relocate);
+
+            Assert.Greater(_relocations, relocations, "landed: it walks");
+            Assert.IsTrue(keeper.Members.All(m => ((UnbreakableBalloonModel)m).Walking));
+        }
+
+        [Test]
+        public void ACutTail_BecomesASnakeOfItsOwn_HeadingTheOtherWay_WhereItStands()
+        {
+            var snake = FormMeadowSnakes(MeadowTemplate(Part(FormationShape.Snake, 4)), new Vector2Int(3, 2), new Vector2Int(4, 2),
+                new Vector2Int(5, 2), new Vector2Int(6, 2)).Single();
+            _service.StepSnakes(Relocate);
+            var members = snake.Members.ToList();
+            var slots = members.Select(m => m.SlotIndex.Value).ToList();
+            _settings.Catalog(MeadowTemplate(Part(FormationShape.Snake, 2), Part(FormationShape.Snake, 2)));
+            var relocations = _relocations;
+
+            Arrange();
+
+            Assert.AreEqual(2, _service.Formations.Count);
+            Assert.AreSame(snake, _service.Formations[0], "the first part goes on as the snake");
+            CollectionAssert.AreEqual(members.Take(2), snake.Members);
+            Assert.AreEqual(0, snake.Heading);
+            var cut = _service.Formations[1];
+            Assert.AreNotEqual(snake.Id, cut.Id);
+            Assert.AreEqual(3, cut.Heading, "it heads west, its old tail leading");
+            CollectionAssert.AreEqual(members.Skip(2).Reverse(), cut.Members);
+            Assert.IsTrue(cut.Members.All(m => m.FormationId == cut.Id));
+            Assert.AreEqual(relocations, _relocations, "no one moved");
+            Assert.IsTrue(_unbreakables.All(u => u.Walking), "all still walking");
+            var tail = members[3];
+
+            _service.StepSnakes(Relocate, afterArranging: true);
+
+            Assert.AreEqual(HexCoordinates.Step(slots[0], 0), members[0].SlotIndex.Value, "the snake steps on");
+            Assert.AreEqual(slots[3], tail.SlotIndex.Value, "the cut tail waits for the next beat");
+
+            _service.StepSnakes(Relocate);
+
+            Assert.AreEqual(HexCoordinates.Step(slots[3], 3), tail.SlotIndex.Value, "then it walks west, tail first");
+        }
+
+        [Test]
+        public void APartNoSnakeIsLeftFor_IsLaidAsARow_AndCalledWhole()
+        {
+            var snake = FormMeadowSnakes(
+                MeadowTemplate(Part(FormationShape.Snake, 3)),
+                new Vector2Int(2, 2), new Vector2Int(3, 2),
+                new Vector2Int(4, 2)).Single();
+            _settings.Catalog(MeadowTemplate(Part(FormationShape.Snake, 3), Part(FormationShape.Snake, 2)));
+            _caller.ArriveOnCall();
+
+            Arrange();
+
+            Assert.AreEqual(2, _service.Formations.Count);
+            Assert.AreSame(snake, _service.Formations[0]);
+            Assert.AreEqual(3, snake.Members.Count, "the snake holds what it had");
+            var row = _service.Formations[1];
+            Assert.AreEqual(2, _caller.Calls.Count, "both of the row are called");
+            CollectionAssert.AreEquivalent(_caller.Arrivals, row.Members);
+            Assert.IsTrue(row.Members.All(m => m.FormationId == row.Id));
+            Assert.AreEqual(1, HexCoordinates.Distance(row.Members[0].SlotIndex.Value, row.Members[1].SlotIndex.Value),
+                "in a line");
+            var columns = row.Members.Select(m => m.SlotIndex.Value.x).ToList();
+            CollectionAssert.AreEqual(columns.OrderByDescending(x => x).ToList(), columns, "led by its eastmost, as a row is");
+        }
+
+        [Test]
+        public void ASnakeOfTheMeadow_WithAMemberPoppedBetweenReshapes_IsDealtWhatIsLeft()
+        {
+            var snake = FormMeadowSnakes(
+                MeadowTemplate(Part(FormationShape.Snake, 4)),
+                new Vector2Int(3, 2), new Vector2Int(4, 2),
+                new Vector2Int(5, 2), new Vector2Int(6, 2)).Single();
+            var id = snake.Id;
+            var middle = snake.Members[1];
+            _grid.Remove(middle.SlotIndex.Value);
+            _settings.Catalog(MeadowTemplate(Part(FormationShape.Snake, 3)));
+            _caller.ArriveOnCall();
+
+            Arrange();
+
+            Assert.AreSame(snake, _service.Formations.Single());
+            Assert.AreEqual(id, snake.Id);
+            Assert.AreEqual(3, snake.Members.Count);
+            Assert.AreEqual(0, _caller.Calls.Count, "the three it has are the three it needs");
+            CollectionAssert.DoesNotContain(snake.Members, middle);
+        }
+
+        // A snakes-only meadow template of the given parts, the one on the level's catalog.
+        private static FormationTemplate MeadowTemplate(params FormationPart[] parts)
+        {
+            return new FormationTemplate("Meadow snakes", FormationScenarios.Meadow, 1, 1f, parts);
+        }
+
+        // The meadow's first reshape: unbreakables on the slots, the template dealt from them, every cycle a reshape.
+        private IReadOnlyList<StandingFormation> FormMeadowSnakes(FormationTemplate template, params Vector2Int[] slots)
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _levelParameters.ScheduledScenario.Returns(ScenarioKind.Ground);
+            _settings.Catalog(template);
+            AddUnbreakables(slots);
+            Arrange();
+            Assert.IsTrue(_service.Formations.All(f => f.Shape == FormationShape.Snake));
+            return _service.Formations.ToList();
+        }
+
         // A snake of count along row 2 from the west edge, heading east (Random01 is 0). An even row, so at the
         // east edge the south-east slot is still on the board. Other templates may stand beside it in the catalog.
+        // The westmost of the unbreakables leads, so they stand with it at the head's column and the rest east of
+        // it: the snake lines up behind it, and they glide to their slots.
         private StandingFormation FormSnake(int count = 3, params FormationTemplate[] others)
         {
             _settings.Catalog(new[] { Template("Snake", Part(FormationShape.Snake, count)) }.Concat(others).ToArray());
             for (var i = 0; i < count; i++)
             {
-                AddUnbreakable(new Vector2Int(i, 2));
+                AddUnbreakable(new Vector2Int(count - 1 + i, 2));
             }
 
             Arrange();

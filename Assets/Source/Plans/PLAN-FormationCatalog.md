@@ -9,8 +9,8 @@
 > Where each formation of the template stands is found on the board each time, so a template is familiar by
 > its make-up, not by its place.
 
-**Status:** phase 1 (the catalog and the selector) and phase 2 (templates on the board, sky and water) built
-on 2026-12-13. The meadow takes templates too, its snakes laid out as rows on each reshape until phase 3.
+**Status:** phase 1 (the catalog and the selector), phase 2 (templates on the board, sky and water) and phase 3
+(the meadow's snakes, dealt from the walking ones) built on 2026-12-13.
 
 ## 1. Today
 
@@ -147,9 +147,13 @@ one called from the spawner). Only the members that change snakes glide, red, to
 longer lines up as a row again on a reshape. The snake cap (`MaxUnbreakableSnakes`) goes; the template says
 how many.
 
-The selector's dry run lays a snake part as a row, which checks room but not this: matching a meadow template
-is dealing out the walking snakes, not finding space. Phase 3 gives the meadow its own pure step for that,
-given the walking snakes (members head to tail, heading), which the selector uses for snake-only templates.
+Matching a meadow template is dealing out the walking snakes, not finding space: `Balloon/Formation/SnakeDealer`,
+pure, given the standing formations, which the selector uses for every snakes-only template. Pairing goes longest
+snake to longest part; a tail left behind is turned round so its old end leads away; a short snake grows on from its
+tail (straight on or the gentlest turn, through empty slots and balloons a snake walks through), leftovers first,
+from the shortest, then calls; a part with nothing left to start from is laid as a row and called whole. A template
+whose tails can't grow is not dealt. A part that goes on as a snake keeps its formation (`PartPlan.Predecessor`)
+and steps in the same balance; a member gliding to another snake's tail turns red and its snake waits for it.
 
 ## 8. A starter catalog
 
@@ -216,13 +220,9 @@ level deals.
 2. **Templates on the board (sky and water):** reshapes pick and apply templates, calls to the spawner, the lone
    paths and reinforcements out, the clock running with none on the board. Tests on the service and spawner.
 3. **The meadow's snakes:** snake templates, re-made from the walking ones. Before it, a refactor-only step
-   takes the formation bookkeeping (`FormationRoster`), the tough snake (`ToughSnakeKeeper`) and the template
-   application (`TemplateApplier`) out of `UnbreakableFormationService`, behind its present API. The phase then
-   opens with what dealing snakes needs: a part continues a named standing formation (`PartPlan.Predecessor`, so
-   ids and glows follow the right members), a snake part's order and heading come from the plan rather than the
-   applier, a called slot carries its place in the line, and a member that stays with its formation neither
-   misses a beat nor turns red. The selector takes the standing formations (shape, members in order, heading), not
-   a flat list of unbreakables.
+   takes the formation bookkeeping (`FormationRoster`), the tough snake (`ToughSnakeKeeper`), the template
+   application (`TemplateApplier`), snake walking, turning and cover holds out of `UnbreakableFormationService`,
+   behind its present API.
 4. **Look and docs:** red only on the way in, READMEs and plans.
 5. **Pace:** a Legion sweep against today's build; tune levels and weights.
 

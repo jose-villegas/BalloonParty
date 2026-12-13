@@ -14,8 +14,9 @@ namespace BalloonParty.Balloon.Formation
     ///     more; exactly that count when none may be called), and when every one of its parts finds a spot on the
     ///     board, in order, each clear of the ones before it. Of those that match, one is picked at random by
     ///     weight, leaving out the template standing now unless nothing else fits; its parts are planned with the
-    ///     spot picks the caller gives, so the same template stands somewhere else each time. Pure: it reads the
-    ///     grid and plans, and moves nothing.
+    ///     spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
+    ///     alone is dealt out of the snakes walking instead (<see cref="SnakeDealer" />). Pure: it reads the grid and
+    ///     plans, and moves nothing.
     /// </summary>
     internal sealed class TemplateSelector
     {
@@ -24,19 +25,27 @@ namespace BalloonParty.Balloon.Formation
 
         private readonly FormationPlanner _planner = new();
         private readonly TemplateLayout _layout = new();
+        private readonly SnakeDealer _dealer;
         private readonly List<IWriteableFormationMember> _free = new();
         private readonly List<FormationTemplate> _drawable = new();
+
+        internal TemplateSelector()
+        {
+            _dealer = new SnakeDealer(_planner);
+        }
 
         /// <summary>
         ///     Fills <paramref name="planOut" /> with the picked template, every one of
         ///     <paramref name="unbreakables" /> given a slot. False when no template matches.
         ///     <paramref name="pickIndex" /> maps a count n to an index in [0, n), for each part's spot;
-        ///     <paramref name="random01" /> picks the template.
+        ///     <paramref name="random01" /> picks the template. <paramref name="standing" /> are the formations
+        ///     standing now, whose snakes a snakes-only template is dealt from.
         /// </summary>
         internal bool TryPick(
             SlotGrid grid, IReadOnlyList<FormationTemplate> catalog, TemplateQuery query,
             IReadOnlyList<IWriteableFormationMember> unbreakables, IUnbreakableFormationSettings settings,
-            Func<int, int> pickIndex, Func<float> random01, TemplatePlan planOut)
+            Func<int, int> pickIndex, Func<float> random01, TemplatePlan planOut,
+            IReadOnlyList<StandingFormation> standing = null)
         {
             _drawable.Clear();
             var standingMatches = false;
@@ -63,7 +72,7 @@ namespace BalloonParty.Balloon.Formation
             while (_drawable.Count > 0)
             {
                 var index = Mathf.Max(0, _drawable.PickWeightedIndex(WeightOf, random01()));
-                if (TryLayEither(grid, _drawable[index], unbreakables, settings, pickIndex, planOut))
+                if (TryPlace(grid, _drawable[index], unbreakables, standing, settings, pickIndex, random01, planOut))
                 {
                     return true;
                 }
@@ -71,7 +80,8 @@ namespace BalloonParty.Balloon.Formation
                 _drawable.RemoveAt(index);
             }
 
-            return standingMatches && TryLayEither(grid, query.Standing, unbreakables, settings, pickIndex, planOut);
+            return standingMatches
+                   && TryPlace(grid, query.Standing, unbreakables, standing, settings, pickIndex, random01, planOut);
         }
 
         /// <summary>Whether <paramref name="template" />'s own rules let it stand with <paramref name="onBoard" /> unbreakables.</summary>
@@ -84,6 +94,16 @@ namespace BalloonParty.Balloon.Formation
                    && template.DealtOn(query.Level)
                    && total >= onBoard
                    && total - onBoard <= query.MaxCalls;
+        }
+
+        private bool TryPlace(
+            SlotGrid grid, FormationTemplate template, IReadOnlyList<IWriteableFormationMember> unbreakables,
+            IReadOnlyList<StandingFormation> standing, IUnbreakableFormationSettings settings,
+            Func<int, int> pickIndex, Func<float> random01, TemplatePlan plan)
+        {
+            return SnakeDealer.DealsOnly(template)
+                ? _dealer.TryDeal(grid, template, unbreakables, standing, settings, _layout, pickIndex, random01, plan)
+                : TryLayEither(grid, template, unbreakables, settings, pickIndex, plan);
         }
 
         // The cheapest spots are known to fit together when any do; the caller's picks may land a part where a

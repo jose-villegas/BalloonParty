@@ -22,5 +22,17 @@ namespace BalloonParty.Balloon.Formation
 
         /// <summary>The slot of the balloon a cover stands round; null for any other shape.</summary>
         internal Vector2Int? CoveredHost { get; set; }
+
+        /// <summary>
+        ///     The snake walking now that this part goes on as (<see cref="SnakeDealer" />), keeping its id; null for a
+        ///     part that takes up a formation anew.
+        /// </summary>
+        internal StandingFormation Predecessor { get; set; }
+
+        /// <summary>
+        ///     A dealt snake's heading, its <see cref="Assignments" /> then <see cref="Called" /> head to tail; null when
+        ///     the part was laid out, and a snake part lines up afresh.
+        /// </summary>
+        internal int? Heading { get; set; }
     }
 }
