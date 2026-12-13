@@ -30,7 +30,7 @@ namespace BalloonParty.Configuration.Balloons
         internal int ToLevel => _toLevel;
         internal float Weight => _weight;
 
-        /// <summary>The members all its parts take together.</summary>
+        /// <summary>The members all its parts take together, a bend's corner included.</summary>
         internal int Total
         {
             get
@@ -39,6 +39,10 @@ namespace BalloonParty.Configuration.Balloons
                 for (var i = 0; i < _parts.Length; i++)
                 {
                     total += _parts[i].Members;
+                    if (_parts[i].Joined && i > 0 && _parts[i - 1].Shape != _parts[i].Shape)
+                    {
+                        total += FormationPart.BendMembers;
+                    }
                 }
 
                 return total;

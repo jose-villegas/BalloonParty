@@ -7,7 +7,7 @@ namespace BalloonParty.Balloon.Formation
     /// <summary>
     ///     What the parts of a template planned so far hold, for the parts after them: the slots their members will
     ///     stand on, the slots they keep clear (a turning part's sweep, a tube's middle line, a cover's host), the
-    ///     slots their unbreakables leave, and, when the last part is a tube, its mouths and middle line, for a tube
+    ///     slots their unbreakables leave, and, when the last part is a tube, its shape and middle line, for a tube
     ///     joined to it.
     /// </summary>
     internal sealed class TemplateLayout
@@ -20,11 +20,7 @@ namespace BalloonParty.Balloon.Formation
         /// <summary>Whether the last part planned is a tube, which the next part may join.</summary>
         internal bool LastIsTube { get; private set; }
 
-        // The two lines' slots at each end of the last tube: its anchor's end, then the far one.
-        internal Vector2Int TubeStartA { get; private set; }
-        internal Vector2Int TubeStartB { get; private set; }
-        internal Vector2Int TubeEndA { get; private set; }
-        internal Vector2Int TubeEndB { get; private set; }
+        internal FormationShape LastTubeShape { get; private set; }
 
         internal void Clear()
         {
@@ -57,17 +53,10 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        /// <summary>
-        ///     Records a tube laid out by <see cref="FormationTube.AddSlots" /> (both lines, first then second) and
-        ///     its middle line as the last part.
-        /// </summary>
-        internal void SetTube(IReadOnlyList<Vector2Int> slots, IReadOnlyList<Vector2Int> middle)
+        /// <summary>Records a tube's shape and its middle line as the last part.</summary>
+        internal void SetTube(FormationShape shape, IReadOnlyList<Vector2Int> middle)
         {
-            var length = slots.Count / 2;
-            TubeStartA = slots[0];
-            TubeStartB = slots[length];
-            TubeEndA = slots[length - 1];
-            TubeEndB = slots[slots.Count - 1];
+            LastTubeShape = shape;
             TubeMiddle.Clear();
             TubeMiddle.AddRange(middle);
             LastIsTube = true;

@@ -11,6 +11,10 @@ namespace BalloonParty.Configuration.Balloons
     [Serializable]
     public struct FormationPart
     {
+        // A tube joined to one of the other shape (level and slanted) bends, and its two lines leave a gap of two
+        // slots at the outer corner: it takes two more members to close it.
+        internal const int BendMembers = 2;
+
         [SerializeField] private FormationShape _shape;
 
         [Tooltip("Members, or for a tube the length of each of its two lines, or for a cross the length of each " +
@@ -18,7 +22,8 @@ namespace BalloonParty.Configuration.Balloons
         [SerializeField] [Min(1)] private int _length;
 
         [Tooltip("A tube that starts where the tube part before it ends, its lines continuing that one's: the " +
-                 "two make one longer tube, bending where a level one meets a slanted one.")]
+                 "two make one longer tube. A level and a slanted tube bend where they meet, the bend taking " +
+                 "two more members to close its outer corner.")]
         [SerializeField] private bool _joined;
 
         internal FormationShape Shape => _shape;

@@ -73,9 +73,11 @@ namespace BalloonParty.Balloon.Formation
         // The deepest row a line across the board may lie on: a spinner's centre keeps above it.
         private int _lastFlatRow;
 
-        // While a template's part is planned: what the parts before it hold, and whether it continues their tube.
+        // While a template's part is planned: what the parts before it hold, whether it continues their tube, and
+        // the members its bend's corner adds.
         private TemplateLayout _layout;
         private bool _joined;
+        private int _bend;
 
         /// <summary>
         ///     The slot of the balloon the last plan's cover stands round; null after any other shape, or a plan that
@@ -182,11 +184,13 @@ namespace BalloonParty.Balloon.Formation
             CoveredHost = null;
             TurnCentre = null;
             var shape = part.Shape;
-            var count = part.Members;
-            if (!TakesCount(shape, count) || (part.Joined && !(part.IsTube && layout.LastIsTube)))
+            if (!TakesCount(shape, part.Members) || (part.Joined && !(part.IsTube && layout.LastIsTube)))
             {
                 return false;
             }
+
+            var bend = part.Joined && layout.LastTubeShape != shape ? FormationPart.BendMembers : 0;
+            var count = part.Members + bend;
 
             // A level tube is two rows across the board, kept as high as a row; a slanted one leaves lanes open, as a
             // diagonal does.
@@ -202,6 +206,7 @@ namespace BalloonParty.Balloon.Formation
 
             _layout = layout;
             _joined = part.Joined;
+            _bend = bend;
             try
             {
                 // A part's cover is its full count: one an edge trims is another template's.
@@ -251,6 +256,7 @@ namespace BalloonParty.Balloon.Formation
             {
                 _layout = null;
                 _joined = false;
+                _bend = 0;
             }
         }
 
@@ -303,7 +309,7 @@ namespace BalloonParty.Balloon.Formation
             if (shape is FormationShape.Tube or FormationShape.SlantedTube)
             {
                 _layout.Kept.AddRange(_middle);
-                _layout.SetTube(_slots, _middle);
+                _layout.SetTube(shape, _middle);
                 return;
             }
 
@@ -590,7 +596,7 @@ namespace BalloonParty.Balloon.Formation
                 }
             }
 
-            return _middle.Count == 0 || (MiddleIsOpen(grid, candidates) && (!_joined || MeetsTheLastTube()));
+            return _middle.Count == 0 || MiddleIsOpen(grid, candidates);
         }
 
         private bool MiddleIsOpen(SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates)
@@ -613,24 +619,53 @@ namespace BalloonParty.Balloon.Formation
             return true;
         }
 
-        // One mouth of this tube meets one mouth of the last: each of its two lines' end slots beside one of the
-        // other's, line to line.
-        private bool MeetsTheLastTube()
+        // False when a joined tube doesn't continue the last one, or bends where it should run straight on.
+        private bool AddTubeSlots(FormationShape shape, Vector2Int anchor, int count, int variant)
         {
-            var length = _slots.Count / 2;
-            return MouthMeets(_slots[0], _slots[length]) || MouthMeets(_slots[length - 1], _slots[^1]);
+            var direction = FormationTube.Direction(shape, variant);
+            var length = (count - _bend) / 2;
+            FormationTube.AddSlots(anchor, direction, length, _slots);
+            FormationTube.AddMiddle(anchor, direction, length, _middle);
+            return !_joined || (AddJoinCorner() && _slots.Count == count);
         }
 
-        private bool MouthMeets(Vector2Int a, Vector2Int b)
+        // A joined tube's middle line runs on from one end of the last tube's: the same slot, or the one beside it.
+        // Where the two meet, every slot round the joint that neither tube's lines nor middles hold is a gap in the
+        // tunnel's wall, and joins it as a corner slot: none where the tunnel runs straight on, the two at the
+        // outer corner where it bends. False when the middles don't meet.
+        private bool AddJoinCorner()
         {
-            return LinesMeet(a, b, _layout.TubeStartA, _layout.TubeStartB)
-                   || LinesMeet(a, b, _layout.TubeEndA, _layout.TubeEndB);
+            var last = _layout.TubeMiddle;
+            for (var a = 0; a < 2; a++)
+            {
+                var end = a == 0 ? last[0] : last[^1];
+                for (var b = 0; b < 2; b++)
+                {
+                    var start = b == 0 ? _middle[0] : _middle[^1];
+                    if (HexCoordinates.Distance(end, start) <= 1)
+                    {
+                        var tubeSlots = _slots.Count;
+                        AddCornerSlots(end, tubeSlots);
+                        AddCornerSlots(start, tubeSlots);
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
-        private static bool LinesMeet(Vector2Int a, Vector2Int b, Vector2Int c, Vector2Int d)
+        private void AddCornerSlots(Vector2Int joint, int tubeSlots)
         {
-            return (HexCoordinates.Distance(a, c) == 1 && HexCoordinates.Distance(b, d) == 1)
-                   || (HexCoordinates.Distance(a, d) == 1 && HexCoordinates.Distance(b, c) == 1);
+            for (var direction = 0; direction < HexCoordinates.Directions; direction++)
+            {
+                var slot = HexCoordinates.Step(joint, direction);
+                if (!Holds(_slots, slot) && !Holds(_middle, slot) && !_layout.TubeMiddle.Contains(slot)
+                    && !_layout.Taken.Contains(slot))
+                {
+                    _slots.Add(slot);
+                }
+            }
         }
 
         private static bool SameSlots(IReadOnlyList<Vector2Int> a, IReadOnlyList<Vector2Int> b)
@@ -720,9 +755,11 @@ namespace BalloonParty.Balloon.Formation
 
                 case FormationShape.Tube:
                 case FormationShape.SlantedTube:
-                    var direction = FormationTube.Direction(shape, variant);
-                    FormationTube.AddSlots(anchor, direction, count / 2, _slots);
-                    FormationTube.AddMiddle(anchor, direction, count / 2, _middle);
+                    if (!AddTubeSlots(shape, anchor, count, variant))
+                    {
+                        return false;
+                    }
+
                     break;
 
                 case FormationShape.Cross:
@@ -736,6 +773,11 @@ namespace BalloonParty.Balloon.Formation
                 return false;
             }
 
+            return AllAboveTheClearance(grid, lastRow);
+        }
+
+        private bool AllAboveTheClearance(SlotGrid grid, int lastRow)
+        {
             for (var i = 0; i < _slots.Count; i++)
             {
                 if (!grid.InBounds(_slots[i]) || _slots[i].y > lastRow)

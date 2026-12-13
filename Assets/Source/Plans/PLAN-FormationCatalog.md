@@ -54,9 +54,11 @@ A **cross** is two diagonals of the same odd length, one each way, sharing the s
 `Cross 3` is an X of 5. It stands still.
 
 A tube part may be **joined** to the tube part before it: it starts where that one ends, its rows continuing
-the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where
-they meet; which end of the first it continues from, and which way a slanted part leans, are found on the
-board like any spot. The catalog is a list in the unbreakable formation settings
+the other's, so the two make one longer tube. A tube joined to one of the same shape runs straight on (a slanted
+one keeps the lean of the one before it). A level tube and a slanted one bend the tunnel where they meet, and
+the bend takes **two more members**: the lines of a tube are a fixed width apart, so at a bend they leave a
+gap of two slots at the outer corner, which those two close. Which end of the first it continues from, and
+which way a slanted part leans, are found on the board like any spot. The catalog is a list in the unbreakable formation settings
 (`IUnbreakableFormationSettings.Templates`, in `BalloonsConfiguration.asset`), edited in the inspector.
 
 ## 3. Matching and picking
@@ -175,7 +177,7 @@ level deals.
 | Halo and guard | Ring 4, Cover 3 | 7 | Sky, Water | 18 |
 | Twin halos | Ring 4, Ring 4 | 8 | Sky, Water | 20 |
 | Long slanted tube | Slanted tube 4 | 8 | Sky, Water | 20 |
-| Bent tube | Tube 2, Slanted tube 2 joined | 8 | Sky, Water | 21 |
+| Bent tube | Tube 2, Slanted tube 1 joined (and its corner) | 8 | Sky, Water | 21 |
 | Gears | Spinner 5, Spinner 3 | 8 | Sky, Water | 22 |
 | Fortress | Spinner 5, Row 3 | 8 | Sky, Water | 22 |
 | Worm | Snake 2 | 2 | Meadow | 5 |

@@ -544,8 +544,9 @@ board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on 
 before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring or a spinner
 keeps clear every slot it sweeps as it turns, so two never turn into each other; a cover keeps its host, so no
 other part takes it or stands round it; a tube needs its middle line open, clear of every other part; a part
-marked `Joined` is a tube that starts where the tube listed just before it ends, the two making one longer
-tube that bends where a level one meets a slanted one. A drawn template that doesn't fit is set aside and
+marked `Joined` is a tube whose middle line runs on from the middle of the tube listed just before it, the two
+making one longer tube: straight on when they are the same shape, bent where a level one meets a slanted one,
+the bend taking two more members to close the gap its lines leave at the outer corner. A drawn template that doesn't fit is set aside and
 another drawn, which gives the same odds as picking among those that fit. The one standing is left out unless
 nothing else fits. Parts are planned with the caller's spot picks, or the cheapest spots when those leave a
 later part no room. Each part's plan lists its slots in laid-out order, its unbreakables' slots, and the slots

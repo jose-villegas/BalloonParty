@@ -161,17 +161,19 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void JoinedTube_StartsWhereTheTubeBeforeItEnds()
+        public void JoinedTube_OfTheOtherShape_BendsWithItsOuterCornerClosed()
         {
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: new List<IWriteableFormationMember>()));
-            var first = Slots();
+            var none = new List<IWriteableFormationMember>();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: none));
+            var first = _planner.LastSlots.ToList();
 
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SlantedTube, 2, joined: true),
-                free: new List<IWriteableFormationMember>()));
-            var second = Slots();
+            var bent = new FormationPart(FormationShape.SlantedTube, 2, joined: true);
+            Assert.IsTrue(PlanPart(bent, free: none));
+            var second = _planner.LastSlots.ToList();
 
+            Assert.AreEqual(bent.Members + FormationPart.BendMembers, second.Count, "its two lines and the corner");
             CollectionAssert.IsEmpty(first.Intersect(second));
-            Assert.IsTrue(MouthsMeet(first, second), "one mouth of each beside the other, line to line");
+            AssertOneSealedTunnel(first, second, 2);
         }
 
         [Test]
@@ -316,15 +318,16 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void JoinedTube_OfTheSameShape_ContinuesTheLastOne()
         {
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: new List<IWriteableFormationMember>()));
-            var first = Slots();
+            var none = new List<IWriteableFormationMember>();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: none));
+            var first = _planner.LastSlots.ToList();
 
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true),
-                free: new List<IWriteableFormationMember>()));
-            var second = Slots();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true), free: none));
+            var second = _planner.LastSlots.ToList();
 
+            Assert.AreEqual(4, second.Count, "a straight join takes no corner");
             CollectionAssert.IsEmpty(first.Intersect(second));
-            Assert.IsTrue(MouthsMeet(first, second), "one mouth of each beside the other, line to line");
+            AssertOneSealedTunnel(first, second, 2);
         }
 
         [Test]
@@ -621,24 +624,38 @@ namespace BalloonParty.Tests.Balloon
             return HexCoordinates.DiagonalDown(ordered[0], true) == ordered[1];
         }
 
-        private static bool MouthsMeet(List<Vector2Int> first, List<Vector2Int> second)
+        // The two tubes' middle lines make one tunnel: every middle slot but the two at its open ends has a middle
+        // slot or a wall (either tube's slots, or the board's edge) on every side.
+        private void AssertOneSealedTunnel(List<Vector2Int> first, List<Vector2Int> second, int length)
         {
-            var a = Mouths(first);
-            var b = Mouths(second);
-            return a.Any(m => b.Any(n =>
-                (HexCoordinates.Distance(m.Item1, n.Item1) == 1 && HexCoordinates.Distance(m.Item2, n.Item2) == 1)
-                || (HexCoordinates.Distance(m.Item1, n.Item2) == 1 && HexCoordinates.Distance(m.Item2, n.Item1) == 1)));
+            var middle = Middle(first, length).Concat(Middle(second, length)).Distinct().ToList();
+            var walls = first.Concat(second).ToList();
+            var ends = 0;
+            foreach (var slot in middle)
+            {
+                var neighbours = Enumerable.Range(0, HexCoordinates.Directions)
+                    .Select(d => HexCoordinates.Step(slot, d)).ToList();
+                if (neighbours.Count(middle.Contains) < 2)
+                {
+                    ends++;
+                    continue;
+                }
+
+                foreach (var next in neighbours)
+                {
+                    Assert.IsTrue(middle.Contains(next) || walls.Contains(next) || !_grid.InBounds(next),
+                        $"the tunnel at {slot} is open at {next}");
+                }
+            }
+
+            Assert.AreEqual(2, ends, "one tunnel, open at its two ends");
         }
 
-        // A tube's slots come first line then second, each from the anchor: its two mouths.
-        private static List<(Vector2Int, Vector2Int)> Mouths(List<Vector2Int> slots)
+        private static List<Vector2Int> Middle(List<Vector2Int> slots, int length)
         {
-            var length = slots.Count / 2;
-            return new List<(Vector2Int, Vector2Int)>
-            {
-                (slots[0], slots[length]),
-                (slots[length - 1], slots[^1]),
-            };
+            var middle = new List<Vector2Int>();
+            FormationTube.AddMiddle(slots[0], HexCoordinates.DirectionBetween(slots[0], slots[1]), length, middle);
+            return middle;
         }
 
         private void AddMembers(params Vector2Int[] slots)
