@@ -1,0 +1,7 @@
+<map id="BalloonParty.Balloon.Formation.TemplateQuery" name="BalloonParty.Balloon.Formation.TemplateQuery">
+<area shape="rect" id="Node000001" title="What a reshape asks of the catalog: the level&#39;s scheduled scenario (not its backdrop,..." alt="" coords="5,225,234,269"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="16,115,223,160"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,174,122,225,117,223,118,177"/>
+<area shape="rect" id="Node000003" href="$structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html" title="One formation of a FormationTemplate: a shape and how long it is." alt="" coords="21,5,218,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,63,122,115,117,114,118,68"/>
+</map>

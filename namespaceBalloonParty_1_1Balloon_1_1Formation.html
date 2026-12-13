@@ -133,6 +133,9 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html">FormationSpinner</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A spinner's geometry: a straight line of three or five through one slot, its centre, which the member in the middle holds.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html">FormationTube</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A tube's geometry: two parallel lines of the same length with one free line between them, a tunnel a ball can run through.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html">ICoveredHosts</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The balloons item covers stand round now, for views that draw a cover as one body with what it covers (<code>Balloon/View/FormationGlowHosts</code>).  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -141,6 +144,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody.html">IToughSnakeBody</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tough snake as it stands, for views that draw it as one body.  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html">PartPlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One part of a picked template, planned on the board: its slots in the order its shape lays them out (a tube's first line, then its second, each from the anchor's end), the unbreakables that go to them, and the slots left for unbreakables called from the spawner.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html">SlotMove</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One actor and the slot it moves to, in a batch the balancer carries out at once: every actor leaves its slot before any lands, so actors in the batch may take each other's slots.  <a href="structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html#details">More...</a><br /></td></tr>
@@ -153,6 +159,18 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One standing formation: its members and its shape.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html">TemplateLayout</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the parts of a template planned so far hold, for the parts after them: the slots their members will stand on, the slots they keep clear (a turning part's sweep, a tube's middle line, a cover's host), the slots their unbreakables leave, and, when the last part is a tube, its mouths and middle line, for a tube joined to it.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html">TemplatePlan</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A template picked for the board, each of its parts planned (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html" title="Picks the next formation template for the board (Formation catalog).">TemplateSelector</a>).  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html">TemplateQuery</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What a reshape asks of the catalog: the level's scheduled scenario (not its backdrop, which a bonus level draws over it) and the level, the most unbreakables it may call from the spawner, and the template standing now, which the pick leaves out unless nothing else fits.  <a href="structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html">TemplateSelector</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Picks the next formation template for the board (<a class="el" href="plan_formation_catalog.html">Formation catalog</a>).  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html">TurnArc</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The glide of a move that turns round a pivot (a spinner's member): an arc from where it starts to where it lands, the short way round.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html#details">More...</a><br /></td></tr>
@@ -172,6 +190,9 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746adfa90f1b4eb3affbd3b46af34ed2477c">Snake</a>
 , <a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746ad4db177c94738b72bf9ce61e988ab1f1">Ring</a>
 , <a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5">Spinner</a>
+, <a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1">Tube</a>
+, <br />
+&#160;&#160;<a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822">SlantedTube</a>
 <br />
  }</td></tr>
 <tr class="separator:a7d189f644fea0191bb4f5acaef4bf746"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -220,6 +241,8 @@ Enumerations</h2></td></tr>
 <tr><td class="fieldname"><a id="a7d189f644fea0191bb4f5acaef4bf746adfa90f1b4eb3affbd3b46af34ed2477c" name="a7d189f644fea0191bb4f5acaef4bf746adfa90f1b4eb3affbd3b46af34ed2477c"></a>Snake&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7d189f644fea0191bb4f5acaef4bf746ad4db177c94738b72bf9ce61e988ab1f1" name="a7d189f644fea0191bb4f5acaef4bf746ad4db177c94738b72bf9ce61e988ab1f1"></a>Ring&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5" name="a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5"></a>Spinner&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1" name="a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1"></a>Tube&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822" name="a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822"></a>SlantedTube&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>

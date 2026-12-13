@@ -6,13 +6,19 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
     [ "FormationRing", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing" ],
     [ "FormationShapesExtensions", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationShapesExtensions.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationShapesExtensions" ],
     [ "FormationSpinner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner" ],
+    [ "FormationTube", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube" ],
     [ "ICoveredHosts", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts" ],
     [ "IFormationReinforcements", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IFormationReinforcements.html", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IFormationReinforcements" ],
     [ "IToughSnakeBody", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody.html", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody" ],
+    [ "PartPlan", "classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan" ],
     [ "SlotMove", "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove" ],
     [ "SnakeBody", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody" ],
     [ "SnakeWalk", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk" ],
     [ "StandingFormation", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation" ],
+    [ "TemplateLayout", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout" ],
+    [ "TemplatePlan", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan" ],
+    [ "TemplateQuery", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery" ],
+    [ "TemplateSelector", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector" ],
     [ "TurnArc", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc" ],
     [ "UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService" ],
     [ "FormationShape", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746", [
@@ -22,7 +28,9 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "ItemCover", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad762f03b0ac739c5834f7b68c2c7ddb7", null ],
       [ "Snake", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746adfa90f1b4eb3affbd3b46af34ed2477c", null ],
       [ "Ring", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad4db177c94738b72bf9ce61e988ab1f1", null ],
-      [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5", null ]
+      [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5", null ],
+      [ "Tube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1", null ],
+      [ "SlantedTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822", null ]
     ] ],
     [ "FormationShapes", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9", [
       [ "None", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754", null ],

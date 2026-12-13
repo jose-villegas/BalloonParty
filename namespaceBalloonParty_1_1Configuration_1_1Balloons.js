@@ -9,6 +9,9 @@ var namespaceBalloonParty_1_1Configuration_1_1Balloons =
     [ "BubbleMergeCueSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings" ],
     [ "DiscoWaveSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings" ],
     [ "FormationGlowSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings" ],
+    [ "FormationPart", "structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html", "structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart" ],
+    [ "FormationScenariosExtensions", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationScenariosExtensions.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationScenariosExtensions" ],
+    [ "FormationTemplate", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate" ],
     [ "HitVfxOverride", "classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride" ],
     [ "IBalloonIdleSwaySettings", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings.html", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonIdleSwaySettings" ],
     [ "IBalloonsConfiguration", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration" ],
@@ -30,5 +33,11 @@ var namespaceBalloonParty_1_1Configuration_1_1Balloons =
     [ "RewardBalloonSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings" ],
     [ "RipeBubbleSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings" ],
     [ "ToughSnakeSpringSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1ToughSnakeSpringSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1ToughSnakeSpringSettings" ],
-    [ "UnbreakableFormationSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings" ]
+    [ "UnbreakableFormationSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings" ],
+    [ "FormationScenarios", "namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63", [
+      [ "None", "namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63a6adf97f83acf6453d4a6a4b1070f3754", null ],
+      [ "Sky", "namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63a03462a41aec357b74c89eb8d272532f7", null ],
+      [ "Meadow", "namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63af34c07d8a2a87a100e635059a3e9e35c", null ],
+      [ "Water", "namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63a27634ff8002b12e75d98e07ccd005d18", null ]
+    ] ]
 ];

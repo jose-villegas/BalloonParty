@@ -1,0 +1,5 @@
+<map id="BalloonParty.Configuration.Balloons.FormationTemplate" name="BalloonParty.Configuration.Balloons.FormationTemplate">
+<area shape="rect" id="Node000001" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="5,115,213,160"/>
+<area shape="rect" id="Node000002" href="$structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html" title="One formation of a FormationTemplate: a shape and how long it is." alt="" coords="11,5,207,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,64,112,115,106,114,107,68"/>
+</map>

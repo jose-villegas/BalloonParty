@@ -1,0 +1,10 @@
+<map id="BalloonParty.Balloon.Formation.TemplateSelector" name="BalloonParty.Balloon.Formation.TemplateSelector">
+<area shape="rect" id="Node000001" title="Picks the next formation template for the board (Formation catalog)." alt="" coords="670,71,898,115"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html" title="Finds where a formation of one shape can stand and which candidate goes to which of its slots." alt="" coords="334,33,562,78"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="578,67,672,80,667,80,578,73"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html" title="Whether the balloons no ordinary shot gets through (unbreakables, deflectors) link one side of the bo..." alt="" coords="33,5,206,50"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="221,34,336,45,331,47,221,39"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html" title="What the parts of a template planned so far hold, for the parts after them: the slots their members w..." alt="" coords="5,85,234,130"/>
+<area shape="poly" id="edge4_Node000001_Node000004" title=" " alt="" coords="249,107,562,105,667,102,672,102,562,110,249,112"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="249,85,336,73,331,74,250,90"/>
+</map>
