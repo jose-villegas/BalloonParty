@@ -16,6 +16,7 @@ var dir_3eb84c876e453da644c377a06d391947 =
     [ "PartPlan.cs", "PartPlan_8cs.html", "PartPlan_8cs" ],
     [ "SlotMove.cs", "SlotMove_8cs.html", "SlotMove_8cs" ],
     [ "SnakeBody.cs", "SnakeBody_8cs.html", "SnakeBody_8cs" ],
+    [ "SnakeDealer.cs", "SnakeDealer_8cs.html", "SnakeDealer_8cs" ],
     [ "SnakeStepper.cs", "SnakeStepper_8cs.html", "SnakeStepper_8cs" ],
     [ "SnakeWalk.cs", "SnakeWalk_8cs.html", "SnakeWalk_8cs" ],
     [ "StandingFormation.cs", "StandingFormation_8cs.html", "StandingFormation_8cs" ],

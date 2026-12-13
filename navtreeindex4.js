@@ -193,8 +193,9 @@ var NAVTREEINDEX4 =
 "SmokeFieldSettings_8cs.html":[7,0,3,5,29],
 "SmokeFieldView_8cs.html":[7,0,14,0,4],
 "SnakeBody_8cs.html":[7,0,1,1,15],
-"SnakeStepper_8cs.html":[7,0,1,1,16],
-"SnakeWalk_8cs.html":[7,0,1,1,17],
+"SnakeDealer_8cs.html":[7,0,1,1,16],
+"SnakeStepper_8cs.html":[7,0,1,1,17],
+"SnakeWalk_8cs.html":[7,0,1,1,18],
 "SnipeChanceRoll_8cs.html":[7,0,8,7,9],
 "SnipeDischargeBloom_8cs.html":[7,0,8,7,10],
 "SnipeItemHandler_8cs.html":[7,0,8,7,11],
@@ -244,10 +245,9 @@ var NAVTREEINDEX4 =
 "SpriteShadowBakerEditor_8cs.html":[7,0,6,5,2],
 "SpriteShadowBaker_8cs.html":[7,0,15,11,16],
 "StampProfileDrawer_8cs.html":[7,0,3,4,10],
-"StandingFormation_8cs.html":[7,0,1,1,18],
+"StandingFormation_8cs.html":[7,0,1,1,19],
 "StartFromLevelCheat_8cs.html":[7,0,2,24],
 "StaticActorModel_8cs.html":[7,0,16,0,35],
 "StaticActorSpawner_8cs.html":[7,0,16,0,36],
-"StreakChangedMessage_8cs.html":[7,0,15,7,61],
-"StreakGrewMessage_8cs.html":[7,0,15,7,62]
+"StreakChangedMessage_8cs.html":[7,0,15,7,61]
 };

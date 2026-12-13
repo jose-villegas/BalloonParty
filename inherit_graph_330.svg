@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html" target="_top" xlink:title="A row as the scoreboard shows it: each part written out, the player&#39;s own marked.">
+<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow.html" target="_top" xlink:title="One player&#39;s place on a page: their rank, their name and their packed LeaderboardEntry.">
 <polygon fill="white" stroke="#666666" points="175,-33.5 0,-33.5 0,0 175,0 175,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Leaderboard.</text>
-<text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">ScoreboardRow</text>
+<text xml:space="preserve" text-anchor="middle" x="87.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">LeaderboardRow</text>
 </a>
 </g>
 </g>

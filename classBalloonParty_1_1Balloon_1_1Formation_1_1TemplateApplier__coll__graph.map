@@ -1,51 +1,56 @@
 <map id="BalloonParty.Balloon.Formation.TemplateApplier" name="BalloonParty.Balloon.Formation.TemplateApplier">
-<area shape="rect" id="Node000001" title="The board&#39;s reshape: picks a template from the catalog (TemplateSelector), hands its parts the standi..." alt="" coords="1427,311,1655,355"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="727,104,900,149"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="885,96,972,69,1080,46,1138,40,1197,39,1256,44,1313,56,1357,75,1396,103,1431,137,1461,174,1507,250,1534,311,1529,309,1502,252,1457,177,1427,140,1393,107,1354,79,1311,61,1255,49,1197,44,1138,45,1081,52,974,74,887,101"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html" title="The formations standing on the board and who is in them: hands out formation objects and ids,..." alt="" coords="1084,71,1312,115"/>
-<area shape="poly" id="edge12_Node000012_Node000002" title=" " alt="" coords="914,115,1086,102,1081,104,916,120"/>
-<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html" title="Holds the balloon an item cover, or a ring, stands round in its slot (IWriteableCoverHost) for as lon..." alt="" coords="1084,279,1312,323"/>
-<area shape="poly" id="edge14_Node000013_Node000002" title=" " alt="" coords="867,154,967,209,1085,264,1118,278,1113,278,1083,269,965,213,866,160"/>
-<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html" title="Steps a snake, unbreakable or tough, once along the board (SnakeWalk), and answers the board reads ev..." alt="" coords="1084,413,1312,458"/>
-<area shape="poly" id="edge16_Node000014_Node000002" title=" " alt="" coords="849,157,1062,369,1073,381,1085,392,1122,413,1117,412,1082,397,1069,385,1058,372,847,162"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="289,5,461,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="476,45,647,81,729,103,724,104,646,86,477,50"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="5,5,212,50"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="226,25,291,26,286,29,229,30"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="284,75,467,119"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="482,102,729,119,724,122,483,107"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="286,144,464,189"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="479,154,729,133,725,136,481,159"/>
-<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="19,144,198,189"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="212,164,288,165,284,168,214,169"/>
-<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="286,213,464,258"/>
-<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="478,212,646,173,741,148,736,151,647,178,481,217"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How the board&#39;s unbreakables stand in formations: the catalog of templates a reshape picks from,..." alt="" coords="670,332,957,377"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="971,354,1136,354,1312,350,1429,344,1424,345,1312,355,1136,360,972,360"/>
-<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="927,378,981,390,1086,414,1081,414,980,395,927,383"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html" title="Single read surface for the live per&#45;level difficulty mix; never read ILevelPacingConfiguration direc..." alt="" coords="1104,140,1292,185"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1296,188,1313,195,1369,222,1422,252,1510,310,1505,310,1420,257,1366,227,1311,199,1296,193"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html" title="Brings an unbreakable a template lacks onto the board, rising to its slot." alt="" coords="1084,209,1312,254"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1292,256,1404,289,1467,310,1462,310,1402,294,1292,262"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1297,118,1313,125,1361,151,1405,184,1473,250,1524,311,1519,310,1469,254,1401,188,1359,155,1311,130,1297,124"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1327,310,1430,322,1424,323,1328,316"/>
-<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="1326,417,1402,398,1454,377,1498,357,1504,355,1456,382,1404,403,1328,422"/>
-<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html" title="Which shots exist right now: the one held in the thrower, and every one in flight (oldest first)." alt="" coords="728,401,899,446"/>
-<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="914,433,981,438,1060,438,1086,440,1080,441,1060,443,981,443,914,438"/>
-<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html" title="Whether the balloons no ordinary shot gets through (unbreakables, deflectors) link one side of the bo..." alt="" coords="289,485,461,530"/>
-<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="477,503,697,493,956,473,1086,456,1081,457,957,478,698,499,477,508"/>
-<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html" title="Finds where a formation of one shape can stand and which candidate goes to which of its slots." alt="" coords="699,536,928,581"/>
-<area shape="poly" id="edge22_Node000018_Node000016" title=" " alt="" coords="477,517,701,544,696,546,477,522"/>
-<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html" title="Picks the next formation template for the board (Formation catalog)." alt="" coords="1084,493,1312,538"/>
-<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="1290,485,1346,464,1402,437,1464,395,1513,357,1518,355,1467,400,1404,442,1348,469,1291,491"/>
-<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="943,541,1086,528,1081,529,944,547"/>
-<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html" title="What the parts of a template planned so far hold, for the parts after them: the slots their members w..." alt="" coords="261,589,489,634"/>
-<area shape="poly" id="edge24_Node000017_Node000019" title=" " alt="" coords="505,624,604,631,718,633,838,626,956,607,993,596,1020,581,1047,565,1083,548,1115,539,1120,538,1085,553,1049,570,1022,586,995,601,957,613,839,631,718,638,604,636,505,630"/>
-<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="504,593,702,572,696,573,505,599"/>
-<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" title="A template picked for the board, each of its parts planned (TemplateSelector)." alt="" coords="1084,563,1312,607"/>
-<area shape="poly" id="edge25_Node000001_Node000020" title=" " alt="" coords="1296,554,1311,548,1359,523,1401,491,1438,456,1471,418,1522,357,1526,354,1475,422,1441,460,1405,495,1362,528,1313,553,1297,559"/>
-<area shape="rect" id="Node000021" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="1094,652,1302,697"/>
-<area shape="poly" id="edge26_Node000001_Node000021" title=" " alt="" coords="1274,643,1340,607,1372,585,1401,559,1444,506,1480,449,1528,357,1532,354,1485,452,1448,509,1405,563,1375,589,1342,612,1275,648"/>
-<area shape="rect" id="Node000022" href="$structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html" title="One formation of a FormationTemplate: a shape and how long it is." alt="" coords="715,671,912,715"/>
-<area shape="poly" id="edge27_Node000021_Node000022" title=" " alt="" coords="927,685,1091,679,1096,679,928,690"/>
+<area shape="rect" id="Node000001" title="The board&#39;s reshape: picks a template from the catalog (TemplateSelector), hands its parts the standi..." alt="" coords="1500,295,1728,340"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="800,194,972,238"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="929,182,1052,98,1101,64,1124,51,1156,40,1219,25,1271,20,1322,24,1386,40,1430,59,1469,87,1504,121,1534,158,1579,234,1606,296,1602,294,1575,237,1529,161,1500,124,1466,91,1427,64,1384,45,1321,30,1271,25,1220,31,1157,45,1126,56,1104,68,1055,102,932,186"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html" title="The formations standing on the board and who is in them: hands out formation objects and ids,..." alt="" coords="1156,55,1385,100"/>
+<area shape="poly" id="edge12_Node000012_Node000002" title=" " alt="" coords="956,185,1155,109,1194,99,1189,101,1157,115,958,190"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html" title="Holds the balloon an item cover, or a ring, stands round in its slot (IWriteableCoverHost) for as lon..." alt="" coords="1156,263,1385,308"/>
+<area shape="poly" id="edge14_Node000013_Node000002" title=" " alt="" coords="987,232,1159,264,1153,265,988,237"/>
+<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html" title="Steps a snake, unbreakable or tough, once along the board (SnakeWalk), and answers the board reads ev..." alt="" coords="1156,398,1385,442"/>
+<area shape="poly" id="edge16_Node000014_Node000002" title=" " alt="" coords="945,243,1036,294,1134,357,1158,376,1198,397,1193,397,1155,381,1131,361,1033,299,945,248"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="362,178,534,222"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="549,201,802,211,797,214,550,206"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="16,178,223,222"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="237,198,363,198,359,202,240,202"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="356,247,540,292"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="554,254,802,225,797,228,556,259"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="359,316,537,361"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="551,314,718,272,827,238,822,240,720,277,553,319"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="30,316,209,361"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="223,336,360,337,356,340,225,341"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="359,108,537,153"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="551,148,720,180,802,198,797,200,718,185,552,153"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How the board&#39;s unbreakables stand in formations: the catalog of templates a reshape picks from,..." alt="" coords="743,327,1029,372"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1044,345,1208,342,1385,334,1502,328,1496,329,1385,340,1209,347,1045,351"/>
+<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="1026,372,1159,399,1154,399,1027,378"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html" title="Single read surface for the live per&#45;level difficulty mix; never read ILevelPacingConfiguration direc..." alt="" coords="1177,124,1364,169"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="1369,172,1386,179,1441,206,1495,237,1583,295,1577,294,1492,241,1439,211,1384,184,1369,178"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html" title="Brings an unbreakable a template lacks onto the board, rising to its slot." alt="" coords="1156,194,1385,238"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="1365,241,1476,273,1540,294,1534,295,1475,279,1365,246"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="1369,103,1386,110,1434,135,1477,169,1545,234,1597,295,1592,294,1541,238,1474,173,1431,140,1384,114,1369,108"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="1400,295,1502,306,1497,307,1400,300"/>
+<area shape="poly" id="edge15_Node000001_Node000014" title=" " alt="" coords="1399,401,1475,382,1526,362,1571,341,1576,339,1529,366,1476,388,1400,406"/>
+<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html" title="Which shots exist right now: the one held in the thrower, and every one in flight (oldest first)." alt="" coords="801,458,971,502"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="986,474,1058,469,1132,458,1206,442,1200,444,1133,464,1059,474,987,480"/>
+<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html" title="Whether the balloons no ordinary shot gets through (unbreakables, deflectors) link one side of the bo..." alt="" coords="33,488,206,533"/>
+<area shape="poly" id="edge19_Node000014_Node000016" title=" " alt="" coords="220,496,459,469,743,443,963,429,1159,423,1154,424,963,434,743,448,459,474,222,501"/>
+<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html" title="Finds where a formation of one shape can stand and which candidate goes to which of its slots." alt="" coords="334,564,562,609"/>
+<area shape="poly" id="edge22_Node000018_Node000016" title=" " alt="" coords="220,535,258,544,337,563,333,565,257,549,221,540"/>
+<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html" title="Deals a snakes&#45;only template (the meadow&#39;s) out of the snakes walking on the board (Formation catalog..." alt="" coords="772,592,1000,637"/>
+<area shape="poly" id="edge27_Node000020_Node000016" title=" " alt="" coords="221,513,450,532,585,549,720,571,803,591,798,592,718,576,585,554,450,538,222,519"/>
+<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html" title="Picks the next formation template for the board (Formation catalog)." alt="" coords="1156,556,1385,601"/>
+<area shape="poly" id="edge20_Node000001_Node000017" title=" " alt="" coords="1313,544,1474,422,1581,341,1586,339,1477,426,1315,549"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="577,571,586,571,859,562,1132,568,1158,571,1153,572,1132,573,859,567,586,576,578,576"/>
+<area shape="poly" id="edge26_Node000020_Node000018" title=" " alt="" coords="577,592,774,607,769,608,578,598"/>
+<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html" title="What the parts of a template planned so far hold, for the parts after them: the slots their members w..." alt="" coords="5,614,234,658"/>
+<area shape="poly" id="edge24_Node000017_Node000019" title=" " alt="" coords="249,648,407,660,602,669,816,666,924,659,1029,647,1124,626,1207,602,1212,601,1125,631,1030,652,924,664,816,671,602,674,407,666,249,653"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="248,614,336,602,331,605,250,619"/>
+<area shape="poly" id="edge25_Node000017_Node000020" title=" " alt="" coords="1016,600,1159,589,1153,590,1017,605"/>
+<area shape="rect" id="Node000021" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" title="A template picked for the board, each of its parts planned (TemplateSelector)." alt="" coords="334,711,562,756"/>
+<area shape="poly" id="edge29_Node000001_Node000021" title=" " alt="" coords="578,746,749,755,851,753,959,744,1069,728,1179,701,1285,663,1335,639,1383,611,1423,582,1460,547,1493,509,1523,470,1570,395,1600,342,1604,339,1575,398,1527,473,1497,512,1464,551,1427,586,1386,616,1338,644,1287,668,1180,706,1070,733,959,750,851,758,749,760,578,752"/>
+<area shape="poly" id="edge28_Node000020_Node000021" title=" " alt="" coords="577,727,648,718,718,701,790,670,849,638,854,637,793,675,720,706,649,723,578,732"/>
+<area shape="rect" id="Node000022" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="1167,787,1374,832"/>
+<area shape="poly" id="edge30_Node000001_Node000022" title=" " alt="" coords="1390,815,1435,805,1455,796,1474,783,1499,751,1522,701,1543,640,1561,571,1590,437,1607,342,1611,338,1595,438,1567,573,1548,641,1527,703,1503,754,1477,787,1458,800,1436,810,1390,820"/>
+<area shape="rect" id="Node000023" href="$structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html" title="One formation of a FormationTemplate: a shape and how long it is." alt="" coords="788,787,984,832"/>
+<area shape="poly" id="edge31_Node000022_Node000023" title=" " alt="" coords="1000,807,1169,809,1164,809,1000,812"/>
 </map>

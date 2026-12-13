@@ -111,11 +111,13 @@ var searchData=
   ['loginitialfilldiagnostics_108',['LogInitialFillDiagnostics',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonSpawner.html#a70b58af6dfd59516d0858e978b789408',1,'BalloonParty::Balloon::Spawner::BalloonSpawner']]],
   ['logpath_109',['LogPath',['../classBalloonParty_1_1Editor_1_1TelemetryLogMenu.html#aeaf317a9b379323de1e54020e919a7a8',1,'BalloonParty::Editor::TelemetryLogMenu']]],
   ['logresolutionfailure_110',['LogResolutionFailure',['../classBalloonParty_1_1Editor_1_1FrameDump_1_1FrameDebuggerReflection.html#a7201cbbabf283eed98a9bd4be7a1b205',1,'BalloonParty::Editor::FrameDump::FrameDebuggerReflection']]],
-  ['look_111',['Look',['../classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a60f7edc0bf1463291fc4077a63d72d9a',1,'BalloonParty::Configuration::HeadsUp::HeadsUpSettings']]],
-  ['loopof_112',['LoopOf',['../structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a16c433c5f9779c825efcb524d406976c',1,'BalloonParty::Balloon::Controller::BalloonSwayPlayback']]],
-  ['lossforecast_113',['LossForecast',['../classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a46065db2ef8fab46d3928d8b26e1958a',1,'BalloonParty::Game::Health::LossForecast']]],
-  ['lower_114',['Lower',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#a102efbfb91d91104ec438b611b3a730e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]],
-  ['lowestblockingrow_115',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
-  ['lowestlayer_116',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
-  ['lowestpriorityslot_117',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]]
+  ['longestpartfirst_111',['LongestPartFirst',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html#ac9583132c9448b5c7669a26b9742f7b3',1,'BalloonParty::Balloon::Formation::SnakeDealer']]],
+  ['longestsnakefirst_112',['LongestSnakeFirst',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html#aed257ccc7c32df2a59dec12fca43b59f',1,'BalloonParty::Balloon::Formation::SnakeDealer']]],
+  ['look_113',['Look',['../classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpSettings.html#a60f7edc0bf1463291fc4077a63d72d9a',1,'BalloonParty::Configuration::HeadsUp::HeadsUpSettings']]],
+  ['loopof_114',['LoopOf',['../structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayPlayback.html#a16c433c5f9779c825efcb524d406976c',1,'BalloonParty::Balloon::Controller::BalloonSwayPlayback']]],
+  ['lossforecast_115',['LossForecast',['../classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html#a46065db2ef8fab46d3928d8b26e1958a',1,'BalloonParty::Game::Health::LossForecast']]],
+  ['lower_116',['Lower',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#a102efbfb91d91104ec438b611b3a730e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]],
+  ['lowestblockingrow_117',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
+  ['lowestlayer_118',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
+  ['lowestpriorityslot_119',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]]
 ];

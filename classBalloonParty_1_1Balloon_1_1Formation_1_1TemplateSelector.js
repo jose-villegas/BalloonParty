@@ -1,9 +1,12 @@
 var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector =
 [
+    [ "TemplateSelector", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a615625d6c5255d1645713971b2d87f05", null ],
     [ "Matches", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#afacf23f8c46d548ecd52123e14ca7728", null ],
     [ "TryLay", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#ae655a6b2502523d3fb57b08e296297dc", null ],
     [ "TryLayEither", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#ac75608e46dc5640b81b08e5438efb18b", null ],
-    [ "TryPick", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a46e3f143df01dee1512ce52f76251b3f", null ],
+    [ "TryPick", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#acecdbc902b145d6d60ce937c551ee7d7", null ],
+    [ "TryPlace", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a86d2fbfa3aba62543c39d2bb83656e7a", null ],
+    [ "_dealer", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#aecbdd544bbdead4a33242c433d9b64c7", null ],
     [ "_drawable", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a610dfca34a487491ee61536b332d7e75", null ],
     [ "_free", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a4acd91ed799157a56cb9b4d166940274", null ],
     [ "_layout", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html#a22afbae7b35578172961096cd03d1e11", null ],

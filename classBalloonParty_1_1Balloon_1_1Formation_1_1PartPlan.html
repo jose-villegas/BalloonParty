@@ -132,8 +132,14 @@ Properties</h2></td></tr>
 <tr class="memitem:af7e8d9fdef8f7f2da934cfc60ae04c64" id="r_af7e8d9fdef8f7f2da934cfc60ae04c64"><td class="memItemLeft" align="right" valign="top">Vector2Int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7e8d9fdef8f7f2da934cfc60ae04c64">CoveredHost</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:af7e8d9fdef8f7f2da934cfc60ae04c64"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot of the balloon a cover stands round; null for any other shape.  <br /></td></tr>
 <tr class="separator:af7e8d9fdef8f7f2da934cfc60ae04c64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a379ce30718c5dc180b23175cb51c37ba" id="r_a379ce30718c5dc180b23175cb51c37ba"><td class="memItemLeft" align="right" valign="top">int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a379ce30718c5dc180b23175cb51c37ba">Heading</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a379ce30718c5dc180b23175cb51c37ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">A dealt snake's heading, its <a class="el" href="#a8b36dede7f5ae0420a72def43ad45143">Assignments</a> then <a class="el" href="#aaac60f3663fbe7612b8fdcfd6e22089c">Called</a> head to tail; null when the part was laid out, and a snake part lines up afresh.  <br /></td></tr>
+<tr class="separator:a379ce30718c5dc180b23175cb51c37ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4275e0bb4944499846963f0b386f4ca" id="r_ad4275e0bb4944499846963f0b386f4ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html">FormationPart</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4275e0bb4944499846963f0b386f4ca">Part</a><code> [get, set]</code></td></tr>
 <tr class="separator:ad4275e0bb4944499846963f0b386f4ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a35231375d075a73a57379d76d96d7190" id="r_a35231375d075a73a57379d76d96d7190"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35231375d075a73a57379d76d96d7190">Predecessor</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a35231375d075a73a57379d76d96d7190"><td class="mdescLeft">&#160;</td><td class="mdescRight">The snake walking now that this part goes on as (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html" title="Deals a snakes-only template (the meadow&#39;s) out of the snakes walking on the board (Formation catalog...">SnakeDealer</a>), keeping its id; null for a part that takes up a formation anew.  <br /></td></tr>
+<tr class="separator:a35231375d075a73a57379d76d96d7190"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42c959c9292bb581074792fb0f82d299" id="r_a42c959c9292bb581074792fb0f82d299"><td class="memItemLeft" align="right" valign="top">Vector2Int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42c959c9292bb581074792fb0f82d299">TurnCentre</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:a42c959c9292bb581074792fb0f82d299"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a ring or spinner turns about; null for any other shape.  <br /></td></tr>
 <tr class="separator:a42c959c9292bb581074792fb0f82d299"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -232,6 +238,30 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="a379ce30718c5dc180b23175cb51c37ba" name="a379ce30718c5dc180b23175cb51c37ba"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a379ce30718c5dc180b23175cb51c37ba">&#9670;&#160;</a></span>Heading</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int? BalloonParty.Balloon.Formation.PartPlan.Heading</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A dealt snake's heading, its <a class="el" href="#a8b36dede7f5ae0420a72def43ad45143">Assignments</a> then <a class="el" href="#aaac60f3663fbe7612b8fdcfd6e22089c">Called</a> head to tail; null when the part was laid out, and a snake part lines up afresh. </p>
+
+</div>
+</div>
 <a id="ad4275e0bb4944499846963f0b386f4ca" name="ad4275e0bb4944499846963f0b386f4ca"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad4275e0bb4944499846963f0b386f4ca">&#9670;&#160;</a></span>Part</h2>
 
@@ -251,6 +281,30 @@ Properties</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a35231375d075a73a57379d76d96d7190" name="a35231375d075a73a57379d76d96d7190"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35231375d075a73a57379d76d96d7190">&#9670;&#160;</a></span>Predecessor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> BalloonParty.Balloon.Formation.PartPlan.Predecessor</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The snake walking now that this part goes on as (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html" title="Deals a snakes-only template (the meadow&#39;s) out of the snakes walking on the board (Formation catalog...">SnakeDealer</a>), keeping its id; null for a part that takes up a formation anew. </p>
 
 </div>
 </div>

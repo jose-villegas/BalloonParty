@@ -140,39 +140,39 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node62 -->
-<g id="Node000062" class="node">
-<title>Node62</title>
-<g id="a_Node000062"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldService.html" target="_top" xlink:title="Owns the smoke field: a persistent screen&#45;space RT that accumulates palette&#45;colored stamps and decays...">
+<!-- Node63 -->
+<g id="Node000063" class="node">
+<title>Node63</title>
+<g id="a_Node000063"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldService.html" target="_top" xlink:title="Owns the smoke field: a persistent screen&#45;space RT that accumulates palette&#45;colored stamps and decays...">
 <polygon fill="white" stroke="#666666" points="1446.38,-1591.5 1289.38,-1591.5 1289.38,-1558 1446.38,-1558 1446.38,-1591.5"/>
 <text xml:space="preserve" text-anchor="start" x="1297.38" y="-1578" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Smoke</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1565.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node62 -->
-<g id="edge111_Node000062_Node000002" class="edge">
-<title>Node2&#45;&gt;Node62</title>
-<g id="a_edge111_Node000062_Node000002"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node63 -->
+<g id="edge111_Node000063_Node000002" class="edge">
+<title>Node2&#45;&gt;Node63</title>
+<g id="a_edge111_Node000063_Node000002"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1009.15,-2227.97C1029.63,-2212.73 1061.31,-2191.44 1092.25,-2179.75 1163.47,-2152.83 1209.94,-2208 1261.25,-2151.75 1279.87,-2131.34 1274.67,-1931 1279.25,-1903.75 1299.66,-1782.21 1344.95,-1640.41 1361.05,-1591.97"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1007.08,-2225.14 1001.24,-2233.98 1011.32,-2230.71 1007.08,-2225.14"/>
 </a>
 </g>
 </g>
-<!-- Node66 -->
-<g id="Node000066" class="node">
-<title>Node66</title>
-<g id="a_Node000066"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" target="_top" xlink:title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie...">
+<!-- Node67 -->
+<g id="Node000067" class="node">
+<title>Node67</title>
+<g id="a_Node000067"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" target="_top" xlink:title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie...">
 <polygon fill="white" stroke="#666666" points="1445.62,-1466.5 1290.12,-1466.5 1290.12,-1433 1445.62,-1433 1445.62,-1466.5"/>
 <text xml:space="preserve" text-anchor="start" x="1298.12" y="-1453" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1440.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.SceneLightFieldService</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node66 -->
-<g id="edge122_Node000066_Node000002" class="edge">
-<title>Node2&#45;&gt;Node66</title>
-<g id="a_edge122_Node000066_Node000002"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node67 -->
+<g id="edge122_Node000067_Node000002" class="edge">
+<title>Node2&#45;&gt;Node67</title>
+<g id="a_edge122_Node000067_Node000002"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1014.1,-2228.64C1034.68,-2214.15 1061.4,-2191.34 1074.25,-2163.75 1090.17,-2129.56 1068.16,-1853.77 1092.25,-1824.75 1141.62,-1765.28 1211.19,-1842.63 1261.25,-1783.75 1295.18,-1743.85 1258.83,-1596.98 1279.25,-1548.75 1293.57,-1514.93 1324.22,-1484.71 1345.19,-1466.81"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1012.17,-2225.73 1005.84,-2234.23 1016.08,-2231.53 1012.17,-2225.73"/>
 </a>
@@ -272,20 +272,20 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node59 -->
-<g id="Node000059" class="node">
-<title>Node59</title>
-<g id="a_Node000059"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html" target="_top" xlink:title="Visible pile for balloons that couldn&#39;t spawn; purely visual — HP drain is handled by WaveDamageMessa...">
+<!-- Node60 -->
+<g id="Node000060" class="node">
+<title>Node60</title>
+<g id="a_Node000060"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html" target="_top" xlink:title="Visible pile for balloons that couldn&#39;t spawn; purely visual — HP drain is handled by WaveDamageMessa...">
 <polygon fill="white" stroke="#666666" points="2061.5,-1420.5 1898.5,-1420.5 1898.5,-1387 2061.5,-1387 2061.5,-1420.5"/>
 <text xml:space="preserve" text-anchor="start" x="1906.5" y="-1407" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-1394.25" font-family="Helvetica,sans-Serif" font-size="10.00">RejectedBalloonEffect</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node59 -->
-<g id="edge102_Node000059_Node000004" class="edge">
-<title>Node4&#45;&gt;Node59</title>
-<g id="a_edge102_Node000059_Node000004"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node60 -->
+<g id="edge102_Node000060_Node000004" class="edge">
+<title>Node4&#45;&gt;Node60</title>
+<g id="a_edge102_Node000060_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M79.58,-3073.55C89.71,-2840.01 162.87,-1234.75 259.5,-1234.75 259.5,-1234.75 259.5,-1234.75 813.12,-1234.75 838.13,-1234.75 1243.19,-1259.45 1261.25,-1276.75 1296.39,-1310.42 1242.55,-1352.79 1279.25,-1384.75 1324.93,-1424.53 1723.89,-1413.87 1898.14,-1407.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="76.09,-3073.1 79.16,-3083.24 83.09,-3073.4 76.09,-3073.1"/>
 </a>
@@ -337,20 +337,20 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-2410.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _balancer</text>
 </g>
-<!-- Node70 -->
-<g id="Node000070" class="node">
-<title>Node70</title>
-<g id="a_Node000070"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html" target="_top" xlink:title="Picks the slot a column&#39;s new balloon should take, falling back to nearby columns under pressure.">
+<!-- Node71 -->
+<g id="Node000071" class="node">
+<title>Node71</title>
+<g id="a_Node000071"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html" target="_top" xlink:title="Picks the slot a column&#39;s new balloon should take, falling back to nearby columns under pressure.">
 <polygon fill="white" stroke="#666666" points="2356.88,-2158.5 2193.88,-2158.5 2193.88,-2125 2356.88,-2125 2356.88,-2158.5"/>
 <text xml:space="preserve" text-anchor="start" x="2201.88" y="-2145" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-2132.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonPlacementResolver</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node70 -->
-<g id="edge136_Node000070_Node000006" class="edge">
-<title>Node6&#45;&gt;Node70</title>
-<g id="a_edge136_Node000070_Node000006"><a xlink:title=" ">
+<!-- Node6&#45;&gt;Node71 -->
+<g id="edge136_Node000071_Node000006" class="edge">
+<title>Node6&#45;&gt;Node71</title>
+<g id="a_edge136_Node000071_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1995.35,-2468.2C2013.65,-2435.31 2047.19,-2378.22 2082.5,-2334 2138.85,-2263.43 2218.26,-2190.86 2254.7,-2158.77"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1992.45,-2466.2 1990.69,-2476.65 1998.58,-2469.58 1992.45,-2466.2"/>
 </a>
@@ -384,28 +384,28 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node59 -->
-<g id="edge101_Node000059_Node000007" class="edge">
-<title>Node7&#45;&gt;Node59</title>
-<g id="a_edge101_Node000059_Node000007"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node60 -->
+<g id="edge101_Node000060_Node000007" class="edge">
+<title>Node7&#45;&gt;Node60</title>
+<g id="a_edge101_Node000060_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1027.03,-2040.25C1042.22,-2043.15 1059.4,-2047.46 1074.25,-2053.75 1083.1,-2057.5 1083.05,-2062.96 1092.25,-2065.75 1164.14,-2087.52 1196.66,-2104.09 1261.25,-2065.75 1275.62,-2057.22 1265.87,-2042.75 1279.25,-2032.75 1366.19,-1967.75 1673.15,-1998.99 1756.75,-1929.75 1927.01,-1788.73 1969.29,-1494.26 1977.36,-1420.69"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1027.81,-2036.83 1017.36,-2038.55 1026.61,-2043.72 1027.81,-2036.83"/>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node62 -->
-<g id="edge112_Node000062_Node000007" class="edge">
-<title>Node7&#45;&gt;Node62</title>
-<g id="a_edge112_Node000062_Node000007"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node63 -->
+<g id="edge112_Node000063_Node000007" class="edge">
+<title>Node7&#45;&gt;Node63</title>
+<g id="a_edge112_Node000063_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1026.43,-2033.46C1043.63,-2030.76 1062.48,-2024.52 1074.25,-2010.75 1121.04,-1956.02 1048.39,-1906.85 1092.25,-1849.75 1141.36,-1785.8 1201.57,-1837.98 1261.25,-1783.75 1321.73,-1728.8 1352.35,-1631.29 1362.72,-1591.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1026.47,-2029.93 1016.96,-2034.59 1027.3,-2036.89 1026.47,-2029.93"/>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node66 -->
-<g id="edge123_Node000066_Node000007" class="edge">
-<title>Node7&#45;&gt;Node66</title>
-<g id="a_edge123_Node000066_Node000007"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node67 -->
+<g id="edge123_Node000067_Node000007" class="edge">
+<title>Node7&#45;&gt;Node67</title>
+<g id="a_edge123_Node000067_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1026.75,-2033.73C1044.02,-2031.09 1062.83,-2024.81 1074.25,-2010.75 1115.66,-1959.77 1048.55,-1764.78 1092.25,-1715.75 1143.01,-1658.8 1208.54,-1740.89 1261.25,-1685.75 1303.69,-1641.36 1253.78,-1604.63 1279.25,-1548.75 1294.48,-1515.33 1324.9,-1485.01 1345.57,-1466.98"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1026.76,-2030.21 1017.22,-2034.82 1027.55,-2037.16 1026.76,-2030.21"/>
 </a>
@@ -490,60 +490,60 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-2186.47" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _balloonsConfig</text>
 </g>
-<!-- Node54 -->
-<g id="Node000054" class="node">
-<title>Node54</title>
-<g id="a_Node000054"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory.html" target="_top" xlink:title="Assembles a single balloon&#39;s view, model, and controller, and places it on the grid.">
+<!-- Node55 -->
+<g id="Node000055" class="node">
+<title>Node55</title>
+<g id="a_Node000055"><a xlink:href="classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory.html" target="_top" xlink:title="Assembles a single balloon&#39;s view, model, and controller, and places it on the grid.">
 <polygon fill="white" stroke="#666666" points="1752.62,-1299.5 1589.62,-1299.5 1589.62,-1266 1752.62,-1266 1752.62,-1299.5"/>
 <text xml:space="preserve" text-anchor="start" x="1597.62" y="-1286" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1273.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonFactory</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node54 -->
-<g id="edge91_Node000054_Node000010" class="edge">
-<title>Node10&#45;&gt;Node54</title>
-<g id="a_edge91_Node000054_Node000010"><a xlink:title=" ">
+<!-- Node10&#45;&gt;Node55 -->
+<g id="edge91_Node000055_Node000010" class="edge">
+<title>Node10&#45;&gt;Node55</title>
+<g id="a_edge91_Node000055_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1449.59,-2034.9C1452.09,-2032.72 1454.41,-2030.34 1456.5,-2027.75 1496.87,-1977.59 1443.57,-1940.47 1474.5,-1884 1500.31,-1836.87 1543.52,-1854.84 1567.5,-1806.75 1605.13,-1731.29 1561.56,-1508.6 1585.5,-1427.75 1600.48,-1377.16 1636.58,-1325.63 1656.45,-1299.77"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1447.7,-2031.95 1441.69,-2040.67 1451.83,-2037.6 1447.7,-2031.95"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1887.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _balloonsConfig</text>
 </g>
-<!-- Node61 -->
-<g id="Node000061" class="node">
-<title>Node61</title>
-<g id="a_Node000061"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonPopPresenter.html" target="_top" xlink:title="The one place a balloon pop is presented — a palette&#45;colored disturbance stamp, a rainbow key&#45;light f...">
+<!-- Node62 -->
+<g id="Node000062" class="node">
+<title>Node62</title>
+<g id="a_Node000062"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonPopPresenter.html" target="_top" xlink:title="The one place a balloon pop is presented — a palette&#45;colored disturbance stamp, a rainbow key&#45;light f...">
 <polygon fill="white" stroke="#666666" points="1755.62,-1550.5 1586.62,-1550.5 1586.62,-1517 1755.62,-1517 1755.62,-1550.5"/>
 <text xml:space="preserve" text-anchor="start" x="1594.62" y="-1537" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Controller.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1524.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonPopPresenter</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node61 -->
-<g id="edge132_Node000061_Node000010" class="edge">
-<title>Node10&#45;&gt;Node61</title>
-<g id="a_edge132_Node000061_Node000010"><a xlink:title=" ">
+<!-- Node10&#45;&gt;Node62 -->
+<g id="edge132_Node000062_Node000010" class="edge">
+<title>Node10&#45;&gt;Node62</title>
+<g id="a_edge132_Node000062_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1449,-2035.13C1451.71,-2032.89 1454.23,-2030.44 1456.5,-2027.75 1486.69,-1991.99 1442.64,-1958.28 1474.5,-1924 1503.5,-1892.79 1539.26,-1932.65 1567.5,-1900.75 1589.02,-1876.44 1577.66,-1787.26 1585.5,-1755.75 1605.17,-1676.7 1644.86,-1587.49 1661.97,-1550.85"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1447.2,-2032.12 1441.02,-2040.73 1451.22,-2037.86 1447.2,-2032.12"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1927.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _balloonsConfig</text>
 </g>
-<!-- Node80 -->
-<g id="Node000080" class="node">
-<title>Node80</title>
-<g id="a_Node000080"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html" target="_top" xlink:title=" ">
+<!-- Node81 -->
+<g id="Node000081" class="node">
+<title>Node81</title>
+<g id="a_Node000081"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2052.5,-646.5 1907.5,-646.5 1907.5,-613 2052.5,-613 2052.5,-646.5"/>
 <text xml:space="preserve" text-anchor="start" x="1915.5" y="-633" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-620.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonView</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node80 -->
-<g id="edge174_Node000080_Node000010" class="edge">
-<title>Node10&#45;&gt;Node80</title>
-<g id="a_edge174_Node000080_Node000010"><a xlink:title=" ">
+<!-- Node10&#45;&gt;Node81 -->
+<g id="edge174_Node000081_Node000010" class="edge">
+<title>Node10&#45;&gt;Node81</title>
+<g id="a_edge174_Node000081_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1437.22,-2037.22C1443.88,-2034.34 1450.41,-2031.18 1456.5,-2027.75 1512.07,-1996.42 1527.65,-1986.57 1567.5,-1936.75 1684.61,-1790.34 1707.35,-1740.61 1756.75,-1559.75 1772.25,-1503.03 1744.47,-1346.16 1774.75,-1295.75 1802.45,-1249.63 1848.06,-1276.78 1877.5,-1231.75 1907.97,-1185.14 1886.71,-1162.74 1895.5,-1107.75 1924.43,-926.82 1964.47,-708.29 1975.87,-646.66"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1436.04,-2033.92 1428.1,-2040.94 1438.68,-2040.4 1436.04,-2033.92"/>
 </a>
@@ -780,30 +780,30 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-2800.17" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _grid</text>
 </g>
-<!-- Node11&#45;&gt;Node54 -->
-<g id="edge90_Node000054_Node000011" class="edge">
-<title>Node11&#45;&gt;Node54</title>
-<g id="a_edge90_Node000054_Node000011"><a xlink:title=" ">
+<!-- Node11&#45;&gt;Node55 -->
+<g id="edge90_Node000055_Node000011" class="edge">
+<title>Node11&#45;&gt;Node55</title>
+<g id="a_edge90_Node000055_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M622.91,-2591.26C629.12,-2525.99 653.42,-2364.45 745.25,-2275.75 796.22,-2226.51 828.12,-2243.44 897,-2226.75 916.93,-2221.92 1246.97,-2181.47 1261.25,-2166.75 1303.1,-2123.63 1243.02,-2080.69 1279.25,-2032.75 1331.04,-1964.23 1408.06,-2026.68 1456.5,-1955.75 1486.6,-1911.68 1455.76,-1525.72 1474.5,-1475.75 1497.58,-1414.2 1536.25,-1418.58 1567.5,-1360.75 1579.93,-1337.75 1566.5,-1322.7 1585.5,-1304.75 1587.38,-1302.98 1589.38,-1301.34 1591.47,-1299.84"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="619.44,-2590.86 622.06,-2601.13 626.41,-2591.47 619.44,-2590.86"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-2201.96" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _grid</text>
 </g>
-<!-- Node11&#45;&gt;Node59 -->
-<g id="edge133_Node000059_Node000011" class="edge">
-<title>Node11&#45;&gt;Node59</title>
-<g id="a_edge133_Node000059_Node000011"><a xlink:title=" ">
+<!-- Node11&#45;&gt;Node60 -->
+<g id="edge133_Node000060_Node000011" class="edge">
+<title>Node11&#45;&gt;Node60</title>
+<g id="a_edge133_Node000060_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M624.57,-2591.42C633.62,-2534.61 662.57,-2407.24 745.25,-2348.75 933.25,-2215.76 1033.45,-2335.46 1261.25,-2301.75 1483.67,-2268.83 1594.46,-2355.37 1756.75,-2199.75 1780.56,-2176.92 1758.86,-2156.65 1774.75,-2127.75 1806.67,-2069.69 1848.47,-2079.31 1877.5,-2019.75 1901.51,-1970.48 1886.93,-1951.89 1895.5,-1897.75 1925.14,-1710.46 1964.85,-1483.92 1975.99,-1420.79"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="621.12,-2590.82 623.11,-2601.23 628.04,-2591.85 621.12,-2590.82"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-2302.4" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _grid</text>
 </g>
-<!-- Node11&#45;&gt;Node70 -->
-<g id="edge135_Node000070_Node000011" class="edge">
-<title>Node11&#45;&gt;Node70</title>
-<g id="a_edge135_Node000070_Node000011"><a xlink:title=" ">
+<!-- Node11&#45;&gt;Node71 -->
+<g id="edge135_Node000071_Node000011" class="edge">
+<title>Node11&#45;&gt;Node71</title>
+<g id="a_edge135_Node000071_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M635.31,-2592.77C660.83,-2546.13 714.14,-2453.5 745.25,-2433.75 1057.28,-2235.7 1204.68,-2380.09 1567.5,-2309.75 1806.19,-2263.47 2086.18,-2191.64 2209.96,-2158.97"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="632.3,-2590.99 630.6,-2601.45 638.45,-2594.33 632.3,-2590.99"/>
 </a>
@@ -830,30 +830,30 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="420.88" y="-1958.06" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _config</text>
 </g>
-<!-- Node12&#45;&gt;Node80 -->
-<g id="edge176_Node000080_Node000012" class="edge">
-<title>Node12&#45;&gt;Node80</title>
-<g id="a_edge176_Node000080_Node000012"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node81 -->
+<g id="edge176_Node000081_Node000012" class="edge">
+<title>Node12&#45;&gt;Node81</title>
+<g id="a_edge176_Node000081_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M292.23,-706.49C396.64,-625.82 750.24,-366.81 1092.25,-280 1176.9,-258.51 1818.74,-250.14 1877.5,-314.75 1921.39,-363.01 1854.11,-557.33 1895.5,-607.75 1898.83,-611.81 1902.81,-615.16 1907.2,-617.94"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="290.14,-703.68 284.39,-712.58 294.43,-709.21 290.14,-703.68"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-283.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _config</text>
 </g>
-<!-- Node91 -->
-<g id="Node000091" class="node">
-<title>Node91</title>
-<g id="a_Node000091"><a xlink:href="classBalloonParty_1_1Item_1_1ItemDisplayService.html" target="_top" xlink:title=" ">
+<!-- Node92 -->
+<g id="Node000092" class="node">
+<title>Node92</title>
+<g id="a_Node000092"><a xlink:href="classBalloonParty_1_1Item_1_1ItemDisplayService.html" target="_top" xlink:title=" ">
 <polygon fill="#fff0f0" stroke="red" points="1753,-764.5 1589.25,-764.5 1589.25,-731 1753,-731 1753,-764.5"/>
 <text xml:space="preserve" text-anchor="start" x="1597.25" y="-751" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Item.ItemDisplay</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-738.25" font-family="Helvetica,sans-Serif" font-size="10.00">Service</text>
 </a>
 </g>
 </g>
-<!-- Node12&#45;&gt;Node91 -->
-<g id="edge163_Node000091_Node000012" class="edge">
-<title>Node12&#45;&gt;Node91</title>
-<g id="a_edge163_Node000091_Node000012"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node92 -->
+<g id="edge163_Node000092_Node000012" class="edge">
+<title>Node12&#45;&gt;Node92</title>
+<g id="a_edge163_Node000092_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M340.81,-731.71C587.57,-734.69 1340.16,-743.77 1589.17,-746.77"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="341,-728.21 330.95,-731.59 340.91,-735.21 341,-728.21"/>
 </a>
@@ -919,29 +919,29 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="420.88" y="-1192.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _views</text>
 </g>
-<!-- Node15&#45;&gt;Node80 -->
-<g id="edge149_Node000080_Node000015" class="edge">
-<title>Node15&#45;&gt;Node80</title>
-<g id="a_edge149_Node000080_Node000015"><a xlink:title=" ">
+<!-- Node15&#45;&gt;Node81 -->
+<g id="edge149_Node000081_Node000015" class="edge">
+<title>Node15&#45;&gt;Node81</title>
+<g id="a_edge149_Node000081_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M338.97,-241.75C411.36,-241.75 522.44,-241.75 618.88,-241.75 618.88,-241.75 618.88,-241.75 1672.12,-241.75 1764.95,-241.75 1816.2,-210.04 1877.5,-279.75 1925.71,-334.57 1849.37,-551.17 1895.5,-607.75 1898.82,-611.82 1902.79,-615.18 1907.17,-617.96"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="339.21,-238.25 329.21,-241.75 339.21,-245.25 339.21,-238.25"/>
 </a>
 </g>
 </g>
-<!-- Node83 -->
-<g id="Node000083" class="node">
-<title>Node83</title>
-<g id="a_Node000083"><a xlink:href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPaintReactive.html" target="_top" xlink:title="A slot&#45;actor view that can play the paint&#45;splash drip reaction.">
+<!-- Node84 -->
+<g id="Node000084" class="node">
+<title>Node84</title>
+<g id="a_Node000084"><a xlink:href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPaintReactive.html" target="_top" xlink:title="A slot&#45;actor view that can play the paint&#45;splash drip reaction.">
 <polygon fill="white" stroke="#666666" points="879,-181.5 745.25,-181.5 745.25,-148 879,-148 879,-181.5"/>
 <text xml:space="preserve" text-anchor="start" x="753.25" y="-168" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Slots.Actor.</text>
 <text xml:space="preserve" text-anchor="middle" x="812.12" y="-155.25" font-family="Helvetica,sans-Serif" font-size="10.00">IPaintReactive</text>
 </a>
 </g>
 </g>
-<!-- Node15&#45;&gt;Node83 -->
-<g id="edge151_Node000083_Node000015" class="edge">
-<title>Node15&#45;&gt;Node83</title>
-<g id="a_edge151_Node000083_Node000015"><a xlink:title=" ">
+<!-- Node15&#45;&gt;Node84 -->
+<g id="edge151_Node000084_Node000015" class="edge">
+<title>Node15&#45;&gt;Node84</title>
+<g id="a_edge151_Node000084_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M338.7,-229.05C341.59,-228.6 344.44,-228.17 347.25,-227.75 488.72,-206.6 654.92,-184.75 744.98,-173.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="338.32,-225.56 328.98,-230.56 339.4,-232.48 338.32,-225.56"/>
 </a>
@@ -1017,20 +1017,20 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-2121.45" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _disturbanceField</text>
 </g>
-<!-- Node19&#45;&gt;Node54 -->
-<g id="edge93_Node000054_Node000019" class="edge">
-<title>Node19&#45;&gt;Node54</title>
-<g id="a_edge93_Node000054_Node000019"><a xlink:title=" ">
+<!-- Node19&#45;&gt;Node55 -->
+<g id="edge93_Node000055_Node000019" class="edge">
+<title>Node19&#45;&gt;Node55</title>
+<g id="a_edge93_Node000055_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1378.29,-1901.68C1396.74,-1845.35 1437.52,-1714.23 1456.5,-1600.75 1461.14,-1572.98 1456.4,-1369.56 1474.5,-1348 1501.9,-1315.37 1527.01,-1338.02 1567.5,-1324.75 1589.27,-1317.61 1612.98,-1308.04 1632.11,-1299.83"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1374.99,-1900.5 1375.18,-1911.09 1381.64,-1902.69 1374.99,-1900.5"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1351.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _disturbanceField</text>
 </g>
-<!-- Node19&#45;&gt;Node61 -->
-<g id="edge109_Node000061_Node000019" class="edge">
-<title>Node19&#45;&gt;Node61</title>
-<g id="a_edge109_Node000061_Node000019"><a xlink:title=" ">
+<!-- Node19&#45;&gt;Node62 -->
+<g id="edge109_Node000062_Node000019" class="edge">
+<title>Node19&#45;&gt;Node62</title>
+<g id="a_edge109_Node000062_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1388.53,-1903.92C1445.53,-1828.98 1609.9,-1612.92 1657.23,-1550.7"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1386,-1901.45 1382.74,-1911.53 1391.58,-1905.69 1386,-1901.45"/>
 </a>
@@ -1055,19 +1055,19 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node62 -->
-<g id="edge113_Node000062_Node000020" class="edge">
-<title>Node20&#45;&gt;Node62</title>
-<g id="a_edge113_Node000062_Node000020"><a xlink:title=" ">
+<!-- Node20&#45;&gt;Node63 -->
+<g id="edge113_Node000063_Node000020" class="edge">
+<title>Node20&#45;&gt;Node63</title>
+<g id="a_edge113_Node000063_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1053.67,-1472.04C1122.68,-1464.18 1225.08,-1455.93 1261.25,-1470.75 1304.35,-1488.41 1339.31,-1533.09 1356.09,-1557.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1053.5,-1468.54 1043.97,-1473.17 1054.31,-1475.49 1053.5,-1468.54"/>
 </a>
 </g>
 </g>
-<!-- Node20&#45;&gt;Node66 -->
-<g id="edge124_Node000066_Node000020" class="edge">
-<title>Node20&#45;&gt;Node66</title>
-<g id="a_edge124_Node000066_Node000020"><a xlink:title=" ">
+<!-- Node20&#45;&gt;Node67 -->
+<g id="edge124_Node000067_Node000020" class="edge">
+<title>Node20&#45;&gt;Node67</title>
+<g id="a_edge124_Node000067_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1052.92,-1474.17C1060.72,-1471.24 1068.09,-1467.22 1074.25,-1461.75 1092.55,-1445.52 1072.33,-1423.94 1092.25,-1409.75 1153.43,-1366.18 1187.37,-1396.23 1261.25,-1409.75 1285.36,-1414.16 1311.11,-1423.8 1331.15,-1432.51"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1052.04,-1470.78 1043.53,-1477.09 1054.12,-1477.47 1052.04,-1470.78"/>
 </a>
@@ -1092,19 +1092,19 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node21&#45;&gt;Node62 -->
-<g id="edge114_Node000062_Node000021" class="edge">
-<title>Node21&#45;&gt;Node62</title>
-<g id="a_edge114_Node000062_Node000021"><a xlink:title=" ">
+<!-- Node21&#45;&gt;Node63 -->
+<g id="edge114_Node000063_Node000021" class="edge">
+<title>Node21&#45;&gt;Node63</title>
+<g id="a_edge114_Node000063_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1077.72,-1722.07C1133.43,-1722.78 1204.61,-1716.74 1261.25,-1688.75 1305.52,-1666.88 1340.47,-1618.02 1356.81,-1591.94"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1078.03,-1718.58 1067.95,-1721.87 1077.88,-1725.58 1078.03,-1718.58"/>
 </a>
 </g>
 </g>
-<!-- Node21&#45;&gt;Node66 -->
-<g id="edge125_Node000066_Node000021" class="edge">
-<title>Node21&#45;&gt;Node66</title>
-<g id="a_edge125_Node000066_Node000021"><a xlink:title=" ">
+<!-- Node21&#45;&gt;Node67 -->
+<g id="edge125_Node000067_Node000021" class="edge">
+<title>Node21&#45;&gt;Node67</title>
+<g id="a_edge125_Node000067_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1019.42,-1691.25C1039.52,-1677.95 1066.31,-1662.15 1092.25,-1652.75 1163.83,-1626.82 1205.61,-1676.71 1261.25,-1624.75 1286.62,-1601.06 1263.27,-1579.56 1279.25,-1548.75 1296.27,-1515.95 1326.54,-1485.25 1346.66,-1466.98"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1017.7,-1688.19 1011.37,-1696.69 1021.62,-1693.98 1017.7,-1688.19"/>
 </a>
@@ -1170,20 +1170,20 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1869.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _displayConfig</text>
 </g>
-<!-- Node23&#45;&gt;Node62 -->
-<g id="edge116_Node000062_Node000023" class="edge">
-<title>Node23&#45;&gt;Node62</title>
-<g id="a_edge116_Node000062_Node000023"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node63 -->
+<g id="edge116_Node000063_Node000023" class="edge">
+<title>Node23&#45;&gt;Node63</title>
+<g id="a_edge116_Node000063_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1071.88,-1617.42C1136.91,-1608.01 1225.77,-1595.16 1288.92,-1586.03"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1071.74,-1613.9 1062.34,-1618.8 1072.74,-1620.83 1071.74,-1613.9"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1616.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _display</text>
 </g>
-<!-- Node23&#45;&gt;Node66 -->
-<g id="edge126_Node000066_Node000023" class="edge">
-<title>Node23&#45;&gt;Node66</title>
-<g id="a_edge126_Node000066_Node000023"><a xlink:title=" ">
+<!-- Node23&#45;&gt;Node67 -->
+<g id="edge126_Node000067_Node000023" class="edge">
+<title>Node23&#45;&gt;Node67</title>
+<g id="a_edge126_Node000067_Node000023"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1070.07,-1607.87C1071.53,-1606.58 1072.93,-1605.2 1074.25,-1603.75 1102.21,-1573.01 1063.3,-1541.81 1092.25,-1512 1106.13,-1497.71 1213.67,-1476.38 1289.97,-1462.77"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1068.23,-1604.88 1062.24,-1613.62 1072.38,-1610.52 1068.23,-1604.88"/>
 </a>
@@ -1247,20 +1247,20 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node99 -->
-<g id="Node000099" class="node">
-<title>Node99</title>
-<g id="a_Node000099"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayTicker.html" target="_top" xlink:title="Plays the plain balloons&#39; idle sway in one loop, in place of an Animator on each: a balloon&#39;s Animato...">
+<!-- Node100 -->
+<g id="Node000100" class="node">
+<title>Node100</title>
+<g id="a_Node000100"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayTicker.html" target="_top" xlink:title="Plays the plain balloons&#39; idle sway in one loop, in place of an Animator on each: a balloon&#39;s Animato...">
 <polygon fill="#fff0f0" stroke="red" points="1261.25,-335.5 1092.25,-335.5 1092.25,-302 1261.25,-302 1261.25,-335.5"/>
 <text xml:space="preserve" text-anchor="start" x="1100.25" y="-322" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Controller.</text>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-309.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonSwayTicker</text>
 </a>
 </g>
 </g>
-<!-- Node25&#45;&gt;Node99 -->
-<g id="edge181_Node000099_Node000025" class="edge">
-<title>Node25&#45;&gt;Node99</title>
-<g id="a_edge181_Node000099_Node000025"><a xlink:title=" ">
+<!-- Node25&#45;&gt;Node100 -->
+<g id="edge181_Node000100_Node000025" class="edge">
+<title>Node25&#45;&gt;Node100</title>
+<g id="a_edge181_Node000100_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M668.76,-1001.51C762.2,-971.14 968.89,-890.85 1074.25,-747.75 1172.94,-613.7 1177.2,-397.76 1176.25,-335.84"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="667.84,-998.12 659.38,-1004.5 669.97,-1004.79 667.84,-998.12"/>
 </a>
@@ -1296,20 +1296,20 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1929.79" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _coords</text>
 </g>
-<!-- Node27&#45;&gt;Node62 -->
-<g id="edge120_Node000062_Node000027" class="edge">
-<title>Node27&#45;&gt;Node62</title>
-<g id="a_edge120_Node000062_Node000027"><a xlink:title=" ">
+<!-- Node27&#45;&gt;Node63 -->
+<g id="edge120_Node000063_Node000027" class="edge">
+<title>Node27&#45;&gt;Node63</title>
+<g id="a_edge120_Node000063_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1085.78,-1767.65C1141.06,-1763.96 1209.05,-1752.14 1261.25,-1719.75 1311.8,-1688.39 1345.71,-1623.11 1359.68,-1591.98"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1085.84,-1764.14 1076.06,-1768.21 1086.25,-1771.13 1085.84,-1764.14"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1769.96" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _coords</text>
 </g>
-<!-- Node27&#45;&gt;Node66 -->
-<g id="edge131_Node000066_Node000027" class="edge">
-<title>Node27&#45;&gt;Node66</title>
-<g id="a_edge131_Node000066_Node000027"><a xlink:title=" ">
+<!-- Node27&#45;&gt;Node67 -->
+<g id="edge131_Node000067_Node000027" class="edge">
+<title>Node27&#45;&gt;Node67</title>
+<g id="a_edge131_Node000067_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1072.01,-1742.93C1072.78,-1742.22 1073.52,-1741.5 1074.25,-1740.75 1095.96,-1718.41 1068.91,-1693.64 1092.25,-1673 1149.05,-1622.78 1206.59,-1702.29 1261.25,-1649.75 1294.12,-1618.15 1259.4,-1589.8 1279.25,-1548.75 1295.34,-1515.48 1325.85,-1484.9 1346.28,-1466.79"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1070.17,-1739.93 1064.37,-1748.8 1074.43,-1745.49 1070.17,-1739.93"/>
 </a>
@@ -1346,10 +1346,10 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-1436.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _motionTicker</text>
 </g>
-<!-- Node29&#45;&gt;Node80 -->
-<g id="edge179_Node000080_Node000029" class="edge">
-<title>Node29&#45;&gt;Node80</title>
-<g id="a_edge179_Node000080_Node000029"><a xlink:title=" ">
+<!-- Node29&#45;&gt;Node81 -->
+<g id="edge179_Node000081_Node000029" class="edge">
+<title>Node29&#45;&gt;Node81</title>
+<g id="a_edge179_Node000081_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1740.24,-1170.9C1745.99,-1168.14 1751.57,-1165.09 1756.75,-1161.75 1821.13,-1120.22 1840.12,-1105.62 1877.5,-1038.75 1954.43,-901.13 1973.77,-705.38 1977.96,-646.89"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1738.86,-1167.68 1731.15,-1174.95 1741.71,-1174.07 1738.86,-1167.68"/>
 </a>
@@ -1714,20 +1714,20 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-2389.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _level</text>
 </g>
-<!-- Node46&#45;&gt;Node54 -->
-<g id="edge92_Node000054_Node000046" class="edge">
-<title>Node46&#45;&gt;Node54</title>
-<g id="a_edge92_Node000054_Node000046"><a xlink:title=" ">
+<!-- Node46&#45;&gt;Node55 -->
+<g id="edge92_Node000055_Node000046" class="edge">
+<title>Node46&#45;&gt;Node55</title>
+<g id="a_edge92_Node000055_Node000046"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1035.51,-1131.51C1094.32,-1109.55 1193.56,-1084.31 1261.25,-1129.75 1278.79,-1141.53 1262.87,-1160.4 1279.25,-1173.75 1380.28,-1256.09 1456.81,-1158.93 1567.5,-1227.75 1578.82,-1234.79 1574.8,-1243.8 1585.5,-1251.75 1592.78,-1257.16 1601.11,-1261.72 1609.63,-1265.52"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1034.5,-1128.15 1026.43,-1135.01 1037.02,-1134.68 1034.5,-1128.15"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1212.32" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _levelParams</text>
 </g>
-<!-- Node46&#45;&gt;Node59 -->
-<g id="edge103_Node000059_Node000046" class="edge">
-<title>Node46&#45;&gt;Node59</title>
-<g id="a_edge103_Node000059_Node000046"><a xlink:title=" ">
+<!-- Node46&#45;&gt;Node60 -->
+<g id="edge103_Node000060_Node000046" class="edge">
+<title>Node46&#45;&gt;Node60</title>
+<g id="a_edge103_Node000060_Node000046"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1067.72,-1155.99C1143.41,-1159.77 1246.84,-1167.16 1261.25,-1179.75 1287.39,-1202.59 1254.06,-1231.87 1279.25,-1255.75 1302.87,-1278.15 1541.2,-1288.82 1567.5,-1308 1581.24,-1318.02 1571.65,-1331.89 1585.5,-1341.75 1610.54,-1359.57 1790.51,-1382.53 1898.2,-1394.91"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1067.97,-1152.5 1057.81,-1155.51 1067.63,-1159.49 1067.97,-1152.5"/>
 </a>
@@ -1774,340 +1774,340 @@ var sectionId = 'dynsection-1';
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-2946" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _selector</text>
 </g>
-<!-- Node51 -->
-<g id="Node000051" class="node">
-<title>Node51</title>
-<g id="a_Node000051"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" target="_top" xlink:title="A template picked for the board, each of its parts planned (TemplateSelector).">
+<!-- Node52 -->
+<g id="Node000052" class="node">
+<title>Node52</title>
+<g id="a_Node000052"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" target="_top" xlink:title="A template picked for the board, each of its parts planned (TemplateSelector).">
 <polygon fill="white" stroke="#666666" points="1071.25,-2907.5 900,-2907.5 900,-2874 1071.25,-2874 1071.25,-2907.5"/>
 <text xml:space="preserve" text-anchor="start" x="908" y="-2894" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-2881.25" font-family="Helvetica,sans-Serif" font-size="10.00">TemplatePlan</text>
 </a>
 </g>
 </g>
-<!-- Node51&#45;&gt;Node45 -->
-<g id="edge85_Node000045_Node000051" class="edge">
-<title>Node51&#45;&gt;Node45</title>
-<g id="a_edge85_Node000045_Node000051"><a xlink:title=" ">
+<!-- Node52&#45;&gt;Node45 -->
+<g id="edge85_Node000045_Node000052" class="edge">
+<title>Node52&#45;&gt;Node45</title>
+<g id="a_edge85_Node000045_Node000052"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1082.84,-2902.39C1135.57,-2908.95 1202.07,-2917.51 1261.25,-2926 1267.96,-2926.96 1274.9,-2927.99 1281.87,-2929.05"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1083.31,-2898.92 1072.96,-2901.17 1082.45,-2905.87 1083.31,-2898.92"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-2929.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _plan</text>
 </g>
-<!-- Node52 -->
-<g id="Node000052" class="node">
-<title>Node52</title>
-<g id="a_Node000052"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" target="_top" xlink:title="A set of formations that stand together, and when it may be picked: where, from and to which level,...">
+<!-- Node53 -->
+<g id="Node000053" class="node">
+<title>Node53</title>
+<g id="a_Node000053"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" target="_top" xlink:title="A set of formations that stand together, and when it may be picked: where, from and to which level,...">
 <polygon fill="#fff0f0" stroke="red" points="1063.38,-2855.5 907.88,-2855.5 907.88,-2822 1063.38,-2822 1063.38,-2855.5"/>
 <text xml:space="preserve" text-anchor="start" x="915.88" y="-2842" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-2829.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.FormationTemplate</text>
 </a>
 </g>
 </g>
-<!-- Node52&#45;&gt;Node45 -->
-<g id="edge86_Node000045_Node000052" class="edge">
-<title>Node52&#45;&gt;Node45</title>
-<g id="a_edge86_Node000045_Node000052"><a xlink:title=" ">
+<!-- Node53&#45;&gt;Node45 -->
+<g id="edge86_Node000045_Node000053" class="edge">
+<title>Node53&#45;&gt;Node45</title>
+<g id="a_edge86_Node000045_Node000053"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1075.06,-2847.75C1129.73,-2854.99 1200.78,-2867.43 1261.25,-2888 1289.21,-2897.51 1318.89,-2913.48 1339.65,-2925.72"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1075.51,-2844.28 1065.15,-2846.48 1074.62,-2851.22 1075.51,-2844.28"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-2891.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _standing</text>
 </g>
-<!-- Node54&#45;&gt;Node1 -->
-<g id="edge87_Node000001_Node000054" class="edge">
-<title>Node54&#45;&gt;Node1</title>
-<g id="a_edge87_Node000001_Node000054"><a xlink:title=" ">
+<!-- Node55&#45;&gt;Node1 -->
+<g id="edge87_Node000001_Node000055" class="edge">
+<title>Node55&#45;&gt;Node1</title>
+<g id="a_edge87_Node000001_Node000055"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1764.09,-1268.54C1940.55,-1241.29 2323.92,-1182.07 2491.21,-1156.23"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1763.62,-1265.08 1754.27,-1270.06 1764.69,-1271.99 1763.62,-1265.08"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-1221.31" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _factory</text>
 </g>
-<!-- Node55 -->
-<g id="Node000055" class="node">
-<title>Node55</title>
-<g id="a_Node000055"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" target="_top" xlink:title=" ">
+<!-- Node56 -->
+<g id="Node000056" class="node">
+<title>Node56</title>
+<g id="a_Node000056"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1059.25,-1082.5 912,-1082.5 912,-1049 1059.25,-1049 1059.25,-1082.5"/>
 <text xml:space="preserve" text-anchor="start" x="920" y="-1069" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1056.25" font-family="Helvetica,sans-Serif" font-size="10.00">Palette.IGamePalette</text>
 </a>
 </g>
 </g>
-<!-- Node55&#45;&gt;Node54 -->
-<g id="edge88_Node000054_Node000055" class="edge">
-<title>Node55&#45;&gt;Node54</title>
-<g id="a_edge88_Node000054_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node55 -->
+<g id="edge88_Node000055_Node000056" class="edge">
+<title>Node56&#45;&gt;Node55</title>
+<g id="a_edge88_Node000055_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1070.96,-1067.92C1125.37,-1069.84 1197.61,-1073.38 1261.25,-1079.75 1348.56,-1088.49 1370.67,-1090.75 1456.5,-1109 1506.57,-1119.65 1533.36,-1101.6 1567.5,-1139.75 1601.12,-1177.32 1553.43,-1212.85 1585.5,-1251.75 1590.08,-1257.3 1595.74,-1261.86 1601.96,-1265.6"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1071.25,-1064.42 1061.14,-1067.58 1071.01,-1071.42 1071.25,-1064.42"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1112.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node59 -->
-<g id="edge105_Node000059_Node000055" class="edge">
-<title>Node55&#45;&gt;Node59</title>
-<g id="a_edge105_Node000059_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node60 -->
+<g id="edge105_Node000060_Node000056" class="edge">
+<title>Node56&#45;&gt;Node60</title>
+<g id="a_edge105_Node000060_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1070.95,-1064.88C1078.16,-1064.83 1085.33,-1064.78 1092.25,-1064.75 1254.24,-1063.98 1295.49,-1059.91 1456.5,-1077.75 1481.31,-1080.5 1549.93,-1077.26 1567.5,-1095 1606.61,-1134.49 1547.68,-1178.02 1585.5,-1218.75 1638.55,-1275.88 1681.29,-1237.16 1756.75,-1256.75 1810.95,-1270.82 1830.05,-1263.01 1877.5,-1292.75 1917.33,-1317.71 1951.33,-1362.45 1968,-1386.81"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1071.12,-1061.38 1061.15,-1064.96 1071.18,-1068.38 1071.12,-1061.38"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1098.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node61 -->
-<g id="edge108_Node000061_Node000055" class="edge">
-<title>Node55&#45;&gt;Node61</title>
-<g id="a_edge108_Node000061_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node62 -->
+<g id="edge108_Node000062_Node000056" class="edge">
+<title>Node56&#45;&gt;Node62</title>
+<g id="a_edge108_Node000062_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1070.8,-1075.25C1149,-1084.44 1254.42,-1097.97 1261.25,-1104.75 1299.82,-1143.07 1251.97,-1178.72 1279.25,-1225.75 1325.19,-1304.97 1563.1,-1464.21 1643.53,-1516.6"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1071.32,-1071.78 1060.98,-1074.1 1070.51,-1078.74 1071.32,-1071.78"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1387.81" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node62 -->
-<g id="edge117_Node000062_Node000055" class="edge">
-<title>Node55&#45;&gt;Node62</title>
-<g id="a_edge117_Node000062_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node63 -->
+<g id="edge117_Node000063_Node000056" class="edge">
+<title>Node56&#45;&gt;Node63</title>
+<g id="a_edge117_Node000063_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1032.72,-1088.58C1048.09,-1098.34 1063.92,-1111.13 1074.25,-1126.75 1095.8,-1159.32 1065.49,-1184.31 1092.25,-1212.75 1145.62,-1269.46 1211.49,-1199.1 1261.25,-1259 1292.14,-1296.18 1260.26,-1431.3 1279.25,-1475.75 1293.68,-1509.52 1324.3,-1539.75 1345.24,-1557.67"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1034.93,-1085.82 1024.56,-1083.67 1031.32,-1091.82 1034.93,-1085.82"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1262.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node66 -->
-<g id="edge127_Node000066_Node000055" class="edge">
-<title>Node55&#45;&gt;Node66</title>
-<g id="a_edge127_Node000066_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node67 -->
+<g id="edge127_Node000067_Node000056" class="edge">
+<title>Node56&#45;&gt;Node67</title>
+<g id="a_edge127_Node000067_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1045.64,-1086.84C1118.17,-1114.02 1234.9,-1162.26 1261.25,-1200 1305.94,-1264.02 1243,-1305.6 1279.25,-1374.75 1292.17,-1399.4 1316.89,-1419.4 1336.79,-1432.52"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1047.28,-1083.72 1036.69,-1083.52 1044.84,-1090.28 1047.28,-1083.72"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1203.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node80 -->
-<g id="edge175_Node000080_Node000055" class="edge">
-<title>Node55&#45;&gt;Node80</title>
-<g id="a_edge175_Node000080_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node81 -->
+<g id="edge175_Node000081_Node000056" class="edge">
+<title>Node56&#45;&gt;Node81</title>
+<g id="a_edge175_Node000081_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M997.19,-1038.24C1023.16,-970.7 1088.3,-801.81 1092.25,-796.75 1155.05,-716.39 1183.51,-698.9 1279.25,-663.75 1361.01,-633.73 1387.48,-650.73 1474.5,-647 1515.8,-645.23 1532.43,-625.13 1567.5,-647 1582.93,-656.62 1570.07,-674.13 1585.5,-683.75 1650.08,-724.03 1680.87,-689.68 1756.75,-683.75 1810.91,-679.51 1824.78,-677.88 1877.5,-664.75 1896.49,-660.02 1916.98,-653.28 1934.54,-646.98"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="993.96,-1036.89 993.64,-1047.48 1000.49,-1039.4 993.96,-1036.89"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-650.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node55&#45;&gt;Node91 -->
-<g id="edge164_Node000091_Node000055" class="edge">
-<title>Node55&#45;&gt;Node91</title>
-<g id="a_edge164_Node000091_Node000055"><a xlink:title=" ">
+<!-- Node56&#45;&gt;Node92 -->
+<g id="edge164_Node000092_Node000056" class="edge">
+<title>Node56&#45;&gt;Node92</title>
+<g id="a_edge164_Node000092_Node000056"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1004.93,-1039.46C1046.26,-982.49 1153.09,-848.12 1279.25,-790 1293.12,-783.61 1478.7,-765.5 1589.08,-755.18"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1002.28,-1037.14 999.3,-1047.31 1007.97,-1041.22 1002.28,-1037.14"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-793.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _palette</text>
 </g>
-<!-- Node56 -->
-<g id="Node000056" class="node">
-<title>Node56</title>
-<g id="a_Node000056"><a xlink:href="classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" target="_top" xlink:title=" ">
+<!-- Node57 -->
+<g id="Node000057" class="node">
+<title>Node57</title>
+<g id="a_Node000057"><a xlink:href="classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1437.75,-987.5 1298,-987.5 1298,-954 1437.75,-954 1437.75,-987.5"/>
 <text xml:space="preserve" text-anchor="start" x="1306" y="-974" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Pool.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-961.25" font-family="Helvetica,sans-Serif" font-size="10.00">PoolManager</text>
 </a>
 </g>
 </g>
-<!-- Node56&#45;&gt;Node1 -->
-<g id="edge99_Node000001_Node000056" class="edge">
-<title>Node56&#45;&gt;Node1</title>
-<g id="a_edge99_Node000001_Node000056"><a xlink:title=" ">
+<!-- Node57&#45;&gt;Node1 -->
+<g id="edge99_Node000001_Node000057" class="edge">
+<title>Node57&#45;&gt;Node1</title>
+<g id="a_edge99_Node000001_Node000057"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1449.25,-970.31C1496.51,-971.79 1550.28,-977.07 1567.5,-992.75 1596.7,-1019.33 1556.51,-1052.94 1585.5,-1079.75 1623.22,-1114.64 1963.82,-1113.61 2186,-1124.75 2291.37,-1130.03 2412.94,-1136 2491.04,-1139.81"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1449.63,-966.82 1439.54,-970.06 1449.45,-973.81 1449.63,-966.82"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-1123.12" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
-<!-- Node56&#45;&gt;Node54 -->
-<g id="edge89_Node000054_Node000056" class="edge">
-<title>Node56&#45;&gt;Node54</title>
-<g id="a_edge89_Node000054_Node000056"><a xlink:title=" ">
+<!-- Node57&#45;&gt;Node55 -->
+<g id="edge89_Node000055_Node000057" class="edge">
+<title>Node57&#45;&gt;Node55</title>
+<g id="a_edge89_Node000055_Node000057"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1417.47,-992.62C1475.49,-1018.83 1565.1,-1059.67 1567.5,-1063 1608.3,-1119.49 1550.93,-1158.25 1585.5,-1218.75 1597.02,-1238.9 1617.7,-1254.72 1635.73,-1265.59"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1418.96,-989.45 1408.41,-988.53 1416.08,-995.83 1418.96,-989.45"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1066.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
-<!-- Node56&#45;&gt;Node59 -->
-<g id="edge106_Node000059_Node000056" class="edge">
-<title>Node56&#45;&gt;Node59</title>
-<g id="a_edge106_Node000059_Node000056"><a xlink:title=" ">
+<!-- Node57&#45;&gt;Node60 -->
+<g id="edge106_Node000060_Node000057" class="edge">
+<title>Node57&#45;&gt;Node60</title>
+<g id="a_edge106_Node000060_Node000057"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1449.26,-985.49C1500.54,-995.62 1558.95,-1008.8 1567.5,-1017.75 1597.19,-1048.81 1555.87,-1081.63 1585.5,-1112.75 1639.48,-1169.45 1684.95,-1122.79 1756.75,-1154 1815.73,-1179.64 1833.07,-1187.25 1877.5,-1233.75 1923.33,-1281.71 1957.75,-1353.98 1971.91,-1386.65"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1450.08,-982.08 1439.6,-983.6 1448.74,-988.95 1450.08,-982.08"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1157.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
-<!-- Node56&#45;&gt;Node80 -->
-<g id="edge178_Node000080_Node000056" class="edge">
-<title>Node56&#45;&gt;Node80</title>
-<g id="a_edge178_Node000080_Node000056"><a xlink:title=" ">
+<!-- Node57&#45;&gt;Node81 -->
+<g id="edge178_Node000081_Node000057" class="edge">
+<title>Node57&#45;&gt;Node81</title>
+<g id="a_edge178_Node000081_Node000057"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1449.71,-967.2C1584.73,-960.58 1844.67,-944.63 1877.5,-918.75 1965.63,-849.3 1977.43,-698 1978.86,-646.96"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1449.56,-963.7 1439.74,-967.68 1449.9,-970.69 1449.56,-963.7"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-962.31" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
-<!-- Node56&#45;&gt;Node91 -->
-<g id="edge166_Node000091_Node000056" class="edge">
-<title>Node56&#45;&gt;Node91</title>
-<g id="a_edge166_Node000091_Node000056"><a xlink:title=" ">
+<!-- Node57&#45;&gt;Node92 -->
+<g id="edge166_Node000092_Node000057" class="edge">
+<title>Node57&#45;&gt;Node92</title>
+<g id="a_edge166_Node000092_Node000057"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1408.76,-947.78C1452.42,-920.97 1522.24,-873.08 1567.5,-816.75 1579.2,-802.18 1571.7,-791.35 1585.5,-778.75 1591.51,-773.27 1598.57,-768.73 1606,-764.98"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1407.09,-944.69 1400.35,-952.86 1410.71,-950.68 1407.09,-944.69"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-904.03" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
-<!-- Node57 -->
-<g id="Node000057" class="node">
-<title>Node57</title>
-<g id="a_Node000057"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerContext.html" target="_top" xlink:title="Shared collaborators bundled so the per&#45;balloon constructor avoids a dozen wiring arguments.">
+<!-- Node58 -->
+<g id="Node000058" class="node">
+<title>Node58</title>
+<g id="a_Node000058"><a xlink:href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerContext.html" target="_top" xlink:title="Shared collaborators bundled so the per&#45;balloon constructor avoids a dozen wiring arguments.">
 <polygon fill="white" stroke="#666666" points="1452.38,-1164.5 1283.38,-1164.5 1283.38,-1131 1452.38,-1131 1452.38,-1164.5"/>
 <text xml:space="preserve" text-anchor="start" x="1291.38" y="-1151" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Controller.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-1138.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonControllerContext</text>
 </a>
 </g>
 </g>
-<!-- Node57&#45;&gt;Node54 -->
-<g id="edge94_Node000054_Node000057" class="edge">
-<title>Node57&#45;&gt;Node54</title>
-<g id="a_edge94_Node000054_Node000057"><a xlink:title=" ">
+<!-- Node58&#45;&gt;Node55 -->
+<g id="edge94_Node000055_Node000058" class="edge">
+<title>Node58&#45;&gt;Node55</title>
+<g id="a_edge94_Node000055_Node000058"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1464.01,-1138.63C1500.44,-1140.22 1539.85,-1148.89 1567.5,-1174 1593.76,-1197.85 1562.02,-1225.17 1585.5,-1251.75 1590.37,-1257.26 1596.3,-1261.79 1602.75,-1265.52"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1464.41,-1135.14 1454.33,-1138.39 1464.24,-1142.14 1464.41,-1135.14"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1177.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _controllerContext</text>
 </g>
-<!-- Node58 -->
-<g id="Node000058" class="node">
-<title>Node58</title>
-<g id="a_Node000058"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Level_1_1ILevelPacingConfiguration.html" target="_top" xlink:title="Level pacing; read by LevelDifficultyResolver (and by the balloon spawner&#39;s pool prewarm,...">
+<!-- Node59 -->
+<g id="Node000059" class="node">
+<title>Node59</title>
+<g id="a_Node000059"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Level_1_1ILevelPacingConfiguration.html" target="_top" xlink:title="Level pacing; read by LevelDifficultyResolver (and by the balloon spawner&#39;s pool prewarm,...">
 <polygon fill="white" stroke="#666666" points="2361,-1011.5 2189.75,-1011.5 2189.75,-978 2361,-978 2361,-1011.5"/>
 <text xml:space="preserve" text-anchor="start" x="2197.75" y="-998" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-985.25" font-family="Helvetica,sans-Serif" font-size="10.00">Level.ILevelPacingConfiguration</text>
 </a>
 </g>
 </g>
-<!-- Node58&#45;&gt;Node1 -->
-<g id="edge97_Node000001_Node000058" class="edge">
-<title>Node58&#45;&gt;Node1</title>
-<g id="a_edge97_Node000001_Node000058"><a xlink:title=" ">
+<!-- Node59&#45;&gt;Node1 -->
+<g id="edge97_Node000001_Node000059" class="edge">
+<title>Node59&#45;&gt;Node1</title>
+<g id="a_edge97_Node000001_Node000059"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2372.61,-1005.26C2406.12,-1011.85 2442.95,-1022.57 2473.5,-1040 2511.9,-1061.91 2544.52,-1103.51 2560.83,-1126.83"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2373.35,-1001.84 2362.88,-1003.46 2372.07,-1008.72 2373.35,-1001.84"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-1043.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _pacing</text>
 </g>
-<!-- Node59&#45;&gt;Node1 -->
-<g id="edge100_Node000001_Node000059" class="edge">
-<title>Node59&#45;&gt;Node1</title>
-<g id="a_edge100_Node000001_Node000059"><a xlink:title=" ">
+<!-- Node60&#45;&gt;Node1 -->
+<g id="edge100_Node000001_Node000060" class="edge">
+<title>Node60&#45;&gt;Node1</title>
+<g id="a_edge100_Node000001_Node000060"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2073.31,-1413.02C2179.62,-1418.8 2354.85,-1412.8 2473.5,-1328.75 2532.59,-1286.89 2559.33,-1198.32 2568.31,-1160.96"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2073.67,-1409.53 2063.48,-1412.43 2073.26,-1416.52 2073.67,-1409.53"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-1416.36" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _rejectedBalloon</text>
 </g>
-<!-- Node60 -->
-<g id="Node000060" class="node">
-<title>Node60</title>
-<g id="a_Node000060"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings.html" target="_top" xlink:title="Tuning for the overflow pile below the grid (rejected balloons) — see Balloon/Spawner/RejectedBalloon...">
+<!-- Node61 -->
+<g id="Node000061" class="node">
+<title>Node61</title>
+<g id="a_Node000061"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1IOverflowSettings.html" target="_top" xlink:title="Tuning for the overflow pile below the grid (rejected balloons) — see Balloon/Spawner/RejectedBalloon...">
 <polygon fill="white" stroke="#666666" points="1744.75,-2030.5 1597.5,-2030.5 1597.5,-1997 1744.75,-1997 1744.75,-2030.5"/>
 <text xml:space="preserve" text-anchor="start" x="1605.5" y="-2017" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-2004.25" font-family="Helvetica,sans-Serif" font-size="10.00">IOverflowSettings</text>
 </a>
 </g>
 </g>
-<!-- Node60&#45;&gt;Node59 -->
-<g id="edge104_Node000059_Node000060" class="edge">
-<title>Node60&#45;&gt;Node59</title>
-<g id="a_edge104_Node000059_Node000060"><a xlink:title=" ">
+<!-- Node61&#45;&gt;Node60 -->
+<g id="edge104_Node000060_Node000061" class="edge">
+<title>Node61&#45;&gt;Node60</title>
+<g id="a_edge104_Node000060_Node000061"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1756.14,-2005.71C1808.87,-1999.88 1868.54,-1991.5 1877.5,-1982.75 1960.46,-1901.73 1976.12,-1508.3 1978.59,-1420.95"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1756.08,-2002.2 1746.51,-2006.76 1756.83,-2009.16 1756.08,-2002.2"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-2006.13" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _settings</text>
 </g>
-<!-- Node61&#45;&gt;Node59 -->
-<g id="edge107_Node000059_Node000061" class="edge">
-<title>Node61&#45;&gt;Node59</title>
-<g id="a_edge107_Node000059_Node000061"><a xlink:title=" ">
+<!-- Node62&#45;&gt;Node60 -->
+<g id="edge107_Node000060_Node000062" class="edge">
+<title>Node62&#45;&gt;Node60</title>
+<g id="a_edge107_Node000060_Node000062"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1723,-1512.2C1783.43,-1486.6 1883,-1444.42 1938.48,-1420.92"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1721.8,-1508.91 1713.95,-1516.03 1724.53,-1515.35 1721.8,-1508.91"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-1491.24" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _popPresenter</text>
 </g>
-<!-- Node62&#45;&gt;Node61 -->
-<g id="edge110_Node000061_Node000062" class="edge">
-<title>Node62&#45;&gt;Node61</title>
-<g id="a_edge110_Node000061_Node000062"><a xlink:title=" ">
+<!-- Node63&#45;&gt;Node62 -->
+<g id="edge110_Node000062_Node000063" class="edge">
+<title>Node63&#45;&gt;Node62</title>
+<g id="a_edge110_Node000062_Node000063"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1458.07,-1562.61C1498.59,-1557.1 1546.27,-1550.61 1586.14,-1545.18"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1457.78,-1559.12 1448.35,-1563.93 1458.73,-1566.05 1457.78,-1559.12"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1563.57" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _smokeField</text>
 </g>
-<!-- Node63 -->
-<g id="Node000063" class="node">
-<title>Node63</title>
-<g id="a_Node000063"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings.html" target="_top" xlink:title="Read&#45;only tuning for the smoke field (see SmokeFieldService).">
+<!-- Node64 -->
+<g id="Node000064" class="node">
+<title>Node64</title>
+<g id="a_Node000064"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings.html" target="_top" xlink:title="Read&#45;only tuning for the smoke field (see SmokeFieldService).">
 <polygon fill="white" stroke="#666666" points="1061.12,-1594.5 910.12,-1594.5 910.12,-1561 1061.12,-1561 1061.12,-1594.5"/>
 <text xml:space="preserve" text-anchor="start" x="918.12" y="-1581" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1568.25" font-family="Helvetica,sans-Serif" font-size="10.00">Effects.ISmokeFieldSettings</text>
 </a>
 </g>
 </g>
-<!-- Node63&#45;&gt;Node62 -->
-<g id="edge115_Node000062_Node000063" class="edge">
-<title>Node63&#45;&gt;Node62</title>
-<g id="a_edge115_Node000062_Node000063"><a xlink:title=" ">
+<!-- Node64&#45;&gt;Node63 -->
+<g id="edge115_Node000063_Node000064" class="edge">
+<title>Node64&#45;&gt;Node63</title>
+<g id="a_edge115_Node000063_Node000064"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1072.57,-1576.24C1079.23,-1576.15 1085.85,-1576.07 1092.25,-1576 1158.64,-1575.3 1234.06,-1574.99 1289.04,-1574.86"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1072.81,-1572.74 1062.86,-1576.38 1072.91,-1579.74 1072.81,-1572.74"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1579.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _settings</text>
 </g>
-<!-- Node64 -->
-<g id="Node000064" class="node">
-<title>Node64</title>
-<g id="a_Node000064"><a xlink:href="interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html" target="_top" xlink:title="The scenario the backdrop is on (sky or ground), and whether it got there by a cut or a mist reveal.">
+<!-- Node65 -->
+<g id="Node000065" class="node">
+<title>Node65</title>
+<g id="a_Node000065"><a xlink:href="interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html" target="_top" xlink:title="The scenario the backdrop is on (sky or ground), and whether it got there by a cut or a mist reveal.">
 <polygon fill="white" stroke="#666666" points="1064.5,-1452.5 906.75,-1452.5 906.75,-1419 1064.5,-1419 1064.5,-1452.5"/>
 <text xml:space="preserve" text-anchor="start" x="914.75" y="-1439" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.IActive</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1426.25" font-family="Helvetica,sans-Serif" font-size="10.00">Scenario</text>
 </a>
 </g>
 </g>
-<!-- Node64&#45;&gt;Node62 -->
-<g id="edge118_Node000062_Node000064" class="edge">
-<title>Node64&#45;&gt;Node62</title>
-<g id="a_edge118_Node000062_Node000064"><a xlink:title=" ">
+<!-- Node65&#45;&gt;Node63 -->
+<g id="edge118_Node000063_Node000065" class="edge">
+<title>Node65&#45;&gt;Node63</title>
+<g id="a_edge118_Node000063_Node000065"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1076.08,-1418.49C1132.92,-1412.27 1205.93,-1413.44 1261.25,-1446 1274.57,-1453.84 1270.09,-1463.3 1279.25,-1475.75 1301.69,-1506.26 1331.61,-1538.56 1350.04,-1557.68"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1075.95,-1414.98 1066.44,-1419.65 1076.78,-1421.93 1075.95,-1414.98"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1449.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _scenario</text>
 </g>
-<!-- Node65 -->
-<g id="Node000065" class="node">
-<title>Node65</title>
-<g id="a_Node000065"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html" target="_top" xlink:title="Holds the smoke field&#39;s GPU resources: ping&#45;pong RTs and blit&#45;and&#45;swap, separate from SmokeFieldServi...">
+<!-- Node66 -->
+<g id="Node000066" class="node">
+<title>Node66</title>
+<g id="a_Node000066"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html" target="_top" xlink:title="Holds the smoke field&#39;s GPU resources: ping&#45;pong RTs and blit&#45;and&#45;swap, separate from SmokeFieldServi...">
 <polygon fill="white" stroke="#666666" points="1064.12,-1542.5 907.12,-1542.5 907.12,-1509 1064.12,-1509 1064.12,-1542.5"/>
 <text xml:space="preserve" text-anchor="start" x="915.12" y="-1529" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Smoke</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1516.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldResources</text>
 </a>
 </g>
 </g>
-<!-- Node65&#45;&gt;Node62 -->
-<g id="edge119_Node000062_Node000065" class="edge">
-<title>Node65&#45;&gt;Node62</title>
-<g id="a_edge119_Node000062_Node000065"><a xlink:title=" ">
+<!-- Node66&#45;&gt;Node63 -->
+<g id="edge119_Node000063_Node000066" class="edge">
+<title>Node66&#45;&gt;Node63</title>
+<g id="a_edge119_Node000063_Node000066"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1075.64,-1527.54C1129.66,-1529.74 1199.8,-1534.6 1261.25,-1545.25 1278.42,-1548.23 1296.8,-1552.84 1313.35,-1557.55"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1076.01,-1524.05 1065.88,-1527.16 1075.74,-1531.04 1076.01,-1524.05"/>
 </a>
@@ -2115,279 +2115,279 @@ var sectionId = 'dynsection-1';
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1561.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _inkResources</text>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1548.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_resources</text>
 </g>
-<!-- Node66&#45;&gt;Node61 -->
-<g id="edge121_Node000061_Node000066" class="edge">
-<title>Node66&#45;&gt;Node61</title>
-<g id="a_edge121_Node000061_Node000066"><a xlink:title=" ">
+<!-- Node67&#45;&gt;Node62 -->
+<g id="edge121_Node000062_Node000067" class="edge">
+<title>Node67&#45;&gt;Node62</title>
+<g id="a_edge121_Node000062_Node000067"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1441.52,-1470.01C1492.57,-1484.24 1560.11,-1503.07 1608.52,-1516.57"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1442.59,-1466.67 1432.02,-1467.36 1440.71,-1473.42 1442.59,-1466.67"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1507.43" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _sceneLightField</text>
 </g>
-<!-- Node66&#45;&gt;Node80 -->
-<g id="edge182_Node000080_Node000066" class="edge">
-<title>Node66&#45;&gt;Node80</title>
-<g id="a_edge182_Node000080_Node000066"><a xlink:title=" ">
+<!-- Node67&#45;&gt;Node81 -->
+<g id="edge182_Node000081_Node000067" class="edge">
+<title>Node67&#45;&gt;Node81</title>
+<g id="a_edge182_Node000081_Node000067"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1457.37,-1438.01C1543.56,-1422.33 1673.44,-1386.82 1756.75,-1308.75 1771.27,-1295.14 1763.45,-1284.13 1774.75,-1267.75 1811.11,-1215.04 1847.34,-1223.24 1877.5,-1166.75 1902.89,-1119.2 1963.18,-732.91 1976.41,-646.75"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1456.76,-1434.57 1447.52,-1439.75 1457.98,-1441.46 1456.76,-1434.57"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1406.36" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _lightField</text>
 </g>
-<!-- Node66&#45;&gt;Node91 -->
-<g id="edge167_Node000091_Node000066" class="edge">
-<title>Node66&#45;&gt;Node91</title>
-<g id="a_edge167_Node000091_Node000066"><a xlink:title=" ">
+<!-- Node67&#45;&gt;Node92 -->
+<g id="edge167_Node000092_Node000067" class="edge">
+<title>Node67&#45;&gt;Node92</title>
+<g id="a_edge167_Node000092_Node000067"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1406.62,-1426.4C1424.5,-1413.39 1444.52,-1395.6 1456.5,-1374.75 1478.73,-1336.07 1452.93,-1315.05 1474.5,-1276 1501.61,-1226.92 1543.81,-1241.57 1567.5,-1190.75 1586.86,-1149.22 1558.44,-815.73 1585.5,-778.75 1589.57,-773.19 1594.73,-768.63 1600.5,-764.89"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1404.95,-1423.3 1398.76,-1431.9 1408.96,-1429.04 1404.95,-1423.3"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-1279.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _lightField</text>
 </g>
-<!-- Node67 -->
-<g id="Node000067" class="node">
-<title>Node67</title>
-<g id="a_Node000067"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html" target="_top" xlink:title="Read&#45;only tuning for the scene&#45;light field (see Milestone 3).">
+<!-- Node68 -->
+<g id="Node000068" class="node">
+<title>Node68</title>
+<g id="a_Node000068"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html" target="_top" xlink:title="Read&#45;only tuning for the scene&#45;light field (see Milestone 3).">
 <polygon fill="white" stroke="#666666" points="1071.25,-1296.5 900,-1296.5 900,-1263 1071.25,-1263 1071.25,-1296.5"/>
 <text xml:space="preserve" text-anchor="start" x="908" y="-1283" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1270.25" font-family="Helvetica,sans-Serif" font-size="10.00">Effects.ISceneLightFieldSettings</text>
 </a>
 </g>
 </g>
-<!-- Node67&#45;&gt;Node66 -->
-<g id="edge128_Node000066_Node000067" class="edge">
-<title>Node67&#45;&gt;Node66</title>
-<g id="a_edge128_Node000066_Node000067"><a xlink:title=" ">
+<!-- Node68&#45;&gt;Node67 -->
+<g id="edge128_Node000067_Node000068" class="edge">
+<title>Node68&#45;&gt;Node67</title>
+<g id="a_edge128_Node000067_Node000068"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1082.82,-1276.17C1151.43,-1275.78 1235.85,-1280.46 1261.25,-1304 1297.18,-1337.3 1248.92,-1374.28 1279.25,-1412.75 1285.79,-1421.05 1294.54,-1427.51 1303.98,-1432.54"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1083,-1272.67 1073.04,-1276.26 1083.07,-1279.66 1083,-1272.67"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1307.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _settings</text>
 </g>
-<!-- Node68 -->
-<g id="Node000068" class="node">
-<title>Node68</title>
-<g id="a_Node000068"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" target="_top" xlink:title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get.">
+<!-- Node69 -->
+<g id="Node000069" class="node">
+<title>Node69</title>
+<g id="a_Node000069"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" target="_top" xlink:title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get.">
 <polygon fill="white" stroke="#666666" points="1061.88,-1400.5 909.38,-1400.5 909.38,-1367 1061.88,-1367 1061.88,-1400.5"/>
 <text xml:space="preserve" text-anchor="start" x="917.38" y="-1387" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Quality.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1374.25" font-family="Helvetica,sans-Serif" font-size="10.00">IGraphicsQuality</text>
 </a>
 </g>
 </g>
-<!-- Node68&#45;&gt;Node66 -->
-<g id="edge129_Node000066_Node000068" class="edge">
-<title>Node68&#45;&gt;Node66</title>
-<g id="a_edge129_Node000066_Node000068"><a xlink:title=" ">
+<!-- Node69&#45;&gt;Node67 -->
+<g id="edge129_Node000067_Node000069" class="edge">
+<title>Node69&#45;&gt;Node67</title>
+<g id="a_edge129_Node000067_Node000069"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1073.35,-1368.47C1142.1,-1358.34 1231.39,-1350.18 1261.25,-1370 1278.42,-1381.4 1264.68,-1398.17 1279.25,-1412.75 1287.54,-1421.04 1297.97,-1427.58 1308.71,-1432.7"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1072.93,-1365 1063.57,-1369.95 1073.98,-1371.92 1072.93,-1365"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1373.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _quality</text>
 </g>
-<!-- Node69 -->
-<g id="Node000069" class="node">
-<title>Node69</title>
-<g id="a_Node000069"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" target="_top" xlink:title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,...">
+<!-- Node70 -->
+<g id="Node000070" class="node">
+<title>Node70</title>
+<g id="a_Node000070"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" target="_top" xlink:title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,...">
 <polygon fill="white" stroke="#666666" points="1070.5,-1348.5 900.75,-1348.5 900.75,-1315 1070.5,-1315 1070.5,-1348.5"/>
 <text xml:space="preserve" text-anchor="start" x="908.75" y="-1335" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
 <text xml:space="preserve" text-anchor="middle" x="985.62" y="-1322.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.SceneLightFieldResources</text>
 </a>
 </g>
 </g>
-<!-- Node69&#45;&gt;Node66 -->
-<g id="edge130_Node000066_Node000069" class="edge">
-<title>Node69&#45;&gt;Node66</title>
-<g id="a_edge130_Node000066_Node000069"><a xlink:title=" ">
+<!-- Node70&#45;&gt;Node67 -->
+<g id="edge130_Node000067_Node000070" class="edge">
+<title>Node70&#45;&gt;Node67</title>
+<g id="a_edge130_Node000067_Node000070"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1082,-1323.18C1150.17,-1319.19 1234.4,-1319.32 1261.25,-1341 1286.83,-1361.66 1257.86,-1387.79 1279.25,-1412.75 1286.34,-1421.03 1295.6,-1427.49 1305.44,-1432.54"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1082.05,-1319.67 1072.29,-1323.79 1082.48,-1326.65 1082.05,-1319.67"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1176.75" y="-1344.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _resources</text>
 </g>
-<!-- Node70&#45;&gt;Node1 -->
-<g id="edge134_Node000001_Node000070" class="edge">
-<title>Node70&#45;&gt;Node1</title>
-<g id="a_edge134_Node000001_Node000070"><a xlink:title=" ">
+<!-- Node71&#45;&gt;Node1 -->
+<g id="edge134_Node000001_Node000071" class="edge">
+<title>Node71&#45;&gt;Node1</title>
+<g id="a_edge134_Node000001_Node000071"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2368.05,-2150.1C2405.79,-2148.37 2446.83,-2138.91 2473.5,-2110.75 2541.67,-2038.76 2567.69,-1284.08 2571.5,-1160.75"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2368.4,-2146.59 2358.5,-2150.36 2368.59,-2153.59 2368.4,-2146.59"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-2152.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _placement</text>
 </g>
-<!-- Node71 -->
-<g id="Node000071" class="node">
-<title>Node71</title>
-<g id="a_Node000071"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html" target="_top" xlink:title="Read surface of the player&#39;s progression through levels.">
+<!-- Node72 -->
+<g id="Node000072" class="node">
+<title>Node72</title>
+<g id="a_Node000072"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html" target="_top" xlink:title="Read surface of the player&#39;s progression through levels.">
 <polygon fill="white" stroke="#666666" points="2345.62,-959.5 2205.12,-959.5 2205.12,-926 2345.62,-926 2345.62,-959.5"/>
 <text xml:space="preserve" text-anchor="start" x="2213.12" y="-946" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Level.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-933.25" font-family="Helvetica,sans-Serif" font-size="10.00">ILevelProgress</text>
 </a>
 </g>
 </g>
-<!-- Node71&#45;&gt;Node1 -->
-<g id="edge137_Node000001_Node000071" class="edge">
-<title>Node71&#45;&gt;Node1</title>
-<g id="a_edge137_Node000001_Node000071"><a xlink:title=" ">
+<!-- Node72&#45;&gt;Node1 -->
+<g id="edge137_Node000001_Node000072" class="edge">
+<title>Node72&#45;&gt;Node1</title>
+<g id="a_edge137_Node000001_Node000072"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2357.08,-948.69C2395.21,-954.77 2439.68,-966.9 2473.5,-991 2523.1,-1026.34 2553.9,-1095.21 2566.05,-1126.97"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2357.88,-945.27 2347.48,-947.28 2356.87,-952.19 2357.88,-945.27"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-994.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _levelProgress</text>
 </g>
-<!-- Node72 -->
-<g id="Node000072" class="node">
-<title>Node72</title>
-<g id="a_Node000072"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Spawner_1_1ISpawnClock.html" target="_top" xlink:title=" ">
+<!-- Node73 -->
+<g id="Node000073" class="node">
+<title>Node73</title>
+<g id="a_Node000073"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Spawner_1_1ISpawnClock.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2356.88,-907.5 2193.88,-907.5 2193.88,-874 2356.88,-874 2356.88,-907.5"/>
 <text xml:space="preserve" text-anchor="start" x="2201.88" y="-894" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-881.25" font-family="Helvetica,sans-Serif" font-size="10.00">ISpawnClock</text>
 </a>
 </g>
 </g>
-<!-- Node72&#45;&gt;Node1 -->
-<g id="edge138_Node000001_Node000072" class="edge">
-<title>Node72&#45;&gt;Node1</title>
-<g id="a_edge138_Node000001_Node000072"><a xlink:title=" ">
+<!-- Node73&#45;&gt;Node1 -->
+<g id="edge138_Node000001_Node000073" class="edge">
+<title>Node73&#45;&gt;Node1</title>
+<g id="a_edge138_Node000001_Node000073"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2368.37,-895.39C2404.35,-901.26 2443.98,-913.21 2473.5,-937 2536.03,-987.4 2561.21,-1086.99 2569.05,-1126.76"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2369.23,-891.98 2358.83,-893.98 2368.21,-898.9 2369.23,-891.98"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-940.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _spawnClock</text>
 </g>
-<!-- Node73 -->
-<g id="Node000073" class="node">
-<title>Node73</title>
-<g id="a_Node000073"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed.html" target="_top" xlink:title="The run&#39;s own roll, mixed into what may differ from one run to the next (which levels are on the grou...">
+<!-- Node74 -->
+<g id="Node000074" class="node">
+<title>Node74</title>
+<g id="a_Node000074"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed.html" target="_top" xlink:title="The run&#39;s own roll, mixed into what may differ from one run to the next (which levels are on the grou...">
 <polygon fill="white" stroke="#666666" points="2364.75,-856.12 2186,-856.12 2186,-835.38 2364.75,-835.38 2364.75,-856.12"/>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-842.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Run.IRunSeed</text>
 </a>
 </g>
 </g>
-<!-- Node73&#45;&gt;Node1 -->
-<g id="edge139_Node000001_Node000073" class="edge">
-<title>Node73&#45;&gt;Node1</title>
-<g id="a_edge139_Node000001_Node000073"><a xlink:title=" ">
+<!-- Node74&#45;&gt;Node1 -->
+<g id="edge139_Node000001_Node000074" class="edge">
+<title>Node74&#45;&gt;Node1</title>
+<g id="a_edge139_Node000001_Node000074"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2375.94,-844.72C2410.12,-849.05 2446.52,-859.44 2473.5,-882 2551.16,-946.94 2567.66,-1079.72 2571.11,-1126.77"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2376.77,-841.29 2366.45,-843.69 2376.01,-848.25 2376.77,-841.29"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-885.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _runSeed</text>
 </g>
-<!-- Node74 -->
-<g id="Node000074" class="node">
-<title>Node74</title>
-<g id="a_Node000074"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests.html" target="_top" xlink:title="The reward balloons a spawn line should bring.">
+<!-- Node75 -->
+<g id="Node000075" class="node">
+<title>Node75</title>
+<g id="a_Node000075"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRewardBalloonRequests.html" target="_top" xlink:title="The reward balloons a spawn line should bring.">
 <polygon fill="white" stroke="#666666" points="2354.62,-817.5 2196.12,-817.5 2196.12,-784 2354.62,-784 2354.62,-817.5"/>
 <text xml:space="preserve" text-anchor="start" x="2204.12" y="-804" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Reward.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-791.25" font-family="Helvetica,sans-Serif" font-size="10.00">IRewardBalloonRequests</text>
 </a>
 </g>
 </g>
-<!-- Node74&#45;&gt;Node1 -->
-<g id="edge140_Node000001_Node000074" class="edge">
-<title>Node74&#45;&gt;Node1</title>
-<g id="a_edge140_Node000001_Node000074"><a xlink:title=" ">
+<!-- Node75&#45;&gt;Node1 -->
+<g id="edge140_Node000001_Node000075" class="edge">
+<title>Node75&#45;&gt;Node1</title>
+<g id="a_edge140_Node000001_Node000075"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2366.31,-793.74C2403.32,-795.52 2444.27,-804.13 2473.5,-829 2566.39,-908.03 2572.89,-1073.44 2572.46,-1126.78"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2366.58,-790.25 2356.48,-793.44 2366.37,-797.24 2366.58,-790.25"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-832.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _rewards</text>
 </g>
-<!-- Node75 -->
-<g id="Node000075" class="node">
-<title>Node75</title>
-<g id="a_Node000075"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines.html" target="_top" xlink:title="The clock lines a disco ball&#39;s pop owes rainbow (PLAN&#45;DiscoBalloon).">
+<!-- Node76 -->
+<g id="Node000076" class="node">
+<title>Node76</title>
+<g id="a_Node000076"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Reward_1_1IRainbowLines.html" target="_top" xlink:title="The clock lines a disco ball&#39;s pop owes rainbow (PLAN&#45;DiscoBalloon).">
 <polygon fill="white" stroke="#666666" points="2354.62,-765.5 2196.12,-765.5 2196.12,-732 2354.62,-732 2354.62,-765.5"/>
 <text xml:space="preserve" text-anchor="start" x="2204.12" y="-752" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Reward.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-739.25" font-family="Helvetica,sans-Serif" font-size="10.00">IRainbowLines</text>
 </a>
 </g>
 </g>
-<!-- Node75&#45;&gt;Node1 -->
-<g id="edge141_Node000001_Node000075" class="edge">
-<title>Node75&#45;&gt;Node1</title>
-<g id="a_edge141_Node000001_Node000075"><a xlink:title=" ">
+<!-- Node76&#45;&gt;Node1 -->
+<g id="edge141_Node000001_Node000076" class="edge">
+<title>Node76&#45;&gt;Node1</title>
+<g id="a_edge141_Node000001_Node000076"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2366.42,-742.19C2403.64,-744.21 2444.73,-753.27 2473.5,-779 2527.16,-826.99 2561.22,-1060.84 2569.84,-1126.55"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2366.64,-738.69 2356.52,-741.83 2366.38,-745.69 2366.64,-738.69"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-782.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _rainbowLines</text>
 </g>
-<!-- Node76 -->
-<g id="Node000076" class="node">
-<title>Node76</title>
-<g id="a_Node000076"><a xlink:href="classBalloonParty_1_1Game_1_1Assist_1_1ThreatEase.html" target="_top" xlink:title="Eases the threats that come by chance while the player is in need: a threat&#39;s chance scaled down by I...">
+<!-- Node77 -->
+<g id="Node000077" class="node">
+<title>Node77</title>
+<g id="a_Node000077"><a xlink:href="classBalloonParty_1_1Game_1_1Assist_1_1ThreatEase.html" target="_top" xlink:title="Eases the threats that come by chance while the player is in need: a threat&#39;s chance scaled down by I...">
 <polygon fill="white" stroke="#666666" points="2347.12,-582.5 2203.62,-582.5 2203.62,-549 2347.12,-549 2347.12,-582.5"/>
 <text xml:space="preserve" text-anchor="start" x="2211.62" y="-569" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Assist.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-556.25" font-family="Helvetica,sans-Serif" font-size="10.00">ThreatEase</text>
 </a>
 </g>
 </g>
-<!-- Node76&#45;&gt;Node1 -->
-<g id="edge142_Node000001_Node000076" class="edge">
-<title>Node76&#45;&gt;Node1</title>
-<g id="a_edge142_Node000001_Node000076"><a xlink:title=" ">
+<!-- Node77&#45;&gt;Node1 -->
+<g id="edge142_Node000001_Node000077" class="edge">
+<title>Node77&#45;&gt;Node1</title>
+<g id="a_edge142_Node000001_Node000077"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2318.33,-588.7C2363.7,-615.74 2434.72,-664.95 2473.5,-727 2558.81,-863.49 2570.28,-1067.19 2571.78,-1126.79"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2320.21,-585.74 2309.81,-583.71 2316.68,-591.79 2320.21,-585.74"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-730.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _threatEase</text>
 </g>
-<!-- Node77 -->
-<g id="Node000077" class="node">
-<title>Node77</title>
-<g id="a_Node000077"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Assist_1_1IPlayerNeed.html" target="_top" xlink:title="How much trouble the player is in right now, 0 (none) to 1 (one mistake from losing the run).">
+<!-- Node78 -->
+<g id="Node000078" class="node">
+<title>Node78</title>
+<g id="a_Node000078"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Assist_1_1IPlayerNeed.html" target="_top" xlink:title="How much trouble the player is in right now, 0 (none) to 1 (one mistake from losing the run).">
 <polygon fill="white" stroke="#666666" points="2051.75,-441.5 1908.25,-441.5 1908.25,-408 2051.75,-408 2051.75,-441.5"/>
 <text xml:space="preserve" text-anchor="start" x="1916.25" y="-428" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Assist.</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-415.25" font-family="Helvetica,sans-Serif" font-size="10.00">IPlayerNeed</text>
 </a>
 </g>
 </g>
-<!-- Node77&#45;&gt;Node76 -->
-<g id="edge143_Node000076_Node000077" class="edge">
-<title>Node77&#45;&gt;Node76</title>
-<g id="a_edge143_Node000076_Node000077"><a xlink:title=" ">
+<!-- Node78&#45;&gt;Node77 -->
+<g id="edge143_Node000077_Node000078" class="edge">
+<title>Node78&#45;&gt;Node77</title>
+<g id="a_edge143_Node000077_Node000078"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2062.99,-411.68C2099.39,-410.6 2140.19,-416.59 2168,-442 2200.61,-471.8 2156.43,-506.93 2186,-539.75 2190.92,-545.22 2196.93,-549.56 2203.48,-553"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2063.18,-408.17 2053.36,-412.16 2063.52,-415.16 2063.18,-408.17"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-445.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _need</text>
 </g>
-<!-- Node78 -->
-<g id="Node000078" class="node">
-<title>Node78</title>
-<g id="a_Node000078"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html" target="_top" xlink:title="Help that comes only when the player needs it: how need is judged (Game/Assist/PlayerNeed) and how ea...">
+<!-- Node79 -->
+<g id="Node000079" class="node">
+<title>Node79</title>
+<g id="a_Node000079"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1IAssistSettings.html" target="_top" xlink:title="Help that comes only when the player needs it: how need is judged (Game/Assist/PlayerNeed) and how ea...">
 <polygon fill="white" stroke="#666666" points="2054,-389.5 1906,-389.5 1906,-356 2054,-356 2054,-389.5"/>
 <text xml:space="preserve" text-anchor="start" x="1914" y="-376" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.IAssist</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-363.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>
 </a>
 </g>
 </g>
-<!-- Node78&#45;&gt;Node76 -->
-<g id="edge144_Node000076_Node000078" class="edge">
-<title>Node78&#45;&gt;Node76</title>
-<g id="a_edge144_Node000076_Node000078"><a xlink:title=" ">
+<!-- Node79&#45;&gt;Node77 -->
+<g id="edge144_Node000077_Node000079" class="edge">
+<title>Node79&#45;&gt;Node77</title>
+<g id="a_edge144_Node000077_Node000079"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2065.21,-361.43C2101.47,-361.4 2141.53,-368.67 2168,-395 2213.96,-440.72 2144.03,-490.34 2186,-539.75 2190.76,-545.36 2196.67,-549.79 2203.15,-553.29"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2065.54,-357.92 2055.61,-361.63 2065.68,-364.92 2065.54,-357.92"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-398.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _settings</text>
 </g>
-<!-- Node79 -->
-<g id="Node000079" class="node">
-<title>Node79</title>
-<g id="a_Node000079"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonPrefabEntry.html" target="_top" xlink:title=" ">
+<!-- Node80 -->
+<g id="Node000080" class="node">
+<title>Node80</title>
+<g id="a_Node000080"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonPrefabEntry.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2352.75,-1115.5 2198,-1115.5 2198,-1082 2352.75,-1082 2352.75,-1115.5"/>
 <text xml:space="preserve" text-anchor="start" x="2206" y="-1102" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-1089.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.BalloonPrefabEntry</text>
 </a>
 </g>
 </g>
-<!-- Node79&#45;&gt;Node1 -->
-<g id="edge145_Node000001_Node000079" class="edge">
-<title>Node79&#45;&gt;Node1</title>
-<g id="a_edge145_Node000001_Node000079"><a xlink:title=" ">
+<!-- Node80&#45;&gt;Node1 -->
+<g id="edge145_Node000001_Node000080" class="edge">
+<title>Node80&#45;&gt;Node1</title>
+<g id="a_edge145_Node000001_Node000080"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2364.68,-1085.11C2399.09,-1082.48 2438.57,-1082.81 2473.5,-1091.5 2500.74,-1098.28 2528.72,-1114.14 2547.87,-1126.62"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2364.39,-1081.62 2354.73,-1085.97 2365,-1088.59 2364.39,-1081.62"/>
 </a>
@@ -2396,534 +2396,534 @@ var sectionId = 'dynsection-1';
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-1107.5" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_bubbleEntry</text>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-1094.75" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey">_unbreakableEntry</text>
 </g>
-<!-- Node80&#45;&gt;Node79 -->
-<g id="edge146_Node000079_Node000080" class="edge">
-<title>Node80&#45;&gt;Node79</title>
-<g id="a_edge146_Node000079_Node000080"><a xlink:title=" ">
+<!-- Node81&#45;&gt;Node80 -->
+<g id="edge146_Node000080_Node000081" class="edge">
+<title>Node81&#45;&gt;Node80</title>
+<g id="a_edge146_Node000080_Node000081"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1985.77,-658.09C2000.44,-736.38 2052.3,-957.42 2186,-1072.75 2189.88,-1076.09 2194.16,-1079.01 2198.7,-1081.55"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1989.22,-657.5 1983.99,-648.28 1982.33,-658.74 1989.22,-657.5"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-1058.26" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _prefab</text>
 </g>
-<!-- Node81 -->
-<g id="Node000081" class="node">
-<title>Node81</title>
-<g id="a_Node000081"><a xlink:title=" ">
+<!-- Node82 -->
+<g id="Node000082" class="node">
+<title>Node82</title>
+<g id="a_Node000082"><a xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1414.12,-470.12 1321.62,-470.12 1321.62,-449.38 1414.12,-449.38 1414.12,-470.12"/>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-456.62" font-family="Helvetica,sans-Serif" font-size="10.00">MonoBehaviour</text>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node80 -->
-<g id="edge147_Node000080_Node000081" class="edge">
-<title>Node81&#45;&gt;Node80</title>
-<g id="a_edge147_Node000080_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node81 -->
+<g id="edge147_Node000081_Node000082" class="edge">
+<title>Node82&#45;&gt;Node81</title>
+<g id="a_edge147_Node000081_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1406.39,-444.74C1426.56,-436.69 1451.87,-426.63 1474.5,-417.75 1523.75,-398.42 1533.5,-384.47 1585.5,-374.75 1660.32,-360.77 1680.73,-370.98 1756.75,-374.75 1810.61,-377.42 1839.64,-348.34 1877.5,-386.75 1910.69,-420.42 1866.89,-561.11 1895.5,-598.75 1899.71,-604.29 1905.02,-608.84 1910.92,-612.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1405.16,-441.46 1397.17,-448.42 1407.76,-447.96 1405.16,-441.46"/>
 </a>
 </g>
 </g>
-<!-- Node88 -->
-<g id="Node000088" class="node">
-<title>Node88</title>
-<g id="a_Node000088"><a xlink:href="classBalloonParty_1_1Shared_1_1Rendering_1_1ColorableRenderer.html" target="_top" xlink:title="Non&#45;generic base so Unity can serialise ColorableRenderer[] fields — [SerializeField] doesn&#39;t work on...">
+<!-- Node89 -->
+<g id="Node000089" class="node">
+<title>Node89</title>
+<g id="a_Node000089"><a xlink:href="classBalloonParty_1_1Shared_1_1Rendering_1_1ColorableRenderer.html" target="_top" xlink:title="Non&#45;generic base so Unity can serialise ColorableRenderer[] fields — [SerializeField] doesn&#39;t work on...">
 <polygon fill="white" stroke="#666666" points="1755.25,-521.5 1587,-521.5 1587,-488 1755.25,-488 1755.25,-521.5"/>
 <text xml:space="preserve" text-anchor="start" x="1595" y="-508" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Rendering.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-495.25" font-family="Helvetica,sans-Serif" font-size="10.00">ColorableRenderer</text>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node88 -->
-<g id="edge157_Node000088_Node000081" class="edge">
-<title>Node81&#45;&gt;Node88</title>
-<g id="a_edge157_Node000088_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node89 -->
+<g id="edge157_Node000089_Node000082" class="edge">
+<title>Node82&#45;&gt;Node89</title>
+<g id="a_edge157_Node000089_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1425.42,-468.2C1470.85,-474.98 1535.33,-484.61 1586.69,-492.29"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1426.21,-464.78 1415.8,-466.76 1425.17,-471.7 1426.21,-464.78"/>
 </a>
 </g>
 </g>
-<!-- Node90 -->
-<g id="Node000090" class="node">
-<title>Node90</title>
-<g id="a_Node000090"><a xlink:href="classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html" target="_top" xlink:title=" ">
+<!-- Node91 -->
+<g id="Node000091" class="node">
+<title>Node91</title>
+<g id="a_Node000091"><a xlink:href="classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1755.62,-573.5 1586.62,-573.5 1586.62,-540 1755.62,-540 1755.62,-573.5"/>
 <text xml:space="preserve" text-anchor="start" x="1594.62" y="-560" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Animation.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-547.25" font-family="Helvetica,sans-Serif" font-size="10.00">TweenTracker</text>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node90 -->
-<g id="edge160_Node000090_Node000081" class="edge">
-<title>Node81&#45;&gt;Node90</title>
-<g id="a_edge160_Node000090_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node91 -->
+<g id="edge160_Node000091_Node000082" class="edge">
+<title>Node82&#45;&gt;Node91</title>
+<g id="a_edge160_Node000091_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1425.27,-467.24C1436.02,-469.97 1446.89,-473.69 1456.5,-478.75 1466.23,-483.88 1465.01,-490.18 1474.5,-495.75 1519.1,-521.95 1536.11,-515.38 1585.5,-530.75 1594.75,-533.63 1604.57,-536.66 1614.12,-539.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1426.18,-463.86 1415.66,-465.08 1424.65,-470.69 1426.18,-463.86"/>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node91 -->
-<g id="edge162_Node000091_Node000081" class="edge">
-<title>Node81&#45;&gt;Node91</title>
-<g id="a_edge162_Node000091_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node92 -->
+<g id="edge162_Node000092_Node000082" class="edge">
+<title>Node82&#45;&gt;Node92</title>
+<g id="a_edge162_Node000092_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1425.62,-462.32C1437.09,-465.33 1448.17,-470.4 1456.5,-478.75 1483.47,-505.78 1452.8,-531.33 1474.5,-562.75 1502.46,-603.22 1538.03,-583.37 1567.5,-622.75 1584.43,-645.38 1569.42,-660.5 1585.5,-683.75 1599.02,-703.29 1620.4,-719.39 1638.29,-730.55"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1426.57,-458.95 1416.07,-460.35 1425.15,-465.8 1426.57,-458.95"/>
-</a>
-</g>
-</g>
-<!-- Node97 -->
-<g id="Node000097" class="node">
-<title>Node97</title>
-<g id="a_Node000097"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1PaintDripOverlay.html" target="_top" xlink:title="Trigger&#45;and&#45;forget paint&#45;drip overlay: a child sprite over the balloon body that plays a wavy,...">
-<polygon fill="white" stroke="#666666" points="1743.62,-469.5 1598.62,-469.5 1598.62,-436 1743.62,-436 1743.62,-469.5"/>
-<text xml:space="preserve" text-anchor="start" x="1606.62" y="-456" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
-<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-443.25" font-family="Helvetica,sans-Serif" font-size="10.00">PaintDripOverlay</text>
-</a>
-</g>
-</g>
-<!-- Node81&#45;&gt;Node97 -->
-<g id="edge170_Node000097_Node000081" class="edge">
-<title>Node81&#45;&gt;Node97</title>
-<g id="a_edge170_Node000097_Node000081"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1425.62,-458.43C1474.51,-457.3 1545.36,-455.65 1598.22,-454.42"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1425.73,-454.93 1415.81,-458.66 1425.89,-461.93 1425.73,-454.93"/>
 </a>
 </g>
 </g>
 <!-- Node98 -->
 <g id="Node000098" class="node">
 <title>Node98</title>
-<g id="a_Node000098"><a xlink:href="classBalloonParty_1_1Prediction_1_1PredictionSightProbe.html" target="_top" xlink:title="Single per&#45;actor producer of the &quot;is the loaded shot&#39;s aim&#45;prediction line sighted on this &#160;&#160;&#160;actor,...">
+<g id="a_Node000098"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1PaintDripOverlay.html" target="_top" xlink:title="Trigger&#45;and&#45;forget paint&#45;drip overlay: a child sprite over the balloon body that plays a wavy,...">
+<polygon fill="white" stroke="#666666" points="1743.62,-469.5 1598.62,-469.5 1598.62,-436 1743.62,-436 1743.62,-469.5"/>
+<text xml:space="preserve" text-anchor="start" x="1606.62" y="-456" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
+<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-443.25" font-family="Helvetica,sans-Serif" font-size="10.00">PaintDripOverlay</text>
+</a>
+</g>
+</g>
+<!-- Node82&#45;&gt;Node98 -->
+<g id="edge170_Node000098_Node000082" class="edge">
+<title>Node82&#45;&gt;Node98</title>
+<g id="a_edge170_Node000098_Node000082"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1425.62,-458.43C1474.51,-457.3 1545.36,-455.65 1598.22,-454.42"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1425.73,-454.93 1415.81,-458.66 1425.89,-461.93 1425.73,-454.93"/>
+</a>
+</g>
+</g>
+<!-- Node99 -->
+<g id="Node000099" class="node">
+<title>Node99</title>
+<g id="a_Node000099"><a xlink:href="classBalloonParty_1_1Prediction_1_1PredictionSightProbe.html" target="_top" xlink:title="Single per&#45;actor producer of the &quot;is the loaded shot&#39;s aim&#45;prediction line sighted on this &#160;&#160;&#160;actor,...">
 <polygon fill="white" stroke="#666666" points="1736.5,-674.5 1605.75,-674.5 1605.75,-641 1736.5,-641 1736.5,-674.5"/>
 <text xml:space="preserve" text-anchor="start" x="1613.75" y="-661" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Prediction.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-648.25" font-family="Helvetica,sans-Serif" font-size="10.00">PredictionSightProbe</text>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node98 -->
-<g id="edge172_Node000098_Node000081" class="edge">
-<title>Node81&#45;&gt;Node98</title>
-<g id="a_edge172_Node000098_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node99 -->
+<g id="edge172_Node000099_Node000082" class="edge">
+<title>Node82&#45;&gt;Node99</title>
+<g id="a_edge172_Node000099_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1425.7,-463.64C1436.86,-466.6 1447.79,-471.33 1456.5,-478.75 1473.21,-492.99 1459.73,-508.51 1474.5,-524.75 1505.66,-559.01 1537.33,-536.62 1567.5,-571.75 1584.26,-591.26 1567.63,-608.25 1585.5,-626.75 1591.15,-632.6 1598,-637.36 1605.32,-641.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1426.53,-460.24 1416.02,-461.54 1425.05,-467.08 1426.53,-460.24"/>
 </a>
 </g>
 </g>
-<!-- Node106 -->
-<g id="Node000106" class="node">
-<title>Node106</title>
-<g id="a_Node000106"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html" target="_top" xlink:title="The soap bubble round a balloon wearing foam (BalloonParty.Slots.Capabilities.ICoatable): a child spr...">
+<!-- Node107 -->
+<g id="Node000107" class="node">
+<title>Node107</title>
+<g id="a_Node000107"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html" target="_top" xlink:title="The soap bubble round a balloon wearing foam (BalloonParty.Slots.Capabilities.ICoatable): a child spr...">
 <polygon fill="#fff0f0" stroke="red" points="1743.62,-417.5 1598.62,-417.5 1598.62,-384 1743.62,-384 1743.62,-417.5"/>
 <text xml:space="preserve" text-anchor="start" x="1606.62" y="-404" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-391.25" font-family="Helvetica,sans-Serif" font-size="10.00">FoamCoatOverlay</text>
 </a>
 </g>
 </g>
-<!-- Node81&#45;&gt;Node106 -->
-<g id="edge188_Node000106_Node000081" class="edge">
-<title>Node81&#45;&gt;Node106</title>
-<g id="a_edge188_Node000106_Node000081"><a xlink:title=" ">
+<!-- Node82&#45;&gt;Node107 -->
+<g id="edge188_Node000107_Node000082" class="edge">
+<title>Node82&#45;&gt;Node107</title>
+<g id="a_edge188_Node000107_Node000082"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1425.31,-448.7C1474.21,-439.12 1545.25,-425.21 1598.22,-414.83"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1424.93,-445.21 1415.79,-450.56 1426.27,-452.07 1424.93,-445.21"/>
 </a>
 </g>
 </g>
-<!-- Node82 -->
-<g id="Node000082" class="node">
-<title>Node82</title>
-<g id="a_Node000082"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" target="_top" xlink:title=" ">
+<!-- Node83 -->
+<g id="Node000083" class="node">
+<title>Node83</title>
+<g id="a_Node000083"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1741,-213.5 1601.25,-213.5 1601.25,-180 1741,-180 1741,-213.5"/>
 <text xml:space="preserve" text-anchor="start" x="1609.25" y="-200" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Pool.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-187.25" font-family="Helvetica,sans-Serif" font-size="10.00">IPoolable</text>
 </a>
 </g>
 </g>
-<!-- Node82&#45;&gt;Node80 -->
-<g id="edge148_Node000080_Node000082" class="edge">
-<title>Node82&#45;&gt;Node80</title>
-<g id="a_edge148_Node000080_Node000082"><a xlink:title=" ">
+<!-- Node83&#45;&gt;Node81 -->
+<g id="edge148_Node000081_Node000083" class="edge">
+<title>Node83&#45;&gt;Node81</title>
+<g id="a_edge148_Node000081_Node000083"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1752.49,-186.55C1795.9,-185.86 1846.77,-193.73 1877.5,-227.75 1905.17,-258.37 1871.12,-565.45 1895.5,-598.75 1899.61,-604.36 1904.86,-608.96 1910.71,-612.73"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1752.44,-183.05 1742.56,-186.88 1752.67,-190.04 1752.44,-183.05"/>
 </a>
 </g>
 </g>
-<!-- Node83&#45;&gt;Node80 -->
-<g id="edge150_Node000080_Node000083" class="edge">
-<title>Node83&#45;&gt;Node80</title>
-<g id="a_edge150_Node000080_Node000083"><a xlink:title=" ">
+<!-- Node84&#45;&gt;Node81 -->
+<g id="edge150_Node000081_Node000084" class="edge">
+<title>Node84&#45;&gt;Node81</title>
+<g id="a_edge150_Node000081_Node000084"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M890.7,-160.36C964.1,-156.59 1077.38,-151.75 1175.75,-151.75 1175.75,-151.75 1175.75,-151.75 1672.12,-151.75 1764.44,-151.75 1815.83,-114.06 1877.5,-182.75 1909.08,-217.92 1865.86,-570.93 1895.5,-607.75 1898.79,-611.84 1902.74,-615.22 1907.11,-618.01"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="890.59,-156.86 880.78,-160.88 890.95,-163.85 890.59,-156.86"/>
-</a>
-</g>
-</g>
-<!-- Node84 -->
-<g id="Node000084" class="node">
-<title>Node84</title>
-<g id="a_Node000084"><a xlink:href="interfaceBalloonParty_1_1Nudge_1_1INudgeable.html" target="_top" xlink:title="Decouples NudgeService from BalloonView specifically.">
-<polygon fill="white" stroke="#666666" points="1755.62,-124.12 1586.62,-124.12 1586.62,-103.38 1755.62,-103.38 1755.62,-124.12"/>
-<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Nudge.INudgeable</text>
-</a>
-</g>
-</g>
-<!-- Node84&#45;&gt;Node80 -->
-<g id="edge152_Node000080_Node000084" class="edge">
-<title>Node84&#45;&gt;Node80</title>
-<g id="a_edge152_Node000080_Node000084"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1767.35,-114.73C1813.62,-117.4 1862.44,-124.25 1877.5,-140.75 1911.83,-178.37 1865.61,-557.52 1895.5,-598.75 1899.49,-604.26 1904.58,-608.79 1910.27,-612.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1767.66,-111.24 1757.49,-114.23 1767.3,-118.23 1767.66,-111.24"/>
 </a>
 </g>
 </g>
 <!-- Node85 -->
 <g id="Node000085" class="node">
 <title>Node85</title>
-<g id="a_Node000085"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonMotionView.html" target="_top" xlink:title="Position surface BalloonMotionTicker reads (base reconciliation) and writes (base + impulses).">
-<polygon fill="white" stroke="#666666" points="1743.62,-85.5 1598.62,-85.5 1598.62,-52 1743.62,-52 1743.62,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="1606.62" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
-<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonMotionView</text>
+<g id="a_Node000085"><a xlink:href="interfaceBalloonParty_1_1Nudge_1_1INudgeable.html" target="_top" xlink:title="Decouples NudgeService from BalloonView specifically.">
+<polygon fill="white" stroke="#666666" points="1755.62,-124.12 1586.62,-124.12 1586.62,-103.38 1755.62,-103.38 1755.62,-124.12"/>
+<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Nudge.INudgeable</text>
 </a>
 </g>
 </g>
-<!-- Node85&#45;&gt;Node80 -->
-<g id="edge153_Node000080_Node000085" class="edge">
-<title>Node85&#45;&gt;Node80</title>
-<g id="a_edge153_Node000080_Node000085"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1755.33,-85.39C1810.44,-96.8 1873.35,-110.74 1877.5,-115.75 1911.75,-157.12 1864.02,-555.24 1895.5,-598.75 1899.49,-604.26 1904.57,-608.8 1910.26,-612.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1756.06,-81.96 1745.56,-83.37 1754.65,-88.82 1756.06,-81.96"/>
+<!-- Node85&#45;&gt;Node81 -->
+<g id="edge152_Node000081_Node000085" class="edge">
+<title>Node85&#45;&gt;Node81</title>
+<g id="a_edge152_Node000081_Node000085"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1767.35,-114.73C1813.62,-117.4 1862.44,-124.25 1877.5,-140.75 1911.83,-178.37 1865.61,-557.52 1895.5,-598.75 1899.49,-604.26 1904.58,-608.79 1910.27,-612.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1767.66,-111.24 1757.49,-114.23 1767.3,-118.23 1767.66,-111.24"/>
 </a>
 </g>
 </g>
 <!-- Node86 -->
 <g id="Node000086" class="node">
 <title>Node86</title>
-<g id="a_Node000086"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonSwayView.html" target="_top" xlink:title="The surface BalloonSwayTicker writes a balloon&#39;s idle sway to.">
-<polygon fill="white" stroke="#666666" points="1743.62,-1070.5 1598.62,-1070.5 1598.62,-1037 1743.62,-1037 1743.62,-1070.5"/>
-<text xml:space="preserve" text-anchor="start" x="1606.62" y="-1057" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
-<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1044.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonSwayView</text>
+<g id="a_Node000086"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonMotionView.html" target="_top" xlink:title="Position surface BalloonMotionTicker reads (base reconciliation) and writes (base + impulses).">
+<polygon fill="white" stroke="#666666" points="1743.62,-85.5 1598.62,-85.5 1598.62,-52 1743.62,-52 1743.62,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="1606.62" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
+<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonMotionView</text>
 </a>
 </g>
 </g>
-<!-- Node86&#45;&gt;Node80 -->
-<g id="edge154_Node000080_Node000086" class="edge">
-<title>Node86&#45;&gt;Node80</title>
-<g id="a_edge154_Node000080_Node000086"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1754.96,-1051.41C1796.77,-1045.97 1845.31,-1032.48 1877.5,-1000.75 1929.82,-949.19 1967.17,-712.26 1976.65,-646.64"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1754.69,-1047.92 1745.16,-1052.54 1755.49,-1054.87 1754.69,-1047.92"/>
+<!-- Node86&#45;&gt;Node81 -->
+<g id="edge153_Node000081_Node000086" class="edge">
+<title>Node86&#45;&gt;Node81</title>
+<g id="a_edge153_Node000081_Node000086"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1755.33,-85.39C1810.44,-96.8 1873.35,-110.74 1877.5,-115.75 1911.75,-157.12 1864.02,-555.24 1895.5,-598.75 1899.49,-604.26 1904.57,-608.8 1910.26,-612.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1756.06,-81.96 1745.56,-83.37 1754.65,-88.82 1756.06,-81.96"/>
 </a>
 </g>
 </g>
 <!-- Node87 -->
 <g id="Node000087" class="node">
 <title>Node87</title>
-<g id="a_Node000087"><a xlink:href="interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem.html" target="_top" xlink:title="A board view that may be hosting a spinning item visual, exposing it read&#45;only.">
+<g id="a_Node000087"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonSwayView.html" target="_top" xlink:title="The surface BalloonSwayTicker writes a balloon&#39;s idle sway to.">
+<polygon fill="white" stroke="#666666" points="1743.62,-1070.5 1598.62,-1070.5 1598.62,-1037 1743.62,-1037 1743.62,-1070.5"/>
+<text xml:space="preserve" text-anchor="start" x="1606.62" y="-1057" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
+<text xml:space="preserve" text-anchor="middle" x="1671.12" y="-1044.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonSwayView</text>
+</a>
+</g>
+</g>
+<!-- Node87&#45;&gt;Node81 -->
+<g id="edge154_Node000081_Node000087" class="edge">
+<title>Node87&#45;&gt;Node81</title>
+<g id="a_edge154_Node000081_Node000087"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1754.96,-1051.41C1796.77,-1045.97 1845.31,-1032.48 1877.5,-1000.75 1929.82,-949.19 1967.17,-712.26 1976.65,-646.64"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1754.69,-1047.92 1745.16,-1052.54 1755.49,-1054.87 1754.69,-1047.92"/>
+</a>
+</g>
+</g>
+<!-- Node88 -->
+<g id="Node000088" class="node">
+<title>Node88</title>
+<g id="a_Node000088"><a xlink:href="interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem.html" target="_top" xlink:title="A board view that may be hosting a spinning item visual, exposing it read&#45;only.">
 <polygon fill="white" stroke="#666666" points="1738.75,-1018.5 1603.5,-1018.5 1603.5,-985 1738.75,-985 1738.75,-1018.5"/>
 <text xml:space="preserve" text-anchor="start" x="1611.5" y="-1005" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Item.IHosts</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-992.25" font-family="Helvetica,sans-Serif" font-size="10.00">SpinningItem</text>
 </a>
 </g>
 </g>
-<!-- Node87&#45;&gt;Node80 -->
-<g id="edge155_Node000080_Node000087" class="edge">
-<title>Node87&#45;&gt;Node80</title>
-<g id="a_edge155_Node000080_Node000087"><a xlink:title=" ">
+<!-- Node88&#45;&gt;Node81 -->
+<g id="edge155_Node000081_Node000088" class="edge">
+<title>Node88&#45;&gt;Node81</title>
+<g id="a_edge155_Node000081_Node000088"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1750.36,-1007.63C1792.7,-1006.59 1843.2,-997.93 1877.5,-967.75 1976.17,-880.94 1980.75,-702.31 1979.64,-646.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1750.42,-1004.13 1740.45,-1007.72 1750.48,-1011.13 1750.42,-1004.13"/>
 </a>
 </g>
 </g>
-<!-- Node88&#45;&gt;Node80 -->
-<g id="edge156_Node000080_Node000088" class="edge">
-<title>Node88&#45;&gt;Node80</title>
-<g id="a_edge156_Node000080_Node000088"><a xlink:title=" ">
+<!-- Node89&#45;&gt;Node81 -->
+<g id="edge156_Node000081_Node000089" class="edge">
+<title>Node89&#45;&gt;Node81</title>
+<g id="a_edge156_Node000081_Node000089"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1766.76,-501.55C1805.17,-505.02 1847.48,-515.58 1877.5,-542 1897.37,-559.48 1877.25,-579.59 1895.5,-598.75 1900.83,-604.35 1907.27,-608.94 1914.17,-612.71"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1767.25,-498.08 1757.02,-500.83 1766.73,-505.06 1767.25,-498.08"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-545.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _colorableRenderers</text>
 </g>
-<!-- Node89 -->
-<g id="Node000089" class="node">
-<title>Node89</title>
-<g id="a_Node000089"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Rendering_1_1IColorableRenderer.html" target="_top" xlink:title=" ">
+<!-- Node90 -->
+<g id="Node000090" class="node">
+<title>Node90</title>
+<g id="a_Node000090"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Rendering_1_1IColorableRenderer.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1452,-521.5 1283.75,-521.5 1283.75,-488 1452,-488 1452,-521.5"/>
 <text xml:space="preserve" text-anchor="start" x="1291.75" y="-508" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Rendering.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-495.25" font-family="Helvetica,sans-Serif" font-size="10.00">IColorableRenderer</text>
 </a>
 </g>
 </g>
-<!-- Node89&#45;&gt;Node88 -->
-<g id="edge158_Node000088_Node000089" class="edge">
-<title>Node89&#45;&gt;Node88</title>
-<g id="a_edge158_Node000088_Node000089"><a xlink:title=" ">
+<!-- Node90&#45;&gt;Node89 -->
+<g id="edge158_Node000089_Node000090" class="edge">
+<title>Node90&#45;&gt;Node89</title>
+<g id="a_edge158_Node000089_Node000090"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M1463.88,-504.75C1503.29,-504.75 1548.61,-504.75 1586.71,-504.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="1463.9,-501.25 1453.9,-504.75 1463.9,-508.25 1463.9,-501.25"/>
 </a>
 </g>
 </g>
-<!-- Node90&#45;&gt;Node80 -->
-<g id="edge159_Node000080_Node000090" class="edge">
-<title>Node90&#45;&gt;Node80</title>
-<g id="a_edge159_Node000080_Node000090"><a xlink:title=" ">
+<!-- Node91&#45;&gt;Node81 -->
+<g id="edge159_Node000081_Node000091" class="edge">
+<title>Node91&#45;&gt;Node81</title>
+<g id="a_edge159_Node000081_Node000091"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1767.54,-557.32C1803.3,-560.48 1843.49,-567.69 1877.5,-583 1887.19,-587.36 1886.37,-593.31 1895.5,-598.75 1904.4,-604.05 1914.36,-608.7 1924.22,-612.68"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1767.85,-553.83 1757.61,-556.54 1767.31,-560.81 1767.85,-553.83"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-586.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _tweenTracker</text>
 </g>
-<!-- Node91&#45;&gt;Node80 -->
-<g id="edge161_Node000080_Node000091" class="edge">
-<title>Node91&#45;&gt;Node80</title>
-<g id="a_edge161_Node000080_Node000091"><a xlink:title=" ">
+<!-- Node92&#45;&gt;Node81 -->
+<g id="edge161_Node000081_Node000092" class="edge">
+<title>Node92&#45;&gt;Node81</title>
+<g id="a_edge161_Node000081_Node000092"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1764.27,-744.78C1800.83,-740.85 1842.44,-732.8 1877.5,-716.75 1913.59,-700.23 1946.75,-666.96 1964.8,-646.69"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1764.21,-741.27 1754.6,-745.73 1764.89,-748.24 1764.21,-741.27"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-746.15" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _itemService</text>
 </g>
-<!-- Node95 -->
-<g id="Node000095" class="node">
-<title>Node95</title>
-<g id="a_Node000095"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" target="_top" xlink:title=" ">
+<!-- Node96 -->
+<g id="Node000096" class="node">
+<title>Node96</title>
+<g id="a_Node000096"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1441.5,-706.5 1294.25,-706.5 1294.25,-673 1441.5,-673 1441.5,-706.5"/>
 <text xml:space="preserve" text-anchor="start" x="1302.25" y="-693" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-680.25" font-family="Helvetica,sans-Serif" font-size="10.00">Items.IItemConfiguration</text>
 </a>
 </g>
 </g>
-<!-- Node95&#45;&gt;Node80 -->
-<g id="edge177_Node000080_Node000095" class="edge">
-<title>Node95&#45;&gt;Node80</title>
-<g id="a_edge177_Node000080_Node000095"><a xlink:title=" ">
+<!-- Node96&#45;&gt;Node81 -->
+<g id="edge177_Node000081_Node000096" class="edge">
+<title>Node96&#45;&gt;Node81</title>
+<g id="a_edge177_Node000081_Node000096"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1398.05,-665.71C1418.19,-650.65 1446.33,-632.48 1474.5,-623.75 1622.8,-577.77 1807.59,-598.34 1907.25,-615.34"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1396.11,-662.79 1390.31,-671.66 1400.37,-668.34 1396.11,-662.79"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-604.39" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _itemConfig</text>
 </g>
-<!-- Node95&#45;&gt;Node91 -->
-<g id="edge165_Node000091_Node000095" class="edge">
-<title>Node95&#45;&gt;Node91</title>
-<g id="a_edge165_Node000091_Node000095"><a xlink:title=" ">
+<!-- Node96&#45;&gt;Node92 -->
+<g id="edge165_Node000092_Node000096" class="edge">
+<title>Node96&#45;&gt;Node92</title>
+<g id="a_edge165_Node000092_Node000096"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1432.85,-670.08C1474.19,-661.3 1527.53,-657.69 1567.5,-682 1582.36,-691.04 1572.45,-705.25 1585.5,-716.75 1591.72,-722.23 1599,-726.77 1606.62,-730.52"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1432.24,-666.63 1423.28,-672.27 1433.81,-673.45 1432.24,-666.63"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-685.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _itemConfig</text>
 </g>
-<!-- Node96 -->
-<g id="Node000096" class="node">
-<title>Node96</title>
-<g id="a_Node000096"><a xlink:href="interfaceBalloonParty_1_1Projectile_1_1IProjectileFacingSource.html" target="_top" xlink:title="Read&#45;only facing surface for the loaded/flying shot, exposed to a pooled (non&#45;injected) item visual —...">
+<!-- Node97 -->
+<g id="Node000097" class="node">
+<title>Node97</title>
+<g id="a_Node000097"><a xlink:href="interfaceBalloonParty_1_1Projectile_1_1IProjectileFacingSource.html" target="_top" xlink:title="Read&#45;only facing surface for the loaded/flying shot, exposed to a pooled (non&#45;injected) item visual —...">
 <polygon fill="white" stroke="#666666" points="1432.12,-845.5 1303.62,-845.5 1303.62,-812 1432.12,-812 1432.12,-845.5"/>
 <text xml:space="preserve" text-anchor="start" x="1311.62" y="-832" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Projectile.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-819.25" font-family="Helvetica,sans-Serif" font-size="10.00">IProjectileFacingSource</text>
 </a>
 </g>
 </g>
-<!-- Node96&#45;&gt;Node80 -->
-<g id="edge183_Node000080_Node000096" class="edge">
-<title>Node96&#45;&gt;Node80</title>
-<g id="a_edge183_Node000080_Node000096"><a xlink:title=" ">
+<!-- Node97&#45;&gt;Node81 -->
+<g id="edge183_Node000081_Node000097" class="edge">
+<title>Node97&#45;&gt;Node81</title>
+<g id="a_edge183_Node000081_Node000097"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1414.48,-850.22C1457.51,-867.02 1522.02,-882.95 1567.5,-852.75 1584.67,-841.35 1569.36,-822.82 1585.5,-810 1688.61,-728.09 1764.5,-827.36 1877.5,-759.75 1923.7,-732.11 1956.78,-674.96 1971.1,-646.54"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1416.02,-847.06 1405.43,-846.53 1413.37,-853.54 1416.02,-847.06"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-813.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _projectileFacing</text>
 </g>
-<!-- Node96&#45;&gt;Node91 -->
-<g id="edge168_Node000091_Node000096" class="edge">
-<title>Node96&#45;&gt;Node91</title>
-<g id="a_edge168_Node000091_Node000096"><a xlink:title=" ">
+<!-- Node97&#45;&gt;Node92 -->
+<g id="edge168_Node000092_Node000097" class="edge">
+<title>Node97&#45;&gt;Node92</title>
+<g id="a_edge168_Node000092_Node000097"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1443.78,-811.25C1489.83,-800.38 1544.31,-787.27 1567.5,-780.75 1584.44,-775.99 1602.77,-770.27 1619.19,-764.95"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1442.99,-807.85 1434.06,-813.55 1444.59,-814.66 1442.99,-807.85"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-806.21" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _projectileFacing</text>
 </g>
-<!-- Node96&#45;&gt;Node98 -->
-<g id="edge173_Node000098_Node000096" class="edge">
-<title>Node96&#45;&gt;Node98</title>
-<g id="a_edge173_Node000098_Node000096"><a xlink:title=" ">
+<!-- Node97&#45;&gt;Node99 -->
+<g id="edge173_Node000099_Node000097" class="edge">
+<title>Node97&#45;&gt;Node99</title>
+<g id="a_edge173_Node000099_Node000097"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1442.31,-807.65C1447.38,-804.75 1452.18,-801.47 1456.5,-797.75 1469.39,-786.66 1462.52,-776.07 1474.5,-764 1516.29,-721.89 1578.3,-692.08 1621.25,-674.96"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1440.97,-804.4 1433.66,-812.07 1444.16,-810.64 1440.97,-804.4"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-767.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _source</text>
 </g>
-<!-- Node97&#45;&gt;Node80 -->
-<g id="edge169_Node000080_Node000097" class="edge">
-<title>Node97&#45;&gt;Node80</title>
-<g id="a_edge169_Node000080_Node000097"><a xlink:title=" ">
+<!-- Node98&#45;&gt;Node81 -->
+<g id="edge169_Node000081_Node000098" class="edge">
+<title>Node98&#45;&gt;Node81</title>
+<g id="a_edge169_Node000081_Node000098"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1755.21,-444.88C1797.32,-445.62 1846.07,-454.5 1877.5,-486 1913.34,-521.92 1863.32,-559.51 1895.5,-598.75 1900.11,-604.37 1905.84,-608.97 1912.12,-612.74"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1755.33,-441.38 1745.32,-444.87 1755.32,-448.38 1755.33,-441.38"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-489.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _paintDrip</text>
 </g>
-<!-- Node98&#45;&gt;Node80 -->
-<g id="edge171_Node000080_Node000098" class="edge">
-<title>Node98&#45;&gt;Node80</title>
-<g id="a_edge171_Node000080_Node000098"><a xlink:title=" ">
+<!-- Node99&#45;&gt;Node81 -->
+<g id="edge171_Node000081_Node000099" class="edge">
+<title>Node99&#45;&gt;Node81</title>
+<g id="a_edge171_Node000081_Node000099"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1748.23,-650.81C1796.81,-646.37 1859.4,-640.66 1907.14,-636.31"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1747.98,-647.31 1738.34,-651.71 1748.61,-654.29 1747.98,-647.31"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-651.14" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _sightProbe</text>
 </g>
-<!-- Node99&#45;&gt;Node80 -->
-<g id="edge180_Node000080_Node000099" class="edge">
-<title>Node99&#45;&gt;Node80</title>
-<g id="a_edge180_Node000080_Node000099"><a xlink:title=" ">
+<!-- Node100&#45;&gt;Node81 -->
+<g id="edge180_Node000081_Node000100" class="edge">
+<title>Node100&#45;&gt;Node81</title>
+<g id="a_edge180_Node000081_Node000100"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1272.99,-310.1C1444.38,-296.81 1794.67,-280.79 1877.5,-362.75 1916.3,-401.15 1860.61,-565.76 1895.5,-607.75 1898.85,-611.79 1902.85,-615.13 1907.25,-617.89"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1272.91,-306.59 1263.22,-310.87 1273.47,-313.57 1272.91,-306.59"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1521" y="-303.06" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _swayTicker</text>
 </g>
-<!-- Node103 -->
-<g id="Node000103" class="node">
-<title>Node103</title>
-<g id="a_Node000103"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" target="_top" xlink:title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the...">
+<!-- Node104 -->
+<g id="Node000104" class="node">
+<title>Node104</title>
+<g id="a_Node000104"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" target="_top" xlink:title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the...">
 <polygon fill="white" stroke="#666666" points="1743.62,-917.5 1598.62,-917.5 1598.62,-884 1743.62,-884 1743.62,-917.5"/>
 <text xml:space="preserve" text-anchor="start" x="1606.62" y="-904" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-891.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonViewBinding</text>
 </a>
 </g>
 </g>
-<!-- Node103&#45;&gt;Node80 -->
-<g id="edge184_Node000080_Node000103" class="edge">
-<title>Node103&#45;&gt;Node80</title>
-<g id="a_edge184_Node000080_Node000103"><a xlink:title=" ">
+<!-- Node104&#45;&gt;Node81 -->
+<g id="edge184_Node000081_Node000104" class="edge">
+<title>Node104&#45;&gt;Node81</title>
+<g id="a_edge184_Node000081_Node000104"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1755.35,-904.35C1795.98,-901.99 1843.33,-892.64 1877.5,-865.75 1949.7,-808.93 1971.43,-690.74 1977.16,-646.74"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1755.43,-900.84 1745.59,-904.77 1755.74,-907.84 1755.43,-900.84"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-905.41" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _viewBindings</text>
 </g>
-<!-- Node104 -->
-<g id="Node000104" class="node">
-<title>Node104</title>
-<g id="a_Node000104"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Type_1_1IBalloonVariant.html" target="_top" xlink:title=" ">
+<!-- Node105 -->
+<g id="Node000105" class="node">
+<title>Node105</title>
+<g id="a_Node000105"><a xlink:href="interfaceBalloonParty_1_1Balloon_1_1Type_1_1IBalloonVariant.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1743.25,-865.5 1599,-865.5 1599,-832 1743.25,-832 1743.25,-865.5"/>
 <text xml:space="preserve" text-anchor="start" x="1607" y="-852" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Type.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-839.25" font-family="Helvetica,sans-Serif" font-size="10.00">IBalloonVariant</text>
 </a>
 </g>
 </g>
-<!-- Node104&#45;&gt;Node80 -->
-<g id="edge185_Node000080_Node000104" class="edge">
-<title>Node104&#45;&gt;Node80</title>
-<g id="a_edge185_Node000080_Node000104"><a xlink:title=" ">
+<!-- Node105&#45;&gt;Node81 -->
+<g id="edge185_Node000081_Node000105" class="edge">
+<title>Node105&#45;&gt;Node81</title>
+<g id="a_edge185_Node000081_Node000105"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1754.99,-851.36C1795.18,-848.79 1842.27,-839.72 1877.5,-814.75 1936.98,-772.6 1965.32,-684.19 1974.99,-646.91"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1754.9,-847.86 1745.09,-851.85 1755.25,-854.85 1754.9,-847.86"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-852.44" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _variant</text>
 </g>
-<!-- Node105 -->
-<g id="Node000105" class="node">
-<title>Node105</title>
-<g id="a_Node000105"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html" target="_top" xlink:title=" ">
+<!-- Node106 -->
+<g id="Node000106" class="node">
+<title>Node106</title>
+<g id="a_Node000106"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="1744.75,-33.5 1597.5,-33.5 1597.5,0 1744.75,0 1744.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="1605.5" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="1671.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.HitVfxOverride</text>
 </a>
 </g>
 </g>
-<!-- Node105&#45;&gt;Node79 -->
-<g id="edge190_Node000079_Node000105" class="edge">
-<title>Node105&#45;&gt;Node79</title>
-<g id="a_edge190_Node000079_Node000105"><a xlink:title=" ">
+<!-- Node106&#45;&gt;Node80 -->
+<g id="edge190_Node000080_Node000106" class="edge">
+<title>Node106&#45;&gt;Node80</title>
+<g id="a_edge190_Node000080_Node000106"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1756.51,-9.5C1799.26,-10.78 1848.2,-20.79 1877.5,-54.75 1913.82,-96.84 1859.78,-512.15 1895.5,-554.75 1944.86,-613.62 2008.25,-538.69 2064.5,-591 2184.77,-702.85 2133.39,-785.2 2168,-945.75 2174.01,-973.61 2167.36,-1051.18 2186,-1072.75 2189.45,-1076.74 2193.48,-1080.14 2197.88,-1083.02"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1756.77,-6 1746.73,-9.37 1756.68,-13 1756.77,-6"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-594.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _hitVfxOverrides</text>
 </g>
-<!-- Node105&#45;&gt;Node80 -->
-<g id="edge186_Node000080_Node000105" class="edge">
-<title>Node105&#45;&gt;Node80</title>
-<g id="a_edge186_Node000080_Node000105"><a xlink:title=" ">
+<!-- Node106&#45;&gt;Node81 -->
+<g id="edge186_Node000081_Node000106" class="edge">
+<title>Node106&#45;&gt;Node81</title>
+<g id="a_edge186_Node000081_Node000106"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1742.72,-37.47C1747.5,-39.17 1752.21,-40.93 1756.75,-42.75 1765.05,-46.07 1766.3,-48.82 1774.75,-51.75 1818.81,-67.03 1847.44,-37.35 1877.5,-73 1915.18,-117.69 1861.31,-551.34 1895.5,-598.75 1899.48,-604.27 1904.56,-608.81 1910.24,-612.54"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1744.22,-34.28 1733.63,-34.35 1741.95,-40.9 1744.22,-34.28"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-76.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _hitVfxOverrides</text>
 </g>
-<!-- Node106&#45;&gt;Node80 -->
-<g id="edge187_Node000080_Node000106" class="edge">
-<title>Node106&#45;&gt;Node80</title>
-<g id="a_edge187_Node000080_Node000106"><a xlink:title=" ">
+<!-- Node107&#45;&gt;Node81 -->
+<g id="edge187_Node000081_Node000107" class="edge">
+<title>Node107&#45;&gt;Node81</title>
+<g id="a_edge187_Node000081_Node000107"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1755.19,-389.97C1797.55,-389.37 1846.52,-397.04 1877.5,-429 1903.9,-456.24 1872.23,-568.79 1895.5,-598.75 1899.86,-604.37 1905.36,-608.97 1911.43,-612.73"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1755.13,-386.47 1745.24,-390.29 1755.35,-393.47 1755.13,-386.47"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1826.12" y="-432.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _foamCoat</text>
 </g>
-<!-- Node108 -->
-<g id="Node000108" class="node">
-<title>Node108</title>
-<g id="a_Node000108"><a xlink:href="classBalloonParty_1_1Nudge_1_1NudgeOverride.html" target="_top" xlink:title=" ">
+<!-- Node109 -->
+<g id="Node000109" class="node">
+<title>Node109</title>
+<g id="a_Node000109"><a xlink:href="classBalloonParty_1_1Nudge_1_1NudgeOverride.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="2052.5,-545.5 1907.5,-545.5 1907.5,-512 2052.5,-512 2052.5,-545.5"/>
 <text xml:space="preserve" text-anchor="start" x="1915.5" y="-532" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Nudge.Nudge</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-519.25" font-family="Helvetica,sans-Serif" font-size="10.00">Override</text>
 </a>
 </g>
 </g>
-<!-- Node108&#45;&gt;Node79 -->
-<g id="edge189_Node000079_Node000108" class="edge">
-<title>Node108&#45;&gt;Node79</title>
-<g id="a_edge189_Node000079_Node000108"><a xlink:title=" ">
+<!-- Node109&#45;&gt;Node80 -->
+<g id="edge189_Node000080_Node000109" class="edge">
+<title>Node109&#45;&gt;Node80</title>
+<g id="a_edge189_Node000080_Node000109"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2064.35,-518.36C2101.45,-518.64 2142.45,-526.63 2168,-555 2206.52,-597.78 2150.72,-1027.27 2186,-1072.75 2189.33,-1077.05 2193.34,-1080.66 2197.78,-1083.7"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2064.44,-514.85 2054.49,-518.48 2064.53,-521.85 2064.44,-514.85"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-558.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _nudgeOverrides</text>
 </g>
-<!-- Node109 -->
-<g id="Node000109" class="node">
-<title>Node109</title>
-<g id="a_Node000109"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1PopPulse.html" target="_top" xlink:title="A pop that swells and then shrinks away instead of vanishing at once: the heart balloon&#39;s beat.">
+<!-- Node110 -->
+<g id="Node000110" class="node">
+<title>Node110</title>
+<g id="a_Node000110"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1PopPulse.html" target="_top" xlink:title="A pop that swells and then shrinks away instead of vanishing at once: the heart balloon&#39;s beat.">
 <polygon fill="white" stroke="#666666" points="2053.62,-493.5 1906.38,-493.5 1906.38,-460 2053.62,-460 2053.62,-493.5"/>
 <text xml:space="preserve" text-anchor="start" x="1914.38" y="-480" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="1980" y="-467.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.PopPulse</text>
 </a>
 </g>
 </g>
-<!-- Node109&#45;&gt;Node79 -->
-<g id="edge191_Node000079_Node000109" class="edge">
-<title>Node109&#45;&gt;Node79</title>
-<g id="a_edge191_Node000079_Node000109"><a xlink:title=" ">
+<!-- Node110&#45;&gt;Node80 -->
+<g id="edge191_Node000080_Node000110" class="edge">
+<title>Node110&#45;&gt;Node80</title>
+<g id="a_edge191_Node000080_Node000110"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2065.2,-465.83C2102.08,-466.02 2142.64,-473.9 2168,-502 2210.5,-549.11 2147.19,-1022.55 2186,-1072.75 2189.33,-1077.05 2193.33,-1080.67 2197.77,-1083.71"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2065.36,-462.33 2055.41,-465.98 2065.46,-469.33 2065.36,-462.33"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2125.25" y="-505.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _popPulse</text>
 </g>
-<!-- Node110 -->
-<g id="Node000110" class="node">
-<title>Node110</title>
-<g id="a_Node000110"><a xlink:href="structBalloonParty_1_1Balloon_1_1Spawner_1_1ToughRunPlan.html" target="_top" xlink:title="Where the initial fill deals the toughs when they walk as one snake: side by side on one line,...">
+<!-- Node111 -->
+<g id="Node000111" class="node">
+<title>Node111</title>
+<g id="a_Node000111"><a xlink:href="structBalloonParty_1_1Balloon_1_1Spawner_1_1ToughRunPlan.html" target="_top" xlink:title="Where the initial fill deals the toughs when they walk as one snake: side by side on one line,...">
 <polygon fill="white" stroke="#666666" points="2356.88,-500.5 2193.88,-500.5 2193.88,-467 2356.88,-467 2356.88,-500.5"/>
 <text xml:space="preserve" text-anchor="start" x="2201.88" y="-487" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="2275.38" y="-474.25" font-family="Helvetica,sans-Serif" font-size="10.00">ToughRunPlan</text>
 </a>
 </g>
 </g>
-<!-- Node110&#45;&gt;Node1 -->
-<g id="edge192_Node000001_Node000110" class="edge">
-<title>Node110&#45;&gt;Node1</title>
-<g id="a_edge192_Node000001_Node000110"><a xlink:title=" ">
+<!-- Node111&#45;&gt;Node1 -->
+<g id="edge192_Node000001_Node000111" class="edge">
+<title>Node111&#45;&gt;Node1</title>
+<g id="a_edge192_Node000001_Node000111"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2331.04,-505.55C2376.72,-526.73 2439.67,-563.44 2473.5,-616 2530.32,-704.27 2563.41,-1045.79 2570.54,-1126.56"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2332.64,-502.43 2322.08,-501.5 2329.75,-508.81 2332.64,-502.43"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="2428.12" y="-619.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _toughRun</text>
 </g>
-<!-- Node110&#45;&gt;Node110 -->
-<g id="edge193_Node000110_Node000110" class="edge">
-<title>Node110&#45;&gt;Node110</title>
-<g id="a_edge193_Node000110_Node000110"><a xlink:title=" ">
+<!-- Node111&#45;&gt;Node111 -->
+<g id="edge193_Node000111_Node000111" class="edge">
+<title>Node111&#45;&gt;Node111</title>
+<g id="a_edge193_Node000111_Node000111"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M2250.52,-512.22C2254.74,-515.99 2263.03,-518.5 2275.38,-518.5 2297.95,-518.5 2306.95,-510.12 2302.36,-500.91"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="2253.96,-511.58 2248.67,-502.4 2247.08,-512.88 2253.96,-511.58"/>
 </a>

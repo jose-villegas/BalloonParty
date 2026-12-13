@@ -16,6 +16,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
     [ "PartPlan", "classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan" ],
     [ "SlotMove", "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove" ],
     [ "SnakeBody", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeBody" ],
+    [ "SnakeDealer", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer" ],
     [ "SnakeStepper", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper" ],
     [ "SnakeWalk", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeWalk" ],
     [ "StandingFormation", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation" ],
