@@ -36,6 +36,12 @@ namespace BalloonParty.Balloon.Formation
         // formation takes it rather than shuffling the board.
         internal const int DisplacedBalloonCost = 3;
 
+        // Hex directions (HexCoordinates.Step) of a cross's diagonals.
+        private const int SouthEast = 1;
+        private const int SouthWest = 2;
+        private const int NorthWest = 4;
+        private const int NorthEast = 5;
+
         // Hex directions (HexCoordinates.Step) in the order a cover takes them: below, the sides, above. The two
         // orders differ only in which of a pair comes first, so a cover with an odd count tries both.
         private static readonly int[][] CoverOrders =
@@ -249,7 +255,8 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
-        // side of its middle, a cover fits round its host, a tube is two lines. A template's count is the catalog's
+        // side of its middle, a cover fits round its host, a tube is two lines, a cross two odd diagonals sharing
+        // their middle (5, 9, ...). A template's count is the catalog's
         // own word: the settings' maxima for a shape formed the old way (HorizontalMaxMembers and the rest) don't
         // apply, and only the wall check keeps a long row from spanning the board.
         internal static bool TakesCount(FormationShape shape, int count)
@@ -260,6 +267,7 @@ namespace BalloonParty.Balloon.Formation
                 FormationShape.Spinner => count is FormationSpinner.LeastMembers or FormationSpinner.MostMembers,
                 FormationShape.ItemCover => count >= CoverMinMembers && count <= CoverMembers,
                 FormationShape.Tube or FormationShape.SlantedTube => count >= 2 && count % 2 == 0,
+                FormationShape.Cross => count >= 5 && (count - 1) % 4 == 0,
                 _ => count >= 1,
             };
         }
@@ -716,6 +724,10 @@ namespace BalloonParty.Balloon.Formation
                     FormationTube.AddSlots(anchor, direction, count / 2, _slots);
                     FormationTube.AddMiddle(anchor, direction, count / 2, _middle);
                     break;
+
+                case FormationShape.Cross:
+                    AddCrossSlots(anchor, (count - 1) / 4);
+                    break;
             }
 
             // A cover may come out short at an edge, but a corner leaves fewer neighbours than its smallest.
@@ -733,6 +745,23 @@ namespace BalloonParty.Balloon.Formation
             }
 
             return true;
+        }
+
+        // The anchor is the shared middle: the down-right diagonal from its top end down, then the other's arms.
+        private void AddCrossSlots(Vector2Int middle, int arm)
+        {
+            for (var i = -arm; i <= arm; i++)
+            {
+                _slots.Add(i < 0
+                    ? FormationSpinner.Out(middle, NorthWest, -i)
+                    : FormationSpinner.Out(middle, SouthEast, i));
+            }
+
+            for (var i = 1; i <= arm; i++)
+            {
+                _slots.Add(FormationSpinner.Out(middle, NorthEast, i));
+                _slots.Add(FormationSpinner.Out(middle, SouthWest, i));
+            }
         }
 
         private void AddCoverSlots(SlotGrid grid, Vector2Int host, int count, int variant)

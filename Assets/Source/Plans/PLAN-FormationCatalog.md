@@ -38,7 +38,7 @@ A **template** is a list of parts and the rules for when it may be picked:
 | Field | Meaning |
 |---|---|
 | Name | For the cheats, the logs and the tests: "Wheel and row". |
-| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube**. |
+| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube** or **cross**. |
 | Scenarios | Sky, Meadow, Water: the scheduled scenarios it may be picked in. A bonus level is drawn over its scheduled scenario and calls no unbreakables (section 4). |
 | From level / to level | The levels it is dealt on; open-ended by default. |
 | Weight | Its share among the templates that match. |
@@ -49,6 +49,9 @@ A **tube** is a formation shape of its own: two rows of the same length with one
 them, a tunnel a ball can run through. A straight tube's rows are level; a slanted tube's are parallel
 diagonals, either way. Its one control is its length, and it takes twice that many members: `Tube 3` is two
 rows of 3. It stands still, like a row.
+
+A **cross** is two diagonals of the same odd length, one each way, sharing the slot in both their middles:
+`Cross 3` is an X of 5. It stands still.
 
 A tube part may be **joined** to the tube part before it: it starts where that one ends, its rows continuing
 the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where
@@ -164,7 +167,7 @@ level deals.
 | Big wheel | Spinner 5 | 5 | Sky, Water | 12 |
 | Short tube | Tube 2 | 4 | Sky, Water | 9 |
 | Tube | Tube 3 | 6 | Sky, Water | 11 |
-| Cross | Diagonal 3 each way | 6 | Sky, Water | 12 |
+| Cross | Cross 3 | 5 | Sky, Water | 12 |
 | Slanted tube | Slanted tube 3 | 6 | Sky, Water | 13 |
 | Two wheels | Spinner 3, Spinner 3 | 6 | Sky, Water | 13 |
 | Wheel and row | Spinner 3, Row 3 | 6 | Sky, Water | 14 |
@@ -224,10 +227,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 3. **Several spinners and rings** may stand at once.
 4. **A tube** is a formation of its own: two rows (or parallel diagonals) of the same length, one free line
    between them; its length is its control. Tubes in one template may join end to end into a longer one.
+5. **A cross** is a formation of its own: two diagonals sharing their middle slot.
 
 Still open:
 
 - The starter catalog in section 8: its templates, their levels, and the largest total of 8.
-- **Cross:** two diagonals of 3 crossing on the hex grid share their middle slot, and parts never share a slot,
-  so what stands is two diagonals side by side (a V, or two apart). Keep it so and rename it, or let this
-  pair share one slot (5 members).

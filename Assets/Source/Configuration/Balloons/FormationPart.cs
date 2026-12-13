@@ -13,7 +13,8 @@ namespace BalloonParty.Configuration.Balloons
     {
         [SerializeField] private FormationShape _shape;
 
-        [Tooltip("Members, or for a tube the length of each of its two lines.")]
+        [Tooltip("Members, or for a tube the length of each of its two lines, or for a cross the length of each " +
+                 "of its two diagonals (odd: they share their middle).")]
         [SerializeField] [Min(1)] private int _length;
 
         [Tooltip("A tube that starts where the tube part before it ends, its lines continuing that one's: the " +
@@ -24,7 +25,12 @@ namespace BalloonParty.Configuration.Balloons
         internal int Length => _length;
         internal bool Joined => _joined;
         internal bool IsTube => _shape is FormationShape.Tube or FormationShape.SlantedTube;
-        internal int Members => IsTube ? _length * 2 : _length;
+        internal int Members => _shape switch
+        {
+            FormationShape.Tube or FormationShape.SlantedTube => _length * 2,
+            FormationShape.Cross => (_length * 2) - 1,
+            _ => _length,
+        };
 
         internal FormationPart(FormationShape shape, int length, bool joined = false)
         {

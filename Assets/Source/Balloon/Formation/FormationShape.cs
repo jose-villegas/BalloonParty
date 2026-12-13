@@ -28,6 +28,10 @@ namespace BalloonParty.Balloon.Formation
         Tube,
 
         // A tube whose rows are parallel diagonals, down-right or down-left.
-        SlantedTube
+        SlantedTube,
+
+        // Two diagonals of the same odd length, one each way, crossing at the slot in both their middles. It stands
+        // still.
+        Cross
     }
 }

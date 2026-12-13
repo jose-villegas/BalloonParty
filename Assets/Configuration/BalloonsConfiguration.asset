@@ -472,10 +472,7 @@ MonoBehaviour:
       _weight: 1
     - _name: Cross
       _parts:
-      - _shape: 1
-        _length: 3
-        _joined: 0
-      - _shape: 2
+      - _shape: 9
         _length: 3
         _joined: 0
       _scenarios: 5

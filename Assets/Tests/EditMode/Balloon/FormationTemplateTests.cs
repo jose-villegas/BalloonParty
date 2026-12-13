@@ -376,6 +376,10 @@ namespace BalloonParty.Tests.Balloon
         [TestCase((int)FormationShape.Tube, 2, true)]
         [TestCase((int)FormationShape.Tube, 3, false)]
         [TestCase((int)FormationShape.SlantedTube, 1, false)]
+        [TestCase((int)FormationShape.Cross, 3, false)]
+        [TestCase((int)FormationShape.Cross, 5, true)]
+        [TestCase((int)FormationShape.Cross, 7, false)]
+        [TestCase((int)FormationShape.Cross, 9, true)]
         public void TakesCount_FollowsEachShapesRule(int shape, int count, bool expected)
         {
             Assert.AreEqual(expected, FormationPlanner.TakesCount((FormationShape)shape, count));
@@ -455,6 +459,20 @@ namespace BalloonParty.Tests.Balloon
                 Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
                     _ => 0, () => 0f, new TemplatePlan()), template.Name);
             }
+        }
+
+        [Test]
+        public void Cross_LaysTwoDiagonalsThroughOneSharedMiddle()
+        {
+            var part = new FormationPart(FormationShape.Cross, 3);
+            Assert.AreEqual(5, part.Members);
+
+            Assert.IsTrue(PlanPart(part, free: new List<IWriteableFormationMember>()));
+
+            var slots = Slots();
+            var middle = slots.Single(s => slots.All(o => o == s || HexCoordinates.Distance(s, o) == 1));
+            var expected = new[] { 0, 1, 2, 4, 5 }.Select(d => d == 0 ? middle : HexCoordinates.Step(middle, d));
+            CollectionAssert.AreEquivalent(expected, slots, "the middle and one slot each way along both diagonals");
         }
 
         [Test]
