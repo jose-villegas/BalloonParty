@@ -12,8 +12,14 @@ streaks of one colour for multipliers, and keep the board from filling up.
   zero the run ends.
 - **Levels.** Each level brings new balloons and threats: puff clouds, bushes, armour. A level-up offers a
   pick of upgrades for the rest of the run.
-- **Runs.** A lost run can be retried from the level it reached, and one left midway is offered as Continue
-  at the next launch. The launch screen's Settings balloon sets the effects and music volume.
+- **Runs.** A lost run can be retried from the level it reached, past the free retries after a rewarded ad,
+  and one left midway is offered as Continue at the next launch.
+- **Scores.** A run ranks by the level it reached, then by how fast. The launch screen's Scores balloon
+  opens the world's board and the player's country's, for today, this week and all time, through Google
+  Play Games on Android.
+- **Settings.** The launch screen's Settings balloon, and the cog in play, set the effects and music
+  volume, the language (nineteen, or Auto to follow the phone) and the graphics quality (Low, Medium, High,
+  or Auto for the device).
 
 ## Scenarios
 
