@@ -7,7 +7,7 @@ var searchData=
   ['keep_20tipping_20identity_20as_20presentation_4',['4. Detect on projected progress; keep tipping identity as presentation',['../plan_level_up_timing.html#autotoc_md836',1,'']]],
   ['keepbest_5',['KeepBest',['../classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html#a975758f66e61726fe0eff6e5d95544c9',1,'BalloonParty::Game::Leaderboard::LeaderboardSubmitter']]],
   ['keepdisc_6',['KeepDisc',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html#a99da504b864899348ca21a83d59a9035',1,'BalloonParty::Balloon::Formation::TemplateLayout']]],
-  ['keepformations_7',['KeepFormations',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#ac5d5a4cf0e27259fd834fea1959b7728',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['keepformations_7',['KeepFormations',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ab1e3c07ebe130eaa1515f304b89a26f7',1,'BalloonParty::Balloon::Formation::TemplateApplier']]],
   ['keeponlylabel_8',['KeepOnlyLabel',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#ae5ba0c22629520e7ff5e88302b0ecea9',1,'BalloonParty::Editor::GameOverLayoutBuilder']]],
   ['keepout_9',['KeepOut',['../structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html',1,'BalloonParty.UI.ClothRibbon.KeepOut'],['../structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html#a0e1f05c0ad94b4ddb31015e38847f9be',1,'BalloonParty.UI.ClothRibbon.KeepOut.KeepOut()']]],
   ['keepout_2ecs_10',['KeepOut.cs',['../KeepOut_8cs.html',1,'']]],

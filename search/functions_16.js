@@ -4,7 +4,7 @@ var searchData=
   ['waitforadasync_1',['WaitForAdAsync',['../classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#a2d01fdba19575b3fade076cf289f7892',1,'BalloonParty::Game::Run::AdMobAdService']]],
   ['waitforanimatorstateasync_2',['WaitForAnimatorStateAsync',['../classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html#a7d20a0b9fba46b695ddeb0367d01d5dc',1,'BalloonParty::UI::LevelUp::LevelUpPopUp']]],
   ['waitjump_3',['WaitJump',['../classBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView.html#a235db3f628088660bc1eb1a33ab069e3',1,'BalloonParty::Item::Lightning::ChainLightningView']]],
-  ['walk_4',['Walk',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a1536a9846d6b06b3abb4c443d1cf4f40',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['walk_4',['Walk',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#aa83901b991323c80741949f70f677e93',1,'BalloonParty::Balloon::Formation::SnakeStepper']]],
   ['walkaxis_5',['WalkAxis',['../classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#ac8dd36ed3c26aa3bc7e1f667f51b41de',1,'BalloonParty::Shared::Extensions::BalanceBiasExtensions']]],
   ['wallblast_6',['WallBlast',['../classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7647fd6d1e8f72dfb301360e2abac4c5',1,'BalloonParty::Projectile::Controller::PierceWake']]],
   ['wallbounceendcondition_7',['WallBounceEndCondition',['../classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#a05997db33d74ceab162149cf509e6b39',1,'BalloonParty::Projectile::Buffs::WallBounceEndCondition']]],

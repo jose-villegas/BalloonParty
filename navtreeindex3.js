@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"LevelPacingValidator_8cs.html":[7,0,3,10,21],
+"LevelPacingWindow_8cs.html":[7,0,6,32],
+"LevelParameters_8cs.html":[7,0,3,10,22],
 "LevelRangeEntryDrawer_8cs.html":[7,0,6,33],
 "LevelRangeEntry_8cs.html":[7,0,3,10,23],
 "LevelScoringCurve_8cs.html":[7,0,3,10,24],
@@ -147,7 +150,7 @@ var NAVTREEINDEX3 =
 "PaletteColorNameDrawer_8cs.html":[7,0,3,4,7],
 "PaletteEntry_8cs.html":[7,0,3,12,7],
 "PaletteMaskDrawer_8cs.html":[7,0,3,4,8],
-"PartPlan_8cs.html":[7,0,1,1,10],
+"PartPlan_8cs.html":[7,0,1,1,13],
 "ParticleColorableRenderer_8cs.html":[7,0,1,6,24],
 "ParticleEffectView_8cs.html":[7,0,15,9,6],
 "ParticlePoolChannel_8cs.html":[7,0,15,9,7],
@@ -246,8 +249,5 @@ var NAVTREEINDEX3 =
 "RainbowBalloonVariant_8cs.html":[7,0,1,5,6],
 "RainbowLines_8cs.html":[7,0,1,3,13],
 "RandomSlotSelectionStrategy_8cs.html":[7,0,16,0,29],
-"RangeMode_8cs.html":[7,0,3,13,3],
-"RangedFloat_8cs.html":[7,0,3,13,1],
-"RangedInt_8cs.html":[7,0,3,13,2],
-"RangedLevelParameters_8cs.html":[7,0,3,10,27]
+"RangeMode_8cs.html":[7,0,3,13,3]
 };

@@ -993,7 +993,7 @@ var searchData=
   ['by_20the_20owner_3a_20the_20lance_20cuts_20caps_990',['Decision J, chosen by the owner: the lance cuts caps',['../plan_meadow_mushrooms.html#autotoc_md861',1,'']]],
   ['by_20the_20owner_3a_20walls_20with_20a_20kick_991',['Decision I, chosen by the owner: walls with a kick',['../plan_meadow_mushrooms.html#autotoc_md860',1,'']]],
   ['bybubblesdescending_992',['ByBubblesDescending',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BubbleMergeRule.html#af730819ba478ad33639a3474e1c96910',1,'BalloonParty::Balloon::Controller::BubbleMergeRule']]],
-  ['bycolumn_993',['ByColumn',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a51a6b4986cb6bef5432b491cbe37affe',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['bycolumn_993',['ByColumn',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#aa4c1d16e75948c8343a92c1858d29f7c',1,'BalloonParty::Balloon::Formation::TemplateApplier']]],
   ['bydistance_994',['ByDistance',['../classBalloonParty_1_1Item_1_1Lightning_1_1LightningChain.html#a75b453abad26e1274af83b3818b4a10d',1,'BalloonParty::Item::Lightning::LightningChain']]],
   ['bydistancecomparer_995',['ByDistanceComparer',['../classBalloonParty_1_1Item_1_1Lightning_1_1LightningItemHandler_1_1ByDistanceComparer.html',1,'BalloonParty::Item::Lightning::LightningItemHandler']]],
   ['bygpu_996',['ByGpu',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#ac383506f1d2b8e7dda5789f2a8f7690e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]],

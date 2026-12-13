@@ -222,6 +222,7 @@ var NAVTREEINDEX0 =
 "ContactRadius_8cs.html":[7,0,15,19],
 "ContentRole_8cs.html":[7,0,3,10,4],
 "ContentWeightRamp_8cs.html":[7,0,3,10,5],
+"CoverHolds_8cs.html":[7,0,1,1,0],
 "CoveredBombNeed_8cs.html":[7,0,7,0,1],
 "DamageContext_8cs.html":[7,0,16,1,0],
 "DamageFlags_8cs.html":[7,0,16,1,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoWaveSettings_8cs.html":[7,0,3,0,7],
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
 "DiscoWave_8cs.html":[7,0,1,3,1],
-"DisturbanceFieldCoordinates_8cs.html":[7,0,15,3,0],
-"DisturbanceFieldResources_8cs.html":[7,0,15,3,1]
+"DisturbanceFieldCoordinates_8cs.html":[7,0,15,3,0]
 };

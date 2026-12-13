@@ -168,7 +168,7 @@ var searchData=
   ['buttonname_165',['ButtonName',['../classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a77d9ab5d5d4d79ed5fb3ac6f26c35814',1,'BalloonParty::Editor::GameSettingsBuilder']]],
   ['buttonred_166',['ButtonRed',['../classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a2136ee30d03719362f195ef504f32e7e',1,'BalloonParty::Editor::UiTheme::Kit']]],
   ['bybubblesdescending_167',['ByBubblesDescending',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BubbleMergeRule.html#af730819ba478ad33639a3474e1c96910',1,'BalloonParty::Balloon::Controller::BubbleMergeRule']]],
-  ['bycolumn_168',['ByColumn',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a51a6b4986cb6bef5432b491cbe37affe',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['bycolumn_168',['ByColumn',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#aa4c1d16e75948c8343a92c1858d29f7c',1,'BalloonParty::Balloon::Formation::TemplateApplier']]],
   ['bydistance_169',['ByDistance',['../classBalloonParty_1_1Item_1_1Lightning_1_1LightningChain.html#a75b453abad26e1274af83b3818b4a10d',1,'BalloonParty::Item::Lightning::LightningChain']]],
   ['byid_170',['ById',['../classBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog.html#a509e0879fdcacda55e6e895b2975cff0',1,'BalloonParty.Game.Telemetry.MetricCatalog.ById'],['../classBalloonParty_1_1Game_1_1Telemetry_1_1TimerCatalog.html#af3ad51760a1fa85f25fd4ee4ac81ac37',1,'BalloonParty.Game.Telemetry.TimerCatalog.ById']]],
   ['byinterventionorder_171',['ByInterventionOrder',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BalancePlanner.html#aa76cc611d22f769443b5add7fbbb2a90',1,'BalloonParty::Balloon::Controller::BalancePlanner']]],

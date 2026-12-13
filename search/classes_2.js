@@ -77,5 +77,6 @@ var searchData=
   ['countryboard_74',['CountryBoard',['../structBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings_1_1CountryBoard.html',1,'BalloonParty::Configuration::Leaderboard::LeaderboardSettings']]],
   ['coveredbombneed_75',['CoveredBombNeed',['../classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html',1,'BalloonParty::Game::Assist']]],
   ['coveredhost_76',['CoveredHost',['../structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html',1,'BalloonParty::Balloon::Formation']]],
-  ['cutcap_77',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
+  ['coverholds_77',['CoverHolds',['../classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html',1,'BalloonParty::Balloon::Formation']]],
+  ['cutcap_78',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
 ];

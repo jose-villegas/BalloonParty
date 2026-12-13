@@ -1,5 +1,8 @@
 var NAVTREEINDEX2 =
 {
+"IHasScore_8cs.html":[7,0,16,1,10],
+"IHasWriteableItemSlot_8cs.html":[7,0,1,2,13],
+"IHeadsUpPresenter_8cs.html":[7,0,7,5,7],
 "IHeadsUpSettings_8cs.html":[7,0,3,7,5],
 "IHeadsUps_8cs.html":[7,0,7,5,8],
 "IHeldCards_8cs.html":[7,0,7,12,1],
@@ -133,12 +136,12 @@ var NAVTREEINDEX2 =
 "ITimeOfDayNight_8cs.html":[7,0,15,12,1],
 "ITimeOfDaySettings_8cs.html":[7,0,3,5,21],
 "ITimeScaleClaims_8cs.html":[7,0,15,8,0],
-"IToughSnakeBody_8cs.html":[7,0,1,1,8],
+"IToughSnakeBody_8cs.html":[7,0,1,1,11],
 "IToughSnakeSpringSettings_8cs.html":[7,0,3,0,24],
 "ITrailEndpoint_8cs.html":[7,0,15,9,5],
 "ITransformCapture_8cs.html":[7,0,8,26],
 "ITransitionOutgoingContent_8cs.html":[7,0,16,0,14],
-"IUnbreakableCaller_8cs.html":[7,0,1,1,9],
+"IUnbreakableCaller_8cs.html":[7,0,1,1,12],
 "IUnbreakableFormationSettings_8cs.html":[7,0,3,0,25],
 "IUnsentScoreStore_8cs.html":[7,0,7,7,3],
 "IUpgradeDraft_8cs.html":[7,0,7,12,3],
@@ -246,8 +249,5 @@ var NAVTREEINDEX2 =
 "LevelMetricsSnapshot_8cs.html":[7,0,7,11,15],
 "LevelPacingConfiguration_8cs.html":[7,0,3,10,20],
 "LevelPacingCurvePanel_8cs.html":[7,0,6,30],
-"LevelPacingMigrationTool_8cs.html":[7,0,6,31],
-"LevelPacingValidator_8cs.html":[7,0,3,10,21],
-"LevelPacingWindow_8cs.html":[7,0,6,32],
-"LevelParameters_8cs.html":[7,0,3,10,22]
+"LevelPacingMigrationTool_8cs.html":[7,0,6,31]
 };

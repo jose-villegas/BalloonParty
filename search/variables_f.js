@@ -8,7 +8,7 @@ var searchData=
   ['offsetceiling_5',['OffsetCeiling',['../structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a3b6d2bf2d303fb5dcd34c4d2e07850e0',1,'BalloonParty::Shared::BumperKickTuning']]],
   ['offsetcomparer_6',['OffsetComparer',['../classBalloonParty_1_1Item_1_1ItemSightTracker.html#a6fdb3e4042f73beedb7fa68ec597e867',1,'BalloonParty::Item::ItemSightTracker']]],
   ['offsetfloor_7',['OffsetFloor',['../structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a3b5176c0b49aa61a951c6e853e80cc17',1,'BalloonParty::Shared::BumperKickTuning']]],
-  ['ofunbreakables_8',['OfUnbreakables',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#ac6b43792db4a74026c056693fa206c1c',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['ofunbreakables_8',['OfUnbreakables',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#ab8084a13ee87ce37f8a5205b5de923b0',1,'BalloonParty::Balloon::Formation::FormationRoster']]],
   ['omnidirectional_9',['Omnidirectional',['../structBalloonParty_1_1Solver_1_1BalanceProfile.html#a90f37c50898ec7470c80e8d9274a5527',1,'BalloonParty.Solver.BalanceProfile.Omnidirectional'],['../structBalloonParty_1_1Solver_1_1ShotDynamicActorSnapshot.html#a26f2c7fa8f42eaf492c1a2d87d73fa66',1,'BalloonParty.Solver.ShotDynamicActorSnapshot.Omnidirectional']]],
   ['omnidirectionalbalance_10',['OmnidirectionalBalance',['../structBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelConfig.html#a43a4c2ce3679d77bb82754ea78d4747f',1,'BalloonParty::Balloon::Model::BalloonModelConfig']]],
   ['onbegin_11',['OnBegin',['../classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicScene.html#ae291b3a585811d3de5cfb638ead98dcf',1,'BalloonParty::Game::Cinematics::CinematicScene']]],
