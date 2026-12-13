@@ -390,17 +390,18 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void TryPlan_AfterAPart_PlansAsAFreshPlannerDoes()
+        public void TryPlanPart_AfterAnotherPart_PlansAsAFreshPlannerDoes()
         {
-            _settings.MaxMembers.Returns(5);
             AddMembers(new Vector2Int(0, 2), new Vector2Int(1, 2), new Vector2Int(2, 2));
             Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2)));
+            var row = new FormationPart(FormationShape.Horizontal, 3);
             var viaUsed = new List<FormationAssignment>();
             var viaFresh = new List<FormationAssignment>();
 
-            Assert.IsTrue(_planner.TryPlan(_grid, FormationShape.Horizontal, _members, _settings, _ => 0, viaUsed));
-            Assert.IsTrue(new FormationPlanner().TryPlan(
-                _grid, FormationShape.Horizontal, _members, _settings, _ => 0, viaFresh));
+            Assert.IsTrue(_planner.TryPlanPart(
+                _grid, row, _members, new TemplateLayout(), _settings, _ => 0, viaUsed, new List<Vector2Int>()));
+            Assert.IsTrue(new FormationPlanner().TryPlanPart(
+                _grid, row, _members, new TemplateLayout(), _settings, _ => 0, viaFresh, new List<Vector2Int>()));
 
             CollectionAssert.AreEqual(viaFresh.Select(a => a.Target), viaUsed.Select(a => a.Target));
         }

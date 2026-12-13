@@ -8,9 +8,10 @@ using VContainer;
 namespace BalloonParty.Balloon.Type
 {
     /// <summary>
-    ///     Turns an unbreakable's red lights blue while it holds a formation: the core glow sprites, the inner
-    ///     rim, and the exhaust trail. A glitter swirl fades in behind it at the same time. The change starts
-    ///     once the member has arrived in its slot, and eases back to red when the formation breaks.
+    ///     An unbreakable's lights are red only while it is on its way to a slot: rising from the spawner or
+    ///     gliding into a formation. Standing, and stepping or turning with its formation, they are blue: the core
+    ///     glow sprites, the inner rim, and the exhaust trail, with a glitter swirl fading in behind it at the same
+    ///     time (@ref plan_formation_catalog, section 5).
     /// </summary>
     internal class UnbreakableFormationLook : MonoBehaviour, IBalloonViewBinding, IFormationGlowSource
     {
@@ -28,7 +29,7 @@ namespace BalloonParty.Balloon.Type
 
         [SerializeField] private TrailRenderer _trail;
 
-        [Tooltip("The glitter swirl behind the sphere. Hidden, and costing no draw call, out of formation.")]
+        [Tooltip("The glitter swirl behind the sphere. Hidden, and costing no draw call, while the lights are red.")]
         [SerializeField] private SpriteRenderer _glitter;
 
         [Tooltip("Seconds to ease between red and blue.")]
@@ -62,8 +63,8 @@ namespace BalloonParty.Balloon.Type
         // The balloon's own centre: the look sits on a body part that sways.
         Vector2 IFormationGlowSource.GlowCentre => _root.position;
 
-        // From the moment it's assigned, gliding in or not, unlike the blue, which waits for it to arrive: the ring
-        // is what shows the members drawing together.
+        // From the moment it's assigned, gliding in or not, unlike the blue, which waits for it to stand: the ring is
+        // what shows the members drawing together.
         bool IFormationGlowSource.GlowsInFormation => _model is IFormationMember { InFormation: { Value: true } };
 
         int IFormationGlowSource.GlowFormation => _model is IFormationMember member ? member.FormationId : 0;
@@ -136,13 +137,12 @@ namespace BalloonParty.Balloon.Type
         }
 
         /// <summary>
-        ///     Blue only once the member has arrived: while it still glides into its slot it stays red. A walking
-        ///     member (a snake's) stays blue as it steps along.
+        ///     Blue once it stands: while it still rises or glides to its slot it is red. A member moving with its
+        ///     formation (a snake's step, a ring's or a spinner's turn) stays blue as it goes.
         /// </summary>
         internal static bool ShowsFormation(IBalloonModel model)
         {
-            return model is IFormationMember { InFormation: { Value: true } } member
-                   && (model.IsStable.Value || member.Walking);
+            return model.IsStable.Value || model is IFormationMember { Walking: true };
         }
 
         private void CaptureRestLook()

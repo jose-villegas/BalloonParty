@@ -125,7 +125,7 @@ The owner chose each on 2026-11-19 from the options put to him; G is how the wor
 | A | Does a lance bounce off mushrooms too? | **Replaced by decision J: no, it cuts their caps.** As first chosen: **Yes.** Today a piercing shot flies on unbent everywhere (the game, the solver and the aim line). A lance that passed through mushrooms would make them vanish from play the moment the reward lands |
 | B | Does a 4th hit bank an extra lance charge? | **Replaced by decision J: no charge is banked.** As first chosen: **Yes, one extra a flight at most.** It rewards the full 4-mushroom chain late in a stretch. Held in the chain rule itself since phase 4's review: a later chain flown by the lance banks that one charge if it is still to bank, and otherwise pays nothing |
 | C | Does the aim line show the kick's bend? | **Yes.** The chain has to be readable on a phone, and the line already bends off deflecting things |
-| D | Unbreakables past the snake cap on the meadow | **They stay loose.** With only the snake allowed and every snake full, extra unbreakables have no shape to join |
+| D | Unbreakables past the snake cap on the meadow | **Replaced by the formation catalog (@ref plan_formation_catalog): there is no snake cap, and none stays loose.** As first chosen: **They stay loose.** With only the snake allowed and every snake full, extra unbreakables have no shape to join |
 | E | The meadow loses two routes to a lance | **Accepted.** With no toughs the armour need falls, and with no item-cover formation the covered-bomb pity never builds. The mushrooms are the meadow's own route to the lance. Balance is checked with the bot against the level-10 target |
 | F | Does a mushroom bounce spend a shield? | **No.** Walls end flights, mushrooms don't. The loop guards under *The forgiving kick* are what stop a flight running forever |
 | G | The prefab and settings asset | **An editor menu builds them**, run once by the owner, who also assigns the settings asset on the game scope. Hand-written prefab YAML is too fragile. As it turned out he has nothing to run or assign: the settings ride on the Level Pacing asset (phase 2), and in phase 6 the menu was run in the second Editor and what it built was committed |
@@ -986,13 +986,9 @@ What the code settled where the design left room. The READMEs of `Configuration/
 - **The settings ride on the Level Pacing asset** as the `_mushrooms` block of `LevelGenerationSettings`, not on an
   asset of their own, so decision G's settings asset is not needed: the field initialisers are the shipped values and
   the asset plays them with no edit. `GameLifetimeScope` registers the block as `IMushroomSettings`.
-- **Snake only is a set on the level.** `ILevelParameters.AllowedFormationShapes` is `FormationShapes.Snake` on the
-  meadow, extra-colour levels included, and every shape elsewhere and on debug presets.
-  `UnbreakableFormationService.WeightOf` weighs a shape outside the set as 0, and no cap is lifted (decision D).
-- **What that does to a snake.** With no other shape to change to, a snake is planned again as a snake on each
-  reshape (the service's last resort): every `ReshapeEveryCycles` it lines up as a row once more and takes in loose
-  unbreakables up to `SnakeMaxMembers`. A line left from the sky holds until the next reshape, then turns into a snake or,
-  at the snake cap, breaks up. None of it has been seen in play.
+- **Snakes only, from the formation catalog.** The meadow's templates are snakes alone (@ref plan_formation_catalog,
+  section 7). On each reshape the snakes walking go on as the template's snakes, cut or grown to its lengths, so
+  none lines up as a row again and none is left loose.
 - **The shipped Tougher loses its introduction.** It unlocks on level 6, which is always the first meadow level, and
   its two featured levels fall inside that meadow. The water that follows keeps it off too, so the player first
   meets it as an ordinary budget pick on the first sky after the water. Not tuned here: it belongs to phase 7.

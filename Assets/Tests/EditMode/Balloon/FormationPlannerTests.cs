@@ -22,20 +22,18 @@ namespace BalloonParty.Tests.Balloon
         private FormationPlanner _planner;
         private List<IWriteableFormationMember> _candidates;
         private List<FormationAssignment> _assignments;
+        private List<Vector2Int> _called;
 
         [SetUp]
         public void SetUp()
         {
             _settings = Substitute.For<IUnbreakableFormationSettings>();
-            _settings.MaxMembers.Returns(5);
             _settings.BottomClearance.Returns(2);
             _settings.SpotChoices.Returns(1);
-            _settings.RingMinMembers.Returns(4);
-            _settings.RingMaxMembers.Returns(5);
-            _settings.SpinnerMaxMembers.Returns(5);
             _planner = new FormationPlanner();
             _candidates = new List<IWriteableFormationMember>();
             _assignments = new List<FormationAssignment>();
+            _called = new List<Vector2Int>();
         }
 
         [Test]
@@ -101,44 +99,18 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Horizontal_TakesAtMostItsOwnMaximum()
+        public void Snake_FormsAsARowOfItsLength_AboveTheRowClearance()
         {
-            _settings.HorizontalMaxMembers.Returns(3);
-            BuildGrid(7, 8);
-            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0), new Vector2Int(4, 0), new Vector2Int(6, 0),
-                new Vector2Int(3, 2));
-
-            Assert.IsTrue(Plan(FormationShape.Horizontal));
-
-            Assert.AreEqual(3, _assignments.Count);
-        }
-
-        [Test]
-        public void Diagonal_KeepsTheFullMaximum()
-        {
-            _settings.HorizontalMaxMembers.Returns(3);
-            BuildGrid(7, 8);
-            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0), new Vector2Int(4, 0), new Vector2Int(6, 0),
-                new Vector2Int(3, 2));
-
-            Assert.IsTrue(Plan(FormationShape.DiagonalDownRight));
-
-            Assert.AreEqual(5, _assignments.Count);
-        }
-
-        [Test]
-        public void Snake_FormsAsARowOfAtMostItsMaximum_AboveTheRowClearance()
-        {
-            _settings.SnakeMaxMembers.Returns(4);
             _settings.HorizontalBottomClearance.Returns(4);
             BuildGrid(7, 8);
             AddMembers(new Vector2Int(0, 7), new Vector2Int(1, 7), new Vector2Int(2, 7), new Vector2Int(4, 7),
                 new Vector2Int(6, 7));
 
-            Assert.IsTrue(Plan(FormationShape.Snake));
+            Assert.IsTrue(Plan(FormationShape.Snake, 4));
 
             var targets = Targets().OrderBy(t => t.x).ToList();
-            Assert.AreEqual(4, targets.Count);
+            Assert.AreEqual(4, targets.Count, "the nearest four of the five");
+            Assert.AreEqual(0, _called.Count);
             Assert.IsTrue(targets.All(t => t.y == 3), "one row, as low as a line may stand");
             for (var i = 1; i < targets.Count; i++)
             {
@@ -212,7 +184,6 @@ namespace BalloonParty.Tests.Balloon
             // Row 2 is the only row a line fits on (toughs, which a formation never trades out, fill the others), and
             // another formation's four already stand at its west end: three more there would wall the board side to
             // side.
-            _settings.HorizontalMaxMembers.Returns(3);
             BuildGrid(7, 6);
             FillRowWithToughs(0);
             FillRowWithToughs(1);
@@ -226,7 +197,6 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void Horizontal_BesideOtherUnbreakables_LeavesTheRowAGap()
         {
-            _settings.HorizontalMaxMembers.Returns(3);
             BuildGrid(7, 6);
             FillRowWithToughs(0);
             FillRowWithToughs(1);
@@ -255,17 +225,30 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void TakesNoMoreThanMaxMembers_TheNearestOnes()
+        public void ARowShorterThanTheCandidates_TakesTheNearestOnes()
         {
-            _settings.MaxMembers.Returns(3);
             BuildGrid(7, 8);
             AddMembers(new Vector2Int(1, 3), new Vector2Int(2, 3), new Vector2Int(3, 3));
             var far = AddMember(new Vector2Int(6, 0));
 
-            Assert.IsTrue(Plan(FormationShape.Horizontal));
+            Assert.IsTrue(Plan(FormationShape.Horizontal, 3));
 
             Assert.AreEqual(3, _assignments.Count);
+            Assert.AreEqual(0, _called.Count);
             Assert.IsFalse(_assignments.Any(a => a.Member == far));
+        }
+
+        [Test]
+        public void ARowLongerThanTheCandidates_CallsTheSlotsTheyCannotFill()
+        {
+            BuildGrid(7, 8);
+            AddMembers(new Vector2Int(1, 3), new Vector2Int(2, 3));
+
+            Assert.IsTrue(Plan(FormationShape.Horizontal, 4));
+
+            Assert.AreEqual(2, _assignments.Count);
+            Assert.AreEqual(2, _called.Count);
+            Assert.AreEqual(4, Targets().Concat(_called).Distinct().Count());
         }
 
         [Test]
@@ -338,22 +321,35 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsFalse(Plan(FormationShape.ItemCover));
         }
 
-        // The edge shields the side it's on, so the cover takes every neighbour still on the board.
         [TestCase(0, 2, 3)]
         [TestCase(3, 0, 4)]
         [TestCase(6, 3, 3)]
-        public void ItemCover_AtTheBoardsEdge_TakesTheNeighboursOnTheBoard(int col, int row, int onBoard)
+        public void ItemCover_AtTheBoardsEdge_OfAsManyAsItHasNeighboursOnTheBoard_TakesThemAll(
+            int col, int row, int onBoard)
         {
             BuildGrid(7, 8);
             var item = new Vector2Int(col, row);
             PlaceItem(item);
             AddSixMembers();
 
-            Assert.IsTrue(Plan(FormationShape.ItemCover));
+            Assert.IsTrue(Plan(FormationShape.ItemCover, onBoard));
 
             var expected = Around(item, 0, 1, 2, 3, 4, 5).Where(_grid.InBounds).ToList();
             Assert.AreEqual(onBoard, expected.Count);
             CollectionAssert.AreEquivalent(expected, Targets());
+        }
+
+        // A cover is its full count: the edge leaves it short, and a shorter cover is another template's.
+        [TestCase(0, 2)]
+        [TestCase(3, 0)]
+        [TestCase(6, 3)]
+        public void ItemCover_OfSixAtTheBoardsEdge_HasNoSpot(int col, int row)
+        {
+            BuildGrid(7, 8);
+            PlaceItem(new Vector2Int(col, row));
+            AddSixMembers();
+
+            Assert.IsFalse(Plan(FormationShape.ItemCover, 6));
         }
 
         // The odd cover can lean east or west; the spot that moves its members least wins (SpotChoices 1).
@@ -446,7 +442,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void ItemCover_WithMoreThanSixCandidates_TakesSixWhateverMaxMembersSays()
+        public void ItemCover_WithMoreCandidatesThanItsSix_TakesSix()
         {
             BuildGrid(7, 8);
             var item = new Vector2Int(3, 2);
@@ -454,20 +450,26 @@ namespace BalloonParty.Tests.Balloon
             AddSixMembers();
             AddMember(new Vector2Int(3, 6));
 
-            Assert.IsTrue(Plan(FormationShape.ItemCover));
+            Assert.IsTrue(Plan(FormationShape.ItemCover, 6));
 
             CollectionAssert.AreEquivalent(Around(item, 0, 1, 2, 3, 4, 5), Targets());
+            Assert.AreEqual(0, _called.Count);
         }
 
         [Test]
-        public void ItemCover_WithFewerCandidatesThanMinMembers_HasNoSpot()
+        public void ItemCover_WithFewerCandidatesThanItsCount_CallsTheRest()
         {
-            _settings.MinMembers.Returns(4);
             BuildGrid(7, 8);
-            PlaceItem(new Vector2Int(3, 2));
-            AddMembers(new Vector2Int(0, 5), new Vector2Int(3, 5), new Vector2Int(6, 5));
+            var item = new Vector2Int(3, 2);
+            PlaceItem(item);
+            AddMembers(new Vector2Int(0, 5), new Vector2Int(6, 5));
 
-            Assert.IsFalse(Plan(FormationShape.ItemCover));
+            Assert.IsTrue(Plan(FormationShape.ItemCover, 3));
+
+            Assert.AreEqual(2, _assignments.Count);
+            Assert.AreEqual(1, _called.Count);
+            Assert.AreEqual(3, Targets().Concat(_called).Distinct().Count());
+            Assert.IsTrue(Targets().Concat(_called).All(t => HexCoordinates.Distance(t, item) == 1));
         }
 
         [TestCase(ItemType.Bomb, true)]
@@ -488,9 +490,8 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void ItemCover_IgnoresTheHorizontalLimits()
         {
-            // Row 4 of eight is under a line's four clear rows, and six is past its three.
+            // Row 4 of eight is under a line's four clear rows.
             _settings.HorizontalBottomClearance.Returns(4);
-            _settings.HorizontalMaxMembers.Returns(3);
             BuildGrid(7, 8);
             PlaceItem(new Vector2Int(3, 4));
             AddSixMembers();
@@ -606,9 +607,9 @@ namespace BalloonParty.Tests.Balloon
             PlaceGift(gift);
             AddMembers(new Vector2Int(0, 4), new Vector2Int(3, 4), new Vector2Int(6, 4));
 
-            Assert.IsTrue(_planner.TryPlan(
-                _grid, FormationShape.ItemCover, _candidates, _settings, choices => Mathf.Min(pick, choices - 1),
-                _assignments));
+            Assert.IsTrue(_planner.TryPlanPart(
+                _grid, new FormationPart(FormationShape.ItemCover, 3), _candidates, new TemplateLayout(), _settings,
+                choices => Mathf.Min(pick, choices - 1), _assignments, _called));
 
             Assert.AreEqual(gift, _planner.CoveredHost);
         }
@@ -626,8 +627,9 @@ namespace BalloonParty.Tests.Balloon
             PlaceItem(item);
             AddMembers(new Vector2Int(0, 4), new Vector2Int(3, 4), new Vector2Int(6, 4));
 
-            Assert.IsTrue(_planner.TryPlan(
-                _grid, FormationShape.ItemCover, _candidates, _settings, _ => 1, _assignments));
+            Assert.IsTrue(_planner.TryPlanPart(
+                _grid, new FormationPart(FormationShape.ItemCover, 3), _candidates, new TemplateLayout(), _settings,
+                _ => 1, _assignments, _called));
 
             Assert.AreEqual(item, _planner.CoveredHost);
         }
@@ -705,34 +707,33 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Ring_NeedsTheMinimumOfCandidates()
+        public void Ring_WithFewerCandidatesThanItsCount_CallsTheRest()
         {
             BuildGrid(7, 8);
             AddMembers(new Vector2Int(0, 0), new Vector2Int(6, 0), new Vector2Int(0, 7));
 
-            Assert.IsFalse(Plan(FormationShape.Ring), "three are too few for a ring");
-            Assert.IsNull(_planner.TurnCentre);
+            Assert.IsTrue(Plan(FormationShape.Ring, 4));
+            Assert.AreEqual(3, _assignments.Count);
+            Assert.AreEqual(1, _called.Count);
 
             AddMember(new Vector2Int(6, 7));
 
-            Assert.IsTrue(Plan(FormationShape.Ring));
+            Assert.IsTrue(Plan(FormationShape.Ring, 4));
             Assert.AreEqual(4, _assignments.Count);
+            Assert.AreEqual(0, _called.Count);
         }
 
-        [TestCase(5, 5, 5)]
-        [TestCase(6, 5, 5)]
-        [TestCase(6, 4, 4)]
-        [TestCase(6, 9, 5)]
-        public void Ring_TakesAtMostItsMaximum_NeverSix(int candidates, int ringMax, int expected)
+        [TestCase(5, true)]
+        [TestCase(6, false)]
+        public void Ring_NeverTakesSix_OneSlotOfTheSixAlwaysStaysOpen(int count, bool planned)
         {
-            _settings.RingMaxMembers.Returns(ringMax);
             BuildGrid(7, 8);
             AddSixMembers();
-            _candidates.RemoveRange(candidates, _candidates.Count - candidates);
 
-            Assert.IsTrue(Plan(FormationShape.Ring));
+            Assert.AreEqual(planned, Plan(FormationShape.Ring, count));
 
-            Assert.AreEqual(expected, _assignments.Count, "one slot of the six always stays open");
+            Assert.AreEqual(planned ? count : 0, _assignments.Count);
+            Assert.AreEqual(0, _called.Count);
         }
 
         [Test]
@@ -741,7 +742,7 @@ namespace BalloonParty.Tests.Balloon
             BuildGrid(7, 8);
             AddSixMembers();
 
-            Assert.IsTrue(Plan(FormationShape.Ring));
+            Assert.IsTrue(Plan(FormationShape.Ring, 5));
 
             var centre = _planner.TurnCentre.Value;
             var targets = Targets();
@@ -756,7 +757,7 @@ namespace BalloonParty.Tests.Balloon
             BuildGrid(7, 8);
             AddSixMembers();
 
-            Assert.IsTrue(Plan(FormationShape.Ring));
+            Assert.IsTrue(Plan(FormationShape.Ring, 5));
 
             var centre = _planner.TurnCentre.Value;
             Assert.IsTrue(FormationRing.IsCentre(_grid, centre, 5));
@@ -778,7 +779,7 @@ namespace BalloonParty.Tests.Balloon
         {
             BuildGrid(7, 8);
             AddSixMembers();
-            Assert.IsTrue(Plan(FormationShape.Ring));
+            Assert.IsTrue(Plan(FormationShape.Ring, 5));
             Assert.IsNotNull(_planner.TurnCentre);
             _candidates.RemoveRange(3, 3);
 
@@ -787,64 +788,33 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsNull(_planner.TurnCentre);
         }
 
-        [Test]
-        public void Ring_WithKeep_HoldsThatSlot()
+        [TestCase(6, 5, 5, 0)]
+        [TestCase(5, 5, 5, 0)]
+        [TestCase(3, 5, 3, 2)]
+        [TestCase(6, 3, 3, 0)]
+        [TestCase(2, 3, 2, 1)]
+        public void Spinner_PlansFiveOrThree_CallingWhatTheCandidatesCannotFill(
+            int candidates, int count, int assigned, int called)
         {
-            BuildGrid(7, 8);
-            AddSixMembers();
-            Assert.IsTrue(Plan(FormationShape.Ring));
-            var centre = _planner.TurnCentre.Value;
-
-            // The one neighbour the free plan leaves open is the one a head standing there could not be given.
-            var open = Enumerable.Range(0, HexCoordinates.Directions)
-                .Select(d => HexCoordinates.Step(centre, d))
-                .Single(slot => !Targets().Contains(slot));
-
-            Assert.IsTrue(Plan(FormationShape.Ring, open));
-
-            Assert.IsTrue(Targets().Contains(open), "the plan was pulled to one that holds the head's slot");
-            Assert.IsTrue(FormsOneArc(_planner.TurnCentre.Value, Targets()));
-        }
-
-        [Test]
-        public void Ring_WithAKeepNoSpotHolds_PlansAnyway()
-        {
-            BuildGrid(7, 8);
-            AddSixMembers();
-
-            Assert.IsTrue(Plan(FormationShape.Ring, new Vector2Int(0, 0)), "(0, 0) is no ring's neighbour");
-
-            Assert.AreEqual(5, _assignments.Count);
-        }
-
-        [TestCase(5, 5, 5)]
-        [TestCase(6, 5, 5)]
-        [TestCase(4, 5, 3)]
-        [TestCase(3, 5, 3)]
-        [TestCase(6, 3, 3)]
-        [TestCase(6, 4, 3)]
-        public void Spinner_PlansFiveOrThree_NeverFour_AndNoMoreThanItsMaximum(int candidates, int spinnerMax, int expected)
-        {
-            _settings.SpinnerMaxMembers.Returns(spinnerMax);
             BuildGrid(7, 8);
             AddSixMembers();
             _candidates.RemoveRange(candidates, _candidates.Count - candidates);
 
-            Assert.IsTrue(Plan(FormationShape.Spinner));
+            Assert.IsTrue(Plan(FormationShape.Spinner, count));
 
-            Assert.AreEqual(expected, _assignments.Count);
+            Assert.AreEqual(assigned, _assignments.Count);
+            Assert.AreEqual(called, _called.Count);
         }
 
-        [TestCase(2, 5)]
-        [TestCase(3, 2)]
-        public void Spinner_WithTooFewCandidatesOrTooSmallAMaximum_PlansNothing(int candidates, int spinnerMax)
+        [TestCase(2)]
+        [TestCase(4)]
+        [TestCase(6)]
+        public void Spinner_OfACountItsLineCannotHave_PlansNothing(int count)
         {
-            _settings.SpinnerMaxMembers.Returns(spinnerMax);
             BuildGrid(7, 8);
             AddSixMembers();
-            _candidates.RemoveRange(candidates, _candidates.Count - candidates);
 
-            Assert.IsFalse(Plan(FormationShape.Spinner));
+            Assert.IsFalse(Plan(FormationShape.Spinner, count));
 
             Assert.AreEqual(0, _assignments.Count);
             Assert.IsNull(_planner.TurnCentre);
@@ -935,18 +905,12 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsNull(_planner.TurnCentre);
         }
 
-        [Test]
-        public void KeepIsIgnoredByEveryShapeButTheRing()
+        // A part of the given length (all the candidates when none) planned on a layout of its own.
+        private bool Plan(FormationShape shape, int? length = null)
         {
-            BuildGrid(7, 8);
-            AddMembers(new Vector2Int(0, 0), new Vector2Int(6, 0), new Vector2Int(3, 5));
-
-            Assert.IsTrue(Plan(FormationShape.Horizontal, new Vector2Int(5, 5)));
-        }
-
-        private bool Plan(FormationShape shape, Vector2Int? keep = null)
-        {
-            return _planner.TryPlan(_grid, shape, _candidates, _settings, _ => 0, _assignments, keep);
+            return _planner.TryPlanPart(
+                _grid, new FormationPart(shape, length ?? _candidates.Count), _candidates, new TemplateLayout(),
+                _settings, _ => 0, _assignments, _called);
         }
 
         private static bool FormsOneArc(Vector2Int centre, IReadOnlyList<Vector2Int> slots)

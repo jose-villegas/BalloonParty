@@ -17,12 +17,6 @@ namespace BalloonParty.Configuration.Balloons
                  "behind its tail as soon as it lands.")]
         [SerializeField] private bool _toughSnakes = true;
 
-        [Tooltip("Fewest members a formation planned by shape alone takes (FormationPlanner.TryPlan).")]
-        [SerializeField] [Min(2)] private int _minMembers = 2;
-
-        [Tooltip("Most members a formation planned by shape alone takes (FormationPlanner.TryPlan).")]
-        [SerializeField] [Min(2)] private int _maxMembers = 5;
-
         [Tooltip("Bottom rows a formation never uses, so spawn lines always have room to enter.")]
         [SerializeField] [Min(0)] private int _bottomClearance = 2;
 
@@ -30,14 +24,6 @@ namespace BalloonParty.Configuration.Balloons
                  "across the board stands well above the cannon rather than walling it in; diagonals leave lanes " +
                  "open and keep Bottom Clearance. Never less than Bottom Clearance.")]
         [SerializeField] [Min(0)] private int _horizontalBottomClearance = 4;
-
-        [Tooltip("Most unbreakables in a horizontal line, so a row never spans " +
-                 "the board; the rest are free to form their own. Held between Min Members and Max Members.")]
-        [SerializeField] [Min(2)] private int _horizontalMaxMembers = 3;
-
-        [Tooltip("Most unbreakables in a snake, the line that walks the board. Held between Min Members and " +
-                 "Max Members.")]
-        [SerializeField] [Min(2)] private int _snakeMaxMembers = 4;
 
         [Tooltip("Seconds of play between the tough snake's steps, on a clock of its own apart from the beat. A " +
                  "pause or a doomed shot holds it.")]
@@ -82,24 +68,11 @@ namespace BalloonParty.Configuration.Balloons
                  "so it walks quicker than the tough snake while keeping the unbreakables' rhythm.")]
         [SerializeField] [Min(1)] private int _snakeStepsPerBeat = 2;
 
-        [Header("Ring")]
-        [Tooltip("Fewest unbreakables a ring forms from. A ring stands round one slot and turns one slot round it " +
-                 "on every beat.")]
-        [SerializeField] [Range(2, 5)] private int _ringMinMembers = 4;
-
-        [Tooltip("Most unbreakables in a ring. Five at most: of the six slots round its centre one always stays " +
-                 "open.")]
-        [SerializeField] [Range(2, 5)] private int _ringMaxMembers = 5;
-
+        [Header("Rings and spinners")]
         [Tooltip("Cycles between the beats on which every ring and every spinner turns the other way. It is one " +
                  "beat for the whole board, so they all turn back together. 0 = they never turn back by " +
                  "themselves.")]
         [SerializeField] [Min(0)] private int _turnReverseEveryCycles = 0;
-
-        [Header("Spinner")]
-        [Tooltip("Most unbreakables in a spinner, a straight line that turns 60 degrees about the member in its " +
-                 "middle on every beat: 3 or 5.")]
-        [SerializeField] [Range(3, 5)] private int _spinnerMaxMembers = 5;
 
         [Header("Templates")]
         [Tooltip("The formation templates a reshape picks from: each a set of formations, where and from which " +
@@ -108,25 +81,18 @@ namespace BalloonParty.Configuration.Balloons
 
         public bool Enabled => _enabled;
         public bool ToughSnakes => _toughSnakes;
-        public int MinMembers => _minMembers;
-        public int MaxMembers => Mathf.Max(_maxMembers, _minMembers);
         public float BeatSeconds => Mathf.Max(0.1f, _beatSeconds);
         public int BeatsPerCycle => Mathf.Max(1, _beatsPerCycle);
         public int SnakeStepsPerBeat => Mathf.Max(1, _snakeStepsPerBeat);
         public int ReshapeEveryCycles => Mathf.Max(1, _reshapeEveryCycles);
         public int BottomClearance => _bottomClearance;
         public int HorizontalBottomClearance => Mathf.Max(_horizontalBottomClearance, _bottomClearance);
-        public int HorizontalMaxMembers => Mathf.Clamp(_horizontalMaxMembers, _minMembers, MaxMembers);
-        public int SnakeMaxMembers => Mathf.Clamp(_snakeMaxMembers, _minMembers, MaxMembers);
         public float ToughSnakeStepSeconds => Mathf.Max(0.1f, _toughSnakeStepSeconds);
         public int ToughSnakeMinMembers => Mathf.Max(1, _toughSnakeMinMembers);
         public int ToughSnakeRow => Mathf.Max(0, _toughSnakeRow);
         public int SpotChoices => _spotChoices;
         public float GiftCoverPreference => Mathf.Max(0f, _giftCoverPreference);
-        public int RingMinMembers => _ringMinMembers;
-        public int RingMaxMembers => Mathf.Max(_ringMaxMembers, _ringMinMembers);
         public int TurnReverseEveryCycles => Mathf.Max(0, _turnReverseEveryCycles);
-        public int SpinnerMaxMembers => _spinnerMaxMembers;
         public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }

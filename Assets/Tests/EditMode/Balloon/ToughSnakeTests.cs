@@ -45,10 +45,7 @@ namespace BalloonParty.Tests.Balloon
             _settings = Substitute.For<IUnbreakableFormationSettings>();
             _settings.Enabled.Returns(true);
             _settings.ToughSnakes.Returns(true);
-            _settings.MinMembers.Returns(3);
             _settings.ToughSnakeMinMembers.Returns(3);
-            _settings.MaxMembers.Returns(5);
-            _settings.SnakeMaxMembers.Returns(4);
             _settings.BeatSeconds.Returns(1.7f);
             _settings.ReshapeEveryCycles.Returns(3);
 
@@ -100,7 +97,7 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void APairOfToughers_IsASnake_WithItsOwnMinimum()
         {
-            // Apart from MinMembers (3 here), which the unbreakables' formations keep.
+            // A tough snake keeps its own minimum.
             _settings.ToughSnakeMinMembers.Returns(2);
             var west = AddTough(new Vector2Int(2, 2), 5);
             var east = AddTough(new Vector2Int(3, 2), 5);

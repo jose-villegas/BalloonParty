@@ -9,8 +9,8 @@
 > Where each formation of the template stands is found on the board each time, so a template is familiar by
 > its make-up, not by its place.
 
-**Status:** phase 1 (the catalog and the selector), phase 2 (templates on the board, sky and water) and phase 3
-(the meadow's snakes, dealt from the walking ones) built on 2026-12-13.
+**Status:** phases 1 to 4 built on 2026-12-13: the catalog and the selector, templates on the board (sky and
+water), the meadow's snakes dealt from the walking ones, and the look and docs. Phase 5 (pace) is next.
 
 ## 1. Today
 
@@ -205,8 +205,8 @@ level deals.
 - `BalloonSpawner`: called unbreakables, each for its part; the level mix's unbreakable entry and the
   reinforcement path come out.
 - `UnbreakableFormationLook` and the motion light: red only on the way to a slot.
-- Cheats: pick a template by name (in place of the shape flags); the stage tool and the README shots move to
-  templates.
+- Cheats: `CheatState.FormationShapes` keeps the board to the templates made of the shapes it names, which is
+  what the README shots ask for (a spinner, a ring, a cover); the stage tool places balloons without them.
 - Docs: `Balloon/Formation/README.md`, `Balloon/Spawner/README.md`, `PLAN-UnbreakableFormations.md` (marked as
   replaced in these parts), `PLAN-MeadowMushrooms.md`'s snake notes.
 
@@ -245,5 +245,3 @@ Still open:
 - The assist's threat ease no longer touches unbreakables: reinforcements were its formation half, and the
   calls are not eased by the player's need. Whether a template's calls should be (fewer called at the last
   heart) is for the pace phase.
-- `FormationPlanner.TryPlan`, planning one shape alone, is used only by its tests now; it, its tests and the
-  settings only it reads (`MinMembers`, `MaxMembers`, the per-shape member caps) move to `TryPlanPart` in phase 4.

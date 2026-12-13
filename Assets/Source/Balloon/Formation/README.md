@@ -31,7 +31,7 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 | `SnakeBody` | Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left |
 | `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a `Pivot` (a spinner's member) glides round that slot rather than straight |
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
-| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. `TryPlan` plans a shape alone, from `MinMembers` to `MaxMembers`; only its tests use it |
+| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. |
 | `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line |
 | `SnakeDealer` | Pure: deals a snakes-only template (the meadow's) from the snakes walking, longest to longest, a long snake's tail left behind turned round, a short one grown on from its tail by leftovers and then calls; `TemplateSelector` uses it for every such template |
 | `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). See "Templates" below |
@@ -188,7 +188,7 @@ can play out differently from its prediction.
 ## Rings
 
 A ring is up to five unbreakables, the count its part asks for (the starter catalog's is four; `FormationRing.MostMembers`
-is five, and `RingMinMembers` and `RingMaxMembers` bound only a ring planned by shape alone), standing in neighbouring slots round
+is five), standing in neighbouring slots round
 one slot, its **centre**. A slot has six neighbours, and a ring never takes all six, so a gap always stays
 open for a shot to reach the centre through as the ring comes round. The plan (`FormationPlanner`,
 `FormationRing`) tries each of the six arcs round a centre: the arc's first slot is the neighbour in one
@@ -220,7 +220,7 @@ The shot solver predicts the pulse's rise but not a ring's turn, as it does not 
 
 A spinner is a straight line of three or five unbreakables through one slot, its **centre**, which the member in
 the middle holds. On a hex grid a line through a slot is the flat one or one of the two diagonals. It has five
-members or three, as its part asks (`SpinnerMaxMembers` bounds only a spinner planned by shape alone). It turns about its middle member,
+members or three, as its part asks. It turns about its middle member,
 the way a clock hand turns about its pin.
 
 - **Turning.** On every beat (`TurnOnTheBeat`) the line turns 60° about the middle member: flat, one diagonal, the
@@ -353,8 +353,7 @@ checker is tiled along the line, so it follows the spring as it swings, not the 
   race floating unbreakables up, say) is no reason to freeze them, so then the check stands aside.
 - **Rows stay up.** A horizontal line, a snake's row and a level tube never use the bottom
   `HorizontalBottomClearance` rows: close to the cannon, or across the board, a wall shuts the
-  player out. Diagonals leave lanes open, so they keep `BottomClearance`. Their lengths are their parts', and
-  `HorizontalMaxMembers`, `SnakeMaxMembers` and `MaxMembers` bound only a shape planned alone. A spinner is the one exception: its flat phase is a
+  player out. Diagonals leave lanes open, so they keep `BottomClearance`. Their lengths are their parts'. A spinner is the one exception: its flat phase is a
   line across the board, and a flat line of five on the six-column board is one slot short of full width for one
   beat in three. That is accepted for this shape (the owner asked for lines of three or five). The spinner's centre
   keeps above `HorizontalBottomClearance`, and the per-turn wall check still refuses a turn that would link the two
@@ -433,8 +432,9 @@ anchored actor in its slot:
 
 ## Look
 
-`Balloon/Type/UnbreakableFormationLook` turns a member blue once it has arrived in its slot (in formation
-and `IsStable`). The core glow, the inner rim and the exhaust trail all change, and a `GlitterSwirl`
+`Balloon/Type/UnbreakableFormationLook` shows an unbreakable red only while it is on its way to a slot: rising
+from the spawner, or gliding into a formation. Standing, and stepping or turning with its formation
+(`IFormationMember.Walking`), it is blue, and so is the light it casts as it moves. The core glow, the inner rim and the exhaust trail all change, and a `GlitterSwirl`
 halo fades in behind the sphere. The halo doesn't sway or spin with its balloon: the service gives every
 member its formation's heading (`IFormationMember.FormationHeading`, a world direction), and the look turns
 the halo so its swirl drifts that way. A line heads along its slots, an item cover heads up at the
@@ -555,21 +555,15 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
 - `ToughSnakes` (on: the toughs walk as one snake. `ToughSnakeMinMembers` (2) toughs on the board start it, it steps
   every `ToughSnakeStepSeconds`, and it keeps out of the bottom `HorizontalBottomClearance` rows)
 - `Templates`: the catalog (see "Templates" above)
-- `MinMembers` (2) and `MaxMembers` (5): the counts of a formation planned by shape alone (`FormationPlanner.TryPlan`,
-  which only its tests use)
 - the clock: `BeatSeconds` (1.7: seconds of play between beats), `BeatsPerCycle` (2, so a cycle is 3.4 s),
   `ReshapeEveryCycles` (6: cycles between the board's reshapes, 20.4 s) and `SnakeStepsPerBeat` (2: an
   unbreakable snake steps on the beat and the off-beat, every 0.85 s)
 - `BottomClearance` (2) and `HorizontalBottomClearance` (4, for rows)
-- `HorizontalMaxMembers` (3, for horizontal lines planned by shape alone) and `SnakeMaxMembers` (4, likewise)
 - `ToughSnakeStepSeconds` (1.5: seconds of play between the tough snake's steps, its own clock apart from the beat)
 - `ToughSnakeRow` (1: the row the tough snake climbs to and slides along, counted from the top)
 - `SpotChoices` (3)
 - `GiftCoverPreference` (2: slots of travel, for each member, that a cover's spot round a gift balloon counts
   as cheaper than one round an item carrier; 0 for no preference)
-- the ring: `RingMinMembers` (4) and `RingMaxMembers` (5; of the six slots round a centre one always stays
-  open), for a ring planned by shape alone
-- the spinner: `SpinnerMaxMembers` (5; 3 or 5, a line with as many on each side of its middle member), likewise
 - `TurnReverseEveryCycles` (0: cycles between the beats on which every ring and every spinner turns the other way,
   all together; 0 never turns back by itself, so each turns one way until the board's reshape)
 

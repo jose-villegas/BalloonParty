@@ -64,9 +64,6 @@ namespace BalloonParty.Balloon.Formation
         // Whether the board was walled before this plan; a wall something else made is no reason to stand still.
         private bool _walledBefore;
 
-        // The fewest a cover may be, an edge's trim included: below MinMembers it would break up at once.
-        private int _coverFloor;
-
         // Slots of travel a gift's spot counts as cheaper, for each member of the cover.
         private float _giftPreference;
 
@@ -90,80 +87,6 @@ namespace BalloonParty.Balloon.Formation
 
         /// <summary>The last plan's slots in the order its shape lays them out; read it before planning again.</summary>
         internal IReadOnlyList<Vector2Int> LastSlots => _slots;
-
-        /// <summary>
-        ///     Plans <paramref name="shape" /> for up to <see cref="IUnbreakableFormationSettings.MaxMembers" />
-        ///     (an item cover, three to six)
-        ///     of <paramref name="candidates" />, filling <paramref name="assignmentsOut" /> with one entry per
-        ///     formation slot. False when no spot fits. <paramref name="pickIndex" /> maps a count n to an
-        ///     index in [0, n). A spinner takes five, or three when fewer are free or its settings allow no more.
-        ///     A ring takes <see cref="IUnbreakableFormationSettings.RingMinMembers" /> to
-        ///     <see cref="IUnbreakableFormationSettings.RingMaxMembers" />, and with <paramref name="keep" /> (a
-        ///     snake's head, coiling into the ring) only the spots that hold that slot, while any does.
-        /// </summary>
-        internal bool TryPlan(
-            SlotGrid grid, FormationShape shape, IReadOnlyList<IWriteableFormationMember> candidates,
-            IUnbreakableFormationSettings settings, Func<int, int> pickIndex,
-            List<FormationAssignment> assignmentsOut, Vector2Int? keep = null)
-        {
-            assignmentsOut.Clear();
-            CoveredHost = null;
-            TurnCentre = null;
-            var isRow = shape is FormationShape.Horizontal or FormationShape.Snake;
-            var count = MemberCount(shape, candidates.Count, settings);
-            // A row across the board this close to the cannon walls the player in; a diagonal leaves lanes open.
-            // A snake starts as a row and walks above the same rows.
-            var clearance = isRow
-                ? Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance)
-                : settings.BottomClearance;
-            var lastRow = grid.Rows - 1 - clearance;
-            if (count < 1 || lastRow < 0)
-            {
-                return false;
-            }
-
-            _coverFloor = CoverFloor(settings);
-            _lastFlatRow = grid.Rows - 1 - Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance);
-            _giftPreference = Mathf.Max(0f, settings.GiftCoverPreference);
-            _wall.Load(grid);
-            _walledBefore = _wall.Spans();
-            CollectSpots(grid, shape, candidates, count, lastRow);
-            if (shape == FormationShape.Ring && keep.HasValue)
-            {
-                KeepSpotsHolding(grid, keep.Value, count, lastRow);
-            }
-
-            if (_spots.Count == 0)
-            {
-                return false;
-            }
-
-            _spots.Sort(SpotByCost.Instance);
-            var choices = Mathf.Min(_spots.Count, Mathf.Max(1, settings.SpotChoices));
-
-            // The pick among the few cheapest is there so a formation doesn't always stand in the same place. Where
-            // a gift's spot leads, it would hand the cover to an item carrier as often as not, whatever the
-            // preference: the pick stays among the gifts' spots.
-            if (_giftPreference > 0f && _spots[0].Gift)
-            {
-                choices = LeadingGiftSpots(choices);
-            }
-
-            var chosen = _spots[Mathf.Clamp(pickIndex(choices), 0, choices - 1)];
-
-            BuildSlots(grid, shape, chosen.Anchor, count, lastRow, chosen.Variant);
-            Assign(candidates, count, assignmentsOut);
-            if (shape == FormationShape.ItemCover)
-            {
-                CoveredHost = chosen.Anchor;
-            }
-            else if (shape is FormationShape.Ring or FormationShape.Spinner)
-            {
-                TurnCentre = chosen.Anchor;
-            }
-
-            return true;
-        }
 
         /// <summary>
         ///     Plans one part of a template: exactly <see cref="FormationPart.Members" /> slots, clear of everything
@@ -209,8 +132,6 @@ namespace BalloonParty.Balloon.Formation
             _bend = bend;
             try
             {
-                // A part's cover is its full count: one an edge trims is another template's.
-                _coverFloor = count;
                 _lastFlatRow = grid.Rows - 1 - Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance);
                 _giftPreference = Mathf.Max(0f, settings.GiftCoverPreference);
                 _wall.Load(grid);
@@ -263,8 +184,7 @@ namespace BalloonParty.Balloon.Formation
         // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
         // side of its middle, a cover fits round its host, a tube is two lines, a cross two odd diagonals sharing
         // their middle (5, 9, ...). A template's count is the catalog's
-        // own word: the settings' maxima for a shape formed the old way (HorizontalMaxMembers and the rest) don't
-        // apply, and only the wall check keeps a long row from spanning the board.
+        // own word: only the wall check keeps a long row from spanning the board.
         internal static bool TakesCount(FormationShape shape, int count)
         {
             return shape switch
@@ -430,38 +350,6 @@ namespace BalloonParty.Balloon.Formation
 
                 _spots.RemoveAt(i);
             }
-        }
-
-        // A snake coils into its ring from the head. While any arc has the head's slot at one of its ends, only
-        // those spots stay: the head keeps its slot (a member on a formation slot always does) with the open slot
-        // ahead of it, and the arc follows it round. Failing that, the arcs that hold the slot anywhere.
-        private void KeepSpotsHolding(SlotGrid grid, Vector2Int keep, int count, int lastRow)
-        {
-            if (!KeepSpots(grid, keep, count, lastRow, atAnEnd: true))
-            {
-                KeepSpots(grid, keep, count, lastRow, atAnEnd: false);
-            }
-        }
-
-        private bool KeepSpots(SlotGrid grid, Vector2Int keep, int count, int lastRow, bool atAnEnd)
-        {
-            var holding = 0;
-            for (var i = 0; i < _spots.Count; i++)
-            {
-                BuildSlots(grid, FormationShape.Ring, _spots[i].Anchor, count, lastRow, _spots[i].Variant);
-                if (atAnEnd ? _slots[0] == keep || _slots[^1] == keep : Holds(_slots, keep))
-                {
-                    _spots[holding++] = _spots[i];
-                }
-            }
-
-            if (holding == 0)
-            {
-                return false;
-            }
-
-            _spots.RemoveRange(holding, _spots.Count - holding);
-            return true;
         }
 
         private int LeadingGiftSpots(int among)
@@ -767,8 +655,8 @@ namespace BalloonParty.Balloon.Formation
                     break;
             }
 
-            // A cover may come out short at an edge, but a corner leaves fewer neighbours than its smallest.
-            if (_slots.Count < (shape == FormationShape.ItemCover ? _coverFloor : count))
+            // A part's slots are its full count: a cover an edge trims is another template's.
+            if (_slots.Count < count)
             {
                 return false;
             }
@@ -817,53 +705,6 @@ namespace BalloonParty.Balloon.Formation
                     _slots.Add(neighbour);
                 }
             }
-        }
-
-        // A cover takes three to six, whatever MaxMembers says: six surround it. A horizontal line stops at
-        // HorizontalMaxMembers so it never spans the board, a snake at SnakeMaxMembers; a diagonal leaves lanes
-        // open and takes up to MaxMembers.
-        private static int MemberCount(
-            FormationShape shape, int candidates, IUnbreakableFormationSettings settings)
-        {
-            if (shape == FormationShape.ItemCover)
-            {
-                return candidates >= CoverFloor(settings)
-                    ? Mathf.Min(candidates, CoverMembers)
-                    : 0;
-            }
-
-            // A ring is only a ring with most of its slots taken, and never closes: one slot at least stays open,
-            // whatever the settings say.
-            if (shape == FormationShape.Ring)
-            {
-                var fewest = Mathf.Max(settings.RingMinMembers, 2);
-                var ringMost = Mathf.Min(settings.RingMaxMembers, FormationRing.MostMembers);
-                return candidates >= fewest && fewest <= ringMost ? Mathf.Min(candidates, ringMost) : 0;
-            }
-
-            // A spinner is a line with one member in the middle and as many on each side: five, or three.
-            if (shape == FormationShape.Spinner)
-            {
-                var longest = Mathf.Min(settings.SpinnerMaxMembers, FormationSpinner.MostMembers);
-                if (candidates >= FormationSpinner.MostMembers && longest >= FormationSpinner.MostMembers)
-                {
-                    return FormationSpinner.MostMembers;
-                }
-
-                return candidates >= FormationSpinner.LeastMembers && longest >= FormationSpinner.LeastMembers
-                    ? FormationSpinner.LeastMembers
-                    : 0;
-            }
-
-            var most = shape switch
-            {
-                FormationShape.Horizontal when settings.HorizontalMaxMembers > 0 =>
-                    Mathf.Min(settings.HorizontalMaxMembers, settings.MaxMembers),
-                FormationShape.Snake when settings.SnakeMaxMembers > 0 =>
-                    Mathf.Min(settings.SnakeMaxMembers, settings.MaxMembers),
-                _ => settings.MaxMembers,
-            };
-            return Mathf.Min(candidates, most);
         }
 
         // Tries the plan on the wall: every member off its slot, onto its target, then back.
@@ -952,11 +793,6 @@ namespace BalloonParty.Balloon.Formation
             }
 
             return false;
-        }
-
-        private static int CoverFloor(IUnbreakableFormationSettings settings)
-        {
-            return Mathf.Max(CoverMinMembers, settings.MinMembers);
         }
 
         // What a cover stands round. Of the items only those that hit hard are worth shielding: a bomb, a snipe

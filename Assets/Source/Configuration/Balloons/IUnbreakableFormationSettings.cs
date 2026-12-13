@@ -20,12 +20,6 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Fewest toughs (and toughers) on the board that start the tough snake.</summary>
         int ToughSnakeMinMembers { get; }
 
-        /// <summary>Fewest members a formation planned by shape alone (<c>FormationPlanner.TryPlan</c>) takes.</summary>
-        int MinMembers { get; }
-
-        /// <summary>Most members a formation planned by shape alone (<c>FormationPlanner.TryPlan</c>) takes.</summary>
-        int MaxMembers { get; }
-
         /// <summary>
         ///     Seconds of play between the unbreakables' beats. An unbreakable snake steps
         ///     <see cref="SnakeStepsPerBeat" /> times a beat. Every <see cref="BeatsPerCycle" /> beats make a cycle,
@@ -58,15 +52,6 @@ namespace BalloonParty.Configuration.Balloons
         /// </summary>
         int HorizontalBottomClearance { get; }
 
-        /// <summary>
-        ///     Most unbreakables in a horizontal line, so a row never spans the board; the rest are free to
-        ///     form their own.
-        /// </summary>
-        int HorizontalMaxMembers { get; }
-
-        /// <summary>Most unbreakables in a snake, the line that walks the board.</summary>
-        int SnakeMaxMembers { get; }
-
         /// <summary>Seconds of play between the tough snake's steps, on a clock of its own apart from the beat.</summary>
         float ToughSnakeStepSeconds { get; }
 
@@ -89,21 +74,8 @@ namespace BalloonParty.Configuration.Balloons
         /// </summary>
         float GiftCoverPreference { get; }
 
-        /// <summary>Fewest unbreakables a ring forms from.</summary>
-        int RingMinMembers { get; }
-
-        /// <summary>
-        ///     Most unbreakables in a ring, five at most: of the six slots round its centre, one always stays open.
-        /// </summary>
-        int RingMaxMembers { get; }
-
         /// <summary>Cycles between the beats on which every ring and spinner turns the other way, all together. 0: never.</summary>
         int TurnReverseEveryCycles { get; }
-
-        /// <summary>
-        ///     Most unbreakables in a spinner: 3 or 5, a line with as many on each side of the one it turns about.
-        /// </summary>
-        int SpinnerMaxMembers { get; }
 
         /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
         IReadOnlyList<FormationTemplate> Templates { get; }

@@ -1006,6 +1006,26 @@ Phase 3 of `Plans/PLAN-FormationCatalog.md`: a snakes-only template is dealt fro
 | A long snake's tail left behind turned round, the old tail leading away, also when cut twice and down to one member; a loose unbreakable or a leftover walks to a dealt snake's tail; a part no snake is left for is a row called whole; dealt from the unbreakables alone with no snakes standing | 8 | A leftover heading back into the snake it was cut from |
 | On the board: a walking snake keeps its id and members and steps in the same balance; a longer part calls behind the tail in order; a member dealt to another snake glides red and its snake waits for it; a cut tail stands as its own snake heading the other way; a row laid and called whole; a snake with a popped member dealt what is left | 6 | Snakes lining up as rows again, a pause on every reshape, or a step pulling a member that is still gliding |
 
+### `FormationPlannerTests` — 86 tests
+
+Phase 4 of `Plans/PLAN-FormationCatalog.md`: `FormationPlanner.TryPlanPart` is the only way a shape is planned, for exactly the count the part asks (`Plan(shape, length)` in the fixture, a fresh `TemplateLayout` each time), the slots its candidates cannot fill coming back as called slots. The settings' member maxima and minima, the ring's `keep` coil and the edge-trimmed cover are gone, and so are their tests.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Lines and cost: a row on one row, a diagonal each slot the neighbour of the one above, never in the bottom clearance rows (a row's clearance longer than a diagonal's); a row or snake shorter than the candidates takes the nearest, one longer calls the rest; room over balloons, never over another formation's unbreakables or a balloon a cover holds; a member on a formation slot keeps it; a row never filled beside unbreakables so as to wall the board | 16 | A line on the cannon's rows, members sent from across the board, or the shots walled out |
+| Item cover: all six neighbours, three, four and five take below first, then the sides, then above; an edge cover of as many as the board leaves takes them all and one of six has no spot; no spot under a below slot an outsider holds, in the bottom clearance or with no item; only a bomb, snipe or lightning; fewer candidates than its count call the rest; the covered balloon reported and cleared | 32 | A cover open below, or planned round nothing |
+| Gifts: each reward balloon covered, a gift over an item carrier at equal cost by preference, a much cheaper item spot winning until the preference outweighs it, the pick among the cheapest staying on the gift | 14 | The preference not applied, or the last plan's host left on the next |
+| Ring: round a centre with an open slot, running one arc; never six; fewer candidates than the count call the rest; none on a board too narrow; its centre cleared by planning another shape | 7 | A closed ring, or a ring whose centre cannot turn |
+| Spinner: five or three round a centre on a straight line with as many each side, never two, four or six; its centre turns clear of the bottom rows; a short candidate list calls the rest; none on a board too narrow; its centre cleared by another shape | 17 | A spinner sweeping into the cannon's rows or off the board |
+
+### `UnbreakableFormationLookTests` — 5 tests
+
+An unbreakable's lights (`UnbreakableFormationLook.ShowsFormation`, the same rule its motion light follows) are red only while it rises from the spawner or glides to a slot, and blue once it stands, in a formation or not, or while it walks or turns with its formation.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Standing is blue with or without a formation; rising and gliding are red; an unstable member that walks (a snake's step, a turn) stays blue | 5 | A lone unbreakable red for good, or a snake flashing red at each step |
+
 ### `FormationGlowFieldTests` — 24 tests
 
 The formation glow's field (`Balloon/View/FormationGlowField`): which rings light and how brightly, how a disconnected ring dissolves instead of vanishing, where the shader's rings join, and that they join only within a formation.

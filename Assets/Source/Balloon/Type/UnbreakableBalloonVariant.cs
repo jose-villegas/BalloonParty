@@ -243,11 +243,11 @@ namespace BalloonParty.Balloon.Type
 
                     // Lit while moving, faded out when settled. The gradual fade also bridges the gaps
                     // between 50 Hz balance-move writes so a 120 Hz frame with no delta doesn't flicker it.
-                    // Any move under a formation, a snake's step or a glide into its slots, tints blue. Set only
-                    // while moving, so a fade-out keeps the colour it moved in.
+                    // Red on the way to a slot, blue moving with a formation (a snake's step, a turn), as the
+                    // balloon's own lights. Set only while moving, so a fade-out keeps the colour it moved in.
                     if (moving)
                     {
-                        _moveLight.PaletteIndex.Value = _model is IFormationMember { InFormation: { Value: true } }
+                        _moveLight.PaletteIndex.Value = _model != null && UnbreakableFormationLook.ShowsFormation(_model)
                             ? _formationColorIndex
                             : _unbreakableColorIndex;
                     }

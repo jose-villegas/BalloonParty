@@ -6,7 +6,10 @@
 > formation, hold it for a few turns, then switch to a different one. While they are in
 > formation their red lights turn blue, and a blue glitter swirl spins behind each of them.
 >
-> **No changes until this plan is actioned.**
+> **Built, and replaced in part by @ref plan_formation_catalog:** which formations stand and who fills them (a
+> template from the catalog on each reshape, calling the unbreakables it lacks), the end of lone unbreakables,
+> roaming and break-ups, and the look (red only on the way to a slot). The shapes, their walking and turning,
+> covers and the glitter are as built here.
 
 ---
 
