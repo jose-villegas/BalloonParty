@@ -30,9 +30,9 @@ namespace GooglePlayGames.Editor
         {
             if (!GPGSProjectSettings.Instance.GetBool(GPGSUtil.ANDROIDSETUPDONEKEY, false))
             {
-                EditorUtility.DisplayDialog("Google Play Games not configured!",
-                    "Warning!!  Google Play Games was not configured, Game Services will not work correctly.",
-                    "OK");
+                // BalloonParty: a warning, not the plugin's modal dialog, which stopped every Android build
+                // until it was dismissed, while the game has no Play Console resources to set up yet.
+                Debug.LogWarning("Google Play Games not configured: Game Services will not work correctly.");
             }
 
             return;

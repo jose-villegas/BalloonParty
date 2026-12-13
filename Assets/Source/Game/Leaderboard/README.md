@@ -9,6 +9,10 @@ Each listed country also has a board of its own (Play Games can't split one boar
 phone is in a listed country sends each score to the world's board and to the country's, and the scoreboard has a
 tab with the country's flag beside World.
 
+The plugin is patched in one place: its post-build hook (`GPGSPostBuild`) logs a warning in place of the plugin's
+modal "Google Play Games not configured!" dialog after every Android build, which would stop each build until
+dismissed while the game has no Play Console resources to set up. Updating the plugin brings the dialog back.
+
 ## Contents
 
 | File | What it does |
