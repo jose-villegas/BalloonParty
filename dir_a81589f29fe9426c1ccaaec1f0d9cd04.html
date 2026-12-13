@@ -158,6 +158,7 @@ Files</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Sends each run's place to an online leaderboard (<code><a class="el" href="PLAN-Leaderboards_8md.html">Plans/PLAN-Leaderboards.md</a></code>). One board ranks <b>the level a run reached, and how fast it got there</b>: a higher level always ranks above a lower one, and on the same level the shorter time on the run clock (<code>Run/IRunClock</code>) ranks higher. The scores are kept by the leaderboard service, not by the game: there is no server of our own. The launch screen's Scoreboard balloon shows the board.</p>
 <p>Each listed country also has a board of its own (Play Games can't split one board by country). A player whose phone is in a listed country sends each score to the world's board and to the country's, and the scoreboard has a tab with the country's flag beside World.</p>
+<p>The plugin is patched in one place: its post-build hook (<code>GPGSPostBuild</code>) logs a warning in place of the plugin's modal "Google Play Games not configured!" dialog after every Android build, which would stop each build until dismissed while the game has no Play Console resources to set up. Updating the plugin brings the dialog back.</p>
 <h1><a class="anchor" id="autotoc_md241"></a>
 Contents</h1>
 <table class="markdownTable">
