@@ -126,7 +126,7 @@ has an entry for.
 - **Heart, elsewhere.** A roll per line while a heart is missing: `HeartChanceMissingOne`, or
   `HeartChanceMissingTwo` with two or more missing. After one is placed, `HeartCooldownLines` lines pass
   before the next roll. Each line rolled without one while the player is in need raises the next line's
-  chance (`IAssistSettings.HeartPity`, a `Game/Assist/PityRoll`: on the last heart 4.5%, 6.75%, 9%…). A heart
+  chance (`IAssistSettings.HeartPity`, a `Game/Assist/PityRoll`: on the last heart 2.25%, 3.375%, 4.5%…). A heart
   rolled for a line with no room for it is owed to the next line, unless the player has healed to full in
   between. Extra hearts past the maximum count as full.
 - **Hearts grow rarer over a run.** Every heart roll, a purple level's too, is multiplied by

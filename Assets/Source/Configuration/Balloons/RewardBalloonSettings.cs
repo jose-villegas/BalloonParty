@@ -96,10 +96,10 @@ namespace BalloonParty.Configuration.Balloons
 
         [Tooltip("Chance per spawn line of a heart balloon while one heart is missing, off a purple level. Full " +
                  "hearts never roll one.")]
-        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingOne = 0.015f;
+        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingOne = 0.0075f;
 
         [Tooltip("Chance per spawn line of a heart balloon while two or more hearts are missing.")]
-        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingTwo = 0.045f;
+        [SerializeField] [Range(0f, 1f)] private float _heartChanceMissingTwo = 0.0225f;
 
         [Tooltip("Spawn lines after a heart balloon is placed before another can roll.")]
         [SerializeField] [Min(0)] private int _heartCooldownLines = 12;
