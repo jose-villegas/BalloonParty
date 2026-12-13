@@ -10,7 +10,6 @@ var namespaceBalloonParty_1_1Slots_1_1Actor =
     [ "IDynamicSlotActor", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor" ],
     [ "IMushroomPlacementSource", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IMushroomPlacementSource.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IMushroomPlacementSource" ],
     [ "IPaintReactive", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPaintReactive.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPaintReactive" ],
-    [ "IPreBalanceRelocatable", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPreBalanceRelocatable.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPreBalanceRelocatable" ],
     [ "ISlotActor", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor" ],
     [ "ISlotActorView", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView" ],
     [ "ISlotSelectionStrategy", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy.html", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotSelectionStrategy" ],

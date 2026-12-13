@@ -139,11 +139,11 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html">ICoveredHosts</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The balloons item covers stand round now, for views that draw a cover as one body with what it covers (<code>Balloon/View/FormationGlowHosts</code>).  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IFormationReinforcements.html">IFormationReinforcements</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unbreakables the board's formations have called in.  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IFormationReinforcements.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody.html">IToughSnakeBody</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The tough snake as it stands, for views that draw it as one body.  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IToughSnakeBody.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html">IUnbreakableCaller</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Brings an unbreakable a template lacks onto the board, rising to its slot.  <a href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html">PartPlan</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One part of a picked template, planned on the board: its slots in the order its shape lays them out (a tube's first line, then its second, each from the anchor's end), the unbreakables that go to them, and the slots left for unbreakables called from the spawner.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html#details">More...</a><br /></td></tr>
@@ -176,7 +176,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The glide of a move that turns round a pivot (a spinner's member): an arc from where it starts to where it lands, the short way round.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html">UnbreakableFormationService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Gathers the board's unbreakables into formations, as many as there are members for.  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Keeps the board's unbreakables in formations (<a class="el" href="plan_formation_catalog.html">Formation catalog</a>).  <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
@@ -211,7 +211,7 @@ Enumerations</h2></td></tr>
 &#160;&#160;<a class="el" href="#a8d2d65777aaac2e933178f9b7ba0c7b9ab1c94ca2fbc3e78fc30069c8d0f01680">All</a> = Horizontal | DiagonalDownRight | DiagonalDownLeft | ItemCover | Snake | Ring | Spinner
 <br />
  }</td></tr>
-<tr class="memdesc:a8d2d65777aaac2e933178f9b7ba0c7b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A set of FormationShapes, one bit each: the shapes a level lets its unbreakables form (<code>ILevelParameters.AllowedFormationShapes</code>).  <a href="#a8d2d65777aaac2e933178f9b7ba0c7b9">More...</a><br /></td></tr>
+<tr class="memdesc:a8d2d65777aaac2e933178f9b7ba0c7b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A set of FormationShapes, one bit each: the cheat that keeps a board's templates to those made of these shapes (<code>CheatState.FormationShapes</code>).  <a href="#a8d2d65777aaac2e933178f9b7ba0c7b9">More...</a><br /></td></tr>
 <tr class="separator:a8d2d65777aaac2e933178f9b7ba0c7b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
@@ -269,8 +269,7 @@ Enumerations</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>A set of <a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a>s, one bit each: the shapes a level lets its unbreakables form (<code>ILevelParameters.AllowedFormationShapes</code>). </p>
-<p>The meadow allows the snake alone. </p>
+<p>A set of <a class="el" href="#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a>s, one bit each: the cheat that keeps a board's templates to those made of these shapes (<code>CheatState.FormationShapes</code>). </p>
 <table class="fieldtable">
 <tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754" name="a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a8d2d65777aaac2e933178f9b7ba0c7b9ac1b5fa03ecdb95d4a45dd1c40b02527f" name="a8d2d65777aaac2e933178f9b7ba0c7b9ac1b5fa03ecdb95d4a45dd1c40b02527f"></a>Horizontal&#160;</td><td class="fielddoc"></td></tr>

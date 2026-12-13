@@ -1,6 +1,6 @@
 <map id="BalloonParty.Configuration.Balloons.UnbreakableFormationSettings" name="BalloonParty.Configuration.Balloons.UnbreakableFormationSettings">
 <area shape="rect" id="Node000001" title=" " alt="" coords="705,40,987,85"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How unbreakables gather into formations, hold them, pick the next shape, and call in more unbreakable..." alt="" coords="294,5,580,50"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How the board&#39;s unbreakables stand in formations: the catalog of templates a reshape picks from,..." alt="" coords="294,5,580,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="596,38,707,50,702,50,596,44"/>
 <area shape="rect" id="Node000003" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="333,75,540,119"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="555,84,702,74,707,74,556,90"/>

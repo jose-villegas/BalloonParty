@@ -5,7 +5,6 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation =
     [ "Armoured", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a7611b3df8f7c6d9786bff64e426a1b42", null ],
     [ "ArrangedOnPass", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a60f8de529e3eb03c664a987d2ec1cfcc", null ],
     [ "Clockwise", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a657d6023a77b6442f501887ddeab2c07", null ],
-    [ "FormedOnWave", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a2a5712231b53ffdf1dcb7823d4bacf57", null ],
     [ "Heading", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#afbb3961fe761fccb2e2435f93704a750", null ],
     [ "Host", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#ada68dcb0930559ff344bec274c0128d9", null ],
     [ "HostLit", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a02ddcd0c140b5f65a71e909ec2ddc57d", null ],
@@ -13,6 +12,5 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation =
     [ "Id", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#ac199b85c9ed13b99be3ce3f83f0c3ef9", null ],
     [ "Members", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a80fb924c1010c915ef8f41254cfdbc10", null ],
     [ "Shape", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a8aad8dd00893057380b75d9ae12b2155", null ],
-    [ "Touched", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#af2c1a8f3511be76aceee6c0190d43637", null ],
     [ "TurnCentre", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#aa3528f9f648cff5030a0001b5f645062", null ]
 ];

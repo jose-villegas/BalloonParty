@@ -135,7 +135,7 @@
 <area shape="poly" id="edge73_Node000001_Node000053" title=" " alt="" coords="2045,940,2100,960,2156,985,2211,1018,2259,1058,2288,1090,2312,1126,2350,1203,2376,1274,2390,1330,2385,1327,2371,1276,2345,1205,2307,1129,2283,1093,2255,1061,2208,1022,2154,990,2098,965,2045,946"/>
 <area shape="rect" id="Node000054" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html" title=" " alt="" coords="1794,1439,2076,1483"/>
 <area shape="poly" id="edge76_Node000001_Node000054" title=" " alt="" coords="2091,1435,2174,1419,2257,1399,2335,1375,2340,1374,2258,1404,2175,1425,2092,1441"/>
-<area shape="rect" id="Node000055" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How unbreakables gather into formations, hold them, pick the next shape, and call in more unbreakable..." alt="" coords="1312,1439,1598,1483"/>
+<area shape="rect" id="Node000055" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" title="How the board&#39;s unbreakables stand in formations: the catalog of templates a reshape picks from,..." alt="" coords="1312,1439,1598,1483"/>
 <area shape="poly" id="edge77_Node000054_Node000055" title=" " alt="" coords="1613,1458,1796,1460,1791,1461,1614,1464"/>
 <area shape="rect" id="Node000056" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,..." alt="" coords="1351,1508,1558,1553"/>
 <area shape="poly" id="edge78_Node000054_Node000056" title=" " alt="" coords="1573,1511,1796,1481,1791,1482,1574,1516"/>

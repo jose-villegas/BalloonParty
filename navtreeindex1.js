@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DisturbanceFieldService_8cs.html":[7,0,15,3,2],
 "DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
 "DisturbancePulseExtensions_8cs.html":[7,0,15,4,7],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
@@ -177,11 +178,11 @@ var NAVTREEINDEX1 =
 "IBalloonsConfiguration_8cs.html":[7,0,3,0,14],
 "IBoardBeat_8cs.html":[7,0,1,0,13],
 "IBoardEffect_8cs.html":[7,0,7,2,12],
-"IBoardFill_8cs.html":[7,0,1,4,5],
+"IBoardFill_8cs.html":[7,0,1,4,6],
 "IBoardResettable_8cs.html":[7,0,7,9,5],
 "IBonusCardSource_8cs.html":[7,0,7,9,6],
 "IBonusLevelCue_8cs.html":[7,0,7,8,2],
-"IBreatherGrant_8cs.html":[7,0,1,4,6],
+"IBreatherGrant_8cs.html":[7,0,1,4,7],
 "IBubbleMergeCueSettings_8cs.html":[7,0,3,0,16],
 "IBubbleMergeReactive_8cs.html":[7,0,1,6,15],
 "IBubbleRiseSettings_8cs.html":[7,0,3,10,8],
@@ -225,7 +226,6 @@ var NAVTREEINDEX1 =
 "IFlightStats_8cs.html":[7,0,7,4,2],
 "IFormationGlowSettings_8cs.html":[7,0,3,0,18],
 "IFormationMember_8cs.html":[7,0,1,2,12],
-"IFormationReinforcements_8cs.html":[7,0,1,1,8],
 "IFreeCardGrant_8cs.html":[7,0,7,12,0],
 "IGameDisplayConfiguration_8cs.html":[7,0,3,19],
 "IGamePalette_8cs.html":[7,0,3,12,2],

@@ -1332,7 +1332,7 @@
 <!-- Node55 -->
 <g id="Node000055" class="node">
 <title>Node55</title>
-<g id="a_Node000055"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" target="_top" xlink:title="How unbreakables gather into formations, hold them, pick the next shape, and call in more unbreakable...">
+<g id="a_Node000055"><a xlink:href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html" target="_top" xlink:title="How the board&#39;s unbreakables stand in formations: the catalog of templates a reshape picks from,...">
 <polygon fill="white" stroke="#666666" points="1194.5,-411.5 979.75,-411.5 979.75,-378 1194.5,-378 1194.5,-411.5"/>
 <text xml:space="preserve" text-anchor="start" x="987.75" y="-398" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="1087.12" y="-385.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.IUnbreakableFormationSettings</text>

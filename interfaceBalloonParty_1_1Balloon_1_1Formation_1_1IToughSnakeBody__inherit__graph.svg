@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" target="_top" xlink:title="Gathers the board&#39;s unbreakables into formations, as many as there are members for.">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" target="_top" xlink:title="Keeps the board&#39;s unbreakables in formations (Formation catalog).">
 <polygon fill="white" stroke="#666666" points="171.25,-33.5 0,-33.5 0,0 171.25,0 171.25,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="85.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">UnbreakableFormationService</text>

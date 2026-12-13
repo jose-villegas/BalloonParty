@@ -124,9 +124,6 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:a9c0e2510dc9e806e2339d232abae3ddd" id="r_a9c0e2510dc9e806e2339d232abae3ddd"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9c0e2510dc9e806e2339d232abae3ddd">IsCentre</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, Vector2Int centre, int lastRow)</td></tr>
 <tr class="memdesc:a9c0e2510dc9e806e2339d232abae3ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a ring can stand round <em>centre</em> : all six of its neighbours are on the board and no deeper than <em>lastRow</em> , so it can turn all the way round, and the centre itself is empty or holds a balloon nothing else holds.  <br /></td></tr>
 <tr class="separator:a9c0e2510dc9e806e2339d232abae3ddd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a48124678c845737a646b0789bf630339" id="r_a48124678c845737a646b0789bf630339"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a48124678c845737a646b0789bf630339">LeadsAt</a> (Vector2Int centre, IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html">FormationAssignment</a> &gt; assignments, Vector2Int target, out bool clockwise)</td></tr>
-<tr class="memdesc:a48124678c845737a646b0789bf630339"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the member bound for <em>target</em>  stands at one end of the ring's arc, with an open slot on one side of it only: then <em>clockwise</em>  is the way that leads it into the open slot, so the arc follows it round.  <br /></td></tr>
-<tr class="separator:a48124678c845737a646b0789bf630339"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa72d404652ca9aa71dc0db8785661d21" id="r_aa72d404652ca9aa71dc0db8785661d21"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa72d404652ca9aa71dc0db8785661d21">Tangent</a> (int around, bool clockwise)</td></tr>
 <tr class="memdesc:aa72d404652ca9aa71dc0db8785661d21"><td class="mdescLeft">&#160;</td><td class="mdescRight">The direction a member at the centre's neighbour <em>around</em>  moves in as the ring turns: along the ring, not out from the centre.  <br /></td></tr>
 <tr class="separator:aa72d404652ca9aa71dc0db8785661d21"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -225,47 +222,6 @@ Static Private Member Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Whether a ring can stand round <em>centre</em> : all six of its neighbours are on the board and no deeper than <em>lastRow</em> , so it can turn all the way round, and the centre itself is empty or holds a balloon nothing else holds. </p>
-
-</div>
-</div>
-<a id="a48124678c845737a646b0789bf630339" name="a48124678c845737a646b0789bf630339"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48124678c845737a646b0789bf630339">&#9670;&#160;</a></span>LeadsAt()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationRing.LeadsAt </td>
-          <td>(</td>
-          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html">FormationAssignment</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>assignments</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">out bool</td>          <td class="paramname"><span class="paramname"><em>clockwise</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Whether the member bound for <em>target</em>  stands at one end of the ring's arc, with an open slot on one side of it only: then <em>clockwise</em>  is the way that leads it into the open slot, so the arc follows it round. </p>
 
 </div>
 </div>

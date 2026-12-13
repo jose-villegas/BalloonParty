@@ -1,0 +1,5 @@
+<map id="BalloonParty.Balloon.Formation.IUnbreakableCaller" name="BalloonParty.Balloon.Formation.IUnbreakableCaller">
+<area shape="rect" id="Node000001" title="Brings an unbreakable a template lacks onto the board, rising to its slot." alt="" coords="5,5,234,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1Spawner_1_1CalledUnbreakables.html" title="The unbreakables the formation service calls: each rises at once from below its slot&#39;s column,..." alt="" coords="11,98,228,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,64,122,99,117,97,118,68"/>
+</map>

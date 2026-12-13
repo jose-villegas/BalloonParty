@@ -20,6 +20,5 @@ var namespaceBalloonParty_1_1Balloon_1_1Controller =
     [ "RipeBubbleBurst", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst" ],
     [ "RipeBubbleRule", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleRule.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleRule" ],
     [ "RipeBubbleService", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService" ],
-    [ "RipeRoom", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeRoom.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeRoom" ],
-    [ "RoamRests", "classBalloonParty_1_1Balloon_1_1Controller_1_1RoamRests.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RoamRests" ]
+    [ "RipeRoom", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeRoom.html", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeRoom" ]
 ];

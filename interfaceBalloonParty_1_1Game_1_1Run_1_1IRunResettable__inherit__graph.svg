@@ -143,7 +143,7 @@ var sectionId = 'dynsection-0';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" target="_top" xlink:title="Gathers the board&#39;s unbreakables into formations, as many as there are members for.">
+<g id="a_Node000006"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" target="_top" xlink:title="Keeps the board&#39;s unbreakables in formations (Formation catalog).">
 <polygon fill="white" stroke="#666666" points="366.5,-2033.5 195.25,-2033.5 195.25,-2000 366.5,-2000 366.5,-2033.5"/>
 <text xml:space="preserve" text-anchor="start" x="203.25" y="-2020" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="280.88" y="-2007.25" font-family="Helvetica,sans-Serif" font-size="10.00">UnbreakableFormationService</text>

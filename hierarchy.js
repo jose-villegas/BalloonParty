@@ -713,9 +713,6 @@ var hierarchy =
         [ "BalloonParty.Balloon.Model.UnbreakableBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html", null ]
       ] ]
     ] ],
-    [ "BalloonParty.Balloon.Formation.IFormationReinforcements", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IFormationReinforcements.html", [
-      [ "BalloonParty.Balloon.Formation.UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", null ]
-    ] ],
     [ "BalloonParty.Game.Upgrades.IFreeCardGrant", "interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IFreeCardGrant.html", [
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ]
     ] ],
@@ -1034,9 +1031,6 @@ var hierarchy =
     ] ],
     [ "IPostTickable", null, [
       [ "BalloonParty.Scenario.WaterImpactCollector", "classBalloonParty_1_1Scenario_1_1WaterImpactCollector.html", null ]
-    ] ],
-    [ "BalloonParty.Slots.Actor.IPreBalanceRelocatable", "interfaceBalloonParty_1_1Slots_1_1Actor_1_1IPreBalanceRelocatable.html", [
-      [ "BalloonParty.Balloon.Model.UnbreakableBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html", null ]
     ] ],
     [ "BalloonParty.Shared.IPredictionTraceConfig", "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html", [
       [ "BalloonParty.Configuration.PredictionTraceConfig", "classBalloonParty_1_1Configuration_1_1PredictionTraceConfig.html", null ]
@@ -1547,6 +1541,9 @@ var hierarchy =
       [ "BalloonParty.Scenario.View.GroundView", "classBalloonParty_1_1Scenario_1_1View_1_1GroundView.html", null ],
       [ "BalloonParty.Slots.Actor.Cluster.ClusterViewController< TModel, TView, TSettings >", "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterViewController-3-g.html", null ]
     ] ],
+    [ "BalloonParty.Balloon.Formation.IUnbreakableCaller", "interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html", [
+      [ "BalloonParty.Balloon.Spawner.CalledUnbreakables", "classBalloonParty_1_1Balloon_1_1Spawner_1_1CalledUnbreakables.html", null ]
+    ] ],
     [ "BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html", [
       [ "BalloonParty.Configuration.Balloons.UnbreakableFormationSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html", null ]
     ] ],
@@ -1971,7 +1968,6 @@ var hierarchy =
     [ "BalloonParty.UI.Binding.ReactiveBinderRegistration", "classBalloonParty_1_1UI_1_1Binding_1_1ReactiveBinderRegistration.html", null ],
     [ "BalloonParty.UI.RectAnchorMath", "classBalloonParty_1_1UI_1_1RectAnchorMath.html", null ],
     [ "BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration", "structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html", null ],
-    [ "BalloonParty.Balloon.Spawner.ReinforcementPlan", "classBalloonParty_1_1Balloon_1_1Spawner_1_1ReinforcementPlan.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher.ReleasePayload", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher_1_1ReleasePayload.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher.html", null ],
     [ "BalloonParty.Editor.Release.ReleaseRequest", "structBalloonParty_1_1Editor_1_1Release_1_1ReleaseRequest.html", null ],
@@ -1979,7 +1975,6 @@ var hierarchy =
     [ "BalloonParty.Shared.Extensions.RendererExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1RendererExtensions.html", null ],
     [ "BalloonParty.Balloon.Controller.BalanceDebugRecorder.Resolution", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1Resolution.html", null ],
     [ "BalloonParty.Configuration.GridActors.ResolvedGridActorGate", "structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html", null ],
-    [ "BalloonParty.Balloon.Controller.RoamRests.Rest", "structBalloonParty_1_1Balloon_1_1Controller_1_1RoamRests_1_1Rest.html", null ],
     [ "BalloonParty.Shared.Messages.RestartRiseStartedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RestartRiseStartedMessage.html", null ],
     [ "BalloonParty.Audio.Editor.FreesoundResponseParser.Result", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Result.html", null ],
     [ "BalloonParty.Shared.Pause.ResumedMessage", "structBalloonParty_1_1Shared_1_1Pause_1_1ResumedMessage.html", null ],
@@ -1995,8 +1990,6 @@ var hierarchy =
     [ "BalloonParty.Balloon.Controller.RipeBubbleRule", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleRule.html", null ],
     [ "BalloonParty.Balloon.Controller.RipeBubbleService.RipeFuse", "structBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService_1_1RipeFuse.html", null ],
     [ "BalloonParty.Shared.Messages.RipeFuseBeatMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html", null ],
-    [ "BalloonParty.Balloon.Controller.BalloonBalancer.RoamCandidate", "structBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer_1_1RoamCandidate.html", null ],
-    [ "BalloonParty.Balloon.Controller.RoamRests", "classBalloonParty_1_1Balloon_1_1Controller_1_1RoamRests.html", null ],
     [ "BalloonParty.Projectile.Controller.BumperLookahead.Run", "structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html", null ],
     [ "BalloonParty.Shared.Messages.RunResetMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html", null ],
     [ "BalloonParty.Game.Run.RunResetOrder", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html", null ],

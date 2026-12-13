@@ -200,6 +200,5 @@ var searchData=
   ['cutpiecesid_197',['CutPiecesId',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a464bfa99bf444154e8afe209ac7c9f22',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
   ['cutsound_198',['CutSound',['../classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a6f47a207323f7276b2030a87c3f6bf1c',1,'BalloonParty::Audio::Routing::MushroomSoundRouter']]],
   ['cutvolume_199',['CutVolume',['../classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a7f8d682d28d87bde4ca0107bd689ecfd',1,'BalloonParty::Audio::Routing::MushroomSoundRouter']]],
-  ['cutwidth_200',['CutWidth',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporePlanner.html#af261d5fd60d0e29a0f1887be192aba7c',1,'BalloonParty::Slots::Actor::Archetype::MushroomSporePlanner']]],
-  ['cycles_201',['Cycles',['../structBalloonParty_1_1Balloon_1_1Controller_1_1RoamRests_1_1Rest.html#a3482930b1c2a01f0b6e9e37fd062b09b',1,'BalloonParty::Balloon::Controller::RoamRests::Rest']]]
+  ['cutwidth_200',['CutWidth',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporePlanner.html#af261d5fd60d0e29a0f1887be192aba7c',1,'BalloonParty::Slots::Actor::Archetype::MushroomSporePlanner']]]
 ];

@@ -114,7 +114,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1
 </div><!--header-->
 <div class="contents">
 
-<p>How unbreakables gather into formations, hold them, pick the next shape, and call in more unbreakables while left alone.  
+<p>How the board's unbreakables stand in formations: the catalog of templates a reshape picks from, the clock they keep, and where each shape may stand.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings:</div>
@@ -135,9 +135,6 @@ Properties</h2></td></tr>
 <tr class="memitem:abf9e9826d99af0a92744527a179189d9" id="r_abf9e9826d99af0a92744527a179189d9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf9e9826d99af0a92744527a179189d9">BottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:abf9e9826d99af0a92744527a179189d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a formation never uses, so spawn lines always have room to enter.  <br /></td></tr>
 <tr class="separator:abf9e9826d99af0a92744527a179189d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abff06e34c00e3b222969a654fdfff118" id="r_abff06e34c00e3b222969a654fdfff118"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abff06e34c00e3b222969a654fdfff118">DiagonalWeight</a><code> [get]</code></td></tr>
-<tr class="memdesc:abff06e34c00e3b222969a654fdfff118"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick weight of each of the two diagonals.  <br /></td></tr>
-<tr class="separator:abff06e34c00e3b222969a654fdfff118"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84106b8faf66b27add61798fa20625ef" id="r_a84106b8faf66b27add61798fa20625ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84106b8faf66b27add61798fa20625ef">Enabled</a><code> [get]</code></td></tr>
 <tr class="separator:a84106b8faf66b27add61798fa20625ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0132b253190bfa0bd75e94bc057e36b9" id="r_a0132b253190bfa0bd75e94bc057e36b9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0132b253190bfa0bd75e94bc057e36b9">GiftCoverPreference</a><code> [get]</code></td></tr>
@@ -149,32 +146,12 @@ Properties</h2></td></tr>
 <tr class="memitem:aa690423d9a3d9014f13e12cf857a2f87" id="r_aa690423d9a3d9014f13e12cf857a2f87"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa690423d9a3d9014f13e12cf857a2f87">HorizontalMaxMembers</a><code> [get]</code></td></tr>
 <tr class="memdesc:aa690423d9a3d9014f13e12cf857a2f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most unbreakables in a horizontal line, so a row never spans the board; the rest are free to form their own.  <br /></td></tr>
 <tr class="separator:aa690423d9a3d9014f13e12cf857a2f87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5b37aa7112069dd23b5e36c1b1492f94" id="r_a5b37aa7112069dd23b5e36c1b1492f94"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b37aa7112069dd23b5e36c1b1492f94">HorizontalWeight</a><code> [get]</code></td></tr>
-<tr class="separator:a5b37aa7112069dd23b5e36c1b1492f94"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8673f39cf5e400fa604513f81968d1b3" id="r_a8673f39cf5e400fa604513f81968d1b3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8673f39cf5e400fa604513f81968d1b3">ItemCoverWeight</a><code> [get]</code></td></tr>
-<tr class="memdesc:a8673f39cf5e400fa604513f81968d1b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick weight of a cover.  <br /></td></tr>
-<tr class="separator:a8673f39cf5e400fa604513f81968d1b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae52b6e1a710126525f63a4d8ab40cfe0" id="r_ae52b6e1a710126525f63a4d8ab40cfe0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae52b6e1a710126525f63a4d8ab40cfe0">JoinSnakeChance</a><code> [get]</code></td></tr>
-<tr class="memdesc:ae52b6e1a710126525f63a4d8ab40cfe0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance that each member of a formation changing shape on its cycle leaves it and flies to an unbreakable snake's tail instead, while that snake has room (<a class="el" href="#a0b851ecb128d8c14a4b32708508885ac" title="Most unbreakables in one formation; the rest roam, or form a formation of their own.">MaxMembers</a>): snakes grow from the other formations rather than new ones forming.  <br /></td></tr>
-<tr class="separator:ae52b6e1a710126525f63a4d8ab40cfe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aab468150f070921bfe9783d5dcc502d4" id="r_aab468150f070921bfe9783d5dcc502d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab468150f070921bfe9783d5dcc502d4">LoneHoldCycles</a><code> [get]</code></td></tr>
-<tr class="memdesc:aab468150f070921bfe9783d5dcc502d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycles a lone unbreakable (in no formation) stays where it is before it may move again.  <br /></td></tr>
-<tr class="separator:aab468150f070921bfe9783d5dcc502d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b851ecb128d8c14a4b32708508885ac" id="r_a0b851ecb128d8c14a4b32708508885ac"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b851ecb128d8c14a4b32708508885ac">MaxMembers</a><code> [get]</code></td></tr>
-<tr class="memdesc:a0b851ecb128d8c14a4b32708508885ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most unbreakables in one formation; the rest roam, or form a formation of their own.  <br /></td></tr>
+<tr class="memdesc:a0b851ecb128d8c14a4b32708508885ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most members a formation planned by shape alone (<code>FormationPlanner.TryPlan</code>) takes.  <br /></td></tr>
 <tr class="separator:a0b851ecb128d8c14a4b32708508885ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a827c451cd892b2d5bea5bbd6a5241f3a" id="r_a827c451cd892b2d5bea5bbd6a5241f3a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a827c451cd892b2d5bea5bbd6a5241f3a">MaxUnbreakableSnakes</a><code> [get]</code></td></tr>
-<tr class="memdesc:a827c451cd892b2d5bea5bbd6a5241f3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most unbreakable snakes on the board at once; a formation that would make one more picks another shape.  <br /></td></tr>
-<tr class="separator:a827c451cd892b2d5bea5bbd6a5241f3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8a7e96cbdf0a2c82cb071c964262be84" id="r_a8a7e96cbdf0a2c82cb071c964262be84"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8a7e96cbdf0a2c82cb071c964262be84">MinMembers</a><code> [get]</code></td></tr>
-<tr class="memdesc:a8a7e96cbdf0a2c82cb071c964262be84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fewest unbreakables on the board that form up.  <br /></td></tr>
+<tr class="memdesc:a8a7e96cbdf0a2c82cb071c964262be84"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fewest members a formation planned by shape alone (<code>FormationPlanner.TryPlan</code>) takes.  <br /></td></tr>
 <tr class="separator:a8a7e96cbdf0a2c82cb071c964262be84"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6b7a262c9dcf6c0506e34865c0d30b18" id="r_a6b7a262c9dcf6c0506e34865c0d30b18"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b7a262c9dcf6c0506e34865c0d30b18">ReinforcementCeiling</a><code> [get]</code></td></tr>
-<tr class="memdesc:a6b7a262c9dcf6c0506e34865c0d30b18"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most called-in unbreakables on the board at once, on top of the level's own cap.  <br /></td></tr>
-<tr class="separator:a6b7a262c9dcf6c0506e34865c0d30b18"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab57ce9338d75ace4254ea5c59f50c575" id="r_ab57ce9338d75ace4254ea5c59f50c575"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab57ce9338d75ace4254ea5c59f50c575">ReinforcementChance</a><code> [get]</code></td></tr>
-<tr class="memdesc:ab57ce9338d75ace4254ea5c59f50c575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance, at each wave start, that a formation which stood untouched through the last wave calls in one more unbreakable.  <br /></td></tr>
-<tr class="separator:ab57ce9338d75ace4254ea5c59f50c575"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64a49c20049a09246e61a1d4b48a3f9f" id="r_a64a49c20049a09246e61a1d4b48a3f9f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64a49c20049a09246e61a1d4b48a3f9f">ReshapeEveryCycles</a><code> [get]</code></td></tr>
 <tr class="memdesc:a64a49c20049a09246e61a1d4b48a3f9f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycles between the board's reshapes.  <br /></td></tr>
 <tr class="separator:a64a49c20049a09246e61a1d4b48a3f9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -184,30 +161,15 @@ Properties</h2></td></tr>
 <tr class="memitem:a7b2f8fc29a9edf9838a854749229a91d" id="r_a7b2f8fc29a9edf9838a854749229a91d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b2f8fc29a9edf9838a854749229a91d">RingMinMembers</a><code> [get]</code></td></tr>
 <tr class="memdesc:a7b2f8fc29a9edf9838a854749229a91d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fewest unbreakables a ring forms from.  <br /></td></tr>
 <tr class="separator:a7b2f8fc29a9edf9838a854749229a91d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d8d538c89666eb1d15d67a91b29344e" id="r_a2d8d538c89666eb1d15d67a91b29344e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2d8d538c89666eb1d15d67a91b29344e">RingWeight</a><code> [get]</code></td></tr>
-<tr class="memdesc:a2d8d538c89666eb1d15d67a91b29344e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick weight of a ring. It forms only from <a class="el" href="#a7b2f8fc29a9edf9838a854749229a91d" title="Fewest unbreakables a ring forms from.">RingMinMembers</a> unbreakables or more.  <br /></td></tr>
-<tr class="separator:a2d8d538c89666eb1d15d67a91b29344e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8be790f7a6e1acf2393750822135aedf" id="r_a8be790f7a6e1acf2393750822135aedf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8be790f7a6e1acf2393750822135aedf">RingWeightAfterSnake</a><code> [get]</code></td></tr>
-<tr class="memdesc:a8be790f7a6e1acf2393750822135aedf"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many times likelier a ring is for a snake done walking: the snake coils into it, its head leading.  <br /></td></tr>
-<tr class="separator:a8be790f7a6e1acf2393750822135aedf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9049ea6657189c05859a740e6f67a8f8" id="r_a9049ea6657189c05859a740e6f67a8f8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9049ea6657189c05859a740e6f67a8f8">SnakeMaxMembers</a><code> [get]</code></td></tr>
 <tr class="memdesc:a9049ea6657189c05859a740e6f67a8f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most unbreakables in a snake, the line that walks the board.  <br /></td></tr>
 <tr class="separator:a9049ea6657189c05859a740e6f67a8f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a49e6a58cddddba66cf379f3644d90baa" id="r_a49e6a58cddddba66cf379f3644d90baa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49e6a58cddddba66cf379f3644d90baa">SnakeStepsPerBeat</a><code> [get]</code></td></tr>
 <tr class="memdesc:a49e6a58cddddba66cf379f3644d90baa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Steps an unbreakable snake takes each beat, evenly spaced: 2 steps on the beat and the off-beat.  <br /></td></tr>
 <tr class="separator:a49e6a58cddddba66cf379f3644d90baa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7da097d9ad46cdaf9471eb941d324602" id="r_a7da097d9ad46cdaf9471eb941d324602"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7da097d9ad46cdaf9471eb941d324602">SnakeWeight</a><code> [get]</code></td></tr>
-<tr class="memdesc:a7da097d9ad46cdaf9471eb941d324602"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick weight of a snake.  <br /></td></tr>
-<tr class="separator:a7da097d9ad46cdaf9471eb941d324602"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4442040732bde015e6ee6375de802533" id="r_a4442040732bde015e6ee6375de802533"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4442040732bde015e6ee6375de802533">SnakeWeightPerExtraUnbreakable</a><code> [get]</code></td></tr>
-<tr class="memdesc:a4442040732bde015e6ee6375de802533"><td class="mdescLeft">&#160;</td><td class="mdescRight">Added to the snake's weight, as a share of <a class="el" href="#a7da097d9ad46cdaf9471eb941d324602" title="Pick weight of a snake.">SnakeWeight</a>, for each unbreakable on the board beyond <a class="el" href="#a8a7e96cbdf0a2c82cb071c964262be84" title="Fewest unbreakables on the board that form up.">MinMembers</a>: the more unbreakables, the likelier a snake.  <br /></td></tr>
-<tr class="separator:a4442040732bde015e6ee6375de802533"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c409d0fc01642240baa79737a3ebdaa" id="r_a8c409d0fc01642240baa79737a3ebdaa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c409d0fc01642240baa79737a3ebdaa">SpinnerMaxMembers</a><code> [get]</code></td></tr>
 <tr class="memdesc:a8c409d0fc01642240baa79737a3ebdaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Most unbreakables in a spinner: 3 or 5, a line with as many on each side of the one it turns about.  <br /></td></tr>
 <tr class="separator:a8c409d0fc01642240baa79737a3ebdaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1305ebbc18984ddacef8e8752f24ef2e" id="r_a1305ebbc18984ddacef8e8752f24ef2e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1305ebbc18984ddacef8e8752f24ef2e">SpinnerWeight</a><code> [get]</code></td></tr>
-<tr class="memdesc:a1305ebbc18984ddacef8e8752f24ef2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pick weight of a spinner. It forms from three unbreakables or more.  <br /></td></tr>
-<tr class="separator:a1305ebbc18984ddacef8e8752f24ef2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ada71cd4f8cd3413be4ec54509e232556" id="r_ada71cd4f8cd3413be4ec54509e232556"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada71cd4f8cd3413be4ec54509e232556">SpotChoices</a><code> [get]</code></td></tr>
 <tr class="memdesc:ada71cd4f8cd3413be4ec54509e232556"><td class="mdescLeft">&#160;</td><td class="mdescRight">A formation picks at random among this many of its least-travel spots.  <br /></td></tr>
 <tr class="separator:ada71cd4f8cd3413be4ec54509e232556"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -231,7 +193,7 @@ Properties</h2></td></tr>
 <tr class="separator:adba5cd21cdb8aaffb3d8bbc10ca1dcde"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>How unbreakables gather into formations, hold them, pick the next shape, and call in more unbreakables while left alone. </p>
+<div class="textblock"><p>How the board's unbreakables stand in formations: the catalog of templates a reshape picks from, the clock they keep, and where each shape may stand. </p>
 </div><h2 class="groupheader">Property Documentation</h2>
 <a id="af878da69efc6cff720ede5832a9b476a" name="af878da69efc6cff720ede5832a9b476a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af878da69efc6cff720ede5832a9b476a">&#9670;&#160;</a></span>BeatSeconds</h2>
@@ -254,7 +216,7 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Seconds of play between the unbreakables' beats. </p>
-<p>An unbreakable snake steps <a class="el" href="#a49e6a58cddddba66cf379f3644d90baa" title="Steps an unbreakable snake takes each beat, evenly spaced: 2 steps on the beat and the off-beat.">SnakeStepsPerBeat</a> times a beat. Every <a class="el" href="#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">BeatsPerCycle</a> beats make a cycle, when a lone unbreakable may move; every <a class="el" href="#a64a49c20049a09246e61a1d4b48a3f9f" title="Cycles between the board&#39;s reshapes.">ReshapeEveryCycles</a> cycles the formations form and change shape. It is the board's beat: bubble clusters merge on it too, a share of a beat after each one (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRipeBubbleSettings.html#a10ddfb749b258aed2b9bd0bbe0f39ca8" title="When in each beat of the board (IUnbreakableFormationSettings.BeatSeconds) bubble clusters merge,...">IRipeBubbleSettings.MergeOffBeat</a>). </p>
+<p>An unbreakable snake steps <a class="el" href="#a49e6a58cddddba66cf379f3644d90baa" title="Steps an unbreakable snake takes each beat, evenly spaced: 2 steps on the beat and the off-beat.">SnakeStepsPerBeat</a> times a beat. Every <a class="el" href="#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">BeatsPerCycle</a> beats make a cycle, and every <a class="el" href="#a64a49c20049a09246e61a1d4b48a3f9f" title="Cycles between the board&#39;s reshapes.">ReshapeEveryCycles</a> cycles the board takes up a template. It is the board's beat: bubble clusters merge on it too, a share of a beat after each one (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRipeBubbleSettings.html#a10ddfb749b258aed2b9bd0bbe0f39ca8" title="When in each beat of the board (IUnbreakableFormationSettings.BeatSeconds) bubble clusters merge,...">IRipeBubbleSettings.MergeOffBeat</a>). </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#af1faf93d863550ddbded0b8b84a960d0">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
@@ -309,32 +271,6 @@ Properties</h2></td></tr>
 <p>Bottom rows a formation never uses, so spawn lines always have room to enter. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#ab5c0ad5596ec2193680a896854ae5369">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="abff06e34c00e3b222969a654fdfff118" name="abff06e34c00e3b222969a654fdfff118"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abff06e34c00e3b222969a654fdfff118">&#9670;&#160;</a></span>DiagonalWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.DiagonalWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Pick weight of each of the two diagonals. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a4dc4b4513ca9d8bd892c94934e9c4a2a">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>
@@ -441,110 +377,6 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="a5b37aa7112069dd23b5e36c1b1492f94" name="a5b37aa7112069dd23b5e36c1b1492f94"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b37aa7112069dd23b5e36c1b1492f94">&#9670;&#160;</a></span>HorizontalWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.HorizontalWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a6f3a845f32d75da37c96e1286a17a5a6">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a8673f39cf5e400fa604513f81968d1b3" name="a8673f39cf5e400fa604513f81968d1b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8673f39cf5e400fa604513f81968d1b3">&#9670;&#160;</a></span>ItemCoverWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.ItemCoverWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Pick weight of a cover. </p>
-<p>It finds a spot only while a balloon carrying a bomb, a snipe or a lightning, or a gift balloon, is on the board. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#ad1f360877b29faa467fd44b79fd21b78">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="ae52b6e1a710126525f63a4d8ab40cfe0" name="ae52b6e1a710126525f63a4d8ab40cfe0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae52b6e1a710126525f63a4d8ab40cfe0">&#9670;&#160;</a></span>JoinSnakeChance</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.JoinSnakeChance</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Chance that each member of a formation changing shape on its cycle leaves it and flies to an unbreakable snake's tail instead, while that snake has room (<a class="el" href="#a0b851ecb128d8c14a4b32708508885ac" title="Most unbreakables in one formation; the rest roam, or form a formation of their own.">MaxMembers</a>): snakes grow from the other formations rather than new ones forming. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a54b257c309ca06e84eae8aebeaff85bc">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="aab468150f070921bfe9783d5dcc502d4" name="aab468150f070921bfe9783d5dcc502d4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aab468150f070921bfe9783d5dcc502d4">&#9670;&#160;</a></span>LoneHoldCycles</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.LoneHoldCycles</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Cycles a lone unbreakable (in no formation) stays where it is before it may move again. </p>
-<p>Only one moves alone per cycle. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a9d5c73a260c6d29ff11cbf94e0af0ba8">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
 <a id="a0b851ecb128d8c14a4b32708508885ac" name="a0b851ecb128d8c14a4b32708508885ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0b851ecb128d8c14a4b32708508885ac">&#9670;&#160;</a></span>MaxMembers</h2>
 
@@ -565,36 +397,9 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Most unbreakables in one formation; the rest roam, or form a formation of their own. </p>
+<p>Most members a formation planned by shape alone (<code>FormationPlanner.TryPlan</code>) takes. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a8327aceebc4cc2d91f047ac53c595b11">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a827c451cd892b2d5bea5bbd6a5241f3a" name="a827c451cd892b2d5bea5bbd6a5241f3a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a827c451cd892b2d5bea5bbd6a5241f3a">&#9670;&#160;</a></span>MaxUnbreakableSnakes</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.MaxUnbreakableSnakes</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Most unbreakable snakes on the board at once; a formation that would make one more picks another shape. </p>
-<p>0 sets no cap. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a8e2325c649973e1e38bad5b631248a41">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>
@@ -618,61 +423,9 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Fewest unbreakables on the board that form up. </p>
+<p>Fewest members a formation planned by shape alone (<code>FormationPlanner.TryPlan</code>) takes. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a06177224e85e0e05d3922e61f7313cce">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a6b7a262c9dcf6c0506e34865c0d30b18" name="a6b7a262c9dcf6c0506e34865c0d30b18"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b7a262c9dcf6c0506e34865c0d30b18">&#9670;&#160;</a></span>ReinforcementCeiling</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.ReinforcementCeiling</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Most called-in unbreakables on the board at once, on top of the level's own cap. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a39dd49aaef8c457d22eb8cdb7abca9e9">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="ab57ce9338d75ace4254ea5c59f50c575" name="ab57ce9338d75ace4254ea5c59f50c575"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab57ce9338d75ace4254ea5c59f50c575">&#9670;&#160;</a></span>ReinforcementChance</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.ReinforcementChance</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Chance, at each wave start, that a formation which stood untouched through the last wave calls in one more unbreakable. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a9f1b9027d29b00bd5eb5b6bef33a1447">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>
@@ -697,7 +450,7 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Cycles between the board's reshapes. </p>
-<p>On a reshape every formation changes shape at once and the free unbreakables form up; in between every formation holds its shape, whatever it is. </p>
+<p>On a reshape the board takes up a template from the catalog, every unbreakable on it at once; in between every formation holds its shape, whatever it is. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a01b531274e6f824801e352d346827438">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
@@ -755,59 +508,6 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="a2d8d538c89666eb1d15d67a91b29344e" name="a2d8d538c89666eb1d15d67a91b29344e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2d8d538c89666eb1d15d67a91b29344e">&#9670;&#160;</a></span>RingWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.RingWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Pick weight of a ring. It forms only from <a class="el" href="#a7b2f8fc29a9edf9838a854749229a91d" title="Fewest unbreakables a ring forms from.">RingMinMembers</a> unbreakables or more. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a32e59dc5315f45a1f236a8bc1345635f">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a8be790f7a6e1acf2393750822135aedf" name="a8be790f7a6e1acf2393750822135aedf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8be790f7a6e1acf2393750822135aedf">&#9670;&#160;</a></span>RingWeightAfterSnake</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.RingWeightAfterSnake</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>How many times likelier a ring is for a snake done walking: the snake coils into it, its head leading. </p>
-<p>1: no likelier than for any other formation. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#adbd40199c0dddff855d2e9de7a4fe593">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
 <a id="a9049ea6657189c05859a740e6f67a8f8" name="a9049ea6657189c05859a740e6f67a8f8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9049ea6657189c05859a740e6f67a8f8">&#9670;&#160;</a></span>SnakeMaxMembers</h2>
 
@@ -860,58 +560,6 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="a7da097d9ad46cdaf9471eb941d324602" name="a7da097d9ad46cdaf9471eb941d324602"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7da097d9ad46cdaf9471eb941d324602">&#9670;&#160;</a></span>SnakeWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.SnakeWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Pick weight of a snake. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a186aa4137e2010dd61e369cd2746228e">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a4442040732bde015e6ee6375de802533" name="a4442040732bde015e6ee6375de802533"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4442040732bde015e6ee6375de802533">&#9670;&#160;</a></span>SnakeWeightPerExtraUnbreakable</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.SnakeWeightPerExtraUnbreakable</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Added to the snake's weight, as a share of <a class="el" href="#a7da097d9ad46cdaf9471eb941d324602" title="Pick weight of a snake.">SnakeWeight</a>, for each unbreakable on the board beyond <a class="el" href="#a8a7e96cbdf0a2c82cb071c964262be84" title="Fewest unbreakables on the board that form up.">MinMembers</a>: the more unbreakables, the likelier a snake. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#accb63262a78672191bd2e7e71e1e487c">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
 <a id="a8c409d0fc01642240baa79737a3ebdaa" name="a8c409d0fc01642240baa79737a3ebdaa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8c409d0fc01642240baa79737a3ebdaa">&#9670;&#160;</a></span>SpinnerMaxMembers</h2>
 
@@ -935,32 +583,6 @@ Properties</h2></td></tr>
 <p>Most unbreakables in a spinner: 3 or 5, a line with as many on each side of the one it turns about. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#ab2c04f06dd6068509f33eebc544bbba0">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
-
-</div>
-</div>
-<a id="a1305ebbc18984ddacef8e8752f24ef2e" name="a1305ebbc18984ddacef8e8752f24ef2e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1305ebbc18984ddacef8e8752f24ef2e">&#9670;&#160;</a></span>SpinnerWeight</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.SpinnerWeight</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Pick weight of a spinner. It forms from three unbreakables or more. </p>
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a586de2e4adc903d6d013ebf5af19c1ed">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>

@@ -1,11 +1,10 @@
 var classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters =
 [
     [ "RangedLevelParameters", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a1fba35edd281ed5b3f03eacf70a1c977", null ],
-    [ "RangedLevelParameters", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a36dc02746651fe268399ecb27475beac", null ],
+    [ "RangedLevelParameters", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#af4747520a0535d3fd3add610c900cff5", null ],
     [ "Resolve", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ad0a8f4680319a2fb2e41bc07edae1384", null ],
     [ "ResolveGridActorGates", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a0d795735a151c98576ceee02f1dfc476", null ],
     [ "_allowedColorsMask", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a4801dae5c84d5af8080444ce38355c10", null ],
-    [ "_allowedFormationShapes", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a36e74be9c43be519a1c3398634021633", null ],
     [ "_balloonWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a0661c4feda0ba8d1f51e5ce915e00501", null ],
     [ "_boardLines", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a39bbfaa4d0d600e33df38eb92a949daa", null ],
     [ "_extraItemChance", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#acd69744ba1058cbab170792e90a8cc55", null ],
@@ -15,9 +14,9 @@ var classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters =
     [ "_itemCadence", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a0d605533454c9020dc6e13aa7095b253", null ],
     [ "_itemCountWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a1ec161848fd56e11278cab175450881f", null ],
     [ "_itemWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a73332adc4bcbf8d14130de5ef6767dd1", null ],
+    [ "_scheduledScenario", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a8d72feabdcd0ffd153dc651e97e90942", null ],
     [ "_spawnIntervalScale", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a47d114177eff980b1b4b525868770193", null ],
     [ "AllowedColorsMask", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#adbea8c1eb12cf7454e7075ecbfbebbe3", null ],
-    [ "AllowedFormationShapes", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#aaaea25f01b589a7409554f882550fb10", null ],
     [ "BalloonWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ae6b2f97066105dfba6ca65ce8838ab5f", null ],
     [ "BoardLines", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#abfcfd6a493daead126858ce7431c3ed2", null ],
     [ "ColorMask", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a558c23c668583fd558e545c25b6b7e67", null ],
@@ -28,5 +27,6 @@ var classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters =
     [ "ItemCadence", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ade93678d434e8698681361eeea195248", null ],
     [ "ItemCountWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a9ff3eb2fd26f52a1c3107e080a7ae824", null ],
     [ "ItemWeights", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a4b34d481161624bd8212bbc6d953dd4e", null ],
+    [ "ScheduledScenario", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#a0cd1715d8aaa3007a6d284df4a5328a1", null ],
     [ "SpawnIntervalScale", "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#af9256810e80458f4ca4872ddfe907260", null ]
 ];
