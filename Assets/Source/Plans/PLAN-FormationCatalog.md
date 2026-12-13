@@ -38,25 +38,40 @@ A **template** is a list of parts and the rules for when it may be picked:
 | Field | Meaning |
 |---|---|
 | Name | For the cheats, the logs and the tests: "Wheel and row". |
-| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake). |
+| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube**. |
 | Scenarios | Sky, Meadow, Water, Bonus: where it may be picked. |
 | From level / to level | The levels it is dealt on; open-ended by default. |
 | Weight | Its share among the templates that match. |
 
-Its **total** is the sum of its parts' members. The catalog is a config asset of its own
+Its **total** is the sum of its parts' members.
+
+A **tube** is a formation shape of its own: two rows of the same length with one free line of slots between
+them, a tunnel a ball can run through. A straight tube's rows are level; a slanted tube's are parallel
+diagonals, either way. Its one control is its length, and it takes twice that many members: `Tube 3` is two
+rows of 3. It stands still, like a row.
+
+A tube part may be **joined** to the tube part before it: it starts where that one ends, its rows continuing
+the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where
+they meet; which end of the first it continues from, and which way a slanted part leans, are found on the
+board like any spot. The catalog is a config asset of its own
 (`FormationCatalog.asset`, read through `IFormationCatalog`), edited in the inspector as a list.
 
 ## 3. Matching and picking
 
 On a reshape, with N unbreakables on the board:
 
-1. **Rules.** A template matches when its scenario and level rules hold, its total is at least N (none is
-   removed), and its total less N is no more than a reshape may spawn (section 4).
+1. **Rules.** A template matches when its scenario and level rules hold and its total is N or more: a
+   template the board has more unbreakables than is never picked (none is removed), while one of the same
+   total or bigger may be. Since nothing else brings unbreakables in and few ever go, the templates climb on
+   their own: a reshape takes the board to the template's total, and the next reshape picks from that total
+   up, until the player cuts them down.
 2. **Board.** It is then dry-run on the board: its parts are planned one after another, the hardest to place
    first (a cover needs a host, a ring or spinner a centre, a row or snake a clear row), each on the slots the
    parts before it left. The planner is today's `FormationPlanner`, which already knows the clearances, the
-   walls a shape must not close, the static actors (mushrooms, bushes, puffs) and a cover's hosts. A template
-   matches only if every part finds a spot.
+   walls a shape must not close, the static actors (mushrooms, bushes, puffs) and a cover's hosts. Several
+   spinners and rings may stand at once: a turning part also keeps clear of the slots another turning part
+   sweeps, so two never turn into each other. A tube's spot needs its middle line free of static actors, so
+   the tunnel stays open; a joined tube's spots are only those that start at the end of the tube before it. A template matches only if every part finds a spot.
 3. **Pick.** One is picked at random by weight among those that match, leaving out the template that just
    stood unless it is the only one.
 4. **Place.** Each part's spot is a random pick among its cheapest few (`SpotChoices`), as today, so the same
@@ -74,7 +89,7 @@ level allows (section 6).
 
 The unbreakables a template still lacks are **called from the spawner**: they come in with the next clock
 line, in the columns below their slots where the line has room (the rest with the line after), and rise red
-to their place. A part stands as soon as its members are in; one still waiting for a member already holds its
+to their place, as every balloon enters (the owner's choice). A part stands as soon as its members are in; one still waiting for a member already holds its
 spot.
 
 This takes over from reinforcements and from unbreakables in the level's mix: the level generator no longer
@@ -89,7 +104,7 @@ templates still re-form what stands, but call none: a template must then total e
 
 - **Gone:** the lone roam (`RelocateOneRoamer`, `LoneHoldCycles`), joining a snake's tail, and break-ups.
   A formation that loses members (an unbreakable popped, or pushed off the board) keeps the rest standing,
-  still blue, until the next reshape takes them into the next template.
+  still blue, until the next reshape takes them into a template they have the numbers for.
 - **A shape change never drops members:** the next template takes every unbreakable on the board.
 - **The red look shows only while an unbreakable rises or glides to its place in a formation**, and turns blue
   when it stands. The motion light, which goes blue the moment a member is given a slot, follows the same rule.
@@ -97,8 +112,9 @@ templates still re-form what stands, but call none: a template must then total e
 ## 6. Difficulty
 
 The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals
-only small templates, later ones bigger and mixed ones. The largest total stays where it is today: 8 (a level's
-4 and the reinforcement ceiling of 4). The pace is checked on the Legion against today's, by where each bot
+only small templates, later ones bigger and mixed ones, and the climb (section 3) is bounded by the largest
+template a level deals. That largest total stays where it is today: 8 (a level's 4 and the reinforcement
+ceiling of 4). The pace is checked on the Legion against today's, by where each bot
 skill first loses, before it ships (`Tools/playtest/device_copies.py`).
 
 ## 7. The meadow's snakes
@@ -115,37 +131,49 @@ how many.
 
 ## 8. A starter catalog
 
-Totals and levels to tune with the sweeps; the names are what a player could come to know them by.
+Totals and levels to tune with the sweeps; the names are what a player could come to know them by. A board
+climbs this ladder from its count up: at 3 unbreakables a reshape may pick any template of 3 or more that its
+level deals.
 
-| Template | Parts | Scenarios | From level |
-|---|---|---|---|
-| Pair | Row 2 | Sky, Water | 5 |
-| Row | Row 3 | Sky, Water | 5 |
-| Slash | Diagonal 3 | Sky, Water | 6 |
-| Guard | Cover 3 | Sky, Water | 6 |
-| Wheel | Spinner 3 | Sky, Water | 8 |
-| Twin rows | Row 2, Row 2 | Sky, Water | 9 |
-| Halo | Ring 4 | Sky, Water | 10 |
-| Cross | Diagonal 3 each way | Sky, Water | 12 |
-| Wheel and row | Spinner 3, Row 3 | Sky, Water | 14 |
-| Big wheel | Spinner 5 | Sky, Water | 16 |
-| Halo and guard | Ring 4, Cover 3 | Sky, Water | 18 |
-| Fortress | Spinner 5, Row 3 | Sky, Water | 22 |
-| Worm | Snake 2 | Meadow | 5 |
-| Long worm | Snake 3 | Meadow | 5 |
-| Twins | 2 × Snake 2 | Meadow | 6 |
-| Serpent | Snake 4 | Meadow | 8 |
-| Brood | 3 × Snake 2 | Meadow | 12 |
-| Pair of threes | 2 × Snake 3 | Meadow | 14 |
-| Great serpent | Snake 6 | Meadow | 18 |
-| Two serpents | 2 × Snake 4 | Meadow | 24 |
+| Template | Parts | Total | Scenarios | From level |
+|---|---|---|---|---|
+| Pair | Row 2 | 2 | Sky, Water | 5 |
+| Row | Row 3 | 3 | Sky, Water | 5 |
+| Slash | Diagonal 3 | 3 | Sky, Water | 6 |
+| Guard | Cover 3 | 3 | Sky, Water | 6 |
+| Wheel | Spinner 3 | 3 | Sky, Water | 8 |
+| Twin rows | Row 2, Row 2 | 4 | Sky, Water | 9 |
+| Halo | Ring 4 | 4 | Sky, Water | 10 |
+| Big wheel | Spinner 5 | 5 | Sky, Water | 12 |
+| Short tube | Tube 2 | 4 | Sky, Water | 9 |
+| Tube | Tube 3 | 6 | Sky, Water | 11 |
+| Cross | Diagonal 3 each way | 6 | Sky, Water | 12 |
+| Slanted tube | Slanted tube 3 | 6 | Sky, Water | 13 |
+| Two wheels | Spinner 3, Spinner 3 | 6 | Sky, Water | 13 |
+| Wheel and row | Spinner 3, Row 3 | 6 | Sky, Water | 14 |
+| Wheel and halo | Spinner 3, Ring 4 | 7 | Sky, Water | 16 |
+| Halo and guard | Ring 4, Cover 3 | 7 | Sky, Water | 18 |
+| Twin halos | Ring 4, Ring 4 | 8 | Sky, Water | 20 |
+| Long slanted tube | Slanted tube 4 | 8 | Sky, Water | 20 |
+| Bent tube | Tube 2, Slanted tube 2 joined | 8 | Sky, Water | 21 |
+| Gears | Spinner 5, Spinner 3 | 8 | Sky, Water | 22 |
+| Fortress | Spinner 5, Row 3 | 8 | Sky, Water | 22 |
+| Worm | Snake 2 | 2 | Meadow | 5 |
+| Long worm | Snake 3 | 3 | Meadow | 5 |
+| Twins | 2 × Snake 2 | 4 | Meadow | 6 |
+| Serpent | Snake 4 | 4 | Meadow | 8 |
+| Brood | 3 × Snake 2 | 6 | Meadow | 12 |
+| Pair of threes | 2 × Snake 3 | 6 | Meadow | 14 |
+| Great serpent | Snake 6 | 6 | Meadow | 18 |
+| Two serpents | 2 × Snake 4 | 8 | Meadow | 24 |
 
 ## 9. Code
 
 - `Configuration/Balloons/FormationCatalog` (template list, `IFormationCatalog`), its asset, and its README
   section.
 - `Balloon/Formation/TemplateSelector` (pure: rules, dry run, weighted pick) over `FormationPlanner`, which
-  learns to plan a part on the slots the parts before it left.
+  learns to plan a part on the slots the parts before it left, and to lay out a tube (`FormationShape.Tube`
+  and `SlantedTube`, its length from the part).
 - `UnbreakableFormationService`: a reshape picks a template and applies every part at once; the calls to the
   spawner; snakes re-made from the walking ones. The lone, roam, join and break-up paths come out.
 - `BalloonSpawner`: called unbreakables, each for its part; the level mix's unbreakable entry and the
@@ -159,8 +187,10 @@ Totals and levels to tune with the sweeps; the names are what a player could com
 ## 10. Phases
 
 1. **Catalog and selector:** the template data, the asset with the starter catalog, the selector and the
-   planner's multi-part dry run. Tests: rules, totals never below N, parts not overlapping, a cover with no
-   host not matching, random placement among the cheapest spots.
+   planner's multi-part dry run. Tests: rules, totals never below N, parts not overlapping, two spinners or
+   rings never sweeping the same slots, a tube's two rows of its length with one open line between, straight and slanted, a joined tube continuing
+   the one before it (straight and bent), a cover with no host not matching, random placement among the
+   cheapest spots.
 2. **Templates on the board (sky and water):** reshapes pick and apply templates, calls to the spawner, the lone
    paths and reinforcements out, the clock running with none on the board. Tests on the service and spawner.
 3. **The meadow's snakes:** snake templates, re-made from the walking ones.
@@ -169,10 +199,13 @@ Totals and levels to tune with the sweeps; the names are what a player could com
 
 Each phase ends with the review protocol (architect, tests, reviewer), then the owner's sign-off.
 
-## 11. Decisions for the owner
+## 11. The owner's decisions
 
-1. **Where called unbreakables come from:** rising with the next line from the bottom, red, to their slot
-   (proposed, as every balloon enters today), or appearing in place on their slot.
-2. **A formation that loses members** keeps the rest standing, blue, until the next reshape (proposed), or
-   its survivors re-form at once.
-3. **The starter catalog** in section 8: the templates, their levels, and the largest total of 8.
+1. **Called unbreakables rise** with the next line from the bottom, red, to their slot.
+2. **A reshape picks only among templates of the board's count or more**, so the formations climb while the
+   player leaves them standing, and a formation that loses members waits, blue, for the next reshape.
+3. **Several spinners and rings** may stand at once.
+4. **A tube** is a formation of its own: two rows (or parallel diagonals) of the same length, one free line
+   between them; its length is its control. Tubes in one template may join end to end into a longer one.
+
+Still open: the starter catalog in section 8 (its templates, their levels, and the largest total of 8).
