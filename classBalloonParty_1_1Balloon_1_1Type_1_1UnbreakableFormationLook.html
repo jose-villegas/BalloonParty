@@ -119,7 +119,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFor
 </div><!--header-->
 <div class="contents">
 
-<p>Turns an unbreakable's red lights blue while it holds a formation: the core glow sprites, the inner rim, and the exhaust trail.  
+<p>An unbreakable's lights are red only while it is on its way to a slot: rising from the spawner or gliding into a formation.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Balloon.Type.UnbreakableFormationLook:</div>
@@ -144,7 +144,7 @@ Public Member Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
 <tr class="memitem:a3bfad6cf76aa99c9b26c4ec942ec198d" id="r_a3bfad6cf76aa99c9b26c4ec942ec198d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bfad6cf76aa99c9b26c4ec942ec198d">ShowsFormation</a> (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html">IBalloonModel</a> model)</td></tr>
-<tr class="memdesc:a3bfad6cf76aa99c9b26c4ec942ec198d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blue only once the member has arrived: while it still glides into its slot it stays red.  <br /></td></tr>
+<tr class="memdesc:a3bfad6cf76aa99c9b26c4ec942ec198d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blue once it stands: while it still rises or glides to its slot it is red.  <br /></td></tr>
 <tr class="separator:a3bfad6cf76aa99c9b26c4ec942ec198d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
@@ -227,8 +227,8 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a83abcf7976828fa036d2cff32c14c95d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Turns an unbreakable's red lights blue while it holds a formation: the core glow sprites, the inner rim, and the exhaust trail. </p>
-<p>A glitter swirl fades in behind it at the same time. The change starts once the member has arrived in its slot, and eases back to red when the formation breaks. </p>
+<div class="textblock"><p>An unbreakable's lights are red only while it is on its way to a slot: rising from the spawner or gliding into a formation. </p>
+<p>Standing, and stepping or turning with its formation, they are blue: the core glow sprites, the inner rim, and the exhaust trail, with a glitter swirl fading in behind it at the same time (<a class="el" href="plan_formation_catalog.html">Formation catalog</a>, section 5). </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="add21f61f4926cccbfda639eb9a511c81" name="add21f61f4926cccbfda639eb9a511c81"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#add21f61f4926cccbfda639eb9a511c81">&#9670;&#160;</a></span>Apply()</h2>
@@ -401,8 +401,8 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Blue only once the member has arrived: while it still glides into its slot it stays red. </p>
-<p>A walking member (a snake's) stays blue as it steps along. </p>
+<p>Blue once it stands: while it still rises or glides to its slot it is red. </p>
+<p>A member moving with its formation (a snake's step, a ring's or a spinner's turn) stays blue as it goes. </p>
 
 </div>
 </div>

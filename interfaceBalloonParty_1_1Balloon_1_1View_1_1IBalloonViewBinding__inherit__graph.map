@@ -14,6 +14,6 @@
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="161,297,248,337,280,351,274,352,246,342,161,303"/>
 <area shape="rect" id="Node000008" href="$classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableBalloonVariant.html" title="Pushes sphere center/radius and clock phase to every quadrant renderer so the shader computes effects..." alt="" coords="248,421,446,466"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="132,302,184,356,215,383,248,407,272,421,267,421,245,411,211,387,180,360,131,307"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" title="Turns an unbreakable&#39;s red lights blue while it holds a formation: the core glow sprites,..." alt="" coords="247,491,447,535"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" title="An unbreakable&#39;s lights are red only while it is on its way to a slot: rising from the spawner or gli..." alt="" coords="247,491,447,535"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="120,304,143,345,171,391,206,437,248,476,268,490,263,490,245,480,203,440,167,394,138,348,119,310"/>
 </map>

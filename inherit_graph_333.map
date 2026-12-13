@@ -50,7 +50,7 @@
 <area shape="poly" id="edge151_Node000094_Node000096" title=" " alt="" coords="486,10451,575,10461,571,10465,490,10455"/>
 <area shape="rect" id="Node000097" href="$classBalloonParty_1_1Balloon_1_1Type_1_1NukeFuseView.html" title="The nuke&#39;s fuse on its body (PLAN&#45;NukeBalloon)." alt="" coords="574,10521,766,10566"/>
 <area shape="poly" id="edge152_Node000094_Node000097" title=" " alt="" coords="440,10466,544,10506,582,10519,578,10522,542,10512,443,10471"/>
-<area shape="rect" id="Node000105" href="$classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" title="Turns an unbreakable&#39;s red lights blue while it holds a formation: the core glow sprites,..." alt="" coords="570,9985,770,10030"/>
+<area shape="rect" id="Node000105" href="$classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" title="An unbreakable&#39;s lights are red only while it is on its way to a slot: rising from the spawner or gli..." alt="" coords="570,9985,770,10030"/>
 <area shape="poly" id="edge157_Node000094_Node000105" title=" " alt="" coords="483,10413,493,10403,510,10381,521,10358,527,10336,529,10313,526,10269,516,10224,506,10179,503,10133,505,10110,512,10087,524,10064,541,10040,571,10020,568,10025,545,10044,528,10067,517,10089,511,10111,508,10133,511,10178,521,10223,531,10268,535,10314,532,10337,526,10360,514,10383,497,10407,488,10415"/>
 <area shape="rect" id="Node000215" title=" " alt="" coords="304,10610,448,10638"/>
 <area shape="rect" id="Node000214" href="$classBalloonParty_1_1UI_1_1CarouselSnap.html" title="Settles a vertical ScrollRect&#39;s list with a row across the middle of its viewport,..." alt="" coords="564,10659,776,10687"/>

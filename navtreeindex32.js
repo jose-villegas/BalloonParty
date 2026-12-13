@@ -1,17 +1,5 @@
 var NAVTREEINDEX32 =
 {
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html":[6,0,0,3,0,8],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a1a0684e36076203f168ba0e51bab5f13":[5,0,0,3,0,8,4],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a1a0684e36076203f168ba0e51bab5f13":[6,0,0,3,0,8,4],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a30f376f99e4e385aba2b55764ec15708":[5,0,0,3,0,8,28],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a30f376f99e4e385aba2b55764ec15708":[6,0,0,3,0,8,28],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a3c4a62819b2f3c3896d439bd144fa2d2":[5,0,0,3,0,8,10],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a3c4a62819b2f3c3896d439bd144fa2d2":[6,0,0,3,0,8,10],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a4934ac84acdf2e18a96c7c6355a0ad84":[5,0,0,3,0,8,29],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a4934ac84acdf2e18a96c7c6355a0ad84":[6,0,0,3,0,8,29],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a59487962d0468f49e3ced70a674b4171":[5,0,0,3,0,8,1],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a59487962d0468f49e3ced70a674b4171":[6,0,0,3,0,8,1],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a5a2daebf02177c69774ec4e67f7a2ebd":[5,0,0,3,0,8,24],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a5a2daebf02177c69774ec4e67f7a2ebd":[6,0,0,3,0,8,24],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a5b16512cde10f761a659bafc561d6d6e":[5,0,0,3,0,8,25],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationGlowSettings.html#a5b16512cde10f761a659bafc561d6d6e":[6,0,0,3,0,8,25],
@@ -249,5 +237,17 @@ var NAVTREEINDEX32 =
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a12572ed16bcc3f043fef9cdbf5f4188a":[6,0,0,3,0,28,8],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a176f828599cae10c7156a4f1400b326f":[5,0,0,3,0,28,24],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a176f828599cae10c7156a4f1400b326f":[6,0,0,3,0,28,24],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a18eb57a5a6c8dfae1e81252ac2625e73":[5,0,0,3,0,28,26]
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a18eb57a5a6c8dfae1e81252ac2625e73":[5,0,0,3,0,28,26],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a18eb57a5a6c8dfae1e81252ac2625e73":[6,0,0,3,0,28,26],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a1e9c4286b3eb20e6d311f446701c9d05":[5,0,0,3,0,28,17],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a1e9c4286b3eb20e6d311f446701c9d05":[6,0,0,3,0,28,17],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a289b785b825e51f05d4294800d1c87ff":[5,0,0,3,0,28,16],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a289b785b825e51f05d4294800d1c87ff":[6,0,0,3,0,28,16],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3d22e40f2eb27e472c7352d2fb8dfe0b":[5,0,0,3,0,28,3],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3d22e40f2eb27e472c7352d2fb8dfe0b":[6,0,0,3,0,28,3],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3dfa9a096998fa57671ab7a1885a0eb5":[5,0,0,3,0,28,0],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3dfa9a096998fa57671ab7a1885a0eb5":[6,0,0,3,0,28,0],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3f5c3ea951ba7c066d126dcc87a30759":[5,0,0,3,0,28,28],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a3f5c3ea951ba7c066d126dcc87a30759":[6,0,0,3,0,28,28],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1NukeOddsSettings.html#a4ad0041afc7f4309735b25cc013062a4":[5,0,0,3,0,28,5]
 };

@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" target="_top" xlink:title="Turns an unbreakable&#39;s red lights blue while it holds a formation: the core glow sprites,...">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html" target="_top" xlink:title="An unbreakable&#39;s lights are red only while it is on its way to a slot: rising from the spawner or gli...">
 <polygon fill="white" stroke="#666666" points="351.5,-137.5 201.25,-137.5 201.25,-104 351.5,-104 351.5,-137.5"/>
 <text xml:space="preserve" text-anchor="start" x="209.25" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Type.</text>
 <text xml:space="preserve" text-anchor="middle" x="276.38" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">UnbreakableFormationLook</text>

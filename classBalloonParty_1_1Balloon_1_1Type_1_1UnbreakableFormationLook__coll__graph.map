@@ -1,5 +1,5 @@
 <map id="BalloonParty.Balloon.Type.UnbreakableFormationLook" name="BalloonParty.Balloon.Type.UnbreakableFormationLook">
-<area shape="rect" id="Node000001" title="Turns an unbreakable&#39;s red lights blue while it holds a formation: the core glow sprites,..." alt="" coords="848,161,1048,206"/>
+<area shape="rect" id="Node000001" title="An unbreakable&#39;s lights are red only while it is on its way to a slot: rising from the spawner or gli..." alt="" coords="848,161,1048,206"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="544,5,668,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="682,33,708,42,767,69,825,101,917,160,912,160,822,105,765,74,706,47,682,38"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the..." alt="" coords="509,57,702,102"/>
