@@ -1,5 +1,16 @@
 var NAVTREEINDEX147 =
 {
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#afe92d9f4b6c560e2af24ec284ae652c1a6288740a1cd0de37312619df3b6ddcf3":[5,0,0,6,11,31,0],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#afe92d9f4b6c560e2af24ec284ae652c1a94e8a499539d1a472f3b5dbbb85508c0":[5,0,0,6,11,31,2],
+"namespaceBalloonParty_1_1Game_1_1Telemetry.html#afe92d9f4b6c560e2af24ec284ae652c1ab243e7fccc7a9e8b7cbce046875c08ac":[5,0,0,6,11,31,1],
+"namespaceBalloonParty_1_1Game_1_1Upgrades.html":[5,0,0,6,12],
+"namespaceBalloonParty_1_1Item.html":[5,0,0,7],
+"namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6b":[5,0,0,7,36],
+"namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6ba589ab34e870b80c8c7d035805452df19":[5,0,0,7,36,0],
+"namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6ba68eec46437c384d8dad18d5464ebc35c":[5,0,0,7,36,1],
+"namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6baf8dfb524e6ddea9129cc2f955d55db19":[5,0,0,7,36,2],
+"namespaceBalloonParty_1_1Item.html#a4a04281aacbeef82356c71d42efb15f9":[5,0,0,7,38],
+"namespaceBalloonParty_1_1Item.html#a4a04281aacbeef82356c71d42efb15f9a65dee8d89dd7066b5bd9b2f6fbf98846":[5,0,0,7,38,2],
 "namespaceBalloonParty_1_1Item.html#a4a04281aacbeef82356c71d42efb15f9a6adf97f83acf6453d4a6a4b1070f3754":[5,0,0,7,38,0],
 "namespaceBalloonParty_1_1Item.html#a4a04281aacbeef82356c71d42efb15f9af5a6a925d4084ae58bd71a8a95a84ba7":[5,0,0,7,38,1],
 "namespaceBalloonParty_1_1Item.html#a56a73c61cef9453ed9c4853f226e0676":[5,0,0,7,39],
@@ -238,16 +249,5 @@ var NAVTREEINDEX147 =
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#ac1d521bee5fff8ee83685d6d74a1068b":[5,0,0,14,1,20],
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#ac1d521bee5fff8ee83685d6d74a1068ba01b9f8c4397d72b89710b5e7501eeed3":[5,0,0,14,1,20,0],
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#ac1d521bee5fff8ee83685d6d74a1068ba35b200be82032da694532939f9455391":[5,0,0,14,1,20,1],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#ac1d521bee5fff8ee83685d6d74a1068bab45a250cc9aa404d55c358be677b84dc":[5,0,0,14,1,20,2],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762":[5,0,0,14,1,18],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762a3afe0d7cdba2953d9d9538360d4ad4bc":[5,0,0,14,1,18,6],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762a71b82d588f8ca5360dd8f79f4452f61a":[5,0,0,14,1,18,1],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762a960b44c579bc2f6818d2daaf9e4c16f0":[5,0,0,14,1,18,0],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aa5dcddfe1229c26686d7abc62e4223ec":[5,0,0,14,1,18,3],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ab3fb6cd550a52ce3f69b60a4261937fa":[5,0,0,14,1,18,2],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ac0062863e3e99f67607ad1ae9a4299a7":[5,0,0,14,1,18,7],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762adc6e84a67852dd96c1ba57da273b26ac":[5,0,0,14,1,18,5],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aff6e0f3ea4bd148ea37497a00a98bf98":[5,0,0,14,1,18,4],
-"namespaceBalloonParty_1_1Slots_1_1Grid.html":[5,0,0,14,2],
-"namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39":[5,0,0,14,2,13]
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#ac1d521bee5fff8ee83685d6d74a1068bab45a250cc9aa404d55c358be677b84dc":[5,0,0,14,1,20,2]
 };

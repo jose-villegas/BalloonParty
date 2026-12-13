@@ -5,6 +5,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner =
     [ "Spot", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot" ],
     [ "SpotByCost", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1SpotByCost.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1SpotByCost" ],
     [ "AddCoverSlots", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#af571487f64b8ebbda2da79989b8b9268", null ],
+    [ "AddCrossSlots", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a85ddcf01aae42f585326618396e851a7", null ],
     [ "AllSlotsOpen", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#ae0b766c11bc3ecf6704d1aba8c07747c", null ],
     [ "Assign", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a40b09e1e0afdade18d90db396e688395", null ],
     [ "BuildSlots", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a77c930473c87b499e48971b73c33767e", null ],
@@ -59,6 +60,10 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner =
     [ "CoverMinMembers", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#aed7e5ae6e33605002e730546e7345aee", null ],
     [ "CoverOrders", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a0cc826f5b26e8458f932a1118081cf21", null ],
     [ "DisplacedBalloonCost", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a49ef572f30d5352ae8e911db6b5ef169", null ],
+    [ "NorthEast", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a68b497cc6d47bbe03e6e023b07311e35", null ],
+    [ "NorthWest", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a16740f05afaa6dbee4424373ef9b1bd0", null ],
+    [ "SouthEast", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a53c11ffb720e79d1e80078df4f348ee3", null ],
+    [ "SouthWest", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a5a1a0e018e7d8709f3f6db6033f4f33d", null ],
     [ "CoveredHost", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#ac9348484cb247b0eae9f2dd9126febdc", null ],
     [ "LastSlots", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#ab2d87a70a9dbbe4bdfd36c9fd84190f1", null ],
     [ "TurnCentre", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a27ca7205476d68ee9b07a3cf54264c3f", null ]

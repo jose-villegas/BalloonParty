@@ -1,5 +1,15 @@
 var NAVTREEINDEX93 =
 {
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a79dbaa9249a289e46e92846c7fb89ccc":[5,0,0,8,16,4],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a79dbaa9249a289e46e92846c7fb89ccc":[6,0,0,8,16,4],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a85ec3dd7975a3a3aed35b022472e3411":[5,0,0,8,16,12],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a85ec3dd7975a3a3aed35b022472e3411":[6,0,0,8,16,12],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a8b14fe21b572f5fd5efa32a54d5e09c7":[5,0,0,8,16,15],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a8b14fe21b572f5fd5efa32a54d5e09c7":[6,0,0,8,16,15],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a8fc04bf396eeaf6350ac9a955a98d390":[5,0,0,8,16,7],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a8fc04bf396eeaf6350ac9a955a98d390":[6,0,0,8,16,7],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a9e6bf302bf52910fc12a0fcb99b52560":[5,0,0,8,16,14],
+"classBalloonParty_1_1Localization_1_1PluralRule.html#a9e6bf302bf52910fc12a0fcb99b52560":[6,0,0,8,16,14],
 "classBalloonParty_1_1Localization_1_1PluralRule.html#aa2073df01fe5ac5bc9b340c964ddd0b4":[5,0,0,8,16,11],
 "classBalloonParty_1_1Localization_1_1PluralRule.html#aa2073df01fe5ac5bc9b340c964ddd0b4":[6,0,0,8,16,11],
 "classBalloonParty_1_1Localization_1_1PluralRule.html#abec8d5becf9d2a3f3d69b602e712afe4":[5,0,0,8,16,17],
@@ -239,15 +249,5 @@ var NAVTREEINDEX93 =
 "classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383":[5,0,0,10,1,0],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383":[6,0,0,10,1,0],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a1f3d724d4621ff668a2acf140ba55d7a":[5,0,0,10,1,0,1],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a1f3d724d4621ff668a2acf140ba55d7a":[6,0,0,10,1,0,1],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a65d0c13a6dffd00c82e5ca9258cc82df":[5,0,0,10,1,0,3],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a65d0c13a6dffd00c82e5ca9258cc82df":[6,0,0,10,1,0,3],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a6adf97f83acf6453d4a6a4b1070f3754":[5,0,0,10,1,0,0],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a6adf97f83acf6453d4a6a4b1070f3754":[6,0,0,10,1,0,0],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383acbdf067fd8f1e401142a8d40f5d93319":[5,0,0,10,1,0,2],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383acbdf067fd8f1e401142a8d40f5d93319":[6,0,0,10,1,0,2],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a52b680b471f388ea65c320b68e2f994d":[5,0,0,10,1,5],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a52b680b471f388ea65c320b68e2f994d":[6,0,0,10,1,5],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a610d4977191c85d2d5d2befbae373d2b":[5,0,0,10,1,11],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a610d4977191c85d2d5d2befbae373d2b":[6,0,0,10,1,11]
+"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a3da9399151e38b6b17f5f76319cab383a1f3d724d4621ff668a2acf140ba55d7a":[6,0,0,10,1,0,1]
 };

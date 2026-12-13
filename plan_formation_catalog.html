@@ -136,7 +136,7 @@ Formation catalog</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Name   </td><td class="markdownTableBodyNone">For the cheats, the logs and the tests: "Wheel and row".    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Parts   </td><td class="markdownTableBodyNone">Each a shape and a member count: <code>Spinner 3</code>, <code>Row 3</code>, <code>Snake 2</code>. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new <b>tube</b>.    </td></tr>
+<td class="markdownTableBodyNone">Parts   </td><td class="markdownTableBodyNone">Each a shape and a member count: <code>Spinner 3</code>, <code>Row 3</code>, <code>Snake 2</code>. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new <b>tube</b> or <b>cross</b>.    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Scenarios   </td><td class="markdownTableBodyNone">Sky, Meadow, Water: the scheduled scenarios it may be picked in. A bonus level is drawn over its scheduled scenario and calls no unbreakables (section 4).    </td></tr>
 <tr class="markdownTableRowEven">
@@ -146,6 +146,7 @@ Formation catalog</h1>
 </table>
 <p>Its <b>total</b> is the sum of its parts' members.</p>
 <p>A <b>tube</b> is a formation shape of its own: two rows of the same length with one free line of slots between them, a tunnel a ball can run through. A straight tube's rows are level; a slanted tube's are parallel diagonals, either way. Its one control is its length, and it takes twice that many members: <code>Tube 3</code> is two rows of 3. It stands still, like a row.</p>
+<p>A <b>cross</b> is two diagonals of the same odd length, one each way, sharing the slot in both their middles: <code>Cross 3</code> is an X of 5. It stands still.</p>
 <p>A tube part may be <b>joined</b> to the tube part before it: it starts where that one ends, its rows continuing the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where they meet; which end of the first it continues from, and which way a slanted part leans, are found on the board like any spot. The catalog is a list in the unbreakable formation settings (<code>IUnbreakableFormationSettings.Templates</code>, in <code>BalloonsConfiguration.asset</code>), edited in the inspector.</p>
 <h2><a class="anchor" id="autotoc_md537"></a>
 3. Matching and picking</h2>
@@ -210,7 +211,7 @@ Formation catalog</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Tube   </td><td class="markdownTableBodyNone">Tube 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">11    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Cross   </td><td class="markdownTableBodyNone">Diagonal 3 each way   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">12    </td></tr>
+<td class="markdownTableBodyNone">Cross   </td><td class="markdownTableBodyNone">Cross 3   </td><td class="markdownTableBodyNone">5   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">12    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Slanted tube   </td><td class="markdownTableBodyNone">Slanted tube 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">13    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -276,11 +277,11 @@ Formation catalog</h1>
 <li><b>A reshape picks only among templates of the board's count or more</b>, so the formations climb while the player leaves them standing, and a formation that loses members waits, blue, for the next reshape.</li>
 <li><b>Several spinners and rings</b> may stand at once.</li>
 <li><b>A tube</b> is a formation of its own: two rows (or parallel diagonals) of the same length, one free line between them; its length is its control. Tubes in one template may join end to end into a longer one.</li>
+<li><b>A cross</b> is a formation of its own: two diagonals sharing their middle slot.</li>
 </ol>
 <p>Still open:</p>
 <ul>
-<li>The starter catalog in section 8: its templates, their levels, and the largest total of 8.</li>
-<li><b>Cross:</b> two diagonals of 3 crossing on the hex grid share their middle slot, and parts never share a slot, so what stands is two diagonals side by side (a V, or two apart). Keep it so and rename it, or let this pair share one slot (5 members). </li>
+<li>The starter catalog in section 8: its templates, their levels, and the largest total of 8. </li>
 </ul>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
