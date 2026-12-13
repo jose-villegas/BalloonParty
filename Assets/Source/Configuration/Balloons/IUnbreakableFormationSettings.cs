@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace BalloonParty.Configuration.Balloons
 {
     /// <summary>
@@ -162,5 +164,8 @@ namespace BalloonParty.Configuration.Balloons
 
         /// <summary>Most called-in unbreakables on the board at once, on top of the level's own cap.</summary>
         int ReinforcementCeiling { get; }
+
+        /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
+        IReadOnlyList<FormationTemplate> Templates { get; }
     }
 }

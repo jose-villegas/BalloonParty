@@ -1,0 +1,658 @@
+using System.Collections.Generic;
+using System.Linq;
+using BalloonParty.Balloon.Formation;
+using BalloonParty.Balloon.Model;
+using BalloonParty.Balloon.Type;
+using BalloonParty.Configuration.Balloons;
+using BalloonParty.Configuration.Items;
+using BalloonParty.Configuration.Level;
+using BalloonParty.Shared;
+using BalloonParty.Slots.Grid;
+using NSubstitute;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEngine;
+
+namespace BalloonParty.Tests.Balloon
+{
+    [TestFixture]
+    public class FormationTemplateTests
+    {
+        private const string ConfigPath = "Assets/Configuration/BalloonsConfiguration.asset";
+
+        // The most unbreakables a level held before templates: its own four and four called in.
+        private const int MostOnTheBoard = 8;
+
+        private SlotGrid _grid;
+        private IUnbreakableFormationSettings _settings;
+        private FormationPlanner _planner;
+        private TemplateLayout _layout;
+        private List<IWriteableFormationMember> _members;
+        private List<FormationAssignment> _assignments;
+        private List<Vector2Int> _called;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _settings = Substitute.For<IUnbreakableFormationSettings>();
+            _settings.BottomClearance.Returns(2);
+            _settings.HorizontalBottomClearance.Returns(4);
+            _settings.SpotChoices.Returns(1);
+            _planner = new FormationPlanner();
+            _layout = new TemplateLayout();
+            _members = new List<IWriteableFormationMember>();
+            _assignments = new List<FormationAssignment>();
+            _called = new List<Vector2Int>();
+            BuildGrid(7, 11);
+        }
+
+        [Test]
+        public void Tube_LaysTwoRowsOfItsLength_WithOneFreeRowBetween()
+        {
+            AddMembers(new Vector2Int(0, 6), new Vector2Int(1, 6), new Vector2Int(2, 6), new Vector2Int(4, 6),
+                new Vector2Int(5, 6), new Vector2Int(6, 6));
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 3)));
+
+            var rows = Slots().GroupBy(s => s.y).OrderBy(g => g.Key).ToList();
+            Assert.AreEqual(2, rows.Count, "two rows");
+            Assert.AreEqual(rows[0].Key + 2, rows[1].Key, "one free row between");
+            Assert.IsTrue(rows.All(r => r.Count() == 3), "each as long as the tube");
+            CollectionAssert.AreEquivalent(rows[0].Select(s => s.x), rows[1].Select(s => s.x), "one over the other");
+            Assert.AreEqual(3, rows[0].Max(s => s.x) - rows[0].Min(s => s.x) + 1, "each row unbroken");
+        }
+
+        [TestCase(0)]
+        [TestCase(1)]
+        public void SlantedTube_LaysTwoParallelDiagonals_OneLineApart(int pick)
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(3, 0),
+                new Vector2Int(4, 0), new Vector2Int(5, 0));
+            _settings.SpotChoices.Returns(8);
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SlantedTube, 3), _ => pick));
+
+            var slots = Slots();
+            var lines = SplitIntoLines(slots);
+            Assert.AreEqual(2, lines.Count, "two lines");
+            foreach (var line in lines)
+            {
+                var ordered = line.OrderBy(s => s.y).ToList();
+                var right = HexCoordinates.DiagonalDown(ordered[0], true) == ordered[1];
+                for (var i = 1; i < ordered.Count; i++)
+                {
+                    Assert.AreEqual(HexCoordinates.DiagonalDown(ordered[i - 1], right), ordered[i], "a diagonal");
+                }
+            }
+
+            foreach (var slot in lines[0])
+            {
+                Assert.AreEqual(2, lines[1].Min(other => HexCoordinates.Distance(slot, other)),
+                    "the other line is two steps across");
+            }
+        }
+
+        [Test]
+        public void Tube_NeedsItsMiddleLineOpen()
+        {
+            // Outsiders (unbreakables not in the plan) fill row 1: a tube on rows 0 and 2 would have them in its
+            // middle, and one on rows 1 and 3 would stand on them. Rows 2 and 4 are left, the lowest a level tube
+            // may take on this board.
+            BuildGrid(3, 9);
+            FillRowWithOutsiders(1);
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(0, 6),
+                new Vector2Int(1, 6), new Vector2Int(2, 6));
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 3)));
+
+            CollectionAssert.AreEquivalent(new[] { 2, 4 }, Slots().Select(s => s.y).Distinct());
+        }
+
+        [Test]
+        public void Part_CallsTheSlotsItsUnbreakablesCannotFill()
+        {
+            AddMembers(new Vector2Int(2, 3), new Vector2Int(4, 3));
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Ring, 4)));
+
+            Assert.AreEqual(2, _assignments.Count, "both unbreakables take a slot");
+            Assert.AreEqual(2, _called.Count, "the rest are called");
+            Assert.AreEqual(4, Slots().Distinct().Count());
+            var centre = _planner.TurnCentre.Value;
+            Assert.IsTrue(Slots().All(s => HexCoordinates.Distance(s, centre) == 1), "all round the centre");
+        }
+
+        [Test]
+        public void Part_TakesNoSlotAnEarlierPartHolds()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0));
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Horizontal, 3)));
+            var first = Slots();
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Horizontal, 3), free: new List<IWriteableFormationMember>()));
+
+            CollectionAssert.IsEmpty(first.Intersect(Slots()));
+            Assert.AreEqual(3, _called.Count, "nothing left free: all three called");
+        }
+
+        [Test]
+        public void TwoSpinners_NeverSweepTheSameSlots()
+        {
+            AddMembers(new Vector2Int(3, 2), new Vector2Int(2, 2), new Vector2Int(4, 2));
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Spinner, 3)));
+            var firstCentre = _planner.TurnCentre.Value;
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Spinner, 3), free: new List<IWriteableFormationMember>()));
+
+            Assert.GreaterOrEqual(HexCoordinates.Distance(firstCentre, _planner.TurnCentre.Value), 3,
+                "each turns through every slot beside its centre");
+        }
+
+        [Test]
+        public void RowAfterARing_KeepsOutOfTheRingsSweep()
+        {
+            AddMembers(new Vector2Int(3, 3), new Vector2Int(2, 2), new Vector2Int(4, 2), new Vector2Int(3, 4));
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Ring, 4)));
+            var centre = _planner.TurnCentre.Value;
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Horizontal, 3), free: new List<IWriteableFormationMember>()));
+
+            Assert.IsTrue(Slots().All(s => HexCoordinates.Distance(s, centre) > 1));
+        }
+
+        [Test]
+        public void JoinedTube_StartsWhereTheTubeBeforeItEnds()
+        {
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: new List<IWriteableFormationMember>()));
+            var first = Slots();
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SlantedTube, 2, joined: true),
+                free: new List<IWriteableFormationMember>()));
+            var second = Slots();
+
+            CollectionAssert.IsEmpty(first.Intersect(second));
+            Assert.IsTrue(MouthsMeet(first, second), "one mouth of each beside the other, line to line");
+        }
+
+        [Test]
+        public void JoinedTube_WithNoTubeBeforeIt_DoesNotFit()
+        {
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true),
+                free: new List<IWriteableFormationMember>()));
+        }
+
+        [TestCase((int)FormationShape.Spinner, 4)]
+        [TestCase((int)FormationShape.Ring, 6)]
+        [TestCase((int)FormationShape.ItemCover, 2)]
+        public void Part_OfACountItsShapeCannotTake_DoesNotFit(int shape, int count)
+        {
+            AddMembers(new Vector2Int(1, 1), new Vector2Int(2, 1));
+            PlaceItem(new Vector2Int(3, 3));
+
+            Assert.IsFalse(PlanPart(new FormationPart((FormationShape)shape, count)));
+        }
+
+        [Test]
+        public void CoverPart_TakesExactlyItsCount_RoundTheItem()
+        {
+            PlaceItem(new Vector2Int(3, 3));
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(6, 0));
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.ItemCover, 3)));
+
+            Assert.AreEqual(3, Slots().Count);
+            Assert.IsTrue(Slots().All(s => HexCoordinates.Distance(s, new Vector2Int(3, 3)) == 1));
+            Assert.AreEqual(new Vector2Int(3, 3), _planner.CoveredHost);
+        }
+
+        [Test]
+        public void Selector_NeverPicksATemplateSmallerThanTheBoard()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0), new Vector2Int(4, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+
+            var plan = Pick(new[] { pair, row }, random: 0f);
+
+            Assert.AreSame(row, plan.Template);
+            Assert.AreEqual(0, plan.CalledCount);
+        }
+
+        [TestCase(0f, "Pair")]
+        [TestCase(0.9f, "Row")]
+        public void Selector_PicksByWeight_AmongTemplatesOfTheCountOrMore(float random, string expected)
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+
+            var plan = Pick(new[] { pair, row }, random);
+
+            Assert.AreEqual(expected, plan.Template.Name);
+            Assert.AreEqual(plan.Template.Total - 2, plan.CalledCount, "the rest called");
+        }
+
+        [Test]
+        public void Selector_WhenNoneMayBeCalled_PicksOnlyTheBoardsCount()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+
+            var plan = Pick(new[] { pair, row }, random: 0.9f, canCall: false);
+
+            Assert.AreSame(pair, plan.Template);
+        }
+
+        [Test]
+        public void Selector_KeepsToTheTemplatesScenarioAndLevels()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var meadow = Template("Worm", FormationScenarios.Meadow, 1, Part(FormationShape.Horizontal, 2));
+            var late = Template("Late", FormationScenarios.Sky, 10, Part(FormationShape.Horizontal, 2));
+            var sky = Template("Pair", FormationScenarios.Sky, 1, Part(FormationShape.Horizontal, 3));
+
+            var plan = Pick(new[] { meadow, late, sky }, random: 0f, level: 5);
+
+            Assert.AreSame(sky, plan.Template);
+        }
+
+        [Test]
+        public void Selector_LeavesOutTheTemplateStanding_UnlessNothingElseFits()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var slash = Template("Slash", Part(FormationShape.DiagonalDownRight, 2));
+
+            Assert.AreSame(slash, Pick(new[] { pair, slash }, random: 0f, standing: pair).Template);
+            Assert.AreSame(pair, Pick(new[] { pair }, random: 0f, standing: pair).Template);
+        }
+
+        [Test]
+        public void Selector_ACoverWithNothingToCover_DoesNotMatch()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0), new Vector2Int(4, 0));
+            var guard = Template("Guard", Part(FormationShape.ItemCover, 3));
+
+            var selector = new TemplateSelector();
+            Assert.IsFalse(selector.TryPick(_grid, new[] { guard }, Query(), _members, _settings, _ => 0, () => 0f,
+                new TemplatePlan()));
+        }
+
+        [Test]
+        public void Selector_GivesEveryUnbreakableASlot_AcrossTheParts()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(4, 0),
+                new Vector2Int(5, 0));
+            var twin = Template("Twin rows", Part(FormationShape.Horizontal, 3), Part(FormationShape.Horizontal, 2));
+
+            var plan = Pick(new[] { twin }, random: 0f);
+
+            var assigned = Enumerable.Range(0, plan.PartCount).SelectMany(i => plan.Part(i).Assignments).ToList();
+            CollectionAssert.AreEquivalent(_members, assigned.Select(a => a.Member));
+            Assert.AreEqual(5, assigned.Select(a => a.Target).Distinct().Count());
+            Assert.AreEqual(0, plan.CalledCount);
+        }
+
+        [Test]
+        public void SlantedTube_RunsBothWays_AcrossTheSpotsItOffers()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(3, 0),
+                new Vector2Int(4, 0), new Vector2Int(5, 0));
+            _settings.SpotChoices.Returns(1000);
+            var ways = new HashSet<bool>();
+
+            for (var pick = 0; pick < 400; pick++)
+            {
+                _layout = new TemplateLayout();
+                var chosen = pick;
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SlantedTube, 3), _ => chosen));
+                ways.Add(RunsRight(SplitIntoLines(Slots())[0]));
+            }
+
+            CollectionAssert.AreEquivalent(new[] { true, false }, ways, "down-right and down-left");
+        }
+
+        [Test]
+        public void JoinedTube_OfTheSameShape_ContinuesTheLastOne()
+        {
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: new List<IWriteableFormationMember>()));
+            var first = Slots();
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true),
+                free: new List<IWriteableFormationMember>()));
+            var second = Slots();
+
+            CollectionAssert.IsEmpty(first.Intersect(second));
+            Assert.IsTrue(MouthsMeet(first, second), "one mouth of each beside the other, line to line");
+        }
+
+        [Test]
+        public void Part_CalledSlotsCountTowardTheShotWall()
+        {
+            // Six unbreakables and one called fill a row of seven: the called one is what closes the board.
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(1, 0), new Vector2Int(2, 0), new Vector2Int(3, 0),
+                new Vector2Int(4, 0), new Vector2Int(5, 0));
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Horizontal, 7)), "walls the board across");
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Horizontal, 6)), "one short of the width");
+        }
+
+        [Test]
+        public void Part_MayStandOnASlotAnEarlierPartsUnbreakableLeaves()
+        {
+            BuildGrid(3, 7);
+            FillRowWithOutsiders(0);
+            FillRowWithOutsiders(1);
+            FillRowWithOutsiders(2);
+            var row = new FormationPart(FormationShape.Horizontal, 3);
+            Assert.IsFalse(PlanPart(row), "every row held by unbreakables that stay");
+
+            _layout.Left.AddRange(new[] { new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(2, 1) });
+
+            Assert.IsTrue(PlanPart(row));
+            Assert.IsTrue(Slots().All(s => s.y == 1), "the row they left");
+            Assert.AreEqual(3, _called.Count);
+        }
+
+        [Test]
+        public void CoverPart_AtAnEdge_TakesOnlyACountItsHostHasRoomFor()
+        {
+            PlaceItem(new Vector2Int(0, 3));
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.ItemCover, 6)), "the edge leaves five");
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.ItemCover, 5)));
+            Assert.AreEqual(5, Slots().Count);
+        }
+
+        [TestCase((int)FormationShape.Horizontal, 0, false)]
+        [TestCase((int)FormationShape.Horizontal, 1, true)]
+        [TestCase((int)FormationShape.Ring, 1, false)]
+        [TestCase((int)FormationShape.Ring, 2, true)]
+        [TestCase((int)FormationShape.Ring, 6, false)]
+        [TestCase((int)FormationShape.Spinner, 3, true)]
+        [TestCase((int)FormationShape.Spinner, 4, false)]
+        [TestCase((int)FormationShape.Spinner, 5, true)]
+        [TestCase((int)FormationShape.Tube, 2, true)]
+        [TestCase((int)FormationShape.Tube, 3, false)]
+        [TestCase((int)FormationShape.SlantedTube, 1, false)]
+        public void TakesCount_FollowsEachShapesRule(int shape, int count, bool expected)
+        {
+            Assert.AreEqual(expected, FormationPlanner.TakesCount((FormationShape)shape, count));
+        }
+
+        [Test]
+        public void TryPlan_AfterAPart_PlansAsAFreshPlannerDoes()
+        {
+            _settings.MaxMembers.Returns(5);
+            AddMembers(new Vector2Int(0, 2), new Vector2Int(1, 2), new Vector2Int(2, 2));
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2)));
+            var viaUsed = new List<FormationAssignment>();
+            var viaFresh = new List<FormationAssignment>();
+
+            Assert.IsTrue(_planner.TryPlan(_grid, FormationShape.Horizontal, _members, _settings, _ => 0, viaUsed));
+            Assert.IsTrue(new FormationPlanner().TryPlan(
+                _grid, FormationShape.Horizontal, _members, _settings, _ => 0, viaFresh));
+
+            CollectionAssert.AreEqual(viaFresh.Select(a => a.Target), viaUsed.Select(a => a.Target));
+        }
+
+        [Test]
+        public void Selector_WhenTheCallersPicksLeaveALaterPartNoRoom_FallsBackToTheCheapestSpots()
+        {
+            // Only row 1 is open (rows 0 and 2 are unbreakables): a pair of the row's third slot leaves no four
+            // in a row for the second part, a pair from the edge does.
+            BuildGrid(7, 7);
+            FillRowWithOutsiders(0);
+            FillRowWithOutsiders(2);
+            _settings.SpotChoices.Returns(8);
+            System.Func<int, int> third = n => System.Math.Min(2, n - 1);
+            var pair = new FormationPart(FormationShape.Horizontal, 2);
+            var four = new FormationPart(FormationShape.Horizontal, 4);
+            Assert.IsTrue(PlanPart(pair, third), "the pick itself fits");
+            Assert.IsFalse(PlanPart(four, third), "but strands the second part");
+            _layout = new TemplateLayout();
+
+            var plan = Pick(new[] { Template("Pair and four", pair, four) }, random: 0f, pick: third);
+
+            Assert.AreEqual(6, plan.CalledCount);
+            CollectionAssert.AreEquivalent(
+                new[] { new Vector2Int(0, 1), new Vector2Int(1, 1) }, plan.Part(0).Called);
+            Assert.AreEqual(4, plan.Part(1).Called.Count);
+        }
+
+        [Test]
+        public void ShippedCatalog_EveryPartTakesACountItsShapeCan_AndNoTemplateTakesMoreThanEight()
+        {
+            var templates = Shipped().Templates;
+            Assert.IsNotEmpty(templates);
+            foreach (var template in templates)
+            {
+                Assert.LessOrEqual(template.Total, MostOnTheBoard, template.Name);
+                for (var i = 0; i < template.Parts.Count; i++)
+                {
+                    var part = template.Parts[i];
+                    Assert.IsTrue(FormationPlanner.TakesCount(part.Shape, part.Members), $"{template.Name}: part {i}");
+                    if (part.Joined)
+                    {
+                        Assert.IsTrue(part.IsTube && i > 0 && template.Parts[i - 1].IsTube,
+                            $"{template.Name}: a joined part is a tube after a tube");
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void ShippedCatalog_EveryTemplateFitsAnEmptyBoard_OnItsFirstLevel()
+        {
+            var settings = Shipped();
+            BuildGrid(6, 11);
+            PlaceItem(new Vector2Int(2, 3));
+            foreach (var template in settings.Templates)
+            {
+                var scenario = template.Scenarios.Includes(ScenarioKind.Sky) ? ScenarioKind.Sky : ScenarioKind.Ground;
+                var query = new TemplateQuery(scenario, template.FromLevel, MostOnTheBoard, null);
+                Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
+                    _ => 0, () => 0f, new TemplatePlan()), template.Name);
+            }
+        }
+
+        [Test]
+        public void TwoCovers_NeverStandRoundOneHost()
+        {
+            PlaceItem(new Vector2Int(3, 3));
+            var none = new List<IWriteableFormationMember>();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.ItemCover, 3), free: none));
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.ItemCover, 3), free: none));
+        }
+
+        [Test]
+        public void TubeAfterARing_KeepsItsMiddleOutOfTheSweep()
+        {
+            _settings.SpotChoices.Returns(12);
+            var none = new List<IWriteableFormationMember>();
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Ring, 4), _ => 0, none));
+                var centre = _planner.TurnCentre.Value;
+                if (!PlanPart(new FormationPart(FormationShape.Tube, 2), _ => pick, none))
+                {
+                    continue;
+                }
+
+                var middle = new List<Vector2Int>();
+                FormationTube.AddMiddle(_planner.LastSlots[0], 0, 2, middle);
+                Assert.IsTrue(middle.All(s => HexCoordinates.Distance(s, centre) > 1), $"pick {pick}");
+            }
+        }
+
+        [Test]
+        public void JoinedTube_AfterAPartBetween_DoesNotFit()
+        {
+            var none = new List<IWriteableFormationMember>();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: none));
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Horizontal, 2), free: none));
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true), free: none));
+        }
+
+        [Test]
+        public void Selector_CallsNoMoreThanTheQueryAllows()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var tube = Template("Tube", Part(FormationShape.Tube, 2));
+            var plan = new TemplatePlan();
+
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { tube, row, pair },
+                new TemplateQuery(ScenarioKind.Sky, 5, 1, null), _members, _settings, _ => 0, () => 0f, plan));
+
+            Assert.AreSame(row, plan.Template, "the tube would call two");
+        }
+
+        [Test]
+        public void Selector_GivesEachPartItsSlotsInLaidOutOrder()
+        {
+            var tube = Template("Tube", Part(FormationShape.Tube, 3));
+
+            var slots = Pick(new[] { tube }, random: 0f).Part(0).Slots;
+
+            Assert.AreEqual(6, slots.Count);
+            Assert.AreEqual(1, slots.Take(3).Select(s => s.y).Distinct().Count(), "the first line");
+            Assert.AreEqual(2, Mathf.Abs(slots[3].y - slots[0].y), "then the second, a free row between");
+            CollectionAssert.AreEqual(slots.Take(3).Select(s => s.x), slots.Skip(3).Select(s => s.x));
+        }
+
+        private static IUnbreakableFormationSettings Shipped()
+        {
+            var config = AssetDatabase.LoadAssetAtPath<BalloonsConfiguration>(ConfigPath);
+            Assert.IsNotNull(config, $"{ConfigPath} should load");
+            return config.UnbreakableFormation;
+        }
+
+        private TemplatePlan Pick(
+            IReadOnlyList<FormationTemplate> catalog, float random, bool canCall = true, int level = 5,
+            FormationTemplate standing = null, System.Func<int, int> pick = null)
+        {
+            var plan = new TemplatePlan();
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, catalog, Query(canCall, level, standing), _members,
+                _settings, pick ?? (_ => 0), () => random, plan));
+            return plan;
+        }
+
+        private static TemplateQuery Query(bool canCall = true, int level = 5, FormationTemplate standing = null)
+        {
+            return new TemplateQuery(ScenarioKind.Sky, level, canCall ? MostOnTheBoard : 0, standing);
+        }
+
+        private static FormationTemplate Template(string name, params FormationPart[] parts)
+        {
+            return Template(name, FormationScenarios.Sky | FormationScenarios.Water, 1, parts);
+        }
+
+        private static FormationTemplate Template(
+            string name, FormationScenarios scenarios, int fromLevel, params FormationPart[] parts)
+        {
+            return new FormationTemplate(name, scenarios, fromLevel, 1f, parts);
+        }
+
+        private static FormationPart Part(FormationShape shape, int length)
+        {
+            return new FormationPart(shape, length);
+        }
+
+        private bool PlanPart(
+            FormationPart part, System.Func<int, int> pick = null, List<IWriteableFormationMember> free = null)
+        {
+            return _planner.TryPlanPart(_grid, part, free ?? _members, _layout, _settings, pick ?? (_ => 0),
+                _assignments, _called);
+        }
+
+        // The part's slots: its unbreakables' targets and the called ones.
+        private List<Vector2Int> Slots()
+        {
+            return _assignments.Select(a => a.Target).Concat(_called).ToList();
+        }
+
+        // Splits a tube's slots into its two lines: slots a step apart are on one line.
+        private static List<List<Vector2Int>> SplitIntoLines(List<Vector2Int> slots)
+        {
+            var lines = new List<List<Vector2Int>>();
+            foreach (var slot in slots)
+            {
+                var line = lines.FirstOrDefault(l => l.Any(s => HexCoordinates.Distance(s, slot) == 1));
+                if (line == null)
+                {
+                    lines.Add(new List<Vector2Int> { slot });
+                }
+                else
+                {
+                    line.Add(slot);
+                }
+            }
+
+            return lines;
+        }
+
+        private static bool RunsRight(List<Vector2Int> line)
+        {
+            var ordered = line.OrderBy(s => s.y).ToList();
+            return HexCoordinates.DiagonalDown(ordered[0], true) == ordered[1];
+        }
+
+        private static bool MouthsMeet(List<Vector2Int> first, List<Vector2Int> second)
+        {
+            var a = Mouths(first);
+            var b = Mouths(second);
+            return a.Any(m => b.Any(n =>
+                (HexCoordinates.Distance(m.Item1, n.Item1) == 1 && HexCoordinates.Distance(m.Item2, n.Item2) == 1)
+                || (HexCoordinates.Distance(m.Item1, n.Item2) == 1 && HexCoordinates.Distance(m.Item2, n.Item1) == 1)));
+        }
+
+        // A tube's slots come first line then second, each from the anchor: its two mouths.
+        private static List<(Vector2Int, Vector2Int)> Mouths(List<Vector2Int> slots)
+        {
+            var length = slots.Count / 2;
+            return new List<(Vector2Int, Vector2Int)>
+            {
+                (slots[0], slots[length]),
+                (slots[length - 1], slots[^1]),
+            };
+        }
+
+        private void AddMembers(params Vector2Int[] slots)
+        {
+            foreach (var slot in slots)
+            {
+                var member = new UnbreakableBalloonModel(new BalloonModelConfig());
+                _grid.Place(member, null, slot);
+                _members.Add(member);
+            }
+        }
+
+        private void PlaceItem(Vector2Int slot)
+        {
+            var host = new BalloonModel();
+            host.Item.Value = ItemType.Bomb;
+            _grid.Place(host, null, slot);
+        }
+
+        private void FillRowWithOutsiders(int row)
+        {
+            for (var col = 0; col < _grid.Columns; col++)
+            {
+                _grid.Place(new UnbreakableBalloonModel(new BalloonModelConfig()), null, new Vector2Int(col, row));
+            }
+        }
+
+        private void BuildGrid(int columns, int rows)
+        {
+            var gridConfig = Substitute.For<ISlotGridConfig>();
+            gridConfig.SlotsSize.Returns(new Vector2Int(columns, rows));
+            _grid = new SlotGrid(gridConfig, new BalancePathHolder());
+        }
+    }
+}

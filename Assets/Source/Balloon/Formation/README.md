@@ -22,7 +22,7 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 
 | File | What it does |
 |---|---|
-| `FormationShape` | The seven shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board) `Ring` (four or five round one slot, turning on the beat) and `Spinner` (a straight line of three or five turning about its middle member on the beat) |
+| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board) `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), and `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them; only templates deal them) |
 | `FormationShapes` | A set of those shapes, one bit each: what a level lets its unbreakables form (`ILevelParameters.AllowedFormationShapes`). `Allows(shape)` asks it |
 | `SnakeWalk` | Where a snake's head steps next: straight on if it can, else the gentlest open turn |
 | `FormationSpinner` | A spinner's geometry, pure: whether a slot can be a spinner's centre, the plan of one turn (each member 60° round the middle member at its own distance, balloons in the way traded out), and where a slot lies on the lines through a centre |
@@ -30,7 +30,9 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 | `SnakeBody` | Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left |
 | `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a `Pivot` (a spinner's member) glides round that slot rather than straight |
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
-| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it |
+| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template the same way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called |
+| `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line |
+| `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). See "Templates" below |
 | `FormationAssignment` | One member and the slot it goes to |
 | `StandingFormation` | One standing formation: its members, its shape, the waves it has left to hold, whether a member was pierced since it formed, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (`TurnCentre`) and its turning way |
 | `UnbreakableFormationService` | The controller. It decides when each formation forms, holds, changes and breaks up, marks members as in formation, rolls for reinforcements, and keeps the toughs' snake: starts it, takes each free tough in at its tail, and walks it through the board |
@@ -526,6 +528,30 @@ while its group glows, and a formation standing still changes none of its values
 re-render for it. The unbreakables themselves are not lit by it: `UnbreakableMat`'s `Exclude Light Palettes`
 mask names both `Unbreakable` (the red light a member casts as it moves) and `UnbreakableFormation`, so a
 member keeps its chrome under its formation's blue.
+
+## Templates
+
+A **template** (`Configuration/Balloons/FormationTemplate`) is a set of formations that stand together, each a
+`FormationPart`: a shape and its length (a tube's length is each line's, so it takes twice that many). It says
+where it may stand (`FormationScenarios`: sky, meadow, water), from and to which level, and its weight. The
+catalog is the list in the formation settings, `BalloonsConfiguration.asset`'s `Templates`
+(@ref plan_formation_catalog).
+
+`TemplateSelector.TryPick` keeps the templates whose rules hold (for the level's scheduled scenario, not its
+backdrop) and whose total is the board's count of unbreakables or more, but by no more than the query's
+`MaxCalls`, so none is ever left out. It draws among them by weight, and tries each drawn template on the
+board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on the slots the parts
+before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring or a spinner
+keeps clear every slot it sweeps as it turns, so two never turn into each other; a cover keeps its host, so no
+other part takes it or stands round it; a tube needs its middle line open, clear of every other part; a part
+marked `Joined` is a tube that starts where the tube listed just before it ends, the two making one longer
+tube that bends where a level one meets a slanted one. A drawn template that doesn't fit is set aside and
+another drawn, which gives the same odds as picking among those that fit. The one standing is left out unless
+nothing else fits. Parts are planned with the caller's spot picks, or the cheapest spots when those leave a
+later part no room. Each part's plan lists its slots in laid-out order, its unbreakables' slots, and the slots
+left for unbreakables to be called.
+
+The reshape doesn't use templates yet; the plan's later phases move it over to them.
 
 ## Settings
 

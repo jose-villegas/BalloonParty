@@ -367,6 +367,322 @@ MonoBehaviour:
     _maxUnbreakableSnakes: 2
     _joinSnakeChance: 0.35
     _turnReverseEveryCycles: 0
+    _templates:
+    - _name: Pair
+      _parts:
+      - _shape: 0
+        _length: 2
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Row
+      _parts:
+      - _shape: 0
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Slash
+      _parts:
+      - _shape: 1
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 6
+      _toLevel: 0
+      _weight: 0.5
+    - _name: Backslash
+      _parts:
+      - _shape: 2
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 6
+      _toLevel: 0
+      _weight: 0.5
+    - _name: Guard
+      _parts:
+      - _shape: 3
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 6
+      _toLevel: 0
+      _weight: 1
+    - _name: Wheel
+      _parts:
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 8
+      _toLevel: 0
+      _weight: 1
+    - _name: Twin rows
+      _parts:
+      - _shape: 0
+        _length: 2
+        _joined: 0
+      - _shape: 0
+        _length: 2
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 9
+      _toLevel: 0
+      _weight: 1
+    - _name: Short tube
+      _parts:
+      - _shape: 7
+        _length: 2
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 9
+      _toLevel: 0
+      _weight: 1
+    - _name: Halo
+      _parts:
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 10
+      _toLevel: 0
+      _weight: 1
+    - _name: Tube
+      _parts:
+      - _shape: 7
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 11
+      _toLevel: 0
+      _weight: 1
+    - _name: Big wheel
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 12
+      _toLevel: 0
+      _weight: 1
+    - _name: Cross
+      _parts:
+      - _shape: 1
+        _length: 3
+        _joined: 0
+      - _shape: 2
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 12
+      _toLevel: 0
+      _weight: 1
+    - _name: Two wheels
+      _parts:
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 13
+      _toLevel: 0
+      _weight: 1
+    - _name: Slanted tube
+      _parts:
+      - _shape: 8
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 13
+      _toLevel: 0
+      _weight: 1
+    - _name: Wheel and row
+      _parts:
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      - _shape: 0
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 14
+      _toLevel: 0
+      _weight: 1
+    - _name: Wheel and halo
+      _parts:
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 16
+      _toLevel: 0
+      _weight: 1
+    - _name: Halo and guard
+      _parts:
+      - _shape: 3
+        _length: 3
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 18
+      _toLevel: 0
+      _weight: 1
+    - _name: Twin halos
+      _parts:
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 20
+      _toLevel: 0
+      _weight: 1
+    - _name: Long slanted tube
+      _parts:
+      - _shape: 8
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 20
+      _toLevel: 0
+      _weight: 1
+    - _name: Bent tube
+      _parts:
+      - _shape: 7
+        _length: 2
+        _joined: 0
+      - _shape: 8
+        _length: 2
+        _joined: 1
+      _scenarios: 5
+      _fromLevel: 21
+      _toLevel: 0
+      _weight: 1
+    - _name: Gears
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 22
+      _toLevel: 0
+      _weight: 1
+    - _name: Fortress
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 0
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 22
+      _toLevel: 0
+      _weight: 1
+    - _name: Worm
+      _parts:
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Long worm
+      _parts:
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Twins
+      _parts:
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 6
+      _toLevel: 0
+      _weight: 1
+    - _name: Serpent
+      _parts:
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 8
+      _toLevel: 0
+      _weight: 1
+    - _name: Brood
+      _parts:
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      - _shape: 4
+        _length: 2
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 12
+      _toLevel: 0
+      _weight: 1
+    - _name: Pair of threes
+      _parts:
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 14
+      _toLevel: 0
+      _weight: 1
+    - _name: Great serpent
+      _parts:
+      - _shape: 4
+        _length: 6
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 18
+      _toLevel: 0
+      _weight: 1
+    - _name: Two serpents
+      _parts:
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 24
+      _toLevel: 0
+      _weight: 1
   _formationGlow:
     _enabled: 1
     _ringRadius: 0.4

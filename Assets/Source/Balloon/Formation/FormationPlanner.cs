@@ -52,6 +52,8 @@ namespace BalloonParty.Balloon.Formation
         private readonly List<bool> _slotUsed = new();
         private readonly List<FormationAssignment> _scratch = new();
         private readonly ShotWall _wall = new();
+        private readonly List<Vector2Int> _middle = new();
+        private readonly List<Vector2Int> _called = new();
 
         // Whether the board was walled before this plan; a wall something else made is no reason to stand still.
         private bool _walledBefore;
@@ -65,6 +67,10 @@ namespace BalloonParty.Balloon.Formation
         // The deepest row a line across the board may lie on: a spinner's centre keeps above it.
         private int _lastFlatRow;
 
+        // While a template's part is planned: what the parts before it hold, and whether it continues their tube.
+        private TemplateLayout _layout;
+        private bool _joined;
+
         /// <summary>
         ///     The slot of the balloon the last plan's cover stands round; null after any other shape, or a plan that
         ///     found no spot.
@@ -73,6 +79,9 @@ namespace BalloonParty.Balloon.Formation
 
         /// <summary>The slot the last plan's ring or spinner turns about; null after any other shape, or a plan that found no spot.</summary>
         internal Vector2Int? TurnCentre { get; private set; }
+
+        /// <summary>The last plan's slots in the order its shape lays them out; read it before planning again.</summary>
+        internal IReadOnlyList<Vector2Int> LastSlots => _slots;
 
         /// <summary>
         ///     Plans <paramref name="shape" /> for up to <see cref="IUnbreakableFormationSettings.MaxMembers" />
@@ -148,6 +157,163 @@ namespace BalloonParty.Balloon.Formation
             return true;
         }
 
+        /// <summary>
+        ///     Plans one part of a template: exactly <see cref="FormationPart.Members" /> slots, clear of everything
+        ///     the parts before it hold in <paramref name="layout" />, which it then records. The nearest of
+        ///     <paramref name="free" /> fill its slots (<paramref name="assignmentsOut" />), as many as it takes; the
+        ///     slots left over are for unbreakables called from the spawner (<paramref name="calledOut" />), each
+        ///     counting as the rows it rises. A ring or spinner also keeps clear every slot it sweeps as it turns, a
+        ///     tube needs its middle line open, and a joined tube starts where the last one ends. False when no spot
+        ///     fits, or the part asks for a count its shape can't take.
+        /// </summary>
+        internal bool TryPlanPart(
+            SlotGrid grid, FormationPart part, IReadOnlyList<IWriteableFormationMember> free, TemplateLayout layout,
+            IUnbreakableFormationSettings settings, Func<int, int> pickIndex,
+            List<FormationAssignment> assignmentsOut, List<Vector2Int> calledOut)
+        {
+            assignmentsOut.Clear();
+            calledOut.Clear();
+            CoveredHost = null;
+            TurnCentre = null;
+            var shape = part.Shape;
+            var count = part.Members;
+            if (!TakesCount(shape, count) || (part.Joined && !(part.IsTube && layout.LastIsTube)))
+            {
+                return false;
+            }
+
+            // A level tube is two rows across the board, kept as high as a row; a slanted one leaves lanes open, as a
+            // diagonal does.
+            var isRow = shape is FormationShape.Horizontal or FormationShape.Snake or FormationShape.Tube;
+            var clearance = isRow
+                ? Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance)
+                : settings.BottomClearance;
+            var lastRow = grid.Rows - 1 - clearance;
+            if (lastRow < 0)
+            {
+                return false;
+            }
+
+            _layout = layout;
+            _joined = part.Joined;
+            try
+            {
+                // A part's cover is its full count: one an edge trims is another template's.
+                _coverFloor = count;
+                _lastFlatRow = grid.Rows - 1 - Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance);
+                _giftPreference = Mathf.Max(0f, settings.GiftCoverPreference);
+                _wall.Load(grid);
+                MoveEarlierParts();
+                _walledBefore = _wall.Spans();
+                CollectSpots(grid, shape, free, count, lastRow);
+                if (_spots.Count == 0)
+                {
+                    return false;
+                }
+
+                _spots.Sort(SpotByCost.Instance);
+                var choices = Mathf.Min(_spots.Count, Mathf.Max(1, settings.SpotChoices));
+                if (_giftPreference > 0f && _spots[0].Gift)
+                {
+                    choices = LeadingGiftSpots(choices);
+                }
+
+                var chosen = _spots[Mathf.Clamp(pickIndex(choices), 0, choices - 1)];
+                BuildSlots(grid, shape, chosen.Anchor, count, lastRow, chosen.Variant);
+                Assign(free, count, assignmentsOut);
+                for (var s = 0; s < _slots.Count; s++)
+                {
+                    if (!_slotUsed[s])
+                    {
+                        calledOut.Add(_slots[s]);
+                    }
+                }
+
+                if (shape == FormationShape.ItemCover)
+                {
+                    CoveredHost = chosen.Anchor;
+                }
+                else if (shape is FormationShape.Ring or FormationShape.Spinner)
+                {
+                    TurnCentre = chosen.Anchor;
+                }
+
+                Record(grid, shape, chosen.Anchor, count, assignmentsOut);
+                return true;
+            }
+            finally
+            {
+                _layout = null;
+                _joined = false;
+            }
+        }
+
+        // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
+        // side of its middle, a cover fits round its host, a tube is two lines. A template's count is the catalog's
+        // own word: the settings' maxima for a shape formed the old way (HorizontalMaxMembers and the rest) don't
+        // apply, and only the wall check keeps a long row from spanning the board.
+        internal static bool TakesCount(FormationShape shape, int count)
+        {
+            return shape switch
+            {
+                FormationShape.Ring => count >= 2 && count <= FormationRing.MostMembers,
+                FormationShape.Spinner => count is FormationSpinner.LeastMembers or FormationSpinner.MostMembers,
+                FormationShape.ItemCover => count >= CoverMinMembers && count <= CoverMembers,
+                FormationShape.Tube or FormationShape.SlantedTube => count >= 2 && count % 2 == 0,
+                _ => count >= 1,
+            };
+        }
+
+        // The wall as it will stand once the earlier parts are in: their unbreakables off the slots they leave, onto
+        // the slots they take.
+        private void MoveEarlierParts()
+        {
+            for (var i = 0; i < _layout.Left.Count; i++)
+            {
+                _wall.Set(_layout.Left[i], false);
+            }
+
+            for (var i = 0; i < _layout.Taken.Count; i++)
+            {
+                _wall.Set(_layout.Taken[i], true);
+            }
+        }
+
+        private void Record(
+            SlotGrid grid, FormationShape shape, Vector2Int anchor, int count, IReadOnlyList<FormationAssignment> assignments)
+        {
+            _layout.Taken.AddRange(_slots);
+            for (var i = 0; i < assignments.Count; i++)
+            {
+                var from = assignments[i].Member.SlotIndex.Value;
+                if (from != assignments[i].Target)
+                {
+                    _layout.Left.Add(from);
+                }
+            }
+
+            if (shape is FormationShape.Tube or FormationShape.SlantedTube)
+            {
+                _layout.Kept.AddRange(_middle);
+                _layout.SetTube(_slots, _middle);
+                return;
+            }
+
+            _layout.EndTube();
+            if (shape == FormationShape.ItemCover)
+            {
+                _layout.Kept.Add(anchor);
+            }
+            else if (shape == FormationShape.Ring)
+            {
+                _layout.KeepDisc(grid, anchor, 1);
+            }
+            else if (shape == FormationShape.Spinner)
+            {
+                _layout.KeepDisc(grid, anchor, count / 2);
+            }
+        }
+
         private void CollectSpots(
             SlotGrid grid, FormationShape shape, IReadOnlyList<IWriteableFormationMember> candidates, int count,
             int lastRow)
@@ -166,6 +332,10 @@ namespace BalloonParty.Balloon.Formation
                     {
                         CollectSpinnerSpots(grid, candidates, count, lastRow, anchor);
                     }
+                    else if (shape is FormationShape.Tube or FormationShape.SlantedTube)
+                    {
+                        CollectTubeSpots(grid, shape, candidates, count, lastRow, anchor);
+                    }
                     else if (shape != FormationShape.ItemCover)
                     {
                         if (BuildSlots(grid, shape, anchor, count, lastRow, 0))
@@ -173,10 +343,24 @@ namespace BalloonParty.Balloon.Formation
                             TryAddSpot(grid, candidates, count, anchor, 0);
                         }
                     }
-                    else if (IsCoverHost(grid, anchor, out var gift))
+                    else if (IsCoverHost(grid, anchor, out var gift) && !(_layout?.Holds(anchor) ?? false))
                     {
                         CollectCoverSpots(grid, candidates, count, lastRow, anchor, gift);
                     }
+                }
+            }
+        }
+
+        // One spot for each way the tube can run from the anchor.
+        private void CollectTubeSpots(
+            SlotGrid grid, FormationShape shape, IReadOnlyList<IWriteableFormationMember> candidates, int count,
+            int lastRow, Vector2Int anchor)
+        {
+            for (var variant = 0; variant < FormationTube.Variants(shape); variant++)
+            {
+                if (BuildSlots(grid, shape, anchor, count, lastRow, variant))
+                {
+                    TryAddSpot(grid, candidates, count, anchor, variant);
                 }
             }
         }
@@ -187,7 +371,7 @@ namespace BalloonParty.Balloon.Formation
             SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, int lastRow,
             Vector2Int centre)
         {
-            if (!FormationRing.IsCentre(grid, centre, lastRow))
+            if (!FormationRing.IsCentre(grid, centre, lastRow) || !SweepsClear(centre, 1))
             {
                 return;
             }
@@ -208,7 +392,8 @@ namespace BalloonParty.Balloon.Formation
             SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, int lastRow,
             Vector2Int centre)
         {
-            if (!FormationSpinner.IsCentre(grid, centre, count / 2, lastRow, _lastFlatRow))
+            if (!FormationSpinner.IsCentre(grid, centre, count / 2, lastRow, _lastFlatRow)
+                || !SweepsClear(centre, count / 2))
             {
                 return;
             }
@@ -320,12 +505,22 @@ namespace BalloonParty.Balloon.Formation
             SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, Vector2Int anchor,
             int variant)
         {
-            if (!AllSlotsOpen(grid, candidates, out var displaced))
+            if (!AllSlotsOpen(grid, candidates, out var displaced) || !FitsTheLayout(grid, candidates))
             {
                 return false;
             }
 
             var cost = Assign(candidates, count, _scratch) + displaced * DisplacedBalloonCost;
+            _called.Clear();
+            for (var s = 0; s < _slots.Count; s++)
+            {
+                if (!_slotUsed[s])
+                {
+                    _called.Add(_slots[s]);
+                    cost += grid.Rows - 1 - _slots[s].y;
+                }
+            }
+
             if (ClosesWall(_scratch))
             {
                 return false;
@@ -339,6 +534,95 @@ namespace BalloonParty.Balloon.Formation
                 Order = _spots.Count,
             });
             return true;
+        }
+
+        // A ring or spinner of a template turns through every slot this close to its centre: none of them may be
+        // another part's.
+        private bool SweepsClear(Vector2Int centre, int radius)
+        {
+            if (_layout == null)
+            {
+                return true;
+            }
+
+            for (var i = 0; i < _layout.Taken.Count; i++)
+            {
+                if (HexCoordinates.Distance(_layout.Taken[i], centre) <= radius)
+                {
+                    return false;
+                }
+            }
+
+            for (var i = 0; i < _layout.Kept.Count; i++)
+            {
+                if (HexCoordinates.Distance(_layout.Kept[i], centre) <= radius)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // A template's part stands on no slot an earlier part holds; a tube's middle line, where it is on the board,
+        // is open for a ball (nothing static or held, and nothing an earlier part holds but the middle of the tube it
+        // joins); a joined tube starts at the end of the tube before it.
+        private bool FitsTheLayout(SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates)
+        {
+            if (_layout == null)
+            {
+                return true;
+            }
+
+            for (var i = 0; i < _slots.Count; i++)
+            {
+                if (_layout.Holds(_slots[i]))
+                {
+                    return false;
+                }
+            }
+
+            return _middle.Count == 0 || (MiddleIsOpen(grid, candidates) && (!_joined || MeetsTheLastTube()));
+        }
+
+        private bool MiddleIsOpen(SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates)
+        {
+            for (var i = 0; i < _middle.Count; i++)
+            {
+                var slot = _middle[i];
+                if (!grid.InBounds(slot))
+                {
+                    continue;
+                }
+
+                if ((_layout.Holds(slot) && !(_joined && _layout.TubeMiddle.Contains(slot)))
+                    || (!SnakeWalk.IsOpen(grid, slot) && !IsCandidate(grid.At(slot), candidates) && !Leaves(slot)))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // One mouth of this tube meets one mouth of the last: each of its two lines' end slots beside one of the
+        // other's, line to line.
+        private bool MeetsTheLastTube()
+        {
+            var length = _slots.Count / 2;
+            return MouthMeets(_slots[0], _slots[length]) || MouthMeets(_slots[length - 1], _slots[^1]);
+        }
+
+        private bool MouthMeets(Vector2Int a, Vector2Int b)
+        {
+            return LinesMeet(a, b, _layout.TubeStartA, _layout.TubeStartB)
+                   || LinesMeet(a, b, _layout.TubeEndA, _layout.TubeEndB);
+        }
+
+        private static bool LinesMeet(Vector2Int a, Vector2Int b, Vector2Int c, Vector2Int d)
+        {
+            return (HexCoordinates.Distance(a, c) == 1 && HexCoordinates.Distance(b, d) == 1)
+                   || (HexCoordinates.Distance(a, d) == 1 && HexCoordinates.Distance(b, c) == 1);
         }
 
         private static bool SameSlots(IReadOnlyList<Vector2Int> a, IReadOnlyList<Vector2Int> b)
@@ -379,6 +663,7 @@ namespace BalloonParty.Balloon.Formation
             SlotGrid grid, FormationShape shape, Vector2Int anchor, int count, int lastRow, int variant)
         {
             _slots.Clear();
+            _middle.Clear();
             switch (shape)
             {
                 case FormationShape.Horizontal:
@@ -423,6 +708,13 @@ namespace BalloonParty.Balloon.Formation
                             : FormationSpinner.Out(anchor, variant, i));
                     }
 
+                    break;
+
+                case FormationShape.Tube:
+                case FormationShape.SlantedTube:
+                    var direction = FormationTube.Direction(shape, variant);
+                    FormationTube.AddSlots(anchor, direction, count / 2, _slots);
+                    FormationTube.AddMiddle(anchor, direction, count / 2, _middle);
                     break;
             }
 
@@ -512,9 +804,20 @@ namespace BalloonParty.Balloon.Formation
             }
 
             Move(assignments, toTargets: true);
+            SetCalled(true);
             var closes = _wall.Spans();
+            SetCalled(false);
             Move(assignments, toTargets: false);
             return closes;
+        }
+
+        // An unbreakable called for a slot comes from below the board: it only ever adds to the wall.
+        private void SetCalled(bool walls)
+        {
+            for (var i = 0; i < _called.Count; i++)
+            {
+                _wall.Set(_called[i], walls);
+            }
         }
 
         private void Move(IReadOnlyList<FormationAssignment> assignments, bool toTargets)
@@ -545,7 +848,7 @@ namespace BalloonParty.Balloon.Formation
                 }
 
                 var occupant = grid.At(slot);
-                if (IsCandidate(occupant, candidates))
+                if (IsCandidate(occupant, candidates) || Leaves(slot))
                 {
                     continue;
                 }
@@ -559,6 +862,12 @@ namespace BalloonParty.Balloon.Formation
             }
 
             return true;
+        }
+
+        // An unbreakable an earlier part of the template takes away from its slot.
+        private bool Leaves(Vector2Int slot)
+        {
+            return _layout != null && _layout.Left.Contains(slot);
         }
 
         private static bool IsCandidate(IWriteableSlotActor occupant, IReadOnlyList<IWriteableFormationMember> candidates)

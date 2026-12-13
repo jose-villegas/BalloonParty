@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -149,6 +150,10 @@ namespace BalloonParty.Configuration.Balloons
                  "unbreakable snake's tail instead, while that snake has room (Max Members).")]
         [SerializeField] [Range(0f, 1f)] private float _joinSnakeChance = 0.35f;
 
+        [Tooltip("The formation templates a reshape picks from: each a set of formations, where and from which " +
+                 "level it may stand, and its share among those that match the board.")]
+        [SerializeField] private FormationTemplate[] _templates = Array.Empty<FormationTemplate>();
+
         public bool Enabled => _enabled;
         public bool ToughSnakes => _toughSnakes;
         public int MinMembers => _minMembers;
@@ -183,5 +188,6 @@ namespace BalloonParty.Configuration.Balloons
         public float JoinSnakeChance => _joinSnakeChance;
         public float ReinforcementChance => _reinforcementChance;
         public int ReinforcementCeiling => _reinforcementCeiling;
+        public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }

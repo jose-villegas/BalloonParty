@@ -21,6 +21,13 @@ namespace BalloonParty.Balloon.Formation
 
         // A straight line of three or five that turns about the member in its middle, 60° on every beat: flat,
         // then one diagonal, then the other. It turns the other way on the same beat as every ring.
-        Spinner
+        Spinner,
+
+        // Two level rows of the same length with one free line between them, a tunnel a ball can run through
+        // (FormationTube). It stands still.
+        Tube,
+
+        // A tube whose rows are parallel diagonals, down-right or down-left.
+        SlantedTube
     }
 }

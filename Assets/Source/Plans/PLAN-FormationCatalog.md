@@ -9,7 +9,7 @@
 > Where each formation of the template stands is found on the board each time, so a template is familiar by
 > its make-up, not by its place.
 
-**Status:** proposed on 2026-12-13, awaiting the owner's go-ahead.
+**Status:** phase 1 (the catalog and the selector) built on 2026-12-13; nothing on the board uses it yet.
 
 ## 1. Today
 
@@ -39,7 +39,7 @@ A **template** is a list of parts and the rules for when it may be picked:
 |---|---|
 | Name | For the cheats, the logs and the tests: "Wheel and row". |
 | Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube**. |
-| Scenarios | Sky, Meadow, Water, Bonus: where it may be picked. |
+| Scenarios | Sky, Meadow, Water: the scheduled scenarios it may be picked in. A bonus level is drawn over its scheduled scenario and calls no unbreakables (section 4). |
 | From level / to level | The levels it is dealt on; open-ended by default. |
 | Weight | Its share among the templates that match. |
 
@@ -53,8 +53,8 @@ rows of 3. It stands still, like a row.
 A tube part may be **joined** to the tube part before it: it starts where that one ends, its rows continuing
 the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where
 they meet; which end of the first it continues from, and which way a slanted part leans, are found on the
-board like any spot. The catalog is a config asset of its own
-(`FormationCatalog.asset`, read through `IFormationCatalog`), edited in the inspector as a list.
+board like any spot. The catalog is a list in the unbreakable formation settings
+(`IUnbreakableFormationSettings.Templates`, in `BalloonsConfiguration.asset`), edited in the inspector.
 
 ## 3. Matching and picking
 
@@ -65,18 +65,20 @@ On a reshape, with N unbreakables on the board:
    total or bigger may be. Since nothing else brings unbreakables in and few ever go, the templates climb on
    their own: a reshape takes the board to the template's total, and the next reshape picks from that total
    up, until the player cuts them down.
-2. **Board.** It is then dry-run on the board: its parts are planned one after another, the hardest to place
-   first (a cover needs a host, a ring or spinner a centre, a row or snake a clear row), each on the slots the
-   parts before it left. The planner is today's `FormationPlanner`, which already knows the clearances, the
+2. **Board.** It is then dry-run on the board: its parts are planned one after another in the order the
+   template lists them, so the hardest to place are listed first (a cover needs a host, a ring or spinner a
+   centre, a row or snake a clear row), each on the slots the parts before it left. The planner is today's `FormationPlanner`, which already knows the clearances, the
    walls a shape must not close, the static actors (mushrooms, bushes, puffs) and a cover's hosts. Several
    spinners and rings may stand at once: a turning part also keeps clear of the slots another turning part
    sweeps, so two never turn into each other. A tube's spot needs its middle line free of static actors, so
    the tunnel stays open; a joined tube's spots are only those that start at the end of the tube before it. A template matches only if every part finds a spot.
 3. **Pick.** One is picked at random by weight among those that match, leaving out the template that just
-   stood unless it is the only one.
+   stood unless it is the only one. The selector draws by weight and dry-runs only what it draws, setting
+   aside each that doesn't fit, which gives the same odds without trying every template.
 4. **Place.** Each part's spot is a random pick among its cheapest few (`SpotChoices`), as today, so the same
-   template stands somewhere else each time. The unbreakables on the board are given out to the parts by the
-   planner's travel cost; whatever a part still lacks is spawned for it.
+   template stands somewhere else each time. The unbreakables on the board are given out to the parts in the
+   order they are listed, each part taking those nearest its spot; whatever a part still lacks is spawned for
+   it.
 
 When nothing matches (a crowded board), the template that stood is planned again; when even that fails,
 everything stays where it stands until the next reshape.
@@ -92,9 +94,20 @@ line, in the columns below their slots where the line has room (the rest with th
 to their place, as every balloon enters (the owner's choice). A part stands as soon as its members are in; one still waiting for a member already holds its
 spot.
 
+Two things the board needs for this (phase 2):
+
+- **A called slot is reserved.** Until its member arrives, no clock line, balancer move or balloon traded out
+  of a member's way may take it. A called slot holding a balloon now has nowhere to send it (a balloon in a
+  formation's way is sent to a slot a member left, and a called member left none), so either the planner only
+  calls into a slot that is empty and reachable by rising, or the balloon there is sent somewhere else; this
+  is settled when the service is built.
+- **A template moves as one batch.** A later part may stand where an earlier part's unbreakable leaves, so
+  every part's moves, and the balloons traded out of their way, are worked out together and handed to the
+  balancer at once, not part by part.
+
 This takes over from reinforcements and from unbreakables in the level's mix: the level generator no longer
 deals them, `RollReinforcements` and the spawner's reinforcement counter go, and a called unbreakable carries
-the part it is for, not a count. At most one line's width (6) is called per reshape.
+the part it is for, not a count. At most one line's width (6) is called per reshape (`TemplateQuery.MaxCalls`).
 
 The formation clock now runs from the level unbreakables unlock on, even with none on the board, so its first
 reshape fills the first template. On levels that deal no threats (the bonus level, extra-colour levels)
@@ -129,6 +142,10 @@ one called from the spawner). Only the members that change snakes glide, red, to
 longer lines up as a row again on a reshape. The snake cap (`MaxUnbreakableSnakes`) goes; the template says
 how many.
 
+The selector's dry run lays a snake part as a row, which checks room but not this: matching a meadow template
+is dealing out the walking snakes, not finding space. Phase 3 gives the meadow its own pure step for that,
+given the walking snakes (members head to tail, heading), which the selector uses for snake-only templates.
+
 ## 8. A starter catalog
 
 Totals and levels to tune with the sweeps; the names are what a player could come to know them by. A board
@@ -139,7 +156,7 @@ level deals.
 |---|---|---|---|---|
 | Pair | Row 2 | 2 | Sky, Water | 5 |
 | Row | Row 3 | 3 | Sky, Water | 5 |
-| Slash | Diagonal 3 | 3 | Sky, Water | 6 |
+| Slash, Backslash | Diagonal 3, one each way | 3 | Sky, Water | 6 |
 | Guard | Cover 3 | 3 | Sky, Water | 6 |
 | Wheel | Spinner 3 | 3 | Sky, Water | 8 |
 | Twin rows | Row 2, Row 2 | 4 | Sky, Water | 9 |
@@ -169,8 +186,8 @@ level deals.
 
 ## 9. Code
 
-- `Configuration/Balloons/FormationCatalog` (template list, `IFormationCatalog`), its asset, and its README
-  section.
+- `Configuration/Balloons/FormationTemplate` and `FormationPart` (the template data), `FormationScenarios`, and
+  `IUnbreakableFormationSettings.Templates` with the starter catalog in `BalloonsConfiguration.asset`.
 - `Balloon/Formation/TemplateSelector` (pure: rules, dry run, weighted pick) over `FormationPlanner`, which
   learns to plan a part on the slots the parts before it left, and to lay out a tube (`FormationShape.Tube`
   and `SlantedTube`, its length from the part).
@@ -208,4 +225,9 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 4. **A tube** is a formation of its own: two rows (or parallel diagonals) of the same length, one free line
    between them; its length is its control. Tubes in one template may join end to end into a longer one.
 
-Still open: the starter catalog in section 8 (its templates, their levels, and the largest total of 8).
+Still open:
+
+- The starter catalog in section 8: its templates, their levels, and the largest total of 8.
+- **Cross:** two diagonals of 3 crossing on the hex grid share their middle slot, and parts never share a slot,
+  so what stands is two diagonals side by side (a V, or two apart). Keep it so and rename it, or let this
+  pair share one slot (5 members).
