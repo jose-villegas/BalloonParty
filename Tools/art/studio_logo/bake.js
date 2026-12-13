@@ -1,5 +1,5 @@
 // Bakes the logo to frames and a video: opens logo_standalone.html in headless Chrome, holds it at each frame's
-// time with at(ms), captures the frame, then has ffmpeg join the frames and sound/closet.wav into an MP4.
+// time with at(ms), captures the frame, then has ffmpeg join the frames and sound/logo.wav into an MP4.
 // Talks to Chrome over its DevTools protocol with Node's own WebSocket and fetch, so it needs no packages.
 //
 //   node build_standalone.js && node bake.js        # -> baked/frames/*.png, baked/studio_logo.mp4
@@ -19,7 +19,7 @@ const PORT = 9333;
 const HERE = __dirname;
 const OUT = path.join(HERE, "baked");
 const FRAMES = path.join(OUT, "frames");
-const SOUND = path.join(HERE, "sound", "closet.wav");
+const SOUND = path.join(HERE, "sound", "logo.wav");
 const CHROME = process.env.CHROME || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const FFMPEG = process.env.FFMPEG || "ffmpeg";
 

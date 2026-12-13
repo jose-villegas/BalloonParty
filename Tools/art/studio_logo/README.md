@@ -3,7 +3,7 @@
 The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper pops up behind a Venezuelan-style
 storefront as it builds itself around him, the shop's back doors behind him swing open onto a beach at sunset
 whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
-round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
+round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them as a girl's voice says each, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
 glasses, fruit pops up along the counter's ledge, and a macaw flies in and perches on it. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
 `Assets/Art/StudioLogo/StudioLogo.mp4`.
 
@@ -16,8 +16,8 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `refs/` | The reference images: the composed look (`composed_reference.jpg`), the sheet of elements (`sprite_sheet_reference.png`), and the capybara at twice size (`capybara_reference.png`) |
 | `logo.html` | The animation: the scene, where each piece sits, and the timeline (`T`, in ms). `at(ms)` in the console holds it at one moment |
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
-| `sound/closet.wav` | The logo's sound, placed by `closet_sound.py`: a cupboard door opening in three beats as the window does |
-| `sound/source/` | The recording the sound is cut from (below) |
+| `sound/logo.wav` | The logo's sound, placed by `logo_sound.py`: a cupboard door opening in three beats as the window does, and the shop's name said a syllable at a time with its signs |
+| `sound/source/` | The recording and the voiced syllables the sound is made from (below) |
 | `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the black page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
@@ -27,9 +27,10 @@ python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/windo
 python -P split_counter.py       # pieces/counter_dian.png -> pieces/counter.png, counter_sign.png
 python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: trace_pieces.py capybara_hand)
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
-python -P closet_sound.py        # sound/source/*.mp3 -> sound/closet.wav
-node bake.js                     # logo_standalone.html + sound/closet.wav -> baked/frames/*.png, baked/studio_logo.mp4
-node bake.js --mux               # the frames already baked + sound/closet.wav -> baked/studio_logo.mp4
+python -P voice_syllables.py     # -> sound/source/voice_bai.mp3, voice_yuan.mp3, voice_dian.mp3 (over the network)
+python -P logo_sound.py          # sound/source/*.mp3 -> sound/logo.wav
+node bake.js                     # logo_standalone.html + sound/logo.wav -> baked/frames/*.png, baked/studio_logo.mp4
+node bake.js --mux               # the frames already baked + sound/logo.wav -> baked/studio_logo.mp4
 ```
 
 The Python scripts need Pillow, NumPy, SciPy and vtracer (`pip install vtracer`). `-P` keeps Python
@@ -125,8 +126,16 @@ out before the page's edges, so it never ends in a line, whatever the page's sha
 The window opens as the shop's back doors swing apart, so the sound is a cupboard door opening, in three
 beats: "opening-cupboard.wav" by Mickael_Leroi on Freesound ([402141](https://freesound.org/s/402141/), CC0, so it
 needs no credit), its high-quality preview kept in `sound/source/`. Its magnet catch lets go with a click, the door
-creaks open, and it bumps. `closet_sound.py` puts the click at 640 ms, just before the doors start to open at 650,
+creaks open, and it bumps. `logo_sound.py` puts the click at 640 ms, just before the doors start to open at 650,
 and the bump at 943 ms, as they reach the wall (`DOORS.swing` in `logo.html`); the creak between is sped up (1.5 times, keeping its
 pitch) to fit, the hits keeping their own speed. It cuts the room's rumble and fades the cut in and out. The file
-runs from the intro's start, so it plays alongside the frames as it is. Needs ffmpeg to decode the MP3 and speed up
+runs from the intro's start, so it plays alongside the frames as it is. Needs ffmpeg to decode the MP3s and speed up
 the creak.
+
+Over it, a girl's voice says the shop's name a syllable at a time, bǎi, yuán, diàn, each beginning a little after its
+sign starts to turn and its character drops: at 1130, 1530 and 1930 ms (`SYLLABLE_AT`; the signs turn from 950 ms,
+400 ms apart). `voice_syllables.py` voices each character alone, so each keeps its tone, with Microsoft's Xiaoyi
+(zh-CN-XiaoyiNeural, a young woman's cartoon voice) raised 25 Hz to sound younger, through edge-tts
+(`pip install edge-tts`), which asks Edge's read-aloud service; the clips are kept in `sound/source/`. That service
+is not licensed for a shipped game, so a release needs the three clips again from Azure Speech under a licence, or
+recorded, saved over the same files.
