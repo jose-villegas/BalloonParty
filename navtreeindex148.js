@@ -1,5 +1,13 @@
 var NAVTREEINDEX148 =
 {
+"plan_fast_paced.html#autotoc_md521":[3,20,0,3],
+"plan_fast_paced.html#autotoc_md523":[3,20,0,4],
+"plan_fast_paced.html#autotoc_md525":[3,20,0,5],
+"plan_fast_paced.html#autotoc_md527":[3,20,0,6],
+"plan_fast_paced.html#autotoc_md529":[3,20,0,7],
+"plan_fast_paced.html#autotoc_md531":[3,20,0,8],
+"plan_fast_paced.html#autotoc_md532":[3,20,0,9],
+"plan_future_ideas.html":[3,5],
 "plan_future_ideas.html#autotoc_md533":[3,5,0],
 "plan_future_ideas.html#autotoc_md535":[3,5,0,0],
 "plan_future_ideas.html#autotoc_md536":[3,5,0,0,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX148 =
 "plan_leaderboards.html#autotoc_md816":[3,30,0,6],
 "plan_leaderboards.html#autotoc_md817":[3,30,0,7],
 "plan_level_up_timing.html":[3,18],
-"plan_level_up_timing.html#autotoc_md818":[3,18,0],
-"plan_level_up_timing.html#autotoc_md820":[3,18,0,0],
-"plan_level_up_timing.html#autotoc_md821":[3,18,0,1],
-"plan_level_up_timing.html#autotoc_md822":[3,18,0,2],
-"plan_level_up_timing.html#autotoc_md823":[3,18,0,3],
-"plan_level_up_timing.html#autotoc_md824":[3,18,0,4],
-"plan_level_up_timing.html#autotoc_md825":[3,18,0,5],
-"plan_level_up_timing.html#autotoc_md826":[3,18,0,6],
-"plan_level_up_timing.html#autotoc_md827":[3,18,0,6,0]
+"plan_level_up_timing.html#autotoc_md818":[3,18,0]
 };

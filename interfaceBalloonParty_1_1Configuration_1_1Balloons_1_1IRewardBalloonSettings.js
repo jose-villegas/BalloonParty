@@ -7,7 +7,7 @@ var interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings
     [ "HeartChanceHalvedAfterLevels", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a969305f2e103e9051694cb86b817b34c", null ],
     [ "HeartChanceMissingOne", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a58c12265db08ed1f781ec0c850fd0959", null ],
     [ "HeartChanceMissingTwo", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#ab625a56cf3537bb851b5fa3bc05abb51", null ],
-    [ "HeartCooldownLines", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a284eedc24d6c9d3e74c2d6efa2650496", null ],
+    [ "HeartCooldownSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#aed52d4ae55de56bc3033f3735c9bf348", null ],
     [ "OrdinaryChanceGrowthPerLevel", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#ac3e793dc0befa432a46e4c0af84fcb22", null ],
     [ "OrdinaryChanceHalvedAfterLevels", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a470573ff4a6d11a6309a7952057662d9", null ],
     [ "OrdinaryDiscoChance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a39fb2b2bba9f293faf79de0847a508d0", null ],

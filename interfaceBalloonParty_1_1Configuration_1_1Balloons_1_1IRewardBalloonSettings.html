@@ -142,14 +142,14 @@ Properties</h2></td></tr>
 <tr class="memdesc:a969305f2e103e9051694cb86b817b34c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How every heart balloon's chance eases off over a run, a purple level's too: halved this many levels in, a third at twice that.  <br /></td></tr>
 <tr class="separator:a969305f2e103e9051694cb86b817b34c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a58c12265db08ed1f781ec0c850fd0959" id="r_a58c12265db08ed1f781ec0c850fd0959"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a58c12265db08ed1f781ec0c850fd0959">HeartChanceMissingOne</a><code> [get]</code></td></tr>
-<tr class="memdesc:a58c12265db08ed1f781ec0c850fd0959"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per spawn line of a heart balloon while one heart is missing, off a purple level.  <br /></td></tr>
+<tr class="memdesc:a58c12265db08ed1f781ec0c850fd0959"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per second of play of a heart balloon while one heart is missing, off a purple level, rolled as each spawn line comes for the seconds since the one before.  <br /></td></tr>
 <tr class="separator:a58c12265db08ed1f781ec0c850fd0959"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab625a56cf3537bb851b5fa3bc05abb51" id="r_ab625a56cf3537bb851b5fa3bc05abb51"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab625a56cf3537bb851b5fa3bc05abb51">HeartChanceMissingTwo</a><code> [get]</code></td></tr>
-<tr class="memdesc:ab625a56cf3537bb851b5fa3bc05abb51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per spawn line of a heart balloon while two or more hearts are missing.  <br /></td></tr>
+<tr class="memdesc:ab625a56cf3537bb851b5fa3bc05abb51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per second of play of a heart balloon while two or more hearts are missing.  <br /></td></tr>
 <tr class="separator:ab625a56cf3537bb851b5fa3bc05abb51"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a284eedc24d6c9d3e74c2d6efa2650496" id="r_a284eedc24d6c9d3e74c2d6efa2650496"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a284eedc24d6c9d3e74c2d6efa2650496">HeartCooldownLines</a><code> [get]</code></td></tr>
-<tr class="memdesc:a284eedc24d6c9d3e74c2d6efa2650496"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn lines after a heart balloon is placed before another can roll.  <br /></td></tr>
-<tr class="separator:a284eedc24d6c9d3e74c2d6efa2650496"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed52d4ae55de56bc3033f3735c9bf348" id="r_aed52d4ae55de56bc3033f3735c9bf348"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed52d4ae55de56bc3033f3735c9bf348">HeartCooldownSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:aed52d4ae55de56bc3033f3735c9bf348"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds of play after a heart balloon is placed before another can roll.  <br /></td></tr>
+<tr class="separator:aed52d4ae55de56bc3033f3735c9bf348"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac3e793dc0befa432a46e4c0af84fcb22" id="r_ac3e793dc0befa432a46e4c0af84fcb22"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3e793dc0befa432a46e4c0af84fcb22">OrdinaryChanceGrowthPerLevel</a><code> [get]</code></td></tr>
 <tr class="memdesc:ac3e793dc0befa432a46e4c0af84fcb22"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soft pity for the golden balloon and the disco ball off purple: each level since the last one of that kind was placed (from its sure level on) adds this to its ordinary chance, so an eased chance never stays low.  <br /></td></tr>
 <tr class="separator:ac3e793dc0befa432a46e4c0af84fcb22"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -354,7 +354,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Chance per spawn line of a heart balloon while one heart is missing, off a purple level. </p>
+<p>Chance per second of play of a heart balloon while one heart is missing, off a purple level, rolled as each spawn line comes for the seconds since the one before. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings.html#a5fd348ccdbc2e7ec4856366d25b50dd0">BalloonParty.Configuration.Balloons.RewardBalloonSettings</a>.</p>
 
@@ -380,14 +380,14 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Chance per spawn line of a heart balloon while two or more hearts are missing. </p>
+<p>Chance per second of play of a heart balloon while two or more hearts are missing. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings.html#a8caff051914e3ec6d6dc8392a9505a48">BalloonParty.Configuration.Balloons.RewardBalloonSettings</a>.</p>
 
 </div>
 </div>
-<a id="a284eedc24d6c9d3e74c2d6efa2650496" name="a284eedc24d6c9d3e74c2d6efa2650496"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a284eedc24d6c9d3e74c2d6efa2650496">&#9670;&#160;</a></span>HeartCooldownLines</h2>
+<a id="aed52d4ae55de56bc3033f3735c9bf348" name="aed52d4ae55de56bc3033f3735c9bf348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed52d4ae55de56bc3033f3735c9bf348">&#9670;&#160;</a></span>HeartCooldownSeconds</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -396,7 +396,7 @@ Properties</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.IRewardBalloonSettings.HeartCooldownLines</td>
+          <td class="memname">float BalloonParty.Configuration.Balloons.IRewardBalloonSettings.HeartCooldownSeconds</td>
         </tr>
       </table>
   </td>
@@ -406,9 +406,9 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Spawn lines after a heart balloon is placed before another can roll. </p>
+<p>Seconds of play after a heart balloon is placed before another can roll. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings.html#aa16191cd1fa456cda3392ed541de9132">BalloonParty.Configuration.Balloons.RewardBalloonSettings</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1RewardBalloonSettings.html#a71f3bc7796a0f62f9569857ae7999f1f">BalloonParty.Configuration.Balloons.RewardBalloonSettings</a>.</p>
 
 </div>
 </div>

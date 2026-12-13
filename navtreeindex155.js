@@ -1,5 +1,13 @@
 var NAVTREEINDEX155 =
 {
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Candidate.html#aaa20774bcd92b339a7280b2506702724":[6,0,0,4,7,0,3],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Candidate.html#aafeeef210ee95f80926a02c2776d98d9":[5,0,0,4,7,0,2],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Candidate.html#aafeeef210ee95f80926a02c2776d98d9":[6,0,0,4,7,0,2],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Candidate.html#ae2538b94614bb2c03e27007f635d436f":[5,0,0,4,7,0,1],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Candidate.html#ae2538b94614bb2c03e27007f635d436f":[6,0,0,4,7,0,1],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html":[5,0,0,4,7,1],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html":[6,0,0,4,7,1],
+"structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html#a18a8594a0834ffaec39ef28b3c0843e1":[5,0,0,4,7,1,1],
 "structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html#a18a8594a0834ffaec39ef28b3c0843e1":[6,0,0,4,7,1,1],
 "structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html#abc12d753525a25cd2f605cef64dae2eb":[5,0,0,4,7,1,3],
 "structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html#abc12d753525a25cd2f605cef64dae2eb":[6,0,0,4,7,1,3],
@@ -241,13 +249,5 @@ var NAVTREEINDEX155 =
 "structBalloonParty_1_1Editor_1_1Release_1_1ReleaseRequest.html#af5dff09a7f2a43701f9542e3382c7244":[6,0,0,5,4,1,7],
 "structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html":[5,0,0,5,54,0],
 "structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html":[6,0,0,5,54,0],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a012a4b58693e966c84f3200f31a952a8":[5,0,0,5,54,0,1],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a012a4b58693e966c84f3200f31a952a8":[6,0,0,5,54,0,1],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a02f06efdaf2807aa730923b34af9063a":[5,0,0,5,54,0,3],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a02f06efdaf2807aa730923b34af9063a":[6,0,0,5,54,0,3],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a2e01596005b0be95b62237e5a16859c9":[5,0,0,5,54,0,0],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a2e01596005b0be95b62237e5a16859c9":[6,0,0,5,54,0,0],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a496141e0ef398dac3911f46bed4d3f0c":[5,0,0,5,54,0,2],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a496141e0ef398dac3911f46bed4d3f0c":[6,0,0,5,54,0,2],
-"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1ChoiceWellParts.html":[5,0,0,5,54,1]
+"structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a012a4b58693e966c84f3200f31a952a8":[5,0,0,5,54,0,1]
 };

@@ -147,14 +147,14 @@ Properties</h2></td></tr>
 <tr class="memdesc:a1cb16d67811b21d2594580dbc7c41dfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">How every heart balloon's chance eases off over a run, a purple level's too: halved this many levels in, a third at twice that.  <br /></td></tr>
 <tr class="separator:a1cb16d67811b21d2594580dbc7c41dfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5fd348ccdbc2e7ec4856366d25b50dd0" id="r_a5fd348ccdbc2e7ec4856366d25b50dd0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fd348ccdbc2e7ec4856366d25b50dd0">HeartChanceMissingOne</a><code> [get]</code></td></tr>
-<tr class="memdesc:a5fd348ccdbc2e7ec4856366d25b50dd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per spawn line of a heart balloon while one heart is missing, off a purple level.  <br /></td></tr>
+<tr class="memdesc:a5fd348ccdbc2e7ec4856366d25b50dd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per second of play of a heart balloon while one heart is missing, off a purple level, rolled as each spawn line comes for the seconds since the one before.  <br /></td></tr>
 <tr class="separator:a5fd348ccdbc2e7ec4856366d25b50dd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8caff051914e3ec6d6dc8392a9505a48" id="r_a8caff051914e3ec6d6dc8392a9505a48"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8caff051914e3ec6d6dc8392a9505a48">HeartChanceMissingTwo</a><code> [get]</code></td></tr>
-<tr class="memdesc:a8caff051914e3ec6d6dc8392a9505a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per spawn line of a heart balloon while two or more hearts are missing.  <br /></td></tr>
+<tr class="memdesc:a8caff051914e3ec6d6dc8392a9505a48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Chance per second of play of a heart balloon while two or more hearts are missing.  <br /></td></tr>
 <tr class="separator:a8caff051914e3ec6d6dc8392a9505a48"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa16191cd1fa456cda3392ed541de9132" id="r_aa16191cd1fa456cda3392ed541de9132"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa16191cd1fa456cda3392ed541de9132">HeartCooldownLines</a><code> [get]</code></td></tr>
-<tr class="memdesc:aa16191cd1fa456cda3392ed541de9132"><td class="mdescLeft">&#160;</td><td class="mdescRight">Spawn lines after a heart balloon is placed before another can roll.  <br /></td></tr>
-<tr class="separator:aa16191cd1fa456cda3392ed541de9132"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71f3bc7796a0f62f9569857ae7999f1f" id="r_a71f3bc7796a0f62f9569857ae7999f1f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71f3bc7796a0f62f9569857ae7999f1f">HeartCooldownSeconds</a><code> [get]</code></td></tr>
+<tr class="memdesc:a71f3bc7796a0f62f9569857ae7999f1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds of play after a heart balloon is placed before another can roll.  <br /></td></tr>
+<tr class="separator:a71f3bc7796a0f62f9569857ae7999f1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af15787f443bbb7727fd6f23c10fb6910" id="r_af15787f443bbb7727fd6f23c10fb6910"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af15787f443bbb7727fd6f23c10fb6910">OrdinaryChanceGrowthPerLevel</a><code> [get]</code></td></tr>
 <tr class="memdesc:af15787f443bbb7727fd6f23c10fb6910"><td class="mdescLeft">&#160;</td><td class="mdescRight">Soft pity for the golden balloon and the disco ball off purple: each level since the last one of that kind was placed (from its sure level on) adds this to its ordinary chance, so an eased chance never stays low.  <br /></td></tr>
 <tr class="separator:af15787f443bbb7727fd6f23c10fb6910"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -215,12 +215,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ae333ba6706d3162ede733ecadd84525d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ddcd3aa4a3f5036aefa6989bf38b690" id="r_a5ddcd3aa4a3f5036aefa6989bf38b690"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ddcd3aa4a3f5036aefa6989bf38b690">_heartChanceHalvedAfterLevels</a> = 12</td></tr>
 <tr class="separator:a5ddcd3aa4a3f5036aefa6989bf38b690"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee182b990bdb0719923937622c47c623" id="r_aee182b990bdb0719923937622c47c623"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee182b990bdb0719923937622c47c623">_heartChanceMissingOne</a> = 0.0075f</td></tr>
+<tr class="memitem:aee182b990bdb0719923937622c47c623" id="r_aee182b990bdb0719923937622c47c623"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee182b990bdb0719923937622c47c623">_heartChanceMissingOne</a> = 0.0053f</td></tr>
 <tr class="separator:aee182b990bdb0719923937622c47c623"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ae5768ae5f6a4cad63abde1405acea9" id="r_a3ae5768ae5f6a4cad63abde1405acea9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ae5768ae5f6a4cad63abde1405acea9">_heartChanceMissingTwo</a> = 0.0225f</td></tr>
+<tr class="memitem:a3ae5768ae5f6a4cad63abde1405acea9" id="r_a3ae5768ae5f6a4cad63abde1405acea9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ae5768ae5f6a4cad63abde1405acea9">_heartChanceMissingTwo</a> = 0.016f</td></tr>
 <tr class="separator:a3ae5768ae5f6a4cad63abde1405acea9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa3c925294653d5175ee1b6b2ba5007b6" id="r_aa3c925294653d5175ee1b6b2ba5007b6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3c925294653d5175ee1b6b2ba5007b6">_heartCooldownLines</a> = 12</td></tr>
-<tr class="separator:aa3c925294653d5175ee1b6b2ba5007b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa73ec208dc8bc47827345a820cca54bd" id="r_aa73ec208dc8bc47827345a820cca54bd"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa73ec208dc8bc47827345a820cca54bd">_heartCooldownSeconds</a> = 17f</td></tr>
+<tr class="separator:aa73ec208dc8bc47827345a820cca54bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1dcf4013aeacf31c0cf4f684096ddb15" id="r_a1dcf4013aeacf31c0cf4f684096ddb15"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1dcf4013aeacf31c0cf4f684096ddb15">_ordinaryChanceGrowthPerLevel</a> = 0.11f</td></tr>
 <tr class="separator:a1dcf4013aeacf31c0cf4f684096ddb15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8505e6682bca0eabb8ea14ce62525bb9" id="r_a8505e6682bca0eabb8ea14ce62525bb9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8505e6682bca0eabb8ea14ce62525bb9">_ordinaryChanceHalvedAfterLevels</a> = 20</td></tr>
@@ -375,7 +375,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartChanceMissingOne = 0.0075f</td>
+          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartChanceMissingOne = 0.0053f</td>
         </tr>
       </table>
   </td>
@@ -397,7 +397,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartChanceMissingTwo = 0.0225f</td>
+          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartChanceMissingTwo = 0.016f</td>
         </tr>
       </table>
   </td>
@@ -409,8 +409,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="aa3c925294653d5175ee1b6b2ba5007b6" name="aa3c925294653d5175ee1b6b2ba5007b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3c925294653d5175ee1b6b2ba5007b6">&#9670;&#160;</a></span>_heartCooldownLines</h2>
+<a id="aa73ec208dc8bc47827345a820cca54bd" name="aa73ec208dc8bc47827345a820cca54bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa73ec208dc8bc47827345a820cca54bd">&#9670;&#160;</a></span>_heartCooldownSeconds</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -419,7 +419,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartCooldownLines = 12</td>
+          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings._heartCooldownSeconds = 17f</td>
         </tr>
       </table>
   </td>
@@ -937,7 +937,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Chance per spawn line of a heart balloon while one heart is missing, off a purple level. </p>
+<p>Chance per second of play of a heart balloon while one heart is missing, off a purple level, rolled as each spawn line comes for the seconds since the one before. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a58c12265db08ed1f781ec0c850fd0959">BalloonParty.Configuration.Balloons.IRewardBalloonSettings</a>.</p>
 
@@ -963,14 +963,14 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Chance per spawn line of a heart balloon while two or more hearts are missing. </p>
+<p>Chance per second of play of a heart balloon while two or more hearts are missing. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#ab625a56cf3537bb851b5fa3bc05abb51">BalloonParty.Configuration.Balloons.IRewardBalloonSettings</a>.</p>
 
 </div>
 </div>
-<a id="aa16191cd1fa456cda3392ed541de9132" name="aa16191cd1fa456cda3392ed541de9132"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa16191cd1fa456cda3392ed541de9132">&#9670;&#160;</a></span>HeartCooldownLines</h2>
+<a id="a71f3bc7796a0f62f9569857ae7999f1f" name="a71f3bc7796a0f62f9569857ae7999f1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71f3bc7796a0f62f9569857ae7999f1f">&#9670;&#160;</a></span>HeartCooldownSeconds</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -979,7 +979,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int BalloonParty.Configuration.Balloons.RewardBalloonSettings.HeartCooldownLines</td>
+          <td class="memname">float BalloonParty.Configuration.Balloons.RewardBalloonSettings.HeartCooldownSeconds</td>
         </tr>
       </table>
   </td>
@@ -989,9 +989,9 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Spawn lines after a heart balloon is placed before another can roll. </p>
+<p>Seconds of play after a heart balloon is placed before another can roll. </p>
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a284eedc24d6c9d3e74c2d6efa2650496">BalloonParty.Configuration.Balloons.IRewardBalloonSettings</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#aed52d4ae55de56bc3033f3735c9bf348">BalloonParty.Configuration.Balloons.IRewardBalloonSettings</a>.</p>
 
 </div>
 </div>
