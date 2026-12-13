@@ -376,7 +376,7 @@ var searchData=
   ['for_20ship_20promoted_20earlier_373',['A4 — Quality tiers + ADPF · &lt;strong&gt;opus&lt;/strong&gt; — required for ship, promoted earlier',['../plan_performance_recovery.html#autotoc_md967',1,'']]],
   ['for_20the_20later_20phases_374',['Notes for the later phases',['../plan_meadow_mushrooms.html#autotoc_md883',1,'']]],
   ['for_20the_20launch_20screen_375',['Leaving a run for the launch screen',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Game/README.md#autotoc_md252',1,'']]],
-  ['for_20the_20owner_376',['for the owner',['../plan_formation_catalog.html#autotoc_md544',1,'11. Decisions for the owner'],['../plan_effects_layer_clearing.html#autotoc_md514',1,'Open questions for the owner']]],
+  ['for_20the_20owner_376',['Open questions for the owner',['../plan_effects_layer_clearing.html#autotoc_md514',1,'']]],
   ['for_20the_20owner_3a_20a_20lance_20spent_20at_20a_20wall_20can_20be_20armed_20again_377',['Open for the owner: a lance spent at a wall can be armed again',['../plan_meadow_mushrooms.html#autotoc_md869',1,'']]],
   ['for_20the_20owner_3a_20a_20mushroom_20bounce_20and_20the_20cruise_20pierce_378',['Open for the owner: a mushroom bounce and the cruise pierce',['../plan_meadow_mushrooms.html#autotoc_md868',1,'']]],
   ['for_20the_20owner_3a_20how_20far_20apart_20the_20walls_20stand_379',['Open for the owner: how far apart the walls stand',['../plan_meadow_mushrooms.html#autotoc_md871',1,'']]],

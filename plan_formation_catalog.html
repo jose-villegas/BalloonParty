@@ -136,7 +136,7 @@ Formation catalog</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Name   </td><td class="markdownTableBodyNone">For the cheats, the logs and the tests: "Wheel and row".    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Parts   </td><td class="markdownTableBodyNone">Each a shape and a member count: <code>Spinner 3</code>, <code>Row 3</code>, <code>Snake 2</code>. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake).    </td></tr>
+<td class="markdownTableBodyNone">Parts   </td><td class="markdownTableBodyNone">Each a shape and a member count: <code>Spinner 3</code>, <code>Row 3</code>, <code>Snake 2</code>. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new <b>tube</b>.    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Scenarios   </td><td class="markdownTableBodyNone">Sky, Meadow, Water, Bonus: where it may be picked.    </td></tr>
 <tr class="markdownTableRowEven">
@@ -144,13 +144,15 @@ Formation catalog</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Weight   </td><td class="markdownTableBodyNone">Its share among the templates that match.   </td></tr>
 </table>
-<p>Its <b>total</b> is the sum of its parts' members. The catalog is a config asset of its own (<code>FormationCatalog.asset</code>, read through <code>IFormationCatalog</code>), edited in the inspector as a list.</p>
+<p>Its <b>total</b> is the sum of its parts' members.</p>
+<p>A <b>tube</b> is a formation shape of its own: two rows of the same length with one free line of slots between them, a tunnel a ball can run through. A straight tube's rows are level; a slanted tube's are parallel diagonals, either way. Its one control is its length, and it takes twice that many members: <code>Tube 3</code> is two rows of 3. It stands still, like a row.</p>
+<p>A tube part may be <b>joined</b> to the tube part before it: it starts where that one ends, its rows continuing the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where they meet; which end of the first it continues from, and which way a slanted part leans, are found on the board like any spot. The catalog is a config asset of its own (<code>FormationCatalog.asset</code>, read through <code>IFormationCatalog</code>), edited in the inspector as a list.</p>
 <h2><a class="anchor" id="autotoc_md536"></a>
 3. Matching and picking</h2>
 <p>On a reshape, with N unbreakables on the board:</p>
 <ol type="1">
-<li><b>Rules.</b> A template matches when its scenario and level rules hold, its total is at least N (none is removed), and its total less N is no more than a reshape may spawn (section 4).</li>
-<li><b>Board.</b> It is then dry-run on the board: its parts are planned one after another, the hardest to place first (a cover needs a host, a ring or spinner a centre, a row or snake a clear row), each on the slots the parts before it left. The planner is today's <code>FormationPlanner</code>, which already knows the clearances, the walls a shape must not close, the static actors (mushrooms, bushes, puffs) and a cover's hosts. A template matches only if every part finds a spot.</li>
+<li><b>Rules.</b> A template matches when its scenario and level rules hold and its total is N or more: a template the board has more unbreakables than is never picked (none is removed), while one of the same total or bigger may be. Since nothing else brings unbreakables in and few ever go, the templates climb on their own: a reshape takes the board to the template's total, and the next reshape picks from that total up, until the player cuts them down.</li>
+<li><b>Board.</b> It is then dry-run on the board: its parts are planned one after another, the hardest to place first (a cover needs a host, a ring or spinner a centre, a row or snake a clear row), each on the slots the parts before it left. The planner is today's <code>FormationPlanner</code>, which already knows the clearances, the walls a shape must not close, the static actors (mushrooms, bushes, puffs) and a cover's hosts. Several spinners and rings may stand at once: a turning part also keeps clear of the slots another turning part sweeps, so two never turn into each other. A tube's spot needs its middle line free of static actors, so the tunnel stays open; a joined tube's spots are only those that start at the end of the tube before it. A template matches only if every part finds a spot.</li>
 <li><b>Pick.</b> One is picked at random by weight among those that match, leaving out the template that just stood unless it is the only one.</li>
 <li><b>Place.</b> Each part's spot is a random pick among its cheapest few (<code>SpotChoices</code>), as today, so the same template stands somewhere else each time. The unbreakables on the board are given out to the parts by the planner's travel cost; whatever a part still lacks is spawned for it.</li>
 </ol>
@@ -158,75 +160,93 @@ Formation catalog</h1>
 <p>Because unbreakables now only enter through a template, the board never holds more than the last template's total, so a template that takes them all always exists. The catalog holds templates up to the largest total a level allows (section 6).</p>
 <h2><a class="anchor" id="autotoc_md537"></a>
 4. Filling a template</h2>
-<p>The unbreakables a template still lacks are <b>called from the spawner</b>: they come in with the next clock line, in the columns below their slots where the line has room (the rest with the line after), and rise red to their place. A part stands as soon as its members are in; one still waiting for a member already holds its spot.</p>
+<p>The unbreakables a template still lacks are <b>called from the spawner</b>: they come in with the next clock line, in the columns below their slots where the line has room (the rest with the line after), and rise red to their place, as every balloon enters (the owner's choice). A part stands as soon as its members are in; one still waiting for a member already holds its spot.</p>
 <p>This takes over from reinforcements and from unbreakables in the level's mix: the level generator no longer deals them, <code>RollReinforcements</code> and the spawner's reinforcement counter go, and a called unbreakable carries the part it is for, not a count. At most one line's width (6) is called per reshape.</p>
 <p>The formation clock now runs from the level unbreakables unlock on, even with none on the board, so its first reshape fills the first template. On levels that deal no threats (the bonus level, extra-colour levels) templates still re-form what stands, but call none: a template must then total exactly N.</p>
 <h2><a class="anchor" id="autotoc_md538"></a>
 5. No lone unbreakables</h2>
 <ul>
-<li><b>Gone:</b> the lone roam (<code>RelocateOneRoamer</code>, <code>LoneHoldCycles</code>), joining a snake's tail, and break-ups. A formation that loses members (an unbreakable popped, or pushed off the board) keeps the rest standing, still blue, until the next reshape takes them into the next template.</li>
+<li><b>Gone:</b> the lone roam (<code>RelocateOneRoamer</code>, <code>LoneHoldCycles</code>), joining a snake's tail, and break-ups. A formation that loses members (an unbreakable popped, or pushed off the board) keeps the rest standing, still blue, until the next reshape takes them into a template they have the numbers for.</li>
 <li><b>A shape change never drops members:</b> the next template takes every unbreakable on the board.</li>
 <li><b>The red look shows only while an unbreakable rises or glides to its place in a formation</b>, and turns blue when it stands. The motion light, which goes blue the moment a member is given a slot, follows the same rule.</li>
 </ul>
 <h2><a class="anchor" id="autotoc_md539"></a>
 6. Difficulty</h2>
-<p>The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals only small templates, later ones bigger and mixed ones. The largest total stays where it is today: 8 (a level's 4 and the reinforcement ceiling of 4). The pace is checked on the Legion against today's, by where each bot skill first loses, before it ships (<code>Tools/playtest/device_copies.py</code>).</p>
+<p>The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals only small templates, later ones bigger and mixed ones, and the climb (section 3) is bounded by the largest template a level deals. That largest total stays where it is today: 8 (a level's 4 and the reinforcement ceiling of 4). The pace is checked on the Legion against today's, by where each bot skill first loses, before it ships (<code>Tools/playtest/device_copies.py</code>).</p>
 <h2><a class="anchor" id="autotoc_md540"></a>
 7. The meadow's snakes</h2>
 <p>On the meadow every template is snakes only, written as a count of snakes and their lengths, 2 members at least: 1×2, 1×3, 2×2, 1×4, 3×2, 2×3, 1×6, 2×4 ...</p>
 <p><b>Snakes keep walking through a reshape.</b> The new template's snakes are made from the ones walking: the longest snakes stay as the longest parts, a snake longer than its new part leaves its tail behind as the head of another, a snake shorter than its part gains members at its tail (one walking off the end of another, or one called from the spawner). Only the members that change snakes glide, red, to their place. A snake no longer lines up as a row again on a reshape. The snake cap (<code>MaxUnbreakableSnakes</code>) goes; the template says how many.</p>
 <h2><a class="anchor" id="autotoc_md541"></a>
 8. A starter catalog</h2>
-<p>Totals and levels to tune with the sweeps; the names are what a player could come to know them by.</p>
+<p>Totals and levels to tune with the sweeps; the names are what a player could come to know them by. A board climbs this ladder from its count up: at 3 unbreakables a reshape may pick any template of 3 or more that its level deals.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Template   </th><th class="markdownTableHeadNone">Parts   </th><th class="markdownTableHeadNone">Scenarios   </th><th class="markdownTableHeadNone">From level    </th></tr>
+<th class="markdownTableHeadNone">Template   </th><th class="markdownTableHeadNone">Parts   </th><th class="markdownTableHeadNone">Total   </th><th class="markdownTableHeadNone">Scenarios   </th><th class="markdownTableHeadNone">From level    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Pair   </td><td class="markdownTableBodyNone">Row 2   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">5    </td></tr>
+<td class="markdownTableBodyNone">Pair   </td><td class="markdownTableBodyNone">Row 2   </td><td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">5    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Row   </td><td class="markdownTableBodyNone">Row 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">5    </td></tr>
+<td class="markdownTableBodyNone">Row   </td><td class="markdownTableBodyNone">Row 3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">5    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Slash   </td><td class="markdownTableBodyNone">Diagonal 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">6    </td></tr>
+<td class="markdownTableBodyNone">Slash   </td><td class="markdownTableBodyNone">Diagonal 3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">6    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Guard   </td><td class="markdownTableBodyNone">Cover 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">6    </td></tr>
+<td class="markdownTableBodyNone">Guard   </td><td class="markdownTableBodyNone">Cover 3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">6    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Wheel   </td><td class="markdownTableBodyNone">Spinner 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">8    </td></tr>
+<td class="markdownTableBodyNone">Wheel   </td><td class="markdownTableBodyNone">Spinner 3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">8    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Twin rows   </td><td class="markdownTableBodyNone">Row 2, Row 2   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">9    </td></tr>
+<td class="markdownTableBodyNone">Twin rows   </td><td class="markdownTableBodyNone">Row 2, Row 2   </td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">9    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Halo   </td><td class="markdownTableBodyNone">Ring 4   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">10    </td></tr>
+<td class="markdownTableBodyNone">Halo   </td><td class="markdownTableBodyNone">Ring 4   </td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">10    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Cross   </td><td class="markdownTableBodyNone">Diagonal 3 each way   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">12    </td></tr>
+<td class="markdownTableBodyNone">Big wheel   </td><td class="markdownTableBodyNone">Spinner 5   </td><td class="markdownTableBodyNone">5   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">12    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Wheel and row   </td><td class="markdownTableBodyNone">Spinner 3, Row 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">14    </td></tr>
+<td class="markdownTableBodyNone">Short tube   </td><td class="markdownTableBodyNone">Tube 2   </td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">9    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Big wheel   </td><td class="markdownTableBodyNone">Spinner 5   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">16    </td></tr>
+<td class="markdownTableBodyNone">Tube   </td><td class="markdownTableBodyNone">Tube 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">11    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Halo and guard   </td><td class="markdownTableBodyNone">Ring 4, Cover 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">18    </td></tr>
+<td class="markdownTableBodyNone">Cross   </td><td class="markdownTableBodyNone">Diagonal 3 each way   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">12    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Fortress   </td><td class="markdownTableBodyNone">Spinner 5, Row 3   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">22    </td></tr>
+<td class="markdownTableBodyNone">Slanted tube   </td><td class="markdownTableBodyNone">Slanted tube 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">13    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Worm   </td><td class="markdownTableBodyNone">Snake 2   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">5    </td></tr>
+<td class="markdownTableBodyNone">Two wheels   </td><td class="markdownTableBodyNone">Spinner 3, Spinner 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">13    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Long worm   </td><td class="markdownTableBodyNone">Snake 3   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">5    </td></tr>
+<td class="markdownTableBodyNone">Wheel and row   </td><td class="markdownTableBodyNone">Spinner 3, Row 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">14    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Twins   </td><td class="markdownTableBodyNone">2 × Snake 2   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">6    </td></tr>
+<td class="markdownTableBodyNone">Wheel and halo   </td><td class="markdownTableBodyNone">Spinner 3, Ring 4   </td><td class="markdownTableBodyNone">7   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">16    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Serpent   </td><td class="markdownTableBodyNone">Snake 4   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">8    </td></tr>
+<td class="markdownTableBodyNone">Halo and guard   </td><td class="markdownTableBodyNone">Ring 4, Cover 3   </td><td class="markdownTableBodyNone">7   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">18    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Brood   </td><td class="markdownTableBodyNone">3 × Snake 2   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">12    </td></tr>
+<td class="markdownTableBodyNone">Twin halos   </td><td class="markdownTableBodyNone">Ring 4, Ring 4   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">20    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Pair of threes   </td><td class="markdownTableBodyNone">2 × Snake 3   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">14    </td></tr>
+<td class="markdownTableBodyNone">Long slanted tube   </td><td class="markdownTableBodyNone">Slanted tube 4   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">20    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Great serpent   </td><td class="markdownTableBodyNone">Snake 6   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">18    </td></tr>
+<td class="markdownTableBodyNone">Bent tube   </td><td class="markdownTableBodyNone">Tube 2, Slanted tube 2 joined   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">21    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Two serpents   </td><td class="markdownTableBodyNone">2 × Snake 4   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">24   </td></tr>
+<td class="markdownTableBodyNone">Gears   </td><td class="markdownTableBodyNone">Spinner 5, Spinner 3   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">22    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Fortress   </td><td class="markdownTableBodyNone">Spinner 5, Row 3   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">22    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Worm   </td><td class="markdownTableBodyNone">Snake 2   </td><td class="markdownTableBodyNone">2   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">5    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Long worm   </td><td class="markdownTableBodyNone">Snake 3   </td><td class="markdownTableBodyNone">3   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">5    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Twins   </td><td class="markdownTableBodyNone">2 × Snake 2   </td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">6    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Serpent   </td><td class="markdownTableBodyNone">Snake 4   </td><td class="markdownTableBodyNone">4   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">8    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Brood   </td><td class="markdownTableBodyNone">3 × Snake 2   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">12    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Pair of threes   </td><td class="markdownTableBodyNone">2 × Snake 3   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">14    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Great serpent   </td><td class="markdownTableBodyNone">Snake 6   </td><td class="markdownTableBodyNone">6   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">18    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Two serpents   </td><td class="markdownTableBodyNone">2 × Snake 4   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Meadow   </td><td class="markdownTableBodyNone">24   </td></tr>
 </table>
 <h2><a class="anchor" id="autotoc_md542"></a>
 9. Code</h2>
 <ul>
 <li><code>Configuration/Balloons/FormationCatalog</code> (template list, <code>IFormationCatalog</code>), its asset, and its README section.</li>
-<li><code>Balloon/Formation/TemplateSelector</code> (pure: rules, dry run, weighted pick) over <code>FormationPlanner</code>, which learns to plan a part on the slots the parts before it left.</li>
+<li><code>Balloon/Formation/TemplateSelector</code> (pure: rules, dry run, weighted pick) over <code>FormationPlanner</code>, which learns to plan a part on the slots the parts before it left, and to lay out a tube (<code>FormationShape.Tube</code> and <code>SlantedTube</code>, its length from the part).</li>
 <li><code>UnbreakableFormationService</code>: a reshape picks a template and applies every part at once; the calls to the spawner; snakes re-made from the walking ones. The lone, roam, join and break-up paths come out.</li>
 <li><code>BalloonSpawner</code>: called unbreakables, each for its part; the level mix's unbreakable entry and the reinforcement path come out.</li>
 <li><code>UnbreakableFormationLook</code> and the motion light: red only on the way to a slot.</li>
@@ -236,7 +256,7 @@ Formation catalog</h1>
 <h2><a class="anchor" id="autotoc_md543"></a>
 10. Phases</h2>
 <ol type="1">
-<li><b>Catalog and selector:</b> the template data, the asset with the starter catalog, the selector and the planner's multi-part dry run. Tests: rules, totals never below N, parts not overlapping, a cover with no host not matching, random placement among the cheapest spots.</li>
+<li><b>Catalog and selector:</b> the template data, the asset with the starter catalog, the selector and the planner's multi-part dry run. Tests: rules, totals never below N, parts not overlapping, two spinners or rings never sweeping the same slots, a tube's two rows of its length with one open line between, straight and slanted, a joined tube continuing the one before it (straight and bent), a cover with no host not matching, random placement among the cheapest spots.</li>
 <li><b>Templates on the board (sky and water):</b> reshapes pick and apply templates, calls to the spawner, the lone paths and reinforcements out, the clock running with none on the board. Tests on the service and spawner.</li>
 <li><b>The meadow's snakes:</b> snake templates, re-made from the walking ones.</li>
 <li><b>Look and docs:</b> red only on the way in, READMEs and plans.</li>
@@ -244,12 +264,14 @@ Formation catalog</h1>
 </ol>
 <p>Each phase ends with the review protocol (architect, tests, reviewer), then the owner's sign-off.</p>
 <h2><a class="anchor" id="autotoc_md544"></a>
-11. Decisions for the owner</h2>
+11. The owner's decisions</h2>
 <ol type="1">
-<li><b>Where called unbreakables come from:</b> rising with the next line from the bottom, red, to their slot (proposed, as every balloon enters today), or appearing in place on their slot.</li>
-<li><b>A formation that loses members</b> keeps the rest standing, blue, until the next reshape (proposed), or its survivors re-form at once.</li>
-<li><b>The starter catalog</b> in section 8: the templates, their levels, and the largest total of 8. </li>
+<li><b>Called unbreakables rise</b> with the next line from the bottom, red, to their slot.</li>
+<li><b>A reshape picks only among templates of the board's count or more</b>, so the formations climb while the player leaves them standing, and a formation that loses members waits, blue, for the next reshape.</li>
+<li><b>Several spinners and rings</b> may stand at once.</li>
+<li><b>A tube</b> is a formation of its own: two rows (or parallel diagonals) of the same length, one free line between them; its length is its control. Tubes in one template may join end to end into a longer one.</li>
 </ol>
+<p>Still open: the starter catalog in section 8 (its templates, their levels, and the largest total of 8). </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

@@ -778,7 +778,7 @@ var plans =
         [ "A starter catalog", "plan_formation_catalog.html#autotoc_md541", null ],
         [ "Code", "plan_formation_catalog.html#autotoc_md542", null ],
         [ "Phases", "plan_formation_catalog.html#autotoc_md543", null ],
-        [ "Decisions for the owner", "plan_formation_catalog.html#autotoc_md544", null ]
+        [ "The owner's decisions", "plan_formation_catalog.html#autotoc_md544", null ]
       ] ]
     ] ]
 ];
