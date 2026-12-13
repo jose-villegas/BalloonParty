@@ -4,13 +4,15 @@ using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration.Balloons;
-using BalloonParty.Game.Assist;
+using BalloonParty.Configuration.Level;
+using BalloonParty.Game.Level;
 using BalloonParty.Shared;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Grid;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
+using static BalloonParty.Tests.Balloon.FormationTestCatalog;
 
 namespace BalloonParty.Tests.Balloon
 {
@@ -27,6 +29,7 @@ namespace BalloonParty.Tests.Balloon
         private SlotGrid _grid;
         private IUnbreakableFormationSettings _settings;
         private UnbreakableFormationService _service;
+        private FakeUnbreakableCaller _caller;
         private List<ToughBalloonModel> _toughs;
         private int _relocations;
 
@@ -53,13 +56,19 @@ namespace BalloonParty.Tests.Balloon
             _settings.ToughSnakeRow.Returns(2);
             _settings.BottomClearance.Returns(2);
             _settings.SpotChoices.Returns(1);
-            _settings.HorizontalWeight.Returns(1f);
+            _settings.Catalog();
 
             var balloonsConfig = Substitute.For<IBalloonsConfiguration>();
             balloonsConfig.UnbreakableFormation.Returns(_settings);
 
-            _service = new UnbreakableFormationService(_grid, balloonsConfig,
-                new ThreatEase(Substitute.For<IPlayerNeed>(), Substitute.For<IAssistSettings>()))
+            var levelParameters = Substitute.For<ILevelParameters>();
+            levelParameters.ScheduledScenario.Returns(ScenarioKind.Sky);
+            var level = Substitute.For<IActiveLevelParameters>();
+            level.Current.Returns(levelParameters);
+            level.Level.Returns(1);
+
+            _caller = new FakeUnbreakableCaller(_grid);
+            _service = new UnbreakableFormationService(_grid, balloonsConfig, level: level, caller: _caller)
             {
                 // 0 sends every snake east.
                 Random01 = () => 0f,
@@ -521,7 +530,8 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void ToughsAndUnbreakables_NeverShareAFormation()
         {
-            _settings.SnakeWeight.Returns(0f);
+            _settings.Catalog(new FormationTemplate(
+                "Row", FormationScenarios.Sky, 1, 1f, new FormationPart(FormationShape.Horizontal, 3)));
             var unbreakables = new List<UnbreakableBalloonModel>();
             foreach (var slot in new[] { new Vector2Int(0, 0), new Vector2Int(6, 0), new Vector2Int(3, 1) })
             {
@@ -542,21 +552,56 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsTrue(unbreakables.All(u => u.IsAnchored));
         }
 
+        // The calls come within the reshape, before the toughs fall in: the line they fall in along runs west from
+        // the deepest tough, through the slot beside the unbreakable that the pair calls. Called after, that slot
+        // would already hold a tough, and the pair would stand a member short.
         [Test]
-        public void TheSnake_KeepsWalking_AndCallsNoReinforcements()
+        public void ACalledSlotTheToughLineCouldRunThrough_HoldsTheCalledUnbreakable_NotATough()
         {
-            _settings.ReinforcementChance.Returns(1f);
+            _settings.Catalog(Template("Pair", Part(FormationShape.Horizontal, 2)));
+            _caller.ArriveOnCall(stable: false);
+            var unbreakable = new UnbreakableBalloonModel(new BalloonModelConfig());
+            _grid.Place(unbreakable, null, new Vector2Int(0, 3));
+            AddTough(new Vector2Int(3, 3), 3);
+            AddTough(new Vector2Int(6, 0), 3);
+            AddTough(new Vector2Int(6, 2), 3);
+
+            Arrange();
+
+            Assert.AreEqual(1, _caller.Calls.Count, "the pair's second member is called");
+            var called = _caller.Calls[0];
+            Assert.AreEqual(new Vector2Int(1, 3), called, "control: beside the unbreakable, where the toughs' line would run");
+            Assert.AreSame(_caller.Arrivals[0], _grid.At(called), "the called unbreakable holds its slot");
+            Assert.IsFalse(_toughs.Any(t => t.SlotIndex.Value == called));
+            var pair = _service.Formations.Single(f => !f.Armoured);
+            CollectionAssert.AreEquivalent(new IWriteableFormationMember[] { unbreakable, _caller.Arrivals[0] }, pair.Members);
+            var snake = _service.Formations.Single(f => f.Armoured);
+            Assert.IsTrue(snake.Members.All(m => m is ToughBalloonModel), "the toughs' line went round it");
+            Assert.AreEqual(3, snake.Members.Count, "every tough still fell in");
+            Assert.IsTrue(AllOnTheirSlots());
+        }
+
+        [Test]
+        public void TheSnake_IsNeverTakenIntoATemplate_WhateverTheReshapesDeal()
+        {
             var snake = GrowSnake(3, 2, 1);
             var members = snake.Members.ToList();
+            _settings.Catalog(new FormationTemplate(
+                "Row", FormationScenarios.Sky, 1, 1f, new FormationPart(FormationShape.Horizontal, 3)));
+            for (var col = 0; col < 3; col++)
+            {
+                _grid.Place(new UnbreakableBalloonModel(new BalloonModelConfig()), null, new Vector2Int(col, 5));
+            }
 
             for (var wave = 0; wave < 6; wave++)
             {
                 Arrange();
             }
 
-            Assert.AreSame(snake, SingleSnake(), "still the one snake");
+            Assert.AreSame(snake, _service.Formations.Single(f => f.Armoured), "still the one snake");
             CollectionAssert.AreEqual(members, snake.Members, "never re-planned");
-            Assert.AreEqual(0, _service.TakeReinforcementCalls());
+            Assert.AreEqual(2, _service.Formations.Count, "the template took the unbreakables, and only them");
+            Assert.IsTrue(_service.Formations.Single(f => !f.Armoured).Members.All(m => m is UnbreakableBalloonModel));
         }
 
         [Test]

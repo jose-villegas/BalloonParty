@@ -6,8 +6,8 @@ namespace BalloonParty.Configuration.Level
         float GraceSeconds { get; }
 
         /// <summary>
-        ///     Lines grouped as one wave. Wave quotas, roamer jumps and the item cadence were tuned per
-        ///     multi-line turn, so they count waves, not single lines.
+        ///     Lines grouped as one wave. Wave quotas and the item cadence were tuned per multi-line turn, so
+        ///     they count waves, not single lines.
         /// </summary>
         int LinesPerWave { get; }
 

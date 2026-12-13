@@ -9,7 +9,7 @@ using UnityEngine;
 namespace BalloonParty.Solver
 {
     /// <summary>Gathered occupant of a grid slot that is a dynamic (balanceable) actor but NOT a
-    /// poppable/deflectable shot target — e.g. an Unbreakable roamer (durable+scored but excluded by
+    /// poppable/deflectable shot target — e.g. an Unbreakable (durable+scored but excluded by
     /// the existing target filter). Enough to seed <see cref="ShotBoardDynamics" />'s grid so balance
     /// geometry (gaps, blockers) stays correct; carries no collision geometry, matching the existing
     /// static sim's scope (see the ShotSolver README's rule-mirroring section).</summary>
@@ -109,7 +109,7 @@ namespace BalloonParty.Solver
         public float BiasValue { get; internal set; }
 
         /// <summary>Whether this actor also carries collision geometry in the working set (a poppable/
-        /// deflectable balloon) — false for a Dynamic-but-excluded actor like an Unbreakable roamer.</summary>
+        /// deflectable balloon) — false for a Dynamic-but-excluded actor like an Unbreakable.</summary>
         internal bool IsShotTarget { get; set; }
 
         internal IReadOnlyList<NudgeOverride> NudgeOverrides { get; set; }

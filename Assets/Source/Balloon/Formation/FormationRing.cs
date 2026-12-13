@@ -100,37 +100,6 @@ namespace BalloonParty.Balloon.Formation
             return HexCoordinates.Turn(around, clockwise ? 2 : -2);
         }
 
-        /// <summary>
-        ///     Whether the member bound for <paramref name="target" /> stands at one end of the ring's arc, with an
-        ///     open slot on one side of it only: then <paramref name="clockwise" /> is the way that leads it into
-        ///     the open slot, so the arc follows it round.
-        /// </summary>
-        internal static bool LeadsAt(
-            Vector2Int centre, IReadOnlyList<FormationAssignment> assignments, Vector2Int target, out bool clockwise)
-        {
-            clockwise = false;
-            var around = HexCoordinates.DirectionBetween(centre, target);
-            if (around < 0)
-            {
-                return false;
-            }
-
-            var held = 0;
-            for (var i = 0; i < assignments.Count; i++)
-            {
-                var direction = HexCoordinates.DirectionBetween(centre, assignments[i].Target);
-                if (direction >= 0)
-                {
-                    held |= 1 << direction;
-                }
-            }
-
-            var openClockwise = (held & 1 << HexCoordinates.Turn(around, 1)) == 0;
-            var openOtherWay = (held & 1 << HexCoordinates.Turn(around, -1)) == 0;
-            clockwise = openClockwise;
-            return openClockwise != openOtherWay;
-        }
-
         // The ring's unbreakables off the slots it leaves and onto those it turns into, then back.
         private static bool ClosesWall(Vector2Int centre, int held, int turn, ShotWall wall)
         {

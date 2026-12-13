@@ -4,7 +4,6 @@ using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Level;
-using BalloonParty.Game.Assist;
 using BalloonParty.Game.Level;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Model;
@@ -14,12 +13,13 @@ using BalloonParty.Slots.Grid;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
+using static BalloonParty.Tests.Balloon.FormationTestCatalog;
 
 namespace BalloonParty.Tests.Balloon
 {
-    // A spinner is the only weighted shape unless a test says otherwise, so every formation here is one. It forms
-    // where its unbreakables already stand: a line through (3, 3), flat, on slots 3, centre and 0 (west to east),
-    // with two more each side for a spinner of five.
+    // A spinner is the only template in the catalog unless a test says otherwise (the "Wheel"), so every formation
+    // here is one. It forms where its unbreakables already stand: a line through (3, 3), flat, on slots 3, centre and
+    // 0 (west to east), with two more each side for a spinner of five.
     [TestFixture]
     public class SpinnerFormationServiceTests
     {
@@ -29,6 +29,7 @@ namespace BalloonParty.Tests.Balloon
         private IUnbreakableFormationSettings _settings;
         private UnbreakableFormationService _service;
         private ProjectileRegistry _projectiles;
+        private FakeUnbreakableCaller _caller;
         private List<UnbreakableBalloonModel> _unbreakables;
         private int _relocations;
 
@@ -42,27 +43,26 @@ namespace BalloonParty.Tests.Balloon
 
             _settings = Substitute.For<IUnbreakableFormationSettings>();
             _settings.Enabled.Returns(true);
-            _settings.MinMembers.Returns(3);
-            _settings.MaxMembers.Returns(5);
             _settings.ReshapeEveryCycles.Returns(6);
             _settings.BottomClearance.Returns(2);
             _settings.SpotChoices.Returns(1);
-            _settings.SpinnerWeight.Returns(1f);
-            _settings.SpinnerMaxMembers.Returns(5);
             _settings.TurnReverseEveryCycles.Returns(4);
+            _settings.Catalog(Wheel(3));
 
             var balloonsConfig = Substitute.For<IBalloonsConfiguration>();
             balloonsConfig.UnbreakableFormation.Returns(_settings);
 
             var levelParameters = Substitute.For<ILevelParameters>();
-            levelParameters.AllowedFormationShapes.Returns(FormationShapes.All);
+            levelParameters.ScheduledScenario.Returns(ScenarioKind.Sky);
             var level = Substitute.For<IActiveLevelParameters>();
             level.Current.Returns(levelParameters);
+            level.Level.Returns(1);
+
+            _caller = new FakeUnbreakableCaller(_grid);
+            _caller.ArriveOnCall(stable: false);
 
             _projectiles = new ProjectileRegistry();
-            _service = new UnbreakableFormationService(_grid, balloonsConfig,
-                new ThreatEase(Substitute.For<IPlayerNeed>(), Substitute.For<IAssistSettings>()), _projectiles,
-                level)
+            _service = new UnbreakableFormationService(_grid, balloonsConfig, _projectiles, level, _caller)
             {
                 Random01 = () => 0f,
             };
@@ -99,38 +99,31 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void FourFreeUnbreakables_FormASpinnerOfThree_AndLeaveOneFree()
+        public void FourFreeUnbreakables_TakeASpinnerOfFive_AndCallTheFifth()
         {
-            _service.Random01 = () => 0f;
+            _settings.Catalog(Wheel(3), Wheel(5));
             AddUnbreakables(Line(1));
             AddUnbreakables(new Vector2Int(0, 7));
 
             Arrange();
 
-            Assert.AreEqual(3, _service.Formations[0].MemberList.Count, "a spinner is three or five, never four");
-            Assert.IsFalse(_unbreakables[3].InFormation.Value);
+            var spinner = _service.Formations.Single();
+            Assert.AreEqual(1, _caller.Arrivals.Count);
+            Assert.AreEqual(5, spinner.MemberList.Count, "a spinner is three or five, and the three would leave one out");
+            Assert.IsTrue(_unbreakables.All(u => u.InFormation.Value), "none of the four is left out");
         }
 
         [Test]
-        public void TwoFreeUnbreakables_FormNoSpinner()
+        public void TwoFreeUnbreakables_FormASpinnerOfThree_AndCallTheThird()
         {
             AddUnbreakables(Slot(3, 1), Slot(0, 1));
 
             Arrange();
 
-            Assert.IsFalse(_service.HasTurningFormation);
-            Assert.AreEqual(0, _service.Formations.Count);
-        }
-
-        [Test]
-        public void ASpinnerWeightOfZero_FormsNoSpinner()
-        {
-            _settings.SpinnerWeight.Returns(0f);
-            AddUnbreakables(Line(1));
-
-            Arrange();
-
-            Assert.AreEqual(0, _service.Formations.Count, "a spinner is the only shape in the pick, and it has no weight");
+            Assert.IsTrue(_service.HasTurningFormation);
+            Assert.AreEqual(1, _caller.Arrivals.Count);
+            Assert.AreEqual(Centre, _caller.Arrivals[0].SlotIndex.Value, "the middle is the slot the two ends leave open");
+            Assert.AreEqual(3, _service.Formations[0].MemberList.Count);
         }
 
         [Test]
@@ -258,6 +251,28 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
+        public void ASpinnerWithACalledMemberStillRising_DoesNotTurn_UntilItLands()
+        {
+            AddUnbreakables(Slot(3, 1), Slot(0, 1));
+            Arrange();
+            var spinner = _service.Formations[0];
+            Assert.AreEqual(3, spinner.MemberList.Count, "control: the called member is the spinner's");
+            var rising = _caller.Arrivals[0];
+            var before = spinner.MemberList.Select(m => m.SlotIndex.Value).ToList();
+            var relocations = _relocations;
+
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations, _relocations, "the spinner waits for its last member");
+            CollectionAssert.AreEqual(before, spinner.MemberList.Select(m => m.SlotIndex.Value).ToList());
+
+            rising.IsStable.Value = true;
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations + 2, _relocations, "landed: the two ends turn");
+        }
+
+        [Test]
         public void ABalloonInASpinnersWay_TradesPlacesWithTheTurn()
         {
             FormSpinner();
@@ -290,9 +305,8 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void ASpinnerHoldsUntilTheNextReshape_ThenChangesToAnotherShape()
         {
-            FormSpinner();
-            _settings.SpinnerWeight.Returns(0f);
-            _settings.HorizontalWeight.Returns(1f);
+            _settings.Catalog(Wheel(3), Template("Row", Part(FormationShape.Horizontal, 3)));
+            FormSpinner(keepCatalog: true);
 
             for (var cycle = 2; cycle <= 6; cycle++)
             {
@@ -314,7 +328,7 @@ namespace BalloonParty.Tests.Balloon
 
             Arrange();
 
-            Assert.AreEqual(FormationShape.Spinner, _service.CurrentShape, "no other shape is in the pick");
+            Assert.AreEqual(FormationShape.Spinner, _service.CurrentShape, "no other template is in the catalog");
             Assert.IsTrue(_service.HasTurningFormation);
             Assert.AreEqual(Centre, _service.Formations[0].TurnCentre);
         }
@@ -366,6 +380,11 @@ namespace BalloonParty.Tests.Balloon
             return (-1, 0);
         }
 
+        private static FormationTemplate Wheel(int members)
+        {
+            return Template("Wheel", Part(FormationShape.Spinner, members));
+        }
+
         // Every member a number of 60 degree turns on from where it started (a negative number counts the other way).
         private void AssertTurned(IReadOnlyDictionary<UnbreakableBalloonModel, (int direction, int distance)> start, int turns)
         {
@@ -378,8 +397,14 @@ namespace BalloonParty.Tests.Balloon
         }
 
         // Unbreakables on the flat line through (3, 3), where the plan costs nothing, so the spinner forms there.
-        private StandingFormation FormSpinner(int count = 3, bool clockwise = true)
+        // The catalog is the one Wheel of count, unless the test set its own.
+        private StandingFormation FormSpinner(int count = 3, bool clockwise = true, bool keepCatalog = false)
         {
+            if (!keepCatalog)
+            {
+                _settings.Catalog(Wheel(count));
+            }
+
             _service.Random01 = () => clockwise ? 0f : 0.9f;
             AddUnbreakables(Line(count / 2));
 

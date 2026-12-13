@@ -67,8 +67,8 @@ namespace BalloonParty.Configuration
         [SerializeField] private PitySettings _itemPity = new(0.5f, 0.9f);
 
         [Tooltip("How much the threats that come by chance ease off at full need, 0 to 1: the extra balloon a pop " +
-            "can spawn and an untouched formation's call for reinforcements, both scaled down by this times the " +
-            "need. 0.5 = half as likely at the last heart. 0 = they never ease.")]
+            "can spawn, scaled down by this times the need. 0.5 = half as likely at the last heart. 0 = it never " +
+            "eases.")]
         [SerializeField] [Range(0f, 1f)] private float _threatEaseAtFullNeed = 0.5f;
 
         public float DangerNeedWeight => _dangerNeedWeight;

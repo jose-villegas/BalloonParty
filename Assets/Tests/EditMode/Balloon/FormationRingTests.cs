@@ -219,58 +219,6 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(to, HexCoordinates.Step(from, FormationRing.Tangent(0, true)));
         }
 
-        [TestCase(2, true, true)]
-        [TestCase(0, true, false)]
-        public void LeadsAt_AtAnEndOfTheArc_PointsIntoTheOpenSide(int target, bool expectedLeads, bool expectedClockwise)
-        {
-            var arc = Arc(0, 1, 2);
-
-            var leads = FormationRing.LeadsAt(Centre, arc, HexCoordinates.Step(Centre, target), out var clockwise);
-
-            Assert.AreEqual(expectedLeads, leads);
-            Assert.AreEqual(expectedClockwise, clockwise);
-        }
-
-        [Test]
-        public void LeadsAt_InTheMiddleOfTheArc_DoesNotLead()
-        {
-            Assert.IsFalse(FormationRing.LeadsAt(Centre, Arc(0, 1, 2), HexCoordinates.Step(Centre, 1), out _));
-        }
-
-        [Test]
-        public void LeadsAt_AloneInTheRing_DoesNotLead_ForBothSidesAreOpen()
-        {
-            Assert.IsFalse(FormationRing.LeadsAt(Centre, Arc(0), HexCoordinates.Step(Centre, 0), out _));
-        }
-
-        [Test]
-        public void LeadsAt_ATargetNotBesideTheCentre_DoesNotLead()
-        {
-            Assert.IsFalse(FormationRing.LeadsAt(Centre, Arc(0, 1, 2), new Vector2Int(0, 0), out _));
-        }
-
-        [TestCase(2, true, true)]
-        [TestCase(4, true, false)]
-        [TestCase(0, false, false)]
-        public void LeadsAt_FiveMembers_OnlyTheTwoEndsBesideTheGapLead(int target, bool expectedLeads, bool expectedClockwise)
-        {
-            // Slot 3 is the one open slot: the arc runs 4, 5, 0, 1, 2.
-            var arc = Arc(4, 5, 0, 1, 2);
-
-            var leads = FormationRing.LeadsAt(Centre, arc, HexCoordinates.Step(Centre, target), out var clockwise);
-
-            Assert.AreEqual(expectedLeads, leads);
-            if (expectedLeads)
-            {
-                Assert.AreEqual(expectedClockwise, clockwise);
-            }
-        }
-
-        private static List<FormationAssignment> Arc(params int[] directions)
-        {
-            return directions.Select(d => new FormationAssignment(null, HexCoordinates.Step(Centre, d))).ToList();
-        }
-
         private IWriteableDynamicSlotActor Blocker(string kind)
         {
             switch (kind)

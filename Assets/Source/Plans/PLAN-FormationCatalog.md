@@ -9,7 +9,8 @@
 > Where each formation of the template stands is found on the board each time, so a template is familiar by
 > its make-up, not by its place.
 
-**Status:** phase 1 (the catalog and the selector) built on 2026-12-13; nothing on the board uses it yet.
+**Status:** phase 1 (the catalog and the selector) and phase 2 (templates on the board, sky and water) built
+on 2026-12-13. The meadow takes templates too, its snakes laid out as rows on each reshape until phase 3.
 
 ## 1. Today
 
@@ -94,28 +95,27 @@ level allows (section 6).
 
 ## 4. Filling a template
 
-The unbreakables a template still lacks are **called from the spawner**: they come in with the next clock
-line, in the columns below their slots where the line has room (the rest with the line after), and rise red
-to their place, as every balloon enters (the owner's choice). A part stands as soon as its members are in; one still waiting for a member already holds its
-spot.
+The unbreakables a template still lacks are **called from the spawner** at the reshape itself
+(`IUnbreakableCaller`, answered by `Balloon/Spawner/CalledUnbreakables` over `BalloonFactory`, which hands the new
+unbreakable back): each rises red from below its slot's column straight to its slot, as every balloon
+enters (the owner's choice). It is its part's member, anchored, from the moment it is placed, so no
+clock line, balancer move or other balloon can take its slot while it rises; its formation takes no step or turn
+until it lands. A called slot is never left waiting empty: calling within the reshape's own arrangement, before
+the toughs gather, is what keeps it, where a call carried to the next clock line would need every writer of the
+board (lines, balancer, snake walk, toughs' gather, cover trades) to skip a reserved empty slot.
 
-Two things the board needs for this (phase 2):
-
-- **A called slot is reserved.** Until its member arrives, no clock line, balancer move or balloon traded out
-  of a member's way may take it. A called slot holding a balloon now has nowhere to send it (a balloon in a
-  formation's way is sent to a slot a member left, and a called member left none), so either the planner only
-  calls into a slot that is empty and reachable by rising, or the balloon there is sent somewhere else; this
-  is settled when the service is built.
+- **A balloon on a called slot** goes, in the same batch, to the nearest slot a member left or else the nearest
+  empty slot the template doesn't use; with none, that slot calls no one and the part stands without it.
 - **A template moves as one batch.** A later part may stand where an earlier part's unbreakable leaves, so
   every part's moves, and the balloons traded out of their way, are worked out together and handed to the
   balancer at once, not part by part.
 
-This takes over from reinforcements and from unbreakables in the level's mix: the level generator no longer
-deals them, `RollReinforcements` and the spawner's reinforcement counter go, and a called unbreakable carries
-the part it is for, not a count. At most one line's width (6) is called per reshape (`TemplateQuery.MaxCalls`).
+This takes over from reinforcements and from unbreakables in the level's mix: the level mix no longer holds
+the unbreakable, and the reinforcement roll, the spawner's reinforcement counter and the lone roam are gone.
+At most one line's width (6) is called per reshape (`TemplateQuery.MaxCalls`).
 
-The formation clock now runs from the level unbreakables unlock on, even with none on the board, so its first
-reshape fills the first template. On levels that deal no threats (the bonus level, extra-colour levels)
+The formation clock runs with none on the board, so a reshape on the first level a template is dealt on
+fills it. On levels that deal no threats (the bonus level, extra-colour levels)
 templates still re-form what stands, but call none: a template must then total exactly N.
 
 ## 5. No lone unbreakables
@@ -215,7 +215,14 @@ level deals.
    cheapest spots.
 2. **Templates on the board (sky and water):** reshapes pick and apply templates, calls to the spawner, the lone
    paths and reinforcements out, the clock running with none on the board. Tests on the service and spawner.
-3. **The meadow's snakes:** snake templates, re-made from the walking ones.
+3. **The meadow's snakes:** snake templates, re-made from the walking ones. Before it, a refactor-only step
+   takes the formation bookkeeping (`FormationRoster`), the tough snake (`ToughSnakeKeeper`) and the template
+   application (`TemplateApplier`) out of `UnbreakableFormationService`, behind its present API. The phase then
+   opens with what dealing snakes needs: a part continues a named standing formation (`PartPlan.Predecessor`, so
+   ids and glows follow the right members), a snake part's order and heading come from the plan rather than the
+   applier, a called slot carries its place in the line, and a member that stays with its formation neither
+   misses a beat nor turns red. The selector takes the standing formations (shape, members in order, heading), not
+   a flat list of unbreakables.
 4. **Look and docs:** red only on the way in, READMEs and plans.
 5. **Pace:** a Legion sweep against today's build; tune levels and weights.
 
@@ -223,7 +230,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 
 ## 11. The owner's decisions
 
-1. **Called unbreakables rise** with the next line from the bottom, red, to their slot.
+1. **Called unbreakables rise** at the reshape itself, from the bottom of their column straight to their slot,
+   red only while they move.
 2. **A reshape picks only among templates of the board's count or more**, so the formations climb while the
    player leaves them standing, and a formation that loses members waits, blue, for the next reshape.
 3. **Several spinners and rings** may stand at once.
@@ -234,3 +242,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 Still open:
 
 - The starter catalog in section 8: its templates, their levels, and the largest total of 8.
+- The assist's threat ease no longer touches unbreakables: reinforcements were its formation half, and the
+  calls are not eased by the player's need. Whether a template's calls should be (fewer called at the last
+  heart) is for the pace phase.
+- `FormationPlanner.TryPlan`, planning one shape alone, is used only by its tests now; it, its tests and the
+  settings only it reads (`MinMembers`, `MaxMembers`, the per-shape member caps) move to `TryPlanPart` in phase 4.

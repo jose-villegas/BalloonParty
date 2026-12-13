@@ -2,17 +2,18 @@
 
 Unbreakable balloons keep one clock, the **beat** (`BeatSeconds`, 1.7 s of play), and every
 `BeatsPerCycle` (2) beats make a **cycle** (3.4 s). An unbreakable snake steps `SnakeStepsPerBeat` (2) times
-a beat, on the beat and the off-beat (every 0.85 s), so it walks quicker than the tough snake. When two or more are on the board, they gather into a
-**formation**. The whole board reshapes together, every `ReshapeEveryCycles` (6) cycles (20.4 s): on a reshape
-every formation switches to a different shape and the free unbreakables form up, and in between every
-formation holds the shape it has, whatever the shape. While a formation stands, its members float in midair: the balloons below rise until they reach the
-formation, and spawn lines stop under it. An unbreakable left alone, in no formation, roams: it jumps toward
-the far side of the board, but only on a cycle, only after it has stood `LoneHoldCycles` (3) cycles, and only
-one at a time, so the board moves to one rhythm rather than a lone unbreakable crossing it at every wave.
+a beat, on the beat and the off-beat (every 0.85 s), so it walks quicker than the tough snake. An unbreakable
+only ever stands in a **formation**. The whole board reshapes together, every `ReshapeEveryCycles` (6) cycles
+(20.4 s), the run's first cycle included: the board takes a **template** from the catalog, a set of formations
+that stand together (see "Templates" below), and every unbreakable on the board goes into one of its formations.
+In between, every formation holds the shape it has, whatever the shape. While a formation stands, its members
+float in midair: the balloons below rise until they reach the formation, and spawn lines stop under it.
 
-Several formations can stand at once. Unbreakables left over after one formation is full form a second
-one, so two lines can stack into a blockade. A formation the player leaves alone calls in more
-unbreakables, past the level's usual cap, and those form formations of their own.
+Several formations can stand at once: a template is several of them, so two lines can stack into a blockade.
+Nothing deals unbreakables to the board but the formations. When a template needs more than the board holds, the
+formation service calls the missing ones from the spawner, and each rises from below to its slot. A formation that
+loses members keeps the rest standing until the next reshape, which takes them into a template they have the
+numbers for.
 
 Tough balloons (toughs and toughers) gather too, but only into one snake of their own. It starts from the
 biggest group, every other tough falls in behind its tail, and it walks through the balloons in its way. See
@@ -22,21 +23,21 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 
 | File | What it does |
 |---|---|
-| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board) `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), and `Cross` (two diagonals of one odd length sharing their middle slot); only templates deal the last three |
-| `FormationShapes` | A set of those shapes, one bit each: what a level lets its unbreakables form (`ILevelParameters.AllowedFormationShapes`). `Allows(shape)` asks it |
+| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board), `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), and `Cross` (two diagonals of one odd length sharing their middle slot); only templates deal the last three |
+| `FormationShapes` | A set of those shapes, one bit each: the cheat `CheatState.FormationShapes` keeps a board's templates to those made of them. `Allows(shape)` asks it |
 | `SnakeWalk` | Where a snake's head steps next: straight on if it can, else the gentlest open turn |
 | `FormationSpinner` | A spinner's geometry, pure: whether a slot can be a spinner's centre, the plan of one turn (each member 60° round the middle member at its own distance, balloons in the way traded out), and where a slot lies on the lines through a centre |
-| `FormationRing` | A ring's geometry, pure: whether a slot can be a ring's centre, the plan of one turn (each member to the next neighbour round the centre, balloons in the way traded out), and which way a snake's head leads a ring |
+| `FormationRing` | A ring's geometry, pure: whether a slot can be a ring's centre, the plan of one turn (each member to the next neighbour round the centre, balloons in the way traded out) |
 | `SnakeBody` | Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left |
 | `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a `Pivot` (a spinner's member) glides round that slot rather than straight |
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
-| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template the same way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called |
+| `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. `TryPlan` plans a shape alone, from `MinMembers` to `MaxMembers`; only its tests use it |
 | `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line |
 | `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). See "Templates" below |
 | `FormationAssignment` | One member and the slot it goes to |
-| `StandingFormation` | One standing formation: its members, its shape, the waves it has left to hold, whether a member was pierced since it formed, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (`TurnCentre`) and its turning way |
-| `UnbreakableFormationService` | The controller. It decides when each formation forms, holds, changes and breaks up, marks members as in formation, rolls for reinforcements, and keeps the toughs' snake: starts it, takes each free tough in at its tail, and walks it through the board |
-| `IFormationReinforcements` | The reinforcements the formations have called in. `BalloonSpawner` takes them at each wave's first line |
+| `StandingFormation` | One standing formation: its members, its shape, its id, a snake's heading, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring or a spinner turns about (`TurnCentre`) and its turning way |
+| `UnbreakableFormationService` | The controller. On a reshape it takes the template picked, hands each of its parts the standing formations in order (keeping their ids), moves every unbreakable into its slot in one batch, and calls the unbreakables the template lacks (`IUnbreakableCaller`); it marks members as in formation, steps the snakes and turns the rings and spinners, and keeps the toughs' snake: starts it, takes each free tough in at its tail, and walks it through the board |
+| `IUnbreakableCaller` | How the service brings an unbreakable a template lacks onto the board: `Call(slot)` hands back the unbreakable now rising to that slot, or nothing. `Balloon/Spawner/CalledUnbreakables` answers it |
 | `IToughSnakeBody` | The tough snake's members, head first, for the view that draws its springs (`Balloon/View/ToughSnakeSpringView`) |
 | `ICoveredHosts`, `CoveredHost` | The balloons item covers stand round now, each with its formation's id and the world centre of its slot, for the view that draws a ring of light over them (`Balloon/View/FormationGlowHosts`). A ring's centre balloon is not listed. The service holds each host in its slot meanwhile, through `Balloon/Model/IWriteableCoverHost` |
 
@@ -49,18 +50,14 @@ right through it, and a cycle that
 falls due in the glide runs in the balance after it. A ring or a spinner turns once a beat (`TurnOnTheBeat`), on the beat
 and not on a snake's off-beat step; one formed or re-planned in the balance that turns it waits for the
 next beat. The service counts the cycles it arranges in the run (a run reset starts the count over). The run's first
-cycle and every `ReshapeEveryCycles` (6) after it is a **reshape**, one for the whole board: only then does a
-formation change shape or the free unbreakables form up, so one that arrives or is set free between
-reshapes stays red until the next. Turning back can be one beat for the whole board too: every
+cycle and every `ReshapeEveryCycles` (6) after it is a **reshape**, one for the whole board: only then does the board take up a template, so a formation holds its
+shape between reshapes, losing members or not. Turning back can be one beat for the whole board too: every
 `TurnReverseEveryCycles` cycles every ring and every spinner standing turns the other way, together, and a
 formation formed on that very cycle keeps the way it started. It is 0, off: a ring or a spinner turns one way for
 as long as it stands, and the next one formed on the reshape starts its own way. An unbreakable snake steps `SnakeStepsPerBeat`
-times a beat, evenly spaced. On every cycle the balancer asks the service to `ArrangeOnCycle`, then moves one
-lone unbreakable (`RelocateOneRoamer`): the one that has rested longest of those that have stood
-`LoneHoldCycles`, and none while the last one to move is still on its way (`RoamRests` keeps the count).
-Formations go first, so the lone one sees their slots as taken. A cycle with no unbreakable on the board
-does nothing, and no balance runs for it. The beat runs with no snake too, and with no unbreakable on the
-board at all, so the snakes' steps and the cycles keep one rhythm. The tough snake keeps its own clock
+times a beat, evenly spaced. On every cycle the balancer asks the service to `ArrangeOnCycle`, which does the reshape when one is due. The
+cycle falls whether or not an unbreakable is on the board, so a reshape can call the first ones. The beat runs
+with no snake too, so the snakes' steps and the cycles keep one rhythm. The tough snake keeps its own clock
 (`ToughSnakeStepSeconds`, 1.5 s): it has no shape to change and nothing to hold, so it steps on its own.
 
 Other things on the board keep the same rhythm through `IBoardBeat` (`Balloon/Controller/`), which the
@@ -76,74 +73,67 @@ bubbles' merging as well as the unbreakables.
 
 ## How a formation runs
 
-1. **Cycle.** On each cycle the balancer calls `ArrangeOnCycle`, before the lone unbreakable's move.
-2. **Forming.** If at least `MinMembers` unbreakables are free (in no formation), the service picks a
-   shape for them. The pick is weighted at random from the shape weights. The snake's weight grows by
-   `SnakeWeightPerExtraUnbreakable` of itself for each unbreakable on the board beyond `MinMembers`, so a
-   crowded board snakes more often, up to `MaxUnbreakableSnakes` (2) snakes at once: with that many
-   walking, the pick leaves the snake out. It leaves out every shape the level doesn't allow (see "Shapes a
-   level allows" below). It leaves out the shape just held, and `ItemCover` finds no spot
-   unless a bomb, a snipe, a lightning or a gift balloon is on the board. A ring is picked only with
-   `RingMinMembers` (4) unbreakables free: with fewer it finds no spot. A spinner takes five when five or more are
-   free and `SpinnerMaxMembers` allows, else three, and finds no spot with fewer than three free. If the picked shape fits nowhere, the service tries the next one. If nothing fits, nothing forms and the unbreakables roam as usual. A
-   formation takes at most `MaxMembers` (a horizontal line, `HorizontalMaxMembers`); an item cover takes
-   three to six, a ring four or five (`RingMinMembers`, `RingMaxMembers`), never six, and a spinner three or five. While `MinMembers` or more are still free after it, they form another one.
-3. **Moving in.** The service hands each member's move to the balancer's relocate routine. That is the
-   same routine roam jumps use, so the members glide in at their normal speed. Each member is marked
-   in formation (`IWriteableFormationMember.SetInFormation`).
-4. **Holding.** Every shape holds until the board's next reshape, `ReshapeEveryCycles` (6) cycles on. In
+1. **Cycle.** On each cycle the balancer calls `ArrangeOnCycle`. Most cycles do nothing to the formations: only
+   a reshape (the run's first cycle, then every `ReshapeEveryCycles` (6)) takes a template.
+2. **Picking.** `TemplateSelector` picks the template from the catalog (see "Templates" below) for the level's
+   scheduled scenario and number (see "Scenarios" below), the board's count of unbreakables, and how many the
+   board may call: a line's width, none on an extra-colour level, which has no threats and so only re-forms what
+   stands. An unbreakable that awaits a lance's discharge (see "Plowed by a lance" under "Snakes") holds its slot,
+   so the board waits for the next reshape. When no template fits, every formation holds the shape it has
+   until the next reshape, and a cover keeps its balloon.
+3. **Moving in.** Every unbreakable on the board goes into one of the template's formations, in one batch of moves
+   that the balancer carries out at once (`SlotMove`), so a part may stand where another part's member leaves. The
+   template's parts take over the standing formations in order, each keeping its id; a part past them takes up a
+   new formation, and a formation past the parts is let go with its members all given to the parts. Each member is
+   marked in formation (`IWriteableFormationMember.SetInFormation`) and is never marked out on the way, even for a
+   moment. A balloon on a slot of the template goes, in the same batch, to the nearest slot a member left or empty
+   slot the template doesn't use; those on the members' slots go first, so every member lands on a free slot, and
+   one on a slot called from the spawner (below) takes what is left. A snake part lines up as a row and sets off east or west at random; a ring or a spinner starts
+   turning, either way at random.
+4. **Calling.** A part may have more slots than the board has unbreakables for. For each such slot that is empty
+   the service asks `IUnbreakableCaller.Call(slot)`, which makes an unbreakable at once that rises from below the
+   slot's column straight to it (`CalledUnbreakables`, `Balloon/Spawner/README.md`) and hands it back. The service
+   takes it into its part there and then: in formation and anchored, even while it rises. The calls are part of the
+   same arrangement as the moves, before the toughs gather, so nothing takes a called slot first. A slot a
+   balloon still holds calls no one, and its part stands without it. A formation with a called member still
+   rising takes no step or turn until it lands, so the rise and the step never pull it two ways.
+5. **Holding.** Every shape holds until the board's next reshape, `ReshapeEveryCycles` (6) cycles on. In
    between, nothing moves but a snake's steps and the rings' and spinners' turns, each the one way it started
    unless boxed in (see "The clock" for the board-wide turn back, which is off).
-5. **Changing.** On the next reshape every formation changes, all of them together. Each member first rolls `JoinSnakeChance` (0.35) to
-   leave for the tail of the unbreakable snake with the most room, while it has room (`MaxMembers`), among the
-   snakes that have already taken their shape on this reshape (one still to change may turn into something
-   else): the
-   joiners fly in one batch to a line of slots on from the tail, away from its body, each balloon on that
-   line going to the slot a joiner left, so snakes grow from the other formations rather than new ones
-   forming. Then a new shape is planned for the members left and any free unbreakables. When the formation
-   changing is a snake done walking, a ring is `RingWeightAfterSnake` (4) times likelier, and the snake coils
-   into it from its head (see "Rings" below). A formation with a
-   member a lance plowed (see "Plowed by a lance" below) holds its shape until the reshape after the
-   discharge. Members that stay in the formation are never marked out, even for a
-   moment. Members the new shape doesn't need turn red and roam again, each once it has rested. If no shape fits, the formation
-   breaks up.
-6. **Breaking up.** The service watches `SlotGrid.OnChanged`. When a member leaves the grid (it was
-   pierced, or the board was cleared) it drops out of its formation. If fewer than `MinMembers` are left
-   in that formation, the rest are released at once. The other formations stand. The next line's balance,
-   or the timed pulse, floats the released ones up. The service never moves a lone one itself; the
-   balancer does, one a cycle. `ResetRun` releases everything.
+6. **Losing members.** The service watches `SlotGrid.OnChanged`. When a member leaves the grid (it was pierced,
+   or the board was cleared) it drops out of its formation. The rest stay standing, where they are, until the next
+   reshape takes them into a template they have the numbers for; a formation is let go only when none is left. A
+   formation with a member a lance plowed holds its shape until the reshape after the discharge. `ResetRun`
+   releases everything.
 
-## Shapes a level allows
+## Scenarios
 
-A level says which shapes its unbreakables may form: `IActiveLevelParameters.Current.AllowedFormationShapes`
-(`Configuration/Level/`). The level generator allows the snake alone on the meadow and every shape in the sky
-and on the water (`Plans/PLAN-MeadowMushrooms.md`). So no ring and no spinner forms on the meadow. `FormationShapes.All` holds both.
-The service reads it at the start of each shape plan, and a
-shape that is not allowed weighs 0 (`WeightOf`): it is never picked, and never kept as the last resort.
-Where the cheats compile in, `CheatState.FormationShapes`, when set, stands in for the level's set: the
-README film (`Editor/ReadmeShotCapture`) pins each formation shot's shape with it.
+A level carries the scenario it is scheduled in (`IActiveLevelParameters.Current.ScheduledScenario`, a
+`ScenarioKind`, in `Configuration/Level/`): the kind of its stretch, whatever the backdrop is showing. The
+catalog deals its templates by it (`FormationScenarios` on each template): the meadow's templates are
+snakes only (`Plans/PLAN-MeadowMushrooms.md`), the sky's and the water's every other shape. The service
+reads it with the level's number each time it picks. A level the generator didn't make (a debug preset) plays on
+the sky.
 
-What follows on a snake-only level, with no other change to the rules:
+On the meadow a snake part is laid as a row, like a horizontal line, and sets off along it, so each reshape lines
+the snakes up again rather than carrying the walking ones through.
 
-- Free unbreakables form snakes, up to `MaxUnbreakableSnakes`. Past that cap they have no shape to form, so
-  they stay loose and roam. No cap is lifted for them.
-- A snake at a reshape has no other shape to change to. It is planned again as a snake, the last resort: it
-  lines up as a row once more and takes in free unbreakables up to `SnakeMaxMembers`.
-- A line or an item cover left standing from the level before holds until the next reshape. Then it turns into a snake,
-  or, with the snakes at their cap, breaks up.
-- With no shape allowed at all, nothing forms and a formation breaks up on the next reshape.
+Where the cheats compile in, `CheatState.FormationShapes`, when set, keeps the board to the templates made of
+those shapes alone, on any level: the README film (`Editor/ReadmeShotCapture`) pins each formation shot's shape
+with it. `CheatState.KeepFormations` makes the unbreakables put down take up a template on the next cycle rather
+than on a reshape, calling none, and no reshape moves a formation while none is free.
 
-The toughs' snake is not a pick, so the level's set does not touch it: toughs carried over from a sky level
-still gather. A meadow level brings no toughs of its own.
+The toughs' snake is not part of a template, so the scenario does not touch it: toughs carried over from a sky
+level still gather. A meadow level brings no toughs of its own.
 
 ## Snakes
 
-A snake forms as a row, like a horizontal line, of at most `SnakeMaxMembers`. It sets off along the row,
+A snake forms as a row, like a horizontal line, of its part's length. It sets off along the row,
 east or west at random, led by the member at that end. From then on it takes `SnakeStepsPerBeat` (2) steps
 a beat, on the beat and the off-beat (every 0.85 s of play), quicker than the tough snake: the balancer asks the service to `StepSnakes`, right before that
 balance's race, or at once in a doomed shot's last glide. The beat is apart from the balancer's 4 s pulse,
 which a pause or a doomed glide starts over; a pause only holds the beat. A snake formed or re-planned on a
-cycle takes its first step on the next tick.
+cycle takes its first step on the next tick, and a snake with a called member still rising waits for it to land.
 
 - The head steps one slot along the snake's heading (`HexCoordinates.Step`, six directions numbered from
   east, clockwise). A balloon there trades places with it, going round the snake to the slot the tail
@@ -158,22 +148,23 @@ cycle takes its first step on the next tick.
   then each plowed one holds its slot (`ProjectileRegistryExtensions.AwaitsDischarge`), and the snake splits
   there: the members ahead of it walk on, on the tick, and it and those behind it wait. With the head
   plowed, the tail end leads. Once the discharge pops the plowed ones, the members behind close up at the
-  next step. A plowed one never joins a formation, falls in behind the tough snake, or roams meanwhile.
+  next step. A plowed one never joins a formation or falls in behind the tough snake meanwhile, and a reshape waits for it.
 - Boxed in (by toughs, other unbreakables, anchored or static actors, the edges), the snake turns round in
   the same tick and its tail leads the way back. Only boxed in at both ends does it miss a step, and it
   tries the other end on the next tick.
 
 Members stay anchored and blue as they walk (`IFormationMember.Walking`), and the board settles around
 each step in the same pulse. The snake keeps the row's limits: never in the bottom
-`HorizontalBottomClearance` rows. Like any formation it changes shape on the board's reshape, breaks below
-`MinMembers`, and calls reinforcements while untouched.
+`HorizontalBottomClearance` rows. Like any formation it is made again on the board's reshape, and keeps
+the rest of its members standing when some are popped.
 
 The shot solver predicts the pulse's rise but not a snake's step, so a shot that meets a step mid-flight
 can play out differently from its prediction.
 
 ## Rings
 
-A ring is four or five unbreakables (`RingMinMembers`, `RingMaxMembers`) standing in neighbouring slots round
+A ring is up to five unbreakables, the count its part asks for (the starter catalog's is four; `FormationRing.MostMembers`
+is five, and `RingMinMembers` and `RingMaxMembers` bound only a ring planned by shape alone), standing in neighbouring slots round
 one slot, its **centre**. A slot has six neighbours, and a ring never takes all six, so a gap always stays
 open for a shot to reach the centre through as the ring comes round. The plan (`FormationPlanner`,
 `FormationRing`) tries each of the six arcs round a centre: the arc's first slot is the neighbour in one
@@ -194,14 +185,10 @@ direction (`HexCoordinates.Step` numbers the six from east, clockwise) and the r
   member a lance plowed stops the whole ring until the discharge (see "Plowed by a lance" under "Snakes"),
   since the ring turns as one. The no-wall rule (see "Rules a formation keeps") applies to each turn: a turn
   that would link the board from wall to wall is as good as blocked.
-- **Holding and changing.** A ring holds until the board's next reshape, then changes shape like any other
-  formation, and drops out of its formation below `MinMembers` like any other.
-- **After a snake.** A snake done walking leans toward a ring: its ring weight is multiplied by
-  `RingWeightAfterSnake` (4). It then coils in from its head: the planner keeps only the arcs that have the
-  head's slot at one end, so the head keeps its slot (a member on a formation slot always does), and the ring
-  starts turning the way that leads the head into the open slot, so the arc follows it round. With no such
-  arc, any arc that holds the head's slot will do. The 4-to-5 rule applies as for any ring: the snake's
-  members and the free unbreakables together must number four at least, and the ring takes five at most.
+- **Holding and changing.** A ring holds until the board's next reshape, when its members go into the next
+  template, and keeps the rest standing if some are popped, like any other formation.
+- **Keeping clear.** A ring keeps every slot it sweeps as it turns clear of the template's other turning parts, so
+  two rings, or a ring and a spinner, never turn into each other.
 
 The shot solver predicts the pulse's rise but not a ring's turn, as it does not predict a snake's step.
 
@@ -209,7 +196,7 @@ The shot solver predicts the pulse's rise but not a ring's turn, as it does not 
 
 A spinner is a straight line of three or five unbreakables through one slot, its **centre**, which the member in
 the middle holds. On a hex grid a line through a slot is the flat one or one of the two diagonals. It has five
-members when five or more are free and `SpinnerMaxMembers` allows, else three. It turns about its middle member,
+members or three, as its part asks (`SpinnerMaxMembers` bounds only a spinner planned by shape alone). It turns about its middle member,
 the way a clock hand turns about its pin.
 
 - **Turning.** On every beat (`TurnOnTheBeat`) the line turns 60° about the middle member: flat, one diagonal, the
@@ -232,8 +219,9 @@ the way a clock hand turns about its pin.
 - **Heading.** Each member except the middle one heads along its own arc round the centre, the way it is turning,
   and is marked walking. The middle member keeps the heading it has and is not marked walking.
 - **Holding and changing.** A spinner holds until the board's next reshape (6 cycles are 12 beats, two whole
-  turns, so it stands as it formed unless it was boxed in on the way), weighs `SpinnerWeight` (1) in the pick,
-  then changes shape like any other formation, and drops out of its formation below `MinMembers` like any other.
+  turns, so it stands as it formed unless it was boxed in on the way), then its members go into the next
+  template, and the rest stand if some are popped, like any other formation. It keeps clear of the slots the
+  template's other turning parts sweep.
 
 The shot solver does not predict a spinner's turn either.
 
@@ -242,7 +230,7 @@ The shot solver does not predict a spinner's turn either.
 The board's toughs and toughers (`ToughBalloonModel`, an `IArmouredFormationMember`) are one body: a
 single snake of their own. It walks through the board as an unbreakable snake does, but slower, on a clock
 of its own: a step every `ToughSnakeStepSeconds` (1.5 s) of play, held by a pause or a doomed glide
-(`BalloonBalancer`). And it keeps to one row near the top, where an unbreakable snake roams.
+(`BalloonBalancer`). And it keeps to one row near the top, whereas an unbreakable snake may walk anywhere above the bottom rows.
 Toughs never join an unbreakable formation, and unbreakables never join theirs.
 
 - **Starting as one body.** The initial fill deals the toughs side by side on one line
@@ -296,9 +284,9 @@ Toughs never join an unbreakable formation, and unbreakables never join theirs.
 - **Keeping its shape.** The snake never re-orders: each member walks into the slot the one ahead of it
   left, a tough that's hit keeps its place, and one that joins stays at the tail. Boxed in, the snake
   turns round like any snake, its tail leading, and walks on in the same order.
-- **Walking until the last pops.** The tough snake has no other shape to change to, so it never holds or
-  re-plans, and it doesn't break below `MinMembers`: it walks on with whoever is left. When its last
-  member pops it ends, and the toughs on the board start another at once. It calls no reinforcements.
+- **Walking until the last pops.** The tough snake has no template to take up, so it never holds or
+  re-plans: it walks on with whoever is left. When its last member pops it ends, and the toughs on the board
+  start another at once. Nothing calls toughs to it.
 - **No wall from toughs.** A tough gives way to enough hits, so it never counts toward the wall across the
   board (`ShotWall.Walls`), and the tough snake's step skips that check.
 
@@ -321,53 +309,35 @@ content, `ITransitionOutgoingContent`); each drops once either balloon is popped
 with a faint checker along it (`Colour` and `Checker Colour`, `Checks Per Unit`), so it reads as textured; the
 checker is tiled along the line, so it follows the spring as it swings, not the screen.
 
-## Reinforcements
-
-A formation the player doesn't break calls for help. Reinforcements still count waves, not cycles, since
-they arrive with a wave's first line: at each wave start (`RollReinforcementsAtWaveStart`), every formation
-that has had no member pierced since it formed rolls `ReinforcementChance`, eased while the player is in need
-(`Game/Assist/ThreatEase`: half as likely on the last heart). Each success calls in one more unbreakable.
-A formation sits out the roll at the end of the wave it formed in, so the player always gets a whole wave to
-answer it. A formation
-keeps its record through shape changes: once pierced, it never calls again.
-
-The service only counts the calls (`IFormationReinforcements`). `BalloonSpawner` takes them right after
-the formations arrange, since both run at the wave's first line, and adds that many unbreakables to the
-line. They enter like any other balloon. They don't count against the level's own unbreakable cap or wave
-quota. Instead, at most `ReinforcementCeiling` of them are on the board at once (`ReinforcementPlan`).
-Calls past the ceiling, or past the line's open places, are dropped. On the board they are ordinary
-unbreakables: they roam, and once two are free they form a formation of their own.
-
 ## Rules a formation keeps
 
 - **Room on a full board.** A formation slot must be empty, already hold one of the unbreakables it is
   planning with, or hold a balloon that can trade places (one that moves and nothing holds:
   `SnakeWalk.CanPassThrough`). That balloon goes to the nearest slot a member left, in the same batch, so a
-  full board doesn't keep the free unbreakables apart and red. Each balloon moved counts as
+  full board doesn't keep a template from standing. Each balloon moved counts as
   `FormationPlanner.DisplacedBalloonCost` (3) slots of travel, so where there is room the formation takes it
   instead. A formation never plans over another formation's members, toughs, or anything anchored or
   static.
 - **Spawn room.** It never uses the bottom `BottomClearance` rows, so spawn lines always have room to
   enter.
-- **No wall across the board.** Every formation keeps its own row short, but two of them, or one and a
-  roamer, could still meet: a row of three beside a snake of four fills a seven-wide row, and two lines one
-  row apart can touch end to end. So nothing that moves an unbreakable may link the board's unbreakables
-  (and deflectors) from one side wall to the other (`Slots/Grid/ShotWall`). The planner drops every spot
-  that would, a snake's head turns away from a step that would, a ring's or a spinner's turn that would is refused (it
-  turns back, or misses the beat), and `BalloonBalancer`'s lone move drops
-  the landing slots that would (`DropWallClosingSlots`). A board some other way walled already (the balance
+- **No wall across the board.** Two formations could still meet: a row of three beside a snake of four fills a
+  seven-wide row, and two lines one row apart can touch end to end. So nothing that moves an unbreakable may link
+  the board's unbreakables (and deflectors) from one side wall to the other (`Slots/Grid/ShotWall`). The planner
+  drops every spot that would (a long row is kept from spanning the board by this check alone, since a template's
+  length is its own), a snake's head turns away from a step that would, and a ring's or a spinner's turn that
+  would is refused (it turns back, or misses the beat). A board some other way walled already (the balance
   race floating unbreakables up, say) is no reason to freeze them, so then the check stands aside.
-- **Rows stay up and short.** A horizontal line never uses the bottom `HorizontalBottomClearance` rows,
-  and takes at most `HorizontalMaxMembers`: close to the cannon, or across the board, a wall shuts the
-  player out. Diagonals leave lanes open, so they keep `BottomClearance` and `MaxMembers`. The
-  unbreakables a row leaves out are free to form their own. A spinner is the one exception: its flat phase is a
+- **Rows stay up.** A horizontal line, a snake's row and a level tube never use the bottom
+  `HorizontalBottomClearance` rows: close to the cannon, or across the board, a wall shuts the
+  player out. Diagonals leave lanes open, so they keep `BottomClearance`. Their lengths are their parts', and
+  `HorizontalMaxMembers`, `SnakeMaxMembers` and `MaxMembers` bound only a shape planned alone. A spinner is the one exception: its flat phase is a
   line across the board, and a flat line of five on the six-column board is one slot short of full width for one
   beat in three. That is accepted for this shape (the owner asked for lines of three or five). The spinner's centre
   keeps above `HorizontalBottomClearance`, and the per-turn wall check still refuses a turn that would link the two
   side walls.
 - **A cover is a shield against the cannon.** `ItemCover` stands around a balloon carrying a bomb, a snipe
-  or a lightning (the items that hit hardest; the others are left open). It takes three to six of the free
-  unbreakables, whatever `MaxMembers` says, and fills the item's neighbours in order: the two below it,
+  or a lightning (the items that hit hardest; the others are left open). It takes three to six unbreakables,
+  as its part asks, and fills the item's neighbours in order: the two below it,
   toward the cannon, then its two sides, and the two above only once those are taken. Six surround it.
   With an odd count it tries the left and the right side both and keeps the cheaper. A neighbour off the
   board is shielded by the edge, so the cover skips it; a corner with fewer than three neighbours on the
@@ -375,7 +345,7 @@ unbreakables: they roam, and once two are free they form a formation of their ow
   never looks for a spot of its own.
 - **A cover prefers a gift.** A cover also stands round a gift balloon: any of the four reward balloons
   (`BalloonType.IsReward`: golden, heart, disco ball, nuke; `Balloon/Reward/README.md`), filled in the same
-  order. The shape and its setting keep their names (`ItemCover`, `ItemCoverWeight`), which tests, plans and the levels' allowed shapes already use. When both a gift
+  order. The shape keeps its name (`ItemCover`), which tests and plans use. When both a gift
   and an item carrier could be covered, the gift's spot counts as cheaper by `GiftCoverPreference` (2)
   slots of travel for each member the cover takes (the owner's ask, 2026-11-19). A spot's cost is the slots
   its members travel to it plus `DisplacedBalloonCost` (3) for each balloon they move, so the number reads
@@ -405,12 +375,12 @@ unbreakables: they roam, and once two are free they form a formation of their ow
   from the plan, before the first member has set off, and while the cover holds that shape, lost members or
   not. A cover never plans round a balloon another cover holds, so one cover at most holds a balloon.
 - **When a host is let go.** On the board's reshape (before its next shape is planned, so a line may
-  trade the balloon out, and a cover planned again round it holds it again at once), when the cover breaks,
+  trade the balloon out, and a cover planned again round it holds it again at once), when the cover is let go,
   when formations are switched off, and on a run reset. A host that outlives its cover is free again at that
   moment. A formation's host is written in two places only (`HoldHost`, `LetHostGo`), and each rebuilds
-  `CoveredHosts`, so the list never names a balloon no cover holds, whatever the caller does next (a cover
-  let go on a reshape may then find no shape to change to and be set loose). Nothing that balances the board moves a held host, and the service's own moves ask the same
-  question (`SnakeWalk.CanPassThrough`): a snake turns aside from it, a joiner's line and a closing gap go
+  `CoveredHosts`, so the list never names a balloon no cover holds, whatever the caller does next (when
+  a reshape finds no template, each cover holds its balloon again). Nothing that balances the board moves a held host, and the service's own moves ask the same
+  question (`SnakeWalk.CanPassThrough`): a snake turns aside from it, a closing gap goes
   round it, and no formation plans over its slot. What still takes one off its slot does so on purpose: a pop
   (the shot, an item, a nuke's blast, which spares only reward balloons), the level's ascent, and the
   clearing of a run. The service checks on every change of the grid, its own moves included, and lets a host
@@ -433,7 +403,6 @@ cover holds (`BalloonModelBase.IsAnchored`: held by a cover, or the model's own 
 for an unbreakable or a tough and an armed fuse for the nuke). Everything that moves balloons leaves an
 anchored actor in its slot:
 - the balance race (`BalancePlanner`) and `BalloonBalancer.HasPossibleMove`,
-- the lone move, and the model's own `TryPickRelocation`,
 - `PressurePropagation`, where an anchored actor blocks the shove the way a static actor does,
 - the shot solver. `ShotBoardGather` copies the flag into `BalanceProfile.Anchored`, and
   `ShotSimDynamicActor` reports it, so the solver's predicted pulses leave anchored balloons in place too.
@@ -453,15 +422,14 @@ one outline the way metaballs do. A ring lights only as its member draws close t
 while the nearest is past `FadeDistance` (2.2 world units), full at `FullDistance` (0.8, about one slot
 apart). So members gliding in to form a line brighten and merge as they arrive, and a snake's rings flow
 along with it as it walks. Unlike the blue lights, the ring counts a member from the moment it is assigned,
-gliding in or not, since the drawing together is what it shows. Lone unbreakables and toughs never glow.
+gliding in or not, since the drawing together is what it shows. A member with no fellow of its formation left, and the toughs, never glow.
 
-A ring never just vanishes. Once its member is disconnected, for whatever reason (it leaves the formation
-and turns red, its partner leaves or pops so it is left alone, it pops itself, or the board is cleared at a
-level's end or a run reset), the ring dissolves over `DissolveSeconds` (0.6). It keeps the brightness it
+A ring never just vanishes. Once its member is disconnected, for whatever reason (its partner
+pops so it is left alone, it pops itself, or the board is cleared at a level's end or a run reset), the ring dissolves over `DissolveSeconds` (0.6). It keeps the brightness it
 had, its line erodes along a world-space noise with a brighter edge where it eats, and it draws back into
 its member, so a merge with its neighbours eases off rather than snapping apart. A ring whose balloon has
-gone dissolves where the balloon was last. Joining works the same way in reverse: when a member forms up,
-rejoins or joins a snake's tail, its ring dissolves in over the same time at its full brightness, its line
+gone dissolves where the balloon was last. Joining works the same way in reverse: when a member is taken
+into a formation, its ring dissolves in over the same time at its full brightness, its line
 filling in along the noise as it grows out of the member and eases into the merge. A member that reconnects
 mid-dissolve comes back from where it had got to.
 
@@ -507,9 +475,8 @@ standing as they did changes nothing and allocates nothing.
 
 Past the shader's 24 rings the field leaves out the rings that lit last, and a host's ring lights after its
 members' (they are listed first), so a host's would be the first of its cover to go, which puts the notch
-back. This is left as it is: the board does not get there. A generated level caps its own unbreakables at 4
-(the catalogue's count curve) and `ReinforcementCeiling` adds 4 at most, so 8 unbreakables stand at once, in
-at most two covers: 10 rings, and a few more for the 0.6 s a popped member's ring takes to dissolve. Reaching
+back. This is left as it is: the board does not get there. The board holds the last template's total at
+most, 8 in the starter catalog, in at most two covers (three members at least each): 10 rings, and a few more for the 0.6 s a popped member's ring takes to dissolve. Reaching
 24 would take, say, 21 unbreakables in formation and three hosts. If the caps are ever raised that far, give
 the hosts' rings precedence in `FormationGlowField.Write`.
 
@@ -552,7 +519,9 @@ nothing else fits. Parts are planned with the caller's spot picks, or the cheape
 later part no room. Each part's plan lists its slots in laid-out order, its unbreakables' slots, and the slots
 left for unbreakables to be called.
 
-The reshape doesn't use templates yet; the plan's later phases move it over to them.
+A template's total is what the board holds after a reshape, so the unbreakables climb on their own: the next
+reshape picks from that total up, until the player cuts them down. Only the catalog says how many unbreakables
+stand; the level generator deals none. Before the catalog's first level no template matches, so none stands.
 
 ## Settings
 
@@ -561,31 +530,27 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
 - `Enabled` (all formations, tough snakes too)
 - `ToughSnakes` (on: the toughs walk as one snake. `ToughSnakeMinMembers` (2) toughs on the board start it, it steps
   every `ToughSnakeStepSeconds`, and it keeps out of the bottom `HorizontalBottomClearance` rows)
-- `MinMembers` (2) and `MaxMembers` (5)
+- `Templates`: the catalog (see "Templates" above)
+- `MinMembers` (2) and `MaxMembers` (5): the counts of a formation planned by shape alone (`FormationPlanner.TryPlan`,
+  which only its tests use)
 - the clock: `BeatSeconds` (1.7: seconds of play between beats), `BeatsPerCycle` (2, so a cycle is 3.4 s),
   `ReshapeEveryCycles` (6: cycles between the board's reshapes, 20.4 s) and `SnakeStepsPerBeat` (2: an
   unbreakable snake steps on the beat and the off-beat, every 0.85 s)
-- `LoneHoldCycles` (3, a lone unbreakable's rest between moves)
-- `BottomClearance` (2) and `HorizontalBottomClearance` (4, for horizontal lines)
-- `HorizontalMaxMembers` (3, for horizontal lines; an item cover takes three to six)
-- `SnakeMaxMembers` (4)
+- `BottomClearance` (2) and `HorizontalBottomClearance` (4, for rows)
+- `HorizontalMaxMembers` (3, for horizontal lines planned by shape alone) and `SnakeMaxMembers` (4, likewise)
 - `ToughSnakeStepSeconds` (1.5: seconds of play between the tough snake's steps, its own clock apart from the beat)
 - `ToughSnakeRow` (1: the row the tough snake climbs to and slides along, counted from the top)
 - `SpotChoices` (3)
 - `GiftCoverPreference` (2: slots of travel, for each member, that a cover's spot round a gift balloon counts
   as cheaper than one round an item carrier; 0 for no preference)
-- `ReinforcementChance` (0.35, eased in need by `Game/Assist/ThreatEase`) and `ReinforcementCeiling` (4)
-- the ring: `RingMinMembers` (4), `RingMaxMembers` (5; of the six slots round a centre one always stays
-  open), and the weights below
-- the spinner: `SpinnerMaxMembers` (5; 3 or 5, a line with as many on each side of its middle member)
+- the ring: `RingMinMembers` (4) and `RingMaxMembers` (5; of the six slots round a centre one always stays
+  open), for a ring planned by shape alone
+- the spinner: `SpinnerMaxMembers` (5; 3 or 5, a line with as many on each side of its middle member), likewise
 - `TurnReverseEveryCycles` (0: cycles between the beats on which every ring and every spinner turns the other way,
   all together; 0 never turns back by itself, so each turns one way until the board's reshape)
-- the shape weights: horizontal 1, each diagonal 1, item cover 2 (round an item carrier or a gift), snake 0.25
-  (so a snake is the rarest pick), ring `RingWeight` 1, spinner `SpinnerWeight` 1, and `RingWeightAfterSnake` (4: the ring's weight
-  multiplier when the formation changing is a snake done walking)
-- `MaxUnbreakableSnakes` (2: a formation that would make a third picks another shape; 0 sets no cap)
-- `JoinSnakeChance` (0.35: each member of a formation changing shape flies to a snake's tail instead)
-- `SnakeWeightPerExtraUnbreakable` (0.25: the snake's weight 1.25x with one unbreakable past `MinMembers`, 1.5x
-  with two)
 
-The design and its open risks are in `Plans/PLAN-UnbreakableFormations.md`.
+Each template carries its own weight and says how many snakes and unbreakables stand; the settings above hold only
+the clock, the clearances and the planner's own limits.
+
+The design is in `Plans/PLAN-FormationCatalog.md` (@ref plan_formation_catalog) and, for the shapes and their
+rules, `Plans/PLAN-UnbreakableFormations.md`.

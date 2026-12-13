@@ -82,9 +82,10 @@ they can score.
 For each combination the driver deals a board on a fixed seed with the clock held at its time of day, lets the bot
 take two of its own best shots on it, so the board is one in play (some of it cleared, the score running),
 then dresses it: the item a cover formation is to gather round first, on the plain balloon nearest the middle,
-then the formation's unbreakables (their shape pinned through `CheatState.FormationShapes`, and formed on the
-next cycle and kept there, `CheatState.KeepFormations`: no reshape moves a formation, free unbreakables form on
-every cycle rather than waiting for a reshape, and no reinforcements come; a deal whose cover goes round
+then the formation's unbreakables (the templates the board may take pinned to that shape through
+`CheatState.FormationShapes`, and taken up on the next cycle and kept there, `CheatState.KeepFormations`: the
+unbreakables put down take up a template on the next cycle rather than waiting for a reshape, none is called, and
+no reshape moves the formations while none is free; a deal whose cover goes round
 something else is dealt again), then the gifts and the items on the plain balloons round the one nearest the
 middle. The bubbles clip's board is dressed on its own: filled with plain balloons, lines held back so the full
 board doesn't spill, two spinners of three put down apart from each other, each on a diagonal, and every slot

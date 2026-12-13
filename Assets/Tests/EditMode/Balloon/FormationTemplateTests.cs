@@ -12,6 +12,7 @@ using NSubstitute;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using static BalloonParty.Tests.Balloon.FormationTestCatalog;
 
 namespace BalloonParty.Tests.Balloon
 {
@@ -586,22 +587,6 @@ namespace BalloonParty.Tests.Balloon
         private static TemplateQuery Query(bool canCall = true, int level = 5, FormationTemplate standing = null)
         {
             return new TemplateQuery(ScenarioKind.Sky, level, canCall ? MostOnTheBoard : 0, standing);
-        }
-
-        private static FormationTemplate Template(string name, params FormationPart[] parts)
-        {
-            return Template(name, FormationScenarios.Sky | FormationScenarios.Water, 1, parts);
-        }
-
-        private static FormationTemplate Template(
-            string name, FormationScenarios scenarios, int fromLevel, params FormationPart[] parts)
-        {
-            return new FormationTemplate(name, scenarios, fromLevel, 1f, parts);
-        }
-
-        private static FormationPart Part(FormationShape shape, int length)
-        {
-            return new FormationPart(shape, length);
         }
 
         private bool PlanPart(

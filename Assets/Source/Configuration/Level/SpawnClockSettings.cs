@@ -36,9 +36,9 @@ namespace BalloonParty.Configuration.Level
         [Tooltip("Seconds of play after a level starts, or a run restarts, before its first line arrives.")]
         [SerializeField] [Min(0f)] private float _graceSeconds = 4f;
 
-        [Tooltip("Lines grouped as one wave. Wave quotas (each balloon type's count-weights curve), roamer " +
-                 "jumps and the item cadence count waves: they were tuned per turn, when a turn brought " +
-                 "this many lines. 1 = every line is its own wave.")]
+        [Tooltip("Lines grouped as one wave. Wave quotas (each balloon type's count-weights curve) and the " +
+                 "item cadence count waves: they were tuned per turn, when a turn brought this many lines. " +
+                 "1 = every line is its own wave.")]
         [SerializeField] [Min(1)] private int _linesPerWave = 3;
 
         [Tooltip("Share of the current wait a ball fired while another is still flying takes off the next " +

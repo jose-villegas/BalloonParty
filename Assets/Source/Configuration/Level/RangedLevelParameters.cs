@@ -1,5 +1,4 @@
 using System;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Slots.Actor.Archetype;
 using UnityEngine;
@@ -57,12 +56,11 @@ namespace BalloonParty.Configuration.Level
         [SerializeField] [Range(0f, 1f)] private float _extraItemChance;
 
         [Tooltip("An extra-colour level: no threats, so formations left from the level before call no " +
-                 "reinforcements either.")]
+                 "unbreakables either.")]
         [SerializeField] private bool _isExtraColorLevel;
 
-        // Not authored: the generator sets it for a meadow level, and a debug preset, which plays on the sky, keeps
-        // every shape.
-        private readonly FormationShapes _allowedFormationShapes = FormationShapes.All;
+        // Not authored: the generator sets it from the level's stretch, and a debug preset plays on the sky.
+        private readonly ScenarioKind _scheduledScenario;
 
         public int BoardLines => _boardLines;
         public RangedInt ItemCadence => _itemCadence;
@@ -77,7 +75,7 @@ namespace BalloonParty.Configuration.Level
         public float SpawnIntervalScale => _spawnIntervalScale;
         public float ExtraItemChance => _extraItemChance;
         public bool IsExtraColorLevel => _isExtraColorLevel;
-        internal FormationShapes AllowedFormationShapes => _allowedFormationShapes;
+        internal ScenarioKind ScheduledScenario => _scheduledScenario;
 
         // IPaletteColorMasked: a range maps its difficulty mix to the level's allowed palette colours.
         int IPaletteColorMasked.ColorMask => _allowedColorsMask;
@@ -90,9 +88,9 @@ namespace BalloonParty.Configuration.Level
             AnimationCurve itemCountWeights, BalloonTypeWeight[] balloonWeights, ItemTypeWeight[] itemWeights,
             GridActorTypeGate[] gridActorGates, int allowedColorsMask, float spawnIntervalScale = 1f,
             bool isExtraColorLevel = false, float extraItemChance = 0f,
-            FormationShapes allowedFormationShapes = FormationShapes.All)
+            ScenarioKind scheduledScenario = ScenarioKind.Sky)
         {
-            _allowedFormationShapes = allowedFormationShapes;
+            _scheduledScenario = scheduledScenario;
             _isExtraColorLevel = isExtraColorLevel;
             _spawnIntervalScale = spawnIntervalScale;
             _extraItemChance = extraItemChance;
@@ -120,7 +118,7 @@ namespace BalloonParty.Configuration.Level
                 _spawnIntervalScale,
                 _isExtraColorLevel,
                 _extraItemChance,
-                _allowedFormationShapes);
+                _scheduledScenario);
         }
 
         private ResolvedGridActorGate[] ResolveGridActorGates(float positionInRange, System.Random rng)

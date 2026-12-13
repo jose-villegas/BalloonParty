@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.GridActors;
@@ -23,7 +22,8 @@ namespace BalloonParty.Configuration.Level
     ///     <para>
     ///         A piece its scenario doesn't allow (<see cref="IContentPiece.AllowedOn" />) is left out before any
     ///         budget is spent. A meadow level also gets its mushrooms (<see cref="MushroomWallsFor" />), which no
-    ///         budget pays for, and lets its unbreakables form only the snake.
+    ///         budget pays for. Every level carries the scenario it is scheduled in, which the formation catalog
+    ///         deals its templates by.
     ///     </para>
     /// </remarks>
     internal static class LevelGenerator
@@ -101,7 +101,7 @@ namespace BalloonParty.Configuration.Level
                 extraColor ? settings.ExtraColor.SpawnIntervalScale : 1f,
                 extraColor,
                 extraColor ? settings.ExtraColor.ExtraItemChance : 0f,
-                stretch.Kind == ScenarioKind.Ground ? FormationShapes.Snake : FormationShapes.All);
+                stretch.Kind);
         }
 
         /// <summary>

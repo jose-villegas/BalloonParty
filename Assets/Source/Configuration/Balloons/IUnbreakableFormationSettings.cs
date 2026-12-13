@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace BalloonParty.Configuration.Balloons
 {
     /// <summary>
-    ///     How unbreakables gather into formations, hold them, pick the next shape, and call in more
-    ///     unbreakables while left alone.
+    ///     How the board's unbreakables stand in formations: the catalog of templates a reshape picks from, the
+    ///     clock they keep, and where each shape may stand.
     /// </summary>
     public interface IUnbreakableFormationSettings
     {
@@ -20,18 +20,18 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Fewest toughs (and toughers) on the board that start the tough snake.</summary>
         int ToughSnakeMinMembers { get; }
 
-        /// <summary>Fewest unbreakables on the board that form up.</summary>
+        /// <summary>Fewest members a formation planned by shape alone (<c>FormationPlanner.TryPlan</c>) takes.</summary>
         int MinMembers { get; }
 
-        /// <summary>Most unbreakables in one formation; the rest roam, or form a formation of their own.</summary>
+        /// <summary>Most members a formation planned by shape alone (<c>FormationPlanner.TryPlan</c>) takes.</summary>
         int MaxMembers { get; }
 
         /// <summary>
         ///     Seconds of play between the unbreakables' beats. An unbreakable snake steps
         ///     <see cref="SnakeStepsPerBeat" /> times a beat. Every <see cref="BeatsPerCycle" /> beats make a cycle,
-        ///     when a lone unbreakable may move; every <see cref="ReshapeEveryCycles" /> cycles the formations form
-        ///     and change shape. It is the board's beat: bubble clusters merge on it too, a share of a beat after
-        ///     each one (<see cref="IRipeBubbleSettings.MergeOffBeat" />).
+        ///     and every <see cref="ReshapeEveryCycles" /> cycles the board takes up a template. It is the board's
+        ///     beat: bubble clusters merge on it too, a share of a beat after each one
+        ///     (<see cref="IRipeBubbleSettings.MergeOffBeat" />).
         /// </summary>
         float BeatSeconds { get; }
 
@@ -39,8 +39,8 @@ namespace BalloonParty.Configuration.Balloons
         int BeatsPerCycle { get; }
 
         /// <summary>
-        ///     Cycles between the board's reshapes. On a reshape every formation changes shape at once and the free
-        ///     unbreakables form up; in between every formation holds its shape, whatever it is.
+        ///     Cycles between the board's reshapes. On a reshape the board takes up a template from the catalog,
+        ///     every unbreakable on it at once; in between every formation holds its shape, whatever it is.
         /// </summary>
         int ReshapeEveryCycles { get; }
 
@@ -48,12 +48,6 @@ namespace BalloonParty.Configuration.Balloons
         ///     Steps an unbreakable snake takes each beat, evenly spaced: 2 steps on the beat and the off-beat.
         /// </summary>
         int SnakeStepsPerBeat { get; }
-
-        /// <summary>
-        ///     Cycles a lone unbreakable (in no formation) stays where it is before it may move again. Only one moves
-        ///     alone per cycle.
-        /// </summary>
-        int LoneHoldCycles { get; }
 
         /// <summary>Bottom rows a formation never uses, so spawn lines always have room to enter.</summary>
         int BottomClearance { get; }
@@ -95,29 +89,6 @@ namespace BalloonParty.Configuration.Balloons
         /// </summary>
         float GiftCoverPreference { get; }
 
-        float HorizontalWeight { get; }
-
-        /// <summary>Pick weight of each of the two diagonals.</summary>
-        float DiagonalWeight { get; }
-
-        /// <summary>
-        ///     Pick weight of a cover. It finds a spot only while a balloon carrying a bomb, a snipe or a lightning,
-        ///     or a gift balloon, is on the board.
-        /// </summary>
-        float ItemCoverWeight { get; }
-
-        /// <summary>Pick weight of a snake.</summary>
-        float SnakeWeight { get; }
-
-        /// <summary>Pick weight of a ring. It forms only from <see cref="RingMinMembers" /> unbreakables or more.</summary>
-        float RingWeight { get; }
-
-        /// <summary>
-        ///     How many times likelier a ring is for a snake done walking: the snake coils into it, its head
-        ///     leading. 1: no likelier than for any other formation.
-        /// </summary>
-        float RingWeightAfterSnake { get; }
-
         /// <summary>Fewest unbreakables a ring forms from.</summary>
         int RingMinMembers { get; }
 
@@ -129,41 +100,10 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Cycles between the beats on which every ring and spinner turns the other way, all together. 0: never.</summary>
         int TurnReverseEveryCycles { get; }
 
-        /// <summary>Pick weight of a spinner. It forms from three unbreakables or more.</summary>
-        float SpinnerWeight { get; }
-
         /// <summary>
         ///     Most unbreakables in a spinner: 3 or 5, a line with as many on each side of the one it turns about.
         /// </summary>
         int SpinnerMaxMembers { get; }
-
-        /// <summary>
-        ///     Added to the snake's weight, as a share of <see cref="SnakeWeight" />, for each unbreakable on the
-        ///     board beyond <see cref="MinMembers" />: the more unbreakables, the likelier a snake.
-        /// </summary>
-        float SnakeWeightPerExtraUnbreakable { get; }
-
-        /// <summary>
-        ///     Most unbreakable snakes on the board at once; a formation that would make one more picks another
-        ///     shape. 0 sets no cap.
-        /// </summary>
-        int MaxUnbreakableSnakes { get; }
-
-        /// <summary>
-        ///     Chance that each member of a formation changing shape on its cycle leaves it and flies to an
-        ///     unbreakable snake's tail instead, while that snake has room (<see cref="MaxMembers" />): snakes grow
-        ///     from the other formations rather than new ones forming.
-        /// </summary>
-        float JoinSnakeChance { get; }
-
-        /// <summary>
-        ///     Chance, at each wave start, that a formation which stood untouched through the last wave calls in
-        ///     one more unbreakable.
-        /// </summary>
-        float ReinforcementChance { get; }
-
-        /// <summary>Most called-in unbreakables on the board at once, on top of the level's own cap.</summary>
-        int ReinforcementCeiling { get; }
 
         /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
         IReadOnlyList<FormationTemplate> Templates { get; }

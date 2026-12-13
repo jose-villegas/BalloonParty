@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.GridActors;
@@ -1337,29 +1336,28 @@ namespace BalloonParty.Tests.Configuration
         }
 
         [Test]
-        public void Generate_OnlyTheMeadow_LimitsItsUnbreakablesToTheSnake([Values(0, 3, 98765)] int runSeed)
+        public void Generate_EveryLevel_KnowsTheScenarioItIsScheduledIn([Values(0, 3, 98765)] int runSeed)
         {
             var settings = ShippedLevelCatalogue.Build();
 
             for (var level = 1; level <= 150; level++)
             {
-                var onTheMeadow = ScenarioSchedule.ForLevel(settings.Scenario, level, runSeed) == ScenarioKind.Ground;
+                var expected = ScenarioSchedule.ForLevel(settings.Scenario, level, runSeed);
                 var result = LevelGenerator.Generate(settings, level, settings.SeedForLevel(level), runSeed);
-                var expected = onTheMeadow ? FormationShapes.Snake : FormationShapes.All;
 
-                Assert.AreEqual(expected, result.AllowedFormationShapes, $"level {level}");
-                Assert.AreEqual(expected, result.Resolve(0f, new System.Random(1)).AllowedFormationShapes,
+                Assert.AreEqual(expected, result.ScheduledScenario, $"level {level}");
+                Assert.AreEqual(expected, result.Resolve(0f, new System.Random(1)).ScheduledScenario,
                     $"level {level}, resolved");
             }
         }
 
         [Test]
-        public void ADebugPreset_AndTheFallbackLevel_AllowEveryShape()
+        public void ADebugPreset_AndTheFallbackLevel_PlayOnTheSky()
         {
-            Assert.AreEqual(FormationShapes.All, new RangedLevelParameters().AllowedFormationShapes);
-            Assert.AreEqual(FormationShapes.All,
-                new RangedLevelParameters().Resolve(0f, new System.Random(1)).AllowedFormationShapes);
-            Assert.AreEqual(FormationShapes.All, new LevelParameters().AllowedFormationShapes);
+            Assert.AreEqual(ScenarioKind.Sky, new RangedLevelParameters().ScheduledScenario);
+            Assert.AreEqual(ScenarioKind.Sky,
+                new RangedLevelParameters().Resolve(0f, new System.Random(1)).ScheduledScenario);
+            Assert.AreEqual(ScenarioKind.Sky, new LevelParameters().ScheduledScenario);
         }
 
         [Test]

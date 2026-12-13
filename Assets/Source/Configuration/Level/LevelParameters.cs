@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.GridActors;
@@ -38,7 +37,7 @@ namespace BalloonParty.Configuration.Level
         private readonly float _spawnIntervalScale = 1f;
         private readonly bool _isExtraColorLevel;
         private readonly float _extraItemChance;
-        private readonly FormationShapes _allowedFormationShapes = FormationShapes.All;
+        private readonly ScenarioKind _scheduledScenario;
 
         private IReadOnlyList<ResolvedBalloonEntry> _balloonPickList = Array.Empty<ResolvedBalloonEntry>();
         private IReadOnlyList<ResolvedBalloonEntry> _simpleBalloonPickList = Array.Empty<ResolvedBalloonEntry>();
@@ -59,7 +58,7 @@ namespace BalloonParty.Configuration.Level
         public float SpawnIntervalScale => _spawnIntervalScale;
         public bool IsExtraColorLevel => _isExtraColorLevel;
         public float ExtraItemChance => _extraItemChance;
-        public FormationShapes AllowedFormationShapes => _allowedFormationShapes;
+        public ScenarioKind ScheduledScenario => _scheduledScenario;
 
         // Not part of the ILevelParameters read surface consumers use — resolver-only.
         internal BalloonTypeWeight[] BalloonWeights => _balloonWeights;
@@ -75,9 +74,9 @@ namespace BalloonParty.Configuration.Level
             BalloonTypeWeight[] balloonWeights, ItemTypeWeight[] itemWeights,
             ResolvedGridActorGate[] gridActorGates, int allowedColorsMask, float spawnIntervalScale = 1f,
             bool isExtraColorLevel = false, float extraItemChance = 0f,
-            FormationShapes allowedFormationShapes = FormationShapes.All)
+            ScenarioKind scheduledScenario = ScenarioKind.Sky)
         {
-            _allowedFormationShapes = allowedFormationShapes;
+            _scheduledScenario = scheduledScenario;
             _isExtraColorLevel = isExtraColorLevel;
             _extraItemChance = extraItemChance;
             _spawnIntervalScale = spawnIntervalScale;

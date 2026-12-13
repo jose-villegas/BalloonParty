@@ -313,7 +313,7 @@ namespace BalloonParty.Game
             builder.RegisterComponentOnNewGameObject<RipeBubbleBurstView>(Lifetime.Singleton, "RipeBubbleBurst");
             builder.RegisterBuildCallback(resolver => resolver.Resolve<RipeBubbleBurstView>());
             builder.RegisterEntryPoint<UnbreakableFormationService>().AsSelf().As<IRunResettable>()
-                .As<IFormationReinforcements>().As<IToughSnakeBody>().As<ICoveredHosts>();
+                .As<IToughSnakeBody>().As<ICoveredHosts>();
             builder.RegisterEntryPoint<NukeOdds>().As<INukeOdds>().As<IRunResettable>();
             builder.RegisterEntryPoint<RewardBalloonService>().As<IRewardBalloonRequests>().As<IPlatedRewardsOnBoard>()
                 .As<IRunResettable>();
@@ -353,6 +353,7 @@ namespace BalloonParty.Game
             builder.Register<BalloonControllerContext>(Lifetime.Singleton);
             builder.Register<BalloonPlacementResolver>(Lifetime.Singleton);
             builder.Register<BalloonFactory>(Lifetime.Singleton);
+            builder.Register<CalledUnbreakables>(Lifetime.Singleton).As<IUnbreakableCaller>();
             // Ahead of everything that reads it: HitPipeline writes it, audio and the hold controller
             // read it. Its own counters reset on ProjectileLoadedMessage, so start order only has to
             // beat the first shot, but keeping it early makes the dependency direction obvious.

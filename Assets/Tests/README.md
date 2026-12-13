@@ -502,7 +502,7 @@ The pure rules of `Plans/PLAN-MeadowMushrooms.md`: phase 1's chain rule and kick
 | Every layout: the walls of its count; caps within the budget, with two slots left to the bushes and no slot twice; every wall one to three caps in a line of neighbouring slots; a wall of one cap only where the board cannot be filled without it (none on two and three walls, one on four); its walls the spacing apart (the nearest any stand is the lattice's next step, 1.98) and off the columns and rows kept clear | 12 | A hand edit or a bad bake: overlapping walls, a cap on an edge, a board over the cap budget |
 | A cap packs to one number and comes back the same | 1 | The generated file read as other slots than were baked |
 
-### Meadow mushrooms, generation (in `LevelGeneratorTests`, `LevelGenerationSettingsTests`, `UnbreakableFormationServiceTests`) — 59 cases
+### Meadow mushrooms, generation (in `LevelGeneratorTests`, `LevelGenerationSettingsTests`, `UnbreakableFormationServiceTests`) — 50 cases
 
 Phase 2 of `Plans/PLAN-MeadowMushrooms.md`: what a generated level says about the meadow, and the formation service obeying it. Written with the phase and not yet run in the Editor.
 
@@ -513,11 +513,10 @@ Phase 2 of `Plans/PLAN-MeadowMushrooms.md`: what a generated level says about th
 | `MushroomWallsFor` (the gate counts walls of caps): 2 on a stretch of one; 2 to 4 over stretches of 2 to 6 levels, a half rounding up; in range, never shrinking and ending on the most for every length to 40; none off the meadow; the range read from the settings, an inverted or empty one included | 12 | A wall short on a rounding, a divide by zero on a one-level stretch, a constant in place of the setting |
 | Generated levels: the pinned meadow 16 to 19 has 2, 3, 3, 4 walls and the sky either side none, resolved counts included; the shipped schedule over 200 levels and three run seeds has mushrooms only on the meadow, 2 on a stretch's first level and 4 on its last; a schedule of one-level meadows has 2 each; an extra-colour level on the meadow has none | 8 | Mushrooms off the meadow, a count that follows the roll instead of the stretch |
 | Bushes of 8 to 12 beside 2, 3, 3 and 4 walls under a limit of 9 come out 3, 2, 2 and 2: the limit less the most caps those walls may hold (6, 7, 7, 7), never under two; under limits of 6, 7, 9 and 12 the bush gate takes what the caps leave or is dropped, and the mushrooms keep their walls | 7 | Bushes and caps over the shared limit, a negative bush count, mushrooms giving way |
-| A level allows the snake alone on the meadow and every shape elsewhere, resolved or not; a debug preset and the fallback level allow every shape | 4 | The sky losing its lines and covers, or a preset forming nothing |
+| A level knows the scenario it is scheduled in (`ScheduledScenario`), resolved or not, for every level and run seed; a debug preset and the fallback level play on the sky | 4 | The meadow dealt the sky's templates, or a preset taking none |
 | A Mushroom entry in the catalogue is never picked, spends no budget, and the validator reports it | 4 | The meadow carrying its mushrooms twice |
-| The formation service on a snake-only level forms a snake whatever the roll; allowed every shape it picks the horizontal, each diagonal and the snake by the roll; allowed one line shape it forms that one though the roll lands on the snake | 11 | The level's set ignored, or read against the wrong shape's bit |
-| No shape allowed: nothing forms on the cycle or the beat and nothing moves. Past the snake cap on a snake-only level the unbreakables left over stay loose | 2 | A crash with an empty pick, or a cap lifted for the meadow |
-| A snake done holding on a snake-only level stays a snake and takes in a loose unbreakable; a line left from a level that allowed it turns into a snake at the end of its hold, or is set loose when no shape is allowed | 3 | A line planned again as the last resort on a level that does not allow it |
+| The formation service asks the catalog by the level's scheduled scenario: on the meadow a reshape takes only snake templates, in the sky and on the water the others | 4 | The level's scenario ignored, or a snake template dealt in the sky |
+| With no template that fits, every formation holds until the next reshape and nothing moves | 3 | A crash with an empty pick, or a board reshuffled with no template |
 
 `Generate_EveryCataloguePiece_IsInOnItsUnlockLevel...` now holds a piece to its unlock level only where its scenario allows it, and names the one the fixture holds back: Tougher, which unlocks on the first meadow level. The cloud and bush tests that ran on meadow levels pick their own gate out of the level's, since a meadow level now carries a mushroom gate too.
 
@@ -981,6 +980,20 @@ Tests the directed pressure search (`TryResolve`) — a board-up shove propagati
 | Relocation terminals (nearest/farthest) end the chain | 3 | Relocator not vacating, or wrong gap picked |
 | Puff at entry seeds the balloon above it | 1 | Traversability seeding regression blocks relief |
 
+### Formation templates on the board (in `UnbreakableFormationServiceTests`, `RingFormationServiceTests`, `SpinnerFormationServiceTests`, `ToughSnakeTests`, `BalloonBalancerTests`, `ShippedEarlyLevelsTests`) — 47 cases
+
+Phase 2 of `Plans/PLAN-FormationCatalog.md`: a reshape takes a template from the catalog, moves every unbreakable into it in one batch and calls the ones it lacks through `IUnbreakableCaller` (faked by `FakeUnbreakableCaller`; the catalogs are built with `FormationTestCatalog`).
+
+| Area | Tests | What could break |
+|---|---|---|
+| Picking: only templates of the board's count or more, never a smaller one; none from an empty catalog; by level number and scheduled scenario; a ring of four never for five; on an extra-colour level exactly the board's count and no calls; calls capped at a line's width; the two cheats | 14 | An unbreakable left out of every formation, the meadow dealt the sky's templates, or a bonus level calling more |
+| Moving in: every unbreakable taken and anchored, all moves in one batch; a balloon on a called slot moved off or left with the slot uncalled; a member on a called slot sent elsewhere on a full board leaves no two actors on a slot; parts take the standing formations in order, keeping ids; a template holds until the next reshape | 8 | Two actors on one slot, a formation id jumping to other members, or a reshape between reshapes |
+| Calling: an empty board calls the whole template; the caller's unbreakable joins its part; nobody arriving, a tough answering, or every call unanswered leaves the part short or gone; the toughs' line never takes a called slot first; rings and spinners call their missing members | 9 | A part standing short with a slot free, an empty formation asking for turns, or a tough in a formation's slot |
+| Rising: a snake, ring or spinner with a called member still rising takes no step or turn until it lands; a called snake member is ordered head to tail; one popped while rising is dropped and the rest walk or turn on; a ring taken up again picks its direction anew | 8 | A member pulled two ways by its rise and a step, or a formation frozen by a member that is gone |
+| Losing members: the rest stand until the next reshape; a formation left with none is released; a cover with no member frees its balloon, one with a member left still holds it | 4 | A formation breaking up between reshapes, or a covered balloon held by nobody |
+| The clock: a cycle falls due on an empty board, and the template it picks is arranged in the balance that follows | 2 | No first template ever called |
+| The tough snake is never taken into a template; no debug preset or catalogue piece deals the unbreakable | 2 | Lone unbreakables back on the board |
+
 ### `FormationGlowFieldTests` — 24 tests
 
 The formation glow's field (`Balloon/View/FormationGlowField`): which rings light and how brightly, how a disconnected ring dissolves instead of vanishing, where the shader's rings join, and that they join only within a formation.
@@ -1027,7 +1040,7 @@ The balloon an item cover stands round (its host), from the planner's choice to 
 | A gift and an item carrier that cost the same to cover (a board that mirrors itself): with no preference the first found wins, with one the gift does | 2 | The preference not applied, or applied at 0 |
 | Three unbreakables standing as a cover round a bomb, a gift 7 slots of travel away: at a preference of 2 for each member (6) they stay, at 3 (9) they go to the gift | 2 | The preference absolute, or counted once and not for each member |
 | With a gift's spot cheapest, whichever of the few cheapest spots the dice pick is a gift's; with no preference set the pick may still land on the item carrier | 4 | `SpotChoices` handing the cover to the item carrier whatever the preference, or narrowed when no preference is set |
-| On a snake-only level (the meadow) a gift on the board is not covered: the unbreakables form a snake | 1 | The meadow's rule broken by the new host |
+| On the meadow (snake templates only) a gift on the board is not covered: the unbreakables form snakes | 1 | The meadow's rule broken by the new host |
 | `CoveredBombNeed` reads none for a gift under a full cover | 1 | A pity for a lance building under a balloon that carries no bomb |
 
 ### `UnbreakableBalloonModelTests` — 6 tests

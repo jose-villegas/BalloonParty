@@ -58,7 +58,6 @@ namespace BalloonParty.Balloon.Spawner
         private readonly ILevelProgress _levelProgress;
         private readonly ISpawnClock _spawnClock;
         private readonly IRunSeed _runSeed;
-        private readonly IFormationReinforcements _reinforcements;
         private readonly IRewardBalloonRequests _rewards;
         private readonly IRainbowLines _rainbowLines;
         private readonly ThreatEase _threatEase;
@@ -72,10 +71,9 @@ namespace BalloonParty.Balloon.Spawner
         private readonly List<Vector2Int> _toughAnchors = new();
         private readonly Comparison<int> _byColumnKey;
         private readonly Func<int, int?> _probeEntryRow;
-        private readonly Action _releaseReinforcement;
         // The catalogue's bubble, which water lines bring whatever the level generator withholds; null without one.
         private readonly BalloonPrefabEntry _bubbleEntry;
-        // The catalogue's unbreakable, which a formation's reinforcements bring whatever the level's mix.
+        // The catalogue's unbreakable, which only comes when a formation calls one (CalledUnbreakables).
         private readonly BalloonPrefabEntry _unbreakableEntry;
         // The reward balloons (IRewardBalloonRequests) by type, never in a level's mix; a type without an entry
         // isn't here.
@@ -90,14 +88,6 @@ namespace BalloonParty.Balloon.Spawner
         private bool _prewarmed;
         // Whether the batch being dealt is a water level's clock line, whose bubbles start small.
         private bool _waterBatch;
-        // Called-in unbreakables on the board. They sit outside _activeCounts, so the level's cap still
-        // holds for its own, and IUnbreakableFormationSettings.ReinforcementCeiling holds for these.
-        private int _reinforcementsAlive;
-        // Unbreakables in the batch still to deal that are reinforcements. A counter, not a tag on an entry:
-        // the batch is sorted (unstably) after they go in, so the first unbreakables dealt carry the tag,
-        // and the totals still come out right because every unbreakable in the batch is the same
-        // _unbreakableEntry. Give reinforcements an entry of their own and this has to track entries.
-        private int _batchReinforcements;
         // The reward balloon in the batch still to deal; it took no count, so it has none to hand back.
         private BalloonPrefabEntry _batchReward;
 
@@ -125,7 +115,6 @@ namespace BalloonParty.Balloon.Spawner
             ILevelProgress levelProgress,
             ISpawnClock spawnClock,
             IRunSeed runSeed,
-            IFormationReinforcements reinforcements,
             IRewardBalloonRequests rewards,
             IRainbowLines rainbowLines,
             ThreatEase threatEase)
@@ -149,7 +138,6 @@ namespace BalloonParty.Balloon.Spawner
             _levelProgress = levelProgress;
             _spawnClock = spawnClock;
             _runSeed = runSeed;
-            _reinforcements = reinforcements;
             _rewards = rewards;
             _rainbowLines = rainbowLines;
             _threatEase = threatEase;
@@ -166,7 +154,6 @@ namespace BalloonParty.Balloon.Spawner
             // Cached to avoid a per-sort delegate allocation.
             _byColumnKey = CompareColumnKeys;
             _probeEntryRow = ProbeEntryRow;
-            _releaseReinforcement = ReleaseReinforcement;
         }
 
         public void Start()
@@ -204,8 +191,6 @@ namespace BalloonParty.Balloon.Spawner
         public void ResetRun(int generation)
         {
             _activeCounts.Clear();
-            _reinforcementsAlive = 0;
-            _batchReinforcements = 0;
             _batchReward = null;
             _linesThisLevel = 0;
             _newlySpawnedBalloons.Clear();
@@ -240,9 +225,10 @@ namespace BalloonParty.Balloon.Spawner
                     count = Math.Max(count, waterCap > 0 ? waterCap : _grid.Columns);
                 }
 
+                // The unbreakables come only when the formations call them, at most the largest template's total.
                 if (entry == _unbreakableEntry)
                 {
-                    count += _balloonsConfig.UnbreakableFormation.ReinforcementCeiling;
+                    count = Math.Max(count, LargestTemplateTotal());
                 }
 
                 // No level's mix holds a reward balloon, and at most one of each is on the board.
@@ -390,21 +376,13 @@ namespace BalloonParty.Balloon.Spawner
         }
 
         // The entry comes from the batch picked for this fill or line; its active count was taken at batch
-        // time. A reinforcement counts toward _reinforcementsAlive instead, and a reward balloon tells
-        // IRewardBalloonRequests through onLeft and stays out of the item roll: it carries no item.
-        private void SpawnBalloon(
-            Vector2Int slot, BalloonPrefabEntry entry, bool reinforcement = false, Action onLeft = null)
+        // time. A reward balloon tells IRewardBalloonRequests through onLeft instead and stays out of the item
+        // roll: it carries no item.
+        private void SpawnBalloon(Vector2Int slot, BalloonPrefabEntry entry, Action onLeft = null)
         {
-            var source = new Vector2Int(slot.x, slot.y + _balloonsConfig.SpawnEntryRowOffset);
-            _grid.ComputePath(source, slot, _spawnPathBuffer);
+            _factory.ComputeRisePath(slot, _spawnPathBuffer);
             var poolKey = entry.PoolKey;
-
-            if (reinforcement)
-            {
-                _reinforcementsAlive++;
-            }
-
-            var onReturned = onLeft ?? (reinforcement ? _releaseReinforcement : () => ReleaseActiveCount(poolKey));
+            var onReturned = onLeft ?? (() => ReleaseActiveCount(poolKey));
             var model = _factory.Create(entry, slot, _spawnPathBuffer, onReturned);
             if (_waterBatch && model is BubbleClusterModel bubble)
             {
@@ -419,6 +397,19 @@ namespace BalloonParty.Balloon.Spawner
             }
         }
 
+        // The most unbreakables the formations ever call to the board at once: the largest template's total.
+        private int LargestTemplateTotal()
+        {
+            var templates = _balloonsConfig.UnbreakableFormation?.Templates;
+            var largest = 0;
+            for (var i = 0; templates != null && i < templates.Count; i++)
+            {
+                largest = Math.Max(largest, templates[i].Total);
+            }
+
+            return largest;
+        }
+
         // A balloon can return after a run reset cleared the counts (e.g. the loss→restart outgoing group),
         // so guard the key — its decrement no longer applies to the fresh run.
         private void ReleaseActiveCount(string poolKey)
@@ -429,16 +420,10 @@ namespace BalloonParty.Balloon.Spawner
             }
         }
 
-        // Like ReleaseActiveCount, a balloon from before a run reset may return after the count was zeroed.
-        private void ReleaseReinforcement()
-        {
-            _reinforcementsAlive = Mathf.Max(0, _reinforcementsAlive - 1);
-        }
-
         private void SpawnLine()
         {
-            // A wave's first line rolls its quotas and moves the roamers; its last line rolls for items,
-            // over that line's balloons (earlier lines' may already be popped).
+            // A wave's first line rolls its quotas and refreshes the balance's heavy steps; its last line rolls for
+            // items, over that line's balloons (earlier lines' may already be popped).
             var linesPerWave = _pacing.SpawnClock.LinesPerWave;
             var waveStart = _linesThisLevel % linesPerWave == 0;
             _linesThisLevel++;
@@ -513,13 +498,7 @@ namespace BalloonParty.Balloon.Spawner
                     }
                     else if (entry != null)
                     {
-                        var reinforcement = entry == _unbreakableEntry && _batchReinforcements > 0;
-                        if (reinforcement)
-                        {
-                            _batchReinforcements--;
-                        }
-
-                        SpawnBalloon(slot.Value, entry, reinforcement);
+                        SpawnBalloon(slot.Value, entry);
                     }
 
                     continue;
@@ -552,8 +531,7 @@ namespace BalloonParty.Balloon.Spawner
             var bubbleShare = isInitial ? 0f : WaterBubbleShare();
             _waterBatch = bubbleShare > 0f;
 
-            // Guaranteed entries go first — they bypass the weighted pick and wave quotas. So do the
-            // unbreakables a formation called in.
+            // Guaranteed entries go first — they bypass the weighted pick and wave quotas.
             if (isInitial)
             {
                 _levelParams.Current.FillGuaranteedBalloons(_spawnBatch, _activeCounts);
@@ -562,7 +540,6 @@ namespace BalloonParty.Balloon.Spawner
             {
                 // Asked exactly once per clock line: the heart's cooldown counts these calls.
                 AddRewardBalloon();
-                AddReinforcements(target);
             }
 
             var need = _threatEase.Need;
@@ -599,29 +576,8 @@ namespace BalloonParty.Balloon.Spawner
             }
         }
 
-        // The unbreakables the formations called in at this wave's start. They are the formation's doing, not
-        // the level's mix, so they bypass its cap and wave quota and are held to the ceiling instead. An
-        // extra-colour level has no threats, so a formation left from the level before calls in nothing there.
-        private void AddReinforcements(int target)
-        {
-            var calls = _reinforcements?.TakeReinforcementCalls() ?? 0;
-            if (calls <= 0 || _unbreakableEntry == null || _levelParams.Current.IsExtraColorLevel)
-            {
-                return;
-            }
-
-            var count = ReinforcementPlan.ToAdd(calls, _reinforcementsAlive,
-                _balloonsConfig.UnbreakableFormation.ReinforcementCeiling, target - _spawnBatch.Count);
-            for (var i = 0; i < count; i++)
-            {
-                _spawnBatch.Add(_unbreakableEntry);
-            }
-
-            _batchReinforcements = count;
-        }
-
-        // The reward balloon this line brings, if one is due and configured. It goes in first, so the
-        // reinforcements and the level's pick share what is left of the line, and it takes no count: no level's
+        // The reward balloon this line brings, if one is due and configured. It goes in first, so the level's pick
+        // has what is left of the line, and it takes no count: no level's
         // mix holds its entry, which is what lets the dealing tell it apart by identity.
         private void AddRewardBalloon()
         {
@@ -869,19 +825,12 @@ namespace BalloonParty.Balloon.Spawner
             return _columnSortKeys[a] - _columnSortKeys[b];
         }
 
-        // Hands back the counts of entries the batch never placed (unresolvable columns, aborts). A
-        // reinforcement never placed took no count, so it has none to hand back.
+        // Hands back the counts of entries the batch never placed (unresolvable columns, aborts).
         private void ReleaseUnspawnedBatch()
         {
             for (var i = _batchCursor; i < _spawnBatch.Count; i++)
             {
                 var entry = _spawnBatch[i];
-                if (entry == _unbreakableEntry && _batchReinforcements > 0)
-                {
-                    _batchReinforcements--;
-                    continue;
-                }
-
                 if (entry == _batchReward)
                 {
                     continue;
@@ -892,7 +841,6 @@ namespace BalloonParty.Balloon.Spawner
 
             _spawnBatch.Clear();
             _batchCursor = 0;
-            _batchReinforcements = 0;
             _batchReward = null;
         }
 
@@ -937,7 +885,7 @@ namespace BalloonParty.Balloon.Spawner
             _newlySpawnedBalloons.RemoveRange(itemCheckStart, _newlySpawnedBalloons.Count - itemCheckStart);
         }
 
-        private static BalloonPrefabEntry FindEntry(IBalloonsConfiguration config, BalloonType type)
+        internal static BalloonPrefabEntry FindEntry(IBalloonsConfiguration config, BalloonType type)
         {
             foreach (var entry in config.Entries)
             {

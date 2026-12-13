@@ -3,8 +3,8 @@ using System;
 namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
-    ///     A set of <see cref="FormationShape" />s, one bit each: the shapes a level lets its unbreakables form
-    ///     (<c>ILevelParameters.AllowedFormationShapes</c>). The meadow allows the snake alone.
+    ///     A set of <see cref="FormationShape" />s, one bit each: the cheat that keeps a board's templates to those
+    ///     made of these shapes (<c>CheatState.FormationShapes</c>).
     /// </summary>
     [Flags]
     internal enum FormationShapes

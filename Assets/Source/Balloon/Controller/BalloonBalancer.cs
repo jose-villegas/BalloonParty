@@ -34,10 +34,6 @@ namespace BalloonParty.Balloon.Controller
         // The waypoints a pivoting move's arc is drawn through: ten degrees apart over a spinner's 60° turn.
         private const int TurnArcSteps = 6;
 
-        // Higher priority intervenes first; equal priorities keep the sweep's original order.
-        private static readonly Comparison<RoamCandidate> ByRoamOrder = (a, b) =>
-            a.Priority != b.Priority ? b.Priority - a.Priority : a.Order - b.Order;
-
         private readonly BalancePathHolder _balancePathHolder;
         private readonly IBalloonsConfiguration _balloonsConfig;
         private readonly SlotGrid _grid;
@@ -51,7 +47,6 @@ namespace BalloonParty.Balloon.Controller
         private readonly PressurePropagation _pressurePropagation;
         private readonly BalancePlanner _balancePlanner;
         private readonly UnbreakableFormationService _formations;
-        private readonly Action<IWriteableDynamicSlotActor, Vector2Int> _relocateActor;
         private readonly Action<IReadOnlyList<SlotMove>> _relocateActors;
         private readonly List<ISlotActorView> _liftedViews = new();
         private readonly List<Vector2Int> _liftedFrom = new();
@@ -64,9 +59,6 @@ namespace BalloonParty.Balloon.Controller
         private readonly List<PressurePropagation.Move> _probeMoves = new();
         private readonly List<BalanceMove> _balanceMoves = new();
         private readonly Dictionary<IWriteableDynamicSlotActor, int> _turnSteps = new();
-        private readonly List<RoamCandidate> _roamers = new();
-        private readonly RoamRests _roamRests = new();
-        private readonly List<Vector2Int> _restingSlots = new();
         private readonly Dictionary<int, Vector3[]> _waypointBuffers = new();
         private readonly CompositeDisposable _subscriptions = new();
 
@@ -120,7 +112,6 @@ namespace BalloonParty.Balloon.Controller
             _pressurePropagation = new PressurePropagation(grid, balanceQuery.Evaluator, debugRecorder);
             _balancePlanner = new BalancePlanner(grid, balanceQuery);
             _formations = formations;
-            _relocateActor = RelocateActor;
             _relocateActors = RelocateActors;
         }
 
@@ -155,7 +146,6 @@ namespace BalloonParty.Balloon.Controller
             _toughStepElapsed = 0f;
             _beats = 0;
             _snakeSteps = 0;
-            _roamRests.Clear();
             _turnSteps.Clear();
             _motionTicker.CancelAllBalanceMoves();
             ReleasePaths();
@@ -256,9 +246,8 @@ namespace BalloonParty.Balloon.Controller
             _balancePathHolder.Release(actor);
         }
 
-        // atWaveStart: true only for the spawner's sweep before a wave's first line. The formations roll for
-        // reinforcements there, and the heavy-step budget refreshes there, covering the wave's sweeps and the pulses
-        // until the next wave as one allowance. A direct run services any pending deferred request, so a publish in
+        // atWaveStart: true only for the spawner's sweep before a wave's first line. The heavy-step budget refreshes
+        // there, covering the wave's sweeps and the pulses until the next wave as one allowance. A direct run services any pending deferred request, so a publish in
         // the same frame coalesces into one sweep.
         internal void Balance(bool atWaveStart = false)
         {
@@ -268,17 +257,13 @@ namespace BalloonParty.Balloon.Controller
             if (atWaveStart)
             {
                 _turnSteps.Clear();
-                _formations?.RollReinforcementsAtWaveStart();
             }
 
-            // The unbreakables keep one clock: formations form and change shape, and a lone one moves, only on a
-            // cycle.
+            // The unbreakables keep one clock: formations take up a template only on a cycle.
             var arranged = _cycleDue;
             if (_cycleDue)
             {
-                // Formations go first, so the lone unbreakable sees the formation's slots as taken.
                 _formations?.ArrangeOnCycle(_relocateActors);
-                RelocateOneRoamer();
             }
 
             _cycleDue = false;
@@ -336,94 +321,6 @@ namespace BalloonParty.Balloon.Controller
             }
         }
 
-        // Pre-pass of the race, once a cycle: each IPreBalanceRelocatable defines its own placement; the balancer
-        // only supplies the legal resting slots and invokes the contract. Only one moves alone per cycle, the
-        // longest at rest of those that have stood LoneHoldCycles, and none while the last one is still on its way,
-        // so the lone ones keep the formations' pace instead of all crossing the board at every wave. The balance
-        // rounds then settle everything around the new position.
-        private void RelocateOneRoamer()
-        {
-            _roamRests.BeginCycle();
-            CollectRoamers();
-            _roamRests.EndCycle();
-            if (_formations == null || _roamRests.LastMoverOnItsWay)
-            {
-                return;
-            }
-
-            _roamers.Sort(ByRoamOrder);
-            foreach (var roamer in _roamers)
-            {
-                var actor = roamer.Actor;
-
-                // A lance's plowed one stays where it was struck until the discharge shatters it.
-                if (_roamRests.CyclesAtRest(actor) < _formations.LoneHoldCycles
-                    || (actor is IBalloonModel balloon && _projectiles.AwaitsDischarge(balloon)))
-                {
-                    continue;
-                }
-
-                CollectRestingSlots();
-                if (ShotWall.Walls(actor))
-                {
-                    _formations.DropWallClosingSlots(actor.SlotIndex.Value, _restingSlots);
-                }
-
-                if (!((IPreBalanceRelocatable)actor).TryPickRelocation(_grid, _restingSlots, out var target))
-                {
-                    continue;
-                }
-
-                RelocateActor(actor, target);
-                _roamRests.Moved(actor);
-                return;
-            }
-        }
-
-        // The free roamers on the board, each a cycle further into its rest (a new one starts its rest now), by
-        // priority, then the longest at rest first.
-        private void CollectRoamers()
-        {
-            _roamers.Clear();
-            for (var col = 0; col < _grid.Columns; col++)
-            {
-                for (var row = 0; row < _grid.Rows; row++)
-                {
-                    var actor = _grid.At(new Vector2Int(col, row));
-                    if (actor is not IPreBalanceRelocatable || actor is not IWriteableDynamicSlotActor dynamicActor
-                        || actor is IBalanceAnchor { IsAnchored: true })
-                    {
-                        continue;
-                    }
-
-                    var rest = _roamRests.Stand(dynamicActor);
-                    _roamers.Add(new RoamCandidate
-                    {
-                        Actor = dynamicActor,
-                        Priority = (actor as IBalanceInfluence)?.BalancePriority ?? 0,
-                        Order = -rest,
-                    });
-                }
-            }
-        }
-
-        // One cycle's jump (a roam or a formation move): the grid changes now, the glide is animated
-        // with the rest of this balance's paths.
-        private void RelocateActor(IWriteableDynamicSlotActor actor, Vector2Int target)
-        {
-            var from = actor.SlotIndex.Value;
-            var view = _grid.ViewAt(from);
-
-            _balancePathHolder.Reserve(actor, from);
-            _balancePathHolder.Reserve(actor, target);
-
-            _grid.Remove(from);
-            _grid.Place(actor, view, target);
-            actor.IsStable.Value = false;
-
-            RecordPath(actor, _grid.IndexToWorldPosition(target));
-        }
-
         // A batch of formation moves at once: every actor leaves its slot before any lands, so the batch may trade
         // slots among its actors (a tough snake walking into a balloon sends it round to the slot its tail leaves).
         // The moves that pivot (a spinner's members) glide along their arcs round the pivot, all in the time the
@@ -477,22 +374,6 @@ namespace BalloonParty.Balloon.Controller
         private float MoveSpeed(IWriteableDynamicSlotActor actor)
         {
             return _balloonsConfig.ResolveMoveSpeed(actor is IBalanceInfluence influence ? influence.MoveSpeed : 0f);
-        }
-
-        // Empty slots that need no further settling (row 0 or fully supported) — legal roam destinations.
-        private void CollectRestingSlots()
-        {
-            _restingSlots.Clear();
-            for (var col = 0; col < _grid.Columns; col++)
-            {
-                for (var row = 0; row < _grid.Rows; row++)
-                {
-                    if (_grid.IsEmpty(col, row) && !_balanceQuery.IsUnbalanced(col, row))
-                    {
-                        _restingSlots.Add(new Vector2Int(col, row));
-                    }
-                }
-            }
         }
 
         private void RecordPath(IWriteableDynamicSlotActor actor, Vector3 targetPosition)
@@ -757,9 +638,9 @@ namespace BalloonParty.Balloon.Controller
 
         // The unbreakables' clock, marking what falls due. True when anything did. An unbreakable snake steps
         // SnakeStepsPerBeat times a beat, on the beat and evenly between; every BeatsPerCycle beats is a cycle,
-        // when the formations may form and change shape (ArrangeOnCycle) and a lone unbreakable may move. The
-        // clock runs with no snake and with no unbreakable on the board too, so the snakes' steps, the cycles and
-        // whatever else reads the beat (IBoardBeat) keep one rhythm.
+        // when the formations may take up a template (ArrangeOnCycle). The clock runs with no snake and with no
+        // unbreakable on the board too, so a reshape can call the board's first unbreakables, and the snakes' steps,
+        // the cycles and whatever else reads the beat (IBoardBeat) keep one rhythm.
         private bool TickBeat(float deltaTime)
         {
             if (!AdvanceBeat(deltaTime))
@@ -772,7 +653,7 @@ namespace BalloonParty.Balloon.Controller
             var turnDue = false;
             if (_snakeSteps % _formations.SnakeStepsPerBeat == 0)
             {
-                cycle = _beats % _formations.BeatsPerCycle == 0 && _formations.HasUnbreakables;
+                cycle = _beats % _formations.BeatsPerCycle == 0;
 
                 // A ring or a spinner turns once a beat, on the beat: a snake's off-beat step is not its turn.
                 turnDue = _formations.HasTurningFormation;
@@ -881,13 +762,6 @@ namespace BalloonParty.Balloon.Controller
 
             _balanceRequested = true;
             BalanceNextFrameAsync(_generation).Forget();
-        }
-
-        private struct RoamCandidate
-        {
-            public IWriteableDynamicSlotActor Actor;
-            public int Priority;
-            public int Order;
         }
     }
 }

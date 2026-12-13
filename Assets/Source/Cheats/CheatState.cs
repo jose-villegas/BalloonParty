@@ -92,8 +92,8 @@ namespace BalloonParty.Cheats
         /// still scenes.</summary>
         public static bool EmptyBoard;
 
-        /// <summary>When not <see cref="FormationShapes.None" />, the unbreakables form only these shapes, whatever
-        /// the level allows, so a filmed shot shows the formation it is about. Set by the README film
+        /// <summary>When not <see cref="FormationShapes.None" />, the board takes up only the templates made of these
+        /// shapes, on any level, so a filmed shot shows the formation it is about. Set by the README film
         /// (<c>Editor/ReadmeShotCapture</c>); read by <c>UnbreakableFormationService</c>.</summary>
         public static FormationShapes FormationShapes;
 
@@ -103,9 +103,9 @@ namespace BalloonParty.Cheats
         /// <c>UnbreakableFormationService</c>.</summary>
         public static bool CheapestFormationSpot;
 
-        /// <summary>While true, a standing formation keeps its shape and its place on a reshape (a ring or a spinner
-        /// still turns on the beat), free unbreakables form on every cycle rather than only on a reshape, and no
-        /// reinforcements come. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the formations it puts down
+        /// <summary>While true, the unbreakables put down take up a template on the next cycle rather than on a
+        /// reshape, calling none, and the formations then keep their shape and place while none is free (a ring or a
+        /// spinner still turns on the beat). Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the formations it puts down
         /// form at once and stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 

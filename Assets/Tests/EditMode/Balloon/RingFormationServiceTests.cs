@@ -4,7 +4,6 @@ using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Level;
-using BalloonParty.Game.Assist;
 using BalloonParty.Game.Level;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Model;
@@ -14,11 +13,12 @@ using BalloonParty.Slots.Grid;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
+using static BalloonParty.Tests.Balloon.FormationTestCatalog;
 
 namespace BalloonParty.Tests.Balloon
 {
-    // A ring is the only weighted shape unless a test says otherwise, so every formation here is one. The ring
-    // forms where its unbreakables already stand: round (3, 3), on slots 0 to 3 (east round to west).
+    // A ring is the only template in the catalog unless a test says otherwise (the "Halo"), so every formation here
+    // is one. The ring forms where its unbreakables already stand: round (3, 3), on slots 0 to 3 (east round to west).
     [TestFixture]
     public class RingFormationServiceTests
     {
@@ -28,6 +28,7 @@ namespace BalloonParty.Tests.Balloon
         private IUnbreakableFormationSettings _settings;
         private UnbreakableFormationService _service;
         private ProjectileRegistry _projectiles;
+        private FakeUnbreakableCaller _caller;
         private List<UnbreakableBalloonModel> _unbreakables;
         private int _relocations;
 
@@ -41,28 +42,26 @@ namespace BalloonParty.Tests.Balloon
 
             _settings = Substitute.For<IUnbreakableFormationSettings>();
             _settings.Enabled.Returns(true);
-            _settings.MinMembers.Returns(3);
-            _settings.MaxMembers.Returns(5);
             _settings.ReshapeEveryCycles.Returns(8);
             _settings.BottomClearance.Returns(2);
             _settings.SpotChoices.Returns(1);
-            _settings.RingWeight.Returns(1f);
-            _settings.RingMinMembers.Returns(4);
-            _settings.RingMaxMembers.Returns(5);
             _settings.TurnReverseEveryCycles.Returns(4);
+            _settings.Catalog(Halo(4));
 
             var balloonsConfig = Substitute.For<IBalloonsConfiguration>();
             balloonsConfig.UnbreakableFormation.Returns(_settings);
 
             var levelParameters = Substitute.For<ILevelParameters>();
-            levelParameters.AllowedFormationShapes.Returns(FormationShapes.All);
+            levelParameters.ScheduledScenario.Returns(ScenarioKind.Sky);
             var level = Substitute.For<IActiveLevelParameters>();
             level.Current.Returns(levelParameters);
+            level.Level.Returns(1);
+
+            _caller = new FakeUnbreakableCaller(_grid);
+            _caller.ArriveOnCall(stable: false);
 
             _projectiles = new ProjectileRegistry();
-            _service = new UnbreakableFormationService(_grid, balloonsConfig,
-                new ThreatEase(Substitute.For<IPlayerNeed>(), Substitute.For<IAssistSettings>()), _projectiles,
-                level)
+            _service = new UnbreakableFormationService(_grid, balloonsConfig, _projectiles, level, _caller)
             {
                 Random01 = () => 0f,
             };
@@ -99,15 +98,30 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void ThreeFreeUnbreakables_FormNoRing()
+        public void ThreeFreeUnbreakables_FormARingOfFour_AndCallTheFourth()
         {
             AddUnbreakables(Around(0, 1, 2));
 
             Arrange();
 
-            Assert.IsFalse(_service.HasTurningFormation);
-            Assert.AreEqual(0, _service.Formations.Count, "a ring is the only shape in the pick");
-            Assert.IsFalse(_unbreakables.Any(u => u.IsAnchored));
+            Assert.IsTrue(_service.HasTurningFormation);
+            var ring = _service.Formations[0];
+            Assert.AreEqual(Centre, ring.TurnCentre);
+            Assert.IsTrue(_unbreakables.All(u => u.IsAnchored && u.InFormation.Value));
+            Assert.AreEqual(1, _caller.Arrivals.Count, "the template's fourth is called from the spawner");
+            Assert.AreEqual(1, HexCoordinates.Distance(Centre, _caller.Arrivals[0].SlotIndex.Value), "to a slot round the centre");
+            Assert.AreEqual(4, ring.MemberList.Count);
+        }
+
+        [Test]
+        public void ARingOfFour_IsNeverPicked_ForFiveUnbreakables_SoNoneIsLeftOut()
+        {
+            AddUnbreakables(Around(0, 1, 2, 3, 4));
+
+            Arrange();
+
+            Assert.AreEqual(0, _service.Formations.Count, "a template smaller than the board is never picked");
+            Assert.IsFalse(_unbreakables.Any(u => u.InFormation.Value));
         }
 
         [TestCase(true)]
@@ -223,13 +237,11 @@ namespace BalloonParty.Tests.Balloon
         [Test]
         public void ARingAndASpinner_TurnBackTogether_EveryTurnReverseEveryCyclesCycleOfTheRun()
         {
-            // Ring first in the pick (Random01 0), four round the centre; the three left over make a spinner.
-            _settings.RingMaxMembers.Returns(4);
-            _settings.SpinnerWeight.Returns(1f);
-            _settings.SpinnerMaxMembers.Returns(3);
+            // Ring first in the template, four round the centre; the three left over make a spinner.
+            _settings.Catalog(Template("Halo and wheel", Part(FormationShape.Ring, 4), Part(FormationShape.Spinner, 3)));
             var middle = new Vector2Int(1, 1);
             AddUnbreakables(HexCoordinates.Step(middle, 3), middle, HexCoordinates.Step(middle, 0));
-            var ring = FormRing();
+            var ring = FormRing(keepCatalog: true);
             var spinner = _service.Formations.Single(f => f.Shape == FormationShape.Spinner);
             Assert.AreEqual(middle, spinner.TurnCentre, "control: the spinner formed on the same reshape");
 
@@ -316,6 +328,49 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
+        public void ARingWithACalledMemberStillRising_DoesNotTurn_UntilItLands()
+        {
+            AddUnbreakables(Around(0, 1, 2));
+            Arrange();
+            var ring = _service.Formations[0];
+            Assert.AreEqual(4, ring.MemberList.Count, "control: the called member is the ring's");
+            var rising = _caller.Arrivals[0];
+            var before = ring.MemberList.Select(m => m.SlotIndex.Value).ToList();
+            var relocations = _relocations;
+
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations, _relocations, "the ring waits for its last member");
+            CollectionAssert.AreEqual(before, ring.MemberList.Select(m => m.SlotIndex.Value).ToList());
+
+            rising.IsStable.Value = true;
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations + 4, _relocations, "landed: the ring turns");
+        }
+
+        [Test]
+        public void ARingWhoseCalledMemberIsPoppedWhileRising_TurnsAgainWithoutIt()
+        {
+            AddUnbreakables(Around(0, 1, 2));
+            Arrange();
+            var ring = _service.Formations[0];
+            var rising = _caller.Arrivals[0];
+            var relocations = _relocations;
+            _service.TurnOnTheBeat(Relocate);
+            Assert.AreEqual(relocations, _relocations, "control: held while it rises");
+
+            _grid.Remove(rising.SlotIndex.Value);
+
+            Assert.AreEqual(3, ring.MemberList.Count);
+            Assert.IsFalse(rising.InFormation.Value);
+
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.Greater(_relocations, relocations, "nothing left to wait for: the ring turns");
+        }
+
+        [Test]
         public void ABalloonInTheRingsWay_TradesPlacesWithTheTurn()
         {
             FormRing();
@@ -333,9 +388,10 @@ namespace BalloonParty.Tests.Balloon
         public void TheBalloonAtTheCentre_IsHeld_UntilTheRingEndsItsHold_AndDrawsNoRingOfLight()
         {
             _settings.ReshapeEveryCycles.Returns(2);
+            _settings.Catalog(Halo(4), Template("Row", Part(FormationShape.Horizontal, 4)));
             var host = new BalloonModel();
             _grid.Place(host, null, Centre);
-            FormRing();
+            FormRing(keepCatalog: true);
 
             Assert.AreEqual(0, _service.CoveredHosts.Count, "only a cover's balloon gets a ring of light");
             Assert.IsTrue(host.IsAnchored, "held where it stands, so the ring turns round it");
@@ -343,8 +399,6 @@ namespace BalloonParty.Tests.Balloon
             Arrange();
             Assert.IsTrue(host.IsAnchored, "still within the hold");
 
-            _settings.RingWeight.Returns(0f);
-            _settings.HorizontalWeight.Returns(1f);
             Arrange();
 
             Assert.AreNotEqual(FormationShape.Ring, _service.CurrentShape);
@@ -362,7 +416,7 @@ namespace BalloonParty.Tests.Balloon
 
             Arrange();
 
-            Assert.AreEqual(FormationShape.Ring, _service.CurrentShape, "no other shape is in the pick");
+            Assert.AreEqual(FormationShape.Ring, _service.CurrentShape, "no other template is in the catalog");
             Assert.AreEqual(0, _service.CoveredHosts.Count);
             Assert.IsTrue(host.IsAnchored);
         }
@@ -371,9 +425,8 @@ namespace BalloonParty.Tests.Balloon
         public void ARingHoldsUntilTheNextReshape_ThenChangesToAnotherShape()
         {
             _settings.ReshapeEveryCycles.Returns(2);
-            FormRing();
-            _settings.RingWeight.Returns(0f);
-            _settings.HorizontalWeight.Returns(1f);
+            _settings.Catalog(Halo(4), Template("Row", Part(FormationShape.Horizontal, 4)));
+            FormRing(keepCatalog: true);
 
             Arrange();
             Assert.AreEqual(FormationShape.Ring, _service.CurrentShape, "formed on the first cycle, held through the second");
@@ -384,68 +437,17 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void ASnakeDoneHolding_LeansTowardTheRing()
+        public void ARingTakenUpAgainByAReshape_PicksItsDirectionAnew_AndKeepsItsCentre()
         {
-            _settings.RingWeightAfterSnake.Returns(9f);
-            FormSnake();
-            LetTheSnakeFinishItsHold();
-            _service.Random01 = () => 0.4f;
+            _settings.ReshapeEveryCycles.Returns(1);
+            var ring = FormRing();
+            _service.Random01 = () => 0.9f;
 
             Arrange();
 
-            Assert.AreEqual(FormationShape.Ring, _service.CurrentShape, "ring 9 against a line's 1, a roll of 0.4");
-        }
-
-        [Test]
-        public void ASnakeDoneHolding_WithNoLeaning_PicksTheLineOnTheSameRoll()
-        {
-            _settings.RingWeightAfterSnake.Returns(1f);
-            FormSnake();
-            LetTheSnakeFinishItsHold();
-            _service.Random01 = () => 0.4f;
-
-            Arrange();
-
-            Assert.AreEqual(FormationShape.Horizontal, _service.CurrentShape, "ring 1 against a line's 1");
-        }
-
-        [Test]
-        public void ARingFormedFromASnake_HoldsTheSlotOfItsHead()
-        {
-            _settings.RingWeightAfterSnake.Returns(9f);
-            var snake = FormSnake();
-            var head = snake.MemberList[0];
-            var headSlot = head.SlotIndex.Value;
-            LetTheSnakeFinishItsHold();
-            _service.Random01 = () => 0.4f;
-
-            Arrange();
-
-            var ring = _service.Formations[0];
-            Assert.AreEqual(FormationShape.Ring, ring.Shape);
-            Assert.IsTrue(ring.MemberList.Any(m => m.SlotIndex.Value == headSlot), "the ring takes in the head's slot");
-            Assert.GreaterOrEqual(HexCoordinates.DirectionBetween(ring.TurnCentre, headSlot), 0);
-        }
-
-        [Test]
-        public void ARingFormedFromASnake_StartsTurningTheWayTheHeadLeads()
-        {
-            _settings.RingWeightAfterSnake.Returns(9f);
-            var snake = FormSnake();
-            var head = snake.MemberList[0];
-            LetTheSnakeFinishItsHold();
-            _service.Random01 = () => 0.4f;
-
-            Arrange();
-
-            var ring = _service.Formations[0];
-            var assignments = ring.MemberList.Select(m => new FormationAssignment(m, m.SlotIndex.Value)).ToList();
-            if (!FormationRing.LeadsAt(ring.TurnCentre, assignments, head.SlotIndex.Value, out var leadsClockwise))
-            {
-                Assert.Inconclusive("the head landed mid-arc, so no way leads");
-            }
-
-            Assert.AreEqual(leadsClockwise, ring.Clockwise);
+            Assert.AreSame(ring, _service.Formations.Single());
+            Assert.AreEqual(Centre, ring.TurnCentre);
+            Assert.IsFalse(ring.Clockwise, "a turning part starts either way on each reshape");
         }
 
         // Round (3, 3), slot (0 east, then clockwise).
@@ -464,6 +466,11 @@ namespace BalloonParty.Tests.Balloon
             return HexCoordinates.DirectionBetween(Centre, member.SlotIndex.Value);
         }
 
+        private static FormationTemplate Halo(int members)
+        {
+            return Template("Halo", Part(FormationShape.Ring, members));
+        }
+
         private Vector2 AlongTheRing(UnbreakableBalloonModel member, bool clockwise)
         {
             var slot = member.SlotIndex.Value;
@@ -477,47 +484,23 @@ namespace BalloonParty.Tests.Balloon
         }
 
         // Unbreakables round (3, 3) on slots 0 to count - 1, where the plan costs nothing, so the ring forms there.
-        private StandingFormation FormRing(int count = 4, bool clockwise = true)
+        // The catalog is the one Halo of count, unless the test set its own.
+        private StandingFormation FormRing(int count = 4, bool clockwise = true, bool keepCatalog = false)
         {
+            if (!keepCatalog)
+            {
+                _settings.Catalog(Halo(count));
+            }
+
             _service.Random01 = () => clockwise ? 0f : 0.9f;
             AddUnbreakables(Around(Enumerable.Range(0, count).ToArray()));
 
             Arrange();
 
-            var ring = _service.Formations[0];
-            Assert.AreEqual(FormationShape.Ring, ring.Shape);
+            var ring = _service.Formations.Single(f => f.Shape == FormationShape.Ring);
             Assert.AreEqual(Centre, ring.TurnCentre);
             Assert.AreEqual(clockwise, ring.Clockwise);
             return ring;
-        }
-
-        // A snake of four along row 2, formed alone in the pick; a line and a ring then both stand to change to.
-        private StandingFormation FormSnake()
-        {
-            _settings.RingWeight.Returns(0f);
-            _settings.SnakeWeight.Returns(1f);
-            _settings.SnakeMaxMembers.Returns(5);
-            _settings.BeatSeconds.Returns(1.7f);
-            AddUnbreakables(
-                new Vector2Int(0, 2), new Vector2Int(1, 2), new Vector2Int(2, 2), new Vector2Int(3, 2));
-
-            Arrange();
-
-            Assert.AreEqual(FormationShape.Snake, _service.CurrentShape);
-            _settings.RingWeight.Returns(1f);
-            _settings.HorizontalWeight.Returns(1f);
-            return _service.Formations[0];
-        }
-
-        // The snake formed on the first cycle, a reshape; the cycles up to the next reshape hold it.
-        private void LetTheSnakeFinishItsHold()
-        {
-            for (var cycle = 2; cycle <= _settings.ReshapeEveryCycles; cycle++)
-            {
-                Arrange();
-            }
-
-            Assert.AreEqual(FormationShape.Snake, _service.CurrentShape, "held through its cycles");
         }
 
         private ProjectileModel Plow(object member)

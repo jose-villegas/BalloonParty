@@ -36,6 +36,23 @@ namespace BalloonParty.Tests.Configuration
             CollectionAssert.IsEmpty(_config.Generation.Validate(_config.name));
         }
 
+        // Unbreakables come from the formation catalog's calls alone, and a dealt one stands outside every
+        // formation until the next reshape, so no level, debug preset or generated, may deal it.
+        [Test]
+        public void NoDebugPreset_AndNoCataloguePiece_DealsTheUnbreakable()
+        {
+            foreach (var preset in _pacing.DebugPresets)
+            {
+                var weights = preset.Parameters?.BalloonWeights;
+                Assert.IsTrue(
+                    weights == null || weights.All(w => w.Type != BalloonType.Unbreakable),
+                    $"the preset from level {preset.FromLevel} deals the unbreakable");
+            }
+
+            Assert.IsFalse(_config.Generation.Balloons.Any(piece => piece.Type == BalloonType.Unbreakable),
+                "the generator's catalogue lists the unbreakable");
+        }
+
         [Test]
         public void ShippedCatalogue_GeneratesLevelsOneToFifty()
         {

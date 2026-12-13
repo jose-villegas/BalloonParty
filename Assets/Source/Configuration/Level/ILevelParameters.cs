@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using BalloonParty.Balloon.Formation;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.GridActors;
 using BalloonParty.Configuration.Items;
@@ -30,7 +29,7 @@ namespace BalloonParty.Configuration.Level
 
         /// <summary>
         ///     A rare level with one colour more and no threats (<see cref="ExtraColorLevelSettings" />): formations
-        ///     left on the board from the level before call no reinforcements on it.
+        ///     left on the board from the level before call no unbreakables on it.
         /// </summary>
         bool IsExtraColorLevel { get; }
 
@@ -41,10 +40,10 @@ namespace BalloonParty.Configuration.Level
         float ExtraItemChance { get; }
 
         /// <summary>
-        ///     The shapes the level's unbreakables may form: the snake alone on the meadow, every shape elsewhere.
-        ///     A shape left out is never picked, so unbreakables with no allowed shape to join stay loose.
+        ///     The scenario the level is scheduled in (sky, meadow or water), whatever its backdrop: the formation
+        ///     catalog deals its templates by it.
         /// </summary>
-        FormationShapes AllowedFormationShapes { get; }
+        ScenarioKind ScheduledScenario { get; }
 
         /// <param name="waveQuotas">Remaining per-wave allowance by pool key; entries at 0 are excluded, absent keys are unlimited.</param>
         /// <param name="need">The player's need, 0 to 1: favours the balloons that help (<see cref="BalloonPrefabEntry.NeedWeightBoost" />).</param>

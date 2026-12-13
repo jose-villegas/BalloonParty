@@ -8,7 +8,7 @@ namespace BalloonParty.Configuration.Balloons
     [Serializable]
     public class UnbreakableFormationSettings : IUnbreakableFormationSettings
     {
-        [Tooltip("Off: unbreakables only roam, as before formations, and toughs never snake.")]
+        [Tooltip("Off: unbreakables never form up nor are called, and toughs never snake.")]
         [SerializeField] private bool _enabled = true;
 
         [Tooltip("The board's toughs (and toughers) walk as one snake of their own, through the balloons in its " +
@@ -17,10 +17,10 @@ namespace BalloonParty.Configuration.Balloons
                  "behind its tail as soon as it lands.")]
         [SerializeField] private bool _toughSnakes = true;
 
-        [Tooltip("Fewest unbreakables on the board that gather into a formation.")]
+        [Tooltip("Fewest members a formation planned by shape alone takes (FormationPlanner.TryPlan).")]
         [SerializeField] [Min(2)] private int _minMembers = 2;
 
-        [Tooltip("Most unbreakables in one formation; the rest roam, or form a formation of their own.")]
+        [Tooltip("Most members a formation planned by shape alone takes (FormationPlanner.TryPlan).")]
         [SerializeField] [Min(2)] private int _maxMembers = 5;
 
         [Tooltip("Bottom rows a formation never uses, so spawn lines always have room to enter.")]
@@ -70,21 +70,17 @@ namespace BalloonParty.Configuration.Balloons
         [FormerlySerializedAs("_snakeStepSeconds")]
         [SerializeField] [Min(0.1f)] private float _beatSeconds = 1.7f;
 
-        [Tooltip("Beats in a cycle, the clock the unbreakables keep together: one lone unbreakable at most " +
-                 "moves on each, and every Reshape Every Cycles of them the formations form and change shape.")]
+        [Tooltip("Beats in a cycle, the clock the unbreakables keep together: every Reshape Every Cycles of " +
+                 "them the board takes up a template.")]
         [SerializeField] [Min(1)] private int _beatsPerCycle = 2;
 
-        [Tooltip("Cycles between the board's reshapes. On a reshape every formation changes shape at once and the " +
-                 "free unbreakables form up; in between every formation holds its shape, whatever it is.")]
+        [Tooltip("Cycles between the board's reshapes. On a reshape the board takes up a template from the " +
+                 "catalog, every unbreakable on it at once; in between every formation holds its shape.")]
         [SerializeField] [Min(1)] private int _reshapeEveryCycles = 6;
 
         [Tooltip("Steps an unbreakable snake takes each beat, evenly spaced: 2 = on the beat and the off-beat, " +
                  "so it walks quicker than the tough snake while keeping the unbreakables' rhythm.")]
         [SerializeField] [Min(1)] private int _snakeStepsPerBeat = 2;
-
-        [Tooltip("Cycles a lone unbreakable, in no formation, stays where it is before it may move again. One " +
-                 "at most moves alone on each cycle.")]
-        [SerializeField] [Min(1)] private int _loneHoldCycles = 3;
 
         [Header("Ring")]
         [Tooltip("Fewest unbreakables a ring forms from. A ring stands round one slot and turns one slot round it " +
@@ -105,51 +101,7 @@ namespace BalloonParty.Configuration.Balloons
                  "middle on every beat: 3 or 5.")]
         [SerializeField] [Range(3, 5)] private int _spinnerMaxMembers = 5;
 
-        [Header("Reinforcements")]
-        [Tooltip("Chance, at each wave start, that a formation which stood untouched through the last wave " +
-                 "(no member pierced since it formed) calls in one more unbreakable. 0 = never.")]
-        [SerializeField] [Range(0f, 1f)] private float _reinforcementChance = 0.35f;
-
-        [Tooltip("Most called-in unbreakables on the board at once, on top of the level's own cap. They roam " +
-                 "and form their own formations like any other.")]
-        [SerializeField] [Min(0)] private int _reinforcementCeiling = 4;
-
-        [Header("Shape weights")]
-        [SerializeField] [Min(0f)] private float _horizontalWeight = 1f;
-
-        [Tooltip("Weight of each of the two diagonals.")]
-        [SerializeField] [Min(0f)] private float _diagonalWeight = 1f;
-
-        [Tooltip("Weight of a cover. It finds a spot only while a balloon carrying a bomb, a snipe or a " +
-                 "lightning, or a gift balloon (golden, heart, disco ball, nuke), is on the board.")]
-        [SerializeField] [Min(0f)] private float _itemCoverWeight = 2f;
-
-        [Tooltip("Weight of a snake, the line that walks the board.")]
-        [SerializeField] [Min(0f)] private float _snakeWeight = 0.25f;
-
-        [Tooltip("Weight of a ring. It forms only from Ring Min Members unbreakables or more.")]
-        [SerializeField] [Min(0f)] private float _ringWeight = 1f;
-
-        [Tooltip("Weight of a spinner, the line that turns about its middle. It forms from three unbreakables " +
-                 "or more.")]
-        [SerializeField] [Min(0f)] private float _spinnerWeight = 1f;
-
-        [Tooltip("How many times likelier a ring is for a snake done walking: the snake coils into it, its head " +
-                 "leading. 1 = no likelier than for any other formation.")]
-        [SerializeField] [Min(0f)] private float _ringWeightAfterSnake = 4f;
-
-        [Tooltip("Added to the snake's weight, as a share of it, for each unbreakable on the board beyond Min " +
-                 "Members: 0.25 makes a snake 1.25x as likely with one more, 1.5x with two more.")]
-        [SerializeField] [Min(0f)] private float _snakeWeightPerExtraUnbreakable = 0.25f;
-
-        [Tooltip("Most unbreakable snakes on the board at once; a formation that would make one more picks another " +
-                 "shape. 0 sets no cap.")]
-        [SerializeField] [Min(0)] private int _maxUnbreakableSnakes = 2;
-
-        [Tooltip("Chance that each member of a formation changing shape on its cycle leaves it and flies to an " +
-                 "unbreakable snake's tail instead, while that snake has room (Max Members).")]
-        [SerializeField] [Range(0f, 1f)] private float _joinSnakeChance = 0.35f;
-
+        [Header("Templates")]
         [Tooltip("The formation templates a reshape picks from: each a set of formations, where and from which " +
                  "level it may stand, and its share among those that match the board.")]
         [SerializeField] private FormationTemplate[] _templates = Array.Empty<FormationTemplate>();
@@ -162,7 +114,6 @@ namespace BalloonParty.Configuration.Balloons
         public int BeatsPerCycle => Mathf.Max(1, _beatsPerCycle);
         public int SnakeStepsPerBeat => Mathf.Max(1, _snakeStepsPerBeat);
         public int ReshapeEveryCycles => Mathf.Max(1, _reshapeEveryCycles);
-        public int LoneHoldCycles => Mathf.Max(1, _loneHoldCycles);
         public int BottomClearance => _bottomClearance;
         public int HorizontalBottomClearance => Mathf.Max(_horizontalBottomClearance, _bottomClearance);
         public int HorizontalMaxMembers => Mathf.Clamp(_horizontalMaxMembers, _minMembers, MaxMembers);
@@ -172,22 +123,10 @@ namespace BalloonParty.Configuration.Balloons
         public int ToughSnakeRow => Mathf.Max(0, _toughSnakeRow);
         public int SpotChoices => _spotChoices;
         public float GiftCoverPreference => Mathf.Max(0f, _giftCoverPreference);
-        public float HorizontalWeight => _horizontalWeight;
-        public float DiagonalWeight => _diagonalWeight;
-        public float ItemCoverWeight => _itemCoverWeight;
-        public float SnakeWeight => _snakeWeight;
-        public float RingWeight => _ringWeight;
-        public float RingWeightAfterSnake => _ringWeightAfterSnake;
         public int RingMinMembers => _ringMinMembers;
         public int RingMaxMembers => Mathf.Max(_ringMaxMembers, _ringMinMembers);
         public int TurnReverseEveryCycles => Mathf.Max(0, _turnReverseEveryCycles);
-        public float SpinnerWeight => _spinnerWeight;
         public int SpinnerMaxMembers => _spinnerMaxMembers;
-        public float SnakeWeightPerExtraUnbreakable => _snakeWeightPerExtraUnbreakable;
-        public int MaxUnbreakableSnakes => _maxUnbreakableSnakes;
-        public float JoinSnakeChance => _joinSnakeChance;
-        public float ReinforcementChance => _reinforcementChance;
-        public int ReinforcementCeiling => _reinforcementCeiling;
         public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }

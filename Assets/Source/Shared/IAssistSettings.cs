@@ -64,7 +64,7 @@ namespace BalloonParty.Shared
 
         /// <summary>
         ///     How much the threats that come by chance ease off at full need, 0 to 1: the extra balloon a pop can
-        ///     spawn and an untouched formation's call for reinforcements. 0.5 = half as likely at the last heart.
+        ///     spawn. 0.5 = half as likely at the last heart.
         /// </summary>
         float ThreatEaseAtFullNeed { get; }
     }

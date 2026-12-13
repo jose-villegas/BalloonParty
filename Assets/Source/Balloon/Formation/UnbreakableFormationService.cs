@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Projectile;
 using BalloonParty.Configuration.Balloons;
-using BalloonParty.Game.Assist;
+using BalloonParty.Configuration.Level;
 using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Shared.Diagnostics;
@@ -18,55 +18,46 @@ using Random = UnityEngine.Random;
 namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
-    ///     Gathers the board's unbreakables into formations, as many as there are members for. On each cycle of
-    ///     the unbreakables' clock (<see cref="IUnbreakableFormationSettings.BeatsPerCycle" />) the balancer asks it
-    ///     to arrange: each formation holds for its shape's hold cycles, then plans a different shape, and the
-    ///     unbreakables left free form new ones. It hands the balancer the moves and anchors the members. A
-    ///     formation that loses members below the minimum breaks at once. One that stands untouched may call
-    ///     in another unbreakable (<see cref="IFormationReinforcements" />). A level may allow only some shapes
-    ///     (<c>ILevelParameters.AllowedFormationShapes</c>, the snake alone on the meadow): a shape it doesn't allow
-    ///     is never planned, so with none left to plan the unbreakables stay loose. The board's toughs are one snake of
-    ///     their own (<see cref="IUnbreakableFormationSettings.ToughSnakes" />): it starts from the deepest with
-    ///     every other tough lined up behind it at once, even while they are still gliding in, each tough that
-    ///     arrives later falls in behind its tail as soon as it appears, and it walks through the balloons in its way, keeping its order and its shape, until
-    ///     its last member pops. The balloon an item cover stands round is its host
-    ///     (<see cref="ICoveredHosts" />) for as long as the cover holds that shape, and the service holds it in
-    ///     its slot meanwhile (<see cref="IWriteableCoverHost" />), anchored as the members are, so it stays inside.
+    ///     Keeps the board's unbreakables in formations (@ref plan_formation_catalog). On each cycle of the
+    ///     unbreakables' clock (<see cref="IUnbreakableFormationSettings.BeatsPerCycle" />) the balancer asks it to
+    ///     arrange, and every <see cref="IUnbreakableFormationSettings.ReshapeEveryCycles" /> cycles the board takes a
+    ///     template from the catalog (<see cref="TemplateSelector" />): every unbreakable on it goes to a slot of one
+    ///     of the template's formations, and the ones it still lacks are called from the spawner
+    ///     (<see cref="IUnbreakableCaller" />), rising to their slots. It hands the balancer the moves and
+    ///     anchors the members. A formation that loses members keeps the rest standing till the next reshape.
+    ///     <para>
+    ///         The board's toughs are one snake of their own (<see cref="IUnbreakableFormationSettings.ToughSnakes" />):
+    ///         it starts from the deepest with every other tough lined up behind it at once, even while they are still
+    ///         gliding in, each tough that arrives later falls in behind its tail as soon as it appears, and it walks
+    ///         through the balloons in its way, keeping its order and its shape, until its last member pops.
+    ///     </para>
+    ///     <para>
+    ///         The balloon an item cover stands round is its host (<see cref="ICoveredHosts" />) for as long as the
+    ///         cover holds that shape, and the service holds it in its slot meanwhile
+    ///         (<see cref="IWriteableCoverHost" />), anchored as the members are, so it stays inside.
+    ///     </para>
     /// </summary>
     internal sealed class UnbreakableFormationService : IStartable, IRunResettable, IDisposable,
-        IFormationReinforcements, IToughSnakeBody, ICoveredHosts
+        IToughSnakeBody, ICoveredHosts
     {
-        private static readonly FormationShape[] Shapes =
-        {
-            FormationShape.Horizontal,
-            FormationShape.DiagonalDownRight,
-            FormationShape.DiagonalDownLeft,
-            FormationShape.ItemCover,
-            FormationShape.Snake,
-            FormationShape.Ring,
-            FormationShape.Spinner,
-        };
-
-        // Straight on, then 60° right and left, then 120° right and left: a line bends as little as it can.
-        private static readonly int[] Turns = { 0, 1, -1, 2, -2 };
-
         // West to east, so a snake heading east reverses to lead with its eastmost member.
         private static readonly Comparison<IWriteableFormationMember> ByColumn = (a, b) =>
             a.SlotIndex.Value.x - b.SlotIndex.Value.x;
 
+        private static readonly Predicate<StandingFormation> OfUnbreakables = formation => !formation.Armoured;
+        private static readonly Predicate<IWriteableFormationMember> Landed = member => member.IsStable.Value;
+
         private readonly SlotGrid _grid;
         private readonly IUnbreakableFormationSettings _settings;
-        private readonly ThreatEase _threatEase;
         private readonly IProjectileRegistry _projectiles;
         private readonly IActiveLevelParameters _level;
-        private readonly FormationPlanner _planner = new();
+        private readonly IUnbreakableCaller _caller;
         private readonly ShotWall _wall = new();
         private readonly List<IWriteableFormationMember> _candidates = new();
         private readonly List<IWriteableFormationMember> _members = new();
         private readonly List<StandingFormation> _formations = new();
         private readonly List<StandingFormation> _spareFormations = new();
         private readonly Dictionary<IWriteableFormationMember, StandingFormation> _formationOf = new();
-        private readonly List<FormationAssignment> _assignments = new();
         private readonly List<SlotMove> _moves = new();
         private readonly List<Vector2Int> _trail = new();
         private readonly List<Vector2Int> _line = new();
@@ -76,24 +67,22 @@ namespace BalloonParty.Balloon.Formation
         private readonly List<Vector2Int> _vacated = new();
         private readonly List<IWriteableFormationMember> _freeToughs = new();
         private readonly List<IWriteableFormationMember> _gathered = new();
-        private readonly List<IWriteableFormationMember> _joiners = new();
-        private readonly List<FormationShape> _shapePool = new();
         private readonly List<CoveredHost> _coveredHosts = new();
         private readonly CompositeDisposable _subscriptions = new();
+        private readonly TemplateSelector _selector = new();
+        private readonly TemplatePlan _plan = new();
+        private readonly List<StandingFormation> _retiring = new();
+        private readonly List<StandingFormation> _partFormations = new();
+        private readonly List<StandingFormation> _heldBefore = new();
+        private readonly List<FormationTemplate> _cheatCatalog = new();
+        // Members called from the spawner that may still be rising to their slots.
+        private readonly HashSet<IWriteableFormationMember> _rising = new();
         private readonly Func<int, int> _pickIndex;
 
         private bool _arranging;
-        // Counted at the start of each shape plan, for the snake's weight in that plan's picks.
-        private int _unbreakablesOnBoard;
-        // Set at the start of each shape plan: MaxUnbreakableSnakes already walk, so the plan picks no snake.
-        private bool _snakesAtCap;
-        // Set at the start of each shape plan: the shapes the level in play allows.
-        private FormationShapes _allowedShapes = FormationShapes.All;
-        // Set at the start of each shape plan: the formation changing shape is a snake, which leans toward a ring.
-        private bool _planningAfterSnake;
-        // The head of the snake the plan in hand coils into a ring, while there is one.
-        private IWriteableFormationMember _coilingHead;
-        private int _reinforcementCalls;
+        // The template the formations stand in now; null before the run's first.
+        private FormationTemplate _standing;
+        // Set when a reshape applied _plan, until its called unbreakables are on the board.
 
         // Set when free toughs had nowhere to fall in; cleared by the next change on the board.
         private bool _gatherBlocked;
@@ -102,8 +91,6 @@ namespace BalloonParty.Balloon.Formation
 
         // Counts the cycles' arrangements, so a step in the same balance can skip the formations arranged in it.
         private int _arrangePass;
-        // Counts wave starts, so a formation sits out the reinforcement roll of the wave it formed in.
-        private int _wavePass;
         // The last formation id handed out; each formation taken up gets the next.
         private int _lastFormationId;
         // Counts the cycles arranged in the run: every ReshapeEveryCycles of them, from the first, the board
@@ -136,19 +123,17 @@ namespace BalloonParty.Balloon.Formation
         internal float BeatSeconds => _settings?.BeatSeconds ?? 0f;
         internal int BeatsPerCycle => _settings?.BeatsPerCycle ?? 1;
         internal int SnakeStepsPerBeat => Mathf.Max(1, _settings?.SnakeStepsPerBeat ?? 1);
-        internal int LoneHoldCycles => _settings?.LoneHoldCycles ?? 1;
-        internal bool HasUnbreakables => CountUnbreakables() > 0;
 
         [Inject]
         internal UnbreakableFormationService(
-            SlotGrid grid, IBalloonsConfiguration balloonsConfig, ThreatEase threatEase,
-            IProjectileRegistry projectiles = null, IActiveLevelParameters level = null)
+            SlotGrid grid, IBalloonsConfiguration balloonsConfig, IProjectileRegistry projectiles = null,
+            IActiveLevelParameters level = null, IUnbreakableCaller caller = null)
         {
             _grid = grid;
             _settings = balloonsConfig.UnbreakableFormation;
-            _threatEase = threatEase;
             _projectiles = projectiles;
             _level = level;
+            _caller = caller;
             _pickIndex = PickIndex;
         }
 
@@ -160,9 +145,10 @@ namespace BalloonParty.Balloon.Formation
         public void ResetRun(int generation)
         {
             ReleaseAll();
-            _reinforcementCalls = 0;
             _gatherBlocked = false;
             _cycles = 0;
+            _standing = null;
+            _rising.Clear();
         }
 
         public void Dispose()
@@ -170,34 +156,13 @@ namespace BalloonParty.Balloon.Formation
             _subscriptions.Dispose();
         }
 
-        public int TakeReinforcementCalls()
-        {
-            var calls = _reinforcementCalls;
-            _reinforcementCalls = 0;
-            return calls;
-        }
-
         /// <summary>
-        ///     Runs once per wave start: every formation that stood untouched through the last wave, and didn't form
-        ///     in it, rolls for a reinforcement.
-        /// </summary>
-        internal void RollReinforcementsAtWaveStart()
-        {
-            if (_settings != null && _settings.Enabled && !KeepFormations())
-            {
-                RollReinforcements();
-            }
-
-            _wavePass++;
-        }
-
-        /// <summary>
-        ///     Runs once per cycle of the unbreakables' clock, before the lone unbreakable's move. On a reshape (the
-        ///     run's first cycle, then every <see cref="IUnbreakableFormationSettings.ReshapeEveryCycles" />) every
-        ///     formation plans its next shape, or breaks if none fits, and then the free unbreakables form new
-        ///     formations while there are enough of them; on any other cycle every formation holds. Then the toughs
-        ///     start their snake if none walks. <paramref name="relocate" /> carries out a batch of moves at once and
-        ///     owns the grid change and the glides.
+        ///     Runs once per cycle of the unbreakables' clock, with or without unbreakables on the board. On a reshape
+        ///     (the run's first cycle, then every <see cref="IUnbreakableFormationSettings.ReshapeEveryCycles" />) the
+        ///     board takes the template picked, in one batch of moves, and then calls the unbreakables it lacks; with
+        ///     no template that fits, and on any other cycle, every formation holds. Then the toughs start their snake
+        ///     if none walks. <paramref name="relocate" /> carries out a batch of moves at once and owns the grid
+        ///     change and the glides.
         /// </summary>
         internal void ArrangeOnCycle(Action<IReadOnlyList<SlotMove>> relocate)
         {
@@ -215,15 +180,14 @@ namespace BalloonParty.Balloon.Formation
             {
                 _cycles++;
                 TurnBackOnTheBeat();
-                var reshape = (_cycles - 1) % Mathf.Max(1, _settings.ReshapeEveryCycles) == 0;
-                if (reshape && !KeepFormations())
-                {
-                    ChangeFormations(relocate);
-                }
 
-                if (reshape || KeepFormations())
+                // With the cheat, the unbreakables put down form on the next cycle, and stand while none is free.
+                var reshape = KeepFormations()
+                    ? HasFreeUnbreakable()
+                    : (_cycles - 1) % Mathf.Max(1, _settings.ReshapeEveryCycles) == 0;
+                if (reshape)
                 {
-                    FormFromFreeUnbreakables(relocate);
+                    Reshape(relocate);
                 }
 
                 if (_settings.ToughSnakes)
@@ -299,7 +263,8 @@ namespace BalloonParty.Balloon.Formation
                     var formation = _formations[i];
                     if (formation.Shape == FormationShape.Snake && !formation.Armoured
                         && formation.MemberList.Count > 0
-                        && !(afterArranging && formation.ArrangedOnPass == _arrangePass))
+                        && !(afterArranging && formation.ArrangedOnPass == _arrangePass)
+                        && !AwaitsACalledMember(formation))
                     {
                         Walk(formation, lastRow, relocate);
                     }
@@ -329,7 +294,8 @@ namespace BalloonParty.Balloon.Formation
                 {
                     var formation = _formations[i];
                     if (TurnsOnBeat(formation.Shape) && formation.MemberList.Count > 0
-                        && !(afterArranging && formation.ArrangedOnPass == _arrangePass))
+                        && !(afterArranging && formation.ArrangedOnPass == _arrangePass)
+                        && !AwaitsACalledMember(formation))
                     {
                         Turn(formation, relocate);
                     }
@@ -592,97 +558,12 @@ namespace BalloonParty.Balloon.Formation
             return false;
         }
 
-        /// <summary>
-        ///     Drops from <paramref name="slots" /> every slot an unbreakable roaming from <paramref name="from" />
-        ///     would link the board's unbreakables side to side by landing on (<see cref="ShotWall" />).
-        /// </summary>
-        internal void DropWallClosingSlots(Vector2Int from, List<Vector2Int> slots)
-        {
-            var wall = LoadWall();
-            if (wall == null)
-            {
-                return;
-            }
-
-            wall.Set(from, false);
-            for (var i = slots.Count - 1; i >= 0; i--)
-            {
-                var slot = slots[i];
-                wall.Set(slot, true);
-                var closes = wall.Spans();
-                wall.Set(slot, false);
-                if (closes)
-                {
-                    slots.RemoveAt(i);
-                }
-            }
-        }
-
         // The board's wall, loaded; null when it is walled already, by a path nothing here controls, so a move
         // that keeps it is no worse than standing still.
         private ShotWall LoadWall()
         {
             _wall.Load(_grid);
             return _wall.Spans() ? null : _wall;
-        }
-
-        private void RollReinforcements()
-        {
-            // Eased in need, so a player down to the last heart faces fewer calls.
-            var chance = _threatEase.Eased(_settings.ReinforcementChance);
-            if (chance <= 0f)
-            {
-                return;
-            }
-
-            // Only unbreakables call unbreakables in; a tough snake calls no one. A formation sits out the wave it
-            // formed in, so the player always gets a wave to answer it.
-            for (var i = 0; i < _formations.Count; i++)
-            {
-                if (!_formations[i].Armoured && !_formations[i].Touched && _formations[i].FormedOnWave < _wavePass
-                    && Random01() < chance)
-                {
-                    _reinforcementCalls++;
-                }
-            }
-        }
-
-        private void ChangeFormations(Action<IReadOnlyList<SlotMove>> relocate)
-        {
-            for (var i = 0; i < _formations.Count; i++)
-            {
-                var formation = _formations[i];
-
-                // A tough snake has no other shape to change to: it walks until it breaks.
-                if (formation.Armoured)
-                {
-                    continue;
-                }
-
-                // A lance's plowed member holds its slot till the discharge, so the change waits for the next
-                // reshape.
-                if (AwaitsDischarge(formation))
-                {
-                    continue;
-                }
-
-                // The cover's balloon is free before the next shape is planned: a line may
-                // trade it out, and a cover planned again (round it or another) holds whichever it chose.
-                LetHostGo(formation);
-                JoinASnakesTail(formation, relocate);
-                CollectCandidates(formation, armoured: false);
-                if (_candidates.Count < _settings.MinMembers
-                    || !TryPlanNextShape(formation.Shape, out var shape, formation))
-                {
-                    // The balancer runs the race right after this, so the released members settle there.
-                    Release(formation);
-                    _formations.RemoveAt(i);
-                    i--;
-                    continue;
-                }
-
-                Apply(formation, shape, relocate);
-            }
         }
 
         // Turning back has a beat of its own, one for the whole board: every TurnReverseEveryCycles cycles, every
@@ -701,160 +582,6 @@ namespace BalloonParty.Balloon.Formation
                 {
                     _formations[i].Clockwise = !_formations[i].Clockwise;
                 }
-            }
-        }
-
-        // Each member of a formation changing shape rolls JoinSnakeChance to leave it for the tail of the unbreakable
-        // snake with the most room, while that snake has room: the snakes grow from the other formations rather
-        // than new snakes forming. The joiners fly in one batch to a line of slots on from the tail, each balloon
-        // on that line going to the slot a joiner left. The rest of the formation plans its next shape as usual.
-        private void JoinASnakesTail(StandingFormation formation, Action<IReadOnlyList<SlotMove>> relocate)
-        {
-            var snake = SnakeToJoin(formation);
-            if (snake == null || _settings.JoinSnakeChance <= 0f)
-            {
-                return;
-            }
-
-            _joiners.Clear();
-            var members = formation.MemberList;
-            for (var i = 0; i < members.Count && snake.MemberList.Count + _joiners.Count < _settings.MaxMembers; i++)
-            {
-                if (Random01() < _settings.JoinSnakeChance)
-                {
-                    _joiners.Add(members[i]);
-                }
-            }
-
-            if (_joiners.Count == 0)
-            {
-                return;
-            }
-
-            LineOnFromTheTail(snake);
-            var heading = DirectionHeading(snake.Heading);
-            _moves.Clear();
-            for (var i = 0; i < _line.Count; i++)
-            {
-                var joiner = _joiners[i];
-                var slot = _line[i];
-                if (!_grid.IsEmpty(slot.x, slot.y))
-                {
-                    _moves.Add(new SlotMove((IWriteableDynamicSlotActor)_grid.At(slot), joiner.SlotIndex.Value));
-                }
-
-                _moves.Add(new SlotMove(joiner, slot));
-                members.Remove(joiner);
-                snake.MemberList.Add(joiner);
-                _formationOf[joiner] = snake;
-                joiner.SetFormationId(snake.Id);
-                joiner.SetWalking(true);
-                joiner.SetFormationHeading(heading);
-            }
-
-            if (_moves.Count > 0)
-            {
-                relocate(_moves);
-            }
-        }
-
-        // The unbreakable snake, other than formation itself, with the most room to grow; null when none has room.
-        // Only a snake that has already taken its shape on this reshape: every formation changes on it, so one
-        // still to change may turn into something else and leave the joiners in a shape they never chose.
-        private StandingFormation SnakeToJoin(StandingFormation formation)
-        {
-            StandingFormation best = null;
-            for (var i = 0; i < _formations.Count; i++)
-            {
-                var snake = _formations[i];
-                if (snake != formation && snake.Shape == FormationShape.Snake && !snake.Armoured
-                    && snake.ArrangedOnPass == _arrangePass
-                    && snake.MemberList.Count > 0 && snake.MemberList.Count < _settings.MaxMembers
-                    && (best == null || snake.MemberList.Count < best.MemberList.Count))
-                {
-                    best = snake;
-                }
-            }
-
-            return best;
-        }
-
-        // Into _line, a slot for each joiner in turn, each a neighbour of the one before from the snake's tail on,
-        // away from its body, bending as little as it can: empty or held by a balloon that trades places, in the
-        // rows a snake walks, and never where the joiner landing there would wall the board. Stops short where no
-        // slot on from its end will do.
-        private void LineOnFromTheTail(StandingFormation snake)
-        {
-            _line.Clear();
-            var members = snake.MemberList;
-            var end = members[^1].SlotIndex.Value;
-            var direction = members.Count > 1 ? HexCoordinates.DirectionBetween(members[^2].SlotIndex.Value, end) : -1;
-            if (direction < 0)
-            {
-                direction = HexCoordinates.Turn(snake.Heading, 3);
-            }
-
-            var lastRow = LastSnakeRow();
-            var wall = LoadWall();
-            while (_line.Count < _joiners.Count
-                   && TryNextTailSlot(end, direction, lastRow, wall, _joiners[_line.Count].SlotIndex.Value,
-                       out var next, out direction))
-            {
-                _line.Add(next);
-                end = next;
-            }
-        }
-
-        private bool TryNextTailSlot(
-            Vector2Int end, int direction, int lastRow, ShotWall wall, Vector2Int joinerFrom,
-            out Vector2Int next, out int turned)
-        {
-            for (var i = 0; i < Turns.Length; i++)
-            {
-                turned = HexCoordinates.Turn(direction, Turns[i]);
-                next = HexCoordinates.Step(end, turned);
-                if (!_grid.InBounds(next) || next.y > lastRow || _line.Contains(next)
-                    || !(_grid.IsEmpty(next.x, next.y) || SnakeWalk.CanPassThrough(_grid.At(next))))
-                {
-                    continue;
-                }
-
-                if (wall == null)
-                {
-                    return true;
-                }
-
-                wall.Set(joinerFrom, false);
-                wall.Set(next, true);
-                if (!wall.Spans())
-                {
-                    return true;
-                }
-
-                wall.Set(next, false);
-                wall.Set(joinerFrom, true);
-            }
-
-            next = end;
-            turned = direction;
-            return false;
-        }
-
-        // Each pass takes at least MinMembers free unbreakables, so the loop ends.
-        private void FormFromFreeUnbreakables(Action<IReadOnlyList<SlotMove>> relocate)
-        {
-            while (true)
-            {
-                CollectCandidates(null, armoured: false);
-                if (_candidates.Count < _settings.MinMembers || !TryPlanNextShape(null, out var shape))
-                {
-                    return;
-                }
-
-                var formation = TakeSpareFormation();
-                formation.FormedOnWave = _wavePass;
-                _formations.Add(formation);
-                Apply(formation, shape, relocate);
             }
         }
 
@@ -1302,92 +1029,243 @@ namespace BalloonParty.Balloon.Formation
             return null;
         }
 
-        private void Apply(
-            StandingFormation formation, FormationShape shape, Action<IReadOnlyList<SlotMove>> relocate)
+        // Every unbreakable on the board goes into the template picked, and the formations standing now become its
+        // parts. With one awaiting a lance's discharge, which holds its slot till then, the board waits for the next
+        // reshape; with no template that fits, every formation holds till then.
+        private void Reshape(Action<IReadOnlyList<SlotMove>> relocate)
         {
-            var heading = HeadingFor(shape);
-
-            // Before any member sets off: the balance that follows this arrangement must already find the
-            // cover's balloon held, or it floats up out of an open cover while the members are on their way.
-            HoldHost(formation, shape);
-
-            // Only members the new shape drops go back to red; a member that stays never dips out of it.
-            var members = formation.MemberList;
-            for (var i = 0; i < members.Count; i++)
+            if (!CollectUnbreakables())
             {
-                if (!IsAssigned(members[i]))
+                return;
+            }
+
+            // The covers' balloons are free while the template is planned, so a line may trade one out; a cover
+            // planned again, round it or another, holds whichever it chose.
+            LetHostsGo();
+            if (!_selector.TryPick(_grid, Catalog(), Query(), _candidates, _settings, _pickIndex, Random01, _plan))
+            {
+                HoldHostsAgain();
+                return;
+            }
+
+            ApplyTemplate(relocate);
+        }
+
+        // False when an unbreakable awaits a lance's discharge.
+        private bool CollectUnbreakables()
+        {
+            _candidates.Clear();
+            for (var col = 0; col < _grid.Columns; col++)
+            {
+                for (var row = 0; row < _grid.Rows; row++)
                 {
-                    members[i].SetInFormation(false);
-                    _formationOf.Remove(members[i]);
+                    if (_grid.IsEmpty(col, row) || _grid.At(new Vector2Int(col, row)) is not IWriteableFormationMember member
+                        || member is IArmouredFormationMember)
+                    {
+                        continue;
+                    }
+
+                    if (AwaitsDischarge(member))
+                    {
+                        return false;
+                    }
+
+                    _candidates.Add(member);
                 }
             }
 
-            members.Clear();
-            for (var i = 0; i < _assignments.Count; i++)
+            return true;
+        }
+
+        private bool HasFreeUnbreakable()
+        {
+            for (var col = 0; col < _grid.Columns; col++)
             {
-                var assignment = _assignments[i];
-                var member = assignment.Member;
+                for (var row = 0; row < _grid.Rows; row++)
+                {
+                    if (!_grid.IsEmpty(col, row)
+                        && _grid.At(new Vector2Int(col, row)) is IWriteableFormationMember member and not IArmouredFormationMember
+                        && !_formationOf.ContainsKey(member))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        // The level's scheduled scenario and number, and how many may be called: none on a level with no threats
+        // (an extra-colour level), which re-forms what stands, nor for the cheat's boards, and a line's width
+        // otherwise. A board the cheat's shapes are set for takes its templates whatever the level.
+        private TemplateQuery Query()
+        {
+            var current = _level?.Current;
+            var scenario = current?.ScheduledScenario ?? ScenarioKind.Sky;
+            var maxCalls = KeepFormations() || (current?.IsExtraColorLevel ?? false) ? 0 : _grid.Columns;
+            var level = CheatShapes() != FormationShapes.None ? int.MaxValue : _level?.Level ?? 0;
+            return new TemplateQuery(scenario, level, maxCalls, _standing);
+        }
+
+        // With the cheat's shapes set, only the templates made of those shapes.
+        private IReadOnlyList<FormationTemplate> Catalog()
+        {
+            var templates = _settings.Templates ?? Array.Empty<FormationTemplate>();
+            var shapes = CheatShapes();
+            if (shapes == FormationShapes.None)
+            {
+                return templates;
+            }
+
+            _cheatCatalog.Clear();
+            for (var i = 0; i < templates.Count; i++)
+            {
+                var parts = templates[i].Parts;
+                var allowed = true;
+                for (var p = 0; p < parts.Count; p++)
+                {
+                    allowed &= shapes.Allows(parts[p].Shape);
+                }
+
+                if (allowed)
+                {
+                    _cheatCatalog.Add(templates[i]);
+                }
+            }
+
+            return _cheatCatalog;
+        }
+
+        private void LetHostsGo()
+        {
+            _heldBefore.Clear();
+            for (var i = 0; i < _formations.Count; i++)
+            {
+                if (_formations[i].Host != null)
+                {
+                    _heldBefore.Add(_formations[i]);
+                    LetHostGo(_formations[i]);
+                }
+            }
+        }
+
+        // Nothing was planned, so every cover holds the balloon it stood round, as a ring holds its centre's.
+        private void HoldHostsAgain()
+        {
+            for (var i = 0; i < _heldBefore.Count; i++)
+            {
+                var formation = _heldBefore[i];
+                HoldHost(formation, formation.Shape,
+                    formation.Shape == FormationShape.Ring ? formation.TurnCentre : formation.HostSlot);
+            }
+
+            _heldBefore.Clear();
+        }
+
+        // The template's parts take over the formations standing now, in order, each keeping its id; a part past
+        // them takes up a new one, and a formation past the parts is let go, its members all given to the parts. A
+        // member that stays in a formation never dips out of it. Every part's moves, and the balloons sent out of
+        // their way, go to the balancer as one batch: a part may stand where another part's member leaves.
+        private void ApplyTemplate(Action<IReadOnlyList<SlotMove>> relocate)
+        {
+            // A called member in a formation that never steps or turns is only let go of here, once it has landed.
+            _rising.RemoveWhere(Landed);
+            _retiring.Clear();
+            for (var i = 0; i < _formations.Count; i++)
+            {
+                if (!_formations[i].Armoured)
+                {
+                    _retiring.Add(_formations[i]);
+                    var members = _formations[i].MemberList;
+                    for (var m = 0; m < members.Count; m++)
+                    {
+                        _formationOf.Remove(members[m]);
+                    }
+
+                    members.Clear();
+                }
+            }
+
+            _formations.RemoveAll(OfUnbreakables);
+            _partFormations.Clear();
+            _moves.Clear();
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var formation = p < _retiring.Count ? _retiring[p] : TakeSpareFormation();
+                _formations.Add(formation);
+                _partFormations.Add(formation);
+                TakeUp(formation, _plan.Part(p));
+            }
+
+            for (var i = _plan.PartCount; i < _retiring.Count; i++)
+            {
+                Release(_retiring[i]);
+            }
+
+            MoveBalloonsOutOfTheWay();
+            relocate(_moves);
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var formation = _partFormations[p];
+                if (formation.Shape == FormationShape.Snake)
+                {
+                    LineUpSnake(formation);
+                }
+                else if (TurnsOnBeat(formation.Shape))
+                {
+                    StartTurning(formation, _plan.Part(p).TurnCentre);
+                }
+            }
+
+            _standing = _plan.Template;
+
+            // Within the same arrangement, so nothing (the toughs' line least of all) takes a called slot first.
+            CallUnbreakables();
+        }
+
+        private void TakeUp(StandingFormation formation, PartPlan part)
+        {
+            var shape = part.Part.Shape;
+            formation.Shape = shape;
+            formation.ArrangedOnPass = _arrangePass;
+
+            // Before any member sets off: the balance that follows this arrangement must already find the cover's
+            // balloon held, or it floats up out of an open cover while the members are on their way.
+            HoldHost(formation, shape, shape == FormationShape.Ring ? part.TurnCentre : part.CoveredHost);
+            var heading = HeadingFor(shape);
+            var assignments = part.Assignments;
+            for (var i = 0; i < assignments.Count; i++)
+            {
+                var member = assignments[i].Member;
                 member.SetFormationHeading(heading);
                 member.SetInFormation(true);
 
                 // A snake sets it again at its first step; any other shape stands, so a glide into it reads red.
                 member.SetWalking(false);
-                members.Add(member);
+                formation.MemberList.Add(member);
                 _formationOf[member] = formation;
                 member.SetFormationId(formation.Id);
-            }
-
-            _moves.Clear();
-            for (var i = 0; i < _assignments.Count; i++)
-            {
-                if (_assignments[i].Member.SlotIndex.Value != _assignments[i].Target)
+                if (member.SlotIndex.Value != assignments[i].Target)
                 {
-                    _moves.Add(new SlotMove(_assignments[i].Member, _assignments[i].Target));
+                    _moves.Add(new SlotMove(member, assignments[i].Target));
                 }
-            }
-
-            MoveBalloonsOutOfTheWay();
-            relocate(_moves);
-            formation.Shape = shape;
-            formation.ArrangedOnPass = _arrangePass;
-            if (shape == FormationShape.Snake)
-            {
-                LineUpSnake(formation);
-            }
-            else if (TurnsOnBeat(shape))
-            {
-                StartTurning(formation);
             }
         }
 
-        // A ring or a spinner turns about the slot the plan chose. A ring starts the way its snake's head leads:
-        // the head at one end of the arc, with the open slot ahead of it. With no such head, and for a spinner,
-        // either way.
-        private void StartTurning(StandingFormation formation)
+        // A ring or a spinner turns about the slot its part was planned round, either way.
+        private void StartTurning(StandingFormation formation, Vector2Int? centre)
         {
-            Log.Assert(_planner.TurnCentre.HasValue, "UnbreakableFormations", "a turning formation was planned with no centre");
-            formation.TurnCentre = _planner.TurnCentre.GetValueOrDefault();
+            Log.Assert(centre.HasValue, "UnbreakableFormations", "a turning formation was planned with no centre");
+            formation.TurnCentre = centre.GetValueOrDefault();
             formation.Clockwise = Random01() < 0.5f;
-            for (var i = 0; i < _assignments.Count; i++)
-            {
-                if (formation.Shape == FormationShape.Ring && _assignments[i].Member == _coilingHead
-                    && FormationRing.LeadsAt(formation.TurnCentre, _assignments, _assignments[i].Target, out var clockwise))
-                {
-                    formation.Clockwise = clockwise;
-                }
-            }
-
-            // The head is a balloon of the board's, pooled once it pops: it is not kept past the plan it led.
-            _coilingHead = null;
         }
 
         // A cover has a host, the balloon the plan just made stands round, and so has a ring with a balloon at its
         // centre: held in its slot from now until the formation lets it go. A cover planned again round the same
         // balloon holds it again at once, so whatever a view hangs on it (its ring of light) carries on.
-        private void HoldHost(StandingFormation formation, FormationShape shape)
+        private void HoldHost(StandingFormation formation, FormationShape shape, Vector2Int? centre)
         {
             LetHostGo(formation);
-            var centre = shape == FormationShape.Ring ? _planner.TurnCentre : _planner.CoveredHost;
             if (shape is FormationShape.ItemCover or FormationShape.Ring && centre is { } hostSlot
                 && !_grid.IsEmpty(hostSlot.x, hostSlot.y) && _grid.At(hostSlot) is IWriteableCoverHost host)
             {
@@ -1451,234 +1329,215 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        // A balloon on a formation slot (FormationPlanner lets it plan over one that can trade places) goes to the
-        // nearest slot a member left, in the same batch: there are always as many of those as balloons, since every
-        // member that lands on a balloon left a slot the formation doesn't use.
+        // A balloon on a slot of the template (the planner lets a part plan over one that can trade places) goes,
+        // in the same batch, to the nearest slot a member left or an empty slot the template doesn't use. A
+        // member's slot always finds one, since each member landing on a balloon leaves a slot or an empty one
+        // stands; one on a called slot takes what is left, or stays, and that slot calls no one.
         private void MoveBalloonsOutOfTheWay()
         {
             _vacated.Clear();
-            for (var i = 0; i < _assignments.Count; i++)
+            for (var p = 0; p < _plan.PartCount; p++)
             {
-                var from = _assignments[i].Member.SlotIndex.Value;
-                if (!IsTarget(from))
+                var assignments = _plan.Part(p).Assignments;
+                for (var i = 0; i < assignments.Count; i++)
                 {
-                    _vacated.Add(from);
+                    var from = assignments[i].Member.SlotIndex.Value;
+                    if (!IsTemplateSlot(from))
+                    {
+                        _vacated.Add(from);
+                    }
                 }
             }
 
-            for (var i = 0; i < _assignments.Count; i++)
+            for (var col = 0; col < _grid.Columns; col++)
             {
-                var target = _assignments[i].Target;
-                if (_grid.IsEmpty(target.x, target.y) || _grid.At(target) is not IWriteableDynamicSlotActor balloon
-                    || balloon is IFormationMember || _vacated.Count == 0)
+                for (var row = 0; row < _grid.Rows; row++)
                 {
-                    continue;
-                }
-
-                var nearest = 0;
-                for (var v = 1; v < _vacated.Count; v++)
-                {
-                    if (HexCoordinates.Distance(_vacated[v], target) < HexCoordinates.Distance(_vacated[nearest], target))
+                    var slot = new Vector2Int(col, row);
+                    if (_grid.IsEmpty(col, row) && !IsTemplateSlot(slot))
                     {
-                        nearest = v;
+                        _vacated.Add(slot);
                     }
                 }
+            }
 
-                _moves.Add(new SlotMove(balloon, _vacated[nearest]));
-                _vacated.RemoveAt(nearest);
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var assignments = _plan.Part(p).Assignments;
+                for (var i = 0; i < assignments.Count; i++)
+                {
+                    var target = assignments[i].Target;
+                    var cleared = SendOutOfTheWay(target);
+                    Log.Assert(cleared, "UnbreakableFormations",
+                        $"no slot to send the balloon on {target} to, and a member lands there");
+                }
+            }
+
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var called = _plan.Part(p).Called;
+                for (var i = 0; i < called.Count; i++)
+                {
+                    SendOutOfTheWay(called[i]);
+                }
             }
         }
 
-        private bool IsTarget(Vector2Int slot)
+        // False when a balloon stays on the slot.
+        private bool SendOutOfTheWay(Vector2Int slot)
         {
-            for (var i = 0; i < _assignments.Count; i++)
+            if (_grid.IsEmpty(slot.x, slot.y) || _grid.At(slot) is IFormationMember)
             {
-                if (_assignments[i].Target == slot)
+                return true;
+            }
+
+            if (_vacated.Count == 0 || _grid.At(slot) is not IWriteableDynamicSlotActor balloon)
+            {
+                return false;
+            }
+
+            var nearest = 0;
+            for (var v = 1; v < _vacated.Count; v++)
+            {
+                if (HexCoordinates.Distance(_vacated[v], slot) < HexCoordinates.Distance(_vacated[nearest], slot))
+                {
+                    nearest = v;
+                }
+            }
+
+            _moves.Add(new SlotMove(balloon, _vacated[nearest]));
+            _vacated.RemoveAt(nearest);
+            return true;
+        }
+
+        // A slot one of the template's members goes to, or one called from the spawner.
+        private bool IsTemplateSlot(Vector2Int slot)
+        {
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var part = _plan.Part(p);
+                if (part.Called.Contains(slot))
                 {
                     return true;
+                }
+
+                for (var i = 0; i < part.Assignments.Count; i++)
+                {
+                    if (part.Assignments[i].Target == slot)
+                    {
+                        return true;
+                    }
                 }
             }
 
             return false;
+        }
+
+        // The unbreakables the template still lacks: one called from the spawner for each of its empty slots, rising
+        // to it from below its column (the owner's choice). It is the part's member from the moment it is on the
+        // board. A slot a balloon still holds calls no one, and the part stands without it.
+        private void CallUnbreakables()
+        {
+            for (var p = 0; p < _plan.PartCount && _caller != null; p++)
+            {
+                var called = _plan.Part(p).Called;
+                for (var i = 0; i < called.Count; i++)
+                {
+                    var slot = called[i];
+                    if (!_grid.IsEmpty(slot.x, slot.y))
+                    {
+                        continue;
+                    }
+
+                    var member = _caller.Call(slot);
+                    if (member != null)
+                    {
+                        TakeCalled(_partFormations[p], member);
+                    }
+                }
+            }
+
+            // A part whose every member was called, and none came, stands as nothing: a ring with no member would
+            // still ask for a turn on every beat.
+            for (var p = 0; p < _partFormations.Count; p++)
+            {
+                var formation = _partFormations[p];
+                if (formation.MemberList.Count == 0)
+                {
+                    Release(formation);
+                    _formations.Remove(formation);
+                }
+            }
+        }
+
+        private void TakeCalled(StandingFormation formation, IWriteableFormationMember member)
+        {
+            member.SetInFormation(true);
+            member.SetWalking(false);
+            member.SetFormationId(formation.Id);
+            member.SetFormationHeading(HeadingFor(formation.Shape));
+            formation.MemberList.Add(member);
+            _formationOf[member] = formation;
+            _rising.Add(member);
+            if (formation.Shape == FormationShape.Snake)
+            {
+                OrderSnake(formation);
+            }
+        }
+
+        // A member called from the spawner is still rising to its slot: its formation takes no step or turn till it
+        // lands, so the rise and the step never pull it two ways.
+        private bool AwaitsACalledMember(StandingFormation formation)
+        {
+            if (_rising.Count == 0)
+            {
+                return false;
+            }
+
+            var waiting = false;
+            var members = formation.MemberList;
+            for (var i = 0; i < members.Count; i++)
+            {
+                if (!_rising.Contains(members[i]))
+                {
+                    continue;
+                }
+
+                if (members[i].IsStable.Value)
+                {
+                    _rising.Remove(members[i]);
+                }
+                else
+                {
+                    waiting = true;
+                }
+            }
+
+            return waiting;
         }
 
         // A snake forms as a row and sets off along it, east or west at random, led by the member at that end.
         private void LineUpSnake(StandingFormation snake)
         {
+            snake.Heading = Random01() < 0.5f ? 0 : 3;
+            OrderSnake(snake);
+        }
+
+        // Head to tail along the row it heads along.
+        private void OrderSnake(StandingFormation snake)
+        {
             var members = snake.MemberList;
             members.Sort(ByColumn);
-            var east = Random01() < 0.5f;
-            if (east)
+            if (snake.Heading == 0)
             {
                 members.Reverse();
             }
 
-            snake.Heading = east ? 0 : 3;
             var heading = DirectionHeading(snake.Heading);
             for (var i = 0; i < members.Count; i++)
             {
                 members[i].SetFormationHeading(heading);
             }
-        }
-
-        // The members a formation may plan with: its own and every free one of its kind (toughs when armoured,
-        // else unbreakables). Members of other formations are left out, so the planner treats their slots as
-        // taken. Null: free ones only.
-        private void CollectCandidates(StandingFormation own, bool armoured)
-        {
-            _candidates.Clear();
-            for (var col = 0; col < _grid.Columns; col++)
-            {
-                for (var row = 0; row < _grid.Rows; row++)
-                {
-                    if (_grid.IsEmpty(col, row) || _grid.At(new Vector2Int(col, row)) is not IWriteableFormationMember member)
-                    {
-                        continue;
-                    }
-
-                    if ((member is IArmouredFormationMember) != armoured)
-                    {
-                        continue;
-                    }
-
-                    if ((!_formationOf.TryGetValue(member, out var formation) || formation == own)
-                        && !AwaitsDischarge(member))
-                    {
-                        _candidates.Add(member);
-                    }
-                }
-            }
-        }
-
-        // A weighted pick without the shape just held; a shape with no spot drops out and the pick goes
-        // again. The held shape is the last resort, when nothing else fits.
-        private bool TryPlanNextShape(
-            FormationShape? lastShape, out FormationShape shape, StandingFormation own = null)
-        {
-            _unbreakablesOnBoard = CountUnbreakables();
-            _snakesAtCap = _settings.MaxUnbreakableSnakes > 0 && CountUnbreakableSnakes(own) >= _settings.MaxUnbreakableSnakes;
-            _allowedShapes = _level?.Current?.AllowedFormationShapes ?? FormationShapes.All;
-#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
-            if (BalloonParty.Cheats.CheatState.FormationShapes != FormationShapes.None)
-            {
-                _allowedShapes = BalloonParty.Cheats.CheatState.FormationShapes;
-            }
-#endif
-
-            // A snake done walking leans toward a ring and coils into it from its head.
-            _planningAfterSnake = lastShape == FormationShape.Snake && own != null;
-            _coilingHead = _planningAfterSnake && own.MemberList.Count > 0 ? own.MemberList[0] : null;
-            _shapePool.Clear();
-            foreach (var candidate in Shapes)
-            {
-                if (candidate != lastShape && WeightOf(candidate) > 0f)
-                {
-                    _shapePool.Add(candidate);
-                }
-            }
-
-            while (_shapePool.Count > 0)
-            {
-                var index = PickWeighted();
-                shape = _shapePool[index];
-                _shapePool.RemoveAt(index);
-                if (_planner.TryPlan(_grid, shape, _candidates, _settings, _pickIndex, _assignments,
-                        shape == FormationShape.Ring ? _coilingHead?.SlotIndex.Value : null))
-                {
-                    return true;
-                }
-            }
-
-            if (lastShape.HasValue && WeightOf(lastShape.Value) > 0f
-                && _planner.TryPlan(_grid, lastShape.Value, _candidates, _settings, _pickIndex, _assignments))
-            {
-                shape = lastShape.Value;
-                return true;
-            }
-
-            shape = default;
-            return false;
-        }
-
-        private int PickWeighted()
-        {
-            var total = 0f;
-            for (var i = 0; i < _shapePool.Count; i++)
-            {
-                total += WeightOf(_shapePool[i]);
-            }
-
-            var roll = Random01() * total;
-            for (var i = 0; i < _shapePool.Count; i++)
-            {
-                roll -= WeightOf(_shapePool[i]);
-                if (roll < 0f)
-                {
-                    return i;
-                }
-            }
-
-            return _shapePool.Count - 1;
-        }
-
-        // A shape the level doesn't allow weighs nothing: it is never picked, nor kept as the last resort.
-        private float WeightOf(FormationShape shape)
-        {
-            if (!_allowedShapes.Allows(shape))
-            {
-                return 0f;
-            }
-
-            return shape switch
-            {
-                FormationShape.Horizontal => _settings.HorizontalWeight,
-                FormationShape.DiagonalDownRight => _settings.DiagonalWeight,
-                FormationShape.DiagonalDownLeft => _settings.DiagonalWeight,
-                FormationShape.ItemCover => _settings.ItemCoverWeight,
-                FormationShape.Snake => _snakesAtCap
-                    ? 0f
-                    : _settings.SnakeWeight * (1f + _settings.SnakeWeightPerExtraUnbreakable
-                        * Mathf.Max(0, _unbreakablesOnBoard - _settings.MinMembers)),
-                FormationShape.Ring => _settings.RingWeight
-                                       * (_planningAfterSnake ? Mathf.Max(0f, _settings.RingWeightAfterSnake) : 1f),
-                FormationShape.Spinner => _settings.SpinnerWeight,
-                _ => 0f,
-            };
-        }
-
-        private int CountUnbreakableSnakes(StandingFormation except)
-        {
-            var count = 0;
-            for (var i = 0; i < _formations.Count; i++)
-            {
-                if (_formations[i] != except && _formations[i].Shape == FormationShape.Snake
-                    && !_formations[i].Armoured)
-                {
-                    count++;
-                }
-            }
-
-            return count;
-        }
-
-        // Every unbreakable on the board, in a formation or not: the snake's weight grows with them. Toughs don't
-        // count.
-        private int CountUnbreakables()
-        {
-            var count = 0;
-            for (var col = 0; col < _grid.Columns; col++)
-            {
-                for (var row = 0; row < _grid.Rows; row++)
-                {
-                    if (!_grid.IsEmpty(col, row)
-                        && _grid.At(new Vector2Int(col, row)) is IWriteableFormationMember and not IArmouredFormationMember)
-                    {
-                        count++;
-                    }
-                }
-            }
-
-            return count;
         }
 
         // A line runs along its step between neighbouring slots, measured in world space so the diagonals
@@ -1724,6 +1583,15 @@ namespace BalloonParty.Balloon.Formation
 #endif
         }
 
+        private static FormationShapes CheatShapes()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return BalloonParty.Cheats.CheatState.FormationShapes;
+#else
+            return FormationShapes.None;
+#endif
+        }
+
         private int PickIndex(int count)
         {
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
@@ -1736,9 +1604,8 @@ namespace BalloonParty.Balloon.Formation
             return Mathf.Min((int)(Random01() * count), count - 1);
         }
 
-        // A member popped (or otherwise taken off the board) leaves its formation and marks it touched; below
-        // the minimum the rest of that formation are released at once. Other formations stand. The next
-        // line's balance, or the timed pulse, floats the released ones up.
+        // A member popped (or otherwise taken off the board) leaves its formation; the rest stand, and a formation
+        // left with none is let go.
         private void OnGridChanged(SlotGridChangedEvent change)
         {
             // Before the arranging guard, so a covered balloon that goes while the service is moving its own members
@@ -1769,14 +1636,15 @@ namespace BalloonParty.Balloon.Formation
                     {
                         member.SetInFormation(false);
                         _formationOf.Remove(member);
+                        _rising.Remove(member);
                         members.RemoveAt(i);
-                        formation.Touched = true;
                         lost = true;
                     }
                 }
 
-                // The tough snake is the toughs' one body: it walks on with whoever is left.
-                if (members.Count < (formation.Armoured ? 1 : _settings.MinMembers))
+                // The rest stand, blue, till the next reshape takes them into a template they have the numbers for,
+                // as the tough snake, the toughs' one body, walks on with whoever is left.
+                if (members.Count == 0)
                 {
                     Release(formation);
                     _formations.RemoveAt(f);
@@ -1787,19 +1655,6 @@ namespace BalloonParty.Balloon.Formation
             {
                 RebuildMemberList();
             }
-        }
-
-        private bool IsAssigned(IWriteableFormationMember member)
-        {
-            for (var i = 0; i < _assignments.Count; i++)
-            {
-                if (_assignments[i].Member == member)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private StandingFormation TakeSpareFormation()
@@ -1829,6 +1684,7 @@ namespace BalloonParty.Balloon.Formation
             {
                 members[i].SetInFormation(false);
                 _formationOf.Remove(members[i]);
+                _rising.Remove(members[i]);
             }
 
             LetHostGo(formation);

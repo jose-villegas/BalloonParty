@@ -107,6 +107,7 @@ weight `catalogEntry.Weight × levelWeight.Weight`, and the allowed-colour set f
 Consumers read only `IActiveLevelParameters.Current` — see `Configuration/Level/` for the authored
 config and `LevelParameters`.
 
-What a level's scenario decides rides on the same parameters. On the meadow they allow the unbreakables only the
-snake (`AllowedFormationShapes`, read by `UnbreakableFormationService`) and carry the level's mushroom count as a
-`GridActorType.Mushroom` gate; elsewhere they allow every shape and carry no mushrooms.
+What a level's scenario decides rides on the same parameters. They carry the scenario the level is scheduled in
+(`ScheduledScenario`, read by `UnbreakableFormationService` to pick the formation templates the unbreakables stand
+in: snakes only on the meadow), and on the meadow the level's mushroom count as a `GridActorType.Mushroom` gate;
+elsewhere they carry no mushrooms.

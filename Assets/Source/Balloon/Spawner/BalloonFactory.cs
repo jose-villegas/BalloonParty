@@ -48,6 +48,12 @@ namespace BalloonParty.Balloon.Spawner
             _controllerContext = controllerContext;
         }
 
+        /// <summary>The way a balloon rises to <paramref name="slot" /> from below its column, into <paramref name="path" />.</summary>
+        internal void ComputeRisePath(Vector2Int slot, List<Vector3> path)
+        {
+            _grid.ComputePath(new Vector2Int(slot.x, slot.y + _balloonsConfig.SpawnEntryRowOffset), slot, path);
+        }
+
         /// <summary><paramref name="onReturned"/> runs when the balloon returns to the pool.</summary>
         public IWriteableBalloonModel Create(
             BalloonPrefabEntry entry,

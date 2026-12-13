@@ -6,7 +6,8 @@ using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
 using BalloonParty.Configuration;
-using BalloonParty.Game.Assist;
+using BalloonParty.Configuration.Level;
+using BalloonParty.Game.Level;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Model;
 using BalloonParty.Shared;
@@ -20,6 +21,7 @@ using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
 using BalloonParty.Configuration.Balloons;
+using static BalloonParty.Tests.Balloon.FormationTestCatalog;
 
 namespace BalloonParty.Tests.Balloon
 {
@@ -357,7 +359,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void TheUnbreakablesCycle_ComesEveryBeatsPerCycleBeats_WhileAnUnbreakableIsOnTheBoard()
+        public void TheUnbreakablesCycle_ComesEveryBeatsPerCycleBeats_WhetherOrNotAnUnbreakableIsOnTheBoard()
         {
             var balancer = BalancerWithAToughSnake(out var formations, toughStepSeconds: 100f, formAtOnce: false);
             _balloonsConfig.UnbreakableFormation.ToughSnakes.Returns(false);
@@ -370,26 +372,46 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsTrue(balancer.TickFlightRebalance(1f), "the second beat is a cycle");
             Assert.IsFalse(balancer.TickFlightRebalance(1f));
             _grid.Remove(new Vector2Int(1, 1));
-            Assert.IsFalse(balancer.TickFlightRebalance(1f), "no unbreakable, nothing to arrange");
+            Assert.IsTrue(balancer.TickFlightRebalance(1f), "the fourth beat is a cycle with no unbreakable on the board");
             formations.Dispose();
             balancer.ResetRun(balancer.Generation + 1);
         }
 
         [Test]
-        public void FreeUnbreakables_FormUpOnACycle_NotOnTheBeatBetween()
+        public void ACycle_OnAnEmptyBoard_FallsDueAtTheFirstCyclesBeat_ForTheTemplateToCallItsFirstUnbreakables()
+        {
+            var balancer = BalancerWithABeat(out var formations);
+
+            Assert.IsFalse(balancer.TickFlightRebalance(0.5f), "half a beat");
+            Assert.IsFalse(balancer.TickFlightRebalance(0.5f), "the first beat: a cycle is two beats");
+            Assert.IsFalse(balancer.TickFlightRebalance(0.5f));
+            Assert.IsTrue(balancer.TickFlightRebalance(0.5f), "the second beat is a cycle, though nothing stands");
+            formations.Dispose();
+        }
+
+        [Test]
+        public void ACycleThatFellDue_ArrangesTheTemplateInTheBalanceThatFollows()
         {
             var balancer = BalancerWithAToughSnake(out var formations, toughStepSeconds: 100f, formAtOnce: false);
-            _balloonsConfig.UnbreakableFormation.ToughSnakes.Returns(false);
-            _balloonsConfig.UnbreakableFormation.BeatSeconds.Returns(1f);
-            _balloonsConfig.UnbreakableFormation.MinMembers.Returns(2);
+            var settings = _balloonsConfig.UnbreakableFormation;
+            settings.ToughSnakes.Returns(false);
+            settings.BeatSeconds.Returns(1f);
+            _balloonsConfig.UnbreakableFormation.Catalog(Template("Pair", Part(FormationShape.Horizontal, 2)));
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
-            _grid.Place(new UnbreakableBalloonModel(new BalloonModelConfig(typeName: BalloonType.Unbreakable)), null,
-                new Vector2Int(0, 1));
-            _grid.Place(new UnbreakableBalloonModel(new BalloonModelConfig(typeName: BalloonType.Unbreakable)), null,
-                new Vector2Int(2, 1));
+            var left = new UnbreakableBalloonModel(new BalloonModelConfig(typeName: BalloonType.Unbreakable));
+            var right = new UnbreakableBalloonModel(new BalloonModelConfig(typeName: BalloonType.Unbreakable));
+            _grid.Place(left, null, new Vector2Int(0, 1));
+            _grid.Place(right, null, new Vector2Int(1, 1));
 
-            Assert.IsFalse(balancer.TickFlightRebalance(1f), "two free, but the first beat is between cycles");
+            Assert.IsFalse(balancer.TickFlightRebalance(1f), "the first beat is between cycles");
+            Assert.AreEqual(0, formations.Formations.Count);
             Assert.IsTrue(balancer.TickFlightRebalance(1f), "the second beat is a cycle");
+            Assert.AreEqual(0, formations.Formations.Count, "marked, not yet arranged");
+
+            balancer.Balance();
+
+            Assert.AreEqual(1, formations.Formations.Count);
+            Assert.IsTrue(left.IsAnchored && right.IsAnchored);
             formations.Dispose();
             balancer.ResetRun(balancer.Generation + 1);
         }
@@ -402,10 +424,8 @@ namespace BalloonParty.Tests.Balloon
             settings.ToughSnakes.Returns(false);
             settings.BeatSeconds.Returns(1f);
             settings.SnakeStepsPerBeat.Returns(2);
-            settings.HorizontalWeight.Returns(0f);
-            settings.SnakeWeight.Returns(1f);
-            settings.SnakeMaxMembers.Returns(3);
-            settings.HorizontalMaxMembers.Returns(3);
+            _balloonsConfig.UnbreakableFormation.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
+            formations.Random01 = () => 0f;
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
             for (var col = 0; col < 3; col++)
             {
@@ -514,9 +534,8 @@ namespace BalloonParty.Tests.Balloon
             settings.ToughSnakes.Returns(false);
             settings.BeatSeconds.Returns(1f);
             settings.SnakeStepsPerBeat.Returns(2);
-            settings.HorizontalWeight.Returns(0f);
-            settings.SnakeWeight.Returns(1f);
-            settings.SnakeMaxMembers.Returns(3);
+            _balloonsConfig.UnbreakableFormation.Catalog(Template("Snake", Part(FormationShape.Snake, 3)));
+            formations.Random01 = () => 0f;
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
             for (var col = 0; col < 3; col++)
             {
@@ -555,7 +574,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         // A beat of 1 s with two snake steps in it, stepped an eighth of a second at a time, on a board with no
-        // unbreakable, no tough and no snake: the off-beat falls a quarter beat into the run and a quarter beat after
+        // unbreakable, no tough and no snake (its one cycle, at 2 s, is all that falls due): the off-beat falls a quarter beat into the run and a quarter beat after
         // each beat, and the count never falls or jumps.
         [Test]
         public void TheOffBeat_IsCountedOnAnEmptyBoard_AQuarterBeatAfterEachBeat()
@@ -566,7 +585,8 @@ namespace BalloonParty.Tests.Balloon
 
             for (var step = 1; step <= 18; step++)
             {
-                Assert.IsFalse(balancer.TickFlightRebalance(0.125f), "nothing on the board is due");
+                Assert.AreEqual(step == 16, balancer.TickFlightRebalance(0.125f),
+                    "only the second beat's cycle (2 s in) falls due, though nothing stands");
                 counts.Add(beat.OffBeats(0.25f));
             }
 
@@ -678,15 +698,12 @@ namespace BalloonParty.Tests.Balloon
         {
             var settings = Substitute.For<IUnbreakableFormationSettings>();
             settings.Enabled.Returns(true);
-            settings.MinMembers.Returns(2);
             settings.BeatSeconds.Returns(1f);
             settings.BeatsPerCycle.Returns(2);
             settings.SnakeStepsPerBeat.Returns(2);
             _balloonsConfig.UnbreakableFormation.Returns(settings);
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
-            formations = new UnbreakableFormationService(_grid, _balloonsConfig,
-                new ThreatEase(Substitute.For<IPlayerNeed>(), Substitute.For<IAssistSettings>()));
-            formations.Start();
+            formations = NewFormations();
             return new BalloonBalancer(
                 _grid, new GridBalanceQuery(_grid), _balloonsConfig, new BalancePathHolder(), CaptureBalanceRequests(),
                 _registry, _pauseService, null, new BalloonMotionTicker(), formations: formations);
@@ -701,9 +718,7 @@ namespace BalloonParty.Tests.Balloon
             settings.ToughSnakes.Returns(false);
             settings.BeatSeconds.Returns(1f);
             settings.SnakeStepsPerBeat.Returns(2);
-            settings.RingWeight.Returns(1f);
-            settings.RingMinMembers.Returns(4);
-            settings.RingMaxMembers.Returns(5);
+            _balloonsConfig.UnbreakableFormation.Catalog(Template("Halo", Part(FormationShape.Ring, 4)));
             settings.ReshapeEveryCycles.Returns(8);
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
             formations.Random01 = () => 0f;
@@ -737,8 +752,7 @@ namespace BalloonParty.Tests.Balloon
             settings.ToughSnakes.Returns(false);
             settings.BeatSeconds.Returns(1f);
             settings.SnakeStepsPerBeat.Returns(2);
-            settings.SpinnerWeight.Returns(1f);
-            settings.SpinnerMaxMembers.Returns(5);
+            _balloonsConfig.UnbreakableFormation.Catalog(Template("Wheel", Part(FormationShape.Spinner, 3)));
             settings.ReshapeEveryCycles.Returns(8);
             _balloonsConfig.FlightRebalanceInterval.Returns(100f);
             formations.Random01 = () => 0f;
@@ -770,16 +784,12 @@ namespace BalloonParty.Tests.Balloon
             var settings = Substitute.For<IUnbreakableFormationSettings>();
             settings.Enabled.Returns(true);
             settings.ToughSnakes.Returns(true);
-            settings.MinMembers.Returns(3);
             settings.ToughSnakeMinMembers.Returns(3);
-            settings.MaxMembers.Returns(5);
             settings.BeatSeconds.Returns(1.7f);
             settings.BeatsPerCycle.Returns(2);
             settings.ToughSnakeStepSeconds.Returns(toughStepSeconds);
             _balloonsConfig.UnbreakableFormation.Returns(settings);
-            formations = new UnbreakableFormationService(_grid, _balloonsConfig,
-                new ThreatEase(Substitute.For<IPlayerNeed>(), Substitute.For<IAssistSettings>()));
-            formations.Start();
+            formations = NewFormations();
             for (var col = 0; col < 3; col++)
             {
                 _grid.Place(new ToughBalloonModel(new BalloonModelConfig(BalloonType.Tough, hitsToPop: col + 1)), null,
@@ -799,6 +809,19 @@ namespace BalloonParty.Tests.Balloon
             return new BalloonBalancer(
                 _grid, new GridBalanceQuery(_grid), _balloonsConfig, pathHolder, CaptureBalanceRequests(),
                 _registry, _pauseService, null, new BalloonMotionTicker(), formations: formations);
+        }
+
+        // The service on a sky level 1, which the templates of these tests are dealt on.
+        private UnbreakableFormationService NewFormations()
+        {
+            var levelParameters = Substitute.For<ILevelParameters>();
+            levelParameters.ScheduledScenario.Returns(ScenarioKind.Sky);
+            var level = Substitute.For<IActiveLevelParameters>();
+            level.Current.Returns(levelParameters);
+            level.Level.Returns(1);
+            var formations = new UnbreakableFormationService(_grid, _balloonsConfig, level: level);
+            formations.Start();
+            return formations;
         }
 
         // A balloon at (1,1) over an empty (1,0) — unbalanced and free to fall.

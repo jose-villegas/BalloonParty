@@ -19,12 +19,6 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal int Id { get; set; }
 
-        /// <summary>The wave it formed in, which rolls for no reinforcement.</summary>
-        internal int FormedOnWave { get; set; }
-
-        /// <summary>A member was pierced since it formed; a touched formation calls no reinforcements.</summary>
-        internal bool Touched { get; set; }
-
         /// <summary>
         ///     A snake's walking direction (<see cref="Slots.Grid.HexCoordinates.Step" />); its members run head
         ///     first.
@@ -37,7 +31,7 @@ namespace BalloonParty.Balloon.Formation
         /// <summary>
         ///     The snake of toughs (<see cref="IArmouredFormationMember" />), one at most: it takes every other tough
         ///     in at its tail, walks through the balloons in its way, keeping its order, until its last member pops,
-        ///     and never changes shape or calls reinforcements.
+        ///     and never changes shape or takes part in a template.
         /// </summary>
         internal bool Armoured { get; set; }
 
@@ -73,8 +67,6 @@ namespace BalloonParty.Balloon.Formation
             Host = null;
             HostLit = false;
             Armoured = false;
-            FormedOnWave = 0;
-            Touched = false;
             Heading = 0;
             ArrangedOnPass = 0;
             Clockwise = false;

@@ -43,7 +43,6 @@ namespace BalloonParty.Tests.Slots
             Assert.AreEqual(2, mushroom.ChainIndex);
             Assert.IsFalse(actor is IDynamicSlotActor, "only dynamic actors are ever moved");
             Assert.IsFalse(actor is IPressureMovable, "a pressure shove stops at it");
-            Assert.IsFalse(actor is IPreBalanceRelocatable, "the wave-start roam leaves it");
             Assert.IsFalse(actor is IHitable, "nothing hits it: the bounce is worked out, not collided");
             Assert.IsFalse(actor is IDeflectsShots, "it is no balloon deflector: the aim line reads the bumper field");
             Assert.IsFalse(actor is IPassThrough, "a rising balloon stops under it, as under a bush");
