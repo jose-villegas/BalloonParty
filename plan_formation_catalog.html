@@ -147,7 +147,7 @@ Formation catalog</h1>
 <p>Its <b>total</b> is the sum of its parts' members.</p>
 <p>A <b>tube</b> is a formation shape of its own: two rows of the same length with one free line of slots between them, a tunnel a ball can run through. A straight tube's rows are level; a slanted tube's are parallel diagonals, either way. Its one control is its length, and it takes twice that many members: <code>Tube 3</code> is two rows of 3. It stands still, like a row.</p>
 <p>A <b>cross</b> is two diagonals of the same odd length, one each way, sharing the slot in both their middles: <code>Cross 3</code> is an X of 5. It stands still.</p>
-<p>A tube part may be <b>joined</b> to the tube part before it: it starts where that one ends, its rows continuing the other's, so the two make one longer tube. A straight tube joined to a slanted one bends the tunnel where they meet; which end of the first it continues from, and which way a slanted part leans, are found on the board like any spot. The catalog is a list in the unbreakable formation settings (<code>IUnbreakableFormationSettings.Templates</code>, in <code>BalloonsConfiguration.asset</code>), edited in the inspector.</p>
+<p>A tube part may be <b>joined</b> to the tube part before it: it starts where that one ends, its rows continuing the other's, so the two make one longer tube. A tube joined to one of the same shape runs straight on (a slanted one keeps the lean of the one before it). A level tube and a slanted one bend the tunnel where they meet, and the bend takes <b>two more members</b>: the lines of a tube are a fixed width apart, so at a bend they leave a gap of two slots at the outer corner, which those two close. Which end of the first it continues from, and which way a slanted part leans, are found on the board like any spot. The catalog is a list in the unbreakable formation settings (<code>IUnbreakableFormationSettings.Templates</code>, in <code>BalloonsConfiguration.asset</code>), edited in the inspector.</p>
 <h2><a class="anchor" id="autotoc_md537"></a>
 3. Matching and picking</h2>
 <p>On a reshape, with N unbreakables on the board:</p>
@@ -227,7 +227,7 @@ Formation catalog</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Long slanted tube   </td><td class="markdownTableBodyNone">Slanted tube 4   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">20    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Bent tube   </td><td class="markdownTableBodyNone">Tube 2, Slanted tube 2 joined   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">21    </td></tr>
+<td class="markdownTableBodyNone">Bent tube   </td><td class="markdownTableBodyNone">Tube 2, Slanted tube 1 joined (and its corner)   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">21    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Gears   </td><td class="markdownTableBodyNone">Spinner 5, Spinner 3   </td><td class="markdownTableBodyNone">8   </td><td class="markdownTableBodyNone">Sky, Water   </td><td class="markdownTableBodyNone">22    </td></tr>
 <tr class="markdownTableRowOdd">

@@ -1,7 +1,5 @@
 var NAVTREEINDEX104 =
 {
-"classBalloonParty_1_1Shared_1_1EnumIndexedAttribute.html#a3538048070309836f5f3a38c8fea0313":[5,0,0,13,24,0],
-"classBalloonParty_1_1Shared_1_1EnumIndexedAttribute.html#a3538048070309836f5f3a38c8fea0313":[6,0,0,13,24,0],
 "classBalloonParty_1_1Shared_1_1EnumIndexedAttribute.html#a996c49796ea9f06534bbd84d8b33ead8":[5,0,0,13,24,1],
 "classBalloonParty_1_1Shared_1_1EnumIndexedAttribute.html#a996c49796ea9f06534bbd84d8b33ead8":[6,0,0,13,24,1],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1ActorHitMessageExtensions.html":[5,0,0,13,4,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX104 =
 "classBalloonParty_1_1Shared_1_1Extensions_1_1VectorExtensions.html#a9bf05e1de477f2e80d47e299bccc754e":[5,0,0,13,4,23,3],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1VectorExtensions.html#a9bf05e1de477f2e80d47e299bccc754e":[6,0,0,13,4,23,3],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html":[5,0,0,13,4,24],
-"classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html":[6,0,0,13,4,24]
+"classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html":[6,0,0,13,4,24],
+"classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html#a216e5b24e16c49d7f840efd2bbba5786":[5,0,0,13,4,24,11],
+"classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html#a216e5b24e16c49d7f840efd2bbba5786":[6,0,0,13,4,24,11]
 };

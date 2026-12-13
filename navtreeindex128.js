@@ -1,7 +1,5 @@
 var NAVTREEINDEX128 =
 {
-"classBalloonParty_1_1UI_1_1RectAnchorMath.html#a1d6648ee9d9936b7adca6eb8099dfbb3":[5,0,0,17,21,2],
-"classBalloonParty_1_1UI_1_1RectAnchorMath.html#a1d6648ee9d9936b7adca6eb8099dfbb3":[6,0,0,17,21,2],
 "classBalloonParty_1_1UI_1_1RectAnchorMath.html#a8531004c879cd8daeab5bc63f5f359db":[5,0,0,17,21,3],
 "classBalloonParty_1_1UI_1_1RectAnchorMath.html#a8531004c879cd8daeab5bc63f5f359db":[6,0,0,17,21,3],
 "classBalloonParty_1_1UI_1_1RectAnchorMath.html#abec1fee62b58689d794c080f6802cfd8":[5,0,0,17,21,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a73ea01597f5da731c8762f8d3032c37a":[5,0,0,17,8,1,5],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a73ea01597f5da731c8762f8d3032c37a":[6,0,0,17,8,1,5],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7ac34fa1cd9ac48fe2636fdc1b24ad06":[5,0,0,17,8,1,6],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7ac34fa1cd9ac48fe2636fdc1b24ad06":[6,0,0,17,8,1,6]
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7ac34fa1cd9ac48fe2636fdc1b24ad06":[6,0,0,17,8,1,6],
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7d1bef2398f6cffa415f134a07e2d9d5":[5,0,0,17,8,1,14],
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a7d1bef2398f6cffa415f134a07e2d9d5":[6,0,0,17,8,1,14]
 };

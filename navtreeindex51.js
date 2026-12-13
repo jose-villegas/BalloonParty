@@ -1,7 +1,5 @@
 var NAVTREEINDEX51 =
 {
-"classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a7699a3baa940f86ffda9f93dfcba0c17":[5,0,0,5,11,9],
-"classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a7699a3baa940f86ffda9f93dfcba0c17":[6,0,0,5,11,9],
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a81a54cce4bb895f62b82ce6a2602bdf1":[5,0,0,5,11,13],
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a81a54cce4bb895f62b82ce6a2602bdf1":[6,0,0,5,11,13],
 "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html#a8dcf1ed0f4d65f0ff96de7d1d2fa24f9":[5,0,0,5,11,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX51 =
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchGenerator.html#ad893bde8713dcec49d0faefc39759130":[5,0,0,5,0,4,2],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchGenerator.html#ad893bde8713dcec49d0faefc39759130":[6,0,0,5,0,4,2],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchGenerator.html#aef15ebc4a2473fb81f8b82b99e7d9f04":[5,0,0,5,0,4,4],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchGenerator.html#aef15ebc4a2473fb81f8b82b99e7d9f04":[6,0,0,5,0,4,4]
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchGenerator.html#aef15ebc4a2473fb81f8b82b99e7d9f04":[6,0,0,5,0,4,4],
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBakeSettings.html":[5,0,0,5,0,6],
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBakeSettings.html":[6,0,0,5,0,6]
 };

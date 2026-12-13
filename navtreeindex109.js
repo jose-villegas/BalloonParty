@@ -1,7 +1,5 @@
 var NAVTREEINDEX109 =
 {
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#a57fff1f488730eda188b7949faffb472":[5,0,0,13,12,2,3],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#a57fff1f488730eda188b7949faffb472":[6,0,0,13,12,2,3],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#a6f6e855313333bade117d0a5d0847f29":[5,0,0,13,12,2,5],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#a6f6e855313333bade117d0a5d0847f29":[6,0,0,13,12,2,5],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#a7f4315c5d32edbf33fc32924b9ae823b":[5,0,0,13,12,2,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX109 =
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5341d453c9addb70dd8166af49dcef73":[5,0,0,13,12,5,13],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5341d453c9addb70dd8166af49dcef73":[6,0,0,13,12,5,13],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5821e2ffd213118de7f19a50e5ce93a3":[5,0,0,13,12,5,17],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5821e2ffd213118de7f19a50e5ce93a3":[6,0,0,13,12,5,17]
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5821e2ffd213118de7f19a50e5ce93a3":[6,0,0,13,12,5,17],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5d69dd40d103e82cf41c2d7ec4929762":[5,0,0,13,12,5,5],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a5d69dd40d103e82cf41c2d7ec4929762":[6,0,0,13,12,5,5]
 };

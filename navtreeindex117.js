@@ -1,7 +1,5 @@
 var NAVTREEINDEX117 =
 {
-"classBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttributions.html#a5bdbd33a83e11d0cd9c7f1739860aaec":[5,0,0,14,1,17,4],
-"classBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttributions.html#a5bdbd33a83e11d0cd9c7f1739860aaec":[6,0,0,14,1,17,4],
 "classBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttributions.html#a8c1f909557afaf06d5ec3ec8ca4922aa":[5,0,0,14,1,17,0],
 "classBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttributions.html#a8c1f909557afaf06d5ec3ec8ca4922aa":[6,0,0,14,1,17,0],
 "classBalloonParty_1_1Slots_1_1Capabilities_1_1ScoreAttributions.html#aa841a43ea7c1e4c23a9096b47ed21716":[5,0,0,14,1,17,1],
@@ -249,5 +247,7 @@ var NAVTREEINDEX117 =
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGridPierceItemField.html#aad1495db30bd181ee03a3bbe825a746f":[5,0,0,14,2,11,0],
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGridPierceItemField.html#aad1495db30bd181ee03a3bbe825a746f":[6,0,0,14,2,11,0],
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGridView.html":[5,0,0,14,2,12],
-"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGridView.html":[6,0,0,14,2,12]
+"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGridView.html":[6,0,0,14,2,12],
+"classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html":[5,0,0,14,3,0],
+"classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html":[6,0,0,14,3,0]
 };

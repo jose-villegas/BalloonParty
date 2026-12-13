@@ -1,7 +1,5 @@
 var NAVTREEINDEX46 =
 {
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a012845f9396a0bf135f622392016015a":[5,0,0,3,10,33,32],
-"classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a012845f9396a0bf135f622392016015a":[6,0,0,3,10,33,32],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a02f63f70f07cedea47a125fcdc1c3c52":[5,0,0,3,10,33,48],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a02f63f70f07cedea47a125fcdc1c3c52":[6,0,0,3,10,33,48],
 "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html#a071c3b16997b37b538d180848318ae85":[5,0,0,3,10,33,10],
@@ -249,5 +247,7 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions.html#a6260b0875f9692883e96516722d118bf":[5,0,0,3,12,1,0],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions.html#a6260b0875f9692883e96516722d118bf":[6,0,0,3,12,1,0],
 "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html":[5,0,0,3,12,4],
-"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html":[6,0,0,3,12,4]
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html":[6,0,0,3,12,4],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html#a11a88d675b45dda25f39f93600bfada0":[5,0,0,3,12,4,0],
+"classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html#a11a88d675b45dda25f39f93600bfada0":[6,0,0,3,12,4,0]
 };

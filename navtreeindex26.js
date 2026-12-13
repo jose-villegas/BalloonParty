@@ -1,7 +1,5 @@
 var NAVTREEINDEX26 =
 {
-"classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a031442eb9ebd931c7ec8c3bd6efb7f19":[5,0,0,1,6,1,62],
-"classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a031442eb9ebd931c7ec8c3bd6efb7f19":[6,0,0,1,6,1,62],
 "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a0761ff60f9163e14f05883d0f4ae7d26":[5,0,0,1,6,1,80],
 "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a0761ff60f9163e14f05883d0f4ae7d26":[6,0,0,1,6,1,80],
 "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a091c90daa8eaedd1efd0c225bf5e7692":[5,0,0,1,6,1,69],
@@ -249,5 +247,7 @@ var NAVTREEINDEX26 =
 "classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a3f019c62a7d3bb980f23e679eafa486c":[5,0,0,1,6,3,2],
 "classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a3f019c62a7d3bb980f23e679eafa486c":[6,0,0,1,6,3,2],
 "classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a50970c6019ec32d5c652d14538b10269":[5,0,0,1,6,3,11],
-"classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a50970c6019ec32d5c652d14538b10269":[6,0,0,1,6,3,11]
+"classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a50970c6019ec32d5c652d14538b10269":[6,0,0,1,6,3,11],
+"classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a53c482a59a30b74a099c51d0607a7198":[5,0,0,1,6,3,7],
+"classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html#a53c482a59a30b74a099c51d0607a7198":[6,0,0,1,6,3,7]
 };

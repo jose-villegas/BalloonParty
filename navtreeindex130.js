@@ -1,7 +1,5 @@
 var NAVTREEINDEX130 =
 {
-"classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html":[5,0,0,17,8,6],
-"classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html":[6,0,0,17,8,6],
 "classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html#a2d075bd227612a1a5676285618f8f921":[5,0,0,17,8,6,6],
 "classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html#a2d075bd227612a1a5676285618f8f921":[6,0,0,17,8,6,6],
 "classBalloonParty_1_1UI_1_1Score_1_1ScoreCounterLabel.html#a56288ac071b175c68ac46f376fee791f":[5,0,0,17,8,6,7],
@@ -249,5 +247,7 @@ var NAVTREEINDEX130 =
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3fecf383d549211f7feb00e53789940b":[5,0,0,17,27,7],
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3fecf383d549211f7feb00e53789940b":[6,0,0,17,27,7],
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a4db5efd531903843b3f772e68dc4d259":[5,0,0,17,27,10],
-"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a4db5efd531903843b3f772e68dc4d259":[6,0,0,17,27,10]
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a4db5efd531903843b3f772e68dc4d259":[6,0,0,17,27,10],
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a5631873729a1247e37aadd81e4103369":[5,0,0,17,27,0],
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a5631873729a1247e37aadd81e4103369":[6,0,0,17,27,0]
 };
