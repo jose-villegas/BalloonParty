@@ -75,11 +75,11 @@
       "hash": "464612abc1af14b808e0b1796bd36021775a7c8f"
     },
     "com.sharedkit.leaderboards": {
-      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.2.0",
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.2.1",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "b8d3a8630cdc306ad35581526aa6d247c6092084"
+      "hash": "f442278c17e602a109b332928f3f18ca5f16677b"
     },
     "com.sharedkit.localization": {
       "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.localization#localization/v0.1.0",
