@@ -419,6 +419,7 @@ namespace BalloonParty.Tests.Game
         {
             var launch = new Launch(_save, _clocks);
             launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
             launch.PlayFor(12.5d);
             launch.ReturnToLaunch();
 
