@@ -802,7 +802,7 @@ MonoBehaviour:
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.1, y: 0.1}
+    _volumeRange: {x: 0.3, y: 0.3}
     _cooldownSeconds: 0
     _maxConcurrentVoices: 1
     _priority: 256
