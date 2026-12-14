@@ -558,7 +558,8 @@ namespace BalloonParty.Tests.Balloon
             }
         }
 
-        // With no snake walking, a meadow template lays each snake out as a row of its length.
+        // With no snake walking, a meadow template lays each snake out as a row of its length. A snake as long as
+        // the board is wide would wall it as a row, so it only forms grown from a snake already walking.
         [Test]
         public void ShippedCatalog_EveryMeadowTemplateLaysOutOnAnEmptyBoard_OnItsFirstLevel()
         {
@@ -566,7 +567,7 @@ namespace BalloonParty.Tests.Balloon
             BuildGrid(6, 11);
             foreach (var template in settings.Templates)
             {
-                if (!template.Scenarios.Includes(ScenarioKind.Ground))
+                if (!template.Scenarios.Includes(ScenarioKind.Ground) || template.Parts.Any(p => p.Length >= _grid.Columns))
                 {
                     continue;
                 }
