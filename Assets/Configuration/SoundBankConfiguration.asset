@@ -1412,7 +1412,7 @@ MonoBehaviour:
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    _fetchPrompt: 'A short glassy tick, like a ball glancing off a mirror ball.'
+    _fetchPrompt: A short glassy tick, like a ball glancing off a mirror ball.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: a8be14a2d166e4967af5241db0524b8c, type: 3}
@@ -1450,7 +1450,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
       _clipPickMode: 0
       _clipWrapMode: 0
-      _pitchRange: {x: 1.0, y: 1.0}
+      _pitchRange: {x: 1, y: 1}
       _volumeRange: {x: 0.5, y: 0.5}
       _melodicMode: 3
       _melodicMaxOctaves: 2
@@ -1460,7 +1460,7 @@ MonoBehaviour:
       - {fileID: 8300000, guid: 4d7ee98f7531dd04baebfe7d06802cc6, type: 3}
       _clipPickMode: 0
       _clipWrapMode: 0
-      _pitchRange: {x: 1.0, y: 1.0}
+      _pitchRange: {x: 1, y: 1}
       _volumeRange: {x: 0.45, y: 0.45}
       _melodicMode: 0
       _melodicMaxOctaves: 2
@@ -1490,7 +1490,7 @@ MonoBehaviour:
     _melodicSkipSteps: 5
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 'A harp glissando sweeping upward as colour washes across the board.'
+    _fetchPrompt: A harp glissando sweeping upward as colour washes across the board.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: 8781a1418c410044c90981f31b48027f, type: 3}
@@ -1514,7 +1514,7 @@ MonoBehaviour:
     _melodicSkipSteps: 5
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 'A tiny quiet pluck as one balloon turns rainbow.'
+    _fetchPrompt: A tiny quiet pluck as one balloon turns rainbow.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: bd0186159f3724640a66cca038bf1579, type: 3}
@@ -1532,7 +1532,7 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay:
+    _stopsOnPlay: 
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
@@ -1548,7 +1548,7 @@ MonoBehaviour:
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    _fetchPrompt: 'A dull heavy clank, like a ball denting a lead plate bolted over something dangerous.'
+    _fetchPrompt: A dull heavy clank, like a ball denting a lead plate bolted over something dangerous.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: 5891122117dcf4d0380a9699075bd97b, type: 3}
@@ -1566,7 +1566,7 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0.6
     _maxPlaySeconds: 1.6
-    _stopsOnPlay:
+    _stopsOnPlay: 
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
@@ -1610,7 +1610,7 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0.3
     _maxPlaySeconds: 0.9
-    _stopsOnPlay:
+    _stopsOnPlay: 
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
@@ -1632,7 +1632,7 @@ MonoBehaviour:
     - {fileID: 8300000, guid: 8e637bea94c694bcfac0ad7803fb1c8c, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 2.0, y: 2.0}
+    _pitchRange: {x: 2, y: 2}
     _volumeRange: {x: 0.7, y: 0.7}
     _cooldownSeconds: 0
     _maxConcurrentVoices: 2
@@ -1644,7 +1644,7 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0.05
     _maxPlaySeconds: 0.16
-    _stopsOnPlay:
+    _stopsOnPlay: 
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
@@ -1660,7 +1660,7 @@ MonoBehaviour:
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    _fetchPrompt: 'A short clean electronic beep, like a countdown timer ticking down a second.'
+    _fetchPrompt: A short clean electronic beep, like a countdown timer ticking down a second.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: 7ba78a0dff9d94cf18f67115f729b616, type: 3}
@@ -1676,9 +1676,9 @@ MonoBehaviour:
     _pan2D: 0
     _delaySeconds: 0
     _fadeInSeconds: 0.3
-    _fadeOutSeconds: 1.0
+    _fadeOutSeconds: 1
     _maxPlaySeconds: 3.5
-    _stopsOnPlay:
+    _stopsOnPlay: 
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
@@ -1694,7 +1694,7 @@ MonoBehaviour:
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    _fetchPrompt: 'A long gust of wind swelling in and fading as the dust settles after a blast.'
+    _fetchPrompt: A long gust of wind swelling in and fading as the dust settles after a blast.
   - _channel: 0
     _clips:
     - {fileID: 8300000, guid: cbf61eb38f3c44e39d2e42d94aea690e, type: 3}
