@@ -8,10 +8,11 @@ namespace BalloonParty.Balloon.View
     ///     Which rings the formation glow draws (<c>FormationGlow</c> shader), how brightly, and how far each has
     ///     dissolved. A ring is connected while its member is in a formation with a fellow member of that formation
     ///     within <see cref="IFormationGlowSettings.FadeDistance" />: its brightness follows how close the nearest
-    ///     fellow is, full at <see cref="IFormationGlowSettings.FullDistance" />. Rings join into one outline only
+    ///     fellow is, full at <see cref="IFormationGlowSettings.FullDistance" />. A member with no fellow left in
+    ///     its formation is still in it, and glows fully. Rings join into one outline only
     ///     with the rings of their own formation; two formations standing side by side keep an outline each.
     ///     Disconnected for any reason (out of formation,
-    ///     left alone, popped, cleared with the board), the ring stays where its member was last and dissolves over
+    ///     popped, cleared with the board), the ring stays where its member was last and dissolves over
     ///     <see cref="IFormationGlowSettings.DissolveSeconds" /> at the brightness it had, instead of vanishing. A
     ///     ring connecting dissolves in the same way, over the same time.
     /// </summary>
@@ -217,8 +218,8 @@ namespace BalloonParty.Balloon.View
             return count;
         }
 
-        // How close the nearest fellow member of its own formation is to the one at index, as a weight: 0 when
-        // alone.
+        // How close the nearest fellow member of its own formation is to the one at index, as a weight. With no
+        // fellow left in formation it is still a member, so it glows fully.
         private float Closeness(int index, IFormationGlowSettings settings)
         {
             var nearest = float.PositiveInfinity;
@@ -234,7 +235,7 @@ namespace BalloonParty.Balloon.View
 
             if (float.IsPositiveInfinity(nearest))
             {
-                return 0f;
+                return 1f;
             }
 
             var t = Mathf.Clamp01((settings.FadeDistance - nearest) / (settings.FadeDistance - settings.FullDistance));

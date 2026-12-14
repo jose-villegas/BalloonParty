@@ -472,10 +472,9 @@ one outline the way metaballs do. A ring lights only as its member draws close t
 while the nearest is past `FadeDistance` (2.2 world units), full at `FullDistance` (0.8, about one slot
 apart). So members gliding in to form a line brighten and merge as they arrive, and a snake's rings flow
 along with it as it walks. Unlike the blue lights, the ring counts a member from the moment it is assigned,
-gliding in or not, since the drawing together is what it shows. A member with no fellow of its formation left, and the toughs, never glow.
+gliding in or not, since the drawing together is what it shows. A member with no fellow of its formation left still stands in it, so its ring glows fully, on its own. The toughs never glow.
 
-A ring never just vanishes. Once its member is disconnected, for whatever reason (its partner
-pops so it is left alone, it pops itself, or the board is cleared at a level's end or a run reset), the ring dissolves over `DissolveSeconds` (0.6). It keeps the brightness it
+A ring never just vanishes. Once its member is disconnected, for whatever reason (it leaves its formation, it pops, or the board is cleared at a level's end or a run reset), the ring dissolves over `DissolveSeconds` (0.6). It keeps the brightness it
 had, its line erodes along a world-space noise with a brighter edge where it eats, and it draws back into
 its member, so a merge with its neighbours eases off rather than snapping apart. A ring whose balloon has
 gone dissolves where the balloon was last. Joining works the same way in reverse: when a member is taken

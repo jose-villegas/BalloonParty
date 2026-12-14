@@ -28,11 +28,11 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>A member this close to another (world units) glows fully.</summary>
         float FullDistance { get; }
 
-        /// <summary>A member this far from every other glows not at all.</summary>
+        /// <summary>A member this far from every other of its formation glows not at all; one with no other left glows fully.</summary>
         float FadeDistance { get; }
 
         /// <summary>
-        ///     Seconds a ring takes to dissolve once its member is disconnected (out of formation, alone, popped or
+        ///     Seconds a ring takes to dissolve once its member is disconnected (out of formation, popped or
         ///     cleared), and to dissolve in once it's connected.
         /// </summary>
         float DissolveSeconds { get; }

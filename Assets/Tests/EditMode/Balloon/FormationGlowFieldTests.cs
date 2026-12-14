@@ -123,11 +123,13 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Step_ALoneMember_NeverLights()
+        public void Step_AMemberLeftAloneInItsFormation_GlowsFully()
         {
             Add(0f, 0f);
 
-            Assert.AreEqual(0, Step(Settled));
+            Assert.AreEqual(1, Step(Settled));
+            Assert.AreEqual(1f, _points[0].z, 1e-4f);
+            Assert.AreEqual(1f, _points[0].w, 1e-4f);
         }
 
         [Test]
@@ -140,12 +142,13 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Step_ABalloonOutOfFormation_DoesNotCountAsANeighbour()
+        public void Step_ABalloonOutOfFormation_DoesNotCountAsANeighbour_NorGlows()
         {
             Add(0f, 0f);
             Add(Pitch, 0f, false);
 
-            Assert.AreEqual(0, Step(Settled));
+            Assert.AreEqual(1, Step(Settled), "only the member, alone in its formation");
+            Assert.That(Has(Vector2.zero), Is.True);
         }
 
         [Test]
@@ -165,7 +168,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void Step_AMemberLeavingItsFormation_DissolvesWithItsPartner_InsteadOfVanishing()
+        public void Step_AMemberLeavingItsFormation_Dissolves_AndThePartnerLeftAloneGlowsOn()
         {
             Add(0f, 0f);
             var leaver = Add(Pitch, 0f);
@@ -173,10 +176,12 @@ namespace BalloonParty.Tests.Balloon
 
             leaver.InFormation = false;
             Assert.AreEqual(2, Step(Dissolve * 0.5f), "both rings still drawn half way");
-            Assert.AreEqual(0.5f, _points[0].w, 1e-4f);
-            Assert.AreEqual(1f, _points[0].z, 1e-4f, "the brightness holds while it dissolves");
+            Assert.AreEqual(0.5f, RingAt(new Vector2(Pitch, 0f)).w, 1e-4f);
+            Assert.AreEqual(1f, RingAt(new Vector2(Pitch, 0f)).z, 1e-4f, "the brightness holds while it dissolves");
+            Assert.AreEqual(1f, RingAt(Vector2.zero).w, 1e-4f);
 
-            Assert.AreEqual(0, Step(Dissolve * 0.5f));
+            Assert.AreEqual(1, Step(Dissolve * 0.5f));
+            Assert.That(Has(Vector2.zero), Is.True);
         }
 
         [Test]
@@ -204,7 +209,7 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(2, Step(Dissolve * 0.5f));
             Assert.That(Has(new Vector2(Pitch, 0f)), Is.True);
 
-            Assert.AreEqual(0, Step(Dissolve * 0.5f));
+            Assert.AreEqual(1, Step(Dissolve * 0.5f), "the member it leaves alone glows on");
         }
 
         [Test]
@@ -232,7 +237,7 @@ namespace BalloonParty.Tests.Balloon
             member.InFormation = true;
             Step(Dissolve * 0.25f);
 
-            Assert.AreEqual(0.75f, _points[0].w, 1e-4f);
+            Assert.AreEqual(0.75f, RingAt(new Vector2(Pitch, 0f)).w, 1e-4f);
         }
 
         [Test]
@@ -246,7 +251,7 @@ namespace BalloonParty.Tests.Balloon
             Step(Dissolve * 0.5f);
             Step(0f);
 
-            Assert.AreEqual(0.5f, _points[0].w, 1e-4f);
+            Assert.AreEqual(0.5f, RingAt(new Vector2(Pitch, 0f)).w, 1e-4f);
         }
 
         [Test]
@@ -429,6 +434,20 @@ namespace BalloonParty.Tests.Balloon
             }
 
             return false;
+        }
+
+        private Vector4 RingAt(Vector2 centre)
+        {
+            for (var i = 0; i < _count; i++)
+            {
+                if (((Vector2)_points[i] - centre).sqrMagnitude < 1e-6f)
+                {
+                    return _points[i];
+                }
+            }
+
+            Assert.Fail($"no ring at {centre}");
+            return default;
         }
 
         private sealed class FakeSource : IFormationGlowSource
