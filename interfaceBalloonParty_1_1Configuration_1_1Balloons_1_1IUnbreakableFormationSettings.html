@@ -140,6 +140,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a0132b253190bfa0bd75e94bc057e36b9" id="r_a0132b253190bfa0bd75e94bc057e36b9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0132b253190bfa0bd75e94bc057e36b9">GiftCoverPreference</a><code> [get]</code></td></tr>
 <tr class="memdesc:a0132b253190bfa0bd75e94bc057e36b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">How strongly a cover prefers a gift balloon (golden, heart, disco ball, nuke) to a balloon carrying a bomb, a snipe or a lightning, in slots of travel for each member.  <br /></td></tr>
 <tr class="separator:a0132b253190bfa0bd75e94bc057e36b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aced534e15232fc0fa6dd0661ef72c4a8" id="r_aced534e15232fc0fa6dd0661ef72c4a8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aced534e15232fc0fa6dd0661ef72c4a8">GrowthBias</a><code> [get]</code></td></tr>
+<tr class="memdesc:aced534e15232fc0fa6dd0661ef72c4a8"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight.  <br /></td></tr>
+<tr class="separator:aced534e15232fc0fa6dd0661ef72c4a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a29d6af280feaabfa6fc0601541bd818c" id="r_a29d6af280feaabfa6fc0601541bd818c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a29d6af280feaabfa6fc0601541bd818c">HorizontalBottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:a29d6af280feaabfa6fc0601541bd818c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a horizontal line never uses, at least <a class="el" href="#abf9e9826d99af0a92744527a179189d9" title="Bottom rows a formation never uses, so spawn lines always have room to enter.">BottomClearance</a>, so a wall across the board stands well above the cannon.  <br /></td></tr>
 <tr class="separator:a29d6af280feaabfa6fc0601541bd818c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -301,6 +304,33 @@ Properties</h2></td></tr>
 <p>A spot's cost is the slots its members travel to it, plus 3 for each balloon they move out of the way; a gift's spot counts as this many slots cheaper for each member of the cover. So the gift is covered unless covering the item carrier would save every member more than this many slots on average. 0: no preference, the cheaper spot wins. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#ab8cd971a90b91950740d391c9af3d4d3">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
+<a id="aced534e15232fc0fa6dd0661ef72c4a8" name="aced534e15232fc0fa6dd0661ef72c4a8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aced534e15232fc0fa6dd0661ef72c4a8">&#9670;&#160;</a></span>GrowthBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.GrowthBias</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight. </p>
+<p>0: the weights alone. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a2cad0f090c9e9bdb584f1be29a595dd1">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>

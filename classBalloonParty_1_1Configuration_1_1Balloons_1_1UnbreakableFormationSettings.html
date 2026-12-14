@@ -145,6 +145,9 @@ Properties</h2></td></tr>
 <tr class="memitem:ab8cd971a90b91950740d391c9af3d4d3" id="r_ab8cd971a90b91950740d391c9af3d4d3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8cd971a90b91950740d391c9af3d4d3">GiftCoverPreference</a><code> [get]</code></td></tr>
 <tr class="memdesc:ab8cd971a90b91950740d391c9af3d4d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">How strongly a cover prefers a gift balloon (golden, heart, disco ball, nuke) to a balloon carrying a bomb, a snipe or a lightning, in slots of travel for each member.  <br /></td></tr>
 <tr class="separator:ab8cd971a90b91950740d391c9af3d4d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cad0f090c9e9bdb584f1be29a595dd1" id="r_a2cad0f090c9e9bdb584f1be29a595dd1"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2cad0f090c9e9bdb584f1be29a595dd1">GrowthBias</a><code> [get]</code></td></tr>
+<tr class="memdesc:a2cad0f090c9e9bdb584f1be29a595dd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight.  <br /></td></tr>
+<tr class="separator:a2cad0f090c9e9bdb584f1be29a595dd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c4e050eb426c54d560e1bed7c3428db" id="r_a3c4e050eb426c54d560e1bed7c3428db"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c4e050eb426c54d560e1bed7c3428db">HorizontalBottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:a3c4e050eb426c54d560e1bed7c3428db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a horizontal line never uses, at least <a class="el" href="#ab5c0ad5596ec2193680a896854ae5369" title="Bottom rows a formation never uses, so spawn lines always have room to enter.">BottomClearance</a>, so a wall across the board stands well above the cannon.  <br /></td></tr>
 <tr class="separator:a3c4e050eb426c54d560e1bed7c3428db"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -188,6 +191,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a93acf9f2d01c02dcf4cf2628752908f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a2de710fe31a75df7845e6384a1a15d" id="r_a9a2de710fe31a75df7845e6384a1a15d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a2de710fe31a75df7845e6384a1a15d">_giftCoverPreference</a> = 2f</td></tr>
 <tr class="separator:a9a2de710fe31a75df7845e6384a1a15d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa4b744d90086acebd3bda329f788aee0" id="r_aa4b744d90086acebd3bda329f788aee0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa4b744d90086acebd3bda329f788aee0">_growthBias</a> = 0.25f</td></tr>
+<tr class="separator:aa4b744d90086acebd3bda329f788aee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f8435bb42127b8aa098e7c6d68f5bd6" id="r_a8f8435bb42127b8aa098e7c6d68f5bd6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f8435bb42127b8aa098e7c6d68f5bd6">_horizontalBottomClearance</a> = 4</td></tr>
 <tr class="separator:a8f8435bb42127b8aa098e7c6d68f5bd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24ccfafa5e479d3ff2ca880b36abe12c" id="r_a24ccfafa5e479d3ff2ca880b36abe12c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24ccfafa5e479d3ff2ca880b36abe12c">_reshapeEveryCycles</a> = 6</td></tr>
@@ -309,6 +314,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._giftCoverPreference = 2f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa4b744d90086acebd3bda329f788aee0" name="aa4b744d90086acebd3bda329f788aee0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa4b744d90086acebd3bda329f788aee0">&#9670;&#160;</a></span>_growthBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._growthBias = 0.25f</td>
         </tr>
       </table>
   </td>
@@ -668,6 +695,33 @@ Private Attributes</h2></td></tr>
 <p>A spot's cost is the slots its members travel to it, plus 3 for each balloon they move out of the way; a gift's spot counts as this many slots cheaper for each member of the cover. So the gift is covered unless covering the item carrier would save every member more than this many slots on average. 0: no preference, the cheaper spot wins. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a0132b253190bfa0bd75e94bc057e36b9">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
+<a id="a2cad0f090c9e9bdb584f1be29a595dd1" name="a2cad0f090c9e9bdb584f1be29a595dd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cad0f090c9e9bdb584f1be29a595dd1">&#9670;&#160;</a></span>GrowthBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings.GrowthBias</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight. </p>
+<p>0: the weights alone. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aced534e15232fc0fa6dd0661ef72c4a8">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>
