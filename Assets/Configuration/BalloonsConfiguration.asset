@@ -583,6 +583,26 @@ MonoBehaviour:
       _fromLevel: 22
       _toLevel: 0
       _weight: 1
+    - _name: Gate
+      _parts:
+      - _shape: 10
+        _length: 3
+        _joined: 0
+        _swing: 2
+      _scenarios: 5
+      _fromLevel: 9
+      _toLevel: 0
+      _weight: 1
+    - _name: Long gate
+      _parts:
+      - _shape: 10
+        _length: 4
+        _joined: 0
+        _swing: 3
+      _scenarios: 5
+      _fromLevel: 14
+      _toLevel: 0
+      _weight: 1
     - _name: Worm
       _parts:
       - _shape: 4

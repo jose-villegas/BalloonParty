@@ -259,7 +259,7 @@ namespace BalloonParty.Balloon.Formation
                 }
                 else if (FormationTurner.TurnsOnBeat(formation.Shape))
                 {
-                    StartTurning(formation, _plan.Part(p).TurnCentre);
+                    StartTurning(formation, _plan.Part(p));
                 }
             }
 
@@ -341,12 +341,17 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        // A ring or a spinner turns about the slot its part was planned round, either way.
-        private void StartTurning(StandingFormation formation, Vector2Int? centre)
+        // A ring or a spinner turns about the slot its part was planned round, either way. A hinge stands at the start
+        // of its arc, so it swings clockwise first, unless it turns all the way round.
+        private void StartTurning(StandingFormation formation, PartPlan part)
         {
-            Log.Assert(centre.HasValue, "UnbreakableFormations", "a turning formation was planned with no centre");
-            formation.TurnCentre = centre.GetValueOrDefault();
-            formation.Clockwise = _random01() < 0.5f;
+            Log.Assert(part.TurnCentre.HasValue, "UnbreakableFormations", "a turning formation was planned with no centre");
+            formation.TurnCentre = part.TurnCentre.GetValueOrDefault();
+            formation.Swing = part.Part.Swing;
+            formation.SwingAt = 0;
+            formation.Clockwise = formation.Shape != FormationShape.Hinge || FormationHinge.TurnsRound(formation.Swing)
+                ? _random01() < 0.5f
+                : true;
         }
 
         // A balloon on a slot of the template (the planner lets a part plan over one that can trade places) goes,

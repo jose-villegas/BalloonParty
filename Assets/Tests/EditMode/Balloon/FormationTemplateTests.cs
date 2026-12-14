@@ -136,6 +136,52 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(3, _called.Count, "nothing left free: all three called");
         }
 
+        [TestCase(1, 1)]
+        [TestCase(3, 3)]
+        [TestCase(6, 6)]
+        [TestCase(9, 6)]
+        [TestCase(0, 1)]
+        [TestCase(-2, 1)]
+        public void HingePart_KeepsItsSwingToOneThroughSix(int swing, int expected)
+        {
+            Assert.AreEqual(expected, new FormationPart(FormationShape.Hinge, 3, false, swing).Swing);
+        }
+
+        [Test]
+        public void HingePart_NeverTakesTheSlotsItsSwingSweeps_FromTheNextPart()
+        {
+            var none = new List<IWriteableFormationMember>();
+            var hinge = new FormationPart(FormationShape.Hinge, 3, false, 3);
+            Assert.IsTrue(PlanPart(hinge, free: none));
+            var slots = _planner.LastSlots.ToList();
+            var start = HexCoordinates.DirectionBetween(slots[0], slots[1]);
+            var swept = new List<Vector2Int>();
+            FormationHinge.Sweep(slots[0], start, hinge.Swing, 3, swept);
+            CollectionAssert.IsSubsetOf(swept, _layout.Kept, "the layout keeps the whole arc clear");
+
+            foreach (var next in new[]
+                     {
+                         new FormationPart(FormationShape.Horizontal, 5),
+                         new FormationPart(FormationShape.DiagonalDownRight, 4),
+                         new FormationPart(FormationShape.Hinge, 3, false, 3),
+                     })
+            {
+                Assert.IsTrue(PlanPart(next, free: none), next.Shape.ToString());
+
+                var theirs = _planner.LastSlots.ToList();
+                CollectionAssert.IsEmpty(theirs.Intersect(slots.Concat(swept)), next.Shape + " keeps out of the arc");
+                if (next.Shape == FormationShape.Hinge)
+                {
+                    var other = new List<Vector2Int>();
+                    FormationHinge.Sweep(theirs[0], HexCoordinates.DirectionBetween(theirs[0], theirs[1]), 3, 3, other);
+                    CollectionAssert.IsEmpty(other.Intersect(slots.Concat(swept)), "and its own arc keeps out of the first's");
+                }
+
+                _layout = new TemplateLayout();
+                Assert.IsTrue(PlanPart(hinge, free: none));
+            }
+        }
+
         [Test]
         public void TwoSpinners_NeverSweepTheSameSlots()
         {
@@ -380,6 +426,11 @@ namespace BalloonParty.Tests.Balloon
         [TestCase((int)FormationShape.Tube, 2, true)]
         [TestCase((int)FormationShape.Tube, 3, false)]
         [TestCase((int)FormationShape.SlantedTube, 1, false)]
+        [TestCase((int)FormationShape.Hinge, 1, false)]
+        [TestCase((int)FormationShape.Hinge, 2, true)]
+        [TestCase((int)FormationShape.Hinge, 3, true)]
+        [TestCase((int)FormationShape.Hinge, 4, true)]
+        [TestCase((int)FormationShape.Hinge, 5, false)]
         [TestCase((int)FormationShape.Cross, 3, false)]
         [TestCase((int)FormationShape.Cross, 5, true)]
         [TestCase((int)FormationShape.Cross, 7, false)]

@@ -905,6 +905,108 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsNull(_planner.TurnCentre);
         }
 
+        [Test]
+        public void Hinge_IsALineFromItsPivot_AlongTheArcsStartDirection()
+        {
+            BuildGrid(7, 8);
+            AddMembers(new Vector2Int(3, 3), new Vector2Int(4, 3), new Vector2Int(5, 3));
+
+            Assert.IsTrue(PlanHinge(3, 2));
+
+            var slots = _planner.LastSlots;
+            var start = HexCoordinates.DirectionBetween(slots[0], slots[1]);
+            Assert.GreaterOrEqual(start, 0);
+            Assert.AreEqual(slots[0], _planner.TurnCentre, "the pivot is the line's first slot, an end");
+            for (var i = 0; i < slots.Count; i++)
+            {
+                Assert.AreEqual(FormationSpinner.Out(slots[0], start, i), slots[i], "straight on");
+            }
+
+            CollectionAssert.AreEquivalent(slots, Targets());
+            Assert.AreEqual(0, _called.Count);
+        }
+
+        [Test]
+        public void Hinge_WithFewerCandidatesThanItsLength_CallsTheRest()
+        {
+            BuildGrid(7, 8);
+            AddMembers(new Vector2Int(3, 3), new Vector2Int(4, 3));
+
+            Assert.IsTrue(PlanHinge(4, 1));
+
+            Assert.AreEqual(2, _assignments.Count);
+            Assert.AreEqual(2, _called.Count);
+            Assert.AreEqual(4, Targets().Concat(_called).Distinct().Count());
+            Assert.IsNotNull(_planner.TurnCentre);
+        }
+
+        [Test]
+        public void Hinge_ThatStandsWhereItsMembersAre_CostsNothing_SoItsPivotIsOneOfTheLinesEnds()
+        {
+            BuildGrid(7, 8);
+            var line = new[] { new Vector2Int(2, 3), new Vector2Int(3, 3), new Vector2Int(4, 3) };
+            AddMembers(line);
+
+            Assert.IsTrue(PlanHinge(3, 2));
+
+            CollectionAssert.AreEquivalent(line, Targets(), "no member moves");
+            CollectionAssert.Contains(new[] { line[0], line[2] }, _planner.TurnCentre.Value);
+        }
+
+        [Test]
+        public void Hinge_OnABoardTooNarrowToSweepItsArc_HasNoSpot()
+        {
+            // Swing 6 sweeps all round, three slots out for a hinge of four: five columns have no pivot for it.
+            BuildGrid(5, 8);
+            AddMembers(new Vector2Int(0, 3), new Vector2Int(1, 3), new Vector2Int(2, 3), new Vector2Int(3, 3));
+
+            Assert.IsFalse(PlanHinge(4, 6));
+            Assert.IsNull(_planner.TurnCentre);
+
+            Assert.IsTrue(PlanHinge(4, 1), "control: a short arc fits");
+        }
+
+        [Test]
+        public void Hinge_WhoseArcWouldSweepBelowTheLastRow_HasNoSpot()
+        {
+            // Rows 0 to 2 are the last a snake may take with two kept clear on five: no arc of two directions three
+            // slots out stays within them.
+            BuildGrid(7, 5);
+            AddMembers(new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(2, 1), new Vector2Int(3, 1));
+
+            Assert.IsFalse(PlanHinge(4, 1));
+
+            BuildGrid(7, 8);
+            _candidates.Clear();
+            AddMembers(new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(2, 1), new Vector2Int(3, 1));
+
+            Assert.IsTrue(PlanHinge(4, 1), "control: with the rows it needs");
+        }
+
+        [Test]
+        public void Hinge_WhoseArcLiesFlat_KeepsItsPivotAboveTheLastFlatRow_WhereAnUprightOneMayStandLower()
+        {
+            // A swing of six passes east and west whatever the start, so its pivot keeps above the rows a line may
+            // not take; there is room for it on row 4 otherwise.
+            BuildGrid(7, 8);
+            AddMembers(new Vector2Int(2, 5), new Vector2Int(3, 5));
+
+            Assert.IsTrue(PlanHinge(2, 6));
+            Assert.AreEqual(4, _planner.TurnCentre.Value.y, "as low as its sweep keeps off the bottom rows");
+
+            _settings.HorizontalBottomClearance.Returns(4);
+
+            Assert.IsTrue(PlanHinge(2, 6));
+            Assert.LessOrEqual(_planner.TurnCentre.Value.y, 3, "a line across the board keeps off the last rows");
+        }
+
+        private bool PlanHinge(int length, int swing)
+        {
+            return _planner.TryPlanPart(
+                _grid, new FormationPart(FormationShape.Hinge, length, false, swing), _candidates, new TemplateLayout(),
+                _settings, _ => 0, _assignments, _called);
+        }
+
         // A part of the given length (all the candidates when none) planned on a layout of its own.
         private bool Plan(FormationShape shape, int? length = null)
         {

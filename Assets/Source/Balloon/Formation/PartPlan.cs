@@ -17,7 +17,7 @@ namespace BalloonParty.Balloon.Formation
 
         internal FormationPart Part { get; set; }
 
-        /// <summary>The slot a ring or spinner turns about; null for any other shape.</summary>
+        /// <summary>The slot a ring, spinner or hinge turns about (a hinge's pivot); null for any other shape.</summary>
         internal Vector2Int? TurnCentre { get; set; }
 
         /// <summary>The slot of the balloon a cover stands round; null for any other shape.</summary>

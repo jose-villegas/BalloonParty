@@ -74,7 +74,8 @@ namespace BalloonParty.Balloon.Formation
             _roster.ToughSnake() is { MemberList: { Count: > 0 } members } && members[0].IsStable.Value;
         internal bool HasUnbreakableSnake => _roster.HasShape(FormationShape.Snake);
         internal bool HasTurningFormation =>
-            _roster.HasShape(FormationShape.Ring) || _roster.HasShape(FormationShape.Spinner);
+            _roster.HasShape(FormationShape.Ring) || _roster.HasShape(FormationShape.Spinner)
+            || _roster.HasShape(FormationShape.Hinge);
 
         public IReadOnlyList<ISlotActor> ToughSnakeMembers =>
             _roster.ToughSnake() is { } snake ? snake.MemberList : Array.Empty<ISlotActor>();
@@ -239,8 +240,9 @@ namespace BalloonParty.Balloon.Formation
         }
 
         /// <summary>
-        ///     Every ring and every spinner turns once, the way it is turning. A ring's members each go to the next
-        ///     of its centre's neighbours; a spinner's go 60° round the member in its middle. A balloon in the way
+        ///     Every ring, spinner and hinge turns once, the way it is turning. A ring's members each go to the next
+        ///     of its centre's neighbours; a spinner's go 60° round the member in its middle, a hinge's round its
+        ///     pivot, swinging back at the ends of its arc. A balloon in the way
         ///     goes to a slot the formation leaves. One that cannot turn that way turns back at once, and one that
         ///     cannot turn either way misses the beat. Like <see cref="StepSnakes" />,
         ///     <paramref name="relocate" /> carries out each turn's moves at once, and with

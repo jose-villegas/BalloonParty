@@ -1006,7 +1006,7 @@ Phase 3 of `Plans/PLAN-FormationCatalog.md`: a snakes-only template is dealt fro
 | A long snake's tail left behind turned round, the old tail leading away, also when cut twice and down to one member; a loose unbreakable or a leftover walks to a dealt snake's tail; a part no snake is left for is a row called whole; dealt from the unbreakables alone with no snakes standing | 8 | A leftover heading back into the snake it was cut from |
 | On the board: a walking snake keeps its id and members and steps in the same balance; a longer part calls behind the tail in order; a member dealt to another snake glides red and its snake waits for it; a cut tail stands as its own snake heading the other way; a row laid and called whole; a snake with a popped member dealt what is left | 6 | Snakes lining up as rows again, a pause on every reshape, or a step pulling a member that is still gliding |
 
-### `FormationPlannerTests` — 86 tests
+### `FormationPlannerTests` — 92 tests
 
 Phase 4 of `Plans/PLAN-FormationCatalog.md`: `FormationPlanner.TryPlanPart` is the only way a shape is planned, for exactly the count the part asks (`Plan(shape, length)` in the fixture, a fresh `TemplateLayout` each time), the slots its candidates cannot fill coming back as called slots. The settings' member maxima and minima, the ring's `keep` coil and the edge-trimmed cover are gone, and so are their tests.
 
@@ -1017,6 +1017,20 @@ Phase 4 of `Plans/PLAN-FormationCatalog.md`: `FormationPlanner.TryPlanPart` is t
 | Gifts: each reward balloon covered, a gift over an item carrier at equal cost by preference, a much cheaper item spot winning until the preference outweighs it, the pick among the cheapest staying on the gift | 14 | The preference not applied, or the last plan's host left on the next |
 | Ring: round a centre with an open slot, running one arc; never six; fewer candidates than the count call the rest; none on a board too narrow; its centre cleared by planning another shape | 7 | A closed ring, or a ring whose centre cannot turn |
 | Spinner: five or three round a centre on a straight line with as many each side, never two, four or six; its centre turns clear of the bottom rows; a short candidate list calls the rest; none on a board too narrow; its centre cleared by another shape | 17 | A spinner sweeping into the cannon's rows or off the board |
+| Hinge: a line from its pivot, an end, along the arc's start direction, the pivot the turn centre; a line where its members stand costs nothing; fewer candidates than its length call the rest; none where the swept arc leaves the board, goes below the last row, or (a flat arc) puts the pivot below the last flat row | 6 | A hinge swinging off the board or into the cannon's rows, or a pivot that is not an end |
+
+### Hinges (`HingeFormationServiceTests`, and cases in `FormationPlannerTests` and `FormationTemplateTests`) — 15 + 6 + 12 cases
+
+A hinge (`FormationShape.Hinge`, `FormationHinge`; `Plans/PLAN-FormationCatalog.md`, section 2) is a line of two to four whose end member, the pivot, holds its slot while the rest turns 60° about it on every beat, `Swing` steps clockwise from the start and then back (6: all the way round, one way).
+
+| Area | Tests | What could break |
+|---|---|---|
+| `TakesCount` of a hinge: 2 to 4 only; a part's swing kept to 1 to 6 | 11 | A hinge of one, or a swing of nothing or past the dice |
+| A hinge's swept arc stays clear of the parts planned after it (a row, a diagonal, another hinge, whose own arc too), and the layout keeps the whole arc | 1 | Two formations turning through the same slots |
+| On the board: formed on the line the unbreakables stand on, swinging clockwise first whatever the dice, with the swing and its place in the arc on the formation; one with fewer unbreakables than its length calls the rest along the line | 2 | A hinge starting the wrong way, or called members off its line |
+| Swinging: the positions beat by beat for a swing of 1, 2, 3 and 5, reversing at each end of the arc and repeating; the pivot never moves and is not walking while the others are | 5 | A hinge leaving its arc, or the pivot dragged along |
+| Blocked: mid-arc it swings back early; at the start of the arc, at its end, or both ways it misses the beat and stays in the arc (and swings on once the way is clear); a balloon in the way trades places | 5 | A hinge turned past its ends to get round something |
+| The board's turn-back beat leaves a hinge swinging in an arc alone and turns one that goes round; swing 6 keeps going round, one way, for two turns and more | 3 | Hinges flipping with the rings and spinners, or a round one stopping |
 
 ### `UnbreakableFormationLookTests` — 5 tests
 

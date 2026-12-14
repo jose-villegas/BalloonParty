@@ -32,6 +32,10 @@ namespace BalloonParty.Balloon.Formation
 
         // Two diagonals of the same odd length, one each way, crossing at the slot in both their middles. It stands
         // still.
-        Cross
+        Cross,
+
+        // A line of two to four turning 60° about its end member, the pivot, on every beat: its swing of steps one
+        // way, then as many back (FormationHinge).
+        Hinge
     }
 }

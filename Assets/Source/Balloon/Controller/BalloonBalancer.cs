@@ -283,7 +283,7 @@ namespace BalloonParty.Balloon.Controller
                 _formations?.StepSnakes(_relocateActors, afterArranging: arranged);
             }
 
-            // Rings and spinners turn on the beat, with the snakes' step on it.
+            // Rings, spinners and hinges turn on the beat, with the snakes' step on it.
             if (_turnDue)
             {
                 _turnDue = false;
@@ -655,7 +655,7 @@ namespace BalloonParty.Balloon.Controller
             {
                 cycle = _beats % _formations.BeatsPerCycle == 0;
 
-                // A ring or a spinner turns once a beat, on the beat: a snake's off-beat step is not its turn.
+                // A ring, a spinner or a hinge turns once a beat, on the beat: a snake's off-beat step is not its turn.
                 turnDue = _formations.HasTurningFormation;
             }
 

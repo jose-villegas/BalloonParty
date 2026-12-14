@@ -7,8 +7,9 @@ namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
     ///     Turns a ring or a spinner once about its centre (<see cref="FormationRing" />,
-    ///     <see cref="FormationSpinner" />), and turns every one standing the other way on the board's turn-back
-    ///     beat. Owned by <see cref="UnbreakableFormationService" />.
+    ///     <see cref="FormationSpinner" />), or a hinge about its pivot, back and forth across its arc
+    ///     (<see cref="FormationHinge" />), and turns every ring and spinner standing the other way on the board's
+    ///     turn-back beat. Owned by <see cref="UnbreakableFormationService" />.
     /// </summary>
     internal sealed class FormationTurner
     {
@@ -30,7 +31,7 @@ namespace BalloonParty.Balloon.Formation
         // The shapes that turn about a centre on the beat.
         internal static bool TurnsOnBeat(FormationShape shape)
         {
-            return shape is FormationShape.Ring or FormationShape.Spinner;
+            return shape is FormationShape.Ring or FormationShape.Spinner or FormationShape.Hinge;
         }
 
         internal void Turn(StandingFormation formation, Action<IReadOnlyList<SlotMove>> relocate)
@@ -41,15 +42,27 @@ namespace BalloonParty.Balloon.Formation
                 return;
             }
 
+            // A hinge at the end of its arc swings back.
+            if (AtArcEnd(formation, formation.Clockwise))
+            {
+                formation.Clockwise = !formation.Clockwise;
+            }
+
             if (!TryTurn(formation, formation.Clockwise))
             {
-                // Something it can't pass stands in its way: it turns back, as a snake boxed in does.
-                if (!TryTurn(formation, !formation.Clockwise))
+                // Something it can't pass stands in its way: it turns back, as a snake boxed in does. A hinge only
+                // within its arc.
+                if (AtArcEnd(formation, !formation.Clockwise) || !TryTurn(formation, !formation.Clockwise))
                 {
                     return;
                 }
 
                 formation.Clockwise = !formation.Clockwise;
+            }
+
+            if (formation.Shape == FormationShape.Hinge)
+            {
+                formation.SwingAt += formation.Clockwise ? 1 : -1;
             }
 
             // Each member heads along its own arc round the centre. The one a spinner turns about goes nowhere: it
@@ -58,7 +71,7 @@ namespace BalloonParty.Balloon.Formation
             for (var i = 0; i < members.Count; i++)
             {
                 if (FormationSpinner.TryLocate(
-                        formation.TurnCentre, members[i].SlotIndex.Value, FormationSpinner.Reach, out var around, out _))
+                        formation.TurnCentre, members[i].SlotIndex.Value, ReachOf(formation), out var around, out _))
                 {
                     members[i].SetWalking(true);
                     members[i].SetFormationHeading(
@@ -70,7 +83,8 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // Turning back has a beat of its own, one for the whole board: every TurnReverseEveryCycles cycles, every
-        // ring and every spinner standing turns the other way, together.
+        // ring and every spinner standing turns the other way, together. A hinge swings back at the ends of its arc
+        // instead, unless it turns all the way round.
         internal void TurnBackOnTheBeat(int cycles)
         {
             var every = _settings.TurnReverseEveryCycles;
@@ -82,7 +96,7 @@ namespace BalloonParty.Balloon.Formation
             var formations = _roster.Formations;
             for (var i = 0; i < formations.Count; i++)
             {
-                if (TurnsOnBeat(formations[i].Shape))
+                if (TurnsOnBeat(formations[i].Shape) && !SwingsInAnArc(formations[i]))
                 {
                     formations[i].Clockwise = !formations[i].Clockwise;
                 }
@@ -97,7 +111,25 @@ namespace BalloonParty.Balloon.Formation
                 ? FormationRing.TryTurn(
                     _grid, formation.TurnCentre, formation.MemberList, clockwise, _stepper.LoadWall(), _moves)
                 : FormationSpinner.TryTurn(
-                    _grid, formation.TurnCentre, formation.MemberList, clockwise, _stepper.LoadWall(), _moves);
+                    _grid, formation.TurnCentre, formation.MemberList, clockwise, _stepper.LoadWall(), _moves,
+                    ReachOf(formation));
+        }
+
+        private static int ReachOf(StandingFormation formation)
+        {
+            return formation.Shape == FormationShape.Hinge ? FormationHinge.Reach : FormationSpinner.Reach;
+        }
+
+        private static bool SwingsInAnArc(StandingFormation formation)
+        {
+            return formation.Shape == FormationShape.Hinge && !FormationHinge.TurnsRound(formation.Swing);
+        }
+
+        // Whether a turn that way would take a hinge past either end of the arc it was planned to sweep.
+        private static bool AtArcEnd(StandingFormation formation, bool clockwise)
+        {
+            return SwingsInAnArc(formation)
+                   && (clockwise ? formation.SwingAt >= formation.Swing : formation.SwingAt <= 0);
         }
     }
 }

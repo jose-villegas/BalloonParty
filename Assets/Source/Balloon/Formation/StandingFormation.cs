@@ -53,13 +53,22 @@ namespace BalloonParty.Balloon.Formation
         internal bool HostLit { get; set; }
 
         /// <summary>
-        ///     The slot a ring or a spinner turns about: a ring's members hold neighbours of it, and a spinner's
-        ///     middle member stands on it.
+        ///     The slot a ring, a spinner or a hinge turns about: a ring's members hold neighbours of it, a
+        ///     spinner's middle member stands on it, and a hinge's pivot.
         /// </summary>
         internal Vector2Int TurnCentre { get; set; }
 
-        /// <summary>The way a ring or a spinner turns on the beat.</summary>
+        /// <summary>The way a ring, a spinner or a hinge turns on the beat.</summary>
         internal bool Clockwise { get; set; }
+
+        /// <summary>
+        ///     A hinge's steps one way before it swings back (<see cref="FormationHinge.TurnsRound" />: all the way
+        ///     round instead).
+        /// </summary>
+        internal int Swing { get; set; }
+
+        /// <summary>How many steps clockwise of its arc's start a hinge stands, 0 to <see cref="Swing" />.</summary>
+        internal int SwingAt { get; set; }
 
         internal void Reset()
         {
@@ -70,6 +79,8 @@ namespace BalloonParty.Balloon.Formation
             Heading = 0;
             ArrangedOnPass = 0;
             Clockwise = false;
+            Swing = 0;
+            SwingAt = 0;
         }
     }
 }

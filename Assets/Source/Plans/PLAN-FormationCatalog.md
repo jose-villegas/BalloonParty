@@ -39,7 +39,7 @@ A **template** is a list of parts and the rules for when it may be picked:
 | Field | Meaning |
 |---|---|
 | Name | For the cheats, the logs and the tests: "Wheel and row". |
-| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube** or **cross**. |
+| Parts | Each a shape and a member count: `Spinner 3`, `Row 3`, `Snake 2`. A part's shape is one of today's (row, either diagonal, cover, ring, spinner, snake) or the new **tube**, **cross** or **hinge**. |
 | Scenarios | Sky, Meadow, Water: the scheduled scenarios it may be picked in. A bonus level is drawn over its scheduled scenario and calls no unbreakables (section 4). |
 | From level / to level | The levels it is dealt on; open-ended by default. |
 | Weight | Its share among the templates that match. |
@@ -53,6 +53,14 @@ rows of 3. It stands still, like a row.
 
 A **cross** is two diagonals of the same odd length, one each way, sharing the slot in both their middles:
 `Cross 3` is an X of 5. It stands still.
+
+A **hinge** is a straight line of 2 to 4 whose end member is its pivot. On every beat the rest of the line
+turns 60° about the pivot, which never moves: its **swing** of steps one way, then as many back, and so on. Its
+controls are its length and its swing: `Hinge 3, swing 2` is a line of 3 sweeping 120° and back. A swing of 6
+takes it all the way round and on round, one way, like a spinner turning about its end. Every slot it sweeps is
+kept clear of the template's other parts, and it starts at one end of its arc, swinging clockwise first. A
+hinge something blocks turns back early, as a spinner does; it never leaves its arc, and the board's turn-back
+beat does not reverse it (a hinge of swing 6 excepted, which turns back with the rings and spinners).
 
 A tube part may be **joined** to the tube part before it: it starts where that one ends, its rows continuing
 the other's, so the two make one longer tube. A tube joined to one of the same shape runs straight on (a slanted
@@ -184,6 +192,8 @@ level deals.
 | Bent tube | Tube 2, Slanted tube 1 joined (and its corner) | 8 | Sky, Water | 21 |
 | Gears | Spinner 5, Spinner 3 | 8 | Sky, Water | 22 |
 | Fortress | Spinner 5, Row 3 | 8 | Sky, Water | 22 |
+| Gate | Hinge 3, swing 2 | 3 | Sky, Water | 9 |
+| Long gate | Hinge 4, swing 3 | 4 | Sky, Water | 14 |
 | Worm | Snake 2 | 2 | Meadow | 5 |
 | Long worm | Snake 3 | 3 | Meadow | 5 |
 | Twins | 2 × Snake 2 | 4 | Meadow | 6 |
@@ -238,6 +248,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 4. **A tube** is a formation of its own: two rows (or parallel diagonals) of the same length, one free line
    between them; its length is its control. Tubes in one template may join end to end into a longer one.
 5. **A cross** is a formation of its own: two diagonals sharing their middle slot.
+6. **A hinge** is a formation of its own: one end unbreakable is its pivot and the rest of the line turns about
+   it, its swing of steps one way and as many back, or all the way round.
 
 Still open:
 

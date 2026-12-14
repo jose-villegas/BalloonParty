@@ -1,5 +1,6 @@
 using System;
 using BalloonParty.Balloon.Formation;
+using BalloonParty.Slots.Grid;
 using UnityEngine;
 
 namespace BalloonParty.Configuration.Balloons
@@ -26,9 +27,14 @@ namespace BalloonParty.Configuration.Balloons
                  "two more members to close its outer corner.")]
         [SerializeField] private bool _joined;
 
+        [Tooltip("A hinge's steps of 60° one way before it swings back as many: 1 to 5. 6 takes it all the way " +
+                 "round, and on round, one way.")]
+        [SerializeField] [Range(1, 6)] private int _swing;
+
         internal FormationShape Shape => _shape;
         internal int Length => _length;
         internal bool Joined => _joined;
+        internal int Swing => Mathf.Clamp(_swing, 1, HexCoordinates.Directions);
         internal bool IsTube => _shape is FormationShape.Tube or FormationShape.SlantedTube;
         internal int Members => _shape switch
         {
@@ -37,11 +43,12 @@ namespace BalloonParty.Configuration.Balloons
             _ => _length,
         };
 
-        internal FormationPart(FormationShape shape, int length, bool joined = false)
+        internal FormationPart(FormationShape shape, int length, bool joined = false, int swing = 1)
         {
             _shape = shape;
             _length = length;
             _joined = joined;
+            _swing = swing;
         }
     }
 }

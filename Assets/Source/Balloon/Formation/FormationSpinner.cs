@@ -99,11 +99,12 @@ namespace BalloonParty.Balloon.Formation
         ///     lands on takes the slot it left. False, with no moves, when a member stands on none of the lines through the centre, when a
         ///     slot the line would turn into is off the board or holds something it can't trade places with
         ///     (<see cref="SnakeWalk.IsOpen" />), or when the turn would close <paramref name="wall" /> (null
-        ///     checks nothing).
+        ///     checks nothing). A hinge turns the same way about its pivot, its members out to
+        ///     <paramref name="reach" />.
         /// </summary>
         internal static bool TryTurn(
             SlotGrid grid, Vector2Int centre, IReadOnlyList<IWriteableFormationMember> members, bool clockwise,
-            ShotWall wall, List<SlotMove> moves)
+            ShotWall wall, List<SlotMove> moves, int reach = Reach)
         {
             moves.Clear();
             var turn = clockwise ? 1 : -1;
@@ -115,7 +116,7 @@ namespace BalloonParty.Balloon.Formation
                     continue;
                 }
 
-                if (!TryLocate(centre, from, Reach, out var direction, out var distance))
+                if (!TryLocate(centre, from, reach, out var direction, out var distance))
                 {
                     moves.Clear();
                     return false;
