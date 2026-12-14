@@ -322,11 +322,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.high
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.high
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &330476133360819965
 GameObject:
   m_ObjectHideFlags: 0
@@ -1730,11 +1730,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quit
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quit
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &1575518011988111864
 GameObject:
   m_ObjectHideFlags: 0
@@ -2080,11 +2080,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.effects
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.effects
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &1739771916428492650
 GameObject:
   m_ObjectHideFlags: 0
@@ -2948,11 +2948,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.language
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.language
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &2065437981127526971
 GameObject:
   m_ObjectHideFlags: 0
@@ -3200,11 +3200,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.auto
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.auto
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &2150229234195714192
 GameObject:
   m_ObjectHideFlags: 0
@@ -3538,11 +3538,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.low
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.low
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &2479036478111206888
 GameObject:
   m_ObjectHideFlags: 0
@@ -4316,11 +4316,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.low
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.low
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &3161111550540066266
 GameObject:
   m_ObjectHideFlags: 0
@@ -5345,11 +5345,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.medium
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.medium
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &4198282707953898297
 GameObject:
   m_ObjectHideFlags: 0
@@ -6295,11 +6295,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.high
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.high
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &4862880876262712277
 GameObject:
   m_ObjectHideFlags: 0
@@ -7345,11 +7345,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 1
-  _key: 
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 1
+  key: 
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &5464990606201377104
 GameObject:
   m_ObjectHideFlags: 0
@@ -9128,11 +9128,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.auto
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.auto
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &6333199457285834217
 GameObject:
   m_ObjectHideFlags: 0
@@ -9610,11 +9610,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.done
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.done
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &6423017272307022637
 GameObject:
   m_ObjectHideFlags: 0
@@ -10024,11 +10024,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 1
-  _key: 
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 1
+  key: 
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &6498173004014636018
 GameObject:
   m_ObjectHideFlags: 0
@@ -11857,11 +11857,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 1
-  _key: 
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 1
+  key: 
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &7575766640563175123
 GameObject:
   m_ObjectHideFlags: 0
@@ -12086,11 +12086,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.restart
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.restart
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &7732351957600604496
 GameObject:
   m_ObjectHideFlags: 0
@@ -12809,10 +12809,10 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cea3d6909ead484c9a745303a385958f, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.UI.CarouselSnap
-  _scroll: {fileID: 5918752469516857665}
-  _settleSpeed: 120
-  _settleSeconds: 0.2
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.CarouselSnap
+  scroll: {fileID: 5918752469516857665}
+  settleSpeed: 120
+  settleSeconds: 0.2
 --- !u!1 &8236800078477615071
 GameObject:
   m_ObjectHideFlags: 0
@@ -12962,11 +12962,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 1
-  _key: 
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 1
+  key: 
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &8280314017827635277
 GameObject:
   m_ObjectHideFlags: 0
@@ -13735,11 +13735,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 1
-  _key: 
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 1
+  key: 
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &8583423346407025625
 GameObject:
   m_ObjectHideFlags: 0
@@ -13889,11 +13889,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.music
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.music
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &8627459383391149451
 GameObject:
   m_ObjectHideFlags: 0
@@ -15525,11 +15525,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.quality.medium
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.quality.medium
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1 &9063756474385106113
 GameObject:
   m_ObjectHideFlags: 0
@@ -15679,11 +15679,11 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _source: 0
-  _key: settings.title
-  _shrinkToFit: 1
-  _minScale: 0.6
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  source: 0
+  key: settings.title
+  shrinkToFit: 1
+  minScale: 0.6
 --- !u!1001 &73217485083207722
 PrefabInstance:
   m_ObjectHideFlags: 0

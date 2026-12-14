@@ -1,6 +1,5 @@
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Configuration.Localization;
 using BalloonParty.Display;
 using BalloonParty.Game.Cinematics;
 using BalloonParty.Game.Leaderboard;
@@ -15,6 +14,7 @@ using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
 using Shared.Leaderboards;
+using Shared.Localization;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;

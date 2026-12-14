@@ -16,6 +16,7 @@ using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.SceneLight;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
+using Shared.Localization;
 using UniRx;
 using UnityEngine;
 using UnityEngine.UI;

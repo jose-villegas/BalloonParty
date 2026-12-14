@@ -4,8 +4,8 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Configuration;
 using BalloonParty.Game;
-using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Tests.Game

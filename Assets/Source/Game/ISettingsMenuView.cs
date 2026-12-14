@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Game

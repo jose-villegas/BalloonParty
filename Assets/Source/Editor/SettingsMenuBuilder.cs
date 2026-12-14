@@ -4,6 +4,7 @@ using BalloonParty.Game;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using BalloonParty.UI;
+using Shared.Localization;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;
@@ -356,7 +357,7 @@ namespace BalloonParty.Editor
             scroll.movementType = ScrollRect.MovementType.Elastic;
             var carousel = box.gameObject.AddComponent<CarouselSnap>();
             var carouselFields = new SerializedObject(carousel);
-            carouselFields.FindProperty("_scroll").objectReferenceValue = scroll;
+            carouselFields.FindProperty("scroll").objectReferenceValue = scroll;
             carouselFields.ApplyModifiedPropertiesWithoutUndo();
 
             list.gameObject.SetActive(false);

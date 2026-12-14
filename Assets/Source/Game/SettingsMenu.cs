@@ -1,8 +1,8 @@
 using System;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
-using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Game

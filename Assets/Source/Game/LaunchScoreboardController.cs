@@ -1,7 +1,7 @@
 using System;
 using BalloonParty.Game.Leaderboard;
-using BalloonParty.Localization;
 using Shared.Leaderboards;
+using Shared.Localization;
 using UniRx;
 using VContainer.Unity;
 

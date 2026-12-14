@@ -4,6 +4,12 @@ The game's text in nineteen languages. Every string a player sees comes from a s
 per language; the player picks a language in the settings menu or leaves it on Auto, which follows the device.
 The design and its reasons are in `Plans/PLAN-Localization.md`.
 
+The machinery is the shared package `com.sharedkit.localization` (namespace `Shared.Localization`, from
+`github.com/jose-villegas/unity-shared`, pinned by tag in `Packages/manifest.json`): the tables, the localizer, the
+player's choice, the labels and the script fonts. This folder holds what is BalloonParty's own: the key catalogue,
+the placeholder names, and the wiring into VContainer and UniRx. The tables, the fonts and `Tools/fonts` are the
+game's too.
+
 | Code | Language | Plural rule | Script fonts |
 |---|---|---|---|
 | `en` | English (the source) | one | |
@@ -29,7 +35,8 @@ The design and its reasons are in `Plans/PLAN-Localization.md`.
 ## Where the text lives
 
 The tables are `Assets/Configuration/Localization/<code>.txt`, listed in the `LocalizationSettings` asset
-(`Configuration/Localization/`, read as `ILocalizationSettings`) with the script fonts. The first table listed
+(`Assets/Configuration/LocalizationSettings.asset`, the package's settings, read as `ILocalizationSettings`) with the
+script fonts. The first table listed
 is the source, English: it has every key, and every other table falls back to it. A table starts with a header
 that says which language it is, then gives `key = value` lines:
 
@@ -77,7 +84,7 @@ keys. Config assets hold no player-facing text: a card's `Title` in `RunConfig` 
 
 ## Labels
 
-Every TMP label in a scene or prefab carries one `View/LocalizedText`, which says where its text comes from:
+Every TMP label in a scene or prefab carries one `LocalizedText` (the package's), which says where its text comes from:
 
 | Source | The label | Examples |
 |---|---|---|
@@ -87,7 +94,7 @@ Every TMP label in a scene or prefab carries one `View/LocalizedText`, which say
 
 A keyed label in a prefab may leave its key empty for each instance to set as an override (the popup's title,
 the level-up stat names). Out of play the authored English shows. A worded label shrinks to fit its box (TMP
-auto-size, down to `_minScale` of its authored size), so a long word in Finnish or German never spills or cuts;
+auto-size, down to `minScale` of its authored size), so a long word in Finnish or German never spills or cuts;
 a label whose size a script sets (the heads-up line) turns it off. The editor builders tag each label they make
 (`UiTheme.Localize`, `WrittenByCode`, `Verbatim`).
 
@@ -104,29 +111,33 @@ Hebrew, Hindi) or dictionary line breaking (Thai) are beyond what TextMesh Pro d
 
 | File | What it does |
 |---|---|
-| `Language` | One language as its table's header declares it: code, name, locale patterns, plural rule, script fonts, inherited table, its table and its number culture |
-| `LanguageSet` | Every language, read from `ILocalizationSettings.Tables`, the source first. `Match` picks the language for a device locale; a table with no code or name is left out and logged |
-| `StringTable` | One parsed table: its header and its keys. Reports keys given twice and lines with no key, for the tests |
-| `PluralRule` | The plural rules, by id: which category a count takes, and the categories a counted key needs |
-| `NamedFormat` | Fills a template's `{name}` placeholders in a culture, and lists a template's names for the tests |
 | `LocalizationKeys` / `LocalizationArgs` | The key catalogue and the placeholder names |
-| `ILocalizer` / `Localizer` | The tables and the current language (`Language`, reactive). `Get`, `Format` and `Plural` look a key up in the current language, then the tables it inherits, then the source, which is logged once as a warning; a key in no table is logged once as an error and written as the key itself. `TryGet` looks up quietly, for a word that may have no entry |
+| `LocalizationRegistration` | `RegisterLocalization`, called from `AppLifetimeScope`: points the package's `LocalizationLog` at `Log` under the `Localization` tag, and registers the package's pieces below. Once the container is built it lays the kept choice on, installs the font fallback and attaches the localizer to `LocalizerHost` |
+| `LocalizerObservables` | `LanguageChanges()`: the localizer's `LanguageChanged` event as an observable, so a subscriber keeps it with its other subscriptions |
+
+From the package, as this game uses it:
+
+| Type | What it does here |
+|---|---|
+| `Language`, `LanguageSet` | One language as its table's header declares it (code, name, locale patterns, plural rule, script fonts, inherited table, its number culture), and every language read from `ILocalizationSettings.Tables`, the source first. `Match` picks the language for a device locale |
+| `StringTable`, `PluralRule`, `NamedFormat` | A parsed table, the plural rules by id, and the filling of a template's `{name}` placeholders in a culture |
+| `ILocalizer` / `Localizer` | The tables and the current language, with `LanguageChanged` raised on a change. `Get`, `Format` and `Plural` look a key up in the current language, then the tables it inherits, then the source, which is logged once as a warning; a key in no table is logged once as an error and written as the key itself. `TryGet` looks up quietly. Registered as a singleton; disposing it detaches it from `LocalizerHost` |
 | `DeviceLocale` | The device's locale tag: Android's `Locale.getDefault()`, elsewhere the .NET culture where its language agrees with `Application.systemLanguage`, else that system language's code |
 | `ILanguageSelection` / `LanguageSelection` | The player's choice (Model): a language, or null for Auto. Reads the kept choice when the app starts and lays it on the localizer before any text is written; `Choose` switches at once and keeps it, `Save` flushes it. A kept code no table has any more reads as Auto. The settings menu (`Game/SettingsMenu`) drives it |
-| `ILanguageStore` / `PlayerPrefsLanguageStore` | Keeps the chosen language's code between launches, in `PlayerPrefs` under `Language`; empty is Auto |
-| `IScriptFonts` | A language's first script font for a face as a TMP font, for the language list, which draws each language's name in its own; none when the row's face has the name's letters (Русский in Rounds Black) |
-| `ScriptFontFallback` | Makes a dynamic TMP font asset from each script font when the app starts and puts them at the end of TMP's global fallback list, or of the fallback lists of the faces a font names (Rounds Black's), the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. When a language is first used it renders its table's script characters into the atlases, so the first line has no hitch, and logs any its fonts lack. Every language's name goes into its own fonts at install. On each change every font forgets the characters TMP cached from the last language's fonts. Restores the lists when disposed |
+| `PlayerPrefsLanguageStore` | Keeps the chosen language's code between launches, in `PlayerPrefs` under `Language`; empty is Auto |
+| `IScriptFonts` / `ScriptFontFallback` | Makes a dynamic TMP font from each script font at startup and puts it at the end of TMP's global fallback list, or of the fallback lists of the faces it names (Rounds Black's), the current language's first, so Japanese kanji draw in the Japanese font and not the Simplified Chinese one. A language's script characters are rendered into the atlases when it is first used, so its first line has no hitch. `FontOf` gives the language list each language's name in its own font |
 | `LocalizerHost` | The app's localizer, for the labels: they sit in prefabs and scenes no scope injects |
-| `LocalizationRegistration` | `RegisterLocalization`, called from `AppLifetimeScope`: registers all of the above, and once the container is built lays the kept choice on, installs the font fallback and fills `LocalizerHost` |
-| `View/LocalizedText`, `View/LabelSource` | The one component on every TMP label, as above |
+| `LocalizedText`, `LabelSource` | The one component on every TMP label, as above |
+| `CarouselSnap` | Settles the language list with the nearest row across its middle when a drag lets go, and opens it on the choice |
+| `StringTableAudit` | The checks the shipped-tables test runs over every table |
 
 ## Text the code writes
 
 Views and controllers take `ILocalizer` by injection and write from it: the game-over lines (`GameOverScreen`),
 the tooltip (`LevelUpPopUp`, `TooltipBanner`), the cards (`Shared/UpgradeCardText`, `CardRevealView`), the
 heads-ups (`HeadsUpLayer`), the launch ribbons (`LaunchChoiceController`) and the settings captions and language
-list (`SettingsMenuView`). What can be on screen while the language changes is written again on the change;
-the heads-up layer drops its cached lines.
+list (`SettingsMenuView`). What can be on screen while the language changes is written again on the change
+(`LanguageChanges()`); the heads-up layer drops its cached lines.
 
 ## Fonts
 
@@ -143,10 +154,14 @@ Patrick Hand's lines keep the handwritten faces. The atlas size, padding and sam
 
 ## Tests
 
-`Tests/EditMode/Localization/`: table and header parsing, locale matching, lookup through inherited tables and
-the source, plural rules per language, named placeholders and number cultures, the device locale and the kept
-choice; and the shipped tables (`ShippedStringTablesTests`): every table in the folder listed and readable, every
-source key in every table or the one it inherits, the forms each plural rule reads, the source's placeholder
-names in every translation, the catalogue's and every label's keys in the source and no key nothing names, a
-`LocalizedText` on every TMP label in the scenes and prefabs, and every script character, the language's name's too, in
-its language's fonts, and in its fonts for each face they serve alone.
+The package's own tests (table and header parsing, locale matching, lookup through inherited tables and the source,
+plural rules, named placeholders and number cultures, the kept choice, the label host, the carousel's arithmetic
+and the audit) run with the game's: the package is in the manifest's `testables`.
+
+`Tests/EditMode/Localization/` pins the shipped tables (`ShippedStringTablesTests`): every table in the folder
+listed and readable; the tables passing `StringTableAudit` (every source key in every table or the one it
+inherits, the forms each plural rule reads, the source's placeholder names in every translation); every placeholder
+a `LocalizationArgs` name; the catalogue's and every label's keys in the source and no key nothing names; a
+`LocalizedText` on every TMP label in the scenes and prefabs, a keyed one with a key; and every script character,
+the language's name's too, in its language's fonts, and in its fonts for each face they serve alone.
+`TestLocalizer` builds a localizer over small tables for the game's other tests.

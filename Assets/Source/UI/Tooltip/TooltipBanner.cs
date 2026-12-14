@@ -6,6 +6,7 @@ using BalloonParty.Shared.Messages;
 using BalloonParty.UI.HeadsUp;
 using DG.Tweening;
 using MessagePipe;
+using Shared.Localization;
 using TMPro;
 using UniRx;
 using UnityEngine;

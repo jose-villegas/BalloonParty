@@ -5,13 +5,12 @@ using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
 using BalloonParty.Configuration.HeadsUp;
-using BalloonParty.Configuration.Localization;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Localization;
-using BalloonParty.Localization.View;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Quality;
 using NUnit.Framework;
+using Shared.Localization;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -21,11 +20,11 @@ namespace BalloonParty.Tests.Localization
 {
     /// <summary>
     ///     Pins the shipped string tables as data: every table in the folder is in the settings and reads as a language;
-    ///     every key the source has is in every table (or the table it inherits from), with the plural forms its rule
-    ///     reads and the source's placeholder names; the catalogue (<see cref="LocalizationKeys" />) and every fixed
-    ///     label name only keys the source has, and the source has no key neither names; every TMP label in a scene or
-    ///     prefab says where its text comes from; and each table's script characters are in its fonts. Adding a
-    ///     language is adding a table: these tests cover it with no change.
+    ///     the tables pass the package's <see cref="StringTableAudit" /> (every source key in every table or the table
+    ///     it inherits from, with the plural forms its rule reads and the source's placeholder names); the catalogue
+    ///     (<see cref="LocalizationKeys" />) and every fixed label name only keys the source has, and the source has no
+    ///     key neither names; every TMP label in a scene or prefab says where its text comes from; and each table's
+    ///     script characters are in its fonts. Adding a language is adding a table: these tests cover it with no change.
     /// </summary>
     [TestFixture]
     public class ShippedStringTablesTests
@@ -41,7 +40,7 @@ namespace BalloonParty.Tests.Localization
         private LanguageSet _languages;
 
         private Language Source => _languages.Source;
-        private IEnumerable<Language> Translations => _languages.All.Skip(1);
+        private HashSet<string> SourceKeys => StringTableAudit.BaseKeys(Source.Table);
 
         [OneTimeSetUp]
         public void OneTimeSetUp()
@@ -66,99 +65,33 @@ namespace BalloonParty.Tests.Localization
         }
 
         [Test]
-        public void EveryTable_HasNoDuplicateOrMalformedLines_AndAKnownPluralRule()
+        public void TheShippedTables_PassTheAudit()
         {
-            foreach (var language in _languages.All)
-            {
-                CollectionAssert.IsEmpty(language.Table.Duplicates, $"{language} keys given twice");
-                CollectionAssert.IsEmpty(language.Table.Malformed, $"{language} lines with no key");
-                Assert.IsTrue(PluralRule.TryGet(language.Table.Header[LanguageSet.PluralField], out _),
-                    $"{language}'s @plural");
-            }
-        }
-
-        [Test]
-        public void EveryInheritingTable_NamesATableThatIsNotItself()
-        {
-            foreach (var language in _languages.All.Where(l => l.InheritsCode != null))
-            {
-                var parent = _languages.ParentOf(language);
-                Assert.IsNotNull(parent, $"{language} inherits from {language.InheritsCode}, which no table is");
-                Assert.AreNotSame(language, parent, $"{language} inherits from itself");
-            }
-        }
-
-        [Test]
-        public void EverySourceKey_IsInEveryTable_OrTheTableItInherits()
-        {
-            var source = BaseKeys(Source.Table);
-            foreach (var language in Translations)
-            {
-                var keys = new HashSet<string>(StringComparer.Ordinal);
-                for (var l = language; l != null && l != Source; l = _languages.ParentOf(l))
-                {
-                    keys.UnionWith(BaseKeys(l.Table));
-                }
-
-                CollectionAssert.IsEmpty(source.Except(keys), $"keys {language} is missing");
-                CollectionAssert.IsEmpty(BaseKeys(language.Table).Except(source), $"keys only {language} has");
-            }
-        }
-
-        [Test]
-        public void EveryCountedKey_HasTheFormsItsLanguagesRuleReads()
-        {
-            foreach (var language in _languages.All)
-            {
-                var table = language.Table;
-                var counted = table.Keys.Where(PluralRule.IsForm).Select(PluralRule.BaseKey).Distinct();
-                foreach (var baseKey in counted)
-                {
-                    Assert.IsFalse(table.Contains(baseKey), $"{language} gives '{baseKey}' both plain and counted");
-                    foreach (var category in language.Plural.Categories)
-                    {
-                        Assert.IsTrue(table.Contains(baseKey + PluralRule.Suffix(category)),
-                            $"{language} '{baseKey}' has no {category} form, which its rule reads");
-                    }
-                }
-            }
-        }
-
-        [Test]
-        public void EveryTranslation_HasTheSourcesPlaceholderNames()
-        {
-            foreach (var baseKey in BaseKeys(Source.Table))
-            {
-                var expected = Placeholders(Source.Table, baseKey);
-                foreach (var language in Translations.Where(l => BaseKeys(l.Table).Contains(baseKey)))
-                {
-                    CollectionAssert.AreEquivalent(expected, Placeholders(language.Table, baseKey),
-                        $"{language} '{baseKey}' placeholders");
-                }
-            }
+            CollectionAssert.IsEmpty(StringTableAudit.Problems(_languages));
         }
 
         [Test]
         public void EveryPlaceholderName_IsALocalizationArg()
         {
             var args = Constants(typeof(LocalizationArgs));
-            foreach (var key in BaseKeys(Source.Table))
+            foreach (var key in SourceKeys)
             {
-                CollectionAssert.IsSubsetOf(Placeholders(Source.Table, key), args, $"'{key}' fills a name no code gives");
+                CollectionAssert.IsSubsetOf(StringTableAudit.Placeholders(Source.Table, key), args,
+                    $"'{key}' fills a name no code gives");
             }
         }
 
         [Test]
         public void EveryKeyTheCodeAsksFor_IsInTheSource()
         {
-            var missing = CatalogueKeys().Where(k => k == null || !BaseKeys(Source.Table).Contains(k)).ToArray();
+            var missing = CatalogueKeys().Where(k => k == null || !SourceKeys.Contains(k)).ToArray();
             CollectionAssert.IsEmpty(missing, "keys the catalogue names that the source table doesn't have");
         }
 
         [Test]
         public void EveryLabelsKey_IsInTheSource()
         {
-            var missing = LabelKeys().Where(k => !BaseKeys(Source.Table).Contains(k)).Distinct().ToArray();
+            var missing = LabelKeys().Where(k => !SourceKeys.Contains(k)).Distinct().ToArray();
             CollectionAssert.IsEmpty(missing, "keys a fixed label names that the source table doesn't have");
         }
 
@@ -166,7 +99,7 @@ namespace BalloonParty.Tests.Localization
         public void EverySourceKey_IsNamedByTheCatalogueOrALabel()
         {
             var named = new HashSet<string>(CatalogueKeys().Concat(LabelKeys()), StringComparer.Ordinal);
-            var orphans = BaseKeys(Source.Table).Where(k => !named.Contains(k)).ToArray();
+            var orphans = SourceKeys.Where(k => !named.Contains(k)).ToArray();
             CollectionAssert.IsEmpty(orphans, "keys nothing reads: add them to LocalizationKeys or drop them");
         }
 
@@ -203,9 +136,7 @@ namespace BalloonParty.Tests.Localization
                             continue;
                         }
 
-                        var fields = new SerializedObject(localized);
-                        if (fields.FindProperty("_source").enumValueIndex == (int)LabelSource.Key &&
-                            string.IsNullOrEmpty(fields.FindProperty("_key").stringValue))
+                        if (localized.Source == LabelSource.Key && string.IsNullOrEmpty(localized.Key))
                         {
                             problems.Add(where + " is keyed but names no key");
                         }
@@ -339,8 +270,8 @@ namespace BalloonParty.Tests.Localization
 
         private IEnumerable<string> LabelKeys()
         {
-            var keyed = new Regex(@"^  _key: (.+)$", RegexOptions.Multiline);
-            var overridden = new Regex(@"propertyPath: _key\n\s+value: (.+)\n");
+            var keyed = new Regex(@"^  key: (.+)$", RegexOptions.Multiline);
+            var overridden = new Regex(@"propertyPath: key\n\s+value: (.+)\n");
             foreach (var path in AssetPaths("*.prefab").Concat(AssetPaths("*.unity")))
             {
                 var text = File.ReadAllText(path).Replace("\r\n", "\n");
@@ -404,24 +335,6 @@ namespace BalloonParty.Tests.Localization
             }
 
             return values;
-        }
-
-        private static HashSet<string> BaseKeys(StringTable table)
-        {
-            return new HashSet<string>(table.Keys.Select(PluralRule.BaseKey), StringComparer.Ordinal);
-        }
-
-        // The names a key's text fills, across all its forms.
-        private static HashSet<string> Placeholders(StringTable table, string baseKey)
-        {
-            var names = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var key in table.Keys.Where(k => PluralRule.BaseKey(k) == baseKey))
-            {
-                table.TryGet(key, out var text);
-                names.UnionWith(NamedFormat.Names(text));
-            }
-
-            return names;
         }
 
         private static IEnumerable<char> ScriptCharacters(StringTable table)

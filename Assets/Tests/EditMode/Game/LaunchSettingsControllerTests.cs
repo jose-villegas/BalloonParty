@@ -4,7 +4,6 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Configuration;
 using BalloonParty.Game;
-using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using NUnit.Framework;
 using UniRx;

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using BalloonParty.Localization.View;
 using BalloonParty.UI;
+using Shared.Localization;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -326,7 +326,7 @@ namespace BalloonParty.Editor
             if (!shrinkToFit)
             {
                 var fields = new SerializedObject(label.GetComponent<LocalizedText>());
-                fields.FindProperty("_shrinkToFit").boolValue = false;
+                fields.FindProperty("shrinkToFit").boolValue = false;
                 fields.ApplyModifiedPropertiesWithoutUndo();
             }
         }
@@ -346,8 +346,8 @@ namespace BalloonParty.Editor
             }
 
             var fields = new SerializedObject(localized);
-            fields.FindProperty("_source").enumValueIndex = (int)source;
-            fields.FindProperty("_key").stringValue = key;
+            fields.FindProperty("source").enumValueIndex = (int)source;
+            fields.FindProperty("key").stringValue = key;
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
 

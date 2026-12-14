@@ -1,6 +1,6 @@
 using System;
-using BalloonParty.Localization;
 using BalloonParty.Shared;
+using Shared.Localization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

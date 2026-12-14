@@ -1,9 +1,9 @@
 using System;
 using BalloonParty.Game;
 using BalloonParty.Game.Run;
-using BalloonParty.Localization;
 using BalloonParty.Tests.Localization;
 using NUnit.Framework;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Tests.Game

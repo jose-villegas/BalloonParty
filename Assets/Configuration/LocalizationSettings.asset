@@ -11,8 +11,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3a87859a45a54104b820449ea07f54b8, type: 3}
   m_Name: LocalizationSettings
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Configuration.Localization.LocalizationSettings
-  _tables:
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizationSettings
+  tables:
   - {fileID: 4900000, guid: c2508956a2724385ba6df8d9dcc8efb9, type: 3}
   - {fileID: 4900000, guid: 5022e3f55e284366b8644ab388f81679, type: 3}
   - {fileID: 4900000, guid: accc487dd9f94485958cb43f32a5546e, type: 3}
@@ -32,36 +32,36 @@ MonoBehaviour:
   - {fileID: 4900000, guid: 36ea8df485dc4c01bf90bae03b99bfa2, type: 3}
   - {fileID: 4900000, guid: 4879c56589fd4bfabab43654a7c721b4, type: 3}
   - {fileID: 4900000, guid: 9e251b3d63e749b2bef9f6d97dd08918, type: 3}
-  _fonts:
-  - _id: lxgw-bright
-    _font: {fileID: 12800000, guid: 8d6dbca70805466b8f0064a3975987fc, type: 3}
-    _faces: []
-  - _id: zcool-kuaile
-    _font: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
-    _faces: []
-  - _id: jua
-    _font: {fileID: 12800000, guid: 617d68d8e5b94d4698d17ea1f0e32a74, type: 3}
-    _faces: []
-  - _id: rhr-jp
-    _font: {fileID: 12800000, guid: 915d911ded3b4c98ad7ae02ef1f03424, type: 3}
-    _faces:
+  fonts:
+  - id: lxgw-bright
+    font: {fileID: 12800000, guid: 8d6dbca70805466b8f0064a3975987fc, type: 3}
+    faces: []
+  - id: zcool-kuaile
+    font: {fileID: 12800000, guid: 5af5bce574354b3995e4397f447d87f5, type: 3}
+    faces: []
+  - id: jua
+    font: {fileID: 12800000, guid: 617d68d8e5b94d4698d17ea1f0e32a74, type: 3}
+    faces: []
+  - id: rhr-jp
+    font: {fileID: 12800000, guid: 915d911ded3b4c98ad7ae02ef1f03424, type: 3}
+    faces:
     - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
     - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
-  - _id: rhr-sc
-    _font: {fileID: 12800000, guid: d18bcde49098424a938567dc93d588da, type: 3}
-    _faces:
+  - id: rhr-sc
+    font: {fileID: 12800000, guid: d18bcde49098424a938567dc93d588da, type: 3}
+    faces:
     - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
     - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
-  - _id: rhr-tc
-    _font: {fileID: 12800000, guid: 2d400c275c7a4a4bb7dfe162980f0121, type: 3}
-    _faces:
+  - id: rhr-tc
+    font: {fileID: 12800000, guid: 2d400c275c7a4a4bb7dfe162980f0121, type: 3}
+    faces:
     - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
     - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
-  - _id: rhr-kr
-    _font: {fileID: 12800000, guid: d0e6d2629ae944beaa8dd5bcd22d223b, type: 3}
-    _faces:
+  - id: rhr-kr
+    font: {fileID: 12800000, guid: d0e6d2629ae944beaa8dd5bcd22d223b, type: 3}
+    faces:
     - {fileID: 11400000, guid: 30803236da9104a3e9e1345227e4b512, type: 2}
     - {fileID: 11400000, guid: 870ef6119724f46b3b38ab4deeb53864, type: 2}
-  _samplingPointSize: 72
-  _atlasPadding: 7
-  _atlasSize: 1024
+  samplingPointSize: 72
+  atlasPadding: 7
+  atlasSize: 1024

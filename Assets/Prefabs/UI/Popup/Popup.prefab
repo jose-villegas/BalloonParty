@@ -303,8 +303,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _key: popup.continue
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  key: popup.continue
 --- !u!1 &5039021810666527824
 GameObject:
   m_ObjectHideFlags: 0
@@ -753,8 +753,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c9002c59ce104d5cb60c6366346a3d88, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Localization.View.LocalizedText
-  _key: 
+  m_EditorClassIdentifier: Shared.Localization::Shared.Localization.LocalizedText
+  key: 
 --- !u!1 &6925985923085858374
 GameObject:
   m_ObjectHideFlags: 0

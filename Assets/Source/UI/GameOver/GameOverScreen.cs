@@ -7,6 +7,7 @@ using BalloonParty.Shared.Messages;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using MessagePipe;
+using Shared.Localization;
 using TMPro;
 using UniRx;
 using UnityEngine;

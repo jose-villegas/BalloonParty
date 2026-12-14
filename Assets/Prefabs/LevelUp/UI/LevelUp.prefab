@@ -10,7 +10,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 5600220010651215477, guid: 531c9e4be75954d02a3112e4230257fa,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.title
       objectReference: {fileID: 0}
     - target: {fileID: 409551530172086778, guid: 531c9e4be75954d02a3112e4230257fa,
@@ -451,7 +451,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.stats.deflects
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
@@ -705,7 +705,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2248386304137206691, guid: f92950122781fff4a819190d208004de,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.stats.shields
       objectReference: {fileID: 0}
     - target: {fileID: 827111567147281841, guid: f92950122781fff4a819190d208004de,
@@ -1001,7 +1001,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.stats.shots
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
@@ -1255,7 +1255,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.stats.time
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,
@@ -1519,7 +1519,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6302660351730303134, guid: 334c68e3882847140b40720208a2f1b2,
         type: 3}
-      propertyPath: _key
+      propertyPath: key
       value: levelup.stats.bounces
       objectReference: {fileID: 0}
     - target: {fileID: 360526791814360519, guid: 334c68e3882847140b40720208a2f1b2,

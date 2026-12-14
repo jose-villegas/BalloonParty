@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
 using BalloonParty.UI;
+using Shared.Localization;
 using TMPro;
 using UniRx;
 using UnityEngine;

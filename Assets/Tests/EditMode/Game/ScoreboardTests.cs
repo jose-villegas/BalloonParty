@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using BalloonParty.Game.Leaderboard;
-using BalloonParty.Localization;
 using BalloonParty.Tests.Localization;
 using NUnit.Framework;
 using Shared.Leaderboards;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Tests.Game

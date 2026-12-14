@@ -1,7 +1,6 @@
 using System;
 using BalloonParty.Configuration;
 using BalloonParty.Editor;
-using BalloonParty.Localization;
 using BalloonParty.Shared;
 using BalloonParty.Tests.Localization;
 using NUnit.Framework;

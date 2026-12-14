@@ -1,6 +1,7 @@
 using System;
 using BalloonParty.Game.Run;
 using BalloonParty.Localization;
+using Shared.Localization;
 using UniRx;
 using VContainer.Unity;
 
@@ -42,7 +43,8 @@ namespace BalloonParty.Game
         {
             _saved = _save.TryLoad(out _);
             _view.Offer(_saved);
-            _localizer.Language.Subscribe(_ => WriteRibbons()).AddTo(_subscriptions);
+            WriteRibbons();
+            _localizer.LanguageChanges().Subscribe(_ => WriteRibbons()).AddTo(_subscriptions);
             _view.MainPressed.Subscribe(_ => Leave(_saved)).AddTo(_subscriptions);
             _view.StartOverPressed.Subscribe(_ => Leave(false)).AddTo(_subscriptions);
         }

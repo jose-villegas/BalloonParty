@@ -1,4 +1,5 @@
 using BalloonParty.Localization;
+using Shared.Localization;
 
 namespace BalloonParty.Shared
 {

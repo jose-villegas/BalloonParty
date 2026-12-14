@@ -5,6 +5,7 @@ using BalloonParty.Game.HeadsUp;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pool;
+using Shared.Localization;
 using UniRx;
 using UnityEngine;
 using VContainer;
@@ -73,7 +74,7 @@ namespace BalloonParty.UI.HeadsUp
                 _detailKeys[(int)id] = LocalizationKeys.HeadsUp.Detail(id);
             }
 
-            _localizer.Language.Skip(1).Subscribe(_ => ForgetTexts()).AddTo(_subscriptions);
+            _localizer.LanguageChanges().Subscribe(_ => ForgetTexts()).AddTo(_subscriptions);
             _pool = new SimplePoolChannel<HandwrittenHeadsUp>(_linePrefab);
             _pool.SetParent(transform);
             // Released and evicted lines fade beside the ones that replaced them, and held ones sit outside the cap.

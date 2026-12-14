@@ -20,7 +20,7 @@ restarts once that pull-back ends.
   `Start` would never run and `GameOverMessage` would never be subscribed.
 - The three result labels are written whole from the string tables on every loss (`gameover.level`,
   `gameover.points` counted, `gameover.best`); their authored text is the English the Editor shows. The
-  fixed labels (the title, Start over, Boost, AD) carry a `Localization/View/LocalizedText`. The builder
+  fixed labels (the title, Start over, Boost, AD) carry a `LocalizedText` (see `Localization/README.md`). The builder
   assigns the labels, gives the fixed ones their keys and wires the Restart link to
   `GameOverScreen.OnRestartPressed`.
 - The Restart button dismisses (hides the screen + plays the restore) rather than restarting on the

@@ -1,7 +1,7 @@
 using System;
 using BalloonParty.Audio;
-using BalloonParty.Localization;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 using UniRx;
 using VContainer.Unity;
 

@@ -1,10 +1,10 @@
 using System;
 using BalloonParty.Audio;
 using BalloonParty.Game.Run;
-using BalloonParty.Localization;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 using UniRx;
 using VContainer.Unity;
 

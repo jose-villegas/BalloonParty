@@ -15,7 +15,8 @@
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Core.Runtime",
         "Shared.Leaderboards",
-        "Shared.Leaderboards.PlayGames"
+        "Shared.Leaderboards.PlayGames",
+        "Shared.Localization"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

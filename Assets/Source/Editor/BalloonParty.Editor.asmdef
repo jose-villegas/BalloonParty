@@ -14,7 +14,8 @@
         "UniTask",
         "UniRx",
         "com.balloonparty.editorui.Editor",
-        "Shared.Leaderboards"
+        "Shared.Leaderboards",
+        "Shared.Localization"
     ],
     "includePlatforms": [
         "Editor"

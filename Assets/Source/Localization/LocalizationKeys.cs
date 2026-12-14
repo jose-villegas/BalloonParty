@@ -1,13 +1,14 @@
 using BalloonParty.Configuration.HeadsUp;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Quality;
+using Shared.Localization;
 
 namespace BalloonParty.Localization
 {
     /// <summary>
     ///     The catalogue of string-table keys: one nested class per screen or feature, named for its folder, each key
     ///     <c>feature.thing</c> in lower snake case (README, Keys). Code names a key from here, never as a literal; a
-    ///     fixed label names its key on its <see cref="View.LocalizedText" />. Keys that follow a game id (a card's
+    ///     fixed label names its key on its <see cref="LocalizedText" />. Keys that follow a game id (a card's
     ///     kind, a heads-up's style) are mapped one by one, so a new id fails the tests until it has its keys. The
     ///     EditMode tests check every key here and on every label against every table, and that each table key is
     ///     named by one of them.

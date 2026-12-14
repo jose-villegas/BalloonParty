@@ -12,7 +12,8 @@
         "MessagePipe",
         "MessagePipe.VContainer",
         "Unity.TextMeshPro",
-        "Shared.Leaderboards"
+        "Shared.Leaderboards",
+        "Shared.Localization"
     ],
     "includePlatforms": [
         "Editor"

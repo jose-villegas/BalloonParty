@@ -6,6 +6,7 @@ using BalloonParty.Localization;
 using BalloonParty.Shared.Diagnostics;
 using Cysharp.Threading.Tasks;
 using Shared.Leaderboards;
+using Shared.Localization;
 using UniRx;
 
 namespace BalloonParty.Game.Leaderboard
@@ -52,7 +53,7 @@ namespace BalloonParty.Game.Leaderboard
             _view.SignInPressed.Subscribe(_ => SignInAsync().Forget()).AddTo(_subscriptions);
             _service.SignedInChanged += OnSignedInChanged;
             _view.Closed.Subscribe(_ => Close()).AddTo(_subscriptions);
-            _localizer.Language.Skip(1).Subscribe(_ => WriteAgain()).AddTo(_subscriptions);
+            _localizer.LanguageChanges().Subscribe(_ => WriteAgain()).AddTo(_subscriptions);
         }
 
         public void Dispose()
