@@ -287,10 +287,11 @@ var searchData=
   ['turnbackonthebeat_284',['TurnBackOnTheBeat',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a4b46d1877e4aab0d14e06ec1c022bfd4',1,'BalloonParty::Balloon::Formation::FormationTurner']]],
   ['turndegrees_285',['TurnDegrees',['../structBalloonParty_1_1Shared_1_1BumperKickTuning.html#a0ecdccd38d655076f4f5e434a7e08c11',1,'BalloonParty::Shared::BumperKickTuning']]],
   ['turned_286',['Turned',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#ac74de4be4cf47dc78c2bcef054b8a9e5',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
-  ['turnonthebeat_287',['TurnOnTheBeat',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a5d33f4ed82413932df7922f89155a6e6',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
-  ['turnround_288',['TurnRound',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a4060c12074a8b60e5b672c708d102589',1,'BalloonParty::Balloon::Formation::SnakeStepper']]],
-  ['turnsonbeat_289',['TurnsOnBeat',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#afa4ace9e01b64e49325801850f11e9c3',1,'BalloonParty::Balloon::Formation::FormationTurner']]],
-  ['turnsround_290',['TurnsRound',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583',1,'BalloonParty::Balloon::Formation::FormationHinge']]],
-  ['tweenfillfraction_291',['TweenFillFraction',['../classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html#a584b2add9af5278a398f906e01d9932f',1,'BalloonParty::UI::LevelUp::LevelUpPopUp']]],
-  ['tweenglow_292',['TweenGlow',['../classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a4f64066b9942a7fd31f18f7fa935be9c',1,'BalloonParty::Projectile::View::ProjectileView']]]
+  ['turnoff_287',['TurnOff',['../classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a620b82053532f84d39edae6b0fe2e84c',1,'BalloonParty.Editor.AndroidResolverManual.TurnOff()'],['../classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#af5c6f26f7cd2ea6032bdba9df47a8993',1,'BalloonParty.Editor.AndroidResolverManual.TurnOff(Type type)']]],
+  ['turnonthebeat_288',['TurnOnTheBeat',['../classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a5d33f4ed82413932df7922f89155a6e6',1,'BalloonParty::Balloon::Formation::UnbreakableFormationService']]],
+  ['turnround_289',['TurnRound',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a4060c12074a8b60e5b672c708d102589',1,'BalloonParty::Balloon::Formation::SnakeStepper']]],
+  ['turnsonbeat_290',['TurnsOnBeat',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#afa4ace9e01b64e49325801850f11e9c3',1,'BalloonParty::Balloon::Formation::FormationTurner']]],
+  ['turnsround_291',['TurnsRound',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583',1,'BalloonParty::Balloon::Formation::FormationHinge']]],
+  ['tweenfillfraction_292',['TweenFillFraction',['../classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html#a584b2add9af5278a398f906e01d9932f',1,'BalloonParty::UI::LevelUp::LevelUpPopUp']]],
+  ['tweenglow_293',['TweenGlow',['../classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a4f64066b9942a7fd31f18f7fa935be9c',1,'BalloonParty::Projectile::View::ProjectileView']]]
 ];

@@ -1013,6 +1013,9 @@ var hierarchy =
     [ "BalloonParty.Shared.IPredictionTraceConfig", "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html", [
       [ "BalloonParty.Configuration.PredictionTraceConfig", "classBalloonParty_1_1Configuration_1_1PredictionTraceConfig.html", null ]
     ] ],
+    [ "IPreprocessBuildWithReport", null, [
+      [ "BalloonParty.Editor.AndroidResolverManual", "classBalloonParty_1_1Editor_1_1AndroidResolverManual.html", null ]
+    ] ],
     [ "BalloonParty.Slots.Capabilities.IPressureMovable", "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPressureMovable.html", [
       [ "BalloonParty.Balloon.Model.BalloonModelBase", "classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html", null ]
     ] ],

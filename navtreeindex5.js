@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"ThrowerLifetimeScope_8cs.html":[7,0,18,3],
 "ThrowerOriginProvider_8cs.html":[7,0,18,4],
 "ThrowerReadyMessage_8cs.html":[7,0,15,7,65],
 "ThrowerReload_8cs.html":[7,0,18,5],
@@ -50,7 +51,7 @@ var NAVTREEINDEX5 =
 "TweenOscillator_8cs.html":[7,0,15,0,2],
 "TweenTracker_8cs.html":[7,0,15,0,3],
 "UiSfxEmitter_8cs.html":[7,0,0,3,1],
-"UiTheme_8cs.html":[7,0,6,60],
+"UiTheme_8cs.html":[7,0,6,61],
 "UnbreakableBalloonModel_8cs.html":[7,0,1,2,20],
 "UnbreakableBalloonVariant_8cs.html":[7,0,1,5,11],
 "UnbreakableFormationLook_8cs.html":[7,0,1,5,12],
@@ -58,11 +59,11 @@ var NAVTREEINDEX5 =
 "UnbreakableFormationService_8cs.html#a832e8f52fca5a678819ec96269dcb532":[7,0,1,1,28,1],
 "UnbreakableFormationSettings_8cs.html":[7,0,3,0,33],
 "UnitCircleAttribute_8cs.html":[7,0,15,52],
-"UnitCircleDrawer_8cs.html":[7,0,6,61],
+"UnitCircleDrawer_8cs.html":[7,0,6,62],
 "UnscaledClock_8cs.html":[7,0,15,53],
-"UnusedAssetsWindow_8cs.html":[7,0,6,62],
+"UnusedAssetsWindow_8cs.html":[7,0,6,63],
 "UpgradeCardHeldMessage_8cs.html":[7,0,15,7,68],
-"UpgradeCardSlotBuilder_8cs.html":[7,0,6,63],
+"UpgradeCardSlotBuilder_8cs.html":[7,0,6,64],
 "UpgradeCardText_8cs.html":[7,0,15,54],
 "UpgradeCardView_8cs.html":[7,0,19,7,2],
 "UpgradeSettings_8cs.html":[7,0,3,37],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a25f9237417532414cc17ffcd5ffca042":[5,0,0,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a25f9237417532414cc17ffcd5ffca042":[6,0,0,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a74e02d91abef00ce1b07d7c04c92f037":[5,0,0,0,0,0,6],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a74e02d91abef00ce1b07d7c04c92f037":[6,0,0,0,0,0,6],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7ad92d3d0d64f65d2ee44cac8ff735fb":[5,0,0,0,0,0,4]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a74e02d91abef00ce1b07d7c04c92f037":[6,0,0,0,0,0,6]
 };

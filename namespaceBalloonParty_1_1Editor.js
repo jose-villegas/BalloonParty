@@ -10,6 +10,7 @@ var namespaceBalloonParty_1_1Editor =
     [ "ShotSolver", "namespaceBalloonParty_1_1Editor_1_1ShotSolver.html", "namespaceBalloonParty_1_1Editor_1_1ShotSolver" ],
     [ "SpriteCombine", "namespaceBalloonParty_1_1Editor_1_1SpriteCombine.html", "namespaceBalloonParty_1_1Editor_1_1SpriteCombine" ],
     [ "TestRunner", "namespaceBalloonParty_1_1Editor_1_1TestRunner.html", "namespaceBalloonParty_1_1Editor_1_1TestRunner" ],
+    [ "AndroidResolverManual", "classBalloonParty_1_1Editor_1_1AndroidResolverManual.html", "classBalloonParty_1_1Editor_1_1AndroidResolverManual" ],
     [ "AutoFieldPropertyDrawer", "classBalloonParty_1_1Editor_1_1AutoFieldPropertyDrawer.html", "classBalloonParty_1_1Editor_1_1AutoFieldPropertyDrawer" ],
     [ "BalloonIdleSwayBaker", "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker.html", "classBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker" ],
     [ "CardIconSpriteAssetBuilder", "classBalloonParty_1_1Editor_1_1CardIconSpriteAssetBuilder.html", "classBalloonParty_1_1Editor_1_1CardIconSpriteAssetBuilder" ],

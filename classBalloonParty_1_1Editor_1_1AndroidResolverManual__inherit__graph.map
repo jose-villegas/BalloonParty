@@ -1,0 +1,5 @@
+<map id="BalloonParty.Editor.AndroidResolverManual" name="BalloonParty.Editor.AndroidResolverManual">
+<area shape="rect" id="Node000001" title="Keeps Google&#39;s Android Resolver from resolving by itself and from asking first." alt="" coords="8,81,205,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,208,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,47,109,81,104,79,105,51"/>
+</map>

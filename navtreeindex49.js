@@ -1,5 +1,6 @@
 var NAVTREEINDEX49 =
 {
+"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a415957323b093afd0691e8d4e377414c":[5,0,0,4,0,8],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a415957323b093afd0691e8d4e377414c":[6,0,0,4,0,8],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a512dcfb8911aaadb0fc720fd5358fd09":[5,0,0,4,0,2],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a512dcfb8911aaadb0fc720fd5358fd09":[6,0,0,4,0,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX49 =
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a489f4009d1405fc9a35bb5cd6840062d":[5,0,0,4,9,32],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a489f4009d1405fc9a35bb5cd6840062d":[6,0,0,4,9,32],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4a5e44ef89845b386186cd9830973f6c":[5,0,0,4,9,35],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4a5e44ef89845b386186cd9830973f6c":[6,0,0,4,9,35],
-"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4e7533858839be9d623fe3749f22eded":[5,0,0,4,9,21]
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4a5e44ef89845b386186cd9830973f6c":[6,0,0,4,9,35]
 };

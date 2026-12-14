@@ -1,5 +1,6 @@
 var NAVTREEINDEX48 =
 {
+"classBalloonParty_1_1Configuration_1_1RunConfig.html#a00b23f79bdf559143f4d79ed1bd7015d":[5,0,0,3,35,24],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a00b23f79bdf559143f4d79ed1bd7015d":[6,0,0,3,35,24],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a05b6dc2a27ed01b2be914f24a9ef2b5e":[5,0,0,3,35,25],
 "classBalloonParty_1_1Configuration_1_1RunConfig.html#a05b6dc2a27ed01b2be914f24a9ef2b5e":[6,0,0,3,35,25],
@@ -248,6 +249,5 @@ var NAVTREEINDEX48 =
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a03e5163665f8ba4139a7bf1a51f1ab2f":[5,0,0,4,0,4],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a03e5163665f8ba4139a7bf1a51f1ab2f":[6,0,0,4,0,4],
 "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a0e4c62ad4275084d44b1eb8f8c60655b":[5,0,0,4,0,0],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a0e4c62ad4275084d44b1eb8f8c60655b":[6,0,0,4,0,0],
-"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a415957323b093afd0691e8d4e377414c":[5,0,0,4,0,8]
+"classBalloonParty_1_1Display_1_1CameraBackgroundTint.html#a0e4c62ad4275084d44b1eb8f8c60655b":[6,0,0,4,0,0]
 };

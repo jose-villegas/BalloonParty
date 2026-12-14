@@ -11,6 +11,7 @@ var dir_14eca4e58e6d71e3a9859288c1bd2735 =
     [ "SpriteCombine", "dir_397d81ac6e14394c775ee5465670fb59.html", "dir_397d81ac6e14394c775ee5465670fb59" ],
     [ "Staging", "dir_5c9d662abc1f95d6ede4e7d323e27cf1.html", "dir_5c9d662abc1f95d6ede4e7d323e27cf1" ],
     [ "TestRunner", "dir_8812d01f736d22e254d32c8b527812ab.html", "dir_8812d01f736d22e254d32c8b527812ab" ],
+    [ "AndroidResolverManual.cs", "AndroidResolverManual_8cs.html", "AndroidResolverManual_8cs" ],
     [ "AssemblyInfo.cs", "Editor_2AssemblyInfo_8cs.html", null ],
     [ "AutoFieldPropertyDrawer.cs", "AutoFieldPropertyDrawer_8cs.html", "AutoFieldPropertyDrawer_8cs" ],
     [ "BalloonIdleSwayBaker.cs", "BalloonIdleSwayBaker_8cs.html", "BalloonIdleSwayBaker_8cs" ],

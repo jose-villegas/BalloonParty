@@ -1,5 +1,6 @@
 var NAVTREEINDEX8 =
 {
+"classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ad95eaa1fb573ec7e7f10a4c06e7f3346":[5,0,0,0,2,0,58],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ad95eaa1fb573ec7e7f10a4c06e7f3346":[6,0,0,0,2,0,58],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#adb465909492f100327f019456b2cd9be":[5,0,0,0,2,0,35],
 "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#adb465909492f100327f019456b2cd9be":[6,0,0,0,2,0,35],
@@ -248,6 +249,5 @@ var NAVTREEINDEX8 =
 "classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#abd0b92896c5380be55e41c0b577ef4b0":[5,0,0,0,2,7,10],
 "classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#abd0b92896c5380be55e41c0b577ef4b0":[6,0,0,0,2,7,10],
 "classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#adb6cd5dc090e6f965f8005e1aa895852":[5,0,0,0,2,7,7],
-"classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#adb6cd5dc090e6f965f8005e1aa895852":[6,0,0,0,2,7,7],
-"classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#afa1df92a4ff5538dcc650b7e7fd4f5ce":[5,0,0,0,2,7,2]
+"classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#adb6cd5dc090e6f965f8005e1aa895852":[6,0,0,0,2,7,7]
 };
