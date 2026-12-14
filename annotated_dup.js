@@ -408,11 +408,6 @@ var annotated_dup =
           [ "SpawnClockSettings", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings.html", "classBalloonParty_1_1Configuration_1_1Level_1_1SpawnClockSettings" ],
           [ "TailGrowthConfig", "structBalloonParty_1_1Configuration_1_1Level_1_1TailGrowthConfig.html", "structBalloonParty_1_1Configuration_1_1Level_1_1TailGrowthConfig" ]
         ] ],
-        [ "Localization", "namespaceBalloonParty_1_1Configuration_1_1Localization.html", [
-          [ "ILocalizationSettings", "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Localization_1_1ILocalizationSettings" ],
-          [ "LocalizationSettings", "classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings.html", "classBalloonParty_1_1Configuration_1_1Localization_1_1LocalizationSettings" ],
-          [ "ScriptFont", "classBalloonParty_1_1Configuration_1_1Localization_1_1ScriptFont.html", "classBalloonParty_1_1Configuration_1_1Localization_1_1ScriptFont" ]
-        ] ],
         [ "Palette", "namespaceBalloonParty_1_1Configuration_1_1Palette.html", [
           [ "GamePalette", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette" ],
           [ "GamePaletteExtensions", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions.html", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions" ],
@@ -795,6 +790,7 @@ var annotated_dup =
         [ "BalloonWander", "classBalloonParty_1_1Game_1_1BalloonWander.html", "classBalloonParty_1_1Game_1_1BalloonWander" ],
         [ "BalloonWanderSettings", "classBalloonParty_1_1Game_1_1BalloonWanderSettings.html", "classBalloonParty_1_1Game_1_1BalloonWanderSettings" ],
         [ "GameLifetimeScope", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html", "classBalloonParty_1_1Game_1_1GameLifetimeScope" ],
+        [ "GameOverQuitController", "classBalloonParty_1_1Game_1_1GameOverQuitController.html", "classBalloonParty_1_1Game_1_1GameOverQuitController" ],
         [ "GameScopeRegistration", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html", "classBalloonParty_1_1Game_1_1GameScopeRegistration" ],
         [ "GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html", "classBalloonParty_1_1Game_1_1GameSettingsController" ],
         [ "HitPipeline", "classBalloonParty_1_1Game_1_1HitPipeline.html", "classBalloonParty_1_1Game_1_1HitPipeline" ],
@@ -941,26 +937,10 @@ var annotated_dup =
         [ "TransformSnapshot", "structBalloonParty_1_1Item_1_1TransformSnapshot.html", "structBalloonParty_1_1Item_1_1TransformSnapshot" ]
       ] ],
       [ "Localization", "namespaceBalloonParty_1_1Localization.html", [
-        [ "View", "namespaceBalloonParty_1_1Localization_1_1View.html", [
-          [ "LocalizedText", "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText.html", "classBalloonParty_1_1Localization_1_1View_1_1LocalizedText" ]
-        ] ],
-        [ "DeviceLocale", "classBalloonParty_1_1Localization_1_1DeviceLocale.html", "classBalloonParty_1_1Localization_1_1DeviceLocale" ],
-        [ "ILanguageSelection", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageSelection" ],
-        [ "ILanguageStore", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore.html", "interfaceBalloonParty_1_1Localization_1_1ILanguageStore" ],
-        [ "ILocalizer", "interfaceBalloonParty_1_1Localization_1_1ILocalizer.html", "interfaceBalloonParty_1_1Localization_1_1ILocalizer" ],
-        [ "IScriptFonts", "interfaceBalloonParty_1_1Localization_1_1IScriptFonts.html", "interfaceBalloonParty_1_1Localization_1_1IScriptFonts" ],
-        [ "Language", "classBalloonParty_1_1Localization_1_1Language.html", "classBalloonParty_1_1Localization_1_1Language" ],
-        [ "LanguageSelection", "classBalloonParty_1_1Localization_1_1LanguageSelection.html", "classBalloonParty_1_1Localization_1_1LanguageSelection" ],
-        [ "LanguageSet", "classBalloonParty_1_1Localization_1_1LanguageSet.html", "classBalloonParty_1_1Localization_1_1LanguageSet" ],
         [ "LocalizationArgs", "classBalloonParty_1_1Localization_1_1LocalizationArgs.html", "classBalloonParty_1_1Localization_1_1LocalizationArgs" ],
         [ "LocalizationKeys", "classBalloonParty_1_1Localization_1_1LocalizationKeys.html", "classBalloonParty_1_1Localization_1_1LocalizationKeys" ],
         [ "LocalizationRegistration", "classBalloonParty_1_1Localization_1_1LocalizationRegistration.html", "classBalloonParty_1_1Localization_1_1LocalizationRegistration" ],
-        [ "Localizer", "classBalloonParty_1_1Localization_1_1Localizer.html", "classBalloonParty_1_1Localization_1_1Localizer" ],
-        [ "LocalizerHost", "classBalloonParty_1_1Localization_1_1LocalizerHost.html", "classBalloonParty_1_1Localization_1_1LocalizerHost" ],
-        [ "NamedFormat", "classBalloonParty_1_1Localization_1_1NamedFormat.html", "classBalloonParty_1_1Localization_1_1NamedFormat" ],
-        [ "PlayerPrefsLanguageStore", "classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore.html", "classBalloonParty_1_1Localization_1_1PlayerPrefsLanguageStore" ],
-        [ "PluralRule", "classBalloonParty_1_1Localization_1_1PluralRule.html", "classBalloonParty_1_1Localization_1_1PluralRule" ],
-        [ "ScriptFontFallback", "classBalloonParty_1_1Localization_1_1ScriptFontFallback.html", "classBalloonParty_1_1Localization_1_1ScriptFontFallback" ]
+        [ "LocalizerObservables", "classBalloonParty_1_1Localization_1_1LocalizerObservables.html", "classBalloonParty_1_1Localization_1_1LocalizerObservables" ]
       ] ],
       [ "Nudge", "namespaceBalloonParty_1_1Nudge.html", [
         [ "Editor", "namespaceBalloonParty_1_1Nudge_1_1Editor.html", [
@@ -1151,6 +1131,7 @@ var annotated_dup =
           [ "ForceDestroyProjectileMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ForceDestroyProjectileMessage.html", null ],
           [ "GameOverDismissedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverDismissedMessage.html", null ],
           [ "GameOverMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage" ],
+          [ "GameOverQuitMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverQuitMessage.html", null ],
           [ "IHitDispatcher", "interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher.html", "interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher" ],
           [ "ItemActivatedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemActivatedMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemActivatedMessage" ],
           [ "ItemCheckMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemCheckMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemCheckMessage" ],
@@ -1572,7 +1553,6 @@ var annotated_dup =
         [ "CameraFittedCanvas", "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html", "classBalloonParty_1_1UI_1_1CameraFittedCanvas" ],
         [ "CanvasCameraBinder", "classBalloonParty_1_1UI_1_1CanvasCameraBinder.html", "classBalloonParty_1_1UI_1_1CanvasCameraBinder" ],
         [ "CardFit", "classBalloonParty_1_1UI_1_1CardFit.html", "classBalloonParty_1_1UI_1_1CardFit" ],
-        [ "CarouselSnap", "classBalloonParty_1_1UI_1_1CarouselSnap.html", "classBalloonParty_1_1UI_1_1CarouselSnap" ],
         [ "FadeImage", "classBalloonParty_1_1UI_1_1FadeImage.html", "classBalloonParty_1_1UI_1_1FadeImage" ],
         [ "FormattedLabel", "structBalloonParty_1_1UI_1_1FormattedLabel.html", "structBalloonParty_1_1UI_1_1FormattedLabel" ],
         [ "PlainCounterDisplay", "classBalloonParty_1_1UI_1_1PlainCounterDisplay.html", "classBalloonParty_1_1UI_1_1PlainCounterDisplay" ],

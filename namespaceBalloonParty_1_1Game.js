@@ -19,6 +19,7 @@ var namespaceBalloonParty_1_1Game =
     [ "BalloonWander", "classBalloonParty_1_1Game_1_1BalloonWander.html", "classBalloonParty_1_1Game_1_1BalloonWander" ],
     [ "BalloonWanderSettings", "classBalloonParty_1_1Game_1_1BalloonWanderSettings.html", "classBalloonParty_1_1Game_1_1BalloonWanderSettings" ],
     [ "GameLifetimeScope", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html", "classBalloonParty_1_1Game_1_1GameLifetimeScope" ],
+    [ "GameOverQuitController", "classBalloonParty_1_1Game_1_1GameOverQuitController.html", "classBalloonParty_1_1Game_1_1GameOverQuitController" ],
     [ "GameScopeRegistration", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html", "classBalloonParty_1_1Game_1_1GameScopeRegistration" ],
     [ "GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html", "classBalloonParty_1_1Game_1_1GameSettingsController" ],
     [ "HitPipeline", "classBalloonParty_1_1Game_1_1HitPipeline.html", "classBalloonParty_1_1Game_1_1HitPipeline" ],

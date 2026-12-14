@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushRenderDataBuilder.html" target="_top" xlink:title="Assembles a bush&#39;s BushRenderData, merging every slot&#39;s leaves into ≤1023&#45;instance batches so the bus...">
+<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporePlanner.html" target="_top" xlink:title="Decides what a mushroom lets go when something happens to its cap (Meadow Mushrooms): a ball&#39;s hit pu...">
 <polygon fill="white" stroke="#666666" points="184.75,-33.5 0,-33.5 0,0 184.75,0 184.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Slots.Actor.</text>
-<text xml:space="preserve" text-anchor="middle" x="92.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Archetype.BushRenderDataBuilder</text>
+<text xml:space="preserve" text-anchor="middle" x="92.38" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Archetype.MushroomSporePlanner</text>
 </a>
 </g>
 </g>

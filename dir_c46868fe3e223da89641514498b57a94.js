@@ -16,6 +16,7 @@ var dir_c46868fe3e223da89641514498b57a94 =
     [ "ForceDestroyProjectileMessage.cs", "ForceDestroyProjectileMessage_8cs.html", "ForceDestroyProjectileMessage_8cs" ],
     [ "GameOverDismissedMessage.cs", "GameOverDismissedMessage_8cs.html", "GameOverDismissedMessage_8cs" ],
     [ "GameOverMessage.cs", "GameOverMessage_8cs.html", "GameOverMessage_8cs" ],
+    [ "GameOverQuitMessage.cs", "GameOverQuitMessage_8cs.html", "GameOverQuitMessage_8cs" ],
     [ "IHitDispatcher.cs", "IHitDispatcher_8cs.html", "IHitDispatcher_8cs" ],
     [ "ItemActivatedMessage.cs", "ItemActivatedMessage_8cs.html", "ItemActivatedMessage_8cs" ],
     [ "ItemCheckMessage.cs", "ItemCheckMessage_8cs.html", "ItemCheckMessage_8cs" ],

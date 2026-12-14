@@ -1,8 +1,9 @@
 var classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic =
 [
-    [ "GameOverLossCinematic", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a29657aed143bfcaa74f41d533c52c08c", null ],
+    [ "GameOverLossCinematic", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a515c7f43749f4fb720eec76eccdac68b", null ],
     [ "BuildConfig", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#ad173e7b6652eaadb0046cd307b421a8e", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a21911b313d1683912c4c9131151398da", null ],
+    [ "DropHeldBeat", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a98d6d1d3dffe1eb15753f96ad3974857", null ],
     [ "HoldOutgoingContent", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5b41f025adfe44a475567914e81fdcdc", null ],
     [ "OnDismissed", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a12edbe09825c3323306dd94d839229a1", null ],
     [ "OnDispose", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#ae5a45de6f3dde444f1c7ce7128f0e5b1", null ],
@@ -31,6 +32,8 @@ var classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic =
     [ "_gate", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#aadec11440a07ab123547e3624996746f", null ],
     [ "_holdSeconds", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a2e6087e1fde2221714f6bb0b58feb", null ],
     [ "_levelParams", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a8c2fbd40220477e7f24a10760d82aba9", null ],
+    [ "_navigation", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a5448196c9f0e6898d04f679b1ea4d297", null ],
+    [ "_navigationSubscription", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#aac20f8c8129ca5fae5d0ca6525ad1b11", null ],
     [ "_outgoingContent", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a588a9ba7bd4b95ee675b742431e46594", null ],
     [ "_pauseService", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a42a448eafde53af4cbed428fdab65582", null ],
     [ "_popWave", "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a9efa913e056ae501c40fb50097649f32", null ],

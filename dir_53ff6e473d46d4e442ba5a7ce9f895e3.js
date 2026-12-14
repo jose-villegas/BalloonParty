@@ -16,7 +16,6 @@ var dir_53ff6e473d46d4e442ba5a7ce9f895e3 =
     [ "CameraFittedCanvas.cs", "CameraFittedCanvas_8cs.html", "CameraFittedCanvas_8cs" ],
     [ "CanvasCameraBinder.cs", "CanvasCameraBinder_8cs.html", "CanvasCameraBinder_8cs" ],
     [ "CardFit.cs", "CardFit_8cs.html", "CardFit_8cs" ],
-    [ "CarouselSnap.cs", "CarouselSnap_8cs.html", "CarouselSnap_8cs" ],
     [ "FadeImage.cs", "FadeImage_8cs.html", "FadeImage_8cs" ],
     [ "FormattedLabel.cs", "FormattedLabel_8cs.html", "FormattedLabel_8cs" ],
     [ "PlainCounterDisplay.cs", "PlainCounterDisplay_8cs.html", "PlainCounterDisplay_8cs" ],

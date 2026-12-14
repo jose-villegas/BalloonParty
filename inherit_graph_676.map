@@ -1,3 +1,134 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html" title="What a mushroom&#39;s cap is doing once it has come off (Meadow Mushrooms): a lance&#39;s cut,..." alt="" coords="5,5,245,50"/>
+<area shape="rect" id="Node000000" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IBalanceAnchor.html" title="A dynamic actor that can be pinned where it is." alt="" coords="810,560,988,605"/>
+<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html" title=" " alt="" coords="1083,548,1285,593"/>
+<area shape="poly" id="edge790_Node000000_Node000001" title=" " alt="" coords="1003,575,1085,574,1080,576,1005,580"/>
+<area shape="rect" id="Node000032" href="$classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html" title="Stub grid actor standing in for a live balloon in the dynamic&#45;board sim — enough of IWriteableDynamic..." alt="" coords="1095,479,1273,523"/>
+<area shape="poly" id="edge800_Node000000_Node000032" title=" " alt="" coords="996,553,1024,545,1108,523,1104,525,1025,550,999,558"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModel.html" title="The plain balloon (and its silver, gold and rainbow skins): paintable, carries an item,..." alt="" coords="1362,271,1564,315"/>
+<area shape="poly" id="edge791_Node000001_Node000002" title=" " alt="" coords="1291,536,1293,534,1310,508,1318,483,1319,458,1316,432,1313,406,1314,379,1322,352,1341,326,1364,311,1360,315,1345,330,1327,355,1320,380,1319,405,1321,431,1324,457,1323,484,1315,511,1297,537,1294,540"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html" title="Each hit scores the bubbles the cluster held, spread over random palette colours, and breaks the stre..." alt="" coords="1362,340,1564,385"/>
+<area shape="poly" id="edge792_Node000001_Node000009" title=" " alt="" coords="1284,539,1294,533,1341,498,1383,457,1444,387,1448,383,1387,461,1344,502,1296,538,1287,543"/>
+<area shape="rect" id="Node000030" href="$classBalloonParty_1_1Balloon_1_1Model_1_1HeartBalloonModel.html" title="The heart reward balloon (PLAN&#45;RewardBalloons): a heart wrapped in bandages that gives a heart back." alt="" coords="1362,617,1564,662"/>
+<area shape="poly" id="edge793_Node000001_Node000030" title=" " alt="" coords="1291,594,1373,616,1368,617,1292,600"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html" title="A plated reward balloon (the golden balloon, the disco ball): it takes hits as an unbreakable does." alt="" coords="1362,756,1564,801"/>
+<area shape="poly" id="edge794_Node000001_Node000013" title=" " alt="" coords="1292,600,1297,603,1311,621,1318,639,1321,674,1325,709,1332,725,1345,742,1364,758,1359,757,1341,746,1327,728,1320,710,1316,675,1313,640,1306,624,1293,607,1292,605"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html" title=" " alt="" coords="1362,548,1564,593"/>
+<area shape="poly" id="edge798_Node000001_Node000011" title=" " alt="" coords="1300,568,1364,570,1359,571,1301,573"/>
+<area shape="rect" id="Node000027" href="$classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html" title=" " alt="" coords="1362,687,1564,731"/>
+<area shape="poly" id="edge799_Node000001_Node000027" title=" " alt="" coords="1289,598,1297,603,1313,621,1321,639,1329,656,1345,672,1366,686,1361,686,1341,676,1325,659,1316,641,1309,624,1293,607,1288,603"/>
+<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Balloon_1_1Model_1_1DiscoBalloonModel.html" title="The disco ball reward balloon (PLAN&#45;DiscoBalloon): a PlatedBalloonModel whose pop sends a wave across..." alt="" coords="1631,791,1834,835"/>
+<area shape="poly" id="edge795_Node000013_Node000014" title=" " alt="" coords="1579,791,1633,800,1628,800,1580,796"/>
+<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html" title="The golden reward balloon (PLAN&#45;RewardBalloons): a PlatedBalloonModel whose pop pays a free card (Rew..." alt="" coords="1631,721,1834,766"/>
+<area shape="poly" id="edge796_Node000013_Node000015" title=" " alt="" coords="1579,761,1633,756,1628,757,1580,766"/>
+<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html" title="The nuke reward balloon (PLAN&#45;NukeBalloon): a PlatedBalloonModel that is never popped by a hit." alt="" coords="1631,513,1834,558"/>
+<area shape="poly" id="edge797_Node000013_Node000016" title=" " alt="" coords="1575,746,1582,742,1630,698,1669,647,1699,597,1719,560,1723,556,1704,600,1673,650,1633,702,1585,746,1577,751"/>
+<area shape="rect" id="Node000033" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IBalanceBiasSource.html" title="The read&#45;set the balance&#45;bias formulas (BalloonParty.Shared.Extensions.BalanceBiasExtensions) need fr..." alt="" coords="810,421,988,466"/>
+<area shape="poly" id="edge801_Node000033_Node000001" title=" " alt="" coords="1003,464,1026,476,1042,491,1051,505,1060,520,1074,534,1097,547,1091,548,1071,538,1055,523,1046,508,1038,494,1023,481,1003,469"/>
+<area shape="poly" id="edge802_Node000033_Node000032" title=" " alt="" coords="1003,462,1097,482,1092,484,1004,467"/>
+<area shape="rect" id="Node000034" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IBalanceInfluence.html" title="Lets a dynamic actor shape how the balancer moves it: a per&#45;candidate weight offset added to the supp..." alt="" coords="810,491,988,535"/>
+<area shape="poly" id="edge803_Node000034_Node000001" title=" " alt="" coords="1003,531,1085,549,1080,551,1004,537"/>
+<area shape="poly" id="edge804_Node000034_Node000032" title=" " alt="" coords="1003,506,1097,504,1092,506,1005,511"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1ICoatable.html" title="An actor that can wear foam: layers a ripe bubble cluster hands it when its fuse runs out." alt="" coords="1073,132,1295,177"/>
+<area shape="poly" id="edge805_Node000003_Node000002" title=" " alt="" coords="1279,180,1296,187,1371,227,1433,270,1428,270,1368,232,1294,191,1280,185"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IDeflectsShots.html" title="A slot actor that bounces an ordinary shot rather than letting it through or popping." alt="" coords="1073,876,1295,921"/>
+<area shape="poly" id="edge806_Node000012_Node000013" title=" " alt="" coords="1276,868,1294,861,1361,830,1419,802,1424,800,1364,835,1296,866,1278,873"/>
+<area shape="poly" id="edge807_Node000012_Node000011" title=" " alt="" coords="1292,864,1293,862,1314,830,1322,798,1321,766,1316,734,1311,702,1311,669,1319,636,1341,603,1359,592,1364,589,1345,607,1324,639,1316,670,1316,702,1321,734,1326,766,1327,799,1319,832,1297,865,1295,868"/>
+<area shape="poly" id="edge808_Node000012_Node000027" title=" " alt="" coords="1290,865,1293,862,1305,847,1312,833,1316,803,1321,772,1328,757,1341,742,1359,732,1364,729,1345,746,1333,760,1326,774,1321,804,1317,835,1310,850,1297,866,1293,869"/>
+<area shape="rect" id="Node000038" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html" title=" " alt="" coords="1351,1181,1575,1226"/>
+<area shape="poly" id="edge809_Node000012_Node000038" title=" " alt="" coords="1217,930,1444,1181,1439,1181,1215,935"/>
+<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GatekeeperActorModel.html" title=" " alt="" coords="1343,876,1583,921"/>
+<area shape="poly" id="edge810_Node000012_Node000018" title=" " alt="" coords="1310,896,1345,898,1340,899,1311,901"/>
+<area shape="rect" id="Node000031" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IFormationMember.html" title="A balloon that can join an unbreakable formation; the view reads it to swap its lights." alt="" coords="512,793,715,838"/>
+<area shape="rect" id="Node000025" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html" title="The side of a formation member that only UnbreakableFormationService drives." alt="" coords="795,837,1003,882"/>
+<area shape="poly" id="edge811_Node000031_Node000025" title=" " alt="" coords="730,831,797,843,792,844,731,836"/>
+<area shape="poly" id="edge814_Node000025_Node000027" title=" " alt="" coords="1007,829,1023,823,1047,807,1072,792,1364,729,1359,731,1074,797,1050,812,1026,827,1010,834"/>
+<area shape="rect" id="Node000026" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IArmouredFormationMember.html" title="A formation member with armour: a tough balloon." alt="" coords="1079,617,1288,662"/>
+<area shape="poly" id="edge812_Node000025_Node000026" title=" " alt="" coords="1014,830,1023,823,1037,805,1044,787,1046,750,1049,711,1056,692,1071,672,1086,664,1090,661,1075,676,1061,694,1054,713,1052,750,1049,788,1042,808,1027,827,1017,835"/>
+<area shape="poly" id="edge813_Node000026_Node000011" title=" " alt="" coords="1291,611,1373,592,1368,594,1293,615"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasColor.html" title=" " alt="" coords="502,40,725,85"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasItemSlot.html" title="Extends IHasColor because item visuals are always tinted to the host&#39;s color." alt="" coords="788,5,1010,50"/>
+<area shape="poly" id="edge815_Node000006_Node000005" title=" " alt="" coords="739,45,790,40,785,43,742,49"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html" title="An actor whose color identity can be overwritten." alt="" coords="788,75,1010,119"/>
+<area shape="poly" id="edge818_Node000006_Node000007" title=" " alt="" coords="739,75,790,82,785,85,741,80"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IHasWriteableItemSlot.html" title=" " alt="" coords="1083,8,1285,53"/>
+<area shape="poly" id="edge816_Node000005_Node000004" title=" " alt="" coords="1025,26,1085,28,1080,31,1027,31"/>
+<area shape="poly" id="edge817_Node000004_Node000002" title=" " alt="" coords="1269,57,1297,74,1348,122,1393,176,1428,228,1452,271,1447,270,1423,231,1389,179,1345,125,1293,78,1270,62"/>
+<area shape="poly" id="edge819_Node000007_Node000002" title=" " alt="" coords="1025,79,1090,77,1159,82,1230,94,1296,117,1347,150,1391,191,1426,233,1451,271,1446,270,1422,237,1387,195,1344,154,1294,122,1228,99,1159,87,1090,83,1027,84"/>
+<area shape="rect" id="Node000028" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasDeflectStamp.html" title="An actor whose projectile deflect stamps the disturbance field at its slot — heavy types jolt the air..." alt="" coords="1073,807,1295,851"/>
+<area shape="poly" id="edge820_Node000028_Node000013" title=" " alt="" coords="1310,804,1364,796,1359,798,1311,809"/>
+<area shape="poly" id="edge821_Node000028_Node000011" title=" " alt="" coords="1236,796,1266,771,1293,742,1304,723,1309,705,1313,671,1318,637,1327,620,1341,603,1360,593,1364,590,1345,607,1331,623,1323,639,1318,672,1314,707,1308,725,1297,745,1270,775,1239,800"/>
+<area shape="poly" id="edge822_Node000028_Node000027" title=" " alt="" coords="1270,798,1294,785,1308,774,1317,764,1327,752,1342,741,1370,731,1366,733,1344,746,1330,756,1321,767,1311,778,1296,790,1273,802"/>
+<area shape="rect" id="Node000037" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html" title=" " alt="" coords="232,421,454,466"/>
+<area shape="rect" id="Node000022" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html" title=" " alt="" coords="512,421,715,466"/>
+<area shape="poly" id="edge823_Node000037_Node000022" title=" " alt="" coords="468,441,514,442,510,445,471,446"/>
+<area shape="rect" id="Node000023" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html" title=" " alt="" coords="798,629,1000,674"/>
+<area shape="poly" id="edge824_Node000022_Node000023" title=" " alt="" coords="638,476,696,548,733,584,775,615,800,629,795,630,772,619,730,588,692,551,638,482"/>
+<area shape="poly" id="edge825_Node000023_Node000001" title=" " alt="" coords="996,622,1024,614,1108,592,1104,594,1025,620,999,627"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScore.html" title=" " alt="" coords="1073,340,1295,385"/>
+<area shape="poly" id="edge826_Node000008_Node000002" title=" " alt="" coords="1290,333,1373,315,1368,317,1293,338"/>
+<area shape="poly" id="edge827_Node000008_Node000009" title=" " alt="" coords="1309,360,1364,361,1359,363,1311,365"/>
+<area shape="poly" id="edge828_Node000008_Node000011" title=" " alt="" coords="1286,389,1296,395,1344,431,1387,472,1449,548,1443,547,1383,476,1341,435,1294,399,1286,394"/>
+<area shape="poly" id="edge829_Node000008_Node000027" title=" " alt="" coords="1293,392,1297,395,1320,431,1328,467,1327,502,1321,536,1316,571,1315,605,1323,638,1345,673,1364,690,1359,689,1341,676,1318,641,1309,605,1310,570,1316,536,1322,501,1323,467,1315,433,1293,399,1293,398"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScoreColor.html" title=" " alt="" coords="1073,271,1295,315"/>
+<area shape="poly" id="edge830_Node000010_Node000002" title=" " alt="" coords="1309,290,1364,292,1359,294,1311,296"/>
+<area shape="poly" id="edge831_Node000010_Node000009" title=" " alt="" coords="1291,317,1373,339,1368,340,1292,322"/>
+<area shape="poly" id="edge832_Node000010_Node000011" title=" " alt="" coords="1288,321,1297,326,1449,548,1444,547,1293,330,1289,326"/>
+<area shape="poly" id="edge833_Node000010_Node000027" title=" " alt="" coords="1294,323,1297,326,1313,348,1324,371,1333,415,1330,459,1321,502,1312,545,1309,587,1318,630,1329,651,1345,673,1364,690,1359,690,1341,676,1325,654,1313,631,1304,587,1307,544,1316,501,1325,458,1328,416,1319,373,1309,351,1293,329,1293,329"/>
+<area shape="rect" id="Node000021" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html" title=" " alt="" coords="232,781,454,826"/>
+<area shape="poly" id="edge836_Node000021_Node000038" title=" " alt="" coords="371,836,415,897,456,969,469,1010,473,1045,481,1076,489,1091,504,1107,531,1127,556,1139,581,1144,606,1146,660,1146,691,1149,726,1157,750,1167,774,1176,850,1189,929,1199,1086,1210,1231,1212,1353,1211,1348,1211,1231,1217,1086,1215,929,1204,850,1195,773,1181,748,1172,725,1162,690,1154,660,1151,606,1151,580,1150,554,1144,528,1132,500,1111,485,1095,476,1078,468,1046,464,1011,452,971,410,900,370,841"/>
+<area shape="poly" id="edge834_Node000021_Node000022" title=" " alt="" coords="404,771,430,751,452,726,468,693,474,662,474,633,471,604,469,574,470,545,480,515,500,483,526,464,523,468,504,487,484,517,476,546,474,574,477,603,480,632,480,663,473,695,456,729,434,755,408,775"/>
+<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1AbsorberActorModel.html" title=" " alt="" coords="502,863,725,907"/>
+<area shape="poly" id="edge835_Node000021_Node000020" title=" " alt="" coords="434,828,539,861,534,863,435,834"/>
+<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasDurability.html" title=" " alt="" coords="1073,409,1295,454"/>
+<area shape="poly" id="edge837_Node000021_Node000017" title=" " alt="" coords="395,771,425,750,452,726,467,708,476,692,485,676,500,657,532,626,561,603,616,569,668,534,695,509,723,477,738,447,742,419,749,392,758,380,772,368,805,349,836,338,865,334,894,334,954,347,1026,368,1050,380,1074,395,1106,408,1101,409,1071,399,1048,385,1024,373,952,353,893,340,866,339,838,343,808,354,775,373,762,383,754,395,747,420,743,449,728,480,699,513,672,538,619,573,564,607,535,630,504,660,490,678,481,695,471,711,456,730,428,754,399,774"/>
+<area shape="poly" id="edge838_Node000017_Node000002" title=" " alt="" coords="1287,399,1293,395,1309,378,1316,361,1325,343,1341,326,1365,314,1361,317,1345,330,1329,346,1321,363,1313,381,1297,399,1290,404"/>
+<area shape="poly" id="edge839_Node000017_Node000009" title=" " alt="" coords="1290,403,1373,384,1368,386,1293,407"/>
+<area shape="poly" id="edge840_Node000017_Node000016" title=" " alt="" coords="1310,453,1634,516,1628,517,1311,458"/>
+<area shape="poly" id="edge841_Node000017_Node000011" title=" " alt="" coords="1279,457,1296,464,1371,505,1433,547,1428,548,1368,509,1294,469,1280,462"/>
+<area shape="poly" id="edge842_Node000017_Node000018" title=" " alt="" coords="1294,462,1297,465,1325,509,1336,552,1336,593,1329,635,1322,676,1318,719,1325,764,1345,812,1359,830,1377,847,1416,876,1411,875,1373,851,1355,834,1341,814,1319,765,1313,719,1316,676,1324,634,1330,593,1331,552,1320,511,1293,468,1293,467"/>
+<area shape="rect" id="Node000043" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPassThrough.html" title="Marks a slot other actors&#39; animation paths may visually cross; without it, traversal is blocked." alt="" coords="232,1321,454,1366"/>
+<area shape="rect" id="Node000042" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html" title=" " alt="" coords="792,1121,1006,1166"/>
+<area shape="poly" id="edge843_Node000043_Node000042" title=" " alt="" coords="452,1367,516,1375,586,1376,657,1368,691,1359,724,1347,753,1330,780,1309,826,1259,862,1207,885,1168,889,1165,866,1210,831,1262,784,1313,756,1334,726,1351,693,1364,658,1374,586,1382,516,1380,451,1372"/>
+<area shape="rect" id="Node000044" href="$classBalloonParty_1_1Slots_1_1Actor_1_1StaticActorModel.html" title=" " alt="" coords="524,1292,703,1337"/>
+<area shape="poly" id="edge844_Node000043_Node000044" title=" " alt="" coords="469,1327,522,1324,527,1324,470,1333"/>
+<area shape="rect" id="Node000048" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPressureMovable.html" title="Actors without this capability are immovable and halt the pressure&#45;push cascade." alt="" coords="788,768,1010,813"/>
+<area shape="poly" id="edge845_Node000048_Node000001" title=" " alt="" coords="1020,756,1023,754,1037,736,1044,718,1046,680,1049,642,1056,622,1071,603,1086,595,1090,592,1075,607,1061,625,1054,643,1052,681,1049,719,1042,739,1027,757,1023,761"/>
+<area shape="rect" id="Node000029" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IResistsPaint.html" title="A structural actor that paint runs off without recolouring — tough, unbreakable, armored." alt="" coords="1073,687,1295,731"/>
+<area shape="poly" id="edge846_Node000029_Node000030" title=" " alt="" coords="1291,680,1373,662,1368,664,1293,685"/>
+<area shape="poly" id="edge847_Node000029_Node000013" title=" " alt="" coords="1291,733,1373,755,1368,756,1292,738"/>
+<area shape="poly" id="edge848_Node000029_Node000011" title=" " alt="" coords="1287,677,1293,672,1309,656,1316,638,1325,620,1341,603,1361,594,1366,592,1345,607,1329,623,1321,641,1313,659,1297,676,1290,681"/>
+<area shape="poly" id="edge849_Node000029_Node000027" title=" " alt="" coords="1310,706,1364,708,1359,710,1311,712"/>
+<area shape="rect" id="Node000036" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="5,819,184,863"/>
+<area shape="rect" id="Node000035" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor.html" title=" " alt="" coords="254,671,432,715"/>
+<area shape="poly" id="edge850_Node000036_Node000035" title=" " alt="" coords="144,809,305,713,302,718,148,813"/>
+<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="254,983,432,1027"/>
+<area shape="poly" id="edge856_Node000036_Node000019" title=" " alt="" coords="142,869,310,981,305,983,142,875"/>
+<area shape="poly" id="edge851_Node000035_Node000022" title=" " alt="" coords="361,656,384,616,416,570,455,523,500,483,536,465,532,469,504,487,459,527,420,573,389,619,365,658"/>
+<area shape="rect" id="Node000024" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html" title=" " alt="" coords="511,671,716,715"/>
+<area shape="poly" id="edge852_Node000035_Node000024" title=" " alt="" coords="446,691,513,692,508,694,448,695"/>
+<area shape="poly" id="edge855_Node000024_Node000032" title=" " alt="" coords="638,656,680,594,723,521,735,488,739,458,748,431,757,419,772,407,806,387,837,374,867,367,896,365,926,369,957,378,1026,407,1043,420,1052,435,1060,450,1074,464,1097,478,1091,478,1071,468,1056,453,1047,437,1039,423,1023,411,955,383,925,375,896,371,867,372,838,379,808,392,775,411,761,422,753,434,744,459,740,489,728,523,684,597,643,659"/>
+<area shape="poly" id="edge854_Node000024_Node000025" title=" " alt="" coords="657,722,727,779,750,803,775,823,802,837,796,837,772,827,746,807,724,783,657,728"/>
+<area shape="poly" id="edge853_Node000024_Node000023" title=" " alt="" coords="731,674,800,665,795,668,733,678"/>
+<area shape="poly" id="edge858_Node000019_Node000038" title=" " alt="" coords="358,1039,381,1087,411,1139,452,1189,476,1210,503,1227,534,1239,571,1249,665,1261,776,1264,898,1261,1145,1242,1348,1220,1353,1219,1146,1247,898,1266,776,1270,664,1266,570,1254,532,1244,501,1231,473,1214,448,1192,407,1142,376,1089,357,1045"/>
+<area shape="poly" id="edge859_Node000019_Node000018" title=" " alt="" coords="447,977,502,968,622,955,724,949,898,948,1073,948,1175,943,1295,930,1367,921,1362,922,1295,936,1175,948,1073,954,898,954,724,954,622,960,502,973,449,982"/>
+<area shape="poly" id="edge857_Node000019_Node000020" title=" " alt="" coords="399,973,501,924,550,906,545,909,503,929,402,977"/>
+<area shape="poly" id="edge868_Node000019_Node000044" title=" " alt="" coords="358,1040,380,1092,411,1154,452,1217,477,1245,504,1271,534,1292,529,1291,500,1275,473,1249,448,1220,407,1157,375,1095,356,1045"/>
+<area shape="poly" id="edge867_Node000019_Node000024" title=" " alt="" coords="365,968,435,865,500,779,539,743,581,714,577,718,542,747,504,783,439,868,369,971"/>
+<area shape="rect" id="Node000039" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1IGridActorModel.html" title="A static grid actor that knows its own GridActorType, so the spawner can match without switching on t..." alt="" coords="516,983,712,1027"/>
+<area shape="poly" id="edge860_Node000019_Node000039" title=" " alt="" coords="447,1002,517,1004,512,1006,448,1008"/>
+<area shape="rect" id="Node000041" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1IClusterableSlotActor.html" title="The registry assigns ClusterId during flood&#45;fill." alt="" coords="510,1052,717,1097"/>
+<area shape="poly" id="edge864_Node000019_Node000041" title=" " alt="" coords="447,1029,526,1051,521,1052,447,1034"/>
+<area shape="rect" id="Node000046" href="$classBalloonParty_1_1Solver_1_1ShotSimStaticActor.html" title="Minimal non&#45;dynamic occupant — occupies a grid slot for balance geometry (blocking or unlocking candi..." alt="" coords="524,1172,703,1217"/>
+<area shape="poly" id="edge869_Node000019_Node000046" title=" " alt="" coords="373,1036,431,1094,466,1124,503,1151,541,1171,536,1171,501,1155,463,1129,428,1098,372,1041"/>
+<area shape="poly" id="edge863_Node000039_Node000042" title=" " alt="" coords="719,1033,727,1038,743,1055,752,1073,759,1091,775,1107,797,1121,791,1121,772,1111,755,1094,747,1076,739,1058,724,1042,719,1038"/>
+<area shape="rect" id="Node000040" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushObstacleModel.html" title=" " alt="" coords="789,1052,1009,1097"/>
+<area shape="poly" id="edge861_Node000039_Node000040" title=" " alt="" coords="723,1029,807,1051,802,1052,723,1034"/>
+<area shape="rect" id="Node000045" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomBumperModel.html" title="A meadow mushroom (Meadow Mushrooms): a permanent bumper the ball bounces off." alt="" coords="773,983,1025,1027"/>
+<area shape="poly" id="edge862_Node000039_Node000045" title=" " alt="" coords="727,1002,775,1004,770,1006,728,1008"/>
+<area shape="poly" id="edge866_Node000041_Node000042" title=" " alt="" coords="723,1098,807,1120,802,1121,723,1104"/>
+<area shape="poly" id="edge865_Node000041_Node000040" title=" " alt="" coords="733,1072,791,1074,786,1075,734,1077"/>
+<area shape="rect" id="Node000047" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IWashesProjectileColor.html" title="Marks a balloon that &quot;washes&quot; a projectile on contact — resetting its stolen colour back to none,..." alt="" coords="1073,201,1295,246"/>
+<area shape="poly" id="edge870_Node000047_Node000009" title=" " alt="" coords="1288,251,1297,256,1313,274,1321,292,1329,309,1345,326,1366,339,1361,340,1341,330,1325,312,1316,294,1309,277,1293,260,1289,257"/>
+<area shape="rect" id="Node000049" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html" title="A balloon a cover formation (or a ring, at its centre) can stand round and hold where it is,..." alt="" coords="798,699,1000,743"/>
+<area shape="poly" id="edge871_Node000049_Node000001" title=" " alt="" coords="1013,691,1023,684,1039,665,1046,645,1054,624,1071,603,1093,592,1089,595,1074,607,1058,626,1051,647,1044,668,1026,688,1016,696"/>
 </map>

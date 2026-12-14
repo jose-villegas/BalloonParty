@@ -19,6 +19,7 @@ var dir_c33286056d2acf479cd8641ef845fec1 =
     [ "BalloonWander.cs", "BalloonWander_8cs.html", "BalloonWander_8cs" ],
     [ "BalloonWanderSettings.cs", "BalloonWanderSettings_8cs.html", "BalloonWanderSettings_8cs" ],
     [ "GameLifetimeScope.cs", "GameLifetimeScope_8cs.html", "GameLifetimeScope_8cs" ],
+    [ "GameOverQuitController.cs", "GameOverQuitController_8cs.html", "GameOverQuitController_8cs" ],
     [ "GameScopeRegistration.cs", "GameScopeRegistration_8cs.html", "GameScopeRegistration_8cs" ],
     [ "GameSettingsController.cs", "GameSettingsController_8cs.html", "GameSettingsController_8cs" ],
     [ "HitPipeline.cs", "HitPipeline_8cs.html", "HitPipeline_8cs" ],

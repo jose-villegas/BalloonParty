@@ -1,9 +1,7 @@
 <map id="BalloonParty.Game.Leaderboard.Scoreboard" name="BalloonParty.Game.Leaderboard.Scoreboard">
-<area shape="rect" id="Node000001" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ..." alt="" coords="353,57,586,102"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="73,5,171,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="186,27,354,57,350,61,186,33"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="5,57,239,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="254,77,355,78,350,80,255,82"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Localization_1_1ILocalizer.html" title="The game&#39;s text in the player&#39;s language." alt="" coords="28,126,216,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="230,124,351,103,357,102,231,129"/>
+<area shape="rect" id="Node000001" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ..." alt="" coords="32,115,265,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,103,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,51,132,114,127,115,74,56"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="127,5,360,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="217,61,169,116,166,112,212,63"/>
 </map>

@@ -18,7 +18,7 @@ var NAVTREEINDEX0 =
 "AppLifetimeScope_8cs.html":[7,0,7,13],
 "ArmourNeed_8cs.html":[7,0,7,0,0],
 "AssemblyInfo_8cs.html":[7,0,20],
-"AssistSettings_8cs.html":[7,0,3,13],
+"AssistSettings_8cs.html":[7,0,3,12],
 "AttributionLedger_8cs.html":[7,0,0,1,0],
 "AttributionRecord_8cs.html":[7,0,0,1,1],
 "AudioChannelController_8cs.html":[7,0,0,4],
@@ -170,7 +170,6 @@ var NAVTREEINDEX0 =
 "CardRevealSettings_8cs.html":[7,0,3,2,0],
 "CardRevealShredsBuilder_8cs.html":[7,0,6,16],
 "CardRevealView_8cs.html":[7,0,19,1,0],
-"CarouselSnap_8cs.html":[7,0,19,16],
 "ChainLightningGeometry_8cs.html":[7,0,8,3,0],
 "ChainLightningPreviewModule_8cs.html":[7,0,6,1,0],
 "ChainLightningViewEditor_8cs.html":[7,0,6,17],
@@ -238,7 +237,6 @@ var NAVTREEINDEX0 =
 "DeflectChainRule_8cs.html":[7,0,15,20],
 "DeflectorActorModel_8cs.html":[7,0,16,0,0,10],
 "DevLogConsole_8cs.html":[7,0,2,9],
-"DeviceLocale_8cs.html":[7,0,9,1],
 "DeviceProfile_8cs.html":[7,0,15,10,0],
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
 "DiscoBalloonModel_8cs.html":[7,0,1,2,6],
@@ -249,5 +247,7 @@ var NAVTREEINDEX0 =
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
 "DiscoWave_8cs.html":[7,0,1,3,1],
 "DisturbanceFieldCoordinates_8cs.html":[7,0,15,3,0],
-"DisturbanceFieldResources_8cs.html":[7,0,15,3,1]
+"DisturbanceFieldResources_8cs.html":[7,0,15,3,1],
+"DisturbanceFieldService_8cs.html":[7,0,15,3,2],
+"DisturbanceFieldSettings_8cs.html":[7,0,3,5,3]
 };

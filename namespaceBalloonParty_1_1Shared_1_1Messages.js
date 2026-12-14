@@ -16,6 +16,7 @@ var namespaceBalloonParty_1_1Shared_1_1Messages =
     [ "ForceDestroyProjectileMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ForceDestroyProjectileMessage.html", null ],
     [ "GameOverDismissedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverDismissedMessage.html", null ],
     [ "GameOverMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage" ],
+    [ "GameOverQuitMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverQuitMessage.html", null ],
     [ "IHitDispatcher", "interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher.html", "interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher" ],
     [ "ItemActivatedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemActivatedMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemActivatedMessage" ],
     [ "ItemCheckMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemCheckMessage.html", "structBalloonParty_1_1Shared_1_1Messages_1_1ItemCheckMessage" ],

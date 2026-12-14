@@ -5,6 +5,7 @@ var classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver =
     [ "Boost", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#aa58f1d06faee8893dc084eadbe17ec7b", null ],
     [ "Level", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#ae3ff8dd6ff7d708dfaa83d8e3bb5f585", null ],
     [ "Points", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#a90a3fc2eacdb3586f2ab9110980b2e6a", null ],
+    [ "Quit", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#a9f8ade3cc5ecc5a5665d2ac069c9a6c2", null ],
     [ "Restart", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#af469580036945d617bd9e03de25a7fd3", null ],
     [ "Retry", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#aa1df36d197ed663d0448955c6a06fc2a", null ],
     [ "StartOver", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html#a6f5b07eb9ddc4bb3655931861a8edb04", null ],

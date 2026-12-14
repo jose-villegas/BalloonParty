@@ -167,7 +167,6 @@ var searchData=
   ['rowtextminsize_164',['RowTextMinSize',['../classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a84d17ee818186cbd14ef6ad6fde5d9a7',1,'BalloonParty::Editor::ScoreboardBuilder']]],
   ['rowtextsize_165',['RowTextSize',['../classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa4eb25cded02b428828921107bd27d87',1,'BalloonParty::Editor::ScoreboardBuilder']]],
   ['rubber_166',['Rubber',['../structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a54cdeb28806c4c58aaa1188386ccc143',1,'BalloonParty::Editor::CardRevealBuilder::Materials']]],
-  ['rules_167',['Rules',['../classBalloonParty_1_1Localization_1_1PluralRule.html#a9e6bf302bf52910fc12a0fcb99b52560',1,'BalloonParty::Localization::PluralRule']]],
-  ['runseconds_168',['RunSeconds',['../classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#af13c8c3ec2c01c1498654dce2de2386c',1,'BalloonParty::Game::Run::RunSnapshot']]],
-  ['runtimesuppliedbucketcount_169',['RuntimeSuppliedBucketCount',['../structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlotInfo.html#acc23d999013b3e393d2bd4fba4d5def9',1,'BalloonParty::Game::Telemetry::AxisSlotInfo']]]
+  ['runseconds_167',['RunSeconds',['../classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#af13c8c3ec2c01c1498654dce2de2386c',1,'BalloonParty::Game::Run::RunSnapshot']]],
+  ['runtimesuppliedbucketcount_168',['RuntimeSuppliedBucketCount',['../structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlotInfo.html#acc23d999013b3e393d2bd4fba4d5def9',1,'BalloonParty::Game::Telemetry::AxisSlotInfo']]]
 ];
