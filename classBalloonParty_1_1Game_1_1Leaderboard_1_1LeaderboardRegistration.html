@@ -109,22 +109,38 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1Leaderboar
 <div class="header">
   <div class="summary">
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Leaderboard.LeaderboardRegistration Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>The app scope's leaderboard: the service the game sends to and the launch screen reads, and the boards both use (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html" title="The boards this build sends to and the scoreboard reads: the world&#39;s, and the player&#39;s country&#39;s when...">LeaderboardTargets</a>, the world's and the player's country's).  
+<p>The app scope's leaderboard, from the shared package: the service the game sends to and the launch screen reads, the boards both use (LeaderboardTargets, the world's and the player's country's), and the LeaderboardSubmitter that keeps each board's best score until it is sent.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
-<tr class="memitem:a0621e9325007946562abea0e120dffe1" id="r_a0621e9325007946562abea0e120dffe1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0621e9325007946562abea0e120dffe1">RegisterLeaderboard</a> (this IContainerBuilder builder, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a> settings, bool playsItself)</td></tr>
-<tr class="memdesc:a0621e9325007946562abea0e120dffe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play Games on an Android device when the build's board has an id and the run isn't one that plays itself; <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): n...">NoLeaderboardService</a> everywhere else, so an Android build without the Play Console set up never starts Play Games.  <br /></td></tr>
+<tr class="memitem:a0621e9325007946562abea0e120dffe1" id="r_a0621e9325007946562abea0e120dffe1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0621e9325007946562abea0e120dffe1">RegisterLeaderboard</a> (this IContainerBuilder builder, ILeaderboardSettings settings, bool playsItself)</td></tr>
+<tr class="memdesc:a0621e9325007946562abea0e120dffe1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Play Games on an Android device when the build's board has an id and the run isn't one that plays itself; NoLeaderboardService everywhere else, so an Android build without the Play Console set up never starts Play Games.  <br /></td></tr>
 <tr class="separator:a0621e9325007946562abea0e120dffe1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a5879405d6324f8a3868e9749b604a999" id="r_a5879405d6324f8a3868e9749b604a999"><td class="memItemLeft" align="right" valign="top">static ILeaderboardService&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5879405d6324f8a3868e9749b604a999">StandIn</a> ()</td></tr>
+<tr class="separator:a5879405d6324f8a3868e9749b604a999"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afbfad2864109e779bf19b45d0901feae" id="r_afbfad2864109e779bf19b45d0901feae"><td class="memItemLeft" align="right" valign="top">static LeaderboardBoard&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbfad2864109e779bf19b45d0901feae">ThisBuildsBoard</a> ()</td></tr>
+<tr class="separator:afbfad2864109e779bf19b45d0901feae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:ab1d3fe922f9044cf0c0c922e720b1ad1" id="r_ab1d3fe922f9044cf0c0c922e720b1ad1"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab1d3fe922f9044cf0c0c922e720b1ad1">LogTag</a> = &quot;Leaderboard&quot;</td></tr>
+<tr class="separator:ab1d3fe922f9044cf0c0c922e720b1ad1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ef428ddba3c0fde02233d5b5a7352c5" id="r_a0ef428ddba3c0fde02233d5b5a7352c5"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0ef428ddba3c0fde02233d5b5a7352c5">UnsentKey</a> = &quot;LeaderboardUnsent&quot;</td></tr>
+<tr class="separator:a0ef428ddba3c0fde02233d5b5a7352c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The app scope's leaderboard: the service the game sends to and the launch screen reads, and the boards both use (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html" title="The boards this build sends to and the scoreboard reads: the world&#39;s, and the player&#39;s country&#39;s when...">LeaderboardTargets</a>, the world's and the player's country's). </p>
+<div class="textblock"><p>The app scope's leaderboard, from the shared package: the service the game sends to and the launch screen reads, the boards both use (LeaderboardTargets, the world's and the player's country's), and the LeaderboardSubmitter that keeps each board's best score until it is sent. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a0621e9325007946562abea0e120dffe1" name="a0621e9325007946562abea0e120dffe1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0621e9325007946562abea0e120dffe1">&#9670;&#160;</a></span>RegisterLeaderboard()</h2>
@@ -143,7 +159,7 @@ Static Package Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html">ILeaderboardSettings</a></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
+          <td class="paramtype">ILeaderboardSettings</td>          <td class="paramname"><span class="paramname"><em>settings</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -158,7 +174,102 @@ Static Package Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Play Games on an Android device when the build's board has an id and the run isn't one that plays itself; <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html" title="Where there is no leaderboard (the Editor, a run that plays itself, a build whose board has no id): n...">NoLeaderboardService</a> everywhere else, so an Android build without the Play Console set up never starts Play Games. </p>
+<p>Play Games on an Android device when the build's board has an id and the run isn't one that plays itself; NoLeaderboardService everywhere else, so an Android build without the Play Console set up never starts Play Games. </p>
+
+</div>
+</div>
+<a id="a5879405d6324f8a3868e9749b604a999" name="a5879405d6324f8a3868e9749b604a999"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5879405d6324f8a3868e9749b604a999">&#9670;&#160;</a></span>StandIn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static ILeaderboardService BalloonParty.Game.Leaderboard.LeaderboardRegistration.StandIn </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="afbfad2864109e779bf19b45d0901feae" name="afbfad2864109e779bf19b45d0901feae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afbfad2864109e779bf19b45d0901feae">&#9670;&#160;</a></span>ThisBuildsBoard()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static LeaderboardBoard BalloonParty.Game.Leaderboard.LeaderboardRegistration.ThisBuildsBoard </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ab1d3fe922f9044cf0c0c922e720b1ad1" name="ab1d3fe922f9044cf0c0c922e720b1ad1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1d3fe922f9044cf0c0c922e720b1ad1">&#9670;&#160;</a></span>LogTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.Game.Leaderboard.LeaderboardRegistration.LogTag = &quot;Leaderboard&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0ef428ddba3c0fde02233d5b5a7352c5" name="a0ef428ddba3c0fde02233d5b5a7352c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ef428ddba3c0fde02233d5b5a7352c5">&#9670;&#160;</a></span>UnsentKey</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.Game.Leaderboard.LeaderboardRegistration.UnsentKey = &quot;LeaderboardUnsent&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

@@ -371,10 +371,6 @@ var annotated_dup =
           [ "PaintSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1PaintSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1PaintSettings" ],
           [ "SnipeSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1SnipeSettings" ]
         ] ],
-        [ "Leaderboard", "namespaceBalloonParty_1_1Configuration_1_1Leaderboard.html", [
-          [ "ILeaderboardSettings", "interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Leaderboard_1_1ILeaderboardSettings" ],
-          [ "LeaderboardSettings", "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings.html", "classBalloonParty_1_1Configuration_1_1Leaderboard_1_1LeaderboardSettings" ]
-        ] ],
         [ "Level", "namespaceBalloonParty_1_1Configuration_1_1Level.html", [
           [ "BalloonContentEntry", "structBalloonParty_1_1Configuration_1_1Level_1_1BalloonContentEntry.html", "structBalloonParty_1_1Configuration_1_1Level_1_1BalloonContentEntry" ],
           [ "BubbleRiseCurve", "classBalloonParty_1_1Configuration_1_1Level_1_1BubbleRiseCurve.html", "classBalloonParty_1_1Configuration_1_1Level_1_1BubbleRiseCurve" ],
@@ -669,20 +665,11 @@ var annotated_dup =
           [ "WaveDeficitCalculator", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator" ]
         ] ],
         [ "Leaderboard", "namespaceBalloonParty_1_1Game_1_1Leaderboard.html", [
-          [ "DeviceCountry", "classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1DeviceCountry" ],
-          [ "ILeaderboardService", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1ILeaderboardService" ],
           [ "IScoreboardView", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView" ],
-          [ "IUnsentScoreStore", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore.html", "interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IUnsentScoreStore" ],
-          [ "LeaderboardBoards", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardBoards" ],
           [ "LeaderboardEntry", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry" ],
-          [ "LeaderboardPage", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardPage" ],
           [ "LeaderboardRegistration", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRegistration" ],
-          [ "LeaderboardRow", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardRow" ],
-          [ "LeaderboardSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSubmitter" ],
-          [ "LeaderboardTarget", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTarget" ],
-          [ "LeaderboardTargets", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardTargets" ],
-          [ "NoLeaderboardService", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1NoLeaderboardService" ],
-          [ "PlayerPrefsUnsentScoreStore", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1PlayerPrefsUnsentScoreStore" ],
+          [ "LeaderboardSample", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample" ],
+          [ "LevelReachedSubmitter", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter" ],
           [ "Scoreboard", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard" ],
           [ "ScoreboardRow", "structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html", "structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow" ],
           [ "ScoreboardRowView", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView" ],

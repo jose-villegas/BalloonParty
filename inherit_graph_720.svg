@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html" target="_top" xlink:title=" ">
+<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Solver_1_1ItemProfile.html" target="_top" xlink:title="A hosted item&#39;s data&#45;only identity + spin state — rides only ShotBalloonSnapshot.ForColorTarget/ Shot...">
 <polygon fill="white" stroke="#666666" points="134.5,-33.5 0,-33.5 0,0 134.5,0 134.5,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Slots.Grid.</text>
-<text xml:space="preserve" text-anchor="middle" x="67.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MushroomBoard.CutCap</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Solver.Item</text>
+<text xml:space="preserve" text-anchor="middle" x="67.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Profile</text>
 </a>
 </g>
 </g>

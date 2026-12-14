@@ -157,7 +157,7 @@ Properties</h2></td></tr>
 <tr class="memitem:a8bb9940dd07fa18c06113fefcdd26797" id="r_a8bb9940dd07fa18c06113fefcdd26797"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt; IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bb9940dd07fa18c06113fefcdd26797">SignInPressed</a><code> [get]</code></td></tr>
 <tr class="memdesc:a8bb9940dd07fa18c06113fefcdd26797"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sign in was pressed, where the screen offers it.  <br /></td></tr>
 <tr class="separator:a8bb9940dd07fa18c06113fefcdd26797"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae49fb58da8f17d36c162ac6773884de9" id="r_ae49fb58da8f17d36c162ac6773884de9"><td class="memItemLeft" align="right" valign="top">IObservable&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a> &gt; IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae49fb58da8f17d36c162ac6773884de9">TabChosen</a><code> [get]</code></td></tr>
+<tr class="memitem:ae49fb58da8f17d36c162ac6773884de9" id="r_ae49fb58da8f17d36c162ac6773884de9"><td class="memItemLeft" align="right" valign="top">IObservable&lt; LeaderboardSpan &gt; IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae49fb58da8f17d36c162ac6773884de9">TabChosen</a><code> [get]</code></td></tr>
 <tr class="memdesc:ae49fb58da8f17d36c162ac6773884de9"><td class="mdescLeft">&#160;</td><td class="mdescRight">A tab was pressed: Today, This week or All time.  <br /></td></tr>
 <tr class="separator:ae49fb58da8f17d36c162ac6773884de9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -183,7 +183,7 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a0239333fbab708b050f69d583b65a9a4" id="r_a0239333fbab708b050f69d583b65a9a4"><td class="memItemLeft" align="right" valign="top">void IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0239333fbab708b050f69d583b65a9a4">ShowState</a> (string text, bool offerSignIn)</td></tr>
 <tr class="memdesc:a0239333fbab708b050f69d583b65a9a4"><td class="mdescLeft">&#160;</td><td class="mdescRight">One line in place of the list, with the sign-in button under it when <em>offerSignIn</em> .  <br /></td></tr>
 <tr class="separator:a0239333fbab708b050f69d583b65a9a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aebd30a5fc8934a4b7952b13ec0528413" id="r_aebd30a5fc8934a4b7952b13ec0528413"><td class="memItemLeft" align="right" valign="top">void IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebd30a5fc8934a4b7952b13ec0528413">ShowTab</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a> span)</td></tr>
+<tr class="memitem:aebd30a5fc8934a4b7952b13ec0528413" id="r_aebd30a5fc8934a4b7952b13ec0528413"><td class="memItemLeft" align="right" valign="top">void IScoreboardView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aebd30a5fc8934a4b7952b13ec0528413">ShowTab</a> (LeaderboardSpan span)</td></tr>
 <tr class="memdesc:aebd30a5fc8934a4b7952b13ec0528413"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen tab.  <br /></td></tr>
 <tr class="separator:aebd30a5fc8934a4b7952b13ec0528413"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -226,12 +226,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a2c3dd8db8b16a6b7c321c2bb4f4f8adc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad61b24ddf05d0b15698ef7e149d6d6e8" id="r_ad61b24ddf05d0b15698ef7e149d6d6e8"><td class="memItemLeft" align="right" valign="top">GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad61b24ddf05d0b15698ef7e149d6d6e8">_tabChosen</a> = Array.Empty&lt;GameObject&gt;()</td></tr>
 <tr class="separator:ad61b24ddf05d0b15698ef7e149d6d6e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acbec2df8bd3b9db299bfa330665e13c7" id="r_acbec2df8bd3b9db299bfa330665e13c7"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbec2df8bd3b9db299bfa330665e13c7">_tabChosenPressed</a> = new()</td></tr>
+<tr class="memitem:acbec2df8bd3b9db299bfa330665e13c7" id="r_acbec2df8bd3b9db299bfa330665e13c7"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; LeaderboardSpan &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acbec2df8bd3b9db299bfa330665e13c7">_tabChosenPressed</a> = new()</td></tr>
 <tr class="separator:acbec2df8bd3b9db299bfa330665e13c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The scoreboard screen: two board tabs (World, and the player's country, its flag beside its code), three time tabs (Today, This week, All time), a list of rows with the player's own pinned under it when they are off it, and in the list's place one line where there are no rows to show, with a sign-in button under it where signing in would show them, over a backdrop that closes it. </p>
-<p>Wire each board tab's On Click to <a class="el" href="#a0ebefb6aebc1540cef26a5e18dab0a1b">ChooseBoard</a> with its <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765" title="The scoreboard&#39;s two boards: the world&#39;s, and the player&#39;s country&#39;s.">ScoreboardBoard</a> as a number, each time tab's to <a class="el" href="#a8eaec0f0f3df9bcc302811bb9e42cb07">ChooseTab</a> with its <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4" title="Which scores a page of the board holds: the service&#39;s own time spans, so nothing is counted by us.">LeaderboardSpan</a>, the sign-in button's to <a class="el" href="#a332e65b1c782c0ed557193fb52750956">SignIn</a>, and Done's and the backdrop's to <a class="el" href="#a2f7ef8b1329f56a018f195b29b5b6a2b">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> fills it, through <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a>. </p>
+<p>Wire each board tab's On Click to <a class="el" href="#a0ebefb6aebc1540cef26a5e18dab0a1b">ChooseBoard</a> with its <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765" title="The scoreboard&#39;s two boards: the world&#39;s, and the player&#39;s country&#39;s.">ScoreboardBoard</a> as a number, each time tab's to <a class="el" href="#a8eaec0f0f3df9bcc302811bb9e42cb07">ChooseTab</a> with its LeaderboardSpan, the sign-in button's to <a class="el" href="#a332e65b1c782c0ed557193fb52750956">SignIn</a>, and Done's and the backdrop's to <a class="el" href="#a2f7ef8b1329f56a018f195b29b5b6a2b">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> fills it, through <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a>. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a0ebefb6aebc1540cef26a5e18dab0a1b" name="a0ebefb6aebc1540cef26a5e18dab0a1b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0ebefb6aebc1540cef26a5e18dab0a1b">&#9670;&#160;</a></span>ChooseBoard()</h2>
@@ -558,7 +558,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void IScoreboardView. BalloonParty.Game.Leaderboard.ScoreboardView.ShowTab </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a></td>          <td class="paramname"><span class="paramname"><em>span</em></span></td><td>)</td>
+          <td class="paramtype">LeaderboardSpan</td>          <td class="paramname"><span class="paramname"><em>span</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -955,7 +955,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly Subject&lt;<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a>&gt; BalloonParty.Game.Leaderboard.ScoreboardView._tabChosenPressed = new()</td>
+          <td class="memname">readonly Subject&lt;LeaderboardSpan&gt; BalloonParty.Game.Leaderboard.ScoreboardView._tabChosenPressed = new()</td>
         </tr>
       </table>
   </td>
@@ -1056,7 +1056,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">IObservable&lt;<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a58e2bdeebcc536243ea46a70994c7ff4">LeaderboardSpan</a>&gt; IScoreboardView. BalloonParty.Game.Leaderboard.ScoreboardView.TabChosen</td>
+          <td class="memname">IObservable&lt;LeaderboardSpan&gt; IScoreboardView. BalloonParty.Game.Leaderboard.ScoreboardView.TabChosen</td>
         </tr>
       </table>
   </td>
