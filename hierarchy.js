@@ -206,6 +206,7 @@ var hierarchy =
     [ "BalloonParty.Balloon.View.FormationGlowHosts", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts.html", null ],
     [ "BalloonParty.Balloon.View.FormationGlowSources", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources.html", null ],
     [ "BalloonParty.Game.Score.Behaviours.ShapeFormationTicker.FormationGroup", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker_1_1FormationGroup.html", null ],
+    [ "BalloonParty.Balloon.Formation.FormationHinge", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html", null ],
     [ "BalloonParty.Balloon.Model.FormationMembership", "classBalloonParty_1_1Balloon_1_1Model_1_1FormationMembership.html", null ],
     [ "BalloonParty.Game.Score.Behaviours.FormationOverlapResolver", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1FormationOverlapResolver.html", null ],
     [ "BalloonParty.Configuration.Balloons.FormationPart", "structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html", null ],

@@ -91,6 +91,7 @@ var annotated_dup =
           [ "CoveredHost", "structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost" ],
           [ "CoverHolds", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds" ],
           [ "FormationAssignment", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment" ],
+          [ "FormationHinge", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge" ],
           [ "FormationPlanner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner" ],
           [ "FormationRing", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing" ],
           [ "FormationRoster", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster" ],

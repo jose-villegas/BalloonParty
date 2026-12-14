@@ -10,6 +10,7 @@ var FormationShape_8cs =
       [ "BalloonParty.Balloon.Formation.FormationShape.Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5", null ],
       [ "BalloonParty.Balloon.Formation.FormationShape.Tube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1", null ],
       [ "BalloonParty.Balloon.Formation.FormationShape.SlantedTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822", null ],
-      [ "BalloonParty.Balloon.Formation.FormationShape.Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ]
+      [ "BalloonParty.Balloon.Formation.FormationShape.Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ],
+      [ "BalloonParty.Balloon.Formation.FormationShape.Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a18205404fe6507d42b3b2d25aaf62f21", null ]
     ] ]
 ];

@@ -3,6 +3,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
     [ "CoveredHost", "structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost" ],
     [ "CoverHolds", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds" ],
     [ "FormationAssignment", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment" ],
+    [ "FormationHinge", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge" ],
     [ "FormationPlanner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner" ],
     [ "FormationRing", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing" ],
     [ "FormationRoster", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster" ],
@@ -38,7 +39,8 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a9b2c85dd7af17d4528bd7489e72c59c5", null ],
       [ "Tube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1", null ],
       [ "SlantedTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822", null ],
-      [ "Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ]
+      [ "Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ],
+      [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a18205404fe6507d42b3b2d25aaf62f21", null ]
     ] ],
     [ "FormationShapes", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9", [
       [ "None", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754", null ],
@@ -49,6 +51,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "Snake", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9adfa90f1b4eb3affbd3b46af34ed2477c", null ],
       [ "Ring", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9ad4db177c94738b72bf9ce61e988ab1f1", null ],
       [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a9b2c85dd7af17d4528bd7489e72c59c5", null ],
+      [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a18205404fe6507d42b3b2d25aaf62f21", null ],
       [ "All", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9ab1c94ca2fbc3e78fc30069c8d0f01680", null ]
     ] ]
 ];

@@ -12,5 +12,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation =
     [ "Id", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#ac199b85c9ed13b99be3ce3f83f0c3ef9", null ],
     [ "Members", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a80fb924c1010c915ef8f41254cfdbc10", null ],
     [ "Shape", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a8aad8dd00893057380b75d9ae12b2155", null ],
+    [ "Swing", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a5408fcb393ab363910cb66ed0c2eee1c", null ],
+    [ "SwingAt", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#a8f59b50f46c2b8276490eae1b9f7343b", null ],
     [ "TurnCentre", "classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html#aa3528f9f648cff5030a0001b5f645062", null ]
 ];

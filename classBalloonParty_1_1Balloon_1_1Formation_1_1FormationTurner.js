@@ -1,6 +1,9 @@
 var classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner =
 [
     [ "FormationTurner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a18452ada9286d0117e413958277b2900", null ],
+    [ "AtArcEnd", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a9276bf26a5bd1aadcfb6a895f167247a", null ],
+    [ "ReachOf", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a91f425ee698f8e945fd08c395218a3d9", null ],
+    [ "SwingsInAnArc", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a2af4250235cd9e2fbc4c073b681199f9", null ],
     [ "TryTurn", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#aa9d7f691b511fc9704c752808372c098", null ],
     [ "Turn", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#afa4102661da1390114f573a0d73e9bcb", null ],
     [ "TurnBackOnTheBeat", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#a4b46d1877e4aab0d14e06ec1c022bfd4", null ],

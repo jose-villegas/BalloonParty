@@ -1,5 +1,6 @@
 var NAVTREEINDEX11 =
 {
+"classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a6acfb43e130dc7c212ce5926e50ead7b":[5,0,0,1,0,3,28],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a6acfb43e130dc7c212ce5926e50ead7b":[6,0,0,1,0,3,28],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a6bb43d593342b493fe03b116aff3ca02":[5,0,0,1,0,3,21],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a6bb43d593342b493fe03b116aff3ca02":[6,0,0,1,0,3,21],
@@ -248,6 +249,5 @@ var NAVTREEINDEX11 =
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerRegistry.html#ae12c581eb948b18190d4e679d39f72e1":[5,0,0,1,0,6,3],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerRegistry.html#ae12c581eb948b18190d4e679d39f72e1":[6,0,0,1,0,6,3],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerRegistry.html#aef4e63f35cb6e229bce89c6756d63d9c":[5,0,0,1,0,6,22],
-"classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerRegistry.html#aef4e63f35cb6e229bce89c6756d63d9c":[6,0,0,1,0,6,22],
-"classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonMotionTicker.html":[5,0,0,1,0,7]
+"classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonControllerRegistry.html#aef4e63f35cb6e229bce89c6756d63d9c":[6,0,0,1,0,6,22]
 };

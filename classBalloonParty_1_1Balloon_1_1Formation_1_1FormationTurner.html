@@ -111,13 +111,14 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Formation_1_1Formation
 <a href="#pac-methods">Package Functions</a> &#124;
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Balloon.Formation.FormationTurner Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Turns a ring or a spinner once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), and turns every one standing the other way on the board's turn-back beat.  
+<p>Turns a ring or a spinner once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>), and turns every ring and spinner standing the other way on the board's turn-back beat.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Balloon.Formation.FormationTurner:</div>
@@ -146,6 +147,15 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:aa9d7f691b511fc9704c752808372c098" id="r_aa9d7f691b511fc9704c752808372c098"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9d7f691b511fc9704c752808372c098">TryTurn</a> (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> formation, bool clockwise)</td></tr>
 <tr class="separator:aa9d7f691b511fc9704c752808372c098"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a9276bf26a5bd1aadcfb6a895f167247a" id="r_a9276bf26a5bd1aadcfb6a895f167247a"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9276bf26a5bd1aadcfb6a895f167247a">AtArcEnd</a> (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> formation, bool clockwise)</td></tr>
+<tr class="separator:a9276bf26a5bd1aadcfb6a895f167247a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91f425ee698f8e945fd08c395218a3d9" id="r_a91f425ee698f8e945fd08c395218a3d9"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a91f425ee698f8e945fd08c395218a3d9">ReachOf</a> (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> formation)</td></tr>
+<tr class="separator:a91f425ee698f8e945fd08c395218a3d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2af4250235cd9e2fbc4c073b681199f9" id="r_a2af4250235cd9e2fbc4c073b681199f9"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2af4250235cd9e2fbc4c073b681199f9">SwingsInAnArc</a> (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> formation)</td></tr>
+<tr class="separator:a2af4250235cd9e2fbc4c073b681199f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a69697ab6782e7f608d2018314499f678" id="r_a69697ab6782e7f608d2018314499f678"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a69697ab6782e7f608d2018314499f678">_grid</a></td></tr>
@@ -160,7 +170,7 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a98ef0361056a77c5cafb883b7a6709dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Turns a ring or a spinner once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), and turns every one standing the other way on the board's turn-back beat. </p>
+<div class="textblock"><p>Turns a ring or a spinner once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>), and turns every ring and spinner standing the other way on the board's turn-back beat. </p>
 <p>Owned by <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" title="Keeps the board&#39;s unbreakables in formations (Formation catalog).">UnbreakableFormationService</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a18452ada9286d0117e413958277b2900" name="a18452ada9286d0117e413958277b2900"></a>
@@ -203,6 +213,85 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a9276bf26a5bd1aadcfb6a895f167247a" name="a9276bf26a5bd1aadcfb6a895f167247a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9276bf26a5bd1aadcfb6a895f167247a">&#9670;&#160;</a></span>AtArcEnd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationTurner.AtArcEnd </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a></td>          <td class="paramname"><span class="paramname"><em>formation</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>clockwise</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a91f425ee698f8e945fd08c395218a3d9" name="a91f425ee698f8e945fd08c395218a3d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91f425ee698f8e945fd08c395218a3d9">&#9670;&#160;</a></span>ReachOf()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int BalloonParty.Balloon.Formation.FormationTurner.ReachOf </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a></td>          <td class="paramname"><span class="paramname"><em>formation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2af4250235cd9e2fbc4c073b681199f9" name="a2af4250235cd9e2fbc4c073b681199f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2af4250235cd9e2fbc4c073b681199f9">&#9670;&#160;</a></span>SwingsInAnArc()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationTurner.SwingsInAnArc </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a></td>          <td class="paramname"><span class="paramname"><em>formation</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aa9d7f691b511fc9704c752808372c098" name="aa9d7f691b511fc9704c752808372c098"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa9d7f691b511fc9704c752808372c098">&#9670;&#160;</a></span>TryTurn()</h2>
 

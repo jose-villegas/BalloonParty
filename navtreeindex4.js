@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"RangeMode_8cs.html":[7,0,3,13,3],
 "RangedFloat_8cs.html":[7,0,3,13,1],
 "RangedInt_8cs.html":[7,0,3,13,2],
 "RangedLevelParameters_8cs.html":[7,0,3,10,27],
@@ -186,16 +187,16 @@ var NAVTREEINDEX4 =
 "SlotGridPierceItemField_8cs.html":[7,0,16,2,11],
 "SlotGridView_8cs.html":[7,0,16,2,12],
 "SlotGrid_8cs.html":[7,0,16,2,8],
-"SlotMove_8cs.html":[7,0,1,1,14],
+"SlotMove_8cs.html":[7,0,1,1,15],
 "SlotPlacementMode_8cs.html":[7,0,16,0,32],
 "SmokeFieldResources_8cs.html":[7,0,14,10],
 "SmokeFieldService_8cs.html":[7,0,14,11],
 "SmokeFieldSettings_8cs.html":[7,0,3,5,29],
 "SmokeFieldView_8cs.html":[7,0,14,0,4],
-"SnakeBody_8cs.html":[7,0,1,1,15],
-"SnakeDealer_8cs.html":[7,0,1,1,16],
-"SnakeStepper_8cs.html":[7,0,1,1,17],
-"SnakeWalk_8cs.html":[7,0,1,1,18],
+"SnakeBody_8cs.html":[7,0,1,1,16],
+"SnakeDealer_8cs.html":[7,0,1,1,17],
+"SnakeStepper_8cs.html":[7,0,1,1,18],
+"SnakeWalk_8cs.html":[7,0,1,1,19],
 "SnipeChanceRoll_8cs.html":[7,0,8,7,9],
 "SnipeDischargeBloom_8cs.html":[7,0,8,7,10],
 "SnipeItemHandler_8cs.html":[7,0,8,7,11],
@@ -245,9 +246,8 @@ var NAVTREEINDEX4 =
 "SpriteShadowBakerEditor_8cs.html":[7,0,6,5,2],
 "SpriteShadowBaker_8cs.html":[7,0,15,11,16],
 "StampProfileDrawer_8cs.html":[7,0,3,4,10],
-"StandingFormation_8cs.html":[7,0,1,1,19],
+"StandingFormation_8cs.html":[7,0,1,1,20],
 "StartFromLevelCheat_8cs.html":[7,0,2,24],
 "StaticActorModel_8cs.html":[7,0,16,0,35],
-"StaticActorSpawner_8cs.html":[7,0,16,0,36],
-"StreakChangedMessage_8cs.html":[7,0,15,7,61]
+"StaticActorSpawner_8cs.html":[7,0,16,0,36]
 };

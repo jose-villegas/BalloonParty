@@ -172,7 +172,7 @@ Properties</h2></td></tr>
 <tr class="memdesc:ab2d87a70a9dbbe4bdfd36c9fd84190f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">The last plan's slots in the order its shape lays them out; read it before planning again.  <br /></td></tr>
 <tr class="separator:ab2d87a70a9dbbe4bdfd36c9fd84190f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a27ca7205476d68ee9b07a3cf54264c3f" id="r_a27ca7205476d68ee9b07a3cf54264c3f"><td class="memItemLeft" align="right" valign="top">Vector2Int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a27ca7205476d68ee9b07a3cf54264c3f">TurnCentre</a><code> [get, private set]</code></td></tr>
-<tr class="memdesc:a27ca7205476d68ee9b07a3cf54264c3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot the last plan's ring or spinner turns about; null after any other shape, or a plan that found no spot.  <br /></td></tr>
+<tr class="memdesc:a27ca7205476d68ee9b07a3cf54264c3f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot the last plan's ring, spinner or hinge turns about (a hinge's pivot); null after any other shape, or a plan that found no spot.  <br /></td></tr>
 <tr class="separator:a27ca7205476d68ee9b07a3cf54264c3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
@@ -191,6 +191,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:ab01138c9e55990b3c88edc56c1b781f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae0b766c11bc3ecf6704d1aba8c07747c" id="r_ae0b766c11bc3ecf6704d1aba8c07747c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0b766c11bc3ecf6704d1aba8c07747c">AllSlotsOpen</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, out int displaced)</td></tr>
 <tr class="separator:ae0b766c11bc3ecf6704d1aba8c07747c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a48359b07a8c69427cdb4b328d05933" id="r_a0a48359b07a8c69427cdb4b328d05933"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0a48359b07a8c69427cdb4b328d05933">ArcClear</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count)</td></tr>
+<tr class="separator:a0a48359b07a8c69427cdb4b328d05933"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a40b09e1e0afdade18d90db396e688395" id="r_a40b09e1e0afdade18d90db396e688395"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a40b09e1e0afdade18d90db396e688395">Assign</a> (IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, List&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html">FormationAssignment</a> &gt; assignmentsOut)</td></tr>
 <tr class="separator:a40b09e1e0afdade18d90db396e688395"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a77c930473c87b499e48971b73c33767e" id="r_a77c930473c87b499e48971b73c33767e"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a77c930473c87b499e48971b73c33767e">BuildSlots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, Vector2Int anchor, int count, int lastRow, int variant)</td></tr>
@@ -199,12 +201,16 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a7d9eef2c87bbcba185621b39c1a9855f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c32d67d22323c5628a24406c211fe7d" id="r_a4c32d67d22323c5628a24406c211fe7d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c32d67d22323c5628a24406c211fe7d">CollectCoverSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int host, bool gift)</td></tr>
 <tr class="separator:a4c32d67d22323c5628a24406c211fe7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b7eec70e91388de3d82ba22206a3c1b" id="r_a6b7eec70e91388de3d82ba22206a3c1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b7eec70e91388de3d82ba22206a3c1b">CollectHingeSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int pivot)</td></tr>
+<tr class="separator:a6b7eec70e91388de3d82ba22206a3c1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ed294ba6c5fdf74438905dae83b20b3" id="r_a5ed294ba6c5fdf74438905dae83b20b3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ed294ba6c5fdf74438905dae83b20b3">CollectRingSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int centre)</td></tr>
 <tr class="separator:a5ed294ba6c5fdf74438905dae83b20b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac323468ac887e67ea3666795ec5b25fa" id="r_ac323468ac887e67ea3666795ec5b25fa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac323468ac887e67ea3666795ec5b25fa">CollectSpinnerSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int centre)</td></tr>
 <tr class="separator:ac323468ac887e67ea3666795ec5b25fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24143f487cb37757bc2b575fddfd42e2" id="r_a24143f487cb37757bc2b575fddfd42e2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24143f487cb37757bc2b575fddfd42e2">CollectSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow)</td></tr>
 <tr class="separator:a24143f487cb37757bc2b575fddfd42e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a499a90c3b56edc7e1910226bd56a1042" id="r_a499a90c3b56edc7e1910226bd56a1042"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a499a90c3b56edc7e1910226bd56a1042">CollectSpotsAt</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int anchor)</td></tr>
+<tr class="separator:a499a90c3b56edc7e1910226bd56a1042"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0d9fd5e731914fd6f6982b13f5d5e9ea" id="r_a0d9fd5e731914fd6f6982b13f5d5e9ea"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0d9fd5e731914fd6f6982b13f5d5e9ea">CollectTubeSpots</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates, int count, int lastRow, Vector2Int anchor)</td></tr>
 <tr class="separator:a0d9fd5e731914fd6f6982b13f5d5e9ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a14fe9aaf3e71769972a8ea4d198d4dfc" id="r_a14fe9aaf3e71769972a8ea4d198d4dfc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a14fe9aaf3e71769972a8ea4d198d4dfc">FitsTheLayout</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates)</td></tr>
@@ -221,8 +227,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a451386602739f5900c757a5c0003e505"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acdaa9686670d02005515614dc92413c0" id="r_acdaa9686670d02005515614dc92413c0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acdaa9686670d02005515614dc92413c0">PreferLastSpot</a> ()</td></tr>
 <tr class="separator:acdaa9686670d02005515614dc92413c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5551473c0fc41066c1e40aa285699e5f" id="r_a5551473c0fc41066c1e40aa285699e5f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5551473c0fc41066c1e40aa285699e5f">Record</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, Vector2Int anchor, int count, IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html">FormationAssignment</a> &gt; assignments)</td></tr>
-<tr class="separator:a5551473c0fc41066c1e40aa285699e5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af4027bd2605332d0c2bbf92bb81748d4" id="r_af4027bd2605332d0c2bbf92bb81748d4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4027bd2605332d0c2bbf92bb81748d4">Record</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, Vector2Int anchor, int count, int variant, IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html">FormationAssignment</a> &gt; assignments)</td></tr>
+<tr class="separator:af4027bd2605332d0c2bbf92bb81748d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a310b13f3ce58353ed5a16c4c06c210f6" id="r_a310b13f3ce58353ed5a16c4c06c210f6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a310b13f3ce58353ed5a16c4c06c210f6">SetCalled</a> (bool walls)</td></tr>
 <tr class="separator:a310b13f3ce58353ed5a16c4c06c210f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9dfce19ef550c3fc407df05a6a11fcef" id="r_a9dfce19ef550c3fc407df05a6a11fcef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dfce19ef550c3fc407df05a6a11fcef">SweepsClear</a> (Vector2Int centre, int radius)</td></tr>
@@ -236,6 +242,8 @@ Static Private Member Functions</h2></td></tr>
 <tr class="separator:ae1d78285e6c51ede05df6322ace948be"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1778b1cb438bd0e5e01d185eddeeacf" id="r_aa1778b1cb438bd0e5e01d185eddeeacf"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1778b1cb438bd0e5e01d185eddeeacf">IsCandidate</a> (<a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html">IWriteableSlotActor</a> occupant, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates)</td></tr>
 <tr class="separator:aa1778b1cb438bd0e5e01d185eddeeacf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d00d1385609ec37df99fcea587bc9d6" id="r_a6d00d1385609ec37df99fcea587bc9d6"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d00d1385609ec37df99fcea587bc9d6">IsCandidateOn</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, Vector2Int slot, IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt; candidates)</td></tr>
+<tr class="separator:a6d00d1385609ec37df99fcea587bc9d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a87e635f536bc75a14ed0e6a6fbbcd13a" id="r_a87e635f536bc75a14ed0e6a6fbbcd13a"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a87e635f536bc75a14ed0e6a6fbbcd13a">IsCoverHost</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, Vector2Int slot, out bool gift)</td></tr>
 <tr class="separator:a87e635f536bc75a14ed0e6a6fbbcd13a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9dc3669a8afd7b952bbf9761d81fce8b" id="r_a9dc3669a8afd7b952bbf9761d81fce8b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9dc3669a8afd7b952bbf9761d81fce8b">SameSlots</a> (IReadOnlyList&lt; Vector2Int &gt; a, IReadOnlyList&lt; Vector2Int &gt; b)</td></tr>
@@ -271,6 +279,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:abc1eac0e2ef1d83ecac817932bbf0a43"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6fa92b09cf61177eb82db779cc2a79d0" id="r_a6fa92b09cf61177eb82db779cc2a79d0"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html">Spot</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fa92b09cf61177eb82db779cc2a79d0">_spots</a> = new()</td></tr>
 <tr class="separator:a6fa92b09cf61177eb82db779cc2a79d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb4cd455e0265576b5932ac1cfcbd9fb" id="r_afb4cd455e0265576b5932ac1cfcbd9fb"><td class="memItemLeft" align="right" valign="top">readonly List&lt; Vector2Int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb4cd455e0265576b5932ac1cfcbd9fb">_sweep</a> = new()</td></tr>
+<tr class="separator:afb4cd455e0265576b5932ac1cfcbd9fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c85e3656d9d7643139969020fbdcfa4" id="r_a8c85e3656d9d7643139969020fbdcfa4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c85e3656d9d7643139969020fbdcfa4">_swing</a></td></tr>
+<tr class="separator:a8c85e3656d9d7643139969020fbdcfa4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae597484f200bffabbc6def3af0b8e5b1" id="r_ae597484f200bffabbc6def3af0b8e5b1"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html">ShotWall</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae597484f200bffabbc6def3af0b8e5b1">_wall</a> = new()</td></tr>
 <tr class="separator:ae597484f200bffabbc6def3af0b8e5b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8eff9a950c14391ce288f62d05de5d4b" id="r_a8eff9a950c14391ce288f62d05de5d4b"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8eff9a950c14391ce288f62d05de5d4b">_walledBefore</a></td></tr>
@@ -517,6 +529,40 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0a48359b07a8c69427cdb4b328d05933" name="a0a48359b07a8c69427cdb4b328d05933"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a48359b07a8c69427cdb4b328d05933">&#9670;&#160;</a></span>ArcClear()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Balloon.Formation.FormationPlanner.ArcClear </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a></td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a40b09e1e0afdade18d90db396e688395" name="a40b09e1e0afdade18d90db396e688395"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a40b09e1e0afdade18d90db396e688395">&#9670;&#160;</a></span>Assign()</h2>
 
@@ -674,6 +720,50 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a6b7eec70e91388de3d82ba22206a3c1b" name="a6b7eec70e91388de3d82ba22206a3c1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b7eec70e91388de3d82ba22206a3c1b">&#9670;&#160;</a></span>CollectHingeSpots()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Balloon.Formation.FormationPlanner.CollectHingeSpots </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a></td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lastRow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>pivot</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a5ed294ba6c5fdf74438905dae83b20b3" name="a5ed294ba6c5fdf74438905dae83b20b3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a5ed294ba6c5fdf74438905dae83b20b3">&#9670;&#160;</a></span>CollectRingSpots()</h2>
 
@@ -806,6 +896,55 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a499a90c3b56edc7e1910226bd56a1042" name="a499a90c3b56edc7e1910226bd56a1042"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a499a90c3b56edc7e1910226bd56a1042">&#9670;&#160;</a></span>CollectSpotsAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Balloon.Formation.FormationPlanner.CollectSpotsAt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a></td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a></td>          <td class="paramname"><span class="paramname"><em>shape</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>candidates</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lastRow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>anchor</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a0d9fd5e731914fd6f6982b13f5d5e9ea" name="a0d9fd5e731914fd6f6982b13f5d5e9ea"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0d9fd5e731914fd6f6982b13f5d5e9ea">&#9670;&#160;</a></span>CollectTubeSpots()</h2>
 
@@ -926,6 +1065,40 @@ Static Private Attributes</h2></td></tr>
           <td class="memname">static bool BalloonParty.Balloon.Formation.FormationPlanner.IsCandidate </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html">IWriteableSlotActor</a></td>          <td class="paramname"><span class="paramname"><em>occupant</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableFormationMember.html">IWriteableFormationMember</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>candidates</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6d00d1385609ec37df99fcea587bc9d6" name="a6d00d1385609ec37df99fcea587bc9d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d00d1385609ec37df99fcea587bc9d6">&#9670;&#160;</a></span>IsCandidateOn()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationPlanner.IsCandidateOn </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a></td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1134,8 +1307,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a5551473c0fc41066c1e40aa285699e5f" name="a5551473c0fc41066c1e40aa285699e5f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5551473c0fc41066c1e40aa285699e5f">&#9670;&#160;</a></span>Record()</h2>
+<a id="af4027bd2605332d0c2bbf92bb81748d4" name="af4027bd2605332d0c2bbf92bb81748d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4027bd2605332d0c2bbf92bb81748d4">&#9670;&#160;</a></span>Record()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1162,6 +1335,11 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>count</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>variant</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1392,7 +1570,7 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Plans one part of a template: exactly <a class="el" href="structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html#a35d16e3d1a74b9ccfcb9e7e04343575a">FormationPart.Members</a> slots, clear of everything the parts before it hold in <em>layout</em> , which it then records. </p>
-<p>The nearest of <em>free</em>  fill its slots (<em>assignmentsOut</em> ), as many as it takes; the slots left over are for unbreakables called from the spawner (<em>calledOut</em> ), each counting as the rows it rises. A ring or spinner also keeps clear every slot it sweeps as it turns, a tube needs its middle line open, and a joined tube starts where the last one ends. False when no spot fits, or the part asks for a count its shape can't take. </p>
+<p>The nearest of <em>free</em>  fill its slots (<em>assignmentsOut</em> ), as many as it takes; the slots left over are for unbreakables called from the spawner (<em>calledOut</em> ), each counting as the rows it rises. A ring, spinner or hinge also keeps clear every slot it sweeps as it turns, a tube needs its middle line open, and a joined tube starts where the last one ends. False when no spot fits, or the part asks for a count its shape can't take. </p>
 
 </div>
 </div>
@@ -1705,6 +1883,50 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="afb4cd455e0265576b5932ac1cfcbd9fb" name="afb4cd455e0265576b5932ac1cfcbd9fb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb4cd455e0265576b5932ac1cfcbd9fb">&#9670;&#160;</a></span>_sweep</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly List&lt;Vector2Int&gt; BalloonParty.Balloon.Formation.FormationPlanner._sweep = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8c85e3656d9d7643139969020fbdcfa4" name="a8c85e3656d9d7643139969020fbdcfa4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c85e3656d9d7643139969020fbdcfa4">&#9670;&#160;</a></span>_swing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Formation.FormationPlanner._swing</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ae597484f200bffabbc6def3af0b8e5b1" name="ae597484f200bffabbc6def3af0b8e5b1"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae597484f200bffabbc6def3af0b8e5b1">&#9670;&#160;</a></span>_wall</h2>
 
@@ -1999,7 +2221,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The slot the last plan's ring or spinner turns about; null after any other shape, or a plan that found no spot. </p>
+<p>The slot the last plan's ring, spinner or hinge turns about (a hinge's pivot); null after any other shape, or a plan that found no spot. </p>
 
 </div>
 </div>

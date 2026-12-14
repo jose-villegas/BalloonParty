@@ -2,6 +2,7 @@ var dir_3eb84c876e453da644c377a06d391947 =
 [
     [ "CoverHolds.cs", "CoverHolds_8cs.html", "CoverHolds_8cs" ],
     [ "FormationAssignment.cs", "FormationAssignment_8cs.html", "FormationAssignment_8cs" ],
+    [ "FormationHinge.cs", "FormationHinge_8cs.html", "FormationHinge_8cs" ],
     [ "FormationPlanner.cs", "FormationPlanner_8cs.html", "FormationPlanner_8cs" ],
     [ "FormationRing.cs", "FormationRing_8cs.html", "FormationRing_8cs" ],
     [ "FormationRoster.cs", "FormationRoster_8cs.html", "FormationRoster_8cs" ],
