@@ -1,18 +1,20 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using System.Threading.Tasks;
 using BalloonParty.Game.Leaderboard;
 using BalloonParty.Localization;
 using BalloonParty.Tests.Localization;
-using Cysharp.Threading.Tasks;
 using NUnit.Framework;
+using Shared.Leaderboards;
 using UniRx;
 
 namespace BalloonParty.Tests.Game
 {
     /// <summary>
     ///     What the scoreboard screen shows for each page the leaderboard answers with, and that only the answer to the
-    ///     last question asked is shown. The service answers at once unless a test holds its answer back.
+    ///     last question asked is shown. The service answers at once unless a test holds its answer back; without
+    ///     Unity's context, a held answer lands as soon as the test gives it.
     /// </summary>
     [TestFixture]
     public class ScoreboardTests
@@ -34,10 +36,13 @@ namespace BalloonParty.Tests.Game
         private FakeService _service;
         private Localizer _localizer;
         private Scoreboard _scoreboard;
+        private SynchronizationContext _context;
 
         [SetUp]
         public void SetUp()
         {
+            _context = SynchronizationContext.Current;
+            SynchronizationContext.SetSynchronizationContext(null);
             _view = new FakeView();
             _service = new FakeService();
             _localizer = TestLocalizer.Create(English, Spanish);
@@ -49,6 +54,7 @@ namespace BalloonParty.Tests.Game
         {
             _scoreboard.Dispose();
             _localizer.Dispose();
+            SynchronizationContext.SetSynchronizationContext(_context);
         }
 
         [Test]
@@ -253,7 +259,7 @@ namespace BalloonParty.Tests.Game
             _scoreboard.Open();
 
             _service.Answer = Page(Row(1, "Mango", 30, 900d));
-            _service.Signed.Value = true;
+            _service.SignInFromLaunch();
 
             Assert.That(_view.Rows[0].Name, Is.EqualTo("Mango"));
         }
@@ -279,7 +285,7 @@ namespace BalloonParty.Tests.Game
             _view.Done.OnNext(Unit.Default);
             var asked = _service.Asked.Count;
 
-            _service.Signed.Value = true;
+            _service.SignInFromLaunch();
 
             Assert.That(_service.Asked, Has.Count.EqualTo(asked));
         }
@@ -379,9 +385,9 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void TheSamplePage_RanksItsPlayersBestFirst_WithThePlayerBelowThem()
         {
-            var today = NoLeaderboardService.SamplePage(LeaderboardSpan.Today, Scoreboard.RowCount);
-            var week = NoLeaderboardService.SamplePage(LeaderboardSpan.Week, Scoreboard.RowCount);
-            var allTime = NoLeaderboardService.SamplePage(LeaderboardSpan.AllTime, Scoreboard.RowCount);
+            var today = LeaderboardSample.Page(World, LeaderboardSpan.Today, Scoreboard.RowCount);
+            var week = LeaderboardSample.Page(World, LeaderboardSpan.Week, Scoreboard.RowCount);
+            var allTime = LeaderboardSample.Page(World, LeaderboardSpan.AllTime, Scoreboard.RowCount);
 
             Assert.That(today.Rows.Count, Is.LessThan(week.Rows.Count));
             Assert.That(allTime.Rows.Count, Is.EqualTo(Scoreboard.RowCount), "no more than asked for");
@@ -487,8 +493,6 @@ namespace BalloonParty.Tests.Game
             internal readonly List<LeaderboardTarget> Targets = new();
             internal readonly List<LeaderboardSpan> Asked = new();
             internal readonly List<int> Counts = new();
-            internal readonly ReactiveProperty<bool> Signed = new(false);
-
             private bool _holding;
 
             internal LeaderboardPage Answer { get; set; } = new(Array.Empty<LeaderboardRow>(), false, default);
@@ -497,23 +501,27 @@ namespace BalloonParty.Tests.Game
             internal int SignIns { get; private set; }
 
             // The answer the last held load waits on (Hold holds the next one).
-            internal UniTaskCompletionSource<LeaderboardPage> Held { get; private set; }
+            internal TaskCompletionSource<LeaderboardPage> Held { get; private set; }
 
-            public IReadOnlyReactiveProperty<bool> SignedIn => Signed;
+            public bool HasBoard => true;
 
-            public UniTask<bool> SignInAsync(CancellationToken ct)
+            public bool SignedIn { get; private set; }
+
+            public event Action<bool> SignedInChanged;
+
+            public Task<bool> SignInAsync(CancellationToken ct)
             {
                 SignIns++;
-                Signed.Value = SignsIn;
-                return UniTask.FromResult(SignsIn);
+                SetSignedIn(SignsIn);
+                return Task.FromResult(SignsIn);
             }
 
-            public UniTask<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
+            public Task<bool> SubmitAsync(LeaderboardTarget target, long value, CancellationToken ct)
             {
-                return UniTask.FromResult(true);
+                return Task.FromResult(true);
             }
 
-            public UniTask<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
+            public Task<LeaderboardPage> LoadAsync(LeaderboardTarget target, LeaderboardSpan span, int count,
                 CancellationToken ct)
             {
                 Targets.Add(target);
@@ -527,16 +535,33 @@ namespace BalloonParty.Tests.Game
                 if (_holding)
                 {
                     _holding = false;
-                    Held = new UniTaskCompletionSource<LeaderboardPage>();
+                    Held = new TaskCompletionSource<LeaderboardPage>();
                     return Held.Task;
                 }
 
-                return UniTask.FromResult(Answer);
+                return Task.FromResult(Answer);
             }
 
             internal void Hold()
             {
                 _holding = true;
+            }
+
+            // The sign-in Play Games starts at launch, not one the scoreboard asked for.
+            internal void SignInFromLaunch()
+            {
+                SetSignedIn(true);
+            }
+
+            private void SetSignedIn(bool signedIn)
+            {
+                if (SignedIn == signedIn)
+                {
+                    return;
+                }
+
+                SignedIn = signedIn;
+                SignedInChanged?.Invoke(signedIn);
             }
         }
     }

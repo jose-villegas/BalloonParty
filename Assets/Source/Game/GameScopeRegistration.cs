@@ -380,7 +380,7 @@ namespace BalloonParty.Game
             // A run that plays itself ranks nothing: the leaderboard is for players.
             if (!PlaysItself())
             {
-                builder.RegisterEntryPoint<LeaderboardSubmitter>();
+                builder.RegisterEntryPoint<LevelReachedSubmitter>();
             }
 
             builder.RegisterEntryPoint<RunResumeController>().As<ILevelRestart>();

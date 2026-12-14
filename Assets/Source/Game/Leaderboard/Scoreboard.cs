@@ -5,6 +5,7 @@ using System.Threading;
 using BalloonParty.Localization;
 using BalloonParty.Shared.Diagnostics;
 using Cysharp.Threading.Tasks;
+using Shared.Leaderboards;
 using UniRx;
 
 namespace BalloonParty.Game.Leaderboard
@@ -49,13 +50,14 @@ namespace BalloonParty.Game.Leaderboard
             _view.BoardChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.TabChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.SignInPressed.Subscribe(_ => SignInAsync().Forget()).AddTo(_subscriptions);
-            _service.SignedIn.Skip(1).Where(signedIn => signedIn).Subscribe(_ => SignedIn()).AddTo(_subscriptions);
+            _service.SignedInChanged += OnSignedInChanged;
             _view.Closed.Subscribe(_ => Close()).AddTo(_subscriptions);
             _localizer.Language.Skip(1).Subscribe(_ => WriteAgain()).AddTo(_subscriptions);
         }
 
         public void Dispose()
         {
+            _service.SignedInChanged -= OnSignedInChanged;
             _subscriptions.Dispose();
             _lifetime.Cancel();
             _lifetime.Dispose();
@@ -144,7 +146,7 @@ namespace BalloonParty.Game.Leaderboard
             }
         }
 
-        // A sign-in that succeeds turns SignedIn true, which loads the tab again.
+        // A sign-in that succeeds raises SignedInChanged, which loads the tab again.
         private async UniTaskVoid SignInAsync()
         {
             try
@@ -160,9 +162,9 @@ namespace BalloonParty.Game.Leaderboard
             }
         }
 
-        private void SignedIn()
+        private void OnSignedInChanged(bool signedIn)
         {
-            if (_open)
+            if (signedIn && _open)
             {
                 Load();
             }

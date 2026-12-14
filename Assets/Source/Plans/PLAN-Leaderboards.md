@@ -9,7 +9,9 @@
 Games (`Game/Leaderboard/`, see each folder's README), which an Android build uses once the owner's setup (§7)
 has put the board ids in `LeaderboardSettings`, and the Scoreboard balloon with its screen. The Launcher scene
 takes the balloon and the screen when `Tools/BalloonParty/Launch/Build Balloons` runs. Step 6 built too: the
-country boards (§6), which take scores once the owner has made them (§7). Step 5 to come.
+country boards (§6), which take scores once the owner has made them (§7). Step 5 to come. The service, the
+boards, the country and the unsent store are the shared package `com.sharedkit.leaderboards`, which Lunar
+Deploy uses too; `Game/Leaderboard/` keeps what is BalloonParty's own.
 
 ## 1. What is ranked
 
@@ -75,19 +77,19 @@ sent by the client, as on every board without a server; the console lets the own
 
 ### The seam
 
-`ILeaderboardService` (`Game/Leaderboard/`), like `IAdService`, registered in the app scope so the launch
-screen reads the same service the game sends to. It has `SubmitAsync(board, value)`, `SignedIn` (reactive)
-`SignInAsync()` and `LoadAsync(board, span, count)`, which returns a `LeaderboardPage`: the top rows (rank,
+`ILeaderboardService` (the shared package), like `IAdService`, registered in the app scope so the launch
+screen reads the same service the game sends to. It has `SubmitAsync(board, value)`, `SignedIn` with
+`SignedInChanged`, `SignInAsync()` and `LoadAsync(board, span, count)`, which returns a `LeaderboardPage`: the top rows (rank,
 player name, value, whether it's the player) and the player's own row wherever they stand, or why there are
 none (signed out, no connection, no board). Behind it:
 
-- `PlayGamesLeaderboardService` on an Android device when the build's board has an id (the Play Games plugin
+- `PlayGamesLeaderboardService` (the package's `Shared.Leaderboards.PlayGames`) on an Android device when the build's board has an id (the Play Games plugin
   for Unity v2.3.0, `com.google.play.games`, in `Assets/GooglePlayGames/`).
 - `NoLeaderboardService` in the Editor, in a run that plays itself (`PlaysItself()`, the autoplay) and in a
   build whose board has no id: it submits nothing and, in the Editor and builds with checks, serves a fixed
-  page of rows, so the screen can be seen and tested without a device.
+  page of rows (`LeaderboardSample`), so the screen can be seen and tested without a device.
 
-`ILeaderboardSettings` (read-only interface on a `LeaderboardSettings` asset, per the configuration rule) holds
+`ILeaderboardSettings` (read-only interface on the package's `LeaderboardSettings` asset, per the configuration rule) holds
 the leaderboard ids: the live board, and a test board for builds with cheats (`UNITY_ENABLE_CHECKS` or
 `CHEATS_IN_RELEASE`). A cheat build submits only to the test board, so the whole path can be tried on a
 device without a cheat run ever reaching the live board.

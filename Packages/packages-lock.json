@@ -57,6 +57,13 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "com.sharedkit.leaderboards": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "97bd9c5de02eca252f97b49505c7197b6c70e3c3"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,

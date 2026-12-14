@@ -11,7 +11,8 @@
         "MessagePipe.Editor",
         "MessagePipe",
         "MessagePipe.VContainer",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "Shared.Leaderboards"
     ],
     "includePlatforms": [
         "Editor"

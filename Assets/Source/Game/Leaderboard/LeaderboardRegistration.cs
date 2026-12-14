@@ -1,17 +1,21 @@
-using BalloonParty.Configuration.Leaderboard;
+using BalloonParty.Shared.Diagnostics;
+using Shared.Leaderboards;
 using VContainer;
-#if UNITY_ANDROID && !UNITY_EDITOR
-using VContainer.Unity;
-#endif
 
 namespace BalloonParty.Game.Leaderboard
 {
     /// <summary>
-    ///     The app scope's leaderboard: the service the game sends to and the launch screen reads, and the boards
-    ///     both use (<see cref="LeaderboardTargets" />, the world's and the player's country's).
+    ///     The app scope's leaderboard, from the shared package: the service the game sends to and the launch screen
+    ///     reads, the boards both use (<see cref="LeaderboardTargets" />, the world's and the player's country's), and
+    ///     the <see cref="LeaderboardSubmitter" /> that keeps each board's best score until it is sent.
     /// </summary>
     internal static class LeaderboardRegistration
     {
+        private const string LogTag = "Leaderboard";
+
+        // The key scores waiting to be sent have always been kept under: a phone's waiting score still goes.
+        private const string UnsentKey = "LeaderboardUnsent";
+
         /// <summary>
         ///     Play Games on an Android device when the build's board has an id and the run isn't one that plays
         ///     itself; <see cref="NoLeaderboardService" /> everywhere else, so an Android build without the Play
@@ -20,18 +24,36 @@ namespace BalloonParty.Game.Leaderboard
         internal static void RegisterLeaderboard(this IContainerBuilder builder, ILeaderboardSettings settings,
             bool playsItself)
         {
-            builder.Register<IUnsentScoreStore, PlayerPrefsUnsentScoreStore>(Lifetime.Singleton);
-            var targets = LeaderboardTargets.For(settings, LeaderboardBoards.ForThisBuild(), DeviceCountry.Code());
+            LeaderboardLog.Info = message => Log.Info(LogTag, message);
+            LeaderboardLog.Warn = message => Log.Warn(LogTag, message);
+            var targets = LeaderboardTargets.For(settings, ThisBuildsBoard(), DeviceCountry.Code());
+            var service = PlayGamesLeaderboards.CreateOr(StandIn(), settings, targets, !playsItself);
+            var submitter = new LeaderboardSubmitter(service, new PlayerPrefsUnsentScoreStore(UnsentKey), targets);
             builder.RegisterInstance(targets);
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (!playsItself && !string.IsNullOrWhiteSpace(LeaderboardBoards.IdIn(settings, targets.World)))
-            {
-                builder.RegisterInstance(settings);
-                builder.RegisterEntryPoint<PlayGamesLeaderboardService>().As<ILeaderboardService>();
-                return;
-            }
+            builder.RegisterInstance(service);
+            builder.RegisterInstance(submitter);
+            builder.RegisterDisposeCallback(_ => submitter.Dispose());
+        }
+
+        // The test board for a build with cheats, so no cheat run reaches the players' boards, its country's
+        // included; the live one otherwise.
+        private static LeaderboardBoard ThisBuildsBoard()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            return LeaderboardBoard.Test;
+#else
+            return LeaderboardBoard.Live;
 #endif
-            builder.Register<ILeaderboardService, NoLeaderboardService>(Lifetime.Singleton);
+        }
+
+        // The Editor and a build with checks show a made-up page; a release build has no board to show.
+        private static ILeaderboardService StandIn()
+        {
+#if UNITY_EDITOR || UNITY_ENABLE_CHECKS
+            return new NoLeaderboardService(LeaderboardSample.Page);
+#else
+            return new NoLeaderboardService();
+#endif
         }
     }
 }

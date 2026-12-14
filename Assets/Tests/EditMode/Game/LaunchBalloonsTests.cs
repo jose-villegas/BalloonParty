@@ -7,6 +7,7 @@ using BalloonParty.UI;
 using BalloonParty.UI.ClothRibbon;
 using BalloonParty.UI.GameOver;
 using NUnit.Framework;
+using Shared.Leaderboards;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;

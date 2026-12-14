@@ -14,7 +14,8 @@
         "DOTween.Modules",
         "Unity.RenderPipelines.Universal.Runtime",
         "Unity.RenderPipelines.Core.Runtime",
-        "Google.Play.Games"
+        "Shared.Leaderboards",
+        "Shared.Leaderboards.PlayGames"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

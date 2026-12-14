@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using BalloonParty.Game.Leaderboard;
 using BalloonParty.Localization;
+using Shared.Leaderboards;
 using TMPro;
 using UnityEditor;
 using UnityEditor.Events;

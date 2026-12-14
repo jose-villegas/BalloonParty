@@ -806,7 +806,7 @@ the banner's too.
 
 What the scoreboard screen shows for each page the leaderboard answers with, through fakes of the view and the
 service and a real `Localizer` over two small tables. The service answers at once unless a test holds an answer
-back, to answer it late.
+back, to answer it late; without Unity's synchronization context, a held answer lands as soon as the test gives it.
 
 | Test | Guards |
 |---|---|
@@ -824,7 +824,7 @@ back, to answer it late.
 | A page that failed, a service that throws, no board here, no scores yet | Each its own line, with no sign-in |
 | A language change writes the rows and the line again | Without loading again |
 | The clock (7 cases) | `m:ss`, `h:mm:ss` past an hour, cut to the second, nothing below zero |
-| The sample page ranks its players best first, with the player below them | `NoLeaderboardService.SamplePage`: fewer players the shorter the span, no more than asked for, values falling down the page, the player ranked below the list |
+| The sample page ranks its players best first, with the player below them | `LeaderboardSample.Page`: fewer players the shorter the span, no more than asked for, values falling down the page, the player ranked below the list |
 
 ### Launch settings menu (`LaunchSettingsControllerTests`) — 9 tests
 

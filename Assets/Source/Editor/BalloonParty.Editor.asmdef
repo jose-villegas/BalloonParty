@@ -13,7 +13,8 @@
         "VContainer",
         "UniTask",
         "UniRx",
-        "com.balloonparty.editorui.Editor"
+        "com.balloonparty.editorui.Editor",
+        "Shared.Leaderboards"
     ],
     "includePlatforms": [
         "Editor"

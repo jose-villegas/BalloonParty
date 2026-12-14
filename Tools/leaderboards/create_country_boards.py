@@ -10,8 +10,8 @@ androidpublisher scope, for example from
     gcloud auth application-default login --scopes=https://www.googleapis.com/auth/androidpublisher,https://www.googleapis.com/auth/cloud-platform
     set PLAY_ACCESS_TOKEN=<the output of: gcloud auth application-default print-access-token>
 
-For every country in the asset's _countryBoards without a board id, it looks for a leaderboard of the game named
-"<World board's name> (<country>)" and makes one if there is none, copying the World board's (_liveBoardId) score
+For every country in the asset's countryBoards without a board id, it looks for a leaderboard of the game named
+"<World board's name> (<country>)" and makes one if there is none, copying the World board's (liveBoardId) score
 order, limits and format, so a country board ranks as the World board does. Then it writes each id into the asset.
 A country that has an id already is left alone. --dry-run lists what it would make and writes nothing.
 
@@ -40,7 +40,7 @@ COUNTRY_NAMES = {
     "HK": "Hong Kong",
 }
 
-ENTRY = re.compile(rb"(  - _country: (\w+)\r?\n    _boardId:)[^\r\n]*")
+ENTRY = re.compile(rb"(  - country: (\w+)\r?\n    boardId:)[^\r\n]*")
 
 
 def call(method, url, token, body=None):
@@ -74,8 +74,8 @@ def name_of(board):
 
 def settings():
     text = ASSET.read_bytes()
-    live = re.search(rb"_liveBoardId: ([^\r\n]*)", text)
-    countries = [(m.group(2).decode(), m.group(0).split(b"_boardId:")[1].strip().decode()) for m in ENTRY.finditer(text)]
+    live = re.search(rb"liveBoardId: ([^\r\n]*)", text)
+    countries = [(m.group(2).decode(), m.group(0).split(b"boardId:")[1].strip().decode()) for m in ENTRY.finditer(text)]
     return text, (live.group(1).strip().decode() if live else ""), countries
 
 
@@ -95,7 +95,7 @@ def main():
     application = args[0]
     text, live, countries = settings()
     if not live:
-        raise SystemExit("make the World board first and put its id in _liveBoardId: the country boards copy it")
+        raise SystemExit("make the World board first and put its id in liveBoardId: the country boards copy it")
 
     world = call("GET", f"{API}/leaderboards/{live}", token)
     world_name = name_of(world) or "Best run"
