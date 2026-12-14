@@ -18,9 +18,10 @@ Every element is a piece of its own, traced to an SVG, and `logo.html` animates 
 | `logo_standalone.html` | `logo.html` with every piece packed in, so it opens on its own anywhere. Built, not kept in git |
 | `sound/logo.wav` | The logo's sound, placed by `logo_sound.py`: a cupboard door opening in three beats as the window does, and the shop's name said a syllable at a time with its signs |
 | `sound/source/` | The recording and the voiced syllables the sound is made from (below) |
-| `baked/studio_logo.mp4` | The logo baked by `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the black page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
+| `baked/studio_logo.mp4` | The logo baked by the intro package's `bake.js`: 1080×1920 at 60 fps (a phone held upright, the frame across it in the middle of the black page) with the sound, the intro's 3 s. Its frames, `baked/frames/`, are not kept in git |
 
 ```bash
+BAKE=$(ls -d ../../../Library/PackageCache/com.sharedkit.introvideo@*)/Tools~/bake.js   # the intro package's
 python -P close_shoulder.py      # pieces/capybara_body_open.png -> pieces/capybara_body.png
 python -P make_hand.py           # refs/capybara_reference.png  -> pieces/capybara_hand.png
 python -P split_palms.py         # pieces/window_scene_palms.png -> pieces/window_scene.png, palm_left.png, palm_right.png, sun.png
@@ -29,16 +30,18 @@ python -P trace_pieces.py        # pieces/*.png -> svg/*.svg (or name pieces: tr
 node build_standalone.js         # logo.html + svg/ -> logo_standalone.html
 python -P voice_syllables.py     # -> sound/source/voice_bai.mp3, voice_yuan.mp3, voice_dian.mp3 (over the network)
 python -P logo_sound.py          # sound/source/*.mp3 -> sound/logo.wav
-node bake.js                     # logo_standalone.html + sound/logo.wav -> baked/frames/*.png, baked/studio_logo.mp4
-node bake.js --mux               # the frames already baked + sound/logo.wav -> baked/studio_logo.mp4
+node $BAKE logo_standalone.html --out baked --name studio_logo --sound sound/logo.wav        # -> baked/frames/*.png, baked/studio_logo.mp4
+node $BAKE logo_standalone.html --out baked --name studio_logo --sound sound/logo.wav --mux  # the frames already baked, with the sound again
 ```
 
 The Python scripts need Pillow, NumPy, SciPy and vtracer (`pip install vtracer`). `-P` keeps Python
 from importing modules out of the folder it runs in; `-I` would also hide the user's site packages,
 where vtracer installs. To watch the animation, serve the folder (`python -m http.server`) and open
-`logo.html`, or open `logo_standalone.html` directly. `bake.js` needs Chrome (`CHROME` says where, if not in
-Program Files) and ffmpeg; it drives Chrome headless over its DevTools protocol with Node's own WebSocket, so it
-needs no packages. It holds the page at each frame's time with `at(ms)` and captures it.
+`logo.html`, or open `logo_standalone.html` directly. The bake is the intro package's (`com.sharedkit.introvideo`,
+`Tools~/bake.js`): it needs Chrome (`CHROME` says where, if not in Program Files) and ffmpeg, drives Chrome
+headless over its DevTools protocol with Node's own WebSocket, so it needs no packages, and holds the page at
+each frame's time through `window.bake` in `logo.html` (at the video's width, without the Replay button), capturing
+it.
 
 ## The pieces
 

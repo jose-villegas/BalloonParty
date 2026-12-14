@@ -19828,9 +19828,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70e8e91c0e03496a96cff72ffd1c747e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Game.StudioIntroView
-  _player: {fileID: 1249059863}
-  _sound: {fileID: 1249059864}
-  _screen: {fileID: 1993390178}
+  player: {fileID: 1249059863}
+  sound: {fileID: 1249059864}
+  screen: {fileID: 1993390178}
 --- !u!328 &1249059863
 VideoPlayer:
   m_ObjectHideFlags: 0

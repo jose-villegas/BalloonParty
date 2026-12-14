@@ -1243,6 +1243,16 @@ requestAnimationFrame(frame);
 document.getElementById("replay").onclick = () => { seekMode = false; start = performance.now(); };
 // For checking frames: at(ms) freezes the animation at that time.
 window.at = ms => { seekMode = true; render(Math.min(ms, T.end)); renderWater(ms); renderSunPath(ms); renderLight(); return ms; };
+// For the intro package's bake.js: the page at the video's width, without its Replay button, held at each frame.
+window.bake = {
+  prepare(width) {
+    document.getElementById("replay").style.display = "none";
+    document.getElementById("frame").style.cssText += `width:${width}px;`;
+    layoutLight();
+    return T.end;
+  },
+  at: window.at,
+};
 </script>
 </body>
 </html>

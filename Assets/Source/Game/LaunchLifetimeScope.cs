@@ -1,6 +1,7 @@
 using BalloonParty.Game.Leaderboard;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.UI;
+using Shared.IntroVideo;
 using UnityEngine;
 using VContainer;
 using VContainer.Unity;
@@ -30,6 +31,7 @@ namespace BalloonParty.Game
         // their own.
         protected override void Configure(IContainerBuilder builder)
         {
+            IntroVideoLog.Warn = message => Log.Warn("Launch", message);
             if (_introView != null)
             {
                 builder.RegisterComponent(_introView);

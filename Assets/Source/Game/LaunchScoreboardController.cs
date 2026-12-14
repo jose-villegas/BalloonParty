@@ -9,8 +9,9 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     The launch screen's scoreboard. The Scoreboard balloon, or its banner, opens it (<see cref="Scoreboard" />:
-    ///     the boards this build sends to, read through the app scope's <see cref="ILeaderboardService" />), unless the
-    ///     screen is already on its way into the game.
+    ///     the boards this build sends to, read through the app scope's <see cref="ILeaderboardService" />, and loaded
+    ///     again when its <see cref="LeaderboardSubmitter" /> sends a score to the board shown), unless the screen is
+    ///     already on its way into the game.
     /// </summary>
     internal sealed class LaunchScoreboardController : IStartable, IDisposable
     {
@@ -26,12 +27,13 @@ namespace BalloonParty.Game
             ILaunchAscent ascent,
             ILeaderboardService service,
             ILocalizer localizer,
-            LeaderboardTargets targets)
+            LeaderboardTargets targets,
+            LeaderboardSubmitter submitter)
         {
             _choice = choice;
             _view = view;
             _ascent = ascent;
-            _scoreboard = new Scoreboard(view, service, localizer, targets);
+            _scoreboard = new Scoreboard(view, service, localizer, targets, submitter);
         }
 
         public void Start()

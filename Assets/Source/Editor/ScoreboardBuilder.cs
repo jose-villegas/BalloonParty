@@ -125,7 +125,7 @@ namespace BalloonParty.Editor
             UnityEventTools.AddPersistentListener(button.onClick, view.Close);
         }
 
-        // World, then the player's country, each pressing ChooseBoard with its own, in the order of ScoreboardBoard.
+        // World, then the player's country, each pressing ChooseBoard with its own, in the order of LeaderboardRegion.
         // Returns each one's chosen look; World's is shown to start with. The country's tab starts hidden, World
         // taking the whole row, and its flag lies over both its looks, left of the middle, its code right of it.
         private static GameObject[] Boards(Transform well, Kit kit, ScoreboardView view, out GameObject countryTab,
@@ -133,14 +133,14 @@ namespace BalloonParty.Editor
         {
             var row = SettingsMenuBuilder.ChoiceRow(SettingsMenuBuilder.ChoiceColumn(well, "Boards"), "BoardRow");
             var world = SettingsMenuBuilder.Tab(row, kit, "World", "World");
-            UnityEventTools.AddIntPersistentListener(world.Button.onClick, view.ChooseBoard, (int)ScoreboardBoard.World);
+            UnityEventTools.AddIntPersistentListener(world.Button.onClick, view.ChooseBoard, (int)LeaderboardRegion.World);
             Localize(world.Label, LocalizationKeys.Scoreboard.World);
             Localize(world.ChosenLabel, LocalizationKeys.Scoreboard.World);
             world.Chosen.SetActive(true);
 
             var country = SettingsMenuBuilder.Tab(row, kit, "Country", "BR");
             UnityEventTools.AddIntPersistentListener(country.Button.onClick, view.ChooseBoard,
-                (int)ScoreboardBoard.Country);
+                (int)LeaderboardRegion.Country);
             codes = new[] { country.Label, country.ChosenLabel };
             foreach (var code in codes)
             {

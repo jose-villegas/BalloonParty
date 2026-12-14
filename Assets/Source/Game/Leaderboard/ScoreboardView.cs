@@ -13,7 +13,7 @@ namespace BalloonParty.Game.Leaderboard
     ///     time tabs (Today, This week, All time), a list of rows with the player's own pinned under it when they are
     ///     off it, and in the list's place one line where there are no rows to show, with a sign-in button under it
     ///     where signing in would show them, over a backdrop that closes it. Wire each board tab's On Click to
-    ///     <see cref="ChooseBoard" /> with its <see cref="ScoreboardBoard" /> as a number, each time tab's to
+    ///     <see cref="ChooseBoard" /> with its <see cref="LeaderboardRegion" /> as a number, each time tab's to
     ///     <see cref="ChooseTab" /> with its <see cref="LeaderboardSpan" />, the sign-in button's to
     ///     <see cref="SignIn" />, and Done's and the backdrop's to <see cref="Close" />.
     ///     <see cref="Scoreboard" /> fills it, through <see cref="LaunchScoreboardController" />.
@@ -23,7 +23,7 @@ namespace BalloonParty.Game.Leaderboard
         [Tooltip("Each tab's chosen look, in the order of LeaderboardSpan: shown on the chosen one.")]
         [SerializeField] private GameObject[] _tabChosen = Array.Empty<GameObject>();
 
-        [Tooltip("Each board tab's chosen look, in the order of ScoreboardBoard: shown on the chosen one.")]
+        [Tooltip("Each board tab's chosen look, in the order of LeaderboardRegion: shown on the chosen one.")]
         [SerializeField] private GameObject[] _boardChosen = Array.Empty<GameObject>();
 
         [Tooltip("The country's tab, hidden when the player's country has no board.")]
@@ -57,12 +57,12 @@ namespace BalloonParty.Game.Leaderboard
         [Tooltip("Under the line, shown where signing in would show the board.")]
         [SerializeField] private GameObject _signIn;
 
-        private readonly Subject<ScoreboardBoard> _boardChosenPressed = new();
+        private readonly Subject<LeaderboardRegion> _boardChosenPressed = new();
         private readonly Subject<LeaderboardSpan> _tabChosenPressed = new();
         private readonly Subject<Unit> _signInPressed = new();
         private readonly Subject<Unit> _closed = new();
 
-        IObservable<ScoreboardBoard> IScoreboardView.BoardChosen => _boardChosenPressed;
+        IObservable<LeaderboardRegion> IScoreboardView.BoardChosen => _boardChosenPressed;
 
         IObservable<LeaderboardSpan> IScoreboardView.TabChosen => _tabChosenPressed;
 
@@ -116,7 +116,7 @@ namespace BalloonParty.Game.Leaderboard
             }
         }
 
-        void IScoreboardView.ShowBoard(ScoreboardBoard board)
+        void IScoreboardView.ShowBoard(LeaderboardRegion board)
         {
             MarkChosen(_boardChosen, (int)board);
         }
@@ -158,9 +158,9 @@ namespace BalloonParty.Game.Leaderboard
 
         public void ChooseBoard(int board)
         {
-            if (Enum.IsDefined(typeof(ScoreboardBoard), board))
+            if (Enum.IsDefined(typeof(LeaderboardRegion), board))
             {
-                _boardChosenPressed.OnNext((ScoreboardBoard)board);
+                _boardChosenPressed.OnNext((LeaderboardRegion)board);
             }
         }
 

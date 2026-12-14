@@ -84,7 +84,8 @@ player name, value, whether it's the player) and the player's own row wherever t
 none (signed out, no connection, no board). Behind it:
 
 - `PlayGamesLeaderboardService` (the package's `Shared.Leaderboards.PlayGames`) on an Android device when the build's board has an id (the Play Games plugin
-  for Unity v2.3.0, `com.google.play.games`, in `Assets/GooglePlayGames/`).
+  for Unity v2.3.0, the unity-shared package `com.google.play.games`; its settings asset in
+  `Assets/GooglePlayGames/Resources/`).
 - `NoLeaderboardService` in the Editor, in a run that plays itself (`PlaysItself()`, the autoplay) and in a
   build whose board has no id: it submits nothing and, in the Editor and builds with checks, serves a fixed
   page of rows (`LeaderboardSample`), so the screen can be seen and tested without a device.
@@ -183,8 +184,8 @@ every country's scores to the test board.
 
 **Making 36 boards.** Creating each by hand in the Play Console is slow and easy to get wrong. The Play Games
 Services publishing API (`gamesConfiguration`'s `leaderboardConfigurations.insert`) creates them from a script,
-with the global board's type, order and limits; `Tools/leaderboards/create_country_boards.py` makes the
-missing ones and writes their ids into `LeaderboardSettings.asset`. The owner runs it with their own Google
+with the global board's type, order and limits; the leaderboards package's `Tools~/create_country_boards.py`
+makes the missing ones and writes their ids into `LeaderboardSettings.asset`. The owner runs it with their own Google
 sign-in: it needs their Play Console access, which nothing in the repo holds.
 
 ## 7. What the owner does
@@ -196,12 +197,13 @@ These steps are the owner's; nothing in them can be done from code:
 3. Create the two leaderboards (live and test) as in §3, and put their ids in
    `Assets/Configuration/LeaderboardSettings.asset` (already on the `AppLifetimeScope` prefab). Until the
    build's board has an id, the build has no online leaderboard. Then make the country boards with
-   `python Tools/leaderboards/create_country_boards.py <application id>` (its header says how to get the
-   access token), which writes their ids into the same asset.
+   `python Library/PackageCache/com.sharedkit.leaderboards@*/Tools~/create_country_boards.py <application id>
+   --asset Assets/Configuration/LeaderboardSettings.asset` (its header says how to get the access token), which
+   writes their ids into the same asset.
 4. In the Editor, **Window > Google Play Games > Setup > Android setup**, with the resources XML the Play
    Console gives under the leaderboards (Get resources). It writes
    `Assets/Plugins/Android/GooglePlayGamesManifest.androidlib`, which carries the app id Play Games v2 needs;
-   until then each Android build ends with the plugin's "Google Play Games not configured!" dialog.
+   until then each Android build ends with the plugin's "Google Play Games not configured!" warning.
 5. Let the External Dependency Manager resolve the Android dependencies (**Assets > External Dependency Manager
    > Android Resolver > Resolve**): Play Games' `play-services-games-v2` beside Google Mobile Ads'.
 6. Add the testers' accounts, and publish the game services configuration once the board is ready.

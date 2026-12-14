@@ -16,6 +16,7 @@
         "Unity.RenderPipelines.Core.Runtime",
         "Shared.Leaderboards",
         "Shared.Leaderboards.PlayGames",
+        "Shared.IntroVideo",
         "Shared.Localization"
     ],
     "includePlatforms": [],

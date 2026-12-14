@@ -25,18 +25,11 @@ namespace BalloonParty.Game.Leaderboard
         }
     }
 
-    /// <summary>The scoreboard's two boards: the world's, and the player's country's.</summary>
-    internal enum ScoreboardBoard
-    {
-        World,
-        Country
-    }
-
     /// <summary>The scoreboard screen as <see cref="Scoreboard" /> sees it.</summary>
     internal interface IScoreboardView
     {
         /// <summary>A board's tab was pressed: the world's or the country's.</summary>
-        IObservable<ScoreboardBoard> BoardChosen { get; }
+        IObservable<LeaderboardRegion> BoardChosen { get; }
 
         /// <summary>A tab was pressed: Today, This week or All time.</summary>
         IObservable<LeaderboardSpan> TabChosen { get; }
@@ -58,7 +51,7 @@ namespace BalloonParty.Game.Leaderboard
         void ShowBoards(string country);
 
         /// <summary>Marks the chosen board's tab.</summary>
-        void ShowBoard(ScoreboardBoard board);
+        void ShowBoard(LeaderboardRegion board);
 
         /// <summary>Marks the chosen tab.</summary>
         void ShowTab(LeaderboardSpan span);

@@ -81,7 +81,7 @@ namespace BalloonParty.Tests.Game
             _scoreboard.Open();
 
             Assert.That(_view.Country, Is.Empty, "no country tab");
-            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_view.Board, Is.EqualTo(LeaderboardRegion.World));
             Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
         }
 
@@ -93,7 +93,7 @@ namespace BalloonParty.Tests.Game
             _scoreboard.Open();
 
             Assert.That(_view.Country, Is.EqualTo("BR"));
-            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_view.Board, Is.EqualTo(LeaderboardRegion.World));
             Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
         }
 
@@ -104,9 +104,9 @@ namespace BalloonParty.Tests.Game
             _scoreboard.Open();
             _view.Tabs.OnNext(LeaderboardSpan.Today);
 
-            _view.Boards.OnNext(ScoreboardBoard.Country);
+            _view.Boards.OnNext(LeaderboardRegion.Country);
 
-            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.Country));
+            Assert.That(_view.Board, Is.EqualTo(LeaderboardRegion.Country));
             Assert.That(_view.Tab, Is.EqualTo(LeaderboardSpan.Today));
             Assert.That(_service.Targets[^1], Is.EqualTo(Brazil));
             Assert.That(_service.Asked[^1], Is.EqualTo(LeaderboardSpan.Today));
@@ -117,9 +117,9 @@ namespace BalloonParty.Tests.Game
         {
             _scoreboard.Open();
 
-            _view.Boards.OnNext(ScoreboardBoard.Country);
+            _view.Boards.OnNext(LeaderboardRegion.Country);
 
-            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.World));
+            Assert.That(_view.Board, Is.EqualTo(LeaderboardRegion.World));
             Assert.That(_service.Targets, Is.EqualTo(new[] { World }));
         }
 
@@ -128,12 +128,12 @@ namespace BalloonParty.Tests.Game
         {
             WithCountry("BR");
             _scoreboard.Open();
-            _view.Boards.OnNext(ScoreboardBoard.Country);
+            _view.Boards.OnNext(LeaderboardRegion.Country);
             _scoreboard.Close();
 
             _scoreboard.Open();
 
-            Assert.That(_view.Board, Is.EqualTo(ScoreboardBoard.Country));
+            Assert.That(_view.Board, Is.EqualTo(LeaderboardRegion.Country));
             Assert.That(_service.Targets[^1], Is.EqualTo(Brazil));
         }
 
@@ -424,14 +424,14 @@ namespace BalloonParty.Tests.Game
 
         private sealed class FakeView : IScoreboardView
         {
-            internal readonly Subject<ScoreboardBoard> Boards = new();
+            internal readonly Subject<LeaderboardRegion> Boards = new();
             internal readonly Subject<LeaderboardSpan> Tabs = new();
             internal readonly Subject<Unit> SignIn = new();
             internal readonly Subject<Unit> Done = new();
 
             internal bool Shown { get; private set; }
             internal string Country { get; private set; }
-            internal ScoreboardBoard Board { get; private set; }
+            internal LeaderboardRegion Board { get; private set; }
             internal LeaderboardSpan Tab { get; private set; }
             internal IReadOnlyList<ScoreboardRow> Rows { get; private set; }
             internal bool HasPinned { get; private set; }
@@ -439,7 +439,7 @@ namespace BalloonParty.Tests.Game
             internal string State { get; private set; }
             internal bool OffersSignIn { get; private set; }
 
-            public IObservable<ScoreboardBoard> BoardChosen => Boards;
+            public IObservable<LeaderboardRegion> BoardChosen => Boards;
 
             public IObservable<LeaderboardSpan> TabChosen => Tabs;
 
@@ -462,7 +462,7 @@ namespace BalloonParty.Tests.Game
                 Country = country;
             }
 
-            public void ShowBoard(ScoreboardBoard board)
+            public void ShowBoard(LeaderboardRegion board)
             {
                 Board = board;
             }
