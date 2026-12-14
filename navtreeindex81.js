@@ -1,5 +1,11 @@
 var NAVTREEINDEX81 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4025a5bfa923433b45898efa81d2eac5":[5,0,0,6,11,22,1],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4025a5bfa923433b45898efa81d2eac5":[6,0,0,6,11,22,1],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a43cf9e02c385390b18860d733e3e0c8d":[5,0,0,6,11,22,2],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a43cf9e02c385390b18860d733e3e0c8d":[6,0,0,6,11,22,2],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a49ea3bb03bce1b27f082a451e9b8077b":[5,0,0,6,11,22,13],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a49ea3bb03bce1b27f082a451e9b8077b":[6,0,0,6,11,22,13],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4a0f5dd0765fa644df42a74ad7712a3d":[5,0,0,6,11,22,6],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4a0f5dd0765fa644df42a74ad7712a3d":[6,0,0,6,11,22,6],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a63a66531fe545ce3187eb026a666b43f":[5,0,0,6,11,22,9],
@@ -243,11 +249,5 @@ var NAVTREEINDEX81 =
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af688c3012e5dd6cba7b3f1ace2d35617":[5,0,0,6,12,5,55],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af688c3012e5dd6cba7b3f1ace2d35617":[6,0,0,6,12,5,55],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af6b57fbee98d4ba9aa01827667ab247f":[5,0,0,6,12,5,15],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af6b57fbee98d4ba9aa01827667ab247f":[6,0,0,6,12,5,15],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af845a6d27c4a7b648a92dcdb1469b73d":[5,0,0,6,12,5,34],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af845a6d27c4a7b648a92dcdb1469b73d":[6,0,0,6,12,5,34],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af9bdebc79b614933a6f1dc8f8e3507ee":[5,0,0,6,12,5,37],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af9bdebc79b614933a6f1dc8f8e3507ee":[6,0,0,6,12,5,37],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#afeccbbab6ff40026d0da42ea41b9c3c1":[5,0,0,6,12,5,57],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#afeccbbab6ff40026d0da42ea41b9c3c1":[6,0,0,6,12,5,57]
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#af6b57fbee98d4ba9aa01827667ab247f":[6,0,0,6,12,5,15]
 };

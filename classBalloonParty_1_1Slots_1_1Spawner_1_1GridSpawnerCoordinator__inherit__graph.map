@@ -1,5 +1,5 @@
 <map id="BalloonParty.Slots.Spawner.GridSpawnerCoordinator" name="BalloonParty.Slots.Spawner.GridSpawnerCoordinator">
-<area shape="rect" id="Node000001" title=" " alt="" coords="89,191,289,235"/>
+<area shape="rect" id="Node000001" title="Lays out the board: the first time once the game shows, and again on every run reset." alt="" coords="89,191,289,235"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,106,90,134"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,140,157,189,153,191,80,145"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="114,106,264,134"/>

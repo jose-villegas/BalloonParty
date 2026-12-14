@@ -2170,7 +2170,7 @@
 <!-- Node333 -->
 <g id="Node000333" class="node">
 <title>Node333</title>
-<g id="a_Node000333"><a xlink:href="classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" target="_top" xlink:title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains or t...">
+<g id="a_Node000333"><a xlink:href="classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" target="_top" xlink:title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains,...">
 <polygon fill="white" stroke="#666666" points="808,-11438.5 639,-11438.5 639,-11405 808,-11405 808,-11438.5"/>
 <text xml:space="preserve" text-anchor="start" x="647" y="-11425" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Cinematics.</text>
 <text xml:space="preserve" text-anchor="middle" x="723.5" y="-11412.25" font-family="Helvetica,sans-Serif" font-size="10.00">HeartDrainCinematic</text>
@@ -3098,7 +3098,7 @@
 <!-- Node316 -->
 <g id="Node000316" class="node">
 <title>Node316</title>
-<g id="a_Node000316"><a xlink:href="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" target="_top" xlink:title=" ">
+<g id="a_Node000316"><a xlink:href="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" target="_top" xlink:title="Lays out the board: the first time once the game shows, and again on every run reset.">
 <polygon fill="white" stroke="#666666" points="798.62,-10111.5 648.38,-10111.5 648.38,-10078 798.62,-10078 798.62,-10111.5"/>
 <text xml:space="preserve" text-anchor="start" x="656.38" y="-10098" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Slots.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="723.5" y="-10085.25" font-family="Helvetica,sans-Serif" font-size="10.00">GridSpawnerCoordinator</text>

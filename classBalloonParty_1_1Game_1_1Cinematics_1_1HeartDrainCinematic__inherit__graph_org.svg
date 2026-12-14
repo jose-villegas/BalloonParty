@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains or t...">
+<g id="a_Node000001"><a xlink:title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains,...">
 <polygon fill="#999999" stroke="#666666" points="483,-59.5 314,-59.5 314,-26 483,-26 483,-59.5"/>
 <text xml:space="preserve" text-anchor="start" x="322" y="-46" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Cinematics.</text>
 <text xml:space="preserve" text-anchor="middle" x="398.5" y="-33.25" font-family="Helvetica,sans-Serif" font-size="10.00">HeartDrainCinematic</text>

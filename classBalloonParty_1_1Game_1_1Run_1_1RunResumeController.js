@@ -14,7 +14,7 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunResumeController =
     [ "_pendingLoss", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a5deab94ca3b48273db908df895179361", null ],
     [ "_request", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a78889732a9564c932dd40687cf93f89d", null ],
     [ "_resumed", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#ac031d0e96615e23ffabcda9f02f6b4b8", null ],
-    [ "_returned", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a6d53fecbe36a870e225420e51400eb34", null ],
+    [ "_returnPending", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a0e267451937248440c232e49aece5acc", null ],
     [ "_runController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#afd437df010153878cd7890945e793973", null ],
     [ "_save", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a514fa6aac643451fe14a0ce26d3c24b9", null ],
     [ "_staging", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a2959e578cf86802412149bbfb5294aeb", null ],

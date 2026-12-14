@@ -1,5 +1,7 @@
 var NAVTREEINDEX36 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a688e8cfd3650093a3eee51dc10d95830":[5,0,0,3,3,0,3],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a688e8cfd3650093a3eee51dc10d95830":[6,0,0,3,3,0,3],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a6a20b7e8e18ae9c3996cc23af85489f5":[5,0,0,3,3,0,10],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a6a20b7e8e18ae9c3996cc23af85489f5":[6,0,0,3,3,0,10],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a70c7816ef72c871fbd15a36b3587fe33":[5,0,0,3,3,0,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX36 =
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#a5cfd257fa95ff5a96cf873c28bec92ba":[5,0,0,3,4,7,6],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#a5cfd257fa95ff5a96cf873c28bec92ba":[6,0,0,3,4,7,6],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#a9d533836a63378eabbfaf571cdcbc84a":[5,0,0,3,4,7,3],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#a9d533836a63378eabbfaf571cdcbc84a":[6,0,0,3,4,7,3],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#aa86b955fa62015c1be9e717fc60b7cdf":[5,0,0,3,4,7,7],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#aa86b955fa62015c1be9e717fc60b7cdf":[6,0,0,3,4,7,7]
+"classBalloonParty_1_1Configuration_1_1Editor_1_1PaintProfileDrawer.html#a9d533836a63378eabbfaf571cdcbc84a":[6,0,0,3,4,7,3]
 };

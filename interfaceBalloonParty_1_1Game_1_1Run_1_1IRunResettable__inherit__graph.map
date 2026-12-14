@@ -36,7 +36,7 @@
 <area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="113,1462,127,1395,154,1312,173,1268,197,1226,225,1186,258,1152,278,1140,275,1144,261,1156,229,1190,201,1229,178,1271,159,1314,133,1397,118,1463"/>
 <area shape="rect" id="Node000019" href="$classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html" title="Queues a reveal for each card the player wins: a level&#45;up&#39;s card as it&#39;s held (UpgradeCardHeldMessage..." alt="" coords="266,1166,494,1211"/>
 <area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="117,1462,136,1408,165,1343,205,1278,230,1247,258,1221,279,1209,276,1214,261,1225,234,1251,209,1281,169,1346,141,1410,122,1464"/>
-<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains or t..." alt="" coords="267,1236,492,1280"/>
+<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains,..." alt="" coords="267,1236,492,1280"/>
 <area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="124,1464,146,1423,176,1376,213,1330,258,1290,282,1279,279,1283,261,1295,217,1334,180,1380,150,1426,129,1465"/>
 <area shape="rect" id="Node000021" href="$classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html" title="Heart trails currently in flight; launch order preserved so [0] is the next to land." alt="" coords="282,1305,478,1350"/>
 <area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="136,1465,189,1411,223,1383,258,1360,286,1348,283,1352,261,1364,226,1387,193,1415,140,1468"/>
@@ -90,6 +90,6 @@
 <area shape="poly" id="edge46_Node000001_Node000047" title=" " alt="" coords="111,1535,128,1828,157,2268,178,2490,202,2687,230,2837,246,2887,262,2918,276,2931,296,2943,290,2942,273,2935,258,2921,241,2889,225,2838,197,2688,172,2491,152,2268,123,1829,111,1541"/>
 <area shape="rect" id="Node000028" href="$classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html" title="MessagePipe publishes synchronously, so the board is empty by the time ResetRun returns." alt="" coords="548,1686,763,1731"/>
 <area shape="poly" id="edge27_Node000027_Node000028" title=" " alt="" coords="503,1725,550,1720,546,1724,506,1730"/>
-<area shape="rect" id="Node000029" href="$classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" title=" " alt="" coords="556,1756,756,1800"/>
+<area shape="rect" id="Node000029" href="$classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" title="Lays out the board: the first time once the game shows, and again on every run reset." alt="" coords="556,1756,756,1800"/>
 <area shape="poly" id="edge28_Node000027_Node000029" title=" " alt="" coords="503,1756,558,1764,553,1767,506,1761"/>
 </map>

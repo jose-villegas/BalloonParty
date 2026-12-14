@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic =
 [
-    [ "HeartDrainCinematic", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#adf72ef7b4539c5169ecc16d20af8e804", null ],
+    [ "HeartDrainCinematic", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#a3720b129e852abd4c7868ba5ef481835", null ],
     [ "BuildConfig", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#abbd25ff3b09018d9c59634d22835a228", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#a21911b313d1683912c4c9131151398da", null ],
     [ "OnDispose", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#ae5b35ff1200d42789a941ed1eba7b8dc", null ],
@@ -13,6 +13,7 @@ var classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic =
     [ "_maxSeconds", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#af08c0af0f0a9be11d07b0a9742d118c2", null ],
     [ "_minGapSeconds", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#ae5e4637b298956c4f4cfb645fb54270d", null ],
     [ "_overflow", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#a050162049382e6d81f0a35308c81382a", null ],
+    [ "_pause", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#ad39fb0449696869fae5f988cc5018529", null ],
     [ "_runner", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35", null ],
     [ "_subscription", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#abc4cf30e7e32dc4c274f4b26fd163a57", null ],
     [ "_tracker", "classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html#ab8436831c3d945e2a924915111735959", null ],

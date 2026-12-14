@@ -1,17 +1,18 @@
 <map id="BalloonParty.Slots.Spawner.GridSpawnerCoordinator" name="BalloonParty.Slots.Spawner.GridSpawnerCoordinator">
-<area shape="rect" id="Node000001" title=" " alt="" coords="671,66,871,111"/>
+<area shape="rect" id="Node000001" title="Lays out the board: the first time once the game shows, and again on every run reset." alt="" coords="671,109,871,154"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="431,5,516,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="530,30,675,65,669,66,530,35"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="530,28,584,43,660,74,729,108,723,108,658,79,582,48,530,33"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="398,57,548,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="564,74,673,82,668,83,564,79"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="561,86,673,111,668,111,561,91"/>
 <area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html" title="Marks a resettable whose work is board population/teardown (clearing or respawning actors),..." alt="" coords="364,109,583,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="598,111,673,102,668,103,599,116"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="17,109,224,154"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="239,129,366,130,361,132,240,134"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="598,129,673,131,668,132,599,134"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="17,105,224,150"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="239,126,366,129,361,131,240,131"/>
 <area shape="rect" id="Node000006" href="$classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html" title=" " alt="" coords="372,178,574,223"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="563,170,582,163,715,112,721,111,584,168,564,175"/>
-<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1IReadyGate.html" title="Blocks a caller until some external condition allows it to proceed; &quot;ready&quot; is implementation&#45;defined..." alt="" coords="5,181,236,209"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="251,194,374,198,369,200,251,200"/>
-<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html" title="Injectable seam over the static Navigation, testable without global state." alt="" coords="24,233,217,278"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="232,235,374,216,369,217,233,241"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="587,171,670,155,675,154,588,177"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1IReadyGate.html" title="Blocks a caller until some external condition allows it to proceed; &quot;ready&quot; is implementation&#45;defined..." alt="" coords="5,173,236,201"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="251,189,374,196,369,197,251,195"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html" title="Injectable seam over the static Navigation, testable without global state." alt="" coords="24,236,217,280"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="233,271,311,276,400,277,492,269,582,250,630,230,674,204,742,155,748,153,677,209,632,235,584,255,493,274,400,282,311,282,233,276"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="232,237,374,216,369,217,233,242"/>
 </map>

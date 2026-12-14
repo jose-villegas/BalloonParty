@@ -1,5 +1,7 @@
 var NAVTREEINDEX35 =
 {
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a00317bce7802ac5c2e64d8793800f0ce":[5,0,0,3,2,0,32],
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a00317bce7802ac5c2e64d8793800f0ce":[6,0,0,3,2,0,32],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a009f690811994b15b54f58745cd865aa":[5,0,0,3,2,0,14],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a009f690811994b15b54f58745cd865aa":[6,0,0,3,2,0,14],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a00f2b33170eb74ca0f4966e5dd834ba2":[5,0,0,3,2,0,41],
@@ -247,7 +249,5 @@ var NAVTREEINDEX35 =
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a442b06275d4195869e993ffc837f38b6":[5,0,0,3,3,0,8],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a442b06275d4195869e993ffc837f38b6":[6,0,0,3,3,0,8],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a4efb6b106938b1d592202e4776fd4b0b":[5,0,0,3,3,0,11],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a4efb6b106938b1d592202e4776fd4b0b":[6,0,0,3,3,0,11],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a688e8cfd3650093a3eee51dc10d95830":[5,0,0,3,3,0,3],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a688e8cfd3650093a3eee51dc10d95830":[6,0,0,3,3,0,3]
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html#a4efb6b106938b1d592202e4776fd4b0b":[6,0,0,3,3,0,11]
 };

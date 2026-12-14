@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.Cinematics.HeartDrainCinematic" name="BalloonParty.Game.Cinematics.HeartDrainCinematic">
-<area shape="rect" id="Node000001" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains or t..." alt="" coords="424,57,649,102"/>
+<area shape="rect" id="Node000001" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains,..." alt="" coords="424,57,649,102"/>
 <area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematicProducer.html" title="Shared shape for the producers that drive a CameraRigCinematic: builds the runner from BuildConfig on..." alt="" coords="151,22,376,67"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="391,58,426,65,421,65,391,63"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="12,5,96,33"/>

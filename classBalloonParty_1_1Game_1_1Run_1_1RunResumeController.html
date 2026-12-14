@@ -170,8 +170,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a78889732a9564c932dd40687cf93f89d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac031d0e96615e23ffabcda9f02f6b4b8" id="r_ac031d0e96615e23ffabcda9f02f6b4b8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac031d0e96615e23ffabcda9f02f6b4b8">_resumed</a></td></tr>
 <tr class="separator:ac031d0e96615e23ffabcda9f02f6b4b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6d53fecbe36a870e225420e51400eb34" id="r_a6d53fecbe36a870e225420e51400eb34"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6d53fecbe36a870e225420e51400eb34">_returned</a></td></tr>
-<tr class="separator:a6d53fecbe36a870e225420e51400eb34"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0e267451937248440c232e49aece5acc" id="r_a0e267451937248440c232e49aece5acc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e267451937248440c232e49aece5acc">_returnPending</a></td></tr>
+<tr class="separator:a0e267451937248440c232e49aece5acc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd437df010153878cd7890945e793973" id="r_afd437df010153878cd7890945e793973"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunController.html">RunController</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd437df010153878cd7890945e793973">_runController</a></td></tr>
 <tr class="separator:afd437df010153878cd7890945e793973"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a514fa6aac643451fe14a0ce26d3c24b9" id="r_a514fa6aac643451fe14a0ce26d3c24b9"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSave.html">IRunSave</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a514fa6aac643451fe14a0ce26d3c24b9">_save</a></td></tr>
@@ -183,7 +183,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Takes the launch screen's Continue (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResumeRequest.html" title="The launch screen&#39;s Continue, handed to the game scope.">IRunResumeRequest</a>) and resumes the saved run while the launch screen is still up: stages it as a retry of its level that spends no retry, and resets the run. </p>
-<p>A run saved on the game-over screen goes back to it once the game shows. Leaving the launch screen any other way starts a new run, which drops the save. Back on the launch screen from a run (Quit, in the settings menu), it takes the choice again: Continue resumes the save, and the other way out starts a new run as the game shows, in place of the one left behind. Restart level (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a>) resumes the save in play. </p>
+<p>A run saved on the game-over screen goes back to it once the game shows. Leaving the launch screen any other way starts a new run, which drops the save. Back on the launch screen from a run (Quit, in the settings menu or on the game-over screen), it puts the game back as boot shows it, the save kept (<a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a19d6b84226ed11d283a64457136d1dfe">RunController.ReturnToLaunch</a>), and takes the choice again: Continue resumes the save, and the other way out goes on with the fresh run the return left. Restart level (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a>) resumes the save in play. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a97b3c019605bacfdddb87c6fe12a3b86" name="a97b3c019605bacfdddb87c6fe12a3b86"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a97b3c019605bacfdddb87c6fe12a3b86">&#9670;&#160;</a></span>RunResumeController()</h2>
@@ -503,8 +503,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a6d53fecbe36a870e225420e51400eb34" name="a6d53fecbe36a870e225420e51400eb34"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6d53fecbe36a870e225420e51400eb34">&#9670;&#160;</a></span>_returned</h2>
+<a id="a0e267451937248440c232e49aece5acc" name="a0e267451937248440c232e49aece5acc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0e267451937248440c232e49aece5acc">&#9670;&#160;</a></span>_returnPending</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -513,7 +513,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool BalloonParty.Game.Run.RunResumeController._returned</td>
+          <td class="memname">bool BalloonParty.Game.Run.RunResumeController._returnPending</td>
         </tr>
       </table>
   </td>

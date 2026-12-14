@@ -1,5 +1,7 @@
 var NAVTREEINDEX40 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a8324500e0315c85a02c2483fe5999b50":[5,0,0,3,5,31,1],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a8324500e0315c85a02c2483fe5999b50":[6,0,0,3,5,31,1],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a87dd57f8d26702229ea406f13b1fa0fc":[5,0,0,3,5,31,49],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a87dd57f8d26702229ea406f13b1fa0fc":[6,0,0,3,5,31,49],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a914c82ac482d54e8933fe7b0a23a40a4":[5,0,0,3,5,31,35],
@@ -247,7 +249,5 @@ var NAVTREEINDEX40 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a2824884f0adeff9fac44ac7d962bea11":[5,0,0,3,5,35,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a2824884f0adeff9fac44ac7d962bea11":[6,0,0,3,5,35,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a28e4f9c8cc1ec917f12f1974ef91674d":[5,0,0,3,5,35,12],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a28e4f9c8cc1ec917f12f1974ef91674d":[6,0,0,3,5,35,12],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a2be945bf0d924e5f371fd97343f27193":[5,0,0,3,5,35,4],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a2be945bf0d924e5f371fd97343f27193":[6,0,0,3,5,35,4]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a28e4f9c8cc1ec917f12f1974ef91674d":[6,0,0,3,5,35,12]
 };

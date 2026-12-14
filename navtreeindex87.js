@@ -1,5 +1,11 @@
 var NAVTREEINDEX87 =
 {
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529ce":[5,0,0,7,5,12,0],
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529ce":[6,0,0,7,5,12,0],
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529cea18ab95fdd7df3279ca8d840790f8bd91":[5,0,0,7,5,12,0,1],
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529cea18ab95fdd7df3279ca8d840790f8bd91":[6,0,0,7,5,12,0,1],
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529cea4744ccf98ed9fcec2a3224ebb13333ed":[5,0,0,7,5,12,0,0],
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529cea4744ccf98ed9fcec2a3224ebb13333ed":[6,0,0,7,5,12,0,0],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529ceace2c8aed9c2fa0cfbed56cbda4d8bf07":[5,0,0,7,5,12,0,2],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a02afcfe0a1dbd28a930a2c9cf08529ceace2c8aed9c2fa0cfbed56cbda4d8bf07":[6,0,0,7,5,12,0,2],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a059a74b5469002d4e3f89fa8e8e6728d":[5,0,0,7,5,12,55],
@@ -243,11 +249,5 @@ var NAVTREEINDEX87 =
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a6aeb31f6b9e05b8f3a5e747f4a1addaf":[5,0,0,7,26,17],
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a6aeb31f6b9e05b8f3a5e747f4a1addaf":[6,0,0,7,26,17],
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8cc30c812c8d2ad984c07dc4add592f2":[5,0,0,7,26,10],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8cc30c812c8d2ad984c07dc4add592f2":[6,0,0,7,26,10],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8dbb18639fcfd001eac40f6830cd4093":[5,0,0,7,26,25],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8dbb18639fcfd001eac40f6830cd4093":[6,0,0,7,26,25],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a90bfc3462594121b6baf659245b2bc69":[5,0,0,7,26,24],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a90bfc3462594121b6baf659245b2bc69":[6,0,0,7,26,24],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#aa885c372eda8aaee9e24399190793eb6":[5,0,0,7,26,12],
-"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#aa885c372eda8aaee9e24399190793eb6":[6,0,0,7,26,12]
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8cc30c812c8d2ad984c07dc4add592f2":[6,0,0,7,26,10]
 };

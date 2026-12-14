@@ -1,5 +1,7 @@
 var NAVTREEINDEX51 =
 {
+"classBalloonParty_1_1Editor_1_1AndroidResolverManual.html":[5,0,0,5,10],
+"classBalloonParty_1_1Editor_1_1AndroidResolverManual.html":[6,0,0,5,10],
 "classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a079ee562b7088ca6e3ba62059ccdcfde":[5,0,0,5,10,0],
 "classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a079ee562b7088ca6e3ba62059ccdcfde":[6,0,0,5,10,0],
 "classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a24ef561652583747f6c5a30600fddc49":[5,0,0,5,10,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX51 =
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a6fc59600f8d42f2f3d24e9e9972f0fb9":[5,0,0,5,0,3,2],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a6fc59600f8d42f2f3d24e9e9972f0fb9":[6,0,0,5,0,3,2],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a84d98ada3ae83948bd7d3a9f374fb01e":[5,0,0,5,0,3,11],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a84d98ada3ae83948bd7d3a9f374fb01e":[6,0,0,5,0,3,11],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a8e1e26b54628700a4650c2a109f26fcd":[5,0,0,5,0,3,5],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a8e1e26b54628700a4650c2a109f26fcd":[6,0,0,5,0,3,5]
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#a84d98ada3ae83948bd7d3a9f374fb01e":[6,0,0,5,0,3,11]
 };

@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Shared shape for the producers that drive a CameraRigCinematic: builds the runner from BuildConfig on..." alt="" coords="151,75,376,119"/>
 <area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html" title="The loss ceremony, split around the GameOver screen (mirrors the level&#45;up flow): a slow&#45;mo push&#45;in ov..." alt="" coords="424,5,649,50"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="368,68,448,50,443,51,370,73"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains or t..." alt="" coords="424,75,649,119"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainCinematic.html" title="Begins on a wave&#45;damage event, follows the heart trail in slow&#45;mo, and ends when the pile drains,..." alt="" coords="424,75,649,119"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="391,94,426,97,421,97,392,100"/>
 <area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html" title="Follows the tipping projectile during Window A (claim → first wall), then hands off to the popup and ..." alt="" coords="424,144,649,189"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="369,121,448,143,443,143,369,126"/>

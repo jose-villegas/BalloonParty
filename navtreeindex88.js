@@ -1,5 +1,11 @@
 var NAVTREEINDEX88 =
 {
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8dbb18639fcfd001eac40f6830cd4093":[5,0,0,7,26,25],
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a8dbb18639fcfd001eac40f6830cd4093":[6,0,0,7,26,25],
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a90bfc3462594121b6baf659245b2bc69":[5,0,0,7,26,24],
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#a90bfc3462594121b6baf659245b2bc69":[6,0,0,7,26,24],
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#aa885c372eda8aaee9e24399190793eb6":[5,0,0,7,26,12],
+"classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#aa885c372eda8aaee9e24399190793eb6":[6,0,0,7,26,12],
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#ac58163f8b5cb955ff60810883bf14a2b":[5,0,0,7,26,26],
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#ac58163f8b5cb955ff60810883bf14a2b":[6,0,0,7,26,26],
 "classBalloonParty_1_1Item_1_1ProjectileFacingRotator.html#acce03f43e468de8d3d9ddd91d3aa0b28":[5,0,0,7,26,9],
@@ -243,11 +249,5 @@ var NAVTREEINDEX88 =
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a4c0a5f490cbf8739c3b3cd54e27ede9e":[5,0,0,7,31,1],
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a4c0a5f490cbf8739c3b3cd54e27ede9e":[6,0,0,7,31,1],
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a4d9c2b73caef32fe5c7f716fe04a46ee":[5,0,0,7,31,0],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a4d9c2b73caef32fe5c7f716fe04a46ee":[6,0,0,7,31,0],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a51bbec616ccb51aa538b964cba83ad45":[5,0,0,7,31,5],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a51bbec616ccb51aa538b964cba83ad45":[6,0,0,7,31,5],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a54519a2e8c9ee6de6e17b9eeb20a9777":[5,0,0,7,31,18],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a54519a2e8c9ee6de6e17b9eeb20a9777":[6,0,0,7,31,18],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a565d39544426ee2ff9ad6a0fbf348845":[5,0,0,7,31,8],
-"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a565d39544426ee2ff9ad6a0fbf348845":[6,0,0,7,31,8]
+"classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a4d9c2b73caef32fe5c7f716fe04a46ee":[6,0,0,7,31,0]
 };

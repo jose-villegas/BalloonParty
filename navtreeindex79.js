@@ -1,5 +1,11 @@
 var NAVTREEINDEX79 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0b3660005b58f5ba5256212ee1fa2f94":[5,0,0,6,11,7,35],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0b3660005b58f5ba5256212ee1fa2f94":[6,0,0,6,11,7,35],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0b4666d62c3072f923a03350cef7043a":[5,0,0,6,11,7,3],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0b4666d62c3072f923a03350cef7043a":[6,0,0,6,11,7,3],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0c4bc6eb9c4ae64da0310548b3bdc79a":[5,0,0,6,11,7,118],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0c4bc6eb9c4ae64da0310548b3bdc79a":[6,0,0,6,11,7,118],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0e02bb140ea2abff5456d2d54efe36bc":[5,0,0,6,11,7,40],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a0e02bb140ea2abff5456d2d54efe36bc":[6,0,0,6,11,7,40],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a11eb8f1744d9b5d538b016668ecce6fe":[5,0,0,6,11,7,22],
@@ -243,11 +249,5 @@ var NAVTREEINDEX79 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aa67d699921361856e8b59fd32e8cf97e":[5,0,0,6,11,7,0,3],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aa67d699921361856e8b59fd32e8cf97e":[6,0,0,6,11,7,0,3],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#abce2a5115e852985d1bd5dc693c25eb8":[5,0,0,6,11,7,0,1],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#abce2a5115e852985d1bd5dc693c25eb8":[6,0,0,6,11,7,0,1],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aeea9d4f798ad5b8eec329942990c76e7":[5,0,0,6,11,7,0,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aeea9d4f798ad5b8eec329942990c76e7":[6,0,0,6,11,7,0,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html":[5,0,0,6,11,13],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html":[6,0,0,6,11,13],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[5,0,0,6,11,13,1],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[6,0,0,6,11,13,1]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#abce2a5115e852985d1bd5dc693c25eb8":[6,0,0,6,11,7,0,1]
 };

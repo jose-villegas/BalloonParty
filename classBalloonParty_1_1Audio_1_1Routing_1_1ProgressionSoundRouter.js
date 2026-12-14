@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter =
 [
-    [ "ProgressionSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a056162cc05e2015af62108e5069ef435", null ],
+    [ "ProgressionSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a892513e6f299e3b0f2ee040219003144", null ],
     [ "Dispose", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#ad3266168fdc405081b7b453293a284cd", null ],
     [ "OnAscendStarted", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#adae276bee5b87c9ea73c5b3942112b51", null ],
     [ "OnBoardClear", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a76bed499d0c459f98a3de71691fbb273", null ],
@@ -28,6 +28,7 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter =
     [ "_levelUpFillSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#aa7e224b384d82843025c707a4c111933", null ],
     [ "_levelUpSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a09df4c5a0802ab255b83741cd60f276c", null ],
     [ "_melodic", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#af13f25266f159d5e358ec919485fa0d4", null ],
+    [ "_navigation", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#ae937ff4c9ab95463aac1d20a1291b39d", null ],
     [ "_palette", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a340538ec6100b7d577e94c930390c818", null ],
     [ "_player", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a5dac8a9ffc3ccb05bc1b5a23abd55e9d", null ],
     [ "_progressBarCompletedSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#abc71c8b2dfba7698d10cc6b1370e0a9d", null ],

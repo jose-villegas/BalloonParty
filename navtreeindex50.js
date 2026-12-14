@@ -1,5 +1,7 @@
 var NAVTREEINDEX50 =
 {
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4a5e44ef89845b386186cd9830973f6c":[5,0,0,4,9,35],
+"classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4a5e44ef89845b386186cd9830973f6c":[6,0,0,4,9,35],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4e7533858839be9d623fe3749f22eded":[5,0,0,4,9,21],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a4e7533858839be9d623fe3749f22eded":[6,0,0,4,9,21],
 "classBalloonParty_1_1Display_1_1EffectsMapCompositor.html#a5a80112386ba0c587dd0dca3db2028cd":[5,0,0,4,9,34],
@@ -247,7 +249,5 @@ var NAVTREEINDEX50 =
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#af101d81473238b872b56f3dae76c502b":[5,0,0,4,15,8],
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#af101d81473238b872b56f3dae76c502b":[6,0,0,4,15,8],
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#af78ef629c50a12e9521ab577a53e78f4":[5,0,0,4,15,40],
-"classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#af78ef629c50a12e9521ab577a53e78f4":[6,0,0,4,15,40],
-"classBalloonParty_1_1Editor_1_1AndroidResolverManual.html":[5,0,0,5,10],
-"classBalloonParty_1_1Editor_1_1AndroidResolverManual.html":[6,0,0,5,10]
+"classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#af78ef629c50a12e9521ab577a53e78f4":[6,0,0,4,15,40]
 };

@@ -8,7 +8,7 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder =
     [ "RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#abdd331585b230da1c13902a4985be2ad", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#aa37f3ce873461a4c259fbe44cc34560f", null ],
     [ "OnGameOver", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a332d3f98d5f929b093ba000195b57f0e", null ],
-    [ "OnRunReset", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a850541757016ee875e6608b87fac2997", null ],
+    [ "OnRunReset", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a2b31df996731a4bf17fffde4a6d19da1", null ],
     [ "ResetRun", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#ad58e25a6b323157589a4085acc02fbd2", null ],
     [ "SaveLevelStart", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a37370bc5e9ae1b2a7ab3e1d9b1b5dc67", null ],
     [ "Snapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a2b4af93313be6e5cc152e56aa6befd30", null ],

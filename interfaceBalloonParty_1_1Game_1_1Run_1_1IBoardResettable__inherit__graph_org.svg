@@ -40,7 +40,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" target="_top" xlink:title=" ">
+<g id="a_Node000004"><a xlink:href="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html" target="_top" xlink:title="Lays out the board: the first time once the game shows, and again on every run reset.">
 <polygon fill="white" stroke="#666666" points="547.12,-33.5 396.88,-33.5 396.88,0 547.12,0 547.12,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="404.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Slots.Spawner.</text>
 <text xml:space="preserve" text-anchor="middle" x="472" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">GridSpawnerCoordinator</text>

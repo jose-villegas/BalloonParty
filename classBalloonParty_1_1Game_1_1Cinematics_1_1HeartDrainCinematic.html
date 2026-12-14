@@ -120,7 +120,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Cinematics_1_1HeartDrainC
 </div><!--header-->
 <div class="contents">
 
-<p>Begins on a wave-damage event, follows the heart trail in slow-mo, and ends when the pile drains or the run ends.  
+<p>Begins on a wave-damage event, follows the heart trail in slow-mo, and ends when the pile drains, the run ends or the settings menu opens over it (the camera eases back to rest behind the menu).  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Cinematics.HeartDrainCinematic:</div>
@@ -175,8 +175,8 @@ Protected Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:adf72ef7b4539c5169ecc16d20af8e804" id="r_adf72ef7b4539c5169ecc16d20af8e804"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf72ef7b4539c5169ecc16d20af8e804">HeartDrainCinematic</a> (<a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicDirector.html">CinematicDirector</a> director, <a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html">CinematicCameraRig</a> rig, <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1TimeScaleService.html">TimeScaleService</a> timeScale, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html">ICinematicsSettings</a> settings, <a class="el" href="classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html">HeartTrailTracker</a> tracker, <a class="el" href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html">RejectedBalloonEffect</a> overflow, ISubscriber&lt; <a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1WaveDamageMessage.html">WaveDamageMessage</a> &gt; waveDamageSubscriber)</td></tr>
-<tr class="separator:adf72ef7b4539c5169ecc16d20af8e804"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3720b129e852abd4c7868ba5ef481835" id="r_a3720b129e852abd4c7868ba5ef481835"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3720b129e852abd4c7868ba5ef481835">HeartDrainCinematic</a> (<a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicDirector.html">CinematicDirector</a> director, <a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html">CinematicCameraRig</a> rig, <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1TimeScaleService.html">TimeScaleService</a> timeScale, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html">ICinematicsSettings</a> settings, <a class="el" href="classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html">HeartTrailTracker</a> tracker, <a class="el" href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html">RejectedBalloonEffect</a> overflow, ISubscriber&lt; <a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1WaveDamageMessage.html">WaveDamageMessage</a> &gt; waveDamageSubscriber, <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a> pause)</td></tr>
+<tr class="separator:a3720b129e852abd4c7868ba5ef481835"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -202,6 +202,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ae5e4637b298956c4f4cfb645fb54270d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a050162049382e6d81f0a35308c81382a" id="r_a050162049382e6d81f0a35308c81382a"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html">RejectedBalloonEffect</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a050162049382e6d81f0a35308c81382a">_overflow</a></td></tr>
 <tr class="separator:a050162049382e6d81f0a35308c81382a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad39fb0449696869fae5f988cc5018529" id="r_ad39fb0449696869fae5f988cc5018529"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad39fb0449696869fae5f988cc5018529">_pause</a></td></tr>
+<tr class="separator:ad39fb0449696869fae5f988cc5018529"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd4bf8f3b0997fb44a6da1b1430daf35" id="r_afd4bf8f3b0997fb44a6da1b1430daf35"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematic.html">CameraRigCinematic</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematicProducer.html#afd4bf8f3b0997fb44a6da1b1430daf35">_runner</a></td></tr>
 <tr class="separator:afd4bf8f3b0997fb44a6da1b1430daf35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abc4cf30e7e32dc4c274f4b26fd163a57" id="r_abc4cf30e7e32dc4c274f4b26fd163a57"><td class="memItemLeft" align="right" valign="top">IDisposable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc4cf30e7e32dc4c274f4b26fd163a57">_subscription</a></td></tr>
@@ -212,11 +214,11 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a5e5b0c72ebe92a871dbdf262752889fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Begins on a wave-damage event, follows the heart trail in slow-mo, and ends when the pile drains or the run ends. </p>
-<p>At most one per <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html#a3098f6fef4c88e6170dcbdb90698edb0" title="Least real time between two heart-drain cinematics.">ICinematicsSettings.HeartDrainMinGapSeconds</a>: with lines on a clock a full board loses hearts every few seconds, and a camera move each time would take the game away from the player. </p>
+<div class="textblock"><p>Begins on a wave-damage event, follows the heart trail in slow-mo, and ends when the pile drains, the run ends or the settings menu opens over it (the camera eases back to rest behind the menu). </p>
+<p>A run reset stops it at once, the camera back at rest: the return to the launch screen shows the world through the same camera. At most one per <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html#a3098f6fef4c88e6170dcbdb90698edb0" title="Least real time between two heart-drain cinematics.">ICinematicsSettings.HeartDrainMinGapSeconds</a>: with lines on a clock a full board loses hearts every few seconds, and a camera move each time would take the game away from the player. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="adf72ef7b4539c5169ecc16d20af8e804" name="adf72ef7b4539c5169ecc16d20af8e804"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adf72ef7b4539c5169ecc16d20af8e804">&#9670;&#160;</a></span>HeartDrainCinematic()</h2>
+<a id="a3720b129e852abd4c7868ba5ef481835" name="a3720b129e852abd4c7868ba5ef481835"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3720b129e852abd4c7868ba5ef481835">&#9670;&#160;</a></span>HeartDrainCinematic()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -257,7 +259,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ISubscriber&lt; <a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1WaveDamageMessage.html">WaveDamageMessage</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>waveDamageSubscriber</em></span>&#160;)</td>
+          <td class="paramtype">ISubscriber&lt; <a class="el" href="structBalloonParty_1_1Shared_1_1Messages_1_1WaveDamageMessage.html">WaveDamageMessage</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>waveDamageSubscriber</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a></td>          <td class="paramname"><span class="paramname"><em>pause</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -552,6 +559,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html">RejectedBalloonEffect</a> BalloonParty.Game.Cinematics.HeartDrainCinematic._overflow</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad39fb0449696869fae5f988cc5018529" name="ad39fb0449696869fae5f988cc5018529"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad39fb0449696869fae5f988cc5018529">&#9670;&#160;</a></span>_pause</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html">PauseService</a> BalloonParty.Game.Cinematics.HeartDrainCinematic._pause</td>
         </tr>
       </table>
   </td>

@@ -1,5 +1,7 @@
 var NAVTREEINDEX58 =
 {
+"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a753aaff7006d3684901477fb6855cc73":[5,0,0,5,31,70],
+"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a753aaff7006d3684901477fb6855cc73":[6,0,0,5,31,70],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a7d84d26ef072eacef05382e098a025ae":[5,0,0,5,31,44],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a7d84d26ef072eacef05382e098a025ae":[6,0,0,5,31,44],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a81929679553dacd898eba271f54a84af":[5,0,0,5,31,42],
@@ -247,7 +249,5 @@ var NAVTREEINDEX58 =
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow_1_1MapDescriptor.html#aff01ca937deda2fd9a30c2b1169056e1":[5,0,0,5,3,0,0,11],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow_1_1MapDescriptor.html#aff01ca937deda2fd9a30c2b1169056e1":[6,0,0,5,3,0,0,11],
 "classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html":[5,0,0,5,33],
-"classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html":[6,0,0,5,33],
-"classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a02038ca1b363e1ed87b6f13329d36fb3":[5,0,0,5,33,13],
-"classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html#a02038ca1b363e1ed87b6f13329d36fb3":[6,0,0,5,33,13]
+"classBalloonParty_1_1Editor_1_1MetricBindingDrawer.html":[6,0,0,5,33]
 };

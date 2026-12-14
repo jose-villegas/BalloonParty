@@ -117,6 +117,9 @@ $(function(){initNavTree('classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCo
   <div class="headertitle"><div class="title">BalloonParty.Slots.Spawner.GridSpawnerCoordinator Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Lays out the board: the first time once the game shows, and again on every run reset.  
+ <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Slots.Spawner.GridSpawnerCoordinator:</div>
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
@@ -129,7 +132,7 @@ $(function(){initNavTree('classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCo
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator__coll__graph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator__coll__graph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -150,8 +153,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a398df0004f1406afc38220781dbb106c" id="r_a398df0004f1406afc38220781dbb106c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a398df0004f1406afc38220781dbb106c">GridSpawnerCoordinator</a> (IEnumerable&lt; <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Spawner_1_1IGridSpawner.html">IGridSpawner</a> &gt; spawners, <a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html">NavigationReadyGate</a> gate)</td></tr>
-<tr class="separator:a398df0004f1406afc38220781dbb106c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2924b43fe08b6392ece013076053371" id="r_ab2924b43fe08b6392ece013076053371"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2924b43fe08b6392ece013076053371">GridSpawnerCoordinator</a> (IEnumerable&lt; <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Spawner_1_1IGridSpawner.html">IGridSpawner</a> &gt; spawners, <a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html">NavigationReadyGate</a> gate, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a> navigation)</td></tr>
+<tr class="separator:ab2924b43fe08b6392ece013076053371"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4569ec2087c4548967e720a7bd4e99e2" id="r_a4569ec2087c4548967e720a7bd4e99e2"><td class="memItemLeft" align="right" valign="top">async UniTask&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4569ec2087c4548967e720a7bd4e99e2">RunStagesAsync</a> (Func&lt; <a class="el" href="namespaceBalloonParty_1_1Slots_1_1Spawner.html#a59fd3232168b8edfa6b95ac465991a16">SpawnStage</a>, bool &gt; predicate, CancellationToken ct)</td></tr>
 <tr class="separator:a4569ec2087c4548967e720a7bd4e99e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -162,25 +165,34 @@ Properties</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:aa034aa6e7efb7f5f730ba04130a17288" id="r_aa034aa6e7efb7f5f730ba04130a17288"><td class="memItemLeft" align="right" valign="top">async UniTaskVoid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa034aa6e7efb7f5f730ba04130a17288">CoordinateAsync</a> (CancellationToken ct)</td></tr>
-<tr class="separator:aa034aa6e7efb7f5f730ba04130a17288"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78ba96e6f7d823b020e79c8918b4c112" id="r_a78ba96e6f7d823b020e79c8918b4c112"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78ba96e6f7d823b020e79c8918b4c112">DealOnGame</a> ()</td></tr>
+<tr class="separator:a78ba96e6f7d823b020e79c8918b4c112"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc17ede7b26ca40a54f3c4fdd2b26f76" id="r_adc17ede7b26ca40a54f3c4fdd2b26f76"><td class="memItemLeft" align="right" valign="top">async UniTask&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc17ede7b26ca40a54f3c4fdd2b26f76">RunGroupsAsync</a> (CancellationToken ct)</td></tr>
 <tr class="separator:adc17ede7b26ca40a54f3c4fdd2b26f76"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e7b5d5faa5d5b06a0a9386dc8619073" id="r_a7e7b5d5faa5d5b06a0a9386dc8619073"><td class="memItemLeft" align="right" valign="top">async UniTaskVoid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e7b5d5faa5d5b06a0a9386dc8619073">WaitThenDealAsync</a> (CancellationToken ct)</td></tr>
+<tr class="separator:a7e7b5d5faa5d5b06a0a9386dc8619073"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:a714c7e071ba92a2aeb44486d6157baab" id="r_a714c7e071ba92a2aeb44486d6157baab"><td class="memItemLeft" align="right" valign="top">readonly CancellationTokenSource&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a714c7e071ba92a2aeb44486d6157baab">_cts</a> = new()</td></tr>
 <tr class="separator:a714c7e071ba92a2aeb44486d6157baab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad07d35ef26c463953e02bbee3d39d18c" id="r_ad07d35ef26c463953e02bbee3d39d18c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad07d35ef26c463953e02bbee3d39d18c">_dealOnGame</a></td></tr>
+<tr class="separator:ad07d35ef26c463953e02bbee3d39d18c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad587d19385cf7d56693588357f89fbbc" id="r_ad587d19385cf7d56693588357f89fbbc"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html">NavigationReadyGate</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad587d19385cf7d56693588357f89fbbc">_gate</a></td></tr>
 <tr class="separator:ad587d19385cf7d56693588357f89fbbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8cdda43d28517b6b1475583143bad171" id="r_a8cdda43d28517b6b1475583143bad171"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cdda43d28517b6b1475583143bad171">_populated</a></td></tr>
-<tr class="separator:a8cdda43d28517b6b1475583143bad171"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a90660e1930faa9a39faac6a072f04f82" id="r_a90660e1930faa9a39faac6a072f04f82"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90660e1930faa9a39faac6a072f04f82">_navigation</a></td></tr>
+<tr class="separator:a90660e1930faa9a39faac6a072f04f82"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3619ae12c0f7509813072e06dd83e73a" id="r_a3619ae12c0f7509813072e06dd83e73a"><td class="memItemLeft" align="right" valign="top">readonly IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Spawner_1_1IGridSpawner.html">IGridSpawner</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3619ae12c0f7509813072e06dd83e73a">_spawners</a></td></tr>
 <tr class="separator:a3619ae12c0f7509813072e06dd83e73a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5e3d99a31d90b9099395547152a4fbb8" id="r_a5e3d99a31d90b9099395547152a4fbb8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e3d99a31d90b9099395547152a4fbb8">_waiting</a></td></tr>
+<tr class="separator:a5e3d99a31d90b9099395547152a4fbb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a398df0004f1406afc38220781dbb106c" name="a398df0004f1406afc38220781dbb106c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a398df0004f1406afc38220781dbb106c">&#9670;&#160;</a></span>GridSpawnerCoordinator()</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Lays out the board: the first time once the game shows, and again on every run reset. </p>
+<p>A reset while the launch screen shows (the return to it from a run, or Continue there) waits for the game too, as the first board does: the launch screen shows the world through the game's camera, with no board on it. </p>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="ab2924b43fe08b6392ece013076053371" name="ab2924b43fe08b6392ece013076053371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2924b43fe08b6392ece013076053371">&#9670;&#160;</a></span>GridSpawnerCoordinator()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -196,7 +208,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html">NavigationReadyGate</a></td>          <td class="paramname"><span class="paramname"><em>gate</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Shared_1_1GameState_1_1NavigationReadyGate.html">NavigationReadyGate</a></td>          <td class="paramname"><span class="paramname"><em>gate</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a></td>          <td class="paramname"><span class="paramname"><em>navigation</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -209,8 +226,8 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="aa034aa6e7efb7f5f730ba04130a17288" name="aa034aa6e7efb7f5f730ba04130a17288"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa034aa6e7efb7f5f730ba04130a17288">&#9670;&#160;</a></span>CoordinateAsync()</h2>
+<a id="a78ba96e6f7d823b020e79c8918b4c112" name="a78ba96e6f7d823b020e79c8918b4c112"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78ba96e6f7d823b020e79c8918b4c112">&#9670;&#160;</a></span>DealOnGame()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -219,9 +236,9 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">async UniTaskVoid BalloonParty.Slots.Spawner.GridSpawnerCoordinator.CoordinateAsync </td>
+          <td class="memname">void BalloonParty.Slots.Spawner.GridSpawnerCoordinator.DealOnGame </td>
           <td>(</td>
-          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -349,6 +366,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a7e7b5d5faa5d5b06a0a9386dc8619073" name="a7e7b5d5faa5d5b06a0a9386dc8619073"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e7b5d5faa5d5b06a0a9386dc8619073">&#9670;&#160;</a></span>WaitThenDealAsync()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">async UniTaskVoid BalloonParty.Slots.Spawner.GridSpawnerCoordinator.WaitThenDealAsync </td>
+          <td>(</td>
+          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a714c7e071ba92a2aeb44486d6157baab" name="a714c7e071ba92a2aeb44486d6157baab"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a714c7e071ba92a2aeb44486d6157baab">&#9670;&#160;</a></span>_cts</h2>
@@ -361,6 +403,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly CancellationTokenSource BalloonParty.Slots.Spawner.GridSpawnerCoordinator._cts = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ad07d35ef26c463953e02bbee3d39d18c" name="ad07d35ef26c463953e02bbee3d39d18c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad07d35ef26c463953e02bbee3d39d18c">&#9670;&#160;</a></span>_dealOnGame</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Slots.Spawner.GridSpawnerCoordinator._dealOnGame</td>
         </tr>
       </table>
   </td>
@@ -394,8 +458,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a8cdda43d28517b6b1475583143bad171" name="a8cdda43d28517b6b1475583143bad171"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cdda43d28517b6b1475583143bad171">&#9670;&#160;</a></span>_populated</h2>
+<a id="a90660e1930faa9a39faac6a072f04f82" name="a90660e1930faa9a39faac6a072f04f82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a90660e1930faa9a39faac6a072f04f82">&#9670;&#160;</a></span>_navigation</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -404,7 +468,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool BalloonParty.Slots.Spawner.GridSpawnerCoordinator._populated</td>
+          <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html">INavigation</a> BalloonParty.Slots.Spawner.GridSpawnerCoordinator._navigation</td>
         </tr>
       </table>
   </td>
@@ -427,6 +491,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly IReadOnlyList&lt;<a class="el" href="interfaceBalloonParty_1_1Slots_1_1Spawner_1_1IGridSpawner.html">IGridSpawner</a>&gt; BalloonParty.Slots.Spawner.GridSpawnerCoordinator._spawners</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5e3d99a31d90b9099395547152a4fbb8" name="a5e3d99a31d90b9099395547152a4fbb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e3d99a31d90b9099395547152a4fbb8">&#9670;&#160;</a></span>_waiting</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Slots.Spawner.GridSpawnerCoordinator._waiting</td>
         </tr>
       </table>
   </td>

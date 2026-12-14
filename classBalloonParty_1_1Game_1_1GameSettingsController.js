@@ -4,6 +4,7 @@ var classBalloonParty_1_1Game_1_1GameSettingsController =
     [ "Close", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ad107e327caaa0842f4e4580d19739d64", null ],
     [ "CloseMenu", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1GameSettingsController.html#a774f734061018f0ecb4ac4231249fd85", null ],
+    [ "IsHeartDrain", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ab61c359e7ee6c47b84abfe70bd3e51e2", null ],
     [ "Open", "classBalloonParty_1_1Game_1_1GameSettingsController.html#ab76d72a43a85e7b5da4e7e69d4a2be08", null ],
     [ "Quit", "classBalloonParty_1_1Game_1_1GameSettingsController.html#afd52286c6d3fe970dcedf9aab046e22f", null ],
     [ "RestartLevel", "classBalloonParty_1_1Game_1_1GameSettingsController.html#a611686ad4b4d6001222f999b08e33d5d", null ],

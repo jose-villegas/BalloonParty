@@ -311,7 +311,7 @@ Balance Path Holder</h1>
 Spawner Coordination</h1>
 <p><code>GridSpawnerCoordinator</code> owns the sequencing of all grid population. Individual spawners (<code>StaticActorSpawner</code>, <code>BalloonSpawner</code>) implement <code>IGridSpawner</code> and declare their priority via <code>SpawnStage</code>. The coordinator:</p>
 <ol type="1">
-<li><b>Waits</b> on an injected <code>NavigationReadyGate(Game)</code> — nothing spawns until the game scene is fully active. (The gate reads an injected <code>INavigation</code>, so it's unit-testable without touching the static <code>Navigation</code>.) A reset that repopulated the board first (a run resumed on the game-over screen, then retried, resets before the game has ever shown) cancels this held spawn, so the board is laid once.</li>
+<li><b>Waits</b> on an injected <code>NavigationReadyGate(Game)</code> — nothing spawns until the game scene is fully active. (The gate reads an injected <code>INavigation</code>, so it's unit-testable without touching the static <code>Navigation</code>.) Every run reset lays the board out again, at once in play; a reset while the launch screen shows (the return to it from a run, or Continue there) waits for <code>Game</code> the same way, so the launch screen shows the world with no board on it, as at boot. However many resets ask for it, the wait is one and lays the board once; a reset outside the launch screen before the game shows (a run resumed on the game-over screen, then retried) lays the board itself and cancels the held one.</li>
 <li><b>Groups</b> all registered spawners by <code>SpawnStage</code>, sorted ascending.</li>
 <li><b>Runs</b> each group with <code>UniTask.WhenAll</code> (parallel within a stage) before advancing to the next stage.</li>
 </ol>

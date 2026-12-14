@@ -1,5 +1,11 @@
 var NAVTREEINDEX80 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aeea9d4f798ad5b8eec329942990c76e7":[5,0,0,6,11,7,0,2],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService_1_1BallFlight.html#aeea9d4f798ad5b8eec329942990c76e7":[6,0,0,6,11,7,0,2],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html":[5,0,0,6,11,13],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html":[6,0,0,6,11,13],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[5,0,0,6,11,13,1],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[6,0,0,6,11,13,1],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[5,0,0,6,11,13,9],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[6,0,0,6,11,13,9],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[5,0,0,6,11,13,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX80 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a275d39e49dae15ee1e11fe72794c92d0":[5,0,0,6,11,22,7],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a275d39e49dae15ee1e11fe72794c92d0":[6,0,0,6,11,22,7],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a35d3c17d627665aa930374042c99c49f":[5,0,0,6,11,22,15],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a35d3c17d627665aa930374042c99c49f":[6,0,0,6,11,22,15],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4025a5bfa923433b45898efa81d2eac5":[5,0,0,6,11,22,1],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a4025a5bfa923433b45898efa81d2eac5":[6,0,0,6,11,22,1],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a43cf9e02c385390b18860d733e3e0c8d":[5,0,0,6,11,22,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a43cf9e02c385390b18860d733e3e0c8d":[6,0,0,6,11,22,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a49ea3bb03bce1b27f082a451e9b8077b":[5,0,0,6,11,22,13],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a49ea3bb03bce1b27f082a451e9b8077b":[6,0,0,6,11,22,13]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a35d3c17d627665aa930374042c99c49f":[6,0,0,6,11,22,15]
 };
