@@ -9,7 +9,7 @@ namespace BalloonParty.Localization
     internal static class LocalizationArgs
     {
         /// <summary>The number a counted key is picked by (<see cref="ILocalizer.Plural" />).</summary>
-        internal const string Count = "count";
+        internal const string Count = Localizer.CountName;
 
         internal const string Level = "level";
         internal const string Points = "points";

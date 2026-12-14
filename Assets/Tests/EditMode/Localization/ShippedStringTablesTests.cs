@@ -24,7 +24,8 @@ namespace BalloonParty.Tests.Localization
     ///     it inherits from, with the plural forms its rule reads and the source's placeholder names); the catalogue
     ///     (<see cref="LocalizationKeys" />) and every fixed label name only keys the source has, and the source has no
     ///     key neither names; every TMP label in a scene or prefab says where its text comes from; and each table's
-    ///     script characters are in its fonts. Adding a language is adding a table: these tests cover it with no change.
+    ///     script characters are in its fonts. Adding a language is adding a table: these tests cover it with no
+    ///     change.
     /// </summary>
     [TestFixture]
     public class ShippedStringTablesTests
@@ -268,14 +269,19 @@ namespace BalloonParty.Tests.Localization
             return transform.parent == null ? transform.name : PathOf(transform.parent) + "/" + transform.name;
         }
 
+        // A label's own key is read only from its LocalizedText's YAML; an override's from the instance that
+        // sets it, as its target lies in another prefab.
         private IEnumerable<string> LabelKeys()
         {
             var keyed = new Regex(@"^  key: (.+)$", RegexOptions.Multiline);
             var overridden = new Regex(@"propertyPath: key\n\s+value: (.+)\n");
+            var labelScript = "m_Script: {fileID: 11500000, guid: " + ScriptGuid(typeof(LocalizedText)) + ",";
             foreach (var path in AssetPaths("*.prefab").Concat(AssetPaths("*.unity")))
             {
                 var text = File.ReadAllText(path).Replace("\r\n", "\n");
-                foreach (Match match in keyed.Matches(text).Cast<Match>().Concat(overridden.Matches(text).Cast<Match>()))
+                var labels = text.Split("\n--- !u!").Where(document => document.Contains(labelScript));
+                var own = labels.SelectMany(document => keyed.Matches(document).Cast<Match>());
+                foreach (var match in own.Concat(overridden.Matches(text).Cast<Match>()))
                 {
                     var key = match.Groups[1].Value.Trim();
                     if (key.Length > 0 && key != "''")
