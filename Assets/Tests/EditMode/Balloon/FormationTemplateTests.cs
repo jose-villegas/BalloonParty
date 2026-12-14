@@ -21,8 +21,8 @@ namespace BalloonParty.Tests.Balloon
     {
         private const string ConfigPath = "Assets/Configuration/BalloonsConfiguration.asset";
 
-        // The most unbreakables a level held before templates: its own four and four called in.
-        private const int MostOnTheBoard = 8;
+        // The most unbreakables the catalog's largest template stands.
+        private const int MostOnTheBoard = 14;
 
         private SlotGrid _grid;
         private IUnbreakableFormationSettings _settings;
@@ -281,6 +281,42 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(plan.Template.Total - 2, plan.CalledCount, "the rest called");
         }
 
+        // Pair 2, row 3, tube 4 on a board of two. With no pull they weigh 1, 1, 1 and a roll of 0.6 lands on the
+        // row; after two reshapes without growth at a bias of 0.5 they weigh 1, 2, 3 and it lands on the tube.
+        [TestCase(0, "Row")]
+        [TestCase(2, "Tube")]
+        public void Selector_TheLongerTheBoardHasNotGrown_TheMoreItFavoursTheBiggerJump(int withoutGrowth, string expected)
+        {
+            _settings.GrowthBias.Returns(0.5f);
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var tube = Template("Tube", Part(FormationShape.Tube, 2));
+            var plan = new TemplatePlan();
+
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { pair, row, tube },
+                new TemplateQuery(ScenarioKind.Sky, 5, MostOnTheBoard, null, withoutGrowth), _members, _settings,
+                _ => 0, () => 0.6f, plan));
+
+            Assert.AreEqual(expected, plan.Template.Name);
+        }
+
+        [Test]
+        public void Selector_WithNoGrowthBias_KeepsToTheWeights_HoweverLongTheBoardHasNotGrown()
+        {
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var tube = Template("Tube", Part(FormationShape.Tube, 2));
+            var plan = new TemplatePlan();
+
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { pair, row, tube },
+                new TemplateQuery(ScenarioKind.Sky, 5, MostOnTheBoard, null, 10), _members, _settings,
+                _ => 0, () => 0.6f, plan));
+
+            Assert.AreEqual("Row", plan.Template.Name);
+        }
+
         [Test]
         public void Selector_WhenNoneMayBeCalled_PicksOnlyTheBoardsCount()
         {
@@ -482,7 +518,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void ShippedCatalog_EveryPartTakesACountItsShapeCan_AndNoTemplateTakesMoreThanEight()
+        public void ShippedCatalog_EveryPartTakesACountItsShapeCan_AndNoTemplateTakesMoreThanFourteen()
         {
             var templates = Shipped().Templates;
             Assert.IsNotEmpty(templates);

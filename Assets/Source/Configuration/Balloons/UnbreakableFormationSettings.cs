@@ -79,6 +79,12 @@ namespace BalloonParty.Configuration.Balloons
                  "level it may stand, and its share among those that match the board.")]
         [SerializeField] private FormationTemplate[] _templates = Array.Empty<FormationTemplate>();
 
+        [Tooltip("How much each reshape that leaves the board no bigger favours the templates that grow it, by " +
+                 "how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes " +
+                 "without growth × n) times its own weight. At 0.25, after two reshapes without growth a template " +
+                 "bringing six more is four times as likely as one of the board's count. 0 = the weights alone.")]
+        [SerializeField] [Min(0f)] private float _growthBias = 0.25f;
+
         public bool Enabled => _enabled;
         public bool ToughSnakes => _toughSnakes;
         public float BeatSeconds => Mathf.Max(0.1f, _beatSeconds);
@@ -93,6 +99,7 @@ namespace BalloonParty.Configuration.Balloons
         public int SpotChoices => _spotChoices;
         public float GiftCoverPreference => Mathf.Max(0f, _giftCoverPreference);
         public int TurnReverseEveryCycles => Mathf.Max(0, _turnReverseEveryCycles);
+        public float GrowthBias => Mathf.Max(0f, _growthBias);
         public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }

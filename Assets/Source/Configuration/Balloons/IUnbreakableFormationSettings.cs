@@ -77,6 +77,13 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Cycles between the beats on which every ring and spinner turns the other way, all together. 0: never.</summary>
         int TurnReverseEveryCycles { get; }
 
+        /// <summary>
+        ///     How much each reshape that leaves the board no bigger favours the templates that grow it, by how much
+        ///     they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth
+        ///     × n) times its own weight. 0: the weights alone.
+        /// </summary>
+        float GrowthBias { get; }
+
         /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
         IReadOnlyList<FormationTemplate> Templates { get; }
     }

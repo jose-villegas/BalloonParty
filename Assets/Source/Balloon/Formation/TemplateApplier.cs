@@ -44,6 +44,9 @@ namespace BalloonParty.Balloon.Formation
         // The template the formations stand in now; null before the run's first.
         private FormationTemplate _standing;
 
+        // Reshapes in a row that left the board no bigger: each favours the templates that grow it a little more.
+        private int _reshapesWithoutGrowth;
+
         internal TemplateApplier(
             SlotGrid grid, IUnbreakableFormationSettings settings, IActiveLevelParameters level,
             IUnbreakableCaller caller, FormationRoster roster, SnakeStepper stepper, Func<float> random01)
@@ -85,15 +88,18 @@ namespace BalloonParty.Balloon.Formation
                     _grid, Catalog(), Query(), _candidates, _settings, _pickIndex, _random01, _plan, _roster.Formations))
             {
                 _covers.HoldHostsAgain();
+                _reshapesWithoutGrowth++;
                 return;
             }
 
+            _reshapesWithoutGrowth = _plan.Template.Total > _candidates.Count ? 0 : _reshapesWithoutGrowth + 1;
             ApplyTemplate(relocate);
         }
 
         internal void ResetRun()
         {
             _standing = null;
+            _reshapesWithoutGrowth = 0;
         }
 
         private static bool KeepFormations()
@@ -167,7 +173,7 @@ namespace BalloonParty.Balloon.Formation
             var scenario = current?.ScheduledScenario ?? ScenarioKind.Sky;
             var maxCalls = KeepFormations() || (current?.IsExtraColorLevel ?? false) ? 0 : _grid.Columns;
             var level = CheatShapes() != FormationShapes.None ? int.MaxValue : _level?.Level ?? 0;
-            return new TemplateQuery(scenario, level, maxCalls, _standing);
+            return new TemplateQuery(scenario, level, maxCalls, _standing, _reshapesWithoutGrowth);
         }
 
         // With the cheat's shapes set, only the templates made of those shapes.

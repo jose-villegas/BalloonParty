@@ -690,6 +690,187 @@ MonoBehaviour:
       _fromLevel: 24
       _toLevel: 0
       _weight: 1
+    - _name: Grand cross
+      _parts:
+      - _shape: 9
+        _length: 5
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 18
+      _toLevel: 0
+      _weight: 1
+    - _name: Three wheels
+      _parts:
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      - _shape: 6
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 18
+      _toLevel: 0
+      _weight: 1
+    - _name: Halo and gears
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 20
+      _toLevel: 0
+      _weight: 1
+    - _name: Long tube
+      _parts:
+      - _shape: 7
+        _length: 5
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 20
+      _toLevel: 0
+      _weight: 1
+    - _name: Citadel
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 5
+        _length: 5
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 22
+      _toLevel: 0
+      _weight: 1
+    - _name: Bastion
+      _parts:
+      - _shape: 9
+        _length: 5
+        _joined: 0
+      - _shape: 0
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 24
+      _toLevel: 0
+      _weight: 1
+    - _name: Twin tubes
+      _parts:
+      - _shape: 7
+        _length: 3
+        _joined: 0
+      - _shape: 7
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 24
+      _toLevel: 0
+      _weight: 1
+    - _name: Great bent tube
+      _parts:
+      - _shape: 7
+        _length: 3
+        _joined: 0
+      - _shape: 8
+        _length: 2
+        _joined: 1
+      _scenarios: 5
+      _fromLevel: 26
+      _toLevel: 0
+      _weight: 1
+    - _name: Watchtowers
+      _parts:
+      - _shape: 3
+        _length: 3
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 26
+      _toLevel: 0
+      _weight: 1
+    - _name: Clockwork
+      _parts:
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 6
+        _length: 5
+        _joined: 0
+      - _shape: 5
+        _length: 4
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 28
+      _toLevel: 0
+      _weight: 1
+    - _name: Hydra
+      _parts:
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      - _shape: 4
+        _length: 3
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 18
+      _toLevel: 0
+      _weight: 1
+    - _name: Leviathans
+      _parts:
+      - _shape: 4
+        _length: 5
+        _joined: 0
+      - _shape: 4
+        _length: 5
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 22
+      _toLevel: 0
+      _weight: 1
+    - _name: Nest
+      _parts:
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 26
+      _toLevel: 0
+      _weight: 1
+    - _name: Swarm
+      _parts:
+      - _shape: 4
+        _length: 5
+        _joined: 0
+      - _shape: 4
+        _length: 5
+        _joined: 0
+      - _shape: 4
+        _length: 4
+        _joined: 0
+      _scenarios: 2
+      _fromLevel: 28
+      _toLevel: 0
+      _weight: 1
+    _growthBias: 0.25
   _formationGlow:
     _enabled: 1
     _ringRadius: 0.4

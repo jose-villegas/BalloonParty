@@ -428,6 +428,48 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsTrue(_unbreakables.All(u => u.IsAnchored));
         }
 
+        // Three on the board; the roll of 0.3 lands on a template of three while the weights are even, and the
+        // standing one is left out, so the board would swap between the row and the diagonal for good. Each
+        // reshape that leaves it at three pulls harder toward the row of five, which the second reshape takes.
+        [TestCase(0f, 3)]
+        [TestCase(1f, 5)]
+        public void EachReshapeThatLeavesTheBoardNoBigger_PullsTheNextTowardATemplateThatGrowsIt(float bias, int expected)
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _settings.GrowthBias.Returns(bias);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
+                Template("Row 5", Part(FormationShape.Horizontal, 5)));
+            _service.Random01 = () => 0.3f;
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+
+            Arrange();
+            Assert.AreEqual(3, _service.Members.Count, "control: the first reshape has no pull yet");
+            Arrange();
+
+            Assert.AreEqual(expected, _service.Members.Count);
+        }
+
+        [Test]
+        public void ARunReset_ForgetsTheReshapesWithoutGrowth()
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _settings.GrowthBias.Returns(1f);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
+                Template("Row 5", Part(FormationShape.Horizontal, 5)));
+            _service.Random01 = () => 0.3f;
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+            Arrange();
+
+            _service.ResetRun(1);
+            Arrange();
+
+            Assert.AreEqual(3, _service.Members.Count, "the run's first reshape again: no pull");
+        }
+
         [Test]
         public void FreeUnbreakables_WaitForTheBoardsReshape_ThenTheNextTemplateTakesThemAll()
         {

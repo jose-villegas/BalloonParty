@@ -89,6 +89,13 @@ On a reshape, with N unbreakables on the board:
 3. **Pick.** One is picked at random by weight among those that match, leaving out the template that just
    stood unless it is the only one. The selector draws by weight and dry-runs only what it draws, setting
    aside each that doesn't fit, which gives the same odds without trying every template.
+   **The pull toward growth.** Each reshape that leaves the board no bigger (it took a template of the board's
+   count, or none fit) adds to a count that a reshape which grows the board, and a run reset, set back to
+   zero. A template that would bring n unbreakables more weighs its own weight times
+   (1 + `GrowthBias` × that count × n), so the longer the board stays at its size the likelier the next reshape
+   jumps, and the bigger the jump the more it is favoured. `GrowthBias` is 0.25: after two reshapes without
+   growth, a template bringing six more is four times as likely as one of the board's count, and after four,
+   seven times. The calls cap the jump at a line's width (six), as before.
 4. **Place.** Each part's spot is a random pick among its cheapest few (`SpotChoices`), as today, so the same
    template stands somewhere else each time. The unbreakables on the board are given out to the parts in the
    order they are listed, each part taking those nearest its spot; whatever a part still lacks is spawned for
@@ -139,9 +146,9 @@ templates still re-form what stands, but call none: a template must then total e
 
 The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals
 only small templates, later ones bigger and mixed ones, and the climb (section 3) is bounded by the largest
-template a level deals. That largest total stays where it is today: 8 (a level's 4 and the reinforcement
-ceiling of 4). The pace is checked on the Legion against today's, by where each bot
-skill first loses, before it ships (`Tools/playtest/device_copies.py`).
+template a level deals. The largest total is 14, from level 28; templates past 8 start at level 18. The pace is
+checked on the Legion against today's, by where each bot skill first loses, before it ships
+(`Tools/playtest/device_copies.py`).
 
 ## 7. The meadow's snakes
 
@@ -202,6 +209,20 @@ level deals.
 | Pair of threes | 2 × Snake 3 | 6 | Meadow | 14 |
 | Great serpent | Snake 6 | 6 | Meadow | 18 |
 | Two serpents | 2 × Snake 4 | 8 | Meadow | 24 |
+| Grand cross | Cross 5 | 9 | Sky, Water | 18 |
+| Three wheels | 3 × Spinner 3 | 9 | Sky, Water | 18 |
+| Halo and gears | Spinner 5, Ring 4 | 9 | Sky, Water | 20 |
+| Long tube | Tube 5 | 10 | Sky, Water | 20 |
+| Citadel | Spinner 5, Ring 5 | 10 | Sky, Water | 22 |
+| Bastion | Cross 5, Row 3 | 12 | Sky, Water | 24 |
+| Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 24 |
+| Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 26 |
+| Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 26 |
+| Clockwork | Spinner 5, Spinner 5, Ring 4 | 14 | Sky, Water | 28 |
+| Hydra | 3 × Snake 3 | 9 | Meadow | 18 |
+| Leviathans | 2 × Snake 5 | 10 | Meadow | 22 |
+| Nest | 3 × Snake 4 | 12 | Meadow | 26 |
+| Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 28 |
 
 ## 9. Code
 
@@ -250,6 +271,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 5. **A cross** is a formation of its own: two diagonals sharing their middle slot.
 6. **A hinge** is a formation of its own: one end unbreakable is its pivot and the rest of the line turns about
    it, its swing of steps one way and as many back, or all the way round.
+7. **Bigger formations, and a pull toward growth** (2026-12-14): the catalog goes past 8, to 14, and the longer
+   the board stays at its size, the likelier a reshape takes a bigger jump (section 3).
 
 Still open:
 
