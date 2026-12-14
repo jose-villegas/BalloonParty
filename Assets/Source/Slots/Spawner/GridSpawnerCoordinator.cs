@@ -10,26 +10,35 @@ using VContainer.Unity;
 
 namespace BalloonParty.Slots.Spawner
 {
+    /// <summary>
+    ///     Lays out the board: the first time once the game shows, and again on every run reset. A reset while the
+    ///     launch screen shows (the return to it from a run, or Continue there) waits for the game too, as the
+    ///     first board does: the launch screen shows the world through the game's camera, with no board on it.
+    /// </summary>
     internal class GridSpawnerCoordinator : IStartable, IDisposable, IBoardResettable
     {
         private readonly IReadOnlyList<IGridSpawner> _spawners;
         private readonly NavigationReadyGate _gate;
+        private readonly INavigation _navigation;
         private readonly CancellationTokenSource _cts = new();
 
-        private bool _populated;
+        private bool _dealOnGame;
+        private bool _waiting;
 
         public int ResetOrder => RunResetOrder.Respawn;
 
         [Inject]
-        internal GridSpawnerCoordinator(IEnumerable<IGridSpawner> spawners, NavigationReadyGate gate)
+        internal GridSpawnerCoordinator(
+            IEnumerable<IGridSpawner> spawners, NavigationReadyGate gate, INavigation navigation)
         {
             _spawners = spawners.OrderBy(s => (int)s.SpawnPriority).ToList();
             _gate = gate;
+            _navigation = navigation;
         }
 
         public void Start()
         {
-            CoordinateAsync(_cts.Token).Forget();
+            DealOnGame();
         }
 
         public void Dispose()
@@ -38,11 +47,17 @@ namespace BalloonParty.Slots.Spawner
             _cts.Dispose();
         }
 
-        // Final reset stage — repopulates the cleared board, skipping the navigation gate. Skipped (as an
+        // Final reset stage — repopulates the cleared board, at once unless the launch screen shows. Skipped (as an
         // IBoardResettable) when the loss→restart cinematic drives the board swap itself.
         public void ResetRun(int generation)
         {
-            _populated = true;
+            if (_navigation.Current.Value == NavigationState.Launch)
+            {
+                DealOnGame();
+                return;
+            }
+
+            _dealOnGame = false;
             RunGroupsAsync(_cts.Token).Forget();
         }
 
@@ -60,17 +75,29 @@ namespace BalloonParty.Slots.Spawner
             }
         }
 
-        // A reset before the first Game (a run resumed on the game-over screen, then retried) has already
-        // populated the board; the held first spawn would lay a second one over it.
-        private async UniTaskVoid CoordinateAsync(CancellationToken ct)
+        private void DealOnGame()
         {
+            _dealOnGame = true;
+            if (!_waiting)
+            {
+                WaitThenDealAsync(_cts.Token).Forget();
+            }
+        }
+
+        // One wait however many resets ask for it. A reset outside the launch screen before the game shows (a run
+        // resumed on the game-over screen, then retried) has already laid the board out, and the held deal would
+        // lay a second one over it.
+        private async UniTaskVoid WaitThenDealAsync(CancellationToken ct)
+        {
+            _waiting = true;
             await _gate.WaitAsync(ct);
-            if (_populated)
+            _waiting = false;
+            if (!_dealOnGame)
             {
                 return;
             }
 
-            _populated = true;
+            _dealOnGame = false;
             await RunGroupsAsync(ct);
         }
 

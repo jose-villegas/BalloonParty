@@ -9,6 +9,8 @@ namespace BalloonParty.Shared.GameState
 
         public bool IsPlaying => Cinematic.IsPlaying;
 
+        public CinematicState Current => Cinematic.Current.Value;
+
         public CinematicStateService(ICinematicsSettings settings)
         {
             _settings = settings;

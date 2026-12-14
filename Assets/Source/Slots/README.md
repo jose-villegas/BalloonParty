@@ -163,7 +163,7 @@ Transit slots are tracked per-actor and released via `Release(actor)` when the b
 
 `GridSpawnerCoordinator` owns the sequencing of all grid population. Individual spawners (`StaticActorSpawner`, `BalloonSpawner`) implement `IGridSpawner` and declare their priority via `SpawnStage`. The coordinator:
 
-1. **Waits** on an injected `NavigationReadyGate(Game)` — nothing spawns until the game scene is fully active. (The gate reads an injected `INavigation`, so it's unit-testable without touching the static `Navigation`.) A reset that repopulated the board first (a run resumed on the game-over screen, then retried, resets before the game has ever shown) cancels this held spawn, so the board is laid once.
+1. **Waits** on an injected `NavigationReadyGate(Game)` — nothing spawns until the game scene is fully active. (The gate reads an injected `INavigation`, so it's unit-testable without touching the static `Navigation`.) Every run reset lays the board out again, at once in play; a reset while the launch screen shows (the return to it from a run, or Continue there) waits for `Game` the same way, so the launch screen shows the world with no board on it, as at boot. However many resets ask for it, the wait is one and lays the board once; a reset outside the launch screen before the game shows (a run resumed on the game-over screen, then retried) lays the board itself and cancels the held one.
 2. **Groups** all registered spawners by `SpawnStage`, sorted ascending.
 3. **Runs** each group with `UniTask.WhenAll` (parallel within a stage) before advancing to the next stage.
 

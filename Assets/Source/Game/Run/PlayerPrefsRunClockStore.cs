@@ -46,11 +46,6 @@ namespace BalloonParty.Game.Run
                 runSeed.ToString(CultureInfo.InvariantCulture) + ":" + seconds.ToString("R", CultureInfo.InvariantCulture));
         }
 
-        public void Clear()
-        {
-            PlayerPrefs.DeleteKey(Key);
-        }
-
         private static void OnFocusChanged(bool focused)
         {
             if (!focused)

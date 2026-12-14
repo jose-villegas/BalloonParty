@@ -13,11 +13,12 @@ namespace BalloonParty.Game
     /// <summary>
     ///     The settings menu in play. The cog on the score bar opens it (<see cref="SettingsMenu" />: the volumes
     ///     and the graphics quality, with the run's actions under them) while the game is in play: not over a
-    ///     cinematic, a level's end or any other pause. Open, it pauses the game and holds the world still; closing
+    ///     level's end, a cinematic other than a heart drain, or any other pause. A heart drain is play, and losing
+    ///     hearts is when a player most wants to stop. Open, it pauses the game and holds the world still; closing
     ///     it lets go of both. Restart level begins the level again as it began (<see cref="ILevelRestart" />).
-    ///     Quit leaves the run for the launch screen (<see cref="ILaunchReturn" />), still paused behind it: the
-    ///     launch screen's way out resets the run, which lets go of every pause, and Continue there begins the
-    ///     level again.
+    ///     Quit leaves the run for the launch screen (<see cref="ILaunchReturn" />), still paused behind it, until
+    ///     the return to the launch screen puts the game back as it is at boot, which lets go of every pause;
+    ///     Continue there begins the level again.
     /// </summary>
     internal sealed class GameSettingsController : IStartable, IDisposable
     {
@@ -77,7 +78,7 @@ namespace BalloonParty.Game
         {
             if (_open
                 || _navigation.Current.Value != NavigationState.Game
-                || _cinematic.IsPlaying
+                || (_cinematic.IsPlaying && !IsHeartDrain(_cinematic.Current))
                 || _pause.IsAnyPaused.Value)
             {
                 return;
@@ -128,6 +129,11 @@ namespace BalloonParty.Game
             }
 
             _pause.Resume(PauseSource.Menu);
+        }
+
+        private static bool IsHeartDrain(CinematicState state)
+        {
+            return state == CinematicState.HeartDrain || state == CinematicState.HeartDrainRestore;
         }
 
         private void CloseMenu()

@@ -112,7 +112,7 @@ Current claimants:
   standstill, eased up to full speed over `ICardRevealSettings.BoardReturnSeconds` of real time.
 - **`GameSettingsController`** (`TimeScaleSource.Menu`, `Game/`) — the settings menu in play holds the
   world still (0) while open, and pauses the game (`PauseSource.Menu`). Quit lets go of the time but keeps
-  the pause, so the run left behind waits under the launch screen until the next run reset.
+  the pause, so the run left behind waits still until the launch screen is up and the run resets under it.
 
 `PauseService` handles *logical* pause coordination (projectile, trail spawning);
 `TimeScaleService` handles *visual* time warping. The two are independent.

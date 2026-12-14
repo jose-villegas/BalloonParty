@@ -114,13 +114,23 @@ namespace BalloonParty.Game.Run
         // A saved run picked up on the launch screen, with the resume already staged (IRunResumeStaging): the
         // reset runs as the saved level's retry would. Navigation stays on Launch; the launch screen's own
         // transition shows the game. Before the game has first shown, the board is left alone: nothing has
-        // spawned, and the first spawn, held for Game, lays out the resumed level; resetting it here would spawn
-        // it twice. Back on the launch screen from a run (Quit), the board that run left is swapped now.
+        // spawned, and the first spawn, held for Game, lays out the resumed level. Back on the launch screen from
+        // a run, the board is reset too, and its spawn is held for Game the same way (GridSpawnerCoordinator).
         // Nothing waits on a cinematic, so the reset message says the board is settled.
         public void ResumeRun()
         {
             ResetRunState(resetBoard: _gameShown);
             _resetPublisher.Publish(new RunResetMessage(true));
+        }
+
+        // Back on the launch screen from a run (Quit, in the settings menu or on the game-over screen): the game is
+        // put back as boot shows it under the launch screen, which shows the world through the game's camera. No
+        // board (its spawn is held for Game), no danger, no pause or camera move held; the run's save stays for
+        // Continue. Navigation stays on Launch.
+        public void ReturnToLaunch()
+        {
+            ResetRunState(resetBoard: true);
+            _resetPublisher.Publish(new RunResetMessage(true, keepsSave: true));
         }
 
         // A resumed run that was saved on the game-over screen goes back to it once the game shows: the loss

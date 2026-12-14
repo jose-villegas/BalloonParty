@@ -10,7 +10,5 @@ namespace BalloonParty.Game.Run
         bool TryLoad(int runSeed, out double seconds);
 
         void Write(int runSeed, double seconds);
-
-        void Clear();
     }
 }

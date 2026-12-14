@@ -5,6 +5,9 @@ namespace BalloonParty.Shared.GameState
     {
         bool IsPlaying { get; }
 
+        /// <summary>The cinematic playing now, or <see cref="CinematicState.None" />.</summary>
+        CinematicState Current { get; }
+
         /// <summary>True while the current cinematic declares <paramref name="trait"/>.</summary>
         bool Has(CinematicTraits trait);
     }

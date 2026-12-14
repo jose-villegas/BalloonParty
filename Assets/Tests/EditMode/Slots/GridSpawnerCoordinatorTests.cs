@@ -36,7 +36,7 @@ namespace BalloonParty.Tests.Slots
             // Intentionally pass high-priority first to verify sorting.
             var coordinator = new GridSpawnerCoordinator(
                 new[] { highPriority, lowPriority },
-                ReadyGate());
+                ReadyGate(), Navigation(NavigationState.Game));
 
             coordinator.ResetRun(1);
 
@@ -69,7 +69,7 @@ namespace BalloonParty.Tests.Slots
 
             var coordinator = new GridSpawnerCoordinator(
                 new[] { first, second },
-                ReadyGate());
+                ReadyGate(), Navigation(NavigationState.Game));
 
             coordinator.ResetRun(1);
 
@@ -103,7 +103,7 @@ namespace BalloonParty.Tests.Slots
 
             var coordinator = new GridSpawnerCoordinator(
                 new[] { a, b },
-                ReadyGate());
+                ReadyGate(), Navigation(NavigationState.Game));
 
             coordinator.ResetRun(1);
 
@@ -126,7 +126,7 @@ namespace BalloonParty.Tests.Slots
 
             var coordinator = new GridSpawnerCoordinator(
                 new[] { spawner },
-                ReadyGate());
+                ReadyGate(), Navigation(NavigationState.Game));
 
             coordinator.ResetRun(1);
             Assert.AreEqual(1, callCount, "First reset spawns once.");
@@ -136,13 +136,40 @@ namespace BalloonParty.Tests.Slots
             Assert.AreEqual(2, callCount, "Reset re-runs the spawners to repopulate the board.");
         }
 
-        // Ctor filler only — these tests drive ResetRun, which bypasses the gate. (The gated Start path
+        // The return to the launch screen resets the run there; the board waits for the game, as the first one does,
+        // so the launch screen shows the world with no board on it. (The wait defers a frame, so the deal itself
+        // can't complete inside a synchronous EditMode test.)
+        [Test]
+        public void GridSpawnerCoordinator_ResetRun_WhileTheLaunchScreenShows_LaysNothingOut()
+        {
+            var callCount = 0;
+            var spawner = Substitute.For<IGridSpawner>();
+            spawner.SpawnPriority.Returns(SpawnStage.StaticActors);
+            spawner.SpawnAsync(Arg.Any<CancellationToken>()).Returns(_ =>
+            {
+                callCount++;
+                return UniTask.CompletedTask;
+            });
+            var coordinator = new GridSpawnerCoordinator(
+                new[] { spawner }, ReadyGate(), Navigation(NavigationState.Launch));
+
+            coordinator.ResetRun(1);
+
+            Assert.AreEqual(0, callCount);
+        }
+
+        // Ctor filler only — these tests drive ResetRun, which bypasses the gate in play. (The gated path
         // defers a frame, so it can't complete inside a synchronous EditMode test.)
         private static NavigationReadyGate ReadyGate()
         {
+            return new NavigationReadyGate(Navigation(NavigationState.Game), NavigationState.Game);
+        }
+
+        private static INavigation Navigation(NavigationState state)
+        {
             var navigation = Substitute.For<INavigation>();
-            navigation.Current.Returns(new ReactiveProperty<NavigationState>(NavigationState.Game));
-            return new NavigationReadyGate(navigation, NavigationState.Game);
+            navigation.Current.Returns(new ReactiveProperty<NavigationState>(state));
+            return navigation;
         }
     }
 }

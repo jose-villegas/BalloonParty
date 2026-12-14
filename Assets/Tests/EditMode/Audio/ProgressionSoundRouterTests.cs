@@ -6,6 +6,7 @@ using BalloonParty.Game.Level;
 using BalloonParty.Game.Score;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Model;
+using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using MessagePipe;
 using NSubstitute;
@@ -22,6 +23,9 @@ namespace BalloonParty.Tests.Audio
         private IColorStreak _colorStreak;
         private IMessageHandler<StreakChangedMessage> _streakHandler;
         private IMessageHandler<ProgressBarCompletedMessage> _progressBarHandler;
+        private IMessageHandler<BoardClearMessage> _boardClearHandler;
+        private ReactiveProperty<NavigationState> _navState;
+        private INavigation _navigation;
 
         [SetUp]
         public void SetUp()
@@ -35,7 +39,10 @@ namespace BalloonParty.Tests.Audio
             var levelUpFillSubscriber = CaptureSubscriber<LevelUpFillTrailsMessage>(_ => { });
             var levelUpDismissedSubscriber = CaptureSubscriber<LevelUpDismissedMessage>(_ => { });
             var levelTransitionSubscriber = CaptureSubscriber<LevelTransitionCompletedMessage>(_ => { });
-            var boardClearSubscriber = CaptureSubscriber<BoardClearMessage>(_ => { });
+            var boardClearSubscriber = CaptureSubscriber<BoardClearMessage>(h => _boardClearHandler = h);
+            _navState = new ReactiveProperty<NavigationState>(NavigationState.Game);
+            _navigation = Substitute.For<INavigation>();
+            _navigation.Current.Returns(_navState);
             var gameOverSubscriber = CaptureSubscriber<GameOverMessage>(_ => { });
             var gameOverDismissedSubscriber = CaptureSubscriber<GameOverDismissedMessage>(_ => { });
             var ascendStartedSubscriber = CaptureSubscriber<LevelAscendStartedMessage>(_ => { });
@@ -54,8 +61,27 @@ namespace BalloonParty.Tests.Audio
                 levelUpFillSubscriber, levelUpDismissedSubscriber, levelTransitionSubscriber,
                 boardClearSubscriber, gameOverSubscriber, gameOverDismissedSubscriber,
                 ascendStartedSubscriber, descendStartedSubscriber, progressBarCompletedSubscriber,
-                new ProjectileRegistry(), _colorStreak);
+                new ProjectileRegistry(), _colorStreak, _navigation);
             router.Start();
+        }
+
+        [Test]
+        public void ABoardClear_InPlay_IsHeard()
+        {
+            _boardClearHandler.Handle(default);
+
+            _player.Received(1).Play(GameSoundId.BoardClear, null);
+        }
+
+        // The return to the launch screen clears the board out of sight.
+        [Test]
+        public void ABoardClear_UnderTheLaunchScreen_IsNotHeard()
+        {
+            _navState.Value = NavigationState.Launch;
+
+            _boardClearHandler.Handle(default);
+
+            _player.DidNotReceiveWithAnyArgs().Play(default, default);
         }
 
         [Test]

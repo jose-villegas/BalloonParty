@@ -92,14 +92,15 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void AFreshRun_StartsAtZero_AndClearsTheStore()
+        public void AFreshRun_StartsAtZero_AndStoresTheWholeTimeOfTheRunLeft()
         {
-            _clock.Advance(3f);
+            _clock.Advance(1f);
+            _clock.Advance(0.5f);
 
             _clock.ResetRun(1);
 
             Assert.AreEqual(0d, _clock.Seconds);
-            _store.Received(1).Clear();
+            _store.Received(1).Write(5, 1.5d);
         }
     }
 }

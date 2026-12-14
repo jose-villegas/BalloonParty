@@ -65,7 +65,7 @@ namespace BalloonParty.Game.Run
 
         public void Start()
         {
-            _resetSubscriber.Subscribe(_ => OnRunReset()).AddTo(_subscriptions);
+            _resetSubscriber.Subscribe(OnRunReset).AddTo(_subscriptions);
             _transitionSubscriber.Subscribe(_ => SaveLevelStart()).AddTo(_subscriptions);
             _gameOverSubscriber.Subscribe(OnGameOver).AddTo(_subscriptions);
         }
@@ -87,9 +87,14 @@ namespace BalloonParty.Game.Run
             }
         }
 
-        private void OnRunReset()
+        private void OnRunReset(RunResetMessage message)
         {
             _lost = false;
+            if (message.KeepsSave)
+            {
+                return;
+            }
+
             switch (_lastReset)
             {
                 case ResetKind.Fresh:

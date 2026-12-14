@@ -4,6 +4,7 @@ using BalloonParty.Game.Level;
 using BalloonParty.Game.Score;
 using BalloonParty.Projectile;
 using BalloonParty.Shared.Extensions;
+using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using MessagePipe;
 using UniRx;
@@ -18,6 +19,7 @@ namespace BalloonParty.Audio.Routing
         private readonly IMelodicContext _melodic;
         private readonly IGamePalette _palette;
         private readonly ILevelProgress _levelProgress;
+        private readonly INavigation _navigation;
         private readonly ISubscriber<StreakChangedMessage> _streakSubscriber;
         private readonly ISubscriber<ScoreTrailArrivedMessage> _scoreTrailSubscriber;
         private readonly ISubscriber<ScoreLevelUpMessage> _levelUpSubscriber;
@@ -50,8 +52,10 @@ namespace BalloonParty.Audio.Routing
             ISubscriber<LevelDescendStartedMessage> descendStartedSubscriber,
             ISubscriber<ProgressBarCompletedMessage> progressBarCompletedSubscriber,
             IProjectileRegistry projectiles,
-            IColorStreak colorStreak)
+            IColorStreak colorStreak,
+            INavigation navigation)
         {
+            _navigation = navigation;
             _player = player;
             _melodic = melodic;
             _palette = palette;
@@ -137,8 +141,14 @@ namespace BalloonParty.Audio.Routing
             _player.Play(GameSoundId.LevelTransition, null);
         }
 
+        // Not under the launch screen: the return to it clears the board out of sight.
         private void OnBoardClear(BoardClearMessage message)
         {
+            if (_navigation.Current.Value == NavigationState.Launch)
+            {
+                return;
+            }
+
             _player.Play(GameSoundId.BoardClear, null);
         }
 

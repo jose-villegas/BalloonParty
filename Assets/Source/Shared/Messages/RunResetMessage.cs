@@ -7,9 +7,14 @@ namespace BalloonParty.Shared.Messages
         /// transition cinematic owns the board swap and signals completion via <c>RunRestartCompletedMessage</c>.</summary>
         public readonly bool BoardReset;
 
-        public RunResetMessage(bool boardReset)
+        /// <summary>True for the reset that puts the game back as boot shows it on the return to the launch screen:
+        /// the run's save stays for Continue there.</summary>
+        public readonly bool KeepsSave;
+
+        public RunResetMessage(bool boardReset, bool keepsSave = false)
         {
             BoardReset = boardReset;
+            KeepsSave = keepsSave;
         }
     }
 }

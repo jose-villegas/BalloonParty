@@ -69,11 +69,18 @@ namespace BalloonParty.Game.Run
                 return;
             }
 
+            // The run left behind keeps its whole time in the store: the return to the launch screen resets the
+            // run with its save kept, and Continue there takes the time back. The store is tagged with the seed,
+            // so no other run takes it.
+            if (_unstored > 0d)
+            {
+                _store.Write(_runSeed, _seconds);
+            }
+
             _seconds = 0d;
             _unstored = 0d;
             _ranked = true;
             _runSeed = _seed.Value;
-            _store.Clear();
         }
 
         // Internal for tests: Time.deltaTime isn't injectable.

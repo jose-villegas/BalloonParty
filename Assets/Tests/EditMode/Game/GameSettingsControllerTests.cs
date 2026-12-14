@@ -102,10 +102,25 @@ namespace BalloonParty.Tests.Game
         public void TheCog_OverACinematic_OpensNothing()
         {
             _cinematic.IsPlaying.Returns(true);
+            _cinematic.Current.Returns(CinematicState.LevelCompleteHit);
 
             _button.Pressed.OnNext(Unit.Default);
 
             AssertNotOpened();
+        }
+
+        // Losing hearts is when a player most wants to stop; the drain ends under the menu.
+        [TestCase(nameof(CinematicState.HeartDrain))]
+        [TestCase(nameof(CinematicState.HeartDrainRestore))]
+        public void TheCog_OverAHeartDrain_OpensTheMenu_AndHoldsTheGame(string state)
+        {
+            _cinematic.IsPlaying.Returns(true);
+            _cinematic.Current.Returns(Enum.Parse<CinematicState>(state));
+
+            _button.Pressed.OnNext(Unit.Default);
+
+            Assert.That(_menu.Open, Is.True);
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.True);
         }
 
         [Test]
