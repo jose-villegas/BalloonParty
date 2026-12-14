@@ -84,8 +84,8 @@ player name, value, whether it's the player) and the player's own row wherever t
 none (signed out, no connection, no board). Behind it:
 
 - `PlayGamesLeaderboardService` (the package's `Shared.Leaderboards.PlayGames`) on an Android device when the build's board has an id (the Play Games plugin
-  for Unity v2.3.0, the unity-shared package `com.google.play.games`; its settings asset in
-  `Assets/GooglePlayGames/Resources/`).
+  for Unity v2.3.0, the unity-shared package `com.google.play.games`; its Setup window writes its settings asset
+  to `Assets/GooglePlayGames/Resources/`).
 - `NoLeaderboardService` in the Editor, in a run that plays itself (`PlaysItself()`, the autoplay) and in a
   build whose board has no id: it submits nothing and, in the Editor and builds with checks, serves a fixed
   page of rows (`LeaderboardSample`), so the screen can be seen and tested without a device.

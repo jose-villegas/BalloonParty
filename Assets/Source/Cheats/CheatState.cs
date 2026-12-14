@@ -109,8 +109,8 @@ namespace BalloonParty.Cheats
         /// form at once and stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 
-        /// <summary>While true, the board takes up no formations, as with them turned off in the settings: the
-        /// unbreakables and the toughs stand where they land, no snake gathers or walks and nothing turns, so a board
+        /// <summary>While true, the board takes up no formations: the unbreakables and the toughs stand where they
+        /// land (the spawner still deals the toughs together), no snake gathers or walks and nothing turns, so a board
         /// holds still once its balloons land. Set by the PlayMode tests that wait for a settled board
         /// (<c>PlayModeGameTest</c>); read by <c>UnbreakableFormationService</c>.</summary>
         public static bool NoFormations;

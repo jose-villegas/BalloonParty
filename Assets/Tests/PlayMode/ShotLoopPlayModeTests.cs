@@ -1,6 +1,7 @@
 using System.Collections;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Projectile.Model;
+using BalloonParty.Projectile.View;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Thrower;
@@ -63,12 +64,14 @@ namespace BalloonParty.Tests.PlayMode
             scoreSub.Dispose();
         }
 
-        // The nearest plain balloon whose centre is the first thing a line from the origin meets.
+        // The nearest plain balloon the ball, swept from the origin toward its centre, meets before any other.
         private static bool TryFindOpenPlainBalloon(SlotGrid grid, Vector2 origin, out Vector2Int slot,
             out IBalloonModel model)
         {
             slot = default;
             model = null;
+            var radius = BallRadius();
+            var balloons = 1 << LayerMask.NameToLayer("Balloons");
             var nearest = float.MaxValue;
             for (var col = 0; col < grid.Columns; col++)
             {
@@ -82,8 +85,13 @@ namespace BalloonParty.Tests.PlayMode
 
                     var centre = (Vector2)grid.IndexToWorldPosition(candidate);
                     var distance = Vector2.Distance(origin, centre);
-                    if (distance < nearest && FirstMet(origin, centre, distance) is { } met
-                        && Vector2.Distance(met.transform.position, centre) < 0.25f)
+                    if (distance <= radius || distance >= nearest)
+                    {
+                        continue;
+                    }
+
+                    var met = Physics2D.CircleCast(origin, radius, (centre - origin) / distance, distance, balloons);
+                    if (met.collider != null && Vector2.Distance(met.collider.transform.position, centre) < 0.25f)
                     {
                         nearest = distance;
                         slot = candidate;
@@ -95,18 +103,15 @@ namespace BalloonParty.Tests.PlayMode
             return model != null;
         }
 
-        // The first collider on the line, past the held ball the line starts inside.
-        private static Collider2D FirstMet(Vector2 origin, Vector2 centre, float distance)
+        private static float BallRadius()
         {
-            foreach (var hit in Physics2D.RaycastAll(origin, (centre - origin) / distance, distance + 1f))
+            var radius = 0f;
+            foreach (var ball in Object.FindObjectsByType<ProjectileView>(FindObjectsInactive.Exclude))
             {
-                if (hit.distance > 0f)
-                {
-                    return hit.collider;
-                }
+                radius = Mathf.Max(radius, ball.ContactRadius);
             }
 
-            return null;
+            return radius;
         }
 
         private static bool OnBoard(SlotGrid grid, IBalloonModel model)

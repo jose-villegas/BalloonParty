@@ -50,6 +50,13 @@
       },
       "url": "https://package.openupm.com"
     },
+    "com.google.play.games": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.google.play.games#playgames/v2.3.0-patch.1",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "8cd40b86fd8fd2c5402dfcc93eb3cc3223ed5da0"
+    },
     "com.neuecc.unirx": {
       "version": "7.1.0",
       "depth": 0,
@@ -57,12 +64,22 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "com.sharedkit.introvideo": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.introvideo#introvideo/v0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0",
+        "com.unity.modules.video": "1.0.0"
+      },
+      "hash": "464612abc1af14b808e0b1796bd36021775a7c8f"
+    },
     "com.sharedkit.leaderboards": {
-      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.1.1",
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.2.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "c6bc7bebcdbcfa8a9d9ab2cc4e779bf763c81e31"
+      "hash": "b8d3a8630cdc306ad35581526aa6d247c6092084"
     },
     "com.sharedkit.localization": {
       "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.localization#localization/v0.1.0",
