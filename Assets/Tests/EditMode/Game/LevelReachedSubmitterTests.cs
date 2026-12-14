@@ -27,6 +27,7 @@ namespace BalloonParty.Tests.Game
         private readonly ReactiveProperty<int> _hearts = new(3);
 
         private FakeService _service;
+        private MemoryUnsentStore _unsent;
         private LeaderboardSubmitter _leaderboard;
         private LevelReachedSubmitter _submitter;
         private IRunClock _clock;
@@ -38,7 +39,8 @@ namespace BalloonParty.Tests.Game
             _level.Value = 1;
             _hearts.Value = 3;
             _service = new FakeService();
-            _leaderboard = new LeaderboardSubmitter(_service, new MemoryUnsentStore(),
+            _unsent = new MemoryUnsentStore();
+            _leaderboard = new LeaderboardSubmitter(_service, _unsent,
                 new LeaderboardTargets(LeaderboardBoard.Live, string.Empty));
             _clock = Substitute.For<IRunClock>();
             _clock.Ranked.Returns(true);
@@ -62,6 +64,17 @@ namespace BalloonParty.Tests.Game
             CollectionAssert.AreEqual(
                 new[] { LeaderboardEntry.Reached(2, 61.5d).Pack(), LeaderboardEntry.Reached(3, 140d).Pack() },
                 _service.Sent);
+        }
+
+        [Test]
+        public void ARunStarting_SendsTheScoreKeptSinceLaunch()
+        {
+            var kept = LeaderboardEntry.Reached(4, 200d).Pack();
+            _unsent.Write(LeaderboardTarget.World(LeaderboardBoard.Live), kept);
+
+            NewSubmitter();
+
+            CollectionAssert.AreEqual(new[] { kept }, _service.Sent);
         }
 
         [Test]

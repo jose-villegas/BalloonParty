@@ -16,7 +16,8 @@ namespace BalloonParty.Game.Leaderboard
     ///     costs nothing and a run that is never finished still counts. A run resumed from a save written before the
     ///     clock (<see cref="IRunClock.Ranked" /> false) sends nothing, and a level begun after the loss doesn't
     ///     count. The app scope's <see cref="LeaderboardSubmitter" /> takes it from there: each board the build sends
-    ///     to, with the best score kept until it is sent. Not registered in a run that plays itself.
+    ///     to, with the best score kept until it is sent. As a run starts, a score kept while the player was signed in
+    ///     but offline goes again. Not registered in a run that plays itself.
     /// </summary>
     internal sealed class LevelReachedSubmitter : IStartable, IDisposable
     {
@@ -48,6 +49,7 @@ namespace BalloonParty.Game.Leaderboard
 
         public void Start()
         {
+            _submitter.SendKept();
             _subscription = _transitionSubscriber.Subscribe(_ => OnLevelBegun());
         }
 
