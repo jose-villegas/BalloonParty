@@ -278,7 +278,8 @@ namespace BalloonParty.Tests.PlayMode
         {
             Assert.IsTrue(_report.Matched, _report.Text());
             Assert.GreaterOrEqual(_framesCompared, atLeastFrames, "too few frames were compared");
-            Assert.Greater(_secondsCompared, _framesCompared * 0.01f, "the clock was stopped: nothing was compared");
+            // A stopped clock (time scale 0) gives every frame a delta of exactly 0; an Editor past 100 fps is not one.
+            Assert.Greater(_secondsCompared, 0f, "the clock was stopped: nothing was compared");
             Assert.Greater(_widestAngle, 5f, "the Animator never swung the pivot: nothing was compared");
         }
     }

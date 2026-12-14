@@ -1,4 +1,5 @@
 using System.Collections;
+using BalloonParty.Balloon.Model;
 using BalloonParty.Projectile.Model;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Slots.Grid;
@@ -15,7 +16,9 @@ namespace BalloonParty.Tests.PlayMode
     ///     Fires the loaded projectile at a balloon and asserts the full flight → collision → pop →
     ///     score path — the real collider travel + OnTriggerEnter2D that EditMode can't drive. Firing is
     ///     ThrowerView-input-gated, so it captures the loaded model from `ProjectileLoadedMessage` and
-    ///     launches it directly (`Direction`/`IsFree`, exactly what the thrower's fire does).
+    ///     launches it directly (`Direction`/`IsFree`, exactly what the thrower's fire does). It aims at a plain balloon
+    ///     the ball can reach first, as a tough or plated one in the way deflects it, and waits for that one to go, as
+    ///     the lines still coming add balloons meanwhile.
     /// </summary>
     public class ShotLoopPlayModeTests : PlayModeGameTest
     {
@@ -37,9 +40,9 @@ namespace BalloonParty.Tests.PlayMode
 
             yield return FillAndSettle(grid);
 
-            if (!TryFindInteriorBalloon(grid, out var slot, out _))
+            if (!TryFindOpenPlainBalloon(grid, origin.Origin, out var slot, out var target))
             {
-                Assert.Inconclusive("No settled balloon to shoot at.");
+                Assert.Inconclusive("No plain balloon in the open to shoot at.");
                 yield break;
             }
 
@@ -47,19 +50,79 @@ namespace BalloonParty.Tests.PlayMode
 
             var scored = false;
             var scoreSub = Resolve<ISubscriber<ScorePointsGroupMessage>>().Subscribe(_ => scored = true);
-            var before = BalloonCount(grid);
 
             // Launch straight at the target — the projectile view moves on IsFree; once free the thrower's
             // Tick leaves it alone (TryFire / reposition both early-return on IsFree).
             projectile.Direction = ((Vector2)grid.IndexToWorldPosition(slot) - origin.Origin).normalized;
             projectile.IsFree = true;
 
-            yield return WaitUntil(() => BalloonCount(grid) < before,
-                message: "Fired projectile never popped a balloon.");
+            yield return WaitUntil(() => !OnBoard(grid, target), message: "Fired projectile never popped its balloon.");
             yield return WaitUntil(() => scored, timeout: 3f, message: "The pop did not credit a score point.");
 
             loadedSub.Dispose();
             scoreSub.Dispose();
+        }
+
+        // The nearest plain balloon whose centre is the first thing a line from the origin meets.
+        private static bool TryFindOpenPlainBalloon(SlotGrid grid, Vector2 origin, out Vector2Int slot,
+            out IBalloonModel model)
+        {
+            slot = default;
+            model = null;
+            var nearest = float.MaxValue;
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    var candidate = new Vector2Int(col, row);
+                    if (grid.At(candidate) is not BalloonModel balloon || balloon.GetType() != typeof(BalloonModel))
+                    {
+                        continue;
+                    }
+
+                    var centre = (Vector2)grid.IndexToWorldPosition(candidate);
+                    var distance = Vector2.Distance(origin, centre);
+                    if (distance < nearest && FirstMet(origin, centre, distance) is { } met
+                        && Vector2.Distance(met.transform.position, centre) < 0.25f)
+                    {
+                        nearest = distance;
+                        slot = candidate;
+                        model = balloon;
+                    }
+                }
+            }
+
+            return model != null;
+        }
+
+        // The first collider on the line, past the held ball the line starts inside.
+        private static Collider2D FirstMet(Vector2 origin, Vector2 centre, float distance)
+        {
+            foreach (var hit in Physics2D.RaycastAll(origin, (centre - origin) / distance, distance + 1f))
+            {
+                if (hit.distance > 0f)
+                {
+                    return hit.collider;
+                }
+            }
+
+            return null;
+        }
+
+        private static bool OnBoard(SlotGrid grid, IBalloonModel model)
+        {
+            for (var col = 0; col < grid.Columns; col++)
+            {
+                for (var row = 0; row < grid.Rows; row++)
+                {
+                    if (ReferenceEquals(grid.At(new Vector2Int(col, row)), model))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
     }
 }
