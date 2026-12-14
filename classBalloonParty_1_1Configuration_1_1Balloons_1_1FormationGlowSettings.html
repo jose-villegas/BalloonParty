@@ -135,12 +135,12 @@ Properties</h2></td></tr>
 <tr class="memdesc:a7750e283984386eff83b7e6186125a0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grains per world unit of the noise a dissolving ring erodes along.  <br /></td></tr>
 <tr class="separator:a7750e283984386eff83b7e6186125a0b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7110e0ac6386921801c06d497d44fefc" id="r_a7110e0ac6386921801c06d497d44fefc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7110e0ac6386921801c06d497d44fefc">DissolveSeconds</a><code> [get]</code></td></tr>
-<tr class="memdesc:a7110e0ac6386921801c06d497d44fefc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds a ring takes to dissolve once its member is disconnected (out of formation, alone, popped or cleared), and to dissolve in once it's connected.  <br /></td></tr>
+<tr class="memdesc:a7110e0ac6386921801c06d497d44fefc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Seconds a ring takes to dissolve once its member is disconnected (out of formation, popped or cleared), and to dissolve in once it's connected.  <br /></td></tr>
 <tr class="separator:a7110e0ac6386921801c06d497d44fefc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a832816eb6bc232bf1dc530d5f19bb381" id="r_a832816eb6bc232bf1dc530d5f19bb381"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a832816eb6bc232bf1dc530d5f19bb381">Enabled</a><code> [get]</code></td></tr>
 <tr class="separator:a832816eb6bc232bf1dc530d5f19bb381"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5d3400723437087afbf8a9468edb6429" id="r_a5d3400723437087afbf8a9468edb6429"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d3400723437087afbf8a9468edb6429">FadeDistance</a><code> [get]</code></td></tr>
-<tr class="memdesc:a5d3400723437087afbf8a9468edb6429"><td class="mdescLeft">&#160;</td><td class="mdescRight">A member this far from every other glows not at all.  <br /></td></tr>
+<tr class="memdesc:a5d3400723437087afbf8a9468edb6429"><td class="mdescLeft">&#160;</td><td class="mdescRight">A member this far from every other of its formation glows not at all; one with no other left glows fully.  <br /></td></tr>
 <tr class="separator:a5d3400723437087afbf8a9468edb6429"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab49f618e23523f83a678cc9e9ebf8b09" id="r_ab49f618e23523f83a678cc9e9ebf8b09"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab49f618e23523f83a678cc9e9ebf8b09">Fill</a><code> [get]</code></td></tr>
 <tr class="memdesc:ab49f618e23523f83a678cc9e9ebf8b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">How strongly the inside of a ring is lit, against its line.  <br /></td></tr>
@@ -612,7 +612,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Seconds a ring takes to dissolve once its member is disconnected (out of formation, alone, popped or cleared), and to dissolve in once it's connected. </p>
+<p>Seconds a ring takes to dissolve once its member is disconnected (out of formation, popped or cleared), and to dissolve in once it's connected. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#a957ef19397b8683a5c8951ca90d98ac0">BalloonParty.Configuration.Balloons.IFormationGlowSettings</a>.</p>
 
@@ -662,7 +662,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>A member this far from every other glows not at all. </p>
+<p>A member this far from every other of its formation glows not at all; one with no other left glows fully. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#afd284355139d437f85a549f661378a98">BalloonParty.Configuration.Balloons.IFormationGlowSettings</a>.</p>
 
