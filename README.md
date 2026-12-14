@@ -12,8 +12,12 @@ streaks of one colour for multipliers, and keep the board from filling up.
   zero the run ends.
 - **Levels.** Each level brings new balloons and threats: puff clouds, bushes, armour. A level-up offers a
   pick of upgrades for the rest of the run.
+- **Formations.** Unbreakable balloons, which turn the ball aside, stand together in formations: lines,
+  crosses, turning rings and spinners, swinging hinges and, on the meadow, walking snakes. Every twenty seconds
+  or so the board reshapes into a new set, and from level 12 the sets grow bigger the longer they stay small.
 - **Runs.** A lost run can be retried from the level it reached, past the free retries after a rewarded ad,
-  and one left midway is offered as Continue at the next launch.
+  and one left midway, or quit from the menu or the game-over screen, is offered as Continue on the launch
+  screen.
 - **Scores.** A run ranks by the level it reached, then by how fast. The launch screen's Scores balloon
   opens the world's board and the player's country's, for today, this week and all time, through Google
   Play Games on Android.
