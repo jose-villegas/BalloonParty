@@ -57,7 +57,7 @@ var searchData=
   ['findprefabwithchild_3c_20t_20_3e_54',['FindPrefabWithChild&lt; T &gt;',['../classBalloonParty_1_1Editor_1_1PrefabRebuild.html#aef22696a8a37f4c8c9a74edafedc571a',1,'BalloonParty::Editor::PrefabRebuild']]],
   ['findprefabwithroot_3c_20t_20_3e_55',['FindPrefabWithRoot&lt; T &gt;',['../classBalloonParty_1_1Editor_1_1PrefabRebuild.html#a802cb9b2c8893c0880bfdfc5e991493f',1,'BalloonParty::Editor::PrefabRebuild']]],
   ['findrestart_56',['FindRestart',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a89a0209636baf5768991281a55384df3',1,'BalloonParty::Editor::GameOverLayoutBuilder']]],
-  ['findscope_57',['FindScope',['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#a6d24ea9f13e09289461e8617759c5bdc',1,'BalloonParty::Editor::StudioIntroBuilder']]],
+  ['findscope_57',['FindScope',['../classBalloonParty_1_1Editor_1_1StudioIntroBuilder.html#aeab995df21a5f2d9b8efe78bd566432c',1,'BalloonParty::Editor::StudioIntroBuilder']]],
   ['findsibling_58',['FindSibling',['../classBalloonParty_1_1Editor_1_1ShowIfEnumDrawer.html#a1685959a64ef0667639f874233f8a6f9',1,'BalloonParty::Editor::ShowIfEnumDrawer']]],
   ['findterminaltips_59',['FindTerminalTips',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafExtractor.html#a1954b365d17d0c3e51d39bd084ba92ef',1,'BalloonParty::Editor::Bush::BushLeafExtractor']]],
   ['findtooltiplabel_60',['FindTooltipLabel',['../classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html#af84a1175cd196d80366867373f8eccb5',1,'BalloonParty::Editor::HeadsUpBuilder']]],

@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Game_1_1LaunchScoreboardController =
 [
-    [ "LaunchScoreboardController", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#a9d5e4b99f34664dc7ae9bed16a2f576e", null ],
+    [ "LaunchScoreboardController", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#a17f0c2ecfa0576e3c6ade8c24f93de09", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#a4c61e9d092372daf42b4c13d7efa9cee", null ],
     [ "Open", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#adfe6644856f969a0181aa2205ad1e900", null ],
     [ "Start", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#ad8e56d69c5408f8212ba9af9a3d599c1", null ],

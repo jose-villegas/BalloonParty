@@ -135,8 +135,8 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1LaunchScoreboardControlle
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a9d5e4b99f34664dc7ae9bed16a2f576e" id="r_a9d5e4b99f34664dc7ae9bed16a2f576e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d5e4b99f34664dc7ae9bed16a2f576e">LaunchScoreboardController</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html">ILaunchChoiceView</a> choice, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a> view, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html">ILaunchAscent</a> ascent, ILeaderboardService service, ILocalizer localizer, LeaderboardTargets targets)</td></tr>
-<tr class="separator:a9d5e4b99f34664dc7ae9bed16a2f576e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a17f0c2ecfa0576e3c6ade8c24f93de09" id="r_a17f0c2ecfa0576e3c6ade8c24f93de09"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17f0c2ecfa0576e3c6ade8c24f93de09">LaunchScoreboardController</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html">ILaunchChoiceView</a> choice, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a> view, <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html">ILaunchAscent</a> ascent, ILeaderboardService service, ILocalizer localizer, LeaderboardTargets targets, LeaderboardSubmitter submitter)</td></tr>
+<tr class="separator:a17f0c2ecfa0576e3c6ade8c24f93de09"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4c61e9d092372daf42b4c13d7efa9cee" id="r_a4c61e9d092372daf42b4c13d7efa9cee"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c61e9d092372daf42b4c13d7efa9cee">Dispose</a> ()</td></tr>
 <tr class="separator:a4c61e9d092372daf42b4c13d7efa9cee"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad8e56d69c5408f8212ba9af9a3d599c1" id="r_ad8e56d69c5408f8212ba9af9a3d599c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8e56d69c5408f8212ba9af9a3d599c1">Start</a> ()</td></tr>
@@ -162,10 +162,10 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's scoreboard. </p>
-<p>The <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> balloon, or its banner, opens it (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a>: the boards this build sends to, read through the app scope's ILeaderboardService), unless the screen is already on its way into the game. </p>
+<p>The <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,...">Scoreboard</a> balloon, or its banner, opens it (<a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,...">Scoreboard</a>: the boards this build sends to, read through the app scope's ILeaderboardService, and loaded again when its LeaderboardSubmitter sends a score to the board shown), unless the screen is already on its way into the game. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a9d5e4b99f34664dc7ae9bed16a2f576e" name="a9d5e4b99f34664dc7ae9bed16a2f576e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9d5e4b99f34664dc7ae9bed16a2f576e">&#9670;&#160;</a></span>LaunchScoreboardController()</h2>
+<a id="a17f0c2ecfa0576e3c6ade8c24f93de09" name="a17f0c2ecfa0576e3c6ade8c24f93de09"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a17f0c2ecfa0576e3c6ade8c24f93de09">&#9670;&#160;</a></span>LaunchScoreboardController()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -198,7 +198,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LeaderboardTargets</td>          <td class="paramname"><span class="paramname"><em>targets</em></span>&#160;)</td>
+          <td class="paramtype">LeaderboardTargets</td>          <td class="paramname"><span class="paramname"><em>targets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LeaderboardSubmitter</td>          <td class="paramname"><span class="paramname"><em>submitter</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">

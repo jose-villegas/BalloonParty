@@ -1,5 +1,7 @@
 var NAVTREEINDEX41 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a7aa8602653ed27afe194d90a9d45048c":[6,0,0,3,5,35,2],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a7df5f3ceeee56cafd7c89fd8ab15050e":[5,0,0,3,5,35,18],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a7df5f3ceeee56cafd7c89fd8ab15050e":[6,0,0,3,5,35,18],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a86ba9f46ad7a5d5332fddede7a91a673":[5,0,0,3,5,35,19],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a86ba9f46ad7a5d5332fddede7a91a673":[6,0,0,3,5,35,19],
@@ -247,7 +249,5 @@ var NAVTREEINDEX41 =
 "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#adfd327f0483fced842408620bd137e09":[6,0,0,3,17,5],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#ae356b1058d88d4b25d21f998f38cc7cd":[5,0,0,3,17,4],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#ae356b1058d88d4b25d21f998f38cc7cd":[6,0,0,3,17,4],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#aed3e15e49de5796f72d5b27b4445c870":[5,0,0,3,17,10],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#aed3e15e49de5796f72d5b27b4445c870":[6,0,0,3,17,10],
-"classBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorConfiguration.html":[5,0,0,3,6,0]
+"classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html#aed3e15e49de5796f72d5b27b4445c870":[5,0,0,3,17,10]
 };

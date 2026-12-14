@@ -119,7 +119,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard
 </div><!--header-->
 <div class="contents">
 
-<p>What the scoreboard screen does: opens on the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), loads that tab's page through ILeaderboardService with a loading line meanwhile, and shows its rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>): rank, name, and the level reached with the time it took.  
+<p>The scoreboard screen over the package's LeaderboardBrowser, which chooses the page, loads it and says what to show: the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), a loading line meanwhile, then the rows or one line in their place.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Leaderboard.Scoreboard:</div>
@@ -143,8 +143,15 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a6e7a593e7e19a640d1b1a78211092ee2" id="r_a6e7a593e7e19a640d1b1a78211092ee2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e7a593e7e19a640d1b1a78211092ee2">Scoreboard</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a> view, ILeaderboardService service, ILocalizer localizer, LeaderboardTargets targets)</td></tr>
-<tr class="separator:a6e7a593e7e19a640d1b1a78211092ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a108ae647a622923b768b137cfb6c3e3b" id="r_a108ae647a622923b768b137cfb6c3e3b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a108ae647a622923b768b137cfb6c3e3b">Scoreboard</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a> view, ILeaderboardService service, ILocalizer localizer, LeaderboardTargets targets, LeaderboardSubmitter submitter=null)</td></tr>
+<tr class="memdesc:a108ae647a622923b768b137cfb6c3e3b"><td class="mdescLeft">&#160;</td><td class="mdescRight"><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">submitter</td><td>The game's, to load the board shown again when a score reaches it; null not to.</td></tr>
+  </table>
+  </dd>
+</dl>
+ <br /></td></tr>
+<tr class="separator:a108ae647a622923b768b137cfb6c3e3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11135f3b63e06039be3b2c6ce198d09c" id="r_a11135f3b63e06039be3b2c6ce198d09c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11135f3b63e06039be3b2c6ce198d09c">Close</a> ()</td></tr>
 <tr class="separator:a11135f3b63e06039be3b2c6ce198d09c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abcfd24ddd1f94f9b788ae263aed4d594" id="r_abcfd24ddd1f94f9b788ae263aed4d594"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abcfd24ddd1f94f9b788ae263aed4d594">Open</a> ()</td></tr>
@@ -164,22 +171,8 @@ Static Package Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
-<tr class="memitem:a7b0fc984bc46416a96b39c3e8ec1707e" id="r_a7b0fc984bc46416a96b39c3e8ec1707e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b0fc984bc46416a96b39c3e8ec1707e">Choose</a> (LeaderboardSpan span)</td></tr>
-<tr class="separator:a7b0fc984bc46416a96b39c3e8ec1707e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8b54af83368ebfc1ff4f3b1f44333b77" id="r_a8b54af83368ebfc1ff4f3b1f44333b77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8b54af83368ebfc1ff4f3b1f44333b77">Choose</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> board)</td></tr>
-<tr class="separator:a8b54af83368ebfc1ff4f3b1f44333b77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a96d4d0f7c8b7658c6168b43e2d738c63" id="r_a96d4d0f7c8b7658c6168b43e2d738c63"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96d4d0f7c8b7658c6168b43e2d738c63">Load</a> ()</td></tr>
-<tr class="separator:a96d4d0f7c8b7658c6168b43e2d738c63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3357d34629bed93c87ea77974db42f2e" id="r_a3357d34629bed93c87ea77974db42f2e"><td class="memItemLeft" align="right" valign="top">async UniTaskVoid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3357d34629bed93c87ea77974db42f2e">LoadAsync</a> (int asked, LeaderboardTarget target, LeaderboardSpan span)</td></tr>
-<tr class="separator:a3357d34629bed93c87ea77974db42f2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8955caf5a63b8479a594c4495178eda4" id="r_a8955caf5a63b8479a594c4495178eda4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8955caf5a63b8479a594c4495178eda4">OnSignedInChanged</a> (bool signedIn)</td></tr>
-<tr class="separator:a8955caf5a63b8479a594c4495178eda4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05bbba1e885243e11020b8cf9fac766f" id="r_a05bbba1e885243e11020b8cf9fac766f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05bbba1e885243e11020b8cf9fac766f">Show</a> (Action write)</td></tr>
-<tr class="separator:a05bbba1e885243e11020b8cf9fac766f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9f8987c5c0ada509506fee6ab934d01" id="r_af9f8987c5c0ada509506fee6ab934d01"><td class="memItemLeft" align="right" valign="top">async UniTaskVoid&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af9f8987c5c0ada509506fee6ab934d01">SignInAsync</a> ()</td></tr>
-<tr class="separator:af9f8987c5c0ada509506fee6ab934d01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aec22147dd6f35c45d5ca1fb9125fc743" id="r_aec22147dd6f35c45d5ca1fb9125fc743"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aec22147dd6f35c45d5ca1fb9125fc743">Write</a> (LeaderboardPage page)</td></tr>
-<tr class="separator:aec22147dd6f35c45d5ca1fb9125fc743"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afb45eac3cb160dae9e2cfa9f6629e339" id="r_afb45eac3cb160dae9e2cfa9f6629e339"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb45eac3cb160dae9e2cfa9f6629e339">Write</a> (LeaderboardShown shown)</td></tr>
+<tr class="separator:afb45eac3cb160dae9e2cfa9f6629e339"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a33cacbc26fbbd4528c656c54f731ec76" id="r_a33cacbc26fbbd4528c656c54f731ec76"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a33cacbc26fbbd4528c656c54f731ec76">WriteAgain</a> ()</td></tr>
 <tr class="separator:a33cacbc26fbbd4528c656c54f731ec76"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2916bdfed28f5b3d6683d4ab844a528" id="r_aa2916bdfed28f5b3d6683d4ab844a528"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html">ScoreboardRow</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2916bdfed28f5b3d6683d4ab844a528">Written</a> (LeaderboardRow row)</td></tr>
@@ -187,22 +180,10 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:a05c52a0e14f33818bb195d71303c78c5" id="r_a05c52a0e14f33818bb195d71303c78c5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05c52a0e14f33818bb195d71303c78c5">_asked</a></td></tr>
-<tr class="separator:a05c52a0e14f33818bb195d71303c78c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6373d8a7a3e1d47fae4b14addda8a088" id="r_a6373d8a7a3e1d47fae4b14addda8a088"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6373d8a7a3e1d47fae4b14addda8a088">_board</a> = <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6">ScoreboardBoard.World</a></td></tr>
-<tr class="separator:a6373d8a7a3e1d47fae4b14addda8a088"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2e86088eec6091178a7baeb80b8c5f78" id="r_a2e86088eec6091178a7baeb80b8c5f78"><td class="memItemLeft" align="right" valign="top">readonly CancellationTokenSource&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e86088eec6091178a7baeb80b8c5f78">_lifetime</a> = new()</td></tr>
-<tr class="separator:a2e86088eec6091178a7baeb80b8c5f78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9558f516529b06d58e6139fa969ba34" id="r_ab9558f516529b06d58e6139fa969ba34"><td class="memItemLeft" align="right" valign="top">readonly LeaderboardBrowser&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9558f516529b06d58e6139fa969ba34">_browser</a></td></tr>
+<tr class="separator:ab9558f516529b06d58e6139fa969ba34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2744580a90bd6a9e35cb4b7a12ad66a6" id="r_a2744580a90bd6a9e35cb4b7a12ad66a6"><td class="memItemLeft" align="right" valign="top">readonly ILocalizer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2744580a90bd6a9e35cb4b7a12ad66a6">_localizer</a></td></tr>
 <tr class="separator:a2744580a90bd6a9e35cb4b7a12ad66a6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ada97b0ba51cd9f0004233fa9e7b8e5c3" id="r_ada97b0ba51cd9f0004233fa9e7b8e5c3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ada97b0ba51cd9f0004233fa9e7b8e5c3">_open</a></td></tr>
-<tr class="separator:ada97b0ba51cd9f0004233fa9e7b8e5c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef5aac02f94a4e2b37a21d0f72bd236a" id="r_aef5aac02f94a4e2b37a21d0f72bd236a"><td class="memItemLeft" align="right" valign="top">readonly ILeaderboardService&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aef5aac02f94a4e2b37a21d0f72bd236a">_service</a></td></tr>
-<tr class="separator:aef5aac02f94a4e2b37a21d0f72bd236a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6f76855366f74b5540a9584242d6e626" id="r_a6f76855366f74b5540a9584242d6e626"><td class="memItemLeft" align="right" valign="top">Action&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f76855366f74b5540a9584242d6e626">_shown</a></td></tr>
-<tr class="separator:a6f76855366f74b5540a9584242d6e626"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af7ca7284ab9173333a66170fd810f8e8" id="r_af7ca7284ab9173333a66170fd810f8e8"><td class="memItemLeft" align="right" valign="top">LeaderboardSpan&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7ca7284ab9173333a66170fd810f8e8">_span</a> = LeaderboardSpan.AllTime</td></tr>
-<tr class="separator:af7ca7284ab9173333a66170fd810f8e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a432640e48beb211602b857d73148f82b" id="r_a432640e48beb211602b857d73148f82b"><td class="memItemLeft" align="right" valign="top">readonly CompositeDisposable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a432640e48beb211602b857d73148f82b">_subscriptions</a> = new()</td></tr>
 <tr class="separator:a432640e48beb211602b857d73148f82b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a51acfa9b6e96f59a4745c60629a7dd7f" id="r_a51acfa9b6e96f59a4745c60629a7dd7f"><td class="memItemLeft" align="right" valign="top">readonly LeaderboardTargets&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a51acfa9b6e96f59a4745c60629a7dd7f">_targets</a></td></tr>
@@ -211,11 +192,11 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a014554bc7a3967f295c25843077b64f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>What the scoreboard screen does: opens on the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), loads that tab's page through ILeaderboardService with a loading line meanwhile, and shows its rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>): rank, name, and the level reached with the time it took. </p>
-<p>The player's own row is marked, and pinned under the list when they stand below it. A page that didn't load shows one line in its place: not signed in, with the sign-in button; no connection; no board here; or no scores yet. The tab loads again whenever the player signs in while it shows, from the button or the sign-in at launch. Only the answer for the tab last asked for is shown, and none once the screen is closed. What it wrote is written again in a new language. </p>
+<div class="textblock"><p>The scoreboard screen over the package's LeaderboardBrowser, which chooses the page, loads it and says what to show: the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), a loading line meanwhile, then the rows or one line in their place. </p>
+<p>This writes each in the game's words: rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>) to rank, name, and the level reached with the time it took, the player's own marked and pinned under the list when they stand below it; or not signed in, with the sign-in button; no connection; no board here; or no scores yet. What it wrote is written again in a new language. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a6e7a593e7e19a640d1b1a78211092ee2" name="a6e7a593e7e19a640d1b1a78211092ee2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e7a593e7e19a640d1b1a78211092ee2">&#9670;&#160;</a></span>Scoreboard()</h2>
+<a id="a108ae647a622923b768b137cfb6c3e3b" name="a108ae647a622923b768b137cfb6c3e3b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a108ae647a622923b768b137cfb6c3e3b">&#9670;&#160;</a></span>Scoreboard()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -241,7 +222,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">LeaderboardTargets</td>          <td class="paramname"><span class="paramname"><em>targets</em></span>&#160;)</td>
+          <td class="paramtype">LeaderboardTargets</td>          <td class="paramname"><span class="paramname"><em>targets</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LeaderboardSubmitter</td>          <td class="paramname"><span class="paramname"><em>submitter</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -251,59 +237,17 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">submitter</td><td>The game's, to load the board shown again when a score reaches it; null not to.</td></tr>
+  </table>
+  </dd>
+</dl>
+</p>
+
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="a7b0fc984bc46416a96b39c3e8ec1707e" name="a7b0fc984bc46416a96b39c3e8ec1707e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7b0fc984bc46416a96b39c3e8ec1707e">&#9670;&#160;</a></span>Choose() <span class="overload">[1/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.Choose </td>
-          <td>(</td>
-          <td class="paramtype">LeaderboardSpan</td>          <td class="paramname"><span class="paramname"><em>span</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a8b54af83368ebfc1ff4f3b1f44333b77" name="a8b54af83368ebfc1ff4f3b1f44333b77"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b54af83368ebfc1ff4f3b1f44333b77">&#9670;&#160;</a></span>Choose() <span class="overload">[2/2]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.Choose </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a6c656c393e2a1f68b6eb834c70f26225" name="a6c656c393e2a1f68b6eb834c70f26225"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6c656c393e2a1f68b6eb834c70f26225">&#9670;&#160;</a></span>Clock()</h2>
 
@@ -373,90 +317,6 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a96d4d0f7c8b7658c6168b43e2d738c63" name="a96d4d0f7c8b7658c6168b43e2d738c63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96d4d0f7c8b7658c6168b43e2d738c63">&#9670;&#160;</a></span>Load()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.Load </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3357d34629bed93c87ea77974db42f2e" name="a3357d34629bed93c87ea77974db42f2e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3357d34629bed93c87ea77974db42f2e">&#9670;&#160;</a></span>LoadAsync()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">async UniTaskVoid BalloonParty.Game.Leaderboard.Scoreboard.LoadAsync </td>
-          <td>(</td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>asked</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LeaderboardTarget</td>          <td class="paramname"><span class="paramname"><em>target</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">LeaderboardSpan</td>          <td class="paramname"><span class="paramname"><em>span</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a8955caf5a63b8479a594c4495178eda4" name="a8955caf5a63b8479a594c4495178eda4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8955caf5a63b8479a594c4495178eda4">&#9670;&#160;</a></span>OnSignedInChanged()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.OnSignedInChanged </td>
-          <td>(</td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>signedIn</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="abcfd24ddd1f94f9b788ae263aed4d594" name="abcfd24ddd1f94f9b788ae263aed4d594"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abcfd24ddd1f94f9b788ae263aed4d594">&#9670;&#160;</a></span>Open()</h2>
 
@@ -482,58 +342,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a05bbba1e885243e11020b8cf9fac766f" name="a05bbba1e885243e11020b8cf9fac766f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05bbba1e885243e11020b8cf9fac766f">&#9670;&#160;</a></span>Show()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.Show </td>
-          <td>(</td>
-          <td class="paramtype">Action</td>          <td class="paramname"><span class="paramname"><em>write</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af9f8987c5c0ada509506fee6ab934d01" name="af9f8987c5c0ada509506fee6ab934d01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9f8987c5c0ada509506fee6ab934d01">&#9670;&#160;</a></span>SignInAsync()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">async UniTaskVoid BalloonParty.Game.Leaderboard.Scoreboard.SignInAsync </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aec22147dd6f35c45d5ca1fb9125fc743" name="aec22147dd6f35c45d5ca1fb9125fc743"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec22147dd6f35c45d5ca1fb9125fc743">&#9670;&#160;</a></span>Write()</h2>
+<a id="afb45eac3cb160dae9e2cfa9f6629e339" name="afb45eac3cb160dae9e2cfa9f6629e339"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afb45eac3cb160dae9e2cfa9f6629e339">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -544,7 +354,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Game.Leaderboard.Scoreboard.Write </td>
           <td>(</td>
-          <td class="paramtype">LeaderboardPage</td>          <td class="paramname"><span class="paramname"><em>page</em></span></td><td>)</td>
+          <td class="paramtype">LeaderboardShown</td>          <td class="paramname"><span class="paramname"><em>shown</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -608,8 +418,8 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="a05c52a0e14f33818bb195d71303c78c5" name="a05c52a0e14f33818bb195d71303c78c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05c52a0e14f33818bb195d71303c78c5">&#9670;&#160;</a></span>_asked</h2>
+<a id="ab9558f516529b06d58e6139fa969ba34" name="ab9558f516529b06d58e6139fa969ba34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9558f516529b06d58e6139fa969ba34">&#9670;&#160;</a></span>_browser</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -618,51 +428,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int BalloonParty.Game.Leaderboard.Scoreboard._asked</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6373d8a7a3e1d47fae4b14addda8a088" name="a6373d8a7a3e1d47fae4b14addda8a088"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6373d8a7a3e1d47fae4b14addda8a088">&#9670;&#160;</a></span>_board</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> BalloonParty.Game.Leaderboard.Scoreboard._board = <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6">ScoreboardBoard.World</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a2e86088eec6091178a7baeb80b8c5f78" name="a2e86088eec6091178a7baeb80b8c5f78"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e86088eec6091178a7baeb80b8c5f78">&#9670;&#160;</a></span>_lifetime</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">readonly CancellationTokenSource BalloonParty.Game.Leaderboard.Scoreboard._lifetime = new()</td>
+          <td class="memname">readonly LeaderboardBrowser BalloonParty.Game.Leaderboard.Scoreboard._browser</td>
         </tr>
       </table>
   </td>
@@ -685,94 +451,6 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly ILocalizer BalloonParty.Game.Leaderboard.Scoreboard._localizer</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ada97b0ba51cd9f0004233fa9e7b8e5c3" name="ada97b0ba51cd9f0004233fa9e7b8e5c3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ada97b0ba51cd9f0004233fa9e7b8e5c3">&#9670;&#160;</a></span>_open</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool BalloonParty.Game.Leaderboard.Scoreboard._open</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aef5aac02f94a4e2b37a21d0f72bd236a" name="aef5aac02f94a4e2b37a21d0f72bd236a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef5aac02f94a4e2b37a21d0f72bd236a">&#9670;&#160;</a></span>_service</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">readonly ILeaderboardService BalloonParty.Game.Leaderboard.Scoreboard._service</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6f76855366f74b5540a9584242d6e626" name="a6f76855366f74b5540a9584242d6e626"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f76855366f74b5540a9584242d6e626">&#9670;&#160;</a></span>_shown</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Action BalloonParty.Game.Leaderboard.Scoreboard._shown</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af7ca7284ab9173333a66170fd810f8e8" name="af7ca7284ab9173333a66170fd810f8e8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7ca7284ab9173333a66170fd810f8e8">&#9670;&#160;</a></span>_span</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">LeaderboardSpan BalloonParty.Game.Leaderboard.Scoreboard._span = LeaderboardSpan.AllTime</td>
         </tr>
       </table>
   </td>

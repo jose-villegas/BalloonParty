@@ -1,11 +1,5 @@
 var NAVTREEINDEX70 =
 {
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ab47687f74ed650a00a2fe658f4612c4c":[6,0,0,6,6,5,19],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ac43097cff606cd94f2f456b8759b7841":[5,0,0,6,6,5,9],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ac43097cff606cd94f2f456b8759b7841":[6,0,0,6,6,5,9],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae1c6b47e01a6e823cdd93714f45871cd":[5,0,0,6,6,5,10],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae1c6b47e01a6e823cdd93714f45871cd":[6,0,0,6,6,5,10],
-"classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[5,0,0,6,6,5,18],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#ae7b9705763eec3cfa6c4272a8b9de369":[6,0,0,6,6,5,18],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[5,0,0,6,6,5,17],
 "classBalloonParty_1_1Game_1_1Health_1_1PlayerHealthController.html#af12875533cc7726641d441788e4e3708":[6,0,0,6,6,5,17],
@@ -249,5 +243,11 @@ var NAVTREEINDEX70 =
 "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a30e39df70eb3dc2ddf9ffcf74f3a7873":[6,0,0,6,32,2],
 "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a42c9bd0ad89d422b07f2fd8b1da35acb":[5,0,0,6,32,0],
 "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a42c9bd0ad89d422b07f2fd8b1da35acb":[6,0,0,6,32,0],
-"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a9f9d6fee67531dfab3d57edb28429e3d":[5,0,0,6,32,5]
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a9f9d6fee67531dfab3d57edb28429e3d":[5,0,0,6,32,5],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#a9f9d6fee67531dfab3d57edb28429e3d":[6,0,0,6,32,5],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#aa465c5771cbd4a78a5d5b9dfd1697f08":[5,0,0,6,32,1],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#aa465c5771cbd4a78a5d5b9dfd1697f08":[6,0,0,6,32,1],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#ab8a6880585ecdb083cd88daf5070d807":[5,0,0,6,32,7],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#ab8a6880585ecdb083cd88daf5070d807":[6,0,0,6,32,7],
+"classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html#ac2dc570a6b47f7591750d2546b8331fa":[5,0,0,6,32,3]
 };

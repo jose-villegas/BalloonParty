@@ -4,7 +4,7 @@
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="503,16,584,23,628,33,670,49,702,68,730,91,774,139,769,138,727,95,699,72,668,54,627,38,583,28,504,21"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="73,77,171,105"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,88,305,89,434,86,490,86,562,93,617,102,670,118,729,139,724,139,668,123,615,108,562,98,490,91,434,91,305,94,187,93"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ..." alt="" coords="329,108,562,152"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,..." alt="" coords="329,108,562,152"/>
 <area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="185,96,330,114,326,117,186,101"/>
 <area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="346,242,544,287"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="559,252,614,242,668,227,714,206,753,186,758,184,717,211,670,232,615,247,560,257"/>

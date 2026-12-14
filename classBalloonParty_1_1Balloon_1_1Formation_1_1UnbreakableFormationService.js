@@ -3,6 +3,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService =
     [ "UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a59277ad4a479a6a32cdca5d1f684c9b9", null ],
     [ "ArrangeOnCycle", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a712e1a5de168e7ee63ac4b80fd49083b", null ],
     [ "Dispose", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a2199b22a590e51a7ee08e69a0b85fe21", null ],
+    [ "Enabled", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#af9e540ad9d7008a948a222cd39949aa5", null ],
     [ "GatherToughSnake", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a08aefc1544fa87df44e5ab626f965804", null ],
     [ "OnGridChanged", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a056f72f1eeb18d8af73ab82e33db31f5", null ],
     [ "ResetRun", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a433a399367750f308258791a6ef7724e", null ],

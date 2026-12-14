@@ -1,11 +1,5 @@
 var NAVTREEINDEX68 =
 {
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[6,0,0,6,4,0],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[5,0,0,6,4,0,13],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[6,0,0,6,4,0,13],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[5,0,0,6,4,0,2],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[6,0,0,6,4,0,2],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a04bef9c58fa49ca3ca3d223749715c83":[5,0,0,6,4,0,11],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a04bef9c58fa49ca3ca3d223749715c83":[6,0,0,6,4,0,11],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a142977779a4b0c0ad76f3a1bacf5efa6":[5,0,0,6,4,0,22],
 "classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a142977779a4b0c0ad76f3a1bacf5efa6":[6,0,0,6,4,0,22],
@@ -249,5 +243,11 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1GameSettingsController.html#ad107e327caaa0842f4e4580d19739d64":[6,0,0,6,21,1],
 "classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351":[5,0,0,6,21,2],
 "classBalloonParty_1_1Game_1_1GameSettingsController.html#ae30302ed3c50d3492c428822c2f0d351":[6,0,0,6,21,2],
-"classBalloonParty_1_1Game_1_1GameSettingsController.html#af85c1bb5e6f15eeab87d2c01ec7fcefc":[5,0,0,6,21,16]
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#af85c1bb5e6f15eeab87d2c01ec7fcefc":[5,0,0,6,21,16],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#af85c1bb5e6f15eeab87d2c01ec7fcefc":[6,0,0,6,21,16],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afd52286c6d3fe970dcedf9aab046e22f":[5,0,0,6,21,5],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afd52286c6d3fe970dcedf9aab046e22f":[6,0,0,6,21,5],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afdf444e0adcb67fcc46621b112acf836":[5,0,0,6,21,0],
+"classBalloonParty_1_1Game_1_1GameSettingsController.html#afdf444e0adcb67fcc46621b112acf836":[6,0,0,6,21,0],
+"classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html":[5,0,0,6,5,5]
 };

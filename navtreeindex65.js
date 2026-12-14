@@ -1,11 +1,5 @@
 var NAVTREEINDEX65 =
 {
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a452cf3b5d5bbac73c410e2405d9a18ed":[6,0,0,6,0,5,3],
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a56095b53f43ffff47789f27eb72d522e":[5,0,0,6,0,5,0],
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a56095b53f43ffff47789f27eb72d522e":[6,0,0,6,0,5,0],
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a61c664cdee01765cdbba123271efc334":[5,0,0,6,0,5,7],
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a61c664cdee01765cdbba123271efc334":[6,0,0,6,0,5,7],
-"classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a78ce9c6e7fa7f0eb599392882ff37cca":[5,0,0,6,0,5,2],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a78ce9c6e7fa7f0eb599392882ff37cca":[6,0,0,6,0,5,2],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a7d66eda14c50bc0fce09d4658714b5bb":[5,0,0,6,0,5,5],
 "classBalloonParty_1_1Game_1_1Assist_1_1PityRoll.html#a7d66eda14c50bc0fce09d4658714b5bb":[6,0,0,6,0,5,5],
@@ -249,5 +243,11 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a81e2526c784a44aaa7ce5b7f33146c81":[6,0,0,6,2,0,7],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a867217bb3c671c449d6717535814e4ac":[5,0,0,6,2,0,8],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#a867217bb3c671c449d6717535814e4ac":[6,0,0,6,2,0,8],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#aa726a169b6029e90c12f281578ce07c2":[5,0,0,6,2,0,3]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#aa726a169b6029e90c12f281578ce07c2":[5,0,0,6,2,0,3],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#aa726a169b6029e90c12f281578ce07c2":[6,0,0,6,2,0,3],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#ac561e7235b5dd6aae44b52ede2850aca":[5,0,0,6,2,0,5],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardFloatAwayEffect.html#ac561e7235b5dd6aae44b52ede2850aca":[6,0,0,6,2,0,5],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardPopWave.html":[5,0,0,6,2,1],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardPopWave.html":[6,0,0,6,2,1],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1BoardPopWave.html#a0223a3a977417836c19dd104ba24c93a":[5,0,0,6,2,1,7]
 };

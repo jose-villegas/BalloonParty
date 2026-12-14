@@ -1,11 +1,5 @@
 var NAVTREEINDEX67 =
 {
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a65d80f59fbc49ea03cec235912265307":[6,0,0,6,2,9,18],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6715e4e0c2b198d2a24e66235958495c":[5,0,0,6,2,9,14],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6715e4e0c2b198d2a24e66235958495c":[6,0,0,6,2,9,14],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6bb874c8a0ab7d96a07123153217997b":[5,0,0,6,2,9,42],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6bb874c8a0ab7d96a07123153217997b":[6,0,0,6,2,9,42],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6d88f6e3017129f7d165b49dd0629e2e":[5,0,0,6,2,9,9],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6d88f6e3017129f7d165b49dd0629e2e":[6,0,0,6,2,9,9],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6fa62649bdb83ca76619733134938a40":[5,0,0,6,2,9,25],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a6fa62649bdb83ca76619733134938a40":[6,0,0,6,2,9,25],
@@ -249,5 +243,11 @@ var NAVTREEINDEX67 =
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#af53e461a4f92fe676bfaff8f849af699":[6,0,0,6,3,1,1],
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#afd8b8d4938c92780ea68b9c6af308268":[5,0,0,6,3,1,8],
 "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#afd8b8d4938c92780ea68b9c6af308268":[6,0,0,6,3,1,8],
-"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[5,0,0,6,4,0]
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[5,0,0,6,4,0],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html":[6,0,0,6,4,0],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[5,0,0,6,4,0,13],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a014144b913a26cedc3c0bde12bd6a504":[6,0,0,6,4,0,13],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[5,0,0,6,4,0,2],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a026aa6b878bafb88614ff829e1296b4e":[6,0,0,6,4,0,2],
+"classBalloonParty_1_1Game_1_1Flight_1_1FlightStatsService.html#a04bef9c58fa49ca3ca3d223749715c83":[5,0,0,6,4,0,11]
 };

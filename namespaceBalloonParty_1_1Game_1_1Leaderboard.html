@@ -108,8 +108,7 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Game_1_1Leaderboard.html','')
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#enum-members">Enumerations</a>  </div>
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Leaderboard Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -117,7 +116,7 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Game_1_1Leaderboard.html','')
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html">IScoreboardView</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> sees it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,...">Scoreboard</a> sees it.  <a href="interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html">LeaderboardEntry</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run's place on the leaderboard: the level it reached and the run clock when it got there, packed into the one whole number a leaderboard ranks, higher better.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html#details">More...</a><br /></td></tr>
@@ -132,7 +131,7 @@ Classes</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sends the run's place to the leaderboard as each level from the second on begins: the level and the run clock then (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>).  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html">Scoreboard</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the scoreboard screen does: opens on the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), loads that tab's page through ILeaderboardService with a loading line meanwhile, and shows its rows unpacked (<a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardEntry.html" title="A run&#39;s place on the leaderboard: the level it reached and the run clock when it got there,...">LeaderboardEntry</a>): rank, name, and the level reached with the time it took.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen over the package's LeaderboardBrowser, which chooses the page, loads it and says what to show: the board and the tab last shown (the world's and All time the first time; the player's country's board has a tab beside the world's when it has one, LeaderboardTargets), a loading line meanwhile, then the rows or one line in their place.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html">ScoreboardRow</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A row as the scoreboard shows it: each part written out, the player's own marked.  <a href="structBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRow.html#details">More...</a><br /></td></tr>
@@ -143,44 +142,7 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html">ScoreboardView</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard screen: two board tabs (World, and the player's country, its flag beside its code), three time tabs (Today, This week, All time), a list of rows with the player's own pinned under it when they are off it, and in the list's place one line where there are no rows to show, with a sign-in button under it where signing in would show them, over a backdrop that closes it.  <a href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
-Enumerations</h2></td></tr>
-<tr class="memitem:a31c3554140e5a17a3ad8dafa658b1765" id="r_a31c3554140e5a17a3ad8dafa658b1765"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> { <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6">World</a>
-, <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d">Country</a>
- }</td></tr>
-<tr class="memdesc:a31c3554140e5a17a3ad8dafa658b1765"><td class="mdescLeft">&#160;</td><td class="mdescRight">The scoreboard's two boards: the world's, and the player's country's.  <a href="#a31c3554140e5a17a3ad8dafa658b1765">More...</a><br /></td></tr>
-<tr class="separator:a31c3554140e5a17a3ad8dafa658b1765"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="a31c3554140e5a17a3ad8dafa658b1765" name="a31c3554140e5a17a3ad8dafa658b1765"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a31c3554140e5a17a3ad8dafa658b1765">&#9670;&#160;</a></span>ScoreboardBoard</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#a31c3554140e5a17a3ad8dafa658b1765">BalloonParty.Game.Leaderboard.ScoreboardBoard</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>The scoreboard's two boards: the world's, and the player's country's. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6" name="a31c3554140e5a17a3ad8dafa658b1765af5a7924e621e84c9280a9a27e1bcb7f6"></a>World&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d" name="a31c3554140e5a17a3ad8dafa658b1765a59716c97497eb9694541f7c3d37b1a4d"></a>Country&#160;</td><td class="fielddoc"></td></tr>
-</table>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

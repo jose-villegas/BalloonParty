@@ -266,7 +266,7 @@ The meadow's snakes</h2>
 <li>A part no snake is left for is laid out as a row and called whole, as on any other scenario.</li>
 </ul>
 <p>A template whose tails can't grow to their length is not dealt; the reshape picks another, or the snakes hold.</p>
-<p>Where the cheats compile in, <code>CheatState.FormationShapes</code>, when set, keeps the board to the templates made of those shapes alone, on any level: the README film (<code>Editor/ReadmeShotCapture</code>) pins each formation shot's shape with it. <code>CheatState.KeepFormations</code> makes the unbreakables put down take up a template on the next cycle rather than on a reshape, calling none, and no reshape moves a formation while none is free.</p>
+<p>Where the cheats compile in, <code>CheatState.FormationShapes</code>, when set, keeps the board to the templates made of those shapes alone, on any level: the README film (<code>Editor/ReadmeShotCapture</code>) pins each formation shot's shape with it. <code>CheatState.KeepFormations</code> makes the unbreakables put down take up a template on the next cycle rather than on a reshape, calling none, and no reshape moves a formation while none is free. <code>CheatState.NoFormations</code> keeps the board from taking up formations: no template, no snake gathering or walking, nothing turning (the spawner still deals the toughs together), so the PlayMode tests' board holds still once its balloons land.</p>
 <p>The toughs' snake is not part of a template, so the scenario does not touch it: toughs carried over from a sky level still gather. A meadow level brings no toughs of its own.</p>
 <h1><a class="anchor" id="autotoc_md29"></a>
 Snakes</h1>

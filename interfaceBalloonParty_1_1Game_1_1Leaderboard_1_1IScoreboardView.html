@@ -115,7 +115,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScore
 </div><!--header-->
 <div class="contents">
 
-<p>The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> sees it.  
+<p>The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,...">Scoreboard</a> sees it.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Leaderboard.IScoreboardView:</div>
@@ -131,9 +131,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a73b40ccd3f4f416be38663c59d0bb5fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5098877c637489da8acfa11ca950b0a4" id="r_a5098877c637489da8acfa11ca950b0a4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5098877c637489da8acfa11ca950b0a4">Show</a> ()</td></tr>
 <tr class="separator:a5098877c637489da8acfa11ca950b0a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af799364b195bf116e983e5f15a282bc1" id="r_af799364b195bf116e983e5f15a282bc1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af799364b195bf116e983e5f15a282bc1">ShowBoard</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> board)</td></tr>
-<tr class="memdesc:af799364b195bf116e983e5f15a282bc1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen board's tab.  <br /></td></tr>
-<tr class="separator:af799364b195bf116e983e5f15a282bc1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0fb2672fd1878cb21560a7a9572313d" id="r_ae0fb2672fd1878cb21560a7a9572313d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0fb2672fd1878cb21560a7a9572313d">ShowBoard</a> (LeaderboardRegion board)</td></tr>
+<tr class="memdesc:ae0fb2672fd1878cb21560a7a9572313d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen board's tab.  <br /></td></tr>
+<tr class="separator:ae0fb2672fd1878cb21560a7a9572313d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a07dfbc957637422d3e07072a846887e8" id="r_a07dfbc957637422d3e07072a846887e8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a07dfbc957637422d3e07072a846887e8">ShowBoards</a> (string country)</td></tr>
 <tr class="memdesc:a07dfbc957637422d3e07072a846887e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the country's tab, its flag and its code, beside the world's; with no country (empty), the world's alone.  <br /></td></tr>
 <tr class="separator:a07dfbc957637422d3e07072a846887e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -149,9 +149,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
-<tr class="memitem:a95e3f864c4bc62a116ce97174df36c3d" id="r_a95e3f864c4bc62a116ce97174df36c3d"><td class="memItemLeft" align="right" valign="top">IObservable&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a95e3f864c4bc62a116ce97174df36c3d">BoardChosen</a><code> [get]</code></td></tr>
-<tr class="memdesc:a95e3f864c4bc62a116ce97174df36c3d"><td class="mdescLeft">&#160;</td><td class="mdescRight">A board's tab was pressed: the world's or the country's.  <br /></td></tr>
-<tr class="separator:a95e3f864c4bc62a116ce97174df36c3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7392c576173974b6f4c818821837819" id="r_ac7392c576173974b6f4c818821837819"><td class="memItemLeft" align="right" valign="top">IObservable&lt; LeaderboardRegion &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7392c576173974b6f4c818821837819">BoardChosen</a><code> [get]</code></td></tr>
+<tr class="memdesc:ac7392c576173974b6f4c818821837819"><td class="mdescLeft">&#160;</td><td class="mdescRight">A board's tab was pressed: the world's or the country's.  <br /></td></tr>
+<tr class="separator:ac7392c576173974b6f4c818821837819"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6b2c6a3f3834f5e23c7b6f57182cc7ad" id="r_a6b2c6a3f3834f5e23c7b6f57182cc7ad"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b2c6a3f3834f5e23c7b6f57182cc7ad">Closed</a><code> [get]</code></td></tr>
 <tr class="memdesc:a6b2c6a3f3834f5e23c7b6f57182cc7ad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Done, or a tap beside the screen.  <br /></td></tr>
 <tr class="separator:a6b2c6a3f3834f5e23c7b6f57182cc7ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -163,7 +163,7 @@ Properties</h2></td></tr>
 <tr class="separator:a60afe576b94da44222cd837af45ee172"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ...">Scoreboard</a> sees it. </p>
+<div class="textblock"><p>The scoreboard screen as <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1Scoreboard.html" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,...">Scoreboard</a> sees it. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a73b40ccd3f4f416be38663c59d0bb5fa" name="a73b40ccd3f4f416be38663c59d0bb5fa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a73b40ccd3f4f416be38663c59d0bb5fa">&#9670;&#160;</a></span>Hide()</h2>
@@ -203,8 +203,8 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="af799364b195bf116e983e5f15a282bc1" name="af799364b195bf116e983e5f15a282bc1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af799364b195bf116e983e5f15a282bc1">&#9670;&#160;</a></span>ShowBoard()</h2>
+<a id="ae0fb2672fd1878cb21560a7a9572313d" name="ae0fb2672fd1878cb21560a7a9572313d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0fb2672fd1878cb21560a7a9572313d">&#9670;&#160;</a></span>ShowBoard()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -212,7 +212,7 @@ Properties</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Game.Leaderboard.IScoreboardView.ShowBoard </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a></td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
+          <td class="paramtype">LeaderboardRegion</td>          <td class="paramname"><span class="paramname"><em>board</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -220,7 +220,7 @@ Properties</h2></td></tr>
 
 <p>Marks the chosen board's tab. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a66f5c38bec6855eb91a77fa3b0398e00">BalloonParty.Game.Leaderboard.ScoreboardView</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a95cfd382c9adc42476d617fa383cf4ee">BalloonParty.Game.Leaderboard.ScoreboardView</a>.</p>
 
 </div>
 </div>
@@ -322,8 +322,8 @@ Properties</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Property Documentation</h2>
-<a id="a95e3f864c4bc62a116ce97174df36c3d" name="a95e3f864c4bc62a116ce97174df36c3d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95e3f864c4bc62a116ce97174df36c3d">&#9670;&#160;</a></span>BoardChosen</h2>
+<a id="ac7392c576173974b6f4c818821837819" name="ac7392c576173974b6f4c818821837819"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7392c576173974b6f4c818821837819">&#9670;&#160;</a></span>BoardChosen</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -332,7 +332,7 @@ Properties</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">IObservable&lt;<a class="el" href="namespaceBalloonParty_1_1Game_1_1Leaderboard.html#a31c3554140e5a17a3ad8dafa658b1765">ScoreboardBoard</a>&gt; BalloonParty.Game.Leaderboard.IScoreboardView.BoardChosen</td>
+          <td class="memname">IObservable&lt;LeaderboardRegion&gt; BalloonParty.Game.Leaderboard.IScoreboardView.BoardChosen</td>
         </tr>
       </table>
   </td>
@@ -344,7 +344,7 @@ Properties</h2></td></tr>
 
 <p>A board's tab was pressed: the world's or the country's. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a465e3c824ea7c3db7c34b1f8f19e9e46">BalloonParty.Game.Leaderboard.ScoreboardView</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#ac1ec0145a7f6a3b88078717b1abc8e53">BalloonParty.Game.Leaderboard.ScoreboardView</a>.</p>
 
 </div>
 </div>

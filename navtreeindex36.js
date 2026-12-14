@@ -1,5 +1,7 @@
 var NAVTREEINDEX36 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CameraRigCinematicSettings.html#a1b40b5bd2cd1dced105031e41e884a9b":[6,0,0,3,3,1,6],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1CameraRigCinematicSettings.html#a1f37b1f2f625aeffcc2e88d060988340":[5,0,0,3,3,1,3],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CameraRigCinematicSettings.html#a1f37b1f2f625aeffcc2e88d060988340":[6,0,0,3,3,1,3],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CameraRigCinematicSettings.html#a3c34b111939bd28f05e6f56199b2b34e":[5,0,0,3,3,1,0],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1CameraRigCinematicSettings.html#a3c34b111939bd28f05e6f56199b2b34e":[6,0,0,3,3,1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX36 =
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a716284cfbaebf88397e74199c91bfe43":[6,0,0,3,4,8,3],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a839c254413228d341aa56cb222a04220":[5,0,0,3,4,8,8],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a839c254413228d341aa56cb222a04220":[6,0,0,3,4,8,8],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a8c10739a1f70c64175a08d4fa9232d50":[5,0,0,3,4,8,6],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a8c10739a1f70c64175a08d4fa9232d50":[6,0,0,3,4,8,6],
-"classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#ac8d3a7e44ddd390471bed4b798cdbe6c":[5,0,0,3,4,8,0]
+"classBalloonParty_1_1Configuration_1_1Editor_1_1PaletteColorMaskDrawer.html#a8c10739a1f70c64175a08d4fa9232d50":[5,0,0,3,4,8,6]
 };

@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.Leaderboard.Scoreboard" name="BalloonParty.Game.Leaderboard.Scoreboard">
-<area shape="rect" id="Node000001" title="What the scoreboard screen does: opens on the board and the tab last shown (the world&#39;s and All time ..." alt="" coords="32,115,265,160"/>
+<area shape="rect" id="Node000001" title="The scoreboard screen over the package&#39;s LeaderboardBrowser, which chooses the page,..." alt="" coords="32,115,265,160"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,14,103,42"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,51,132,114,127,115,74,56"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="127,5,360,50"/>

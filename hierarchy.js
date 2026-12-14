@@ -916,6 +916,9 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Balloon.Spawner.InitialLayerPlan", "classBalloonParty_1_1Balloon_1_1Spawner_1_1InitialLayerPlan.html", null ],
     [ "BalloonParty.Shared.Extensions.InputHelper", "classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelper.html", null ],
+    [ "IntroVideo", null, [
+      [ "BalloonParty.Game.StudioIntroView", "classBalloonParty_1_1Game_1_1StudioIntroView.html", null ]
+    ] ],
     [ "BalloonParty.Nudge.INudgeable", "interfaceBalloonParty_1_1Nudge_1_1INudgeable.html", [
       [ "BalloonParty.Balloon.View.BalloonView", "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html", null ]
     ] ],
@@ -1677,7 +1680,6 @@ var hierarchy =
       [ "BalloonParty.Game.Score.Behaviours.BigScoreFormationGizmos", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreFormationGizmos.html", null ],
       [ "BalloonParty.Game.SettingsButtonView", "classBalloonParty_1_1Game_1_1SettingsButtonView.html", null ],
       [ "BalloonParty.Game.SettingsMenuView", "classBalloonParty_1_1Game_1_1SettingsMenuView.html", null ],
-      [ "BalloonParty.Game.StudioIntroView", "classBalloonParty_1_1Game_1_1StudioIntroView.html", null ],
       [ "BalloonParty.Item.ItemDisplayService", "classBalloonParty_1_1Item_1_1ItemDisplayService.html", null ],
       [ "BalloonParty.Item.ItemVisualView", "classBalloonParty_1_1Item_1_1ItemVisualView.html", null ],
       [ "BalloonParty.Item.LaserItemRotation", "classBalloonParty_1_1Item_1_1LaserItemRotation.html", null ],
