@@ -49,6 +49,7 @@ gameover.points = {count:N0}分
 gameover.best = 最佳：第{level}关，{points:N0}分
 gameover.retry = 重玩第{level}关
 gameover.start_over = 重新开始
+gameover.quit = 退出
 gameover.restart = 重来
 gameover.boost = 助力
 gameover.ad = 广告

@@ -80,6 +80,7 @@ namespace BalloonParty.UI.GameOver
         [Inject] private IRunMeta _runMeta;
         [Inject] private IFailureOffers _failureOffers;
         [Inject] private IPublisher<GameOverDismissedMessage> _dismissedPublisher;
+        [Inject] private IPublisher<GameOverQuitMessage> _quitPublisher;
         [Inject] private GameOverPresentationGate _presentationGate;
         [Inject] private ILocalizer _localizer;
 
@@ -144,6 +145,18 @@ namespace BalloonParty.UI.GameOver
             }
 
             Dismiss();
+        }
+
+        // Wired to the Quit button's onClick. The screen and its offer stay until navigation leaves for the launch
+        // screen (Game/GameOverQuitController), so a launch screen that fails to load leaves them up.
+        public void OnQuitPressed()
+        {
+            if (_claimingRetry)
+            {
+                return;
+            }
+
+            _quitPublisher.Publish(new GameOverQuitMessage());
         }
 
         // Wired to the Try Again button's onClick. IFailureOffers settles the retry's cost (an ad once the

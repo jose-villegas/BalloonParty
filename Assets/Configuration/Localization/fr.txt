@@ -49,6 +49,7 @@ gameover.points.other = {count:N0} points
 gameover.best = record : niveau {level}, {points:N0} points
 gameover.retry = Rejouer le niveau {level}
 gameover.start_over = Recommencer
+gameover.quit = Quitter
 gameover.restart = Recommencer
 gameover.boost = Boost
 gameover.ad = PUB

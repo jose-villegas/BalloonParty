@@ -48,6 +48,7 @@ gameover.points = {count:N0} puan
 gameover.best = rekor: seviye {level}, {points:N0} puan
 gameover.retry = Tekrar dene: seviye {level}
 gameover.start_over = Baştan başla
+gameover.quit = Çık
 gameover.restart = Yeniden başlat
 gameover.boost = Takviye
 gameover.ad = AD

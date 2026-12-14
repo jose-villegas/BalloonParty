@@ -18,10 +18,11 @@ namespace BalloonParty.Editor
     ///     and panels that carry the balloons' specular, see <c>UI/GameOver/README.md</c>). It makes a card sized to
     ///     its content with the title on a plaque across its top edge, the result in a cream well, Retry as the
     ///     one green primary button, the ways to make the retry easier as tiles (each with a ribbon across its
-    ///     corner saying what it gives), and Start Over as a red button, smaller than Retry: it throws the run away. The Retry and bonus retry buttons are kept and moved in, so their
-    ///     clicks and sounds survive. The prefab is a variant of <c>Popup.prefab</c>, whose own Restart button
-    ///     can't move, so the builder replaces it with a copy of its components and the same click, and
-    ///     removes the rest of the old panel. Running it again rebuilds the screen the same way. Edges are
+    ///     corner saying what it gives), and under them Start Over, a red button smaller than Retry (it throws the
+    ///     run away), beside Quit, in vermilion, back to the launch screen. The Retry and bonus retry buttons are
+    ///     kept and moved in, so their clicks and sounds survive. The prefab is a variant of <c>Popup.prefab</c>,
+    ///     whose own Restart button can't move, so the builder replaces it with a copy of its components and the
+    ///     same click, and makes Quit the same way; it removes the rest of the old panel. Running it again rebuilds the screen the same way. Edges are
     ///     soft (outlines are glows), the speculars run along each shape's rim toward the time-of-day light
     ///     (<see cref="TimeOfDaySpecular"/>) and the faces take a little of its tint.
     /// </summary>
@@ -32,6 +33,8 @@ namespace BalloonParty.Editor
         private const string PrefabPath = "Assets/Prefabs/GameOver/UI/GameOver.prefab";
         private const string HostPrefabPath = "Assets/Prefabs/Game/GameCanvas.prefab";
         private const string LooseBonusName = "BonusRetry";
+        private const float LeaveGap = 6f;
+        private const float LeaveTextSize = 10f;
 
         [MenuItem(MenuPath)]
         private static void BuildFromMenu()
@@ -164,7 +167,9 @@ namespace BalloonParty.Editor
             Size(Node("PinRoom", panel).gameObject, -1f, 0f);
             var retryLabel = StyleRetry(retry, panel, kit);
             var offers = BuildOffers(panel, bonus, kit);
-            StyleRestart(restart, panel, kit);
+            var leave = LeaveRow(panel);
+            StyleRestart(restart, leave, kit);
+            StyleQuit(CopyButton(restart, leave, "Quit", screen.OnQuitPressed), kit);
             TintFaces(panel);
 
             fields.FindProperty("_finalLevelLabel").objectReferenceValue = level;
@@ -457,19 +462,48 @@ namespace BalloonParty.Editor
             Localize(word, key);
         }
 
-        private static void StyleRestart(Button restart, Transform panel, Kit kit)
+        // The ways off the card, under the offers: Start over and Quit, sharing the row's width.
+        private static Transform LeaveRow(Transform panel)
+        {
+            var row = Node("Leave", panel);
+            Size(row.gameObject, -1f, MinTouchHeight);
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = LeaveGap;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = true;
+            return row;
+        }
+
+        private static void StyleRestart(Button restart, Transform row, Kit kit)
         {
             var label = KeepOnlyLabel(restart);
-            restart.transform.SetParent(panel, false);
+            restart.transform.SetParent(row, false);
             restart.transform.SetAsLastSibling();
 
             // Red, for the heavy choice: it throws the run away. Shorter than Retry, which stays the one to
             // press.
             Size(restart.gameObject, -1f, MinTouchHeight);
+            restart.GetComponent<LayoutElement>().flexibleWidth = 1f;
             restart.targetGraphic = Layers(restart.transform, kit, Danger, ButtonCorner, 2.5f);
             label.transform.SetAsLastSibling();
-            StyleLabel(label, "Start over", kit.TitleFont, kit.ButtonRed, 10f, Color.white);
+            StyleLabel(label, "Start over", kit.TitleFont, kit.ButtonRed, LeaveTextSize, Color.white);
             Localize(label, LocalizationKeys.GameOver.StartOver);
+        }
+
+        // Vermilion, as the settings menu's lighter run action: the lost run is kept, and Continue on the launch
+        // screen brings this screen back.
+        private static void StyleQuit(Button quit, Kit kit)
+        {
+            var label = KeepOnlyLabel(quit);
+            quit.transform.SetAsLastSibling();
+            Size(quit.gameObject, -1f, MinTouchHeight);
+            quit.GetComponent<LayoutElement>().flexibleWidth = 1f;
+            quit.targetGraphic = Layers(quit.transform, kit, Vermilion, ButtonCorner, 2.5f);
+            label.transform.SetAsLastSibling();
+            StyleLabel(label, "Quit", kit.TitleFont, kit.Title, LeaveTextSize, Color.white);
+            Localize(label, LocalizationKeys.GameOver.Quit);
         }
 
         // Clears what an earlier layout added under a kept button, keeping its one label.

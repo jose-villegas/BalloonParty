@@ -12,6 +12,7 @@ using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Spawner;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
+using UniRx;
 using UnityEngine;
 using VContainer;
 
@@ -42,6 +43,7 @@ namespace BalloonParty.Game.Cinematics
         private readonly IReadOnlyList<ITransitionOutgoingContent> _outgoingContent;
         private readonly ISubscriber<GameOverMessage> _gameOverSubscriber;
         private readonly ISubscriber<GameOverDismissedMessage> _dismissedSubscriber;
+        private readonly INavigation _navigation;
         private readonly IPublisher<RunRestartCompletedMessage> _restartCompletedPublisher;
         private readonly IPublisher<LevelDescendStartedMessage> _descendStartedPublisher;
         private readonly IPublisher<RestartRiseStartedMessage> _riseStartedPublisher;
@@ -49,6 +51,7 @@ namespace BalloonParty.Game.Cinematics
 
         private IDisposable _gameOverSubscription;
         private IDisposable _dismissedSubscription;
+        private IDisposable _navigationSubscription;
         private UniTaskCompletionSource _restoreDone;
         private float _holdSeconds;
         private float _restoreFloorSeconds;
@@ -73,6 +76,7 @@ namespace BalloonParty.Game.Cinematics
             IReadOnlyList<ITransitionOutgoingContent> outgoingContent,
             ISubscriber<GameOverMessage> gameOverSubscriber,
             ISubscriber<GameOverDismissedMessage> dismissedSubscriber,
+            INavigation navigation,
             IPublisher<RunRestartCompletedMessage> restartCompletedPublisher,
             IPublisher<LevelDescendStartedMessage> descendStartedPublisher,
             IPublisher<RestartRiseStartedMessage> riseStartedPublisher)
@@ -90,6 +94,7 @@ namespace BalloonParty.Game.Cinematics
             _outgoingContent = outgoingContent;
             _gameOverSubscriber = gameOverSubscriber;
             _dismissedSubscriber = dismissedSubscriber;
+            _navigation = navigation;
             _restartCompletedPublisher = restartCompletedPublisher;
             _descendStartedPublisher = descendStartedPublisher;
             _riseStartedPublisher = riseStartedPublisher;
@@ -114,6 +119,8 @@ namespace BalloonParty.Game.Cinematics
             _restoreFloorSeconds = Settings.EntryOf(CinematicState.GameOverLossRestore).Rig.TimeScaleCurve.Duration();
             _gameOverSubscription = _gameOverSubscriber.Subscribe(OnGameOver);
             _dismissedSubscription = _dismissedSubscriber.Subscribe(_ => OnDismissed());
+            _navigationSubscription = _navigation.Current.Where(state => state == NavigationState.Launch)
+                .Subscribe(_ => DropHeldBeat());
         }
 
         protected override void OnDispose()
@@ -122,6 +129,7 @@ namespace BalloonParty.Game.Cinematics
             _cts.Dispose();
             _gameOverSubscription?.Dispose();
             _dismissedSubscription?.Dispose();
+            _navigationSubscription?.Dispose();
             ResumeCinematicPause();
         }
 
@@ -154,6 +162,20 @@ namespace BalloonParty.Game.Cinematics
 
             _pauseService.Pause(PauseSource.Cinematic);
             // The pan-in ticks itself out; OnPanInTick ends it and opens the gate once the hold elapses.
+        }
+
+        // Quit on the game-over screen leaves the beat held: the camera goes back to rest out of sight, under the
+        // launch screen, and no dismiss is awaited. The pause stays; the run's reset on the way out lets go of it.
+        private void DropHeldBeat()
+        {
+            if (!_awaitingDismiss)
+            {
+                return;
+            }
+
+            _awaitingDismiss = false;
+            Rig.KillTween();
+            Rig.Restore();
         }
 
         // Yields until the heart-drain (still winding down into game-over) releases the director, then claims it.

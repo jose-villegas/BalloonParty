@@ -157,6 +157,7 @@ namespace BalloonParty.Game
             builder.RegisterMessageBroker<RipeFuseBeatMessage>(options);
             builder.RegisterMessageBroker<UpgradeCardHeldMessage>(options);
             builder.RegisterMessageBroker<GameOverDismissedMessage>(options);
+            builder.RegisterMessageBroker<GameOverQuitMessage>(options);
             builder.RegisterMessageBroker<LevelTransitionCompletedMessage>(options);
             builder.RegisterMessageBroker<LevelAscendStartedMessage>(options);
             builder.RegisterMessageBroker<LevelDescendStartedMessage>(options);
@@ -504,6 +505,7 @@ namespace BalloonParty.Game
             builder.RegisterComponentInHierarchy<SettingsMenuView>().AsSelf().As<ISettingsMenuView>();
             builder.RegisterComponentInHierarchy<LaunchReturnView>().As<ILaunchReturn>();
             builder.RegisterEntryPoint<GameSettingsController>();
+            builder.RegisterEntryPoint<GameOverQuitController>();
 
             builder.RegisterBuildCallback(InjectSceneViews);
             return;

@@ -105,6 +105,7 @@ namespace BalloonParty.Localization
             internal const string Retry = "gameover.retry";
 
             internal const string StartOver = "gameover.start_over";
+            internal const string Quit = "gameover.quit";
             internal const string Restart = "gameover.restart";
             internal const string Boost = "gameover.boost";
             internal const string Ad = "gameover.ad";

@@ -48,6 +48,7 @@ gameover.points = {count:N0} điểm
 gameover.best = kỷ lục: màn {level}, {points:N0} điểm
 gameover.retry = Chơi lại màn {level}
 gameover.start_over = Chơi lại từ đầu
+gameover.quit = Thoát
 gameover.restart = Chơi lại
 gameover.boost = Tăng lực
 gameover.ad = AD

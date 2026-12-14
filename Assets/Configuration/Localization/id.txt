@@ -48,6 +48,7 @@ gameover.points = {count:N0} poin
 gameover.best = rekor: level {level}, {points:N0} poin
 gameover.retry = Ulangi level {level}
 gameover.start_over = Mulai dari awal
+gameover.quit = Keluar
 gameover.restart = Ulangi
 gameover.boost = Boost
 gameover.ad = AD

@@ -52,6 +52,7 @@ gameover.points.other = {count:N0} очка
 gameover.best = рекорд: уровень {level}, {points:N0} оч.
 gameover.retry = Повторить уровень {level}
 gameover.start_over = Начать заново
+gameover.quit = Выйти
 gameover.restart = Заново
 gameover.boost = Бонус
 gameover.ad = AD

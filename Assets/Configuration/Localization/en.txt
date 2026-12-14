@@ -51,6 +51,7 @@ gameover.points.other = {count:N0} points
 gameover.best = best: level {level}, {points:N0} points
 gameover.retry = Retry level {level}
 gameover.start_over = Start over
+gameover.quit = Quit
 gameover.restart = Restart
 gameover.boost = Boost
 gameover.ad = AD
