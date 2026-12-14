@@ -205,7 +205,10 @@ These steps are the owner's; nothing in them can be done from code:
    `Assets/Plugins/Android/GooglePlayGamesManifest.androidlib`, which carries the app id Play Games v2 needs;
    until then each Android build ends with the plugin's "Google Play Games not configured!" warning.
 5. Let the External Dependency Manager resolve the Android dependencies (**Assets > External Dependency Manager
-   > Android Resolver > Resolve**): Play Games' `play-services-games-v2` beside Google Mobile Ads'.
+   > Android Resolver > Resolve**): Play Games' `play-services-games-v2` beside Google Mobile Ads'. Its
+   auto-resolution and the prompt before it are off (`ProjectSettings/GvhProjectSettings.xml`), as its prompt
+   opened during a build hangs the Editor; resolve by hand whenever a package's Android dependencies change, and
+   commit the gradle templates and `AndroidResolverDependencies.xml` it writes.
 6. Add the testers' accounts, and publish the game services configuration once the board is ready.
 7. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
    shown to other players.
