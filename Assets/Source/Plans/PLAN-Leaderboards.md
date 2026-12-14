@@ -212,7 +212,10 @@ These steps are the owner's; nothing in them can be done from code:
    whenever a package's Android dependencies change, and commit the gradle templates and `AndroidResolverDependencies.xml` it writes.
    The resolver is the `com.unity.external-dependency-manager` package Google Mobile Ads brings; keep no second
    copy in `Assets` (Unity's own Mobile Dependency Resolver import is one): an older copy asks whether to enable
-   auto-resolution in the middle of a build, whatever the settings say, and the build hangs on it.
+   auto-resolution in the middle of a build, whatever the settings say, and the build hangs on it. Beside another
+   copy the package stands aside: it adds `UNITY_EDM_DISABLED` to the platform's scripting defines and records the
+   choice in `ProjectSettings/ExternalDependencyManagerSettings.json`. With the other copy gone that define keeps the
+   package's own editor code from compiling, so take it out of the Android defines (Player Settings) by hand.
 6. Add the testers' accounts, and publish the game services configuration once the board is ready.
 7. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
    shown to other players.

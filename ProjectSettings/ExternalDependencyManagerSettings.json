@@ -1,5 +1,5 @@
 {
-    "edmEnabled": false,
-    "selectionPresented": true,
+    "edmEnabled": true,
+    "selectionPresented": false,
     "edmWasInstalled": true
 }
