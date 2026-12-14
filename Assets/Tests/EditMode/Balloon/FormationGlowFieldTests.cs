@@ -381,14 +381,15 @@ namespace BalloonParty.Tests.Balloon
             }
         }
 
-        // Beside another formation's member but with none of its own: nothing to draw together with.
+        // Each alone in its formation, side by side: each glows as its own outline, not joined to the other.
         [Test]
-        public void AMember_WithOnlyAnotherFormationsMemberNear_LightsNoRing()
+        public void MembersAloneInTheirFormations_SideBySide_GlowAsAnOutlineEach()
         {
             Add(0f, 0f, formation: 1);
             Add(Pitch, 0f, formation: 2);
 
-            Assert.AreEqual(0, Step(Settled));
+            Assert.AreEqual(2, Step(Settled));
+            CollectionAssert.AreEquivalent(new[] { 1f, 2f }, new ArraySegment<float>(_formations, 0, _count));
         }
 
         // Its formation breaks while a neighbouring one stands: the ring it leaves dissolves as its own
