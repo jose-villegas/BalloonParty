@@ -64,6 +64,15 @@
       "dependencies": {},
       "hash": "c6bc7bebcdbcfa8a9d9ab2cc4e779bf763c81e31"
     },
+    "com.sharedkit.localization": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.localization#localization/v0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.ugui": "2.0.0"
+      },
+      "hash": "6c63b22c2509976e30c31f952caf5e713657d0da"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,
