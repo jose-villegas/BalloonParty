@@ -145,6 +145,8 @@ Where the cheats compile in, `CheatState.FormationShapes`, when set, keeps the b
 those shapes alone, on any level: the README film (`Editor/ReadmeShotCapture`) pins each formation shot's shape
 with it. `CheatState.KeepFormations` makes the unbreakables put down take up a template on the next cycle rather
 than on a reshape, calling none, and no reshape moves a formation while none is free.
+`CheatState.NoFormations` turns formations off as the settings can, toughs' snake included, so the PlayMode tests'
+board holds still once its balloons land.
 
 The toughs' snake is not part of a template, so the scenario does not touch it: toughs carried over from a sky
 level still gather. A meadow level brings no toughs of its own.

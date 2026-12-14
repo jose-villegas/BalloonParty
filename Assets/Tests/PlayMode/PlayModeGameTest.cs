@@ -42,12 +42,17 @@ namespace BalloonParty.Tests.PlayMode
 
             // Per-test rather than static: CheatState.ResetOnPlay clears the flag at play-mode start.
             CheatState.BlockLevelUp = ProtectRunFromLoss;
+
+            // A tough snake steps again as soon as its members land and shoves balloons out of its way, so a board
+            // with one never holds still for the settle waits below.
+            CheatState.NoFormations = true;
         }
 
         [TearDown]
         public void ClearRunLossProtection()
         {
             CheatState.BlockLevelUp = false;
+            CheatState.NoFormations = false;
         }
 
         internal static IEnumerator LoadGameScene()

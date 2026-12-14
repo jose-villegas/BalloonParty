@@ -109,6 +109,12 @@ namespace BalloonParty.Cheats
         /// form at once and stand where it put them; read by <c>UnbreakableFormationService</c>.</summary>
         public static bool KeepFormations;
 
+        /// <summary>While true, the board takes up no formations, as with them turned off in the settings: the
+        /// unbreakables and the toughs stand where they land, no snake gathers or walks and nothing turns, so a board
+        /// holds still once its balloons land. Set by the PlayMode tests that wait for a settled board
+        /// (<c>PlayModeGameTest</c>); read by <c>UnbreakableFormationService</c>.</summary>
+        public static bool NoFormations;
+
         /// <summary>When above 0, a balloon line comes in every this many seconds of play, whatever the board and
         /// with no breather after a big clear. Set by the README film (<c>Editor/ReadmeShotCapture</c>) so the board
         /// its disco clip's lance clears fills again behind it; read by <c>SpawnClock</c>.</summary>
@@ -171,6 +177,7 @@ namespace BalloonParty.Cheats
             HoldLevelUp = false;
             CheapestFormationSpot = false;
             KeepFormations = false;
+            NoFormations = false;
             SpawnLineSeconds = 0f;
             InstantScoreTrails = false;
             TimeOfDaySpeedScale = 1f;

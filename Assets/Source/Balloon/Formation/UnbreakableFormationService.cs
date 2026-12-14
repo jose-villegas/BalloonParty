@@ -136,7 +136,7 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal void ArrangeOnCycle(Action<IReadOnlyList<SlotMove>> relocate)
         {
-            if (_settings == null || !_settings.Enabled)
+            if (!Enabled())
             {
                 _roster.ReleaseAll();
                 return;
@@ -177,7 +177,7 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal bool ToughsDueToGather()
         {
-            if (_settings == null || !_settings.Enabled || !_settings.ToughSnakes)
+            if (!Enabled() || !_settings.ToughSnakes)
             {
                 return false;
             }
@@ -193,7 +193,7 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal void GatherToughSnake(Action<IReadOnlyList<SlotMove>> relocate)
         {
-            if (_settings == null || !_settings.Enabled || !_settings.ToughSnakes)
+            if (!Enabled() || !_settings.ToughSnakes)
             {
                 return;
             }
@@ -304,6 +304,18 @@ namespace BalloonParty.Balloon.Formation
             {
                 _roster.DropLostMembers();
             }
+        }
+
+        // The settings turn formations on; in a build with cheats, the PlayMode tests can hold the board still.
+        private bool Enabled()
+        {
+#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
+            if (BalloonParty.Cheats.CheatState.NoFormations)
+            {
+                return false;
+            }
+#endif
+            return _settings != null && _settings.Enabled;
         }
     }
 }
