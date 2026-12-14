@@ -803,14 +803,38 @@ MonoBehaviour:
       - _shape: 6
         _length: 5
         _joined: 0
-      - _shape: 6
-        _length: 5
-        _joined: 0
       - _shape: 5
         _length: 4
         _joined: 0
+      - _shape: 6
+        _length: 3
+        _joined: 0
       _scenarios: 5
       _fromLevel: 28
+      _toLevel: 0
+      _weight: 1
+    - _name: Twin crosses
+      _parts:
+      - _shape: 9
+        _length: 5
+        _joined: 0
+      - _shape: 9
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 28
+      _toLevel: 0
+      _weight: 1
+    - _name: Tube stack
+      _parts:
+      - _shape: 7
+        _length: 4
+        _joined: 0
+      - _shape: 7
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 30
       _toLevel: 0
       _weight: 1
     - _name: Hydra

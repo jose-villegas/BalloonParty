@@ -442,6 +442,7 @@ namespace BalloonParty.Tests.Balloon
                 Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
                 Template("Row 5", Part(FormationShape.Horizontal, 5)));
             _service.Random01 = () => 0.3f;
+            _caller.ArriveOnCall();
             AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
 
             Arrange();
@@ -461,6 +462,7 @@ namespace BalloonParty.Tests.Balloon
                 Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
                 Template("Row 5", Part(FormationShape.Horizontal, 5)));
             _service.Random01 = () => 0.3f;
+            _caller.ArriveOnCall();
             AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
             Arrange();
 

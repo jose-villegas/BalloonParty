@@ -218,7 +218,9 @@ level deals.
 | Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 24 |
 | Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 26 |
 | Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 26 |
-| Clockwork | Spinner 5, Spinner 5, Ring 4 | 14 | Sky, Water | 28 |
+| Clockwork | Spinner 5, Ring 4, Spinner 3 | 12 | Sky, Water | 28 |
+| Twin crosses | Cross 5, Cross 3 | 14 | Sky, Water | 28 |
+| Tube stack | Tube 4, Tube 3 | 14 | Sky, Water | 30 |
 | Hydra | 3 × Snake 3 | 9 | Meadow | 18 |
 | Leviathans | 2 × Snake 5 | 10 | Meadow | 22 |
 | Nest | 3 × Snake 4 | 12 | Meadow | 26 |
