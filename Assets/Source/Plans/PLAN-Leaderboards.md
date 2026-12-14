@@ -210,6 +210,9 @@ These steps are the owner's; nothing in them can be done from code:
    resolver copies its per-machine preferences back over `ProjectSettings/GvhProjectSettings.xml`, so
    `Editor/AndroidResolverManual` turns both off on every script reload and before every build. Resolve by hand
    whenever a package's Android dependencies change, and commit the gradle templates and `AndroidResolverDependencies.xml` it writes.
+   The resolver is the `com.unity.external-dependency-manager` package Google Mobile Ads brings; keep no second
+   copy in `Assets` (Unity's own Mobile Dependency Resolver import is one): an older copy asks whether to enable
+   auto-resolution in the middle of a build, whatever the settings say, and the build hangs on it.
 6. Add the testers' accounts, and publish the game services configuration once the board is ready.
 7. Update the store listing's Data safety form: the player's Play Games name and their best level and time are
    shown to other players.
