@@ -91,7 +91,8 @@ On a reshape, with N unbreakables on the board:
    aside each that doesn't fit, which gives the same odds without trying every template.
    **The pull toward growth.** Each reshape that leaves the board no bigger (it took a template of the board's
    count, or none fit) adds to a count that a reshape which grows the board, and a run reset, set back to
-   zero. A template that would bring n unbreakables more weighs its own weight times
+   zero. Only a reshape that could have grown the board counts: none on an extra-colour level, which calls no
+   one, nor on a board with no unbreakables. A template that would bring n unbreakables more weighs its own weight times
    (1 + `GrowthBias` × that count × n), so the longer the board stays at its size the likelier the next reshape
    jumps, and the bigger the jump the more it is favoured. `GrowthBias` is 0.25: after two reshapes without
    growth, a template bringing six more is four times as likely as one of the board's count, and after four,
@@ -146,9 +147,9 @@ templates still re-form what stands, but call none: a template must then total e
 
 The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals
 only small templates, later ones bigger and mixed ones, and the climb (section 3) is bounded by the largest
-template a level deals. The largest total is 14, from level 28; templates past 8 start at level 18. The pace is
-checked on the Legion against today's, by where each bot skill first loses, before it ships
-(`Tools/playtest/device_copies.py`).
+template a level deals. The largest total is 14, from level 22; templates past 8 start at level 12. The pace is
+checked on the Legion against today's, by where each bot skill first loses (`Tools/playtest/device_copies.py`).
+The templates past 8 and the pull toward growth have not been checked there yet.
 
 ## 7. The meadow's snakes
 
@@ -209,22 +210,22 @@ level deals.
 | Pair of threes | 2 × Snake 3 | 6 | Meadow | 14 |
 | Great serpent | Snake 6 | 6 | Meadow | 18 |
 | Two serpents | 2 × Snake 4 | 8 | Meadow | 24 |
-| Grand cross | Cross 5 | 9 | Sky, Water | 18 |
-| Three wheels | 3 × Spinner 3 | 9 | Sky, Water | 18 |
-| Halo and gears | Spinner 5, Ring 4 | 9 | Sky, Water | 20 |
-| Long tube | Tube 5 | 10 | Sky, Water | 20 |
-| Citadel | Spinner 5, Ring 5 | 10 | Sky, Water | 22 |
-| Bastion | Cross 5, Row 3 | 12 | Sky, Water | 24 |
-| Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 24 |
-| Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 26 |
-| Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 26 |
-| Clockwork | Spinner 5, Ring 4, Spinner 3 | 12 | Sky, Water | 28 |
-| Twin crosses | Cross 5, Cross 3 | 14 | Sky, Water | 28 |
-| Tube stack | Tube 4, Tube 3 | 14 | Sky, Water | 30 |
-| Hydra | 3 × Snake 3 | 9 | Meadow | 18 |
-| Leviathans | 2 × Snake 5 | 10 | Meadow | 22 |
-| Nest | 3 × Snake 4 | 12 | Meadow | 26 |
-| Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 28 |
+| Grand cross | Cross 5 | 9 | Sky, Water | 12 |
+| Three wheels | 3 × Spinner 3 | 9 | Sky, Water | 12 |
+| Halo and gears | Spinner 5, Ring 4 | 9 | Sky, Water | 14 |
+| Long tube | Tube 5 | 10 | Sky, Water | 14 |
+| Citadel | Spinner 5, Ring 5 | 10 | Sky, Water | 16 |
+| Bastion | Cross 5, Row 3 | 12 | Sky, Water | 18 |
+| Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 18 |
+| Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 20 |
+| Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 20 |
+| Clockwork | Spinner 5, Ring 4, Spinner 3 | 12 | Sky, Water | 22 |
+| Twin crosses | Cross 5, Cross 3 | 14 | Sky, Water | 22 |
+| Tube stack | Tube 4, Tube 3 | 14 | Sky, Water | 24 |
+| Hydra | 3 × Snake 3 | 9 | Meadow | 12 |
+| Leviathans | 2 × Snake 5 | 10 | Meadow | 16 |
+| Nest | 3 × Snake 4 | 12 | Meadow | 20 |
+| Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 22 |
 
 ## 9. Code
 

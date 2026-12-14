@@ -558,8 +558,7 @@ catalog is the list in the formation settings, `BalloonsConfiguration.asset`'s `
 `TemplateSelector.TryPick` keeps the templates whose rules hold (for the level's scheduled scenario, not its
 backdrop) and whose total is the board's count of unbreakables or more, but by no more than the query's
 `MaxCalls`, so none is ever left out. It draws among them by weight, pulled toward growth (below), and tries
-each drawn template on the
-board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on the slots the parts
+each drawn template on the board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on the slots the parts
 before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring, a spinner or a
 hinge keeps clear every slot it sweeps as it turns, so two never turn into each other; a cover keeps its host, so no
 other part takes it or stands round it; a tube needs its middle line open, clear of every other part; a part
@@ -574,11 +573,13 @@ left for unbreakables to be called.
 A template's total is what the board holds after a reshape, so the unbreakables climb on their own: the next
 reshape picks from that total up, until the player cuts them down. Only the catalog says how many unbreakables
 stand; the level generator deals none. Before the catalog's first level no template matches, so none stands.
-The catalog's templates hold 2 to 14 unbreakables; those past 8 start at level 18.
+The catalog's templates hold 2 to 14 unbreakables; those past 8 start at level 12.
 
 **The pull toward growth.** `TemplateApplier` counts the reshapes in a row that left the board no bigger: one
-that took a template of the board's count, or found none that fits. A reshape that grows the board, and a run
-reset, set the count back to zero; it carries across levels. The selector weighs each template by its own weight
+that took a template of the board's count, or found none that fits. Only a reshape that could have grown the
+board counts: one that may call unbreakables (not on an extra-colour level) with some on the board. A reshape
+whose template asks for more than the board holds, and a run reset, set the count back to zero; it carries
+across levels. The selector weighs each template by its own weight
 times (1 + `GrowthBias` × that count × the unbreakables it would add), so the longer the board stays at its
 size, the likelier the next reshape grows it, and by more. With `GrowthBias` at 0.25, after two reshapes without
 growth a template that adds six is four times as likely as one of the board's count.

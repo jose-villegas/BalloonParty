@@ -84,15 +84,25 @@ namespace BalloonParty.Balloon.Formation
             // The covers' balloons are free while the template is planned, so a line may trade one out; a cover
             // planned again, round it or another, holds whichever it chose.
             _covers.LetHostsGo();
+            var query = Query();
             if (!_selector.TryPick(
-                    _grid, Catalog(), Query(), _candidates, _settings, _pickIndex, _random01, _plan, _roster.Formations))
+                    _grid, Catalog(), query, _candidates, _settings, _pickIndex, _random01, _plan, _roster.Formations))
             {
                 _covers.HoldHostsAgain();
-                _reshapesWithoutGrowth++;
+                CountWithoutGrowth(query);
                 return;
             }
 
-            _reshapesWithoutGrowth = _plan.Template.Total > _candidates.Count ? 0 : _reshapesWithoutGrowth + 1;
+            // Grown means the template asked for more than the board held, whether or not every call is answered.
+            if (_plan.Template.Total > _candidates.Count)
+            {
+                _reshapesWithoutGrowth = 0;
+            }
+            else
+            {
+                CountWithoutGrowth(query);
+            }
+
             ApplyTemplate(relocate);
         }
 
@@ -118,6 +128,17 @@ namespace BalloonParty.Balloon.Formation
 #else
             return FormationShapes.None;
 #endif
+        }
+
+        // Only a reshape that could have grown the board counts: one that may call, with unbreakables to grow from.
+        // An extra-colour level calls none, and an empty board or one before the catalog's first level has nothing
+        // to hold, so neither stores up a pull for the next ordinary reshape to spend at once.
+        private void CountWithoutGrowth(TemplateQuery query)
+        {
+            if (query.MaxCalls > 0 && _candidates.Count > 0)
+            {
+                _reshapesWithoutGrowth++;
+            }
         }
 
         // False when an unbreakable awaits a lance's discharge.

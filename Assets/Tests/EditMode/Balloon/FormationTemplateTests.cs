@@ -558,6 +558,25 @@ namespace BalloonParty.Tests.Balloon
             }
         }
 
+        // With no snake walking, a meadow template lays each snake out as a row of its length.
+        [Test]
+        public void ShippedCatalog_EveryMeadowTemplateLaysOutOnAnEmptyBoard_OnItsFirstLevel()
+        {
+            var settings = Shipped();
+            BuildGrid(6, 11);
+            foreach (var template in settings.Templates)
+            {
+                if (!template.Scenarios.Includes(ScenarioKind.Ground))
+                {
+                    continue;
+                }
+
+                var query = new TemplateQuery(ScenarioKind.Ground, template.FromLevel, MostOnTheBoard, null);
+                Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
+                    _ => 0, () => 0f, new TemplatePlan()), template.Name);
+            }
+        }
+
         [Test]
         public void Cross_LaysTwoDiagonalsThroughOneSharedMiddle()
         {

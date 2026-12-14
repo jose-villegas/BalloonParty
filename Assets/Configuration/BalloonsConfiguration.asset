@@ -696,7 +696,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 18
+      _fromLevel: 12
       _toLevel: 0
       _weight: 1
     - _name: Three wheels
@@ -711,7 +711,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 18
+      _fromLevel: 12
       _toLevel: 0
       _weight: 1
     - _name: Halo and gears
@@ -723,7 +723,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 14
       _toLevel: 0
       _weight: 1
     - _name: Long tube
@@ -732,7 +732,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 14
       _toLevel: 0
       _weight: 1
     - _name: Citadel
@@ -744,7 +744,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 22
+      _fromLevel: 16
       _toLevel: 0
       _weight: 1
     - _name: Bastion
@@ -756,7 +756,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 24
+      _fromLevel: 18
       _toLevel: 0
       _weight: 1
     - _name: Twin tubes
@@ -768,7 +768,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 24
+      _fromLevel: 18
       _toLevel: 0
       _weight: 1
     - _name: Great bent tube
@@ -780,7 +780,7 @@ MonoBehaviour:
         _length: 2
         _joined: 1
       _scenarios: 5
-      _fromLevel: 26
+      _fromLevel: 20
       _toLevel: 0
       _weight: 1
     - _name: Watchtowers
@@ -795,7 +795,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 26
+      _fromLevel: 20
       _toLevel: 0
       _weight: 1
     - _name: Clockwork
@@ -810,7 +810,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 28
+      _fromLevel: 22
       _toLevel: 0
       _weight: 1
     - _name: Twin crosses
@@ -822,7 +822,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 28
+      _fromLevel: 22
       _toLevel: 0
       _weight: 1
     - _name: Tube stack
@@ -834,7 +834,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 30
+      _fromLevel: 24
       _toLevel: 0
       _weight: 1
     - _name: Hydra
@@ -849,7 +849,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 2
-      _fromLevel: 18
+      _fromLevel: 12
       _toLevel: 0
       _weight: 1
     - _name: Leviathans
@@ -861,7 +861,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 2
-      _fromLevel: 22
+      _fromLevel: 16
       _toLevel: 0
       _weight: 1
     - _name: Nest
@@ -876,7 +876,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 26
+      _fromLevel: 20
       _toLevel: 0
       _weight: 1
     - _name: Swarm
@@ -891,7 +891,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 28
+      _fromLevel: 22
       _toLevel: 0
       _weight: 1
     _growthBias: 0.25

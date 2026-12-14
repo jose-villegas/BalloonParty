@@ -13,8 +13,8 @@ namespace BalloonParty.Balloon.Formation
     ///     its scenario and level rules hold and it takes every unbreakable on the board (its total is that count or
     ///     more; exactly that count when none may be called), and when every one of its parts finds a spot on the
     ///     board, in order, each clear of the ones before it. Of those that match, one is picked at random by
-    ///     weight, leaving out the template standing now unless nothing else fits, and the longer the board has gone
-    ///     without growing, the more a template weighs for each unbreakable it would add; its parts are planned with the
+    ///     weight, leaving out the template standing now unless nothing else fits. The longer the board has gone
+    ///     without growing, the more a template weighs for each unbreakable it would add. Its parts are planned with the
     ///     spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
     ///     alone is dealt out of the snakes walking instead (<see cref="SnakeDealer" />). Pure: it reads the grid and
     ///     plans, and moves nothing.
@@ -75,7 +75,7 @@ namespace BalloonParty.Balloon.Formation
             // Drawn by weight one at a time, each tried on the board and set aside if it doesn't fit: the same odds
             // as a pick among those that fit, without trying them all.
             _onBoard = unbreakables.Count;
-            _growthPull = Mathf.Max(0f, settings.GrowthBias) * Mathf.Max(0, query.ReshapesWithoutGrowth);
+            _growthPull = settings.GrowthBias * query.ReshapesWithoutGrowth;
             while (_drawable.Count > 0)
             {
                 var index = Mathf.Max(0, _drawable.PickWeightedIndex(_weightOf, random01()));
@@ -106,7 +106,7 @@ namespace BalloonParty.Balloon.Formation
         // A template's own weight, times the pull toward growth for each unbreakable it adds to the board.
         private float WeightOf(FormationTemplate template)
         {
-            return template.Weight * (1f + _growthPull * Mathf.Max(0, template.Total - _onBoard));
+            return template.Weight * (1f + _growthPull * (template.Total - _onBoard));
         }
 
         private bool TryPlace(

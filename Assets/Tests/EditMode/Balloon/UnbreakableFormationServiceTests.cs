@@ -452,6 +452,59 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(expected, _service.Members.Count);
         }
 
+        // The first reshape takes the diagonal of three; the second, pulled once, the row of five; the third, with
+        // its pull spent on that growth, the diagonal of five at even odds (a roll of 0.3 of two), where a pull
+        // left over would weigh the row of six three to one and take it.
+        [Test]
+        public void AReshapeThatGrowsTheBoard_SpendsThePull()
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _settings.GrowthBias.Returns(1f);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
+                Template("Row 5", Part(FormationShape.Horizontal, 5)),
+                Template("Diagonal 5", Part(FormationShape.DiagonalDownRight, 5)),
+                Template("Row 6", Part(FormationShape.Horizontal, 6)));
+            _service.Random01 = () => 0.3f;
+            _caller.ArriveOnCall();
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+            Arrange();
+            Arrange();
+            Assert.AreEqual(5, _service.Members.Count, "control: the pull took the row of five");
+
+            Arrange();
+
+            Assert.AreEqual(5, _service.Members.Count);
+            Assert.AreEqual(FormationShape.DiagonalDownRight, _service.CurrentShape);
+        }
+
+        // Two reshapes on an extra-colour level take templates of the board's count, as they must. The next ordinary
+        // reshape starts with no pull: an even roll between the row of three and the row of five takes the row.
+        [Test]
+        public void ReshapesThatCouldNotGrowTheBoard_StoreUpNoPull()
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _settings.GrowthBias.Returns(1f);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
+                Template("Row 5", Part(FormationShape.Horizontal, 5)));
+            _service.Random01 = () => 0.3f;
+            _caller.ArriveOnCall();
+            _levelParameters.IsExtraColorLevel.Returns(true);
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+            Arrange();
+            Arrange();
+            Assert.AreEqual(FormationShape.DiagonalDownRight, _service.CurrentShape, "control: the diagonal stands");
+
+            _levelParameters.IsExtraColorLevel.Returns(false);
+            Arrange();
+
+            Assert.AreEqual(3, _service.Members.Count);
+            Assert.AreEqual(0, _caller.Calls.Count);
+        }
+
         [Test]
         public void ARunReset_ForgetsTheReshapesWithoutGrowth()
         {
