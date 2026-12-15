@@ -39,6 +39,10 @@ namespace BalloonParty.Slots.Capabilities
         /// that set it off, so it scores at the shot's streak as it stands and never changes it, not even to break it
         /// (<c>ScoreController.RecordStreakMultiplier</c>). It carries no <see cref="DirectHit" />, so it earns no
         /// pop-spawn either. Audio and telemetry can tell it apart by this flag.</summary>
-        Ripple = 1 << 7
+        Ripple = 1 << 7,
+
+        /// <summary>A lightning item's chain struck the actor. The hit lands as any other; haptics tell the chain's
+        /// pops apart by this flag.</summary>
+        Chain = 1 << 8
     }
 }

@@ -349,7 +349,7 @@ namespace BalloonParty.Tests.Item
             return new SnipeItemHandler(
                 itemConfig, palette, new ItemEffectPlayer(new PoolManager(), palette),
                 Substitute.For<IProjectileBuffs>(), _registry,
-                Substitute.For<ISubscriber<PierceDischargedMessage>>(), lanceArming);
+                Substitute.For<ISubscriber<PierceDischargedMessage>>(), new[] { lanceArming });
         }
 
         private ProjectileModel Fly()

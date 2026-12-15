@@ -65,11 +65,11 @@
       "url": "https://package.openupm.com"
     },
     "com.sharedkit.haptics": {
-      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.haptics#haptics/v0.1.1",
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.haptics#haptics/v0.2.0",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "a0910ab76e4055fc934c185b13ca98922f7f6e38"
+      "hash": "415ec25878505b29899f4ca122429de9ddf5bbc1"
     },
     "com.sharedkit.introvideo": {
       "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.introvideo#introvideo/v0.1.0",

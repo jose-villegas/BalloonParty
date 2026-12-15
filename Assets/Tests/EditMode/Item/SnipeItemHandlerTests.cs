@@ -68,7 +68,7 @@ namespace BalloonParty.Tests.Item
                 _buffs,
                 _registry,
                 dischargedSubscriber,
-                _lanceArming);
+                new[] { _lanceArming });
 
             _handler.Start();
         }

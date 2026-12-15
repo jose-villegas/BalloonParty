@@ -126,6 +126,18 @@ namespace BalloonParty.Tests.Item
         }
 
         [Test]
+        public void TheChainsHits_AreMarkedAsTheChains()
+        {
+            var source = PlaceBalloon(0, 0, "Red");
+            PlaceBalloon(1, 0, "Red");
+
+            _handler.Activate(new ItemActivationContext(source, _grid.IndexToWorldPosition(new Vector2Int(0, 0)), Vector3.zero));
+
+            _hitDispatcher.Received(1).Dispatch(
+                Arg.Is<ActorHitMessage>(hit => (hit.Context.Flags & DamageFlags.Chain) != 0));
+        }
+
+        [Test]
         public void Activate_RainbowHolder_ConvertsProjectileColorGroupToRainbow()
         {
             var projectile = Substitute.For<IProjectileModel>();

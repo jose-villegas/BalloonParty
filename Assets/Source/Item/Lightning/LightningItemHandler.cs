@@ -98,7 +98,8 @@ namespace BalloonParty.Item.Lightning
                 return UniTask.CompletedTask;
             }
 
-            var context = new DamageContext(settings.Damage, settings.Flags, sourceColorId, shot);
+            var context = new DamageContext(
+                settings.Damage, settings.Flags | DamageFlags.Chain, sourceColorId, shot);
 
             void ApplyTo(IBalloonModel model, Vector3 pos)
             {

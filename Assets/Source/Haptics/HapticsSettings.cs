@@ -34,18 +34,17 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BalloonDeflectGolden, HapticPrimitive.Click, 0.5f, 30),
             new(GameSoundId.BalloonDeflectDisco, HapticPrimitive.Tick, 1f, 5),
 
-            // A blast knocks; the nuke's fuse clicks down to it.
+            // A blast knocks, a bomb's fading away; the nuke's fuse clicks down to it.
             new(GameSoundId.NukeArmed, HapticPrimitive.Click, 1f, 30),
             new(GameSoundId.NukeCountdownBeep, HapticPrimitive.Click, 0.5f, 30),
             new(GameSoundId.BalloonPopNuke, HapticPrimitive.Thud, 1f, 300),
-            new(GameSoundId.ItemBomb, HapticPrimitive.Thud, 0.9f, 300),
+            new(GameSoundId.ItemBomb, HapticPrimitive.Blast, 0.9f, 500),
 
-            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a lance charges
-            // up, a shield barely so.
+            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a shield charges
+            // up, barely felt. A lance's is as long as its flight (LanceStrength).
             new(GameSoundId.ItemLaser, HapticPrimitive.QuickRise, 1f, 150),
             new(GameSoundId.ItemLightning, HapticPrimitive.Click, 1f, 30),
             new(GameSoundId.ItemPaint, HapticPrimitive.QuickFall, 0.6f, 100),
-            new(GameSoundId.ItemSnipe, HapticPrimitive.QuickRise, 0.7f, 150),
             new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.2f, 150),
 
             // The run: a loss knocks, the point that wins a level clicks. The level-up has none: the board is already
@@ -56,6 +55,16 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150)
         };
 
+        [Tooltip("The pulse of the balloons a lightning chain pops, after the crack it opens with.")]
+        [SerializeField] private HapticPulse _chainPop = new(HapticPrimitive.Click, 0.4f, 30);
+
+        [Tooltip("The least time between two of a chain's pulses, in real seconds: its pops come faster than that, " +
+                 "and a click on each would run together into a buzz.")]
+        [SerializeField] [Min(0f)] private float _chainPopIntervalSeconds = 0.08f;
+
+        [Tooltip("How strong a lance's swell is as it reaches its wall. It lasts as long as the lance flies.")]
+        [SerializeField] [Range(0f, 1f)] private float _lanceStrength = 0.7f;
+
         [Tooltip("The pulse the vibration slider plays at its new strength as it moves.")]
         [SerializeField] private HapticPulse _preview = new(HapticPrimitive.Click, 1f, 30);
 
@@ -63,6 +72,12 @@ namespace BalloonParty.Haptics
         [SerializeField] [Min(0f)] private float _previewIntervalSeconds = 0.15f;
 
         [NonSerialized] private HapticPulse[] _pulseBySound;
+
+        public HapticPulse ChainPop => _chainPop;
+
+        public float ChainPopIntervalSeconds => _chainPopIntervalSeconds;
+
+        public float LanceStrength => _lanceStrength;
 
         public HapticPulse Preview => _preview;
 

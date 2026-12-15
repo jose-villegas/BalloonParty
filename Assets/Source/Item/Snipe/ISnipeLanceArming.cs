@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace BalloonParty.Item.Snipe
 {
-    /// <summary>What <see cref="SnipeItemHandler" /> tells the pencil line when it arms a lance.</summary>
+    /// <summary>What <see cref="SnipeItemHandler" /> tells the pencil line and the lance's vibration when it arms a lance.</summary>
     internal interface ISnipeLanceArming
     {
         /// <summary>A fresh lance armed on <paramref name="shot" />, wherever it is right now.</summary>

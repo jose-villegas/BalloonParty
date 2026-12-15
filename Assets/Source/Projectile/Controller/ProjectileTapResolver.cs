@@ -148,17 +148,7 @@ namespace BalloonParty.Projectile.Controller
         internal float ResolveSpeed(IWriteableProjectileModel model, float deltaTime)
         {
             var flight = model.Flight;
-            var target = model.ComputeBuffedValue(ProjectileBuffId.Speed, model.Speed)
-                         * TargetMultiplier(flight.TotalCruiseTaps);
-
-            // The safety rail, applied to the FINAL speed: one fixed step has to stay short enough that the
-            // shot can't skip straight past a balloon (or the play area) between steps. It clamps against
-            // the UNBUFFED base so it's an absolute ceiling — a speed buff multiplies the target and would
-            // otherwise sail through a cap that only wrapped the tap part.
-            if (_maxSpeedMultiplier > 0f)
-            {
-                target = Mathf.Min(target, model.Speed * _maxSpeedMultiplier);
-            }
+            var target = SettledSpeed(model);
 
             // With no taps banked there is nothing above base speed to blend toward, so an unspent
             // transition (cruise entry before its first tap) stays inert rather than dipping the shot.
@@ -183,6 +173,19 @@ namespace BalloonParty.Projectile.Controller
             flight.CurrentSpeed = Mathf.Lerp(
                 flight.TransitionFromSpeed, target, Mathf.Clamp01(curve.Evaluate(progress)));
             return flight.CurrentSpeed;
+        }
+
+        /// <summary>The speed the shot flies at once no transition is easing it: its base, buffs and taps.</summary>
+        internal float SettledSpeed(IProjectileModel model)
+        {
+            var target = model.ComputeBuffedValue(ProjectileBuffId.Speed, model.Speed)
+                         * TargetMultiplier(model.Flight.TotalCruiseTaps);
+
+            // The safety rail, applied to the FINAL speed: one fixed step has to stay short enough that the
+            // shot can't skip straight past a balloon (or the play area) between steps. It clamps against
+            // the UNBUFFED base so it's an absolute ceiling — a speed buff multiplies the target and would
+            // otherwise sail through a cap that only wrapped the tap part.
+            return _maxSpeedMultiplier > 0f ? Mathf.Min(target, model.Speed * _maxSpeedMultiplier) : target;
         }
 
         /// <summary>Whether a tap's freeze-then-pickup beat is currently playing — feedback ducks on it.</summary>

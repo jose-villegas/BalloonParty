@@ -430,6 +430,7 @@ namespace BalloonParty.Game
             builder.Register<PaintItemHandler>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<SnipeItemHandler>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.Register<SnipeLanceLines>(Lifetime.Singleton).AsImplementedInterfaces();
+            builder.Register<LanceHaptics>(Lifetime.Singleton).AsImplementedInterfaces();
             builder.RegisterEntryPoint<NukeAftermath>().As<INukeAftermath>().As<IRunResettable>();
             builder.Register<SnipeChanceRoll>(Lifetime.Singleton).As<ISnipeChanceRoll>().As<ISnipeGuarantee>()
                 .As<IRunResettable>();
@@ -613,6 +614,7 @@ namespace BalloonParty.Game
         internal static void RegisterAudioRouters(this IContainerBuilder builder)
         {
             builder.RegisterEntryPoint<CombatSoundRouter>();
+            builder.RegisterEntryPoint<ChainPopHaptics>();
             builder.RegisterEntryPoint<ProgressionSoundRouter>();
             builder.RegisterEntryPoint<ItemSoundRouter>();
             builder.RegisterEntryPoint<DangerSoundRouter>();

@@ -3,9 +3,21 @@ using Shared.Haptics;
 
 namespace BalloonParty.Haptics
 {
-    /// <summary>The pulses the game plays: one for each sound cue that has one, and the vibration slider's.</summary>
+    /// <summary>
+    ///     The pulses the game plays: one for each sound cue that has one, the pops' of a lightning
+    ///     chain, a lance's and the vibration slider's.
+    /// </summary>
     internal interface IHapticsSettings
     {
+        /// <summary>The pulse of the balloons a lightning chain pops.</summary>
+        HapticPulse ChainPop { get; }
+
+        /// <summary>The least time between two of a chain's pulses, in real seconds.</summary>
+        float ChainPopIntervalSeconds { get; }
+
+        /// <summary>How strong a lance's swell is as it reaches its wall, at full intensity.</summary>
+        float LanceStrength { get; }
+
         /// <summary>The pulse the vibration slider plays at its new strength as it moves.</summary>
         HapticPulse Preview { get; }
 

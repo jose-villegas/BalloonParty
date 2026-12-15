@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Buffs;
@@ -33,7 +34,7 @@ namespace BalloonParty.Item.Snipe
         private readonly IProjectileBuffs _buffs;
         private readonly IProjectileRegistry _projectiles;
         private readonly ISubscriber<PierceDischargedMessage> _dischargedSubscriber;
-        private readonly ISnipeLanceArming _lanceArming;
+        private readonly IReadOnlyList<ISnipeLanceArming> _lanceArmings;
 
         private IDisposable _dischargedSubscription;
 
@@ -47,7 +48,7 @@ namespace BalloonParty.Item.Snipe
             IProjectileBuffs buffs,
             IProjectileRegistry projectiles,
             ISubscriber<PierceDischargedMessage> dischargedSubscriber,
-            ISnipeLanceArming lanceArming)
+            IReadOnlyList<ISnipeLanceArming> lanceArmings)
         {
             _itemConfig = itemConfig;
             _palette = palette;
@@ -55,7 +56,7 @@ namespace BalloonParty.Item.Snipe
             _buffs = buffs;
             _projectiles = projectiles;
             _dischargedSubscriber = dischargedSubscriber;
-            _lanceArming = lanceArming;
+            _lanceArmings = lanceArmings;
         }
 
         public void Start()
@@ -99,7 +100,10 @@ namespace BalloonParty.Item.Snipe
         public void ArmAt(IWriteableProjectileModel shot, Vector3 at)
         {
             ArmLance(shot, _itemConfig[ItemType.Snipe].Snipe.SpeedBuffMultiplier, isRainbowHost: false);
-            _lanceArming.OnLanceArmedAt(shot, at);
+            foreach (var arming in _lanceArmings)
+            {
+                arming.OnLanceArmedAt(shot, at);
+            }
         }
 
         // Two pierces can't overlap, so a grant landing on an already-armed shot is BANKED whole
@@ -154,13 +158,19 @@ namespace BalloonParty.Item.Snipe
             }
 
             ArmLance(shot, _itemConfig[ItemType.Snipe].Snipe.SpeedBuffMultiplier, isRainbowCharge);
-            _lanceArming.OnLanceRearmed(shot, discharge.Position);
+            foreach (var arming in _lanceArmings)
+            {
+                arming.OnLanceRearmed(shot, discharge.Position);
+            }
         }
 
         private void ArmFreshLance(IWriteableProjectileModel shot, bool isRainbowHost)
         {
             ArmLance(shot, _itemConfig[ItemType.Snipe].Snipe.SpeedBuffMultiplier, isRainbowHost);
-            _lanceArming.OnLanceArmed(shot);
+            foreach (var arming in _lanceArmings)
+            {
+                arming.OnLanceArmed(shot);
+            }
         }
 
         // IsPiercing may already be true here — a banked charge re-arms a shot the discharge deliberately

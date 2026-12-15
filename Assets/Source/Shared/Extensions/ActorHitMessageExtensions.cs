@@ -23,5 +23,11 @@ namespace BalloonParty.Shared.Extensions
         {
             return (message.Context.Flags & DamageFlags.Ripple) != 0;
         }
+
+        /// <summary>Whether a lightning item's chain popped the actor (<see cref="DamageFlags.Chain" />).</summary>
+        public static bool IsChainPop(this in ActorHitMessage message)
+        {
+            return (message.Context.Flags & DamageFlags.Chain) != 0 && (message.Outcome & HitOutcome.Pop) != 0;
+        }
     }
 }
