@@ -117,7 +117,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1FailureOffers.html
 </div><!--header-->
 <div class="contents">
 
-<p>Reads the run's retry state against <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs a rewarded ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a>: the first retries are free, every one after needs a rewarded ad.  
+<p>Reads the run's retry state against <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs an ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a>: the first retries are free, every one after needs a short ad.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Run.FailureOffers:</div>
@@ -142,7 +142,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:acf2a19180d33bfb3a9c3414ab9f24b8b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the rewarded ad and, once it's watched through, stages the retry at <em>level</em>  with a bonus card.  <br /></td></tr>
 <tr class="separator:acf2a19180d33bfb3a9c3414ab9f24b8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a874f73195d1605ae097a733a00ac5498" id="r_a874f73195d1605ae097a733a00ac5498"><td class="memItemLeft" align="right" valign="top">async UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a874f73195d1605ae097a733a00ac5498">TryRetryAsync</a> (int level, CancellationToken ct)</td></tr>
-<tr class="memdesc:a874f73195d1605ae097a733a00ac5498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a rewarded ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> .  <br /></td></tr>
+<tr class="memdesc:a874f73195d1605ae097a733a00ac5498"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a short ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> .  <br /></td></tr>
 <tr class="separator:a874f73195d1605ae097a733a00ac5498"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
@@ -171,7 +171,7 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a24c69a02af6166d0815071c30aa9227a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Reads the run's retry state against <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs a rewarded ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a>: the first retries are free, every one after needs a rewarded ad. </p>
+<div class="textblock"><p>Reads the run's retry state against <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs an ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a>: the first retries are free, every one after needs a short ad. </p>
 <p>An ad that can't be shown never costs the player the retry; only skipping one does. The bonus retry is a reward, so it needs its ad watched. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="ab90c5600ce30f61004c121f790060201" name="ab90c5600ce30f61004c121f790060201"></a>
@@ -324,7 +324,7 @@ Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a rewarded ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> . </p>
+<p>Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a short ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> . </p>
 <p>True when the retry is staged; nothing is staged on false or when <em>ct</em>  is cancelled. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html#a8c79a132c7e1a22a0aef2e8f32de075c">BalloonParty.Game.Run.IFailureOffers</a>.</p>

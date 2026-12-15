@@ -85,7 +85,7 @@ var searchData=
   ['canrelievepressure_82',['CanRelievePressure',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a2ba65bc07cf76c481503dd83743c43aa',1,'BalloonParty::Balloon::Controller::BalloonBalancer']]],
   ['canreset_83',['CanReset',['../classBalloonParty_1_1Game_1_1GameSettingsController.html#a735521cf6ff72258449296777ce83b10',1,'BalloonParty::Game::GameSettingsController']]],
   ['canretry_84',['CanRetry',['../structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#aa2003963a7a253fd1940ad4687872885',1,'BalloonParty::Game::Run::FailureOffer']]],
-  ['canshow_85',['CanShow',['../classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#adba03188000e5ad023c7bb4ad6f168eb',1,'BalloonParty::Game::Run::AdMobAdService']]],
+  ['canshow_85',['CanShow',['../classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService_1_1AdSlot-1-g.html#a4941fe6f8e79dbc1b2717005a46c5deb',1,'BalloonParty::Game::Run::AdMobAdService::AdSlot-1-g']]],
   ['canvascamerabinder_86',['CanvasCameraBinder',['../classBalloonParty_1_1UI_1_1CanvasCameraBinder.html',1,'BalloonParty::UI']]],
   ['canvascamerabinder_2ecs_87',['CanvasCameraBinder.cs',['../CanvasCameraBinder_8cs.html',1,'']]],
   ['canvases_88',['Canvases',['../classBalloonParty_1_1Shared_1_1Extensions_1_1SceneRenderingHandle.html#a79d0261ea2eafac4e660c01651316ad3',1,'BalloonParty::Shared::Extensions::SceneRenderingHandle']]],

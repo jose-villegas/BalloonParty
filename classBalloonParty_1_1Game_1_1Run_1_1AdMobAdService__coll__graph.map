@@ -1,11 +1,14 @@
 <map id="BalloonParty.Game.Run.AdMobAdService" name="BalloonParty.Game.Run.AdMobAdService">
-<area shape="rect" id="Node000001" title="Rewarded ads through Google Mobile Ads (AdMob)." alt="" coords="302,92,496,137"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html" title="The seam an ad SDK plugs into." alt="" coords="5,5,204,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,52,323,90,318,93,197,58"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="62,74,147,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="162,90,303,104,299,107,162,95"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="56,126,153,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="168,132,303,121,299,124,169,137"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1IRunConfig.html" title="Run&#45;level rules: starting hit points, retry allowance, the level&#45;complete beat and upgrade cards." alt="" coords="13,177,196,222"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="203,170,277,149,322,138,327,137,278,154,204,175"/>
+<area shape="rect" id="Node000001" title="Ads through Google Mobile Ads (AdMob), a kind for each placement: a plain retry plays an interstitial..." alt="" coords="492,116,687,161"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html" title="The seam an ad SDK plugs into." alt="" coords="160,5,358,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="347,53,469,93,527,115,522,116,467,98,347,58"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="217,74,301,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="317,94,469,117,495,123,489,124,468,122,317,99"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="5,155,103,183"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="117,159,126,158,321,146,494,140,489,142,322,151,127,164,119,164"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService_1_1AdSlot-1-g.html" title="One kind of ad: the one kept loaded, and the next loading after each is shown." alt="" coords="152,176,366,221"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="118,176,154,182,149,184,119,181"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1IRunConfig.html" title="Run&#45;level rules: starting hit points, retry allowance, the level&#45;complete beat and upgrade cards." alt="" coords="168,245,351,290"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="366,251,417,239,467,221,519,192,560,162,565,160,522,196,469,226,419,244,367,256"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="382,199,425,196,468,188,508,175,544,162,549,160,510,180,469,194,426,201,382,204"/>
 </map>

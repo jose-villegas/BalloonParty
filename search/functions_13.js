@@ -267,7 +267,7 @@ var searchData=
   ['tryselectnexttough_264',['TrySelectNextTough',['../classBalloonParty_1_1Projectile_1_1Controller_1_1PierceTelegraphScan.html#add66ca847929995202bfdf3e0aa58beb',1,'BalloonParty::Projectile::Controller::PierceTelegraphScan']]],
   ['trysend_265',['TrySend',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher.html#a8363623a96922e0ba6a9273053edcfc1',1,'BalloonParty::Editor::Release::ReleasePublisher']]],
   ['trysendfile_266',['TrySendFile',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher.html#ab4345a39ec911c805d316c84677c5ffc',1,'BalloonParty::Editor::Release::ReleasePublisher']]],
-  ['tryshowrewardedasync_267',['TryShowRewardedAsync',['../classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html#a7e0b8b1cc55b75ba682130cdddd80887',1,'BalloonParty::Game::Run::AdExtensions']]],
+  ['tryshowasync_267',['TryShowAsync',['../classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html#add73a40c2a60a8acb5d43db8df79735e',1,'BalloonParty::Game::Run::AdExtensions']]],
   ['trysolvemovingentry_268',['TrySolveMovingEntry',['../classBalloonParty_1_1Solver_1_1ShotMotionMath.html#ae8663275de562b36ffa78b86358d133d',1,'BalloonParty::Solver::ShotMotionMath']]],
   ['tryspendbankedcharge_269',['TrySpendBankedCharge',['../classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a3dcfd6eb9efa13b33617929ee8d20954',1,'BalloonParty::Item::Snipe::SnipeItemHandler']]],
   ['trystartnext_270',['TryStartNext',['../classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a100f8032244ef72d49aca8f16a019e5f',1,'BalloonParty::Game::CardReveal::CardRevealController']]],

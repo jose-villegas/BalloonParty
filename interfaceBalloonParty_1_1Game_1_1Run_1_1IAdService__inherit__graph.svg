@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" target="_top" xlink:title="Rewarded ads through Google Mobile Ads (AdMob).">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" target="_top" xlink:title="Ads through Google Mobile Ads (AdMob), a kind for each placement: a plain retry plays an interstitial...">
 <polygon fill="white" stroke="#666666" points="145.75,-33.5 0,-33.5 0,0 145.75,0 145.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Run.Ad</text>
 <text xml:space="preserve" text-anchor="middle" x="72.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MobAdService</text>

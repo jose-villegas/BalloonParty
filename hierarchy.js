@@ -571,6 +571,7 @@ var hierarchy =
       [ "BalloonParty.Game.Level.ScenarioController", "classBalloonParty_1_1Game_1_1Level_1_1ScenarioController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
       [ "BalloonParty.Game.Run.AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", null ],
+      [ "BalloonParty.Game.Run.AdMobAdService.AdSlot< TAd >", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService_1_1AdSlot-1-g.html", null ],
       [ "BalloonParty.Game.Run.PlayerPrefsRunClockStore", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html", null ],
       [ "BalloonParty.Game.Run.RunController", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],

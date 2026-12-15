@@ -10,6 +10,7 @@ var interfaceBalloonParty_1_1Shared_1_1IRunConfig =
     [ "MaxRetries", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#aff5e95c5f910f536e2097bb24245f350", null ],
     [ "PlanShieldChains", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a6f7b40d3bec0cb6a540c782bd7c3f421", null ],
     [ "RetriesBeforeAd", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d", null ],
+    [ "RetryAdUnitAndroid", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a3a5c2268e14726254a4f6ba1607be491", null ],
     [ "RewardedAdUnitAndroid", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a70ffbe9d13462317712e20a785761fb4", null ],
     [ "ShieldChain", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a3b37a5123482a71ac2e49124b50a5191", null ],
     [ "StartingHitPoints", "interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a05e7a059dd6f744faf423f2be72cbfca", null ],

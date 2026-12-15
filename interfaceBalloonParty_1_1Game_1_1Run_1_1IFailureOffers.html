@@ -131,7 +131,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:a8e21c33c55e36d85a381d9e78abaae6b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the rewarded ad and, once it's watched through, stages the retry at <em>level</em>  with a bonus card.  <br /></td></tr>
 <tr class="separator:a8e21c33c55e36d85a381d9e78abaae6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8c79a132c7e1a22a0aef2e8f32de075c" id="r_a8c79a132c7e1a22a0aef2e8f32de075c"><td class="memItemLeft" align="right" valign="top">UniTask&lt; bool &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8c79a132c7e1a22a0aef2e8f32de075c">TryRetryAsync</a> (int level, CancellationToken ct)</td></tr>
-<tr class="memdesc:a8c79a132c7e1a22a0aef2e8f32de075c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a rewarded ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> .  <br /></td></tr>
+<tr class="memdesc:a8c79a132c7e1a22a0aef2e8f32de075c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a short ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> .  <br /></td></tr>
 <tr class="separator:a8c79a132c7e1a22a0aef2e8f32de075c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
@@ -188,7 +188,7 @@ Properties</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a rewarded ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> . </p>
+<p>Settles the retry's cost (the ad, when <a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#af7b0aa6b208dc6fbbe92e65d6a69b9bd" title="The retry costs a short ad: the run has used its free retries.">FailureOffer.RetryNeedsAd</a>) and, once it's paid, stages the retry at <em>level</em> . </p>
 <p>True when the retry is staged; nothing is staged on false or when <em>ct</em>  is cancelled. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1FailureOffers.html#a874f73195d1605ae097a733a00ac5498">BalloonParty.Game.Run.FailureOffers</a>.</p>

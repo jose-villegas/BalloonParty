@@ -126,21 +126,21 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.htm
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a8e61c49f87e7a73a3c6d158481cebfae" id="r_a8e61c49f87e7a73a3c6d158481cebfae"><td class="memItemLeft" align="right" valign="top">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8e61c49f87e7a73a3c6d158481cebfae">ShowRewardedAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a> placement, CancellationToken ct)</td></tr>
-<tr class="separator:a8e61c49f87e7a73a3c6d158481cebfae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7b7230230c9d729de432aa5c718e1f03" id="r_a7b7230230c9d729de432aa5c718e1f03"><td class="memItemLeft" align="right" valign="top">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7b7230230c9d729de432aa5c718e1f03">ShowAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a> placement, CancellationToken ct)</td></tr>
+<tr class="separator:a7b7230230c9d729de432aa5c718e1f03"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The seam an ad SDK plugs into. </p>
-<p>The game shows ads only on failure, so the only call is a rewarded ad the player chose to watch. It reports what happened; what that costs the player is the caller's call (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html" title="Decides what a loss offers the player: a plain retry, one gated behind an ad, and a retry with a bonu...">IFailureOffers</a>, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html" title="What the launch screen&#39;s Continue costs, settled before the launch screen goes.">IContinueGate</a>). <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" title="Rewarded ads through Google Mobile Ads (AdMob).">AdMobAdService</a> shows real ads on Android devices; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="Where no ad is shown (the Editor, a run that plays itself): every ad counts as watched,...">NoAdService</a> stands in for it in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and in runs that play themselves. </p>
+<p>The game shows ads only on failure, so the only call is an ad the player chose to watch. It reports what happened; what that costs the player is the caller's call (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html" title="Decides what a loss offers the player: a plain retry, one gated behind an ad, and a retry with a bonu...">IFailureOffers</a>, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html" title="What the launch screen&#39;s Continue costs, settled before the launch screen goes.">IContinueGate</a>). <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html" title="Ads through Google Mobile Ads (AdMob), a kind for each placement: a plain retry plays an interstitial...">AdMobAdService</a> shows real ads on Android devices; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html" title="Where no ad is shown (the Editor, a run that plays itself): every ad counts as watched,...">NoAdService</a> stands in for it in the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> and in runs that play themselves. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a8e61c49f87e7a73a3c6d158481cebfae" name="a8e61c49f87e7a73a3c6d158481cebfae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8e61c49f87e7a73a3c6d158481cebfae">&#9670;&#160;</a></span>ShowRewardedAsync()</h2>
+<a id="a7b7230230c9d729de432aa5c718e1f03" name="a7b7230230c9d729de432aa5c718e1f03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b7230230c9d729de432aa5c718e1f03">&#9670;&#160;</a></span>ShowAsync()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt; BalloonParty.Game.Run.IAdService.ShowRewardedAsync </td>
+          <td class="memname">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt; BalloonParty.Game.Run.IAdService.ShowAsync </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a></td>          <td class="paramname"><span class="paramname"><em>placement</em></span>, </td>
         </tr>
@@ -152,7 +152,7 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#a419f5d6bd1bdfa02817b0ae994087def">BalloonParty.Game.Run.AdMobAdService</a>, and <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html#a636c66241eb6e8899be51430a43b62ea">BalloonParty.Game.Run.NoAdService</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#aba229c6d385a3b9c8e985dc8eee3cada">BalloonParty.Game.Run.AdMobAdService</a>, and <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html#a829de01eb5add617d90cec762da1d1c7">BalloonParty.Game.Run.NoAdService</a>.</p>
 
 </div>
 </div>
