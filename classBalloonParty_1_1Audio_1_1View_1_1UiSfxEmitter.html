@@ -116,7 +116,7 @@ $(function(){initNavTree('classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter.htm
 </div><!--header-->
 <div class="contents">
 
-<p>Drop-in component that plays a configurable <a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> when triggered.  
+<p>Drop-in component that plays a configurable <a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> when its button is pressed: the sibling <a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but...">ScaleDownButton</a>, whose presses include a <a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>'s, or without one the sibling Button.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Audio.View.UiSfxEmitter:</div>
@@ -130,7 +130,7 @@ $(function(){initNavTree('classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter.htm
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter__coll__graph.svg" width="350" height="166"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter__coll__graph.svg" width="520" height="243"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -153,13 +153,15 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a62eb1c2da91c942340d76dffe1f4df60"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab13f987ab40bd102ad3a827a312602a8" id="r_ab13f987ab40bd102ad3a827a312602a8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html">ISoundPlayer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab13f987ab40bd102ad3a827a312602a8">_player</a></td></tr>
 <tr class="separator:ab13f987ab40bd102ad3a827a312602a8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abad0fb76bc5f666607336c19f2bfa2cb" id="r_abad0fb76bc5f666607336c19f2bfa2cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html">ScaleDownButton</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abad0fb76bc5f666607336c19f2bfa2cb">_press</a></td></tr>
+<tr class="separator:abad0fb76bc5f666607336c19f2bfa2cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a90b86c08202184626bbb6bbd64339458" id="r_a90b86c08202184626bbb6bbd64339458"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a90b86c08202184626bbb6bbd64339458">_soundId</a> = <a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a6adf97f83acf6453d4a6a4b1070f3754">GameSoundId.None</a></td></tr>
 <tr class="separator:a90b86c08202184626bbb6bbd64339458"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Drop-in component that plays a configurable <a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> when triggered. </p>
-<p>Automatically binds to sibling Button onClick if present; can also be wired manually to UnityEvents, Animator events, or called from code. Receives <a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html">ISoundPlayer</a> via VContainer's build callback injection (see <code>GameScopeRegistration.RegisterAudio</code>).</p>
-<p>Emitters present in the scene at App-scope build time are auto-injected by <code>FindObjectsByType</code>. Dynamically spawned emitters must be manually injected via <code>resolver.Inject(emitter)</code>, otherwise the sound player will be null and <a class="el" href="#a2b8ac6326bf5a254bbbfe086aadb2de6">Play</a> will silently no-op. </p>
+<div class="textblock"><p>Drop-in component that plays a configurable <a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> when its button is pressed: the sibling <a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but...">ScaleDownButton</a>, whose presses include a <a class="el" href="classBalloonParty_1_1UI_1_1TapRelay.html" title="Passes a tap on this object to a ScaleDownButton elsewhere, as if that button were tapped: its press ...">TapRelay</a>'s, or without one the sibling Button. </p>
+<p>Can also be wired by hand to UnityEvents, Animator events, or called from code.</p>
+<p>The launch and the game's scopes each inject the emitters of the scenes loaded as they build, shown or hidden (<code>GameScopeRegistration.InjectUiSfxEmitters</code>). One instantiated later must be injected by whoever makes it, otherwise the sound player is null and <a class="el" href="#a2b8ac6326bf5a254bbbfe086aadb2de6">Play</a> does nothing. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a0305b133777ec2d86286befff9d37ffa" name="a0305b133777ec2d86286befff9d37ffa"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0305b133777ec2d86286befff9d37ffa">&#9670;&#160;</a></span>Awake()</h2>
@@ -284,6 +286,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html">ISoundPlayer</a> BalloonParty.Audio.View.UiSfxEmitter._player</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abad0fb76bc5f666607336c19f2bfa2cb" name="abad0fb76bc5f666607336c19f2bfa2cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abad0fb76bc5f666607336c19f2bfa2cb">&#9670;&#160;</a></span>_press</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html">ScaleDownButton</a> BalloonParty.Audio.View.UiSfxEmitter._press</td>
         </tr>
       </table>
   </td>

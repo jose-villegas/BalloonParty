@@ -1,5 +1,12 @@
 var NAVTREEINDEX138 =
 {
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#a9b7c337ba3dfc0fcf6b0fc138b84e0c3":[6,0,0,3,30,6],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ab9dce19341466d90193e2c73e5e14055":[5,0,0,3,30,4],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ab9dce19341466d90193e2c73e5e14055":[6,0,0,3,30,4],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ad45fa8424467443301bc6f83294b4174":[5,0,0,3,30,5],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ad45fa8424467443301bc6f83294b4174":[6,0,0,3,30,5],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ad7b90d5337b4530d7be36e8a213db519":[5,0,0,3,30,1],
+"interfaceBalloonParty_1_1Configuration_1_1IThermalGovernorSettings.html#ad7b90d5337b4530d7be36e8a213db519":[6,0,0,3,30,1],
 "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html":[5,0,0,3,8,1],
 "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html":[6,0,0,3,8,1],
 "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html#a25c14ad046ff9f57fd45f11766f4b463":[5,0,0,3,8,1,0],
@@ -242,12 +249,5 @@ var NAVTREEINDEX138 =
 "interfaceBalloonParty_1_1Game_1_1Danger_1_1IDangerLevel.html#ab90050b0aeef2043798910d9e5f1ff91":[6,0,0,6,3,0,0],
 "interfaceBalloonParty_1_1Game_1_1Danger_1_1IDangerLevel.html#acb85a5d095faac3694b92b524fc465ad":[5,0,0,6,3,0,1],
 "interfaceBalloonParty_1_1Game_1_1Danger_1_1IDangerLevel.html#acb85a5d095faac3694b92b524fc465ad":[6,0,0,6,3,0,1],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html":[5,0,0,6,4,1],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html":[6,0,0,6,4,1],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html#af8b4fb0d2ff0b222b166e169030cdc21":[5,0,0,6,4,1,0],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html#af8b4fb0d2ff0b222b166e169030cdc21":[6,0,0,6,4,1,0],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightStats.html":[5,0,0,6,4,2],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightStats.html":[6,0,0,6,4,2],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightStats.html#a8d29de4e0776b62a1907a113b61aa5dd":[5,0,0,6,4,2,3],
-"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightStats.html#a8d29de4e0776b62a1907a113b61aa5dd":[6,0,0,6,4,2,3]
+"interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html":[5,0,0,6,4,1]
 };

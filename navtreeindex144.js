@@ -1,5 +1,12 @@
 var NAVTREEINDEX144 =
 {
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasItemSlot.html#ac8af66169265e10f0396d99f08f171e4":[6,0,0,15,1,6,2],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html":[5,0,0,15,1,7],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html":[6,0,0,15,1,7],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html#a295c65ca54574bca653d348f8c0ed7cf":[5,0,0,15,1,7,0],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html#a295c65ca54574bca653d348f8c0ed7cf":[6,0,0,15,1,7,0],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScore.html":[5,0,0,15,1,8],
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScore.html":[6,0,0,15,1,8],
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScore.html#adaf9d7fc481f54c2fcee73214ac42857":[5,0,0,15,1,8,0],
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScore.html#adaf9d7fc481f54c2fcee73214ac42857":[6,0,0,15,1,8,0],
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasScoreColor.html":[5,0,0,15,1,9],
@@ -242,12 +249,5 @@ var NAVTREEINDEX144 =
 "namespaceBalloonParty_1_1Configuration_1_1Effects.html#acd622b71fc538338a703329872e54688a971fd8cc345d8bd9f92e9f7d88fdf20c":[5,0,0,3,5,42,0],
 "namespaceBalloonParty_1_1Configuration_1_1GridActors.html":[5,0,0,3,6],
 "namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html":[5,0,0,3,7],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56d":[5,0,0,3,7,6],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da10ed866882d075a693cfe6d80ce7b07b":[5,0,0,3,7,6,2],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da1958644733cccedb376abfb93038da9a":[5,0,0,3,7,6,7],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da2e332c4ba8afe0ecff50eb58cc6b2fb6":[5,0,0,3,7,6,1],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da40294a18436f1da3ed7661bbd90f9b9d":[5,0,0,3,7,6,12],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da4aca5ee9a087fb9218bfb662fe92605c":[5,0,0,3,7,6,11],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da623c468df79e6c7a55db12e4fc2f7807":[5,0,0,3,7,6,8],
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da94c7b886faf6f349c007fc101ccdaf00":[5,0,0,3,7,6,6]
+"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56d":[5,0,0,3,7,6]
 };

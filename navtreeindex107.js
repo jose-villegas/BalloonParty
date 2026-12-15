@@ -1,5 +1,9 @@
 var NAVTREEINDEX107 =
 {
+"classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#aac92a6e8044b679323ab710dea2110e4":[5,0,0,14,10,3,0],
+"classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#aac92a6e8044b679323ab710dea2110e4":[6,0,0,14,10,3,0],
+"classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#ab1fa43817c595d7ea899bbe4ab2faf55":[5,0,0,14,10,3,12],
+"classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#ab1fa43817c595d7ea899bbe4ab2faf55":[6,0,0,14,10,3,12],
 "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#ab2b61bbe37872b6717dabcfe0d4acfff":[5,0,0,14,10,3,3],
 "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#ab2b61bbe37872b6717dabcfe0d4acfff":[6,0,0,14,10,3,3],
 "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html#ab81972247c66b1b0c52eb9e7229aae4f":[5,0,0,14,10,3,11],
@@ -245,9 +249,5 @@ var NAVTREEINDEX107 =
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#a9eb24f99126de5e60ee173f2c877fef6":[5,0,0,14,11,17,3],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#a9eb24f99126de5e60ee173f2c877fef6":[6,0,0,14,11,17,3],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ab17bdd9b77cbe642ec93ce8303a2b76d":[5,0,0,14,11,17,1],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ab17bdd9b77cbe642ec93ce8303a2b76d":[6,0,0,14,11,17,1],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[5,0,0,14,11,17,12],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[6,0,0,14,11,17,12],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[5,0,0,14,11,17,6],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[6,0,0,14,11,17,6]
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ab17bdd9b77cbe642ec93ce8303a2b76d":[6,0,0,14,11,17,1]
 };

@@ -1,7 +1,12 @@
 <map id="BalloonParty.Audio.View.UiSfxEmitter" name="BalloonParty.Audio.View.UiSfxEmitter">
-<area shape="rect" id="Node000001" title="Drop&#45;in component that plays a configurable GameSoundId when triggered." alt="" coords="67,115,248,160"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,51,142,114,137,115,87,56"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="153,5,344,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,61,178,116,174,112,218,63"/>
+<area shape="rect" id="Node000001" title="Drop&#45;in component that plays a configurable GameSoundId when its button is pressed: the sibling Scale..." alt="" coords="111,192,292,237"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,5,129,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,46,78,87,95,126,127,162,165,191,160,192,123,166,90,128,73,88,68,51"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but..." alt="" coords="104,82,299,127"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="101,39,169,81,164,83,101,44"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="324,82,514,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="364,134,247,194,245,189,359,135"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="204,141,204,193,199,190,200,145"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="152,5,307,33"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="222,46,211,83,207,80,219,50"/>
 </map>

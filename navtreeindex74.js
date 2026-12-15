@@ -1,5 +1,7 @@
 var NAVTREEINDEX74 =
 {
+"classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#ab5267fa391ed24f46851daaa49524516":[5,0,0,6,9,4,2],
+"classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#ab5267fa391ed24f46851daaa49524516":[6,0,0,6,9,4,2],
 "classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html":[5,0,0,6,9,5],
 "classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html":[6,0,0,6,9,5],
 "classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#a8f6c10698d89a5c801fbf4e78e6e2e4f":[5,0,0,6,9,5,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX74 =
 "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html":[5,0,0,6,9,32],
 "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html":[6,0,0,6,9,32],
 "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a168225337a8de729a9916613060cb844":[5,0,0,6,9,32,20],
-"classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a168225337a8de729a9916613060cb844":[6,0,0,6,9,32,20],
-"classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a1b4f44aa553b881761ac54f277d80a18":[5,0,0,6,9,32,22],
-"classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a1b4f44aa553b881761ac54f277d80a18":[6,0,0,6,9,32,22]
+"classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a168225337a8de729a9916613060cb844":[6,0,0,6,9,32,20]
 };

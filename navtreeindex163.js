@@ -1,5 +1,12 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#aaad701b93ec9be888f867223dead799d":[6,0,0,14,7,54,0],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ab2a48861c4d99d5a6b7bea567a3eb63a":[5,0,0,14,7,54,2],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ab2a48861c4d99d5a6b7bea567a3eb63a":[6,0,0,14,7,54,2],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ac7c771a9b9c4f54cc1b2b04706101f83":[5,0,0,14,7,54,4],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ac7c771a9b9c4f54cc1b2b04706101f83":[6,0,0,14,7,54,4],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ad93227253a773ed1eb77bcc5eebdc5aa":[5,0,0,14,7,54,1],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#ad93227253a773ed1eb77bcc5eebdc5aa":[6,0,0,14,7,54,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreTrailArrivedMessage.html":[5,0,0,14,7,55],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreTrailArrivedMessage.html":[6,0,0,14,7,55],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreTrailArrivedMessage.html#a000a6b3c1c9f2ebaefc420ffcffad92f":[5,0,0,14,7,55,1],
@@ -242,12 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Shared_1_1WallLimits.html":[6,0,0,14,61],
 "structBalloonParty_1_1Shared_1_1WallLimits.html#a173c680fef4f00606d8aafd5d94525f6":[5,0,0,14,61,0],
 "structBalloonParty_1_1Shared_1_1WallLimits.html#a173c680fef4f00606d8aafd5d94525f6":[6,0,0,14,61,0],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a2dc1c8265d4c07128088263be0072642":[5,0,0,14,61,3],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a2dc1c8265d4c07128088263be0072642":[6,0,0,14,61,3],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a5708a4e24531d34322f90bdeb5e706f3":[5,0,0,14,61,5],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a5708a4e24531d34322f90bdeb5e706f3":[6,0,0,14,61,5],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a7bc6650dba207369bacd5c78c029552b":[5,0,0,14,61,6],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#a7bc6650dba207369bacd5c78c029552b":[6,0,0,14,61,6],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#aafc45dc25e6d981126acdab6bf730691":[5,0,0,14,61,7],
-"structBalloonParty_1_1Shared_1_1WallLimits.html#aafc45dc25e6d981126acdab6bf730691":[6,0,0,14,61,7]
+"structBalloonParty_1_1Shared_1_1WallLimits.html#a2dc1c8265d4c07128088263be0072642":[5,0,0,14,61,3]
 };

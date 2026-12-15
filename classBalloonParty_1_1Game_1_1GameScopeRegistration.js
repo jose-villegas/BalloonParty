@@ -1,6 +1,7 @@
 var classBalloonParty_1_1Game_1_1GameScopeRegistration =
 [
     [ "BuildScoreTrailResolver", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ac84be211dd198c29be04fbc860708884", null ],
+    [ "InjectUiSfxEmitters", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#acb13c96cc60f494a9a78172d2cfbbd42", null ],
     [ "PlaysItself", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#aa35fe48e122a09a54462754e64911ad3", null ],
     [ "RegisterAds", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#abf18195fbf25281dfb39d595558cd61f", null ],
     [ "RegisterAudioCore", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a85b0d206de84f18fbff1ba830a293409", null ],

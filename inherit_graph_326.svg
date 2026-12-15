@@ -8119,7 +8119,7 @@
 <!-- Node92 -->
 <g id="Node000092" class="node">
 <title>Node92</title>
-<g id="a_Node000092"><a xlink:href="classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter.html" target="_top" xlink:title="Drop&#45;in component that plays a configurable GameSoundId when triggered.">
+<g id="a_Node000092"><a xlink:href="classBalloonParty_1_1Audio_1_1View_1_1UiSfxEmitter.html" target="_top" xlink:title="Drop&#45;in component that plays a configurable GameSoundId when its button is pressed: the sibling Scale...">
 <polygon fill="white" stroke="#666666" points="566.62,-3638.5 430.62,-3638.5 430.62,-3605 566.62,-3605 566.62,-3638.5"/>
 <text xml:space="preserve" text-anchor="start" x="438.62" y="-3625" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.View.</text>
 <text xml:space="preserve" text-anchor="middle" x="498.62" y="-3612.25" font-family="Helvetica,sans-Serif" font-size="10.00">UiSfxEmitter</text>

@@ -1,5 +1,9 @@
 var NAVTREEINDEX108 =
 {
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[5,0,0,14,11,17,12],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[6,0,0,14,11,17,12],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[5,0,0,14,11,17,6],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[6,0,0,14,11,17,6],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#acb60187b163db1006bf9724479f3c578":[5,0,0,14,11,17,11],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#acb60187b163db1006bf9724479f3c578":[6,0,0,14,11,17,11],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ae2d9d4436dee33a029feeb788dc3c9c2":[5,0,0,14,11,17,15],
@@ -245,9 +249,5 @@ var NAVTREEINDEX108 =
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a0ff59efea581344e898f02ebb470a473":[5,0,0,14,12,4,0,1],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a0ff59efea581344e898f02ebb470a473":[6,0,0,14,12,4,0,1],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#aa4b24d816b312e8d1e42f28e82fb8e2a":[5,0,0,14,12,4,0,0],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#aa4b24d816b312e8d1e42f28e82fb8e2a":[6,0,0,14,12,4,0,0],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#af947c9ac523e3ba6f8f10915b709eed4":[5,0,0,14,12,4,0,3],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#af947c9ac523e3ba6f8f10915b709eed4":[6,0,0,14,12,4,0,3],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[5,0,0,14,12,5],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[6,0,0,14,12,5]
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#aa4b24d816b312e8d1e42f28e82fb8e2a":[6,0,0,14,12,4,0,0]
 };

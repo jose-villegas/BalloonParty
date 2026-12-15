@@ -1,5 +1,9 @@
 var NAVTREEINDEX80 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#adb313ea92cab9652374ad235efe1ba96":[5,0,0,6,11,7,30],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#adb313ea92cab9652374ad235efe1ba96":[6,0,0,6,11,7,30],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#adbd348bcdc9d328713714eb0f1df38e7":[5,0,0,6,11,7,87],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#adbd348bcdc9d328713714eb0f1df38e7":[6,0,0,6,11,7,87],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ae277de0f7819bed903cfc26f70a52652":[5,0,0,6,11,7,75],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ae277de0f7819bed903cfc26f70a52652":[6,0,0,6,11,7,75],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ae29da0fb110b18876bf32df8c137e06f":[5,0,0,6,11,7,33],
@@ -245,9 +249,5 @@ var NAVTREEINDEX80 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[5,0,0,6,11,19,7],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[6,0,0,6,11,19,7],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[5,0,0,6,11,19,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[6,0,0,6,11,19,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a56a34e72d7e4184b1c5c20dcd7c0019e":[5,0,0,6,11,19,5],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a56a34e72d7e4184b1c5c20dcd7c0019e":[6,0,0,6,11,19,5],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a5a350f0fb0bb804c6b6840106ca4351a":[5,0,0,6,11,19,3],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a5a350f0fb0bb804c6b6840106ca4351a":[6,0,0,6,11,19,3]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[6,0,0,6,11,19,2]
 };

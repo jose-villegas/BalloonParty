@@ -1,5 +1,9 @@
 var NAVTREEINDEX112 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a7e1995a74e1fa90f1870f6e25730fd2e":[5,0,0,15,0,0,22,8],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a7e1995a74e1fa90f1870f6e25730fd2e":[6,0,0,15,0,0,22,8],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a80de89ca49dde7eb0c34d1100d47f163":[5,0,0,15,0,0,22,21],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a80de89ca49dde7eb0c34d1100d47f163":[6,0,0,15,0,0,22,21],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a86f373c61e7ff1af2013ec0bc6b0d8c8":[5,0,0,15,0,0,22,30],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a86f373c61e7ff1af2013ec0bc6b0d8c8":[6,0,0,15,0,0,22,30],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#aa7eb2efa6e61a3746620a92a1aa1a91c":[5,0,0,15,0,0,22,15],
@@ -245,9 +249,5 @@ var NAVTREEINDEX112 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#add6389044ac2cc4181cc2f721838c55a":[5,0,0,15,0,0,24,22],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#add6389044ac2cc4181cc2f721838c55a":[6,0,0,15,0,0,24,22],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#ae2dc5fc88e74ae11ef03229ea55e6962":[5,0,0,15,0,0,24,9],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#ae2dc5fc88e74ae11ef03229ea55e6962":[6,0,0,15,0,0,24,9],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#aeea603989c71dc3bc1e1c9910d7291b5":[5,0,0,15,0,0,24,7],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#aeea603989c71dc3bc1e1c9910d7291b5":[6,0,0,15,0,0,24,7],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#af3a5a297cab736f01bb093726e32efb4":[5,0,0,15,0,0,24,17],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#af3a5a297cab736f01bb093726e32efb4":[6,0,0,15,0,0,24,17]
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#ae2dc5fc88e74ae11ef03229ea55e6962":[6,0,0,15,0,0,24,9]
 };

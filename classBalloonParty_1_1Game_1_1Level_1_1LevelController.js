@@ -7,6 +7,7 @@ var classBalloonParty_1_1Game_1_1Level_1_1LevelController =
     [ "ClearRunState", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a0436aba4c72bb6aba27c956f25d0e0f4", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a9818175c7ac5fba922263377bc216520", null ],
     [ "ExcessPoints", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a9f41cca7a9620cf22e0a9d34f07d99c4", null ],
+    [ "FrameSeconds", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a5444bfaad6d3cbd36715f1d057982bc7", null ],
     [ "GetProgress", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a63b39d84f4b051b06e0dfd4650dd537f", null ],
     [ "GetRequiredPoints", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a5fff2c5d206002d75b1672fd1f5ca881", null ],
     [ "HoldsLevelUp", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a397bc83c7d4efdefa34ffbb7f351f054", null ],

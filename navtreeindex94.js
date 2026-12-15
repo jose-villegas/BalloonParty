@@ -1,5 +1,9 @@
 var NAVTREEINDEX94 =
 {
+"classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#ab1816ad04a8a6aba501611480b381139":[5,0,0,12,0,3,4],
+"classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#ab1816ad04a8a6aba501611480b381139":[6,0,0,12,0,3,4],
+"classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#ae16b1b7c570175556ec969a0a02a9b96":[5,0,0,12,0,3,6],
+"classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#ae16b1b7c570175556ec969a0a02a9b96":[6,0,0,12,0,3,6],
 "classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#af8f21c42a235f39e398ceda19c0bbc26":[5,0,0,12,0,3,5],
 "classBalloonParty_1_1Projectile_1_1Buffs_1_1WallBounceEndCondition.html#af8f21c42a235f39e398ceda19c0bbc26":[6,0,0,12,0,3,5],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1ActiveProjectilePierce.html":[5,0,0,12,1,0],
@@ -245,9 +249,5 @@ var NAVTREEINDEX94 =
 "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a27790614dd0ec436d9608c74ea829e81":[5,0,0,12,1,14,14],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a27790614dd0ec436d9608c74ea829e81":[6,0,0,12,1,14,14],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a29972c185c13932df475fe94fc54d884":[5,0,0,12,1,14,7],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a29972c185c13932df475fe94fc54d884":[6,0,0,12,1,14,7],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a59233a11756a160d8fdcfddbb8ae3665":[5,0,0,12,1,14,10],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a59233a11756a160d8fdcfddbb8ae3665":[6,0,0,12,1,14,10],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a593ddc7287ac69c5a5665ca34605f1d2":[5,0,0,12,1,14,13],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a593ddc7287ac69c5a5665ca34605f1d2":[6,0,0,12,1,14,13]
+"classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a29972c185c13932df475fe94fc54d884":[6,0,0,12,1,14,7]
 };

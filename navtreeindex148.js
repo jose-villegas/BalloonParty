@@ -1,5 +1,12 @@
 var NAVTREEINDEX148 =
 {
+"plan_grid_actor_expansion.html#autotoc_md707":[3,3,0,2,4,1],
+"plan_grid_actor_expansion.html#autotoc_md708":[3,3,0,2,4,2],
+"plan_grid_actor_expansion.html#autotoc_md710":[3,3,0,2,5],
+"plan_grid_actor_expansion.html#autotoc_md711":[3,3,0,2,5,0],
+"plan_grid_actor_expansion.html#autotoc_md712":[3,3,0,2,5,1],
+"plan_grid_actor_expansion.html#autotoc_md714":[3,3,0,2,6],
+"plan_grid_actor_expansion.html#autotoc_md715":[3,3,0,2,6,0],
 "plan_grid_actor_expansion.html#autotoc_md716":[3,3,0,2,6,1],
 "plan_grid_actor_expansion.html#autotoc_md717":[3,3,0,2,6,2],
 "plan_grid_actor_expansion.html#autotoc_md718":[3,3,0,2,6,3],
@@ -242,12 +249,5 @@ var NAVTREEINDEX148 =
 "plan_performance_recovery.html#autotoc_md971":[3,14,0,7,1],
 "plan_performance_recovery.html#autotoc_md972":[3,14,0,7,2],
 "plan_performance_recovery.html#autotoc_md974":[3,14,0,8],
-"plan_performance_recovery.html#autotoc_md975":[3,14,0,9],
-"plan_performance_recovery.html#autotoc_md976":[3,14,0,10],
-"plan_performance_recovery.html#autotoc_md978":[3,14,0,11],
-"plan_performance_recovery.html#autotoc_md980":[3,14,0,12],
-"plan_reward_balloons.html":[3,24],
-"plan_reward_balloons.html#autotoc_md981":[3,24,0],
-"plan_reward_balloons.html#autotoc_md983":[3,24,0,0],
-"plan_reward_balloons.html#autotoc_md984":[3,24,0,1]
+"plan_performance_recovery.html#autotoc_md975":[3,14,0,9]
 };

@@ -1,7 +1,5 @@
 var NAVTREEINDEX60 =
 {
-"classBalloonParty_1_1Editor_1_1PaintSplashViewEditor.html#ab27673e8559a54f021a037c3ff026eaf":[5,0,0,5,42,5],
-"classBalloonParty_1_1Editor_1_1PaintSplashViewEditor.html#ab27673e8559a54f021a037c3ff026eaf":[6,0,0,5,42,5],
 "classBalloonParty_1_1Editor_1_1PaintSplashViewEditor.html#ad9a36f5b45b78f9c0772c1d99dceb7c0":[5,0,0,5,42,1],
 "classBalloonParty_1_1Editor_1_1PaintSplashViewEditor.html#ad9a36f5b45b78f9c0772c1d99dceb7c0":[6,0,0,5,42,1],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html":[5,0,0,5,43],
@@ -249,5 +247,7 @@ var NAVTREEINDEX60 =
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a4cdea6308961e49c3b6c4aa231cd08b3":[5,0,0,5,50,10],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a4cdea6308961e49c3b6c4aa231cd08b3":[6,0,0,5,50,10],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a4d3ee537b71786496942ffc8d581c9bc":[5,0,0,5,50,31],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a4d3ee537b71786496942ffc8d581c9bc":[6,0,0,5,50,31]
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a4d3ee537b71786496942ffc8d581c9bc":[6,0,0,5,50,31],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a509a1da2bd84f13d69adeeb9b657814d":[5,0,0,5,50,16],
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#a509a1da2bd84f13d69adeeb9b657814d":[6,0,0,5,50,16]
 };

@@ -1,5 +1,12 @@
 var NAVTREEINDEX166 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#adbde87c39982a486cf479b3e069c96c5":[6,0,0,15,0,25,2],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html":[5,0,0,15,0,26],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html":[6,0,0,15,0,26],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a03eb2b8a67355c7870ae8658e6978271":[5,0,0,15,0,26,27],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a03eb2b8a67355c7870ae8658e6978271":[6,0,0,15,0,26,27],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a066ffc41d67537166c1dd42ff76e1cfc":[5,0,0,15,0,26,22],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a066ffc41d67537166c1dd42ff76e1cfc":[6,0,0,15,0,26,22],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a0da7151418a7189b74382b3d7b9e1ca1":[5,0,0,15,0,26,2],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a0da7151418a7189b74382b3d7b9e1ca1":[6,0,0,15,0,26,2],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a13b7485907ca7c83893f04b089026a98":[5,0,0,15,0,26,15],
@@ -242,12 +249,5 @@ var NAVTREEINDEX166 =
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#ad8e3044aef305435147d945127ab0948":[6,0,0,16,0,3],
 "structBalloonParty_1_1Solver_1_1ColorProfile.html":[5,0,0,16,1],
 "structBalloonParty_1_1Solver_1_1ColorProfile.html":[6,0,0,16,1],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a01df88a108acf70d833a841b4627f5cc":[5,0,0,16,1,3],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a01df88a108acf70d833a841b4627f5cc":[6,0,0,16,1,3],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a0e87ec54bb535ec3fe908d530f0b310c":[5,0,0,16,1,4],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a0e87ec54bb535ec3fe908d530f0b310c":[6,0,0,16,1,4],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a10db03ea1fe533d0ceafa39422863a4b":[5,0,0,16,1,1],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a10db03ea1fe533d0ceafa39422863a4b":[6,0,0,16,1,1],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a29c6a6e0d7a78917906e23f1e7d02d04":[5,0,0,16,1,2],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a29c6a6e0d7a78917906e23f1e7d02d04":[6,0,0,16,1,2]
+"structBalloonParty_1_1Solver_1_1ColorProfile.html#a01df88a108acf70d833a841b4627f5cc":[5,0,0,16,1,3]
 };

@@ -404,7 +404,7 @@ var searchData=
   ['injection_20—_20vcontainer_401',['Dependency Injection — VContainer',['../style_guide.html#autotoc_md1133',1,'']]],
   ['injection_20timing_402',['Injection timing',['../style_guide.html#autotoc_md1137',1,'']]],
   ['injectmenulight_403',['InjectMenuLight',['../classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html#a453405964a46e8bcefa2b6897ab04d86',1,'BalloonParty::Game::LaunchLifetimeScope']]],
-  ['injectuisfxemitters_404',['InjectUiSfxEmitters',['../classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a3326e031087dbe623af65bb101bba146',1,'BalloonParty::Game::AppLifetimeScope']]],
+  ['injectuisfxemitters_404',['InjectUiSfxEmitters',['../classBalloonParty_1_1Game_1_1GameScopeRegistration.html#acb13c96cc60f494a9a78172d2cfbbd42',1,'BalloonParty::Game::GameScopeRegistration']]],
   ['ink_405',['Ink',['../structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279',1,'BalloonParty.Configuration.BigScoreFormationSettings.Ink'],['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker_1_1FormationState.html#ac4d1d76abc918e1d0a292a652de86f23',1,'BalloonParty.Game.Score.Behaviours.ShapeFormationTicker.FormationState.Ink'],['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#abd031b2ebaae099e719c3ec4e6322d5ca2bf0074bb2c7b5812e901258f98f91d3',1,'BalloonParty.Configuration.Effects.Ink']]],
   ['inkactiveid_406',['InkActiveId',['../classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a223f9360bf2997515f3b73d21a364a66',1,'BalloonParty::Scenario::SmokeFieldService']]],
   ['inkcolor_407',['InkColor',['../classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#ac031c06c92ea47b3fa0737959a496790',1,'BalloonParty::Editor::LaunchBalloonsBuilder']]],

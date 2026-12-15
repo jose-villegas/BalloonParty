@@ -36,6 +36,7 @@ var classBalloonParty_1_1Game_1_1SettingsMenuView =
     [ "_qualityChosen", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a152f7e2335ecf36b7a52026c04d9e423", null ],
     [ "_qualityPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#aef5f8c7893d9061ad250cde8e1cfc9ec", null ],
     [ "_quitPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a0197aa00e7e3eca71ab4b9f4032cd75b", null ],
+    [ "_resolver", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a50e5998ea7d404ef920e7b8f5479f460", null ],
     [ "_restartPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#af752ccf7272e37860cf530be99b470c9", null ],
     [ "_scriptFonts", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a74ea1de4db305f3d6014c96ec082582b", null ],
     [ "_vibration", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a075e98cb8c38163f04c33c9d4450b490", null ],
