@@ -110,6 +110,8 @@ $(function(){initNavTree('structBalloonParty_1_1Shared_1_1WallLimits.html',''); 
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
 <a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="structBalloonParty_1_1Shared_1_1WallLimits-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Shared.WallLimits Struct Reference</div></div>
 </div><!--header-->
@@ -128,11 +130,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:ae6a7398c1d8b6c424c12f2f831ecff4a" id="r_ae6a7398c1d8b6c424c12f2f831ecff4a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae6a7398c1d8b6c424c12f2f831ecff4a">Contains</a> (Vector3 position)</td></tr>
 <tr class="memdesc:ae6a7398c1d8b6c424c12f2f831ecff4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <em>position</em>  is within all four walls, inclusive of the boundary itself.  <br /></td></tr>
 <tr class="separator:ae6a7398c1d8b6c424c12f2f831ecff4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2dc1c8265d4c07128088263be0072642" id="r_a2dc1c8265d4c07128088263be0072642"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2dc1c8265d4c07128088263be0072642">Reflect</a> (Vector3 position, out Vector3 reflectNormal, out Vector3 wallContact)</td></tr>
-<tr class="memdesc:a2dc1c8265d4c07128088263be0072642"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirror-reflects <em>position</em>  back across every wall it crossed (the exact billiard continuation — the overshoot travels on along the reflected heading, so neither distance nor time is lost), reporting the summed inward normal (Vector3.zero if none) and the wall-projected contact point for presentation.  <br /></td></tr>
-<tr class="separator:a2dc1c8265d4c07128088263be0072642"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a010c324181684408be27d6c619b1dd34" id="r_a010c324181684408be27d6c619b1dd34"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a010c324181684408be27d6c619b1dd34">Reflect</a> (Vector3 position, Vector3 direction, out Vector3 reflectNormal, out Vector3 wallContact)</td></tr>
+<tr class="memdesc:a010c324181684408be27d6c619b1dd34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirror-reflects <em>position</em>  back across every wall it crossed (the exact billiard continuation — the overshoot travels on along the reflected heading, so neither distance nor time is lost), reporting the summed inward normal (Vector3.zero if none) and where the path along <em>direction</em>  met the wall, the first of the two in a corner.  <br /></td></tr>
+<tr class="separator:a010c324181684408be27d6c619b1dd34"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae5c257c41501e49560a4ea14754e42a5" id="r_ae5c257c41501e49560a4ea14754e42a5"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae5c257c41501e49560a4ea14754e42a5">TryFindCrossing</a> (Vector3 position, Vector3 direction, out Vector3 crossing, out Vector3 normal)</td></tr>
-<tr class="memdesc:ae5c257c41501e49560a4ea14754e42a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the first wall the ray from <em>position</em>  along <em>direction</em>  crosses: the crossing point and the summed inward normal (a corner hit sums both walls, matching <a class="el" href="#a2dc1c8265d4c07128088263be0072642" title="Mirror-reflects position  back across every wall it crossed (the exact billiard continuation — the ov...">Reflect</a>'s convention).  <br /></td></tr>
+<tr class="memdesc:ae5c257c41501e49560a4ea14754e42a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the first wall the ray from <em>position</em>  along <em>direction</em>  crosses: the crossing point and the summed inward normal (a corner hit sums both walls, matching <a class="el" href="#a010c324181684408be27d6c619b1dd34" title="Mirror-reflects position  back across every wall it crossed (the exact billiard continuation — the ov...">Reflect</a>'s convention).  <br /></td></tr>
 <tr class="separator:ae5c257c41501e49560a4ea14754e42a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
@@ -145,6 +147,16 @@ Public Attributes</h2></td></tr>
 <tr class="separator:aafc45dc25e6d981126acdab6bf730691"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae33a240e0a9f370dfe2a5865f7cf6a13" id="r_ae33a240e0a9f370dfe2a5865f7cf6a13"><td class="memItemLeft" align="right" valign="top">readonly float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae33a240e0a9f370dfe2a5865f7cf6a13">Top</a></td></tr>
 <tr class="separator:ae33a240e0a9f370dfe2a5865f7cf6a13"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:a37826ac81aa4640c13f3dc13866f85ae" id="r_a37826ac81aa4640c13f3dc13866f85ae"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a37826ac81aa4640c13f3dc13866f85ae">FindContact</a> (Vector3 position, Vector3 direction)</td></tr>
+<tr class="separator:a37826ac81aa4640c13f3dc13866f85ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a9e37cea41cdb506a849550267048e8a1" id="r_a9e37cea41cdb506a849550267048e8a1"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e37cea41cdb506a849550267048e8a1">StepsBack</a> (float overshoot, float direction)</td></tr>
+<tr class="separator:a9e37cea41cdb506a849550267048e8a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The four play-area walls unpacked from <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IProjectileFlightConfig.html#a1a90655ab365960c9ecc27329d948aee">IProjectileFlightConfig.LimitsClockwise</a> (x = top, y = right, z = bottom, w = left). </p>
@@ -206,8 +218,37 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a2dc1c8265d4c07128088263be0072642" name="a2dc1c8265d4c07128088263be0072642"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2dc1c8265d4c07128088263be0072642">&#9670;&#160;</a></span>Reflect()</h2>
+<a id="a37826ac81aa4640c13f3dc13866f85ae" name="a37826ac81aa4640c13f3dc13866f85ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37826ac81aa4640c13f3dc13866f85ae">&#9670;&#160;</a></span>FindContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3 BalloonParty.Shared.WallLimits.FindContact </td>
+          <td>(</td>
+          <td class="paramtype">Vector3</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector3</td>          <td class="paramname"><span class="paramname"><em>direction</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a010c324181684408be27d6c619b1dd34" name="a010c324181684408be27d6c619b1dd34"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a010c324181684408be27d6c619b1dd34">&#9670;&#160;</a></span>Reflect()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -216,6 +257,11 @@ Public Attributes</h2></td></tr>
           <td class="memname">Vector3 BalloonParty.Shared.WallLimits.Reflect </td>
           <td>(</td>
           <td class="paramtype">Vector3</td>          <td class="paramname"><span class="paramname"><em>position</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector3</td>          <td class="paramname"><span class="paramname"><em>direction</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -230,8 +276,37 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Mirror-reflects <em>position</em>  back across every wall it crossed (the exact billiard continuation — the overshoot travels on along the reflected heading, so neither distance nor time is lost), reporting the summed inward normal (Vector3.zero if none) and the wall-projected contact point for presentation. </p>
+<p>Mirror-reflects <em>position</em>  back across every wall it crossed (the exact billiard continuation — the overshoot travels on along the reflected heading, so neither distance nor time is lost), reporting the summed inward normal (Vector3.zero if none) and where the path along <em>direction</em>  met the wall, the first of the two in a corner. </p>
 <p>Clamping instead would keep the full parallel advance while zeroing the perpendicular overshoot, displacing every post-bounce path laterally by up to one step — an error the deterministic-shot work cannot absorb. </p>
+
+</div>
+</div>
+<a id="a9e37cea41cdb506a849550267048e8a1" name="a9e37cea41cdb506a849550267048e8a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e37cea41cdb506a849550267048e8a1">&#9670;&#160;</a></span>StepsBack()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static float BalloonParty.Shared.WallLimits.StepsBack </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>overshoot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>direction</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -264,7 +339,7 @@ Public Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Finds the first wall the ray from <em>position</em>  along <em>direction</em>  crosses: the crossing point and the summed inward normal (a corner hit sums both walls, matching <a class="el" href="#a2dc1c8265d4c07128088263be0072642" title="Mirror-reflects position  back across every wall it crossed (the exact billiard continuation — the ov...">Reflect</a>'s convention). </p>
+<p>Finds the first wall the ray from <em>position</em>  along <em>direction</em>  crosses: the crossing point and the summed inward normal (a corner hit sums both walls, matching <a class="el" href="#a010c324181684408be27d6c619b1dd34" title="Mirror-reflects position  back across every wall it crossed (the exact billiard continuation — the ov...">Reflect</a>'s convention). </p>
 <p>False when the direction is (near-)zero. </p>
 
 </div>
