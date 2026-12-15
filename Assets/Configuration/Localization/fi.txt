@@ -48,11 +48,12 @@ gameover.level = Taso {level}
 gameover.points.one = {count:N0} piste
 gameover.points.other = {count:N0} pistettä
 gameover.best = ennätys: taso {level}, {points:N0} pistettä
-gameover.retry = Taso {level} uudelleen
+gameover.retry = Uudelleen
+gameover.free = Ilmainen
 gameover.start_over = Aloita alusta
 gameover.quit = Lopeta
 gameover.restart = Uudelleen
-gameover.boost = Tehostus
+gameover.bonus = Bonus
 gameover.ad = AD
 
 # Popups

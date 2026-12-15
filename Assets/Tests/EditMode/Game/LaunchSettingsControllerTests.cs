@@ -276,7 +276,7 @@ namespace BalloonParty.Tests.Game
             {
             }
 
-            public void Write(string main, string startOver, string settings, string scoreboard)
+            public void Write(string main, string ad, string startOver, string settings, string scoreboard)
             {
             }
         }

@@ -50,9 +50,8 @@ namespace BalloonParty.Editor
     ///         child). It always shows.
     ///     </para>
     ///     <para>
-    ///         The big balloon carries the game-over screen's ad mark (<see cref="UiTheme.AdPill" />) in the middle of
-    ///         its body, hidden until Continue plays an ad. It is the balloon's last child, added once the others are
-    ///         copied from it, so only the big one has it.
+    ///         The big balloon's ribbon can end in an ad mark (<see cref="ClothRibbonMark" />), in the plum of the
+    ///         game-over screen's, hidden until Continue plays an ad.
     ///     </para>
     ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
     ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show: Scoreboard and
@@ -77,8 +76,6 @@ namespace BalloonParty.Editor
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
-        private const string AdBadgeName = "AdBadge";
-        private const float AdBadgeScale = 1.3f;
 
         // A ribbon's shadow reaches past it by half its height, soft all the way in, as the balloon's blurred one
         // fades past the balloon.
@@ -125,7 +122,6 @@ namespace BalloonParty.Editor
         private static readonly Vector2 MainStart = new(0.5f, 0.57f);
 
         // The middle of the balloon's body, as its view has it.
-        private static readonly Vector2 AdBadgeAt = new(0f, 5f);
 
         private static readonly Color White = new(0.97f, 0.97f, 0.98f, 1f);
 
@@ -158,50 +154,53 @@ namespace BalloonParty.Editor
             }
         }
 
-        /// <summary>Builds the ad mark alone on the balloons the scene has, and leaves the rest as it is.</summary>
-        [MenuItem("Tools/BalloonParty/Launch/Build Ad Badge")]
-        internal static void BuildAdBadge()
+        /// <summary>Builds the ad mark alone on the big balloon's ribbon, and leaves the rest as it is.</summary>
+        [MenuItem("Tools/BalloonParty/Launch/Build Ad Mark")]
+        internal static void BuildAdMark()
         {
             var scene = SceneManager.GetSceneByPath(ScenePath);
-            var kit = UiTheme.Kit.Load();
-            var choice = scene.isLoaded ? Find<LaunchChoiceView>(scene) : null;
             var button = scene.isLoaded ? FindMainButton(scene) : null;
-            if (kit == null || choice == null || button == null)
+            LaunchBalloonView main = null;
+            if (button != null)
+            {
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    foreach (var view in root.GetComponentsInChildren<LaunchBalloonView>(true))
+                    {
+                        main = view.Balloon == button.transform ? view : main;
+                    }
+                }
+            }
+
+            if (main == null)
             {
                 Debug.LogError("[LaunchBalloonsBuilder] Open the Launcher scene with its balloons built first.");
                 return;
             }
 
-            RemoveAdBadge(button);
-            AddAdBadge(button, choice, kit);
+            AddAdMark(main);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
         }
 
-        private static void AddAdBadge(ScaleDownButton button, LaunchChoiceView choice, UiTheme.Kit kit)
+        // Under the ribbon's two texts, so the mark's word is written over its pill.
+        private static void AddAdMark(LaunchBalloonView view)
         {
-            var badge = UiTheme.AdPill(button.transform, kit, UiTheme.Plum.Lip, null);
-            badge.name = AdBadgeName;
-            badge.gameObject.layer = button.gameObject.layer;
-            Undo.RegisterCreatedObjectUndo(badge.gameObject, UndoName);
-            var rect = (RectTransform)badge;
-            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
-            rect.anchoredPosition = AdBadgeAt;
-            rect.localScale = new Vector3(AdBadgeScale, AdBadgeScale, 1f);
-            badge.gameObject.SetActive(false);
-
-            var fields = new SerializedObject(choice);
-            fields.FindProperty("_adBadge").objectReferenceValue = badge.gameObject;
-            fields.ApplyModifiedPropertiesWithoutUndo();
-        }
-
-        private static void RemoveAdBadge(ScaleDownButton button)
-        {
-            var badge = button.transform.Find(AdBadgeName);
-            if (badge != null)
+            var writing = view.Writing;
+            if (writing.Mark != null)
             {
-                Undo.DestroyObjectImmediate(badge.gameObject);
+                Undo.DestroyObjectImmediate(writing.Mark.gameObject);
             }
+
+            var mark = NewChild("AdMark", writing.transform).AddComponent<ClothRibbonMark>();
+            Undo.RegisterCreatedObjectUndo(mark.gameObject, UndoName);
+            mark.transform.SetAsFirstSibling();
+            mark.color = UiTheme.Plum.Lip;
+            mark.raycastTarget = false;
+            mark.gameObject.SetActive(false);
+            var fields = new SerializedObject(writing);
+            fields.FindProperty("_mark").objectReferenceValue = mark;
+            fields.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static bool TryBuild(Scene scene)
@@ -235,7 +234,6 @@ namespace BalloonParty.Editor
             }
 
             RemoveBuilt(scene, mainButton, play);
-            RemoveAdBadge(mainButton);
             var source = mainButton.gameObject;
             var mainView = BuildMain(mainButton, out var choice);
             var startOverView = BuildStartOver(source, choice);
@@ -257,7 +255,7 @@ namespace BalloonParty.Editor
             choiceObject.FindProperty("_settings").objectReferenceValue = settingsView;
             choiceObject.FindProperty("_scoreboard").objectReferenceValue = scoreboardView;
             choiceObject.ApplyModifiedPropertiesWithoutUndo();
-            AddAdBadge(mainButton, choice, kit);
+            AddAdMark(mainView);
 
             var scopeObject = new SerializedObject(scope);
             scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;

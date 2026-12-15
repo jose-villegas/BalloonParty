@@ -102,13 +102,18 @@ namespace BalloonParty.Localization
             /// <summary><see cref="LocalizationArgs.Level" /> and <see cref="LocalizationArgs.Points" /> of the best run.</summary>
             internal const string Best = "gameover.best";
 
-            /// <summary><see cref="LocalizationArgs.Level" />: the level a retry plays again.</summary>
+            /// <summary>Over the ways to retry, and on the plain one once it costs an ad.</summary>
             internal const string Retry = "gameover.retry";
+
+            /// <summary>On the plain retry while it costs nothing.</summary>
+            internal const string Free = "gameover.free";
+
+            /// <summary>On the retry that comes with a bonus card.</summary>
+            internal const string Bonus = "gameover.bonus";
 
             internal const string StartOver = "gameover.start_over";
             internal const string Quit = "gameover.quit";
             internal const string Restart = "gameover.restart";
-            internal const string Boost = "gameover.boost";
             internal const string Ad = "gameover.ad";
         }
 

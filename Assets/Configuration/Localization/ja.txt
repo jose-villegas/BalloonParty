@@ -48,11 +48,12 @@ gameover.title = ゲームオーバー
 gameover.level = レベル{level}
 gameover.points = {count:N0}点
 gameover.best = 最高：レベル{level}、{points:N0}点
-gameover.retry = レベル{level}に再挑戦
+gameover.retry = 再挑戦
+gameover.free = 無料
 gameover.start_over = はじめから
 gameover.quit = 終了
 gameover.restart = やり直す
-gameover.boost = ブースト
+gameover.bonus = ボーナス
 gameover.ad = 広告
 
 # Popups

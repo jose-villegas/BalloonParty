@@ -35,9 +35,9 @@ namespace BalloonParty.Tests.Game
             _request = new RunResumeRequest();
             _localizer = TestLocalizer.Create(
                 "launch.play = play\nlaunch.continue = continue\nlaunch.start_over = start over\nlaunch.settings = settings\n" +
-                "launch.scoreboard = scores",
+                "launch.scoreboard = scores\ngameover.ad = AD",
                 "launch.play = jugar\nlaunch.continue = continuar\nlaunch.start_over = nueva partida\n" +
-                "launch.settings = ajustes\nlaunch.scoreboard = récords");
+                "launch.settings = ajustes\nlaunch.scoreboard = récords\ngameover.ad = ANUNCIO");
         }
 
         [TearDown]
@@ -154,6 +154,18 @@ namespace BalloonParty.Tests.Game
             Start(saved);
 
             Assert.That(_view.Ask != null, Is.EqualTo(expected));
+            Assert.That(_view.Ad, Is.EqualTo(expected ? "AD" : null), "the big ribbon's ad mark");
+        }
+
+        [Test]
+        public void ALanguageChange_RewritesTheAdMark()
+        {
+            _gate.NeedsAd = true;
+            Start(saved: true);
+
+            _localizer.UseCode("es");
+
+            Assert.That(_view.Ad, Is.EqualTo("ANUNCIO"));
         }
 
         [TestCase(true)]
@@ -219,6 +231,7 @@ namespace BalloonParty.Tests.Game
 
             internal Func<UniTask<bool>> Ask { get; private set; }
             internal bool? Offered { get; private set; }
+            internal string Ad { get; private set; }
             internal (string Main, string StartOver, string Settings, string Scoreboard) Written { get; private set; }
 
             public IObservable<Unit> MainPressed => Main;
@@ -239,8 +252,9 @@ namespace BalloonParty.Tests.Game
                 Offered = saved;
             }
 
-            public void Write(string main, string startOver, string settings, string scoreboard)
+            public void Write(string main, string ad, string startOver, string settings, string scoreboard)
             {
+                Ad = ad;
                 Written = (main, startOver, settings, scoreboard);
             }
         }

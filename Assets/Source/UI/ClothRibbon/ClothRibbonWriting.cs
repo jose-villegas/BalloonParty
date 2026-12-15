@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using TMPro;
 using UnityEngine;
 
@@ -9,7 +10,8 @@ namespace BalloonParty.UI.ClothRibbon
     ///     where it sits, so the writing rides the folds. The back face's copy is laid along the ribbon mirrored: seen
     ///     from behind, once the ribbon has swung round, it reads the right way. Each glyph shows on the face turned to
     ///     the screen where it sits and fades out as that part of the ribbon turns edge on. Both texts are laid out flat
-    ///     first (<see cref="Layout" />), centred on this object; the cloth is simulated in their local space.
+    ///     first (<see cref="Layout" />), centred on this object; the cloth is simulated in their local space. The line
+    ///     can end in an ad mark (<see cref="ClothRibbonMark" />), whose word is written with it.
     /// </summary>
     public class ClothRibbonWriting : MonoBehaviour
     {
@@ -25,28 +27,62 @@ namespace BalloonParty.UI.ClothRibbon
                  "normal pointing out of the screen.")]
         [SerializeField] [Range(0.01f, 1f)] private float _fade = 0.25f;
 
+        [Tooltip("The ad mark the line can end in. Optional: a ribbon without one never carries it.")]
+        [SerializeField] private ClothRibbonMark _mark;
+
+        [Tooltip("The mark's word: its colour, and its size as a share of the line's.")]
+        [SerializeField] private Color _markInk = Color.white;
+
+        [SerializeField] [Range(0.1f, 1f)] private float _markSize = 0.72f;
+
         private readonly Face _frontFace = new(false);
         private readonly Face _backFace = new(true);
 
         private float _length;
         private float _height;
+        private string _line;
+        private string _ad = string.Empty;
+        private float _scale = 1f;
 
-        /// <summary>The line written on both faces; laid out again at the next <see cref="Layout" />.</summary>
-        internal void Write(string line)
+        /// <summary>The ad mark this ribbon can carry, if any.</summary>
+        internal ClothRibbonMark Mark => _mark;
+
+        /// <summary>
+        ///     The line written on both faces, ending in the ad mark with <paramref name="ad" /> as its word when one
+        ///     is given; laid out again at the next <see cref="Layout" />.
+        /// </summary>
+        internal void Write(string line, string ad = null)
         {
-            _front.SetText(line);
+            _line = line;
+            _ad = _mark != null && ad != null ? ad : string.Empty;
+            if (_mark != null)
+            {
+                _mark.gameObject.SetActive(_ad.Length > 0);
+            }
+
+            Compose(1f);
         }
 
         /// <summary>
         ///     Lays both copies of the line out flat on a ribbon <paramref name="height" /> tall and returns the length
-        ///     the ribbon needs to carry it.
+        ///     the ribbon needs to carry it. A line that would need more than <paramref name="longest" /> is written
+        ///     smaller, so the ribbon is that long.
         /// </summary>
-        internal float Layout(float height)
+        internal float Layout(float height, float longest = float.PositiveInfinity)
         {
-            _back.SetText(_front.text);
-            _front.ForceMeshUpdate();
             _height = height;
-            _length = _front.preferredWidth + 2f * _padding + height;
+            var ends = 2f * _padding + height;
+            Compose(1f);
+            var written = MeasureLine();
+            if (written + ends > longest)
+            {
+                Compose(Mathf.Max(longest - ends, 1f) / written);
+                written = MeasureLine();
+            }
+
+            _back.SetText(_front.text);
+            var trail = _ad.Length > 0 ? _mark.Trail * _scale : 0f;
+            _length = written + ends;
             foreach (var text in new[] { _front, _back })
             {
                 var rect = text.rectTransform;
@@ -55,8 +91,14 @@ namespace BalloonParty.UI.ClothRibbon
                 text.ForceMeshUpdate();
             }
 
-            _frontFace.Capture(_front);
-            _backFace.Capture(_back);
+            // The texts are centred; what the mark adds after its word moves the line off by half of it.
+            _frontFace.Capture(_front, -trail * 0.5f);
+            _backFace.Capture(_back, -trail * 0.5f);
+            if (_ad.Length > 0)
+            {
+                LayMark(-trail * 0.5f);
+            }
+
             return _length;
         }
 
@@ -65,6 +107,10 @@ namespace BalloonParty.UI.ClothRibbon
         {
             _frontFace.Bend(_front, cloth, _length, _height, _fade);
             _backFace.Bend(_back, cloth, _length, _height, _fade);
+            if (_ad.Length > 0)
+            {
+                _mark.Bend(cloth, _length, _fade);
+            }
         }
 
         /// <summary>
@@ -83,6 +129,49 @@ namespace BalloonParty.UI.ClothRibbon
             return Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((back ? -facing : facing) / fade));
         }
 
+        // The sizes are shares of the text's own, so nested ones are multiplied here. A line the prefab came with, never
+        // written, stays as it is.
+        private void Compose(float scale)
+        {
+            _line ??= _front.text;
+            _scale = scale;
+            var text = scale < 1f
+                ? string.Format(CultureInfo.InvariantCulture, "<size={0:0.#}%>{1}", scale * 100f, _line)
+                : _line;
+            if (_ad.Length > 0)
+            {
+                text += string.Format(CultureInfo.InvariantCulture, "<space={0:0.##}><size={1:0.#}%><color=#{2}>{3}",
+                    _mark.Lead * scale, _markSize * scale * 100f, ColorUtility.ToHtmlStringRGB(_markInk), _ad);
+            }
+
+            _front.SetText(text);
+        }
+
+        private float MeasureLine()
+        {
+            _front.ForceMeshUpdate();
+            return _front.preferredWidth + (_ad.Length > 0 ? _mark.Trail * _scale : 0f);
+        }
+
+        // The pill goes round the mark's word, the line's last letters, set on the ribbon's middle.
+        private void LayMark(float shift)
+        {
+            var info = _front.textInfo;
+            var last = info.characterCount - 1;
+            var first = Mathf.Max(last - _ad.Length + 1, 0);
+            if (last < 0)
+            {
+                return;
+            }
+
+            ref var start = ref info.characterInfo[first];
+            ref var end = ref info.characterInfo[last];
+            _mark.Lay(start.bottomLeft.x + shift, end.topRight.x + shift, _height, _scale);
+            var middle = (start.topLeft.y + start.bottomLeft.y) * 0.5f;
+            _frontFace.Raise(_front, first, -middle);
+            _backFace.Raise(_back, first, -middle);
+        }
+
         // One face's writing: its glyphs as laid out flat, carried onto the cloth each frame.
         private sealed class Face
         {
@@ -96,7 +185,7 @@ namespace BalloonParty.UI.ClothRibbon
                 _back = back;
             }
 
-            internal void Capture(TMP_Text text)
+            internal void Capture(TMP_Text text, float shift)
             {
                 var meshes = text.textInfo.meshInfo;
                 _vertices = new Vector3[meshes.Length][];
@@ -105,6 +194,25 @@ namespace BalloonParty.UI.ClothRibbon
                 {
                     _vertices[m] = (Vector3[])(meshes[m].vertices?.Clone() ?? Array.Empty<Vector3>());
                     _colors[m] = (Color32[])(meshes[m].colors32?.Clone() ?? Array.Empty<Color32>());
+                    for (var v = 0; v < _vertices[m].Length; v++)
+                    {
+                        _vertices[m][v].x += shift;
+                    }
+                }
+            }
+
+            /// <summary>Moves the letters from <paramref name="first" /> on up the ribbon by <paramref name="by" />.</summary>
+            internal void Raise(TMP_Text text, int first, float by)
+            {
+                var info = text.textInfo;
+                for (var i = first; i < info.characterCount; i++)
+                {
+                    ref var character = ref info.characterInfo[i];
+                    var vertices = _vertices[character.materialReferenceIndex];
+                    for (var corner = 0; character.isVisible && corner < 4; corner++)
+                    {
+                        vertices[character.vertexIndex + corner].y += by;
+                    }
                 }
             }
 

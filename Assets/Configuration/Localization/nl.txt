@@ -48,11 +48,12 @@ gameover.level = Level {level}
 gameover.points.one = {count:N0} punt
 gameover.points.other = {count:N0} punten
 gameover.best = record: level {level}, {points:N0} punten
-gameover.retry = Level {level} opnieuw
+gameover.retry = Opnieuw
+gameover.free = Gratis
 gameover.start_over = Opnieuw beginnen
 gameover.quit = Stoppen
 gameover.restart = Herstarten
-gameover.boost = Boost
+gameover.bonus = Bonus
 gameover.ad = AD
 
 # Popups

@@ -48,11 +48,12 @@ gameover.title = 게임 오버
 gameover.level = 레벨 {level}
 gameover.points = {count:N0}점
 gameover.best = 최고: 레벨 {level}, {points:N0}점
-gameover.retry = 레벨 {level} 다시 도전
+gameover.retry = 다시 도전
+gameover.free = 무료
 gameover.start_over = 처음부터
 gameover.quit = 나가기
 gameover.restart = 다시 시작
-gameover.boost = 부스트
+gameover.bonus = 보너스
 gameover.ad = 광고
 
 # Popups

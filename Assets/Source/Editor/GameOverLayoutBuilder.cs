@@ -16,9 +16,9 @@ namespace BalloonParty.Editor
     /// <summary>
     ///     Rebuilds the game-over screen in the UI theme (<see cref="UiTheme" />, "glossy balloon": layered buttons
     ///     and panels that carry the balloons' specular, see <c>UI/GameOver/README.md</c>). It makes a card sized to
-    ///     its content with the title on a plaque across its top edge, the result in a cream well, Retry as the
-    ///     one green primary button, the ways to make the retry easier as tiles (each with a ribbon across its
-    ///     corner saying what it gives), and under them Start Over, a red button smaller than Retry (it throws the
+    ///     its content with the title on a plaque across its top edge, the result in a cream well, the two
+    ///     ways to retry side by side in a box headed "Retry" (the free one in green, the one with a bonus in plum, each
+    ///     with what it costs pinned across its top edge: hearts or the ad mark), and under them Start Over, a red button smaller than they are (it throws the
     ///     run away), beside Quit, in vermilion, back to the launch screen. The Retry and bonus retry buttons are
     ///     kept and moved in, so their clicks and sounds survive. The prefab is a variant of <c>Popup.prefab</c>,
     ///     whose own Restart button can't move, so the builder replaces it with a copy of its components and the
@@ -35,6 +35,7 @@ namespace BalloonParty.Editor
         private const string LooseBonusName = "BonusRetry";
         private const float LeaveGap = 6f;
         private const float LeaveTextSize = 10f;
+        private const float RetryTitleSize = 15f;
 
         [MenuItem(MenuPath)]
         private static void BuildFromMenu()
@@ -162,11 +163,9 @@ namespace BalloonParty.Editor
             WrittenByCode(level);
             WrittenByCode(score);
             WrittenByCode(best);
-            // Room for the hearts pinned across Retry's top edge: one more of the column's gaps, so they stay
-            // clear of the well even at the top of Retry's pulse.
-            Size(Node("PinRoom", panel).gameObject, -1f, 0f);
-            var retryLabel = StyleRetry(retry, panel, kit);
-            var offers = BuildOffers(panel, bonus, kit);
+            var retries = RetryBox(panel, kit);
+            var retryLabel = StyleRetry(retry, retries, kit);
+            StyleBonus(bonus, retries, kit);
             var leave = LeaveRow(panel);
             StyleRestart(restart, leave, kit);
             StyleQuit(CopyButton(restart, leave, "Quit", screen.OnQuitPressed), kit);
@@ -176,9 +175,10 @@ namespace BalloonParty.Editor
             fields.FindProperty("_finalScoreLabel").objectReferenceValue = score;
             fields.FindProperty("_bestLabel").objectReferenceValue = best;
             fields.FindProperty("_retryLabel").objectReferenceValue = retryLabel;
+            var retryAd = AdPin(retry.transform, kit, Green);
+            retryAd.SetActive(false);
             fields.FindProperty("_retryPinFill").objectReferenceValue = RetryPins(retry.transform, kit);
-            fields.FindProperty("_retryAdBadge").objectReferenceValue = RetryAdBadge(retry.transform, kit);
-            fields.FindProperty("_offers").objectReferenceValue = offers;
+            fields.FindProperty("_retryAdBadge").objectReferenceValue = retryAd;
             fields.FindProperty("_panel").objectReferenceValue = panel;
             fields.FindProperty("_primaryButton").objectReferenceValue = retry.transform;
             fields.ApplyModifiedPropertiesWithoutUndo();
@@ -259,22 +259,48 @@ namespace BalloonParty.Editor
             }
         }
 
-        private static TMP_Text StyleRetry(Button retry, Transform panel, Kit kit)
+        // The box both retries stand in, headed "Retry", so they read as two ways to do one thing. Returns the row
+        // they share, with room over it for what is pinned across their top edges.
+        private static Transform RetryBox(Transform panel, Kit kit)
+        {
+            var box = Well(panel, kit, "Retries");
+            var title = Label(box, "Title", "Retry", kit.TitleFont, kit.Number, RetryTitleSize, Color.white);
+            Localize(title, LocalizationKeys.GameOver.Retry);
+            var row = Node("Row", box);
+            var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.padding = new RectOffset(0, 0, 10, 4);
+            layout.spacing = LeaveGap;
+            layout.childAlignment = TextAnchor.MiddleCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = true;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+            row.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
+            return row;
+        }
+
+        private static void FitRetryLabel(TMP_Text label)
+        {
+            label.enableAutoSizing = true;
+            label.fontSizeMin = 7f;
+            label.fontSizeMax = PrimaryLabelSize;
+            label.margin = new Vector4(5f, 3f, 5f, 0f);
+        }
+
+        private static TMP_Text StyleRetry(Button retry, Transform row, Kit kit)
         {
             var label = KeepOnlyLabel(retry);
-            retry.transform.SetParent(panel, false);
+            retry.transform.SetParent(row, false);
             retry.targetGraphic = PrimaryButton(retry.transform, kit);
             label.transform.SetAsLastSibling();
-            StylePrimaryLabel(label, "Retry level {level}", kit);
+            retry.GetComponent<LayoutElement>().flexibleWidth = 1f;
+            StylePrimaryLabel(label, "Free", kit);
             WrittenByCode(label);
-            label.enableAutoSizing = true;
-            label.fontSizeMin = 8f;
-            label.fontSizeMax = PrimaryLabelSize;
-            label.margin = new Vector4(10f, 0f, 10f, 0f);
+            FitRetryLabel(label);
             return label;
         }
 
-        // A row of hearts pinned across Retry's top edge, from its left corner, one per free retry: the HUD's
+        // A row of hearts pinned across the middle of Retry's top edge, one per free retry: the HUD's
         // heart in a cream rim with a soft drop. The builder makes the first; the screen copies it as needed.
         // Returns its fill, which the screen recolours.
         private static Image RetryPins(Transform retry, Kit kit)
@@ -284,13 +310,13 @@ namespace BalloonParty.Editor
             var row = Node("Pins", retry);
             row.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
             var rowRect = (RectTransform)row;
-            rowRect.anchorMin = rowRect.anchorMax = new Vector2(0f, 1f);
-            rowRect.pivot = new Vector2(0f, 0.5f);
-            rowRect.anchoredPosition = new Vector2(12f, 0f);
+            rowRect.anchorMin = rowRect.anchorMax = new Vector2(0.5f, 1f);
+            rowRect.pivot = new Vector2(0.5f, 0.5f);
+            rowRect.anchoredPosition = Vector2.zero;
             rowRect.sizeDelta = new Vector2(width * 5f, height);
             var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.spacing = 1f;
-            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childAlignment = TextAnchor.MiddleCenter;
             layout.childControlWidth = false;
             layout.childControlHeight = false;
             layout.childForceExpandWidth = false;
@@ -317,123 +343,41 @@ namespace BalloonParty.Editor
             return image;
         }
 
-        // The boost tile's ad pill, inside Retry by its right end; the screen shows it once the free retries
-        // are used.
-        private static RectTransform RetryAdBadge(Transform retry, Kit kit)
+        // The ad mark pinned across the middle of a button's top edge, where the free retry has its hearts, with a
+        // soft edge in the button's own dark so it stands off the cream box.
+        private static GameObject AdPin(Transform button, Kit kit, Palette palette)
         {
-            var pill = AdPill(retry, kit, Green.Lip, null);
-            pill.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            var rect = (RectTransform)pill;
-            rect.anchorMin = rect.anchorMax = new Vector2(1f, 0.5f);
-            rect.pivot = new Vector2(1f, 0.5f);
-            rect.anchoredPosition = new Vector2(-10f, 1.5f);
-            pill.gameObject.SetActive(false);
-            return rect;
+            const float corner = 10f;
+            var pin = Node("AdPin", button);
+            pin.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
+            var pill = (RectTransform)AdPill(pin, kit, palette.Lip);
+            pill.anchoredPosition = Vector2.zero;
+            var rect = (RectTransform)pin;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = Vector2.zero;
+            rect.sizeDelta = pill.sizeDelta;
+            Layer(pin, "Edge", kit.Glow, palette.Outline, corner, GlowInset(corner, 0.9f));
+            return pin.gameObject;
         }
 
-        // The row of ways to make the retry easier, the tiles sharing its width.
-        private static GameObject BuildOffers(Transform panel, Button bonus, Kit kit)
+        // The other retry: as large as the free one, in the plum of what an ad gives.
+        private static void StyleBonus(Button bonus, Transform row, Kit kit)
         {
-            var offers = Node("Offers", panel);
-            var tiles = offers.gameObject.AddComponent<HorizontalLayoutGroup>();
-            tiles.padding = new RectOffset(0, 0, 2, 4);
-            tiles.spacing = 8f;
-            tiles.childAlignment = TextAnchor.MiddleCenter;
-            tiles.childControlWidth = true;
-            tiles.childControlHeight = true;
-            tiles.childForceExpandWidth = true;
-            tiles.childForceExpandHeight = false;
-
-            StyleAdTile(bonus, offers, kit);
-            return offers.gameObject;
+            var label = KeepOnlyLabel(bonus);
+            bonus.transform.SetParent(row, false);
+            bonus.transform.SetAsLastSibling();
+            Size(bonus.gameObject, -1f, PrimaryButtonHeight);
+            bonus.GetComponent<LayoutElement>().flexibleWidth = 1f;
+            bonus.targetGraphic = Layers(bonus.transform, kit, Plum, ButtonCorner, 3f);
+            label.transform.SetAsLastSibling();
+            StyleLabel(label, "Bonus", kit.TitleFont, kit.ButtonPlum, PrimaryLabelSize, Color.white);
+            Localize(label, LocalizationKeys.GameOver.Bonus);
+            FitRetryLabel(label);
+            AdPin(bonus.transform, kit, Plum);
         }
 
-        // The ad's tile, told by pictures: a ribbon with a "?" (a random bonus, as the reveal brings it on a
-        // ribbon) beside a pill with the play mark and "AD".
-        private static void StyleAdTile(Button tile, Transform row, Kit kit)
-        {
-            var label = KeepOnlyLabel(tile);
-            tile.transform.SetParent(row, false);
-            Size(tile.gameObject, -1f, 40f);
-            tile.GetComponent<LayoutElement>().flexibleWidth = 1f;
-            tile.targetGraphic = Layers(tile.transform, kit, Plum, TileCorner, 3f);
-
-            var content = Node("Content", tile.transform);
-            Stretch((RectTransform)content, 0f);
-            var layout = content.gameObject.AddComponent<HorizontalLayoutGroup>();
-            layout.padding = new RectOffset(6, 6, 0, 3);
-            layout.spacing = 9f;
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.childControlWidth = false;
-            layout.childControlHeight = false;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-
-            PrizeRibbon(content, kit, Plum.Lip);
-
-            AdPill(content, kit, Plum.Lip, label);
-            Sash(tile.transform, "Boost", LocalizationKeys.GameOver.Boost, kit);
-        }
-
-        // A cream ribbon, swallowtailed like the reveal's, tilted, over its own soft shadow, with a "?" on it in the
-        // tile's ink. The plain UI material draws the ribbon flat (CelRibbon's light is the reveal's).
-        private static void PrizeRibbon(Transform parent, Kit kit, Color ink)
-        {
-            const float width = 46f;
-            const float height = 18f;
-            var ribbon = Node("Ribbon", parent);
-            ((RectTransform)ribbon).sizeDelta = new Vector2(width, height);
-            Size(ribbon.gameObject, width, height);
-            ribbon.localRotation = Quaternion.Euler(0f, 0f, -8f);
-
-            var shadow = RibbonStrip(ribbon, "Shadow", RibbonShadow);
-            ((RectTransform)shadow.transform).anchoredPosition = new Vector2(1f, -2f);
-            var face = RibbonStrip(ribbon, "Face", RibbonCream);
-            var mark = Label(face.transform, "Mark", "?", kit.TitleFont, kit.Plain, 14f, ink);
-            Verbatim(mark);
-            Stretch((RectTransform)mark.transform, 0f);
-        }
-
-        private static RibbonGraphic RibbonStrip(Transform parent, string name, Color color)
-        {
-            var strip = Node(name, parent);
-            Stretch((RectTransform)strip, 0f);
-            var graphic = strip.gameObject.AddComponent<RibbonGraphic>();
-            graphic.color = color;
-            graphic.raycastTarget = false;
-            return graphic;
-        }
-
-        // A ribbon across the tile's top-right corner, saying what the tile gives. It runs past the tile's
-        // edges into a soft-edged clip a little larger than the corner, so it reads as wrapped round it.
-        private static void Sash(Transform tile, string text, string key, Kit kit)
-        {
-            const float clipSize = 34f;
-            const float overhang = 3f;
-            var clip = Node("Sash", tile);
-            clip.gameObject.AddComponent<LayoutElement>().ignoreLayout = true;
-            var clipRect = (RectTransform)clip;
-            clipRect.anchorMin = clipRect.anchorMax = Vector2.one;
-            clipRect.pivot = Vector2.one;
-            clipRect.anchoredPosition = new Vector2(overhang, overhang);
-            clipRect.sizeDelta = new Vector2(clipSize, clipSize);
-            clip.gameObject.AddComponent<RectMask2D>().softness = new Vector2Int(2, 2);
-
-            var band = Node("Band", clip);
-            var bandRect = (RectTransform)band;
-            bandRect.anchorMin = bandRect.anchorMax = Vector2.one;
-            bandRect.pivot = new Vector2(0.5f, 0.5f);
-            bandRect.anchoredPosition = new Vector2(-13f, -13f);
-            bandRect.sizeDelta = new Vector2(60f, 11f);
-            bandRect.localRotation = Quaternion.Euler(0f, 0f, -45f);
-            Layer(band, "Face", kit.Gradient, Vermilion.Face, 40f, 0f);
-            Layer(band, "Edge", kit.Glow, Vermilion.Outline, 40f, GlowInset(40f, 0.8f));
-            var word = Label(band, "Label", text, kit.TitleFont, kit.Title, 6.5f, Color.white);
-            Stretch((RectTransform)word.transform, 0f);
-            Localize(word, key);
-        }
-
-        // The ways off the card, under the offers: Start over and Quit, sharing the row's width.
+        // The ways off the card, under the retries: Start over and Quit, sharing the row's width.
         private static Transform LeaveRow(Transform panel)
         {
             var row = Node("Leave", panel);

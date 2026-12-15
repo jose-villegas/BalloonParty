@@ -47,11 +47,12 @@ gameover.title = Kết thúc
 gameover.level = Màn {level}
 gameover.points = {count:N0} điểm
 gameover.best = kỷ lục: màn {level}, {points:N0} điểm
-gameover.retry = Chơi lại màn {level}
+gameover.retry = Chơi lại
+gameover.free = Miễn phí
 gameover.start_over = Chơi lại từ đầu
 gameover.quit = Thoát
 gameover.restart = Chơi lại
-gameover.boost = Tăng lực
+gameover.bonus = Thưởng
 gameover.ad = AD
 
 # Popups

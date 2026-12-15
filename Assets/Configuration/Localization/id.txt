@@ -47,11 +47,12 @@ gameover.title = Permainan selesai
 gameover.level = Level {level}
 gameover.points = {count:N0} poin
 gameover.best = rekor: level {level}, {points:N0} poin
-gameover.retry = Ulangi level {level}
+gameover.retry = Ulangi
+gameover.free = Gratis
 gameover.start_over = Mulai dari awal
 gameover.quit = Keluar
 gameover.restart = Ulangi
-gameover.boost = Boost
+gameover.bonus = Bonus
 gameover.ad = AD
 
 # Popups

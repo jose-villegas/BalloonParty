@@ -63,9 +63,6 @@ namespace BalloonParty.Editor
         internal static readonly Color Cream = Hex(0xFFF7E8);
         internal static readonly Color Graphite = Hex(0x4A4A52);
 
-        // The reveal's ribbon cream (CardRevealBuilder), so a prize looks like what a bonus arrives on.
-        internal static readonly Color RibbonCream = new(0.98f, 0.965f, 0.925f, 1f);
-        internal static readonly Color RibbonShadow = Hex(0x1E0B24, 0.45f);
         internal static readonly Color Blue = Hex(0x1A86DA);
 
         // A well's edge, the card's blue let through.
@@ -284,8 +281,7 @@ namespace BalloonParty.Editor
         }
 
         // A white pill with the play mark and "AD" in the given ink: the one picture for "this plays an ad".
-        // label is moved in and restyled; null makes a new one.
-        internal static Transform AdPill(Transform parent, Kit kit, Color ink, TMP_Text label)
+        internal static Transform AdPill(Transform parent, Kit kit, Color ink)
         {
             var pill = Node("Pill", parent);
             var pillFace = pill.gameObject.AddComponent<Image>();
@@ -298,13 +294,7 @@ namespace BalloonParty.Editor
             playRect.anchorMin = playRect.anchorMax = new Vector2(0f, 0.5f);
             playRect.anchoredPosition = new Vector2(10f, 0f);
 
-            if (label == null)
-            {
-                label = Node("Text", pill).gameObject.AddComponent<TextMeshProUGUI>();
-            }
-
-            label.transform.SetParent(pill, false);
-            StyleLabel(label, "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
+            var label = Label(pill, "Text", "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
             Localize(label, LocalizationKeys.GameOver.Ad);
             var labelRect = (RectTransform)label.transform;
             Stretch(labelRect, 0f);
@@ -464,6 +454,7 @@ namespace BalloonParty.Editor
             public Material Number;
             public Material ButtonGreen;
             public Material ButtonRed;
+            public Material ButtonPlum;
             public Material Plain;
 
             /// <summary>The theme's assets, or null when one is missing.</summary>
@@ -496,6 +487,7 @@ namespace BalloonParty.Editor
                 kit.Number = TextMaterial(kit.TitleFont, "Number", PanelStroke, 0.22f, true);
                 kit.ButtonGreen = TextMaterial(kit.TitleFont, "Button Green", Green.Outline, 0.25f, true);
                 kit.ButtonRed = TextMaterial(kit.TitleFont, "Button Red", Danger.Outline, 0.25f, true);
+                kit.ButtonPlum = TextMaterial(kit.TitleFont, "Button Plum", Plum.Outline, 0.25f, true);
                 kit.Plain = TextMaterial(kit.TitleFont, "Plain", Color.clear, 0f, false);
                 return kit;
             }

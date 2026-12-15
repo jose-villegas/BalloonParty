@@ -22,6 +22,9 @@ namespace BalloonParty.Game
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
     {
+        // How far past its hang a ribbon swings sideways as it turns round, in canvas units.
+        private const float RibbonSwing = 5f;
+
         private static readonly int RotationPivotId = Shader.PropertyToID("_RotationPivot");
         private static readonly int OrbitDistanceId = Shader.PropertyToID("_OrbitDistance");
         private static readonly int ShadowReachId = Shader.PropertyToID("_ShadowReach");
@@ -107,6 +110,9 @@ namespace BalloonParty.Game
         /// <summary>The balloon this view moves, its art and its button.</summary>
         internal RectTransform Balloon => _balloon;
 
+        /// <summary>The line on this balloon's ribbon.</summary>
+        internal ClothRibbonWriting Writing => _writing;
+
         private float Scale => _balloon.localScale.x;
 
         private float Radius => _bodyRadius * Scale;
@@ -161,12 +167,13 @@ namespace BalloonParty.Game
         }
 
         /// <summary>
-        ///     Writes <paramref name="line" /> on the ribbon. The ribbon's length follows its writing, so a balloon
-        ///     already drifting starts over with the new one.
+        ///     Writes <paramref name="line" /> on the ribbon, ending in the ad mark with <paramref name="ad" /> as its
+        ///     word when one is given. The ribbon's length follows its writing, so a balloon already drifting starts
+        ///     over with the new one.
         /// </summary>
-        internal void Write(string line)
+        internal void Write(string line, string ad = null)
         {
-            _writing.Write(line);
+            _writing.Write(line, ad);
             if (_drift != null)
             {
                 Begin();
@@ -181,7 +188,11 @@ namespace BalloonParty.Game
         internal BalloonDrift NewDrift(Rect area, int seed)
         {
             var room = Place(area, out var column);
-            var cloth = new RibbonCloth(_cloth, _writing.Layout(_cloth.Height));
+
+            // With the width to itself the balloon drifts through the middle of it, where a ribbon longer than half
+            // fits on neither side. Swinging round, it reaches a little past where it hangs.
+            var longest = column == area ? area.width * 0.5f - _clearance - RibbonSwing : float.PositiveInfinity;
+            var cloth = new RibbonCloth(_cloth, _writing.Layout(_cloth.Height, longest));
             cloth.SetRoom(column.xMin + _clearance, column.xMax - _clearance);
             return new BalloonDrift(_wander, cloth, room, StartIn(room), KnotFromCentre, seed);
         }

@@ -747,7 +747,7 @@ The view's side of a lance cutting caps (`Plans/PLAN-MeadowMushrooms.md`, *The l
 | The pieces part and turn, then the view switches itself off on a bare stem, still cut, with the pieces' work off; a hit on a cut mushroom does nothing; a cut mid lean starts the pieces where the cap stood and leaves the stem straight; a cut as the cap pops back hands the shader the size it had, and the next mushroom's pieces are full size again | 4 | An `Update` left running on every bare stem for eight seconds; a stem that wobbles with no cap; pieces that jump at the cut |
 | A regrow of another slot is ignored, and of its own pops the cap back past its size and ends whole and asleep; a regrow of a whole mushroom leaves it asleep; back in the pool mid fall the cap is whole, and the next spawn is whole and listens for a cut again | 3 | A pooled stem dealt as the next level's mushroom |
 
-### Launch balloons (`LaunchBalloonsTests`) — 33 cases
+### Launch balloons (`LaunchBalloonsTests`) — 39 cases
 
 The launch screen's balloons (Scoreboard and Settings side by side at the top, the big balloon, and the small
 Start over balloon) must never cover each other's ribbons, and each press, and each banner's tap, must reach what
@@ -762,6 +762,9 @@ it read the Editor's frame time (`LevelControllerTests`), and a test that holds 
 |---|---|
 | The big balloon's press goes to the choice as Main alone | Its On Scale Complete calls `LaunchChoiceView.Main` (Play, or Continue with a save; the fixture finds each balloon by the call), not `StartOver` or `Settings`, and never `LaunchPlayTrigger` directly: the ascent waits for the choice |
 | With a save, the big and small balloons trade colours | Through `ILaunchChoiceView.Offer` on the shipped balloons: with no save the big balloon (Play) and Start over differ in colour; with a save the big balloon (Continue) wears Start over's white and Start over Play's blue; offered again they stay traded, and with no save again the big balloon is Play's |
+| The ad mark ends the big balloon's ribbon alone, only while Continue needs an ad | The big ribbon is the only one with a `ClothRibbonMark`, shipped hidden, under the writing and no raycast target; writing the line with the mark's word shows it and lengthens the ribbon by it, and without it hides it again |
+| On a tall phone the marked ribbon stays on the screen in every language | Every language's "continue" with its mark is laid out at 9:21 and the longest drifts four seconds: no point of the ribbon leaves the screen |
+| An ad turned down leaves the big balloon where it was | `ScaleDownButton.AskFirst` answering no: the press doesn't shrink it, and the next press asks again |
 | Settings is in the UI theme's colour | The Settings balloon's body and ribbon are the colour of the settings menu's title plaque (the theme's vermilion), and it is neither Play's colour nor Start over's |
 | Start over's press goes to the choice as Start over alone | It calls `LaunchChoiceView.StartOver`, never `Main` or `Settings`, and never `LaunchPlayTrigger` directly |
 | Settings' press opens the menu alone, and the balloon stays | One call, `Settings`; its `ScaleDownButton` springs back; it has no `SceneTransition`; it ships showing |
@@ -786,7 +789,13 @@ it read the Editor's frame time (`LevelControllerTests`), and a test that holds 
 | Side by side, a row reaches as far as its furthest, and each keeps to its share | `BalloonReach.Widest`, `Column` and `AcrossColumn`: the body's radius off the screen's edge, the shadow off the neighbour's share, the height kept, and a balloon alone in its row the whole width |
 | A screen too short for the stack | No room has travel, and the stack overflows the top and bottom alike |
 
-### Launch choice (`LaunchChoiceControllerTests`) — 8 tests
+### Game-over retries (`GameOverRetryBoxTests`) — 4 cases
+
+The shipped `GameOver.prefab`'s two retries share a row under the "Retry" heading, the plain one first. The plain one
+says "Free" under its hearts while the free retries last, and "Retry" under the ad mark after; with no bonus card to
+deal it stands alone.
+
+### Launch choice (`LaunchChoiceControllerTests`) — 18 cases
 
 What the launch balloons do, with and without a saved run, through fakes of the view and the ascent and a real
 `RunResumeRequest`. The banner passes its tap to the big balloon (wiring above), so the big balloon's press is

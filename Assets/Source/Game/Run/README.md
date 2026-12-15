@@ -83,7 +83,7 @@ the same count.
 
 Continue always goes into play. A run saved on the game-over screen was lost, so continuing it spends the
 retry Try again there would: the same level with full hearts, and one more retry used. Past the free retries
-it costs the ad too (`ContinueGate`): the big balloon then wears the game-over screen's ad mark, and its press
+it costs the ad too (`ContinueGate`): the big balloon's ribbon then ends in the ad mark ("continue ▶ AD"), and the balloon's press
 asks for the ad before anything else happens. Closing the ad early leaves the launch screen as it was, the run
 still saved. Saved as spent before it begins, it isn't counted again if the app closes mid-level.
 

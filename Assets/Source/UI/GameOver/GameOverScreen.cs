@@ -16,8 +16,8 @@ using VContainer;
 namespace BalloonParty.UI.GameOver
 {
     /// <summary>
-    ///     The loss screen: the level reached and its points, the best run, and the ways on: retry the level
-    ///     (the primary action), retry with a bonus card, or start over. Visibility is driven by a
+    ///     The loss screen: the level reached and its points, the best run, and the ways on: the two
+    ///     retries side by side under one heading, plain (the primary action) and with a bonus card, and start over. Visibility is driven by a
     ///     <see cref="CanvasGroup"/> so the GameObject can stay active and keep its subscriptions alive (never
     ///     toggle with SetActive). The layout is built by <c>Editor/GameOverLayoutBuilder</c>.
     /// </summary>
@@ -32,9 +32,9 @@ namespace BalloonParty.UI.GameOver
         [SerializeField] private UnityEngine.UI.Button _retryButton;
         [SerializeField] private TMP_Text _retryLabel;
 
-        [Tooltip("The fill of the first heart pinned on Retry's edge, one per free retry (FailureOffer." +
-            "FreeRetries). The rest are copies of its pin, made as needed. Hidden with no free retries to count. " +
-            "Optional.")]
+        [Tooltip("The fill of the first heart pinned across the plain retry's top edge, one per free retry (FailureOffer." +
+            "FreeRetries). The rest are copies of its pin, made as needed. Hidden with no free retries to count, " +
+            "and once the retry costs an ad. Optional.")]
         [SerializeField] private UnityEngine.UI.Image _retryPinFill;
 
         [Tooltip("A pin's fill while its retry is still free to use: the HUD hearts' red.")]
@@ -43,18 +43,11 @@ namespace BalloonParty.UI.GameOver
         [Tooltip("A pin's fill once its retry is used.")]
         [SerializeField] private Color _pinUsedColor = new(0.06f, 0.14f, 0.23f, 0.35f);
 
-        [Tooltip("The ad mark inside Retry, shown once the free retries are used. The label keeps clear of it. " +
-            "Optional.")]
-        [SerializeField] private RectTransform _retryAdBadge;
-
-        [Tooltip("Space between the label and the ad mark.")]
-        [SerializeField] [Min(0f)] private float _adBadgeGap = 4f;
-
-        [Tooltip("The heading and row of ways to make the retry easier; hidden while none is on offer. Optional.")]
-        [SerializeField] private GameObject _offers;
+        [Tooltip("The ad mark pinned where the hearts were, shown once the free retries are used. Optional.")]
+        [SerializeField] private GameObject _retryAdBadge;
 
         [Tooltip("Retries with a bonus card for that attempt, bought with a rewarded ad. Hidden while no bonus " +
-            "card can be dealt. Optional.")]
+            "card can be dealt, and the plain retry takes its room. Optional.")]
         [SerializeField] private UnityEngine.UI.Button _bonusRetryButton;
 
         [Header("Motion")]
@@ -87,7 +80,6 @@ namespace BalloonParty.UI.GameOver
         private readonly List<UnityEngine.UI.Image> _pinFills = new();
 
         private CanvasGroup _canvasGroup;
-        private Vector4 _retryLabelMargin;
         private int _deathLevel;
         private bool _claimingRetry;
         private Sequence _entrance;
@@ -100,11 +92,6 @@ namespace BalloonParty.UI.GameOver
         private void Awake()
         {
             _canvasGroup = GetComponent<CanvasGroup>();
-            if (_retryLabel != null)
-            {
-                _retryLabelMargin = _retryLabel.margin;
-            }
-
             if (_retryPinFill != null)
             {
                 _pinFills.Add(_retryPinFill);
@@ -180,6 +167,25 @@ namespace BalloonParty.UI.GameOver
             }
 
             RetryAsync(withBonusCard: true, _offerCts.Token).Forget();
+        }
+
+        internal void ShowRetryOffer(FailureOffer offer)
+        {
+            SetRetryInteractable(offer.CanRetry);
+            if (_bonusRetryButton != null)
+            {
+                _bonusRetryButton.gameObject.SetActive(offer.CanBonusRetry);
+            }
+
+            if (_retryAdBadge != null)
+            {
+                _retryAdBadge.SetActive(offer.RetryNeedsAd);
+            }
+
+            // What the retry costs is pinned on it: the hearts of the free ones, or the ad.
+            ShowPins(offer.RetryNeedsAd ? 0 : offer.FreeRetries, offer.FreeRetriesLeft);
+            Write(_retryLabel,
+                _localizer.Get(offer.RetryNeedsAd ? LocalizationKeys.GameOver.Retry : LocalizationKeys.GameOver.Free));
         }
 
         // Labels are filled now; the reveal waits for the loss cinematic to open the gate.
@@ -312,49 +318,11 @@ namespace BalloonParty.UI.GameOver
             }
         }
 
-        private void ShowRetryOffer(FailureOffer offer)
-        {
-            SetRetryInteractable(offer.CanRetry);
-            if (_bonusRetryButton != null)
-            {
-                _bonusRetryButton.gameObject.SetActive(offer.CanBonusRetry);
-            }
-
-            if (_offers != null)
-            {
-                _offers.SetActive(offer.CanBonusRetry);
-            }
-
-            ShowAdBadge(offer.RetryNeedsAd);
-            ShowPins(offer.FreeRetries, offer.FreeRetriesLeft);
-            Write(_retryLabel, _localizer.Format(LocalizationKeys.GameOver.Retry, LocalizationArgs.Level, _deathLevel));
-        }
-
         private static void Write(TMP_Text label, string text)
         {
             if (label != null)
             {
                 label.text = text;
-            }
-        }
-
-        private void ShowAdBadge(bool shown)
-        {
-            if (_retryAdBadge == null)
-            {
-                return;
-            }
-
-            _retryAdBadge.gameObject.SetActive(shown);
-            if (_retryLabel != null)
-            {
-                var margin = _retryLabelMargin;
-                if (shown)
-                {
-                    margin.z += _retryAdBadge.rect.width + _adBadgeGap;
-                }
-
-                _retryLabel.margin = margin;
             }
         }
 

@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using BalloonParty.Game;
 using BalloonParty.Game.Leaderboard;
+using BalloonParty.Localization;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Quality;
 using BalloonParty.UI;
@@ -8,6 +9,7 @@ using BalloonParty.UI.ClothRibbon;
 using BalloonParty.UI.GameOver;
 using NUnit.Framework;
 using Shared.Leaderboards;
+using Shared.Localization;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -40,6 +42,7 @@ namespace BalloonParty.Tests.Game
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
         private const string GameOverPath = "Assets/Prefabs/GameOver/UI/GameOver.prefab";
         private const string GameCanvasPath = "Assets/Prefabs/Game/GameCanvas.prefab";
+        private const string LocalizationPath = "Assets/Configuration/LocalizationSettings.asset";
         private const float Frame = 1f / 60f;
 
         // The room that must be left between two balloons wherever each is in its room, in canvas units. The scene
@@ -168,22 +171,78 @@ namespace BalloonParty.Tests.Game
 
         // The tap goes through the mark to the balloon, and the two balloons still trade colours without it.
         [Test]
-        public void TheAdMark_IsOnTheBigBalloonAlone_HiddenUntilContinueNeedsAnAd()
+        public void TheAdMark_EndsTheBigBalloonsRibbonAlone_OnlyWhileContinueNeedsAnAd()
         {
-            var badge = Reference<GameObject>(_choice, "_adBadge");
+            var choice = (ILaunchChoiceView)_choice;
+            var area = CanvasOn(9f / 16f);
+            var mark = _main.Writing.Mark;
 
-            Assert.That(badge, Is.Not.Null);
-            Assert.That(badge.transform.parent, Is.EqualTo(_main.Balloon));
-            Assert.That(badge.activeSelf, Is.False, "ships hidden");
-            foreach (var graphic in badge.GetComponentsInChildren<Graphic>(true))
+            Assert.That(mark, Is.Not.Null);
+            Assert.That(mark.raycastTarget, Is.False, "the ribbon takes the tap");
+            Assert.That(mark.transform.GetSiblingIndex(), Is.EqualTo(0), "under the line, whose last word is on it");
+            Assert.That(mark.gameObject.activeSelf, Is.False, "ships hidden");
+            foreach (var other in new[] { _startOver, _settings, _scoreboard })
             {
-                Assert.That(graphic.raycastTarget, Is.False, graphic.name);
+                Assert.That(other.Writing.Mark, Is.Null, other.name);
             }
 
-            ((ILaunchChoiceView)_choice).AskForAd(() => Cysharp.Threading.Tasks.UniTask.FromResult(false));
-            Assert.That(badge.activeSelf, Is.True);
-            badge.SetActive(false);
-            ButtonOf(_main).AskFirst = null;
+            try
+            {
+                choice.Write("continue", null, "start over", "settings", "scores");
+                var plain = _main.NewDrift(area, 1).Cloth.Length;
+                choice.Write("continue", "AD", "start over", "settings", "scores");
+
+                Assert.That(mark.gameObject.activeSelf, Is.True);
+                Assert.That(_main.NewDrift(area, 1).Cloth.Length, Is.GreaterThan(plain + mark.Lead + mark.Trail),
+                    "the ribbon grows by the mark and its word");
+            }
+            finally
+            {
+                choice.Write("continue", null, "start over", "settings", "scores");
+            }
+
+            Assert.That(mark.gameObject.activeSelf, Is.False, "gone with the ad");
+        }
+
+        // The longest "continue" of any language, with its ad mark, drifting on the narrowest phone.
+        [Test]
+        public void OnATallPhone_TheMarkedRibbon_StaysOnTheScreen_InEveryLanguage()
+        {
+            var area = CanvasOn(9f / 21f);
+            var languages = LanguageSet.Load(AssetDatabase.LoadAssetAtPath<LocalizationSettings>(LocalizationPath));
+            using var localizer = new Localizer(languages);
+            var longest = 0f;
+            BalloonDrift drift = null;
+            var line = string.Empty;
+            try
+            {
+                foreach (var language in languages.All)
+                {
+                    localizer.Use(language);
+                    var text = localizer.Get(LocalizationKeys.Launch.Continue);
+                    _main.Write(text, localizer.Get(LocalizationKeys.GameOver.Ad));
+                    var candidate = _main.NewDrift(area, 11);
+                    if (candidate.Cloth.Length > longest)
+                    {
+                        (longest, drift, line) = (candidate.Cloth.Length, candidate, text);
+                    }
+                }
+
+                for (var f = 0; f < 60 * 4; f++)
+                {
+                    drift.Step(Frame, _main.KnotFromCentre);
+                    Across(drift.Cloth, out var left, out var right);
+                    if (left < area.xMin || right > area.xMax)
+                    {
+                        Assert.Fail($"{f * Frame:0.0} s: \"{line}\" ({longest:0} long) spans {left:0.0} to " +
+                            $"{right:0.0} on a screen {area.xMin:0.0} to {area.xMax:0.0}");
+                    }
+                }
+            }
+            finally
+            {
+                _main.Write("continue");
+            }
         }
 
         [Test]
@@ -824,20 +883,16 @@ namespace BalloonParty.Tests.Game
             return default;
         }
 
-        // The balloon's own, not the ad mark's on the big one.
-        private Color[] ColoursOf(LaunchBalloonView view)
+        private static Color[] ColoursOf(LaunchBalloonView view)
         {
-            var mark = Reference<GameObject>(_choice, "_adBadge").transform;
-            var colours = new List<Color>();
-            foreach (var graphic in view.Balloon.GetComponentsInChildren<Graphic>(true))
+            var graphics = view.Balloon.GetComponentsInChildren<Graphic>(true);
+            var colours = new Color[graphics.Length];
+            for (var i = 0; i < graphics.Length; i++)
             {
-                if (!graphic.transform.IsChildOf(mark))
-                {
-                    colours.Add(graphic.color);
-                }
+                colours[i] = graphics[i].color;
             }
 
-            return colours.ToArray();
+            return colours;
         }
 
         private static T Reference<T>(Object owner, string field) where T : Object

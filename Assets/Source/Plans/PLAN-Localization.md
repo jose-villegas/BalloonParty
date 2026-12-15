@@ -18,7 +18,7 @@ writes it:
 |---|---|---|
 | Launch screen ribbons | play, continue, start over, settings | `LaunchChoiceController` (`launch.*`) |
 | Settings menu (launch and game) | Settings, Sound effects, Music, Graphics (Auto: …), Auto/Low/Medium/High, Language, the language list, Done, Restart, Quit | keyed labels in `Launcher.unity` and `GameCanvas.prefab`; the graphics caption and the language list by `SettingsMenuView` |
-| Game over | Game Over, Level {level}, {count} points, best: level {level}, {points} points, Retry level {level}, Start over, Boost, AD | `GameOverScreen` for the lines with numbers; keyed labels in `GameOver.prefab` |
+| Game over | Game Over, Level {level}, {count} points, best: level {level}, {points} points, Retry, Free, Start over, Bonus, AD | `GameOverScreen` for the lines with numbers; keyed labels in `GameOver.prefab` |
 | Level up | Level up!, Continue, Deflects:/Shields:/Shots:/Time:/Bounces: | keyed labels in `Popup.prefab` and `StatEntry.prefab`, their keys set by overrides in `LevelUp.prefab` |
 | Tooltip | Level {level}, Level {level}: {card}, Bonus: {card} | `LevelUpPopUp` and `TooltipBanner` |
 | Cards | seven names and descriptions (Extra Pen … Party Favors), Capped, the Bonus ribbon | `UpgradeCardText`, `UpgradeCardView`, `CardRevealView` |
