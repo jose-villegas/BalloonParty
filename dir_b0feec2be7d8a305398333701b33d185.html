@@ -134,12 +134,39 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Short vibrations for what happens in play, at a strength the player sets in the settings menu. The device side (Android's haptic primitives, the plain vibrator where a phone has none, the browser's on the web) is the shared package <code>com.sharedkit.haptics</code>; this folder decides what vibrates, and keeps the player's strength.</p>
-<p><b>What vibrates is what sounds.</b> Every sound cue passes through <code>HapticSoundPlayer</code>, the game's <code>ISoundPlayer</code>, on its way to <code>Audio/SfxService</code>; a cue listed in <code>HapticsSettings</code> plays its pulse as it is asked for. So every sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is throttled or the effects are muted. Streams of sound (shots, wall bounces, loops) have no pulse.</p>
+<p><b>What vibrates is what sounds.</b> Every sound cue passes through <code>HapticSoundPlayer</code>, the game's <code>ISoundPlayer</code>, on its way to <code>Audio/SfxService</code>; a cue listed in <code>HapticsSettings</code> plays its pulse as it is asked for. So every sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is throttled or the effects are muted.</p>
+<p><b>Only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces, the shot's end), nor do buttons, so a vibration always means something happened.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Outcome   </th><th class="markdownTableHeadNone">Effect    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A tough or tougher balloon broken   </td><td class="markdownTableBodyNone">A crack (<code>Click</code>), stronger for the tougher    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">An unbreakable broken   </td><td class="markdownTableBodyNone">A heavy knock (<code>Thud</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A heart gift   </td><td class="markdownTableBodyNone">A long, warm swell (<code>SlowRise</code>)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A golden gift   </td><td class="markdownTableBodyNone">A bright swell (<code>QuickRise</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A rainbow or a disco ball   </td><td class="markdownTableBodyNone">A whirl (<code>Spin</code>), stronger for the disco ball    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A bomb, the nuke's blast   </td><td class="markdownTableBodyNone">The heaviest knocks (<code>Thud</code>); the nuke's fuse clicks as it is armed and on each count    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength; a lance (Snipe) and a shield charge up more softly    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Lightning   </td><td class="markdownTableBodyNone">The sharpest crack (<code>Click</code>) at full strength    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Paint   </td><td class="markdownTableBodyNone">A splash that dies away (<code>QuickFall</code>)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A heart lost, the game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">The level's last point, the level-up, a board clear   </td><td class="markdownTableBodyNone">A click, a long swell, a full swell   </td></tr>
+</table>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadNone">What it owns    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>HapticsSettings</code>, <code>IHapticsSettings</code>, <code>HapticCue</code>   </td><td class="markdownTableBodyNone">The config asset (<code>Assets/Configuration/HapticsSettings.asset</code>): the sound cues that vibrate, each with its pulse (<code>Shared.Haptics.HapticPulse</code>: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them. A pop is a light tick, a deflection a low tick, a gift balloon's pop or a level's board clear a swell, a bomb, a lost heart and the game over a thud, a button a tick    </td></tr>
+<td class="markdownTableBodyNone"><code>HapticsSettings</code>, <code>IHapticsSettings</code>, <code>HapticCue</code>   </td><td class="markdownTableBodyNone">The config asset (<code>Assets/Configuration/HapticsSettings.asset</code>): the sound cues that vibrate, each with its pulse (<code>Shared.Haptics.HapticPulse</code>: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them.    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Preview</code> plays the slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
 <tr class="markdownTableRowOdd">
