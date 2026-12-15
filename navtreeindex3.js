@@ -1,7 +1,5 @@
 var NAVTREEINDEX3 =
 {
-"LevelPacingWindow_8cs.html":[7,0,6,33],
-"LevelParameters_8cs.html":[7,0,3,9,22],
 "LevelRangeEntryDrawer_8cs.html":[7,0,6,34],
 "LevelRangeEntry_8cs.html":[7,0,3,9,23],
 "LevelReachedSubmitter_8cs.html":[7,0,7,7,4],
@@ -174,7 +172,7 @@ var NAVTREEINDEX3 =
 "PlayerPrefsGraphicsQualityStore_8cs.html":[7,0,16,10,10],
 "PlayerPrefsRunClockStore_8cs.html":[7,0,7,9,21],
 "PlayerPrefsRunSave_8cs.html":[7,0,7,9,22],
-"PlayerPrefsVibrationStore_8cs.html":[7,0,8,12],
+"PlayerPrefsVibrationStore_8cs.html":[7,0,8,10],
 "PointFocus_8cs.html":[7,0,7,2,16],
 "PoolChannel_8cs.html":[7,0,16,9,9],
 "PoolManagerExtensions_8cs.html":[7,0,16,4,14],
@@ -249,5 +247,7 @@ var NAVTREEINDEX3 =
 "ReactiveBinderRegistration_8cs.html":[7,0,20,0,2],
 "ReactiveCounterLabel_8cs.html":[7,0,20,21],
 "ReactivePropertyBinder_8cs.html":[7,0,20,0,3],
-"ReadmeShotCapture_8cs.html":[7,0,6,46]
+"ReadmeShotCapture_8cs.html":[7,0,6,46],
+"RecordField_8cs.html":[7,0,20,10,7],
+"RecordKind_8cs.html":[7,0,7,11,24]
 };

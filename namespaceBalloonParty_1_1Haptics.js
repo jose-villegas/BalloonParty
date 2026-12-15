@@ -10,7 +10,5 @@ var namespaceBalloonParty_1_1Haptics =
     [ "IHapticsSettings", "interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html", "interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings" ],
     [ "IVibrationSetting", "interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html", "interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting" ],
     [ "IVibrationStore", "interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html", "interfaceBalloonParty_1_1Haptics_1_1IVibrationStore" ],
-    [ "LanceFlight", "classBalloonParty_1_1Haptics_1_1LanceFlight.html", "classBalloonParty_1_1Haptics_1_1LanceFlight" ],
-    [ "LanceHaptics", "classBalloonParty_1_1Haptics_1_1LanceHaptics.html", "classBalloonParty_1_1Haptics_1_1LanceHaptics" ],
     [ "PlayerPrefsVibrationStore", "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html", "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore" ]
 ];

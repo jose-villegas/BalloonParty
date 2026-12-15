@@ -1,7 +1,5 @@
 var NAVTREEINDEX58 =
 {
-"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a4002c2612ae4f6869d641ee103c89658":[6,0,0,5,31,79],
-"classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a405471d4bd3dc8d2da3bfd154185db1a":[5,0,0,5,31,5],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a405471d4bd3dc8d2da3bfd154185db1a":[6,0,0,5,31,5],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a41c52f1622226b7f45512d3b24f0016b":[5,0,0,5,31,56],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a41c52f1622226b7f45512d3b24f0016b":[6,0,0,5,31,56],
@@ -249,5 +247,7 @@ var NAVTREEINDEX58 =
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#acbd729c83bf2d9876f8f3d93b01dfde6":[6,0,0,5,3,0,40],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#adec57467b1c71264202a692d75d98507":[5,0,0,5,3,0,9],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#adec57467b1c71264202a692d75d98507":[6,0,0,5,3,0,9],
-"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#ae42ea92c77a1db3de00d3ebe911524c2":[5,0,0,5,3,0,42]
+"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#ae42ea92c77a1db3de00d3ebe911524c2":[5,0,0,5,3,0,42],
+"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#ae42ea92c77a1db3de00d3ebe911524c2":[6,0,0,5,3,0,42],
+"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#af27d2767a932dd2ee2228040a1ef2425":[5,0,0,5,3,0,8]
 };

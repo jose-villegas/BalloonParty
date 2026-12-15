@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler =
 [
-    [ "SnipeItemHandler", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a3626041e04ba334f1d16d330b85e2770", null ],
+    [ "SnipeItemHandler", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#adcbd2c2cd8b48dc521d4122601507ca2", null ],
     [ "Activate", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a76e7fdb7e6e2f3d36414954a980fffcf", null ],
     [ "Arm", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a89a08d4eca6a41cb1442269e9428197a", null ],
     [ "ArmAt", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a1e15de67a0ef62324edb4ccd009bb780", null ],
@@ -15,7 +15,7 @@ var classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler =
     [ "_dischargedSubscription", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#ad16d0f9b2b8ee5f102726fbb8ebb3872", null ],
     [ "_effectPlayer", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#af279eff8110ab44734563c15112fcac4", null ],
     [ "_itemConfig", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#aceaccc77a296ce989a6c6dfac2fc7e51", null ],
-    [ "_lanceArmings", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a31a4deb1e4b30aa79447d9a0af67c008", null ],
+    [ "_lanceArming", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#ab06b8a4d745ed0dd04c7ca0a69d84c87", null ],
     [ "_palette", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a34a0e9c073f8de82f5b2ea7c5d33257c", null ],
     [ "_projectiles", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#acf823cd028c393c9058cdad8c9ca2b15", null ],
     [ "Type", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeItemHandler.html#a39b3d7127a25815dcdc2a9fc6236d678", null ]

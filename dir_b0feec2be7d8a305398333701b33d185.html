@@ -133,10 +133,6 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IVibrationStore_8cs.html">IVibrationStore.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LanceFlight_8cs.html">LanceFlight.cs</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LanceHaptics_8cs.html">LanceHaptics.cs</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="PlayerPrefsVibrationStore_8cs.html">PlayerPrefsVibrationStore.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -169,7 +165,7 @@ Files</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A lance (Snipe)   </td><td class="markdownTableBodyNone">A swell (<code>Swell</code>) as long as the lance flies to the first wall, peaking as it hits    </td></tr>
+<td class="markdownTableBodyNone">A lance (Snipe)   </td><td class="markdownTableBodyNone">The laser's surge, softer, once as it is armed; its flight and its hit have none    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">A shield   </td><td class="markdownTableBodyNone">The laser's surge, barely felt    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -197,12 +193,10 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>HeartLossHaptics</code>   </td><td class="markdownTableBodyNone">The knock of a line that costs hearts (<code>WaveDamageMessage</code>). The sound heard then, <code>HeartDrain</code>, plays for every balloon turned away, so it carries no pulse    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>LanceHaptics</code>, <code>LanceFlight</code>   </td><td class="markdownTableBodyNone">A lance's swell, its length worked out as the run begins: the distance to the first wall over the lance's speed, stretched by the slow motion it flies in (the dip after a discharge for a lance re-armed at that wall; the game's own pace otherwise). Hears of arming as the pencil line does (<code>ISnipeLanceArming</code>); a ball armed in the thrower swells as it is fired, and a charge banked on a running lance when it re-arms it. A lance left with nothing ahead and no shields glides to its wall over a set time, so its swell starts over at that length    </td></tr>
-<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Notch</code> plays a volume slider's tick. <code>Preview</code> plays the vibration slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>HapticSoundPlayer</code>   </td><td class="markdownTableBodyNone">The game's <code>ISoundPlayer</code>: plays a cue's pulse, then hands every call to the sound service   </td></tr>
 </table>
 <p><code>GameScopeRegistration.RegisterHaptics</code> registers the settings, the store and <code>GameHaptics</code> in <code>AppLifetimeScope</code>, so the launch screen's settings menu and the game's share one strength; <code>RegisterAudioCore</code> puts <code>HapticSoundPlayer</code> in front of <code>SfxService</code>.</p>

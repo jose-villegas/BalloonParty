@@ -1,7 +1,5 @@
 var NAVTREEINDEX4 =
 {
-"RecordField_8cs.html":[7,0,20,10,7],
-"RecordKind_8cs.html":[7,0,7,11,24],
 "RectAnchorMath_8cs.html":[7,0,20,22],
 "RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
 "ReleasePublisher_8cs.html":[7,0,6,4,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX4 =
 "StubThermalSource_8cs.html":[7,0,16,13,2],
 "StudioIntroBuilder_8cs.html":[7,0,6,57],
 "StudioIntroView_8cs.html":[7,0,7,41],
-"TailGrowthConfig_8cs.html":[7,0,3,9,35]
+"TailGrowthConfig_8cs.html":[7,0,3,9,35],
+"TailGrowthMode_8cs.html":[7,0,3,9,36],
+"TapRelay_8cs.html":[7,0,20,25]
 };

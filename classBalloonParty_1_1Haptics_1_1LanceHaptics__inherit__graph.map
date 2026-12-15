@@ -1,9 +1,0 @@
-<map id="BalloonParty.Haptics.LanceHaptics" name="BalloonParty.Haptics.LanceHaptics">
-<area shape="rect" id="Node000001" title="A Snipe lance&#39;s vibration: a swell that lasts as long as the lance flies to the first wall ahead and ..." alt="" coords="153,98,349,143"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" title="What SnipeItemHandler tells the pencil line and the lance&#39;s vibration when it arms a lance." alt="" coords="5,5,185,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,55,217,97,211,98,144,60"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="209,14,293,42"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="253,55,253,99,249,96,249,59"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="317,14,468,42"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="362,49,286,100,284,95,357,51"/>
-</map>

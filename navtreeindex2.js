@@ -204,8 +204,6 @@ var NAVTREEINDEX2 =
 "JsonLinesTelemetrySink_8cs.html":[7,0,7,11,14],
 "JumpToScenarioCheat_8cs.html":[7,0,2,16],
 "KeepOut_8cs.html":[7,0,20,2,4],
-"LanceFlight_8cs.html":[7,0,8,10],
-"LanceHaptics_8cs.html":[7,0,8,11],
 "LanguageOptionView_8cs.html":[7,0,7,28],
 "LaserCross_8cs.html":[7,0,9,2,0],
 "LaserItemHandler_8cs.html":[7,0,9,2,1],
@@ -249,5 +247,7 @@ var NAVTREEINDEX2 =
 "LevelPacingConfiguration_8cs.html":[7,0,3,9,20],
 "LevelPacingCurvePanel_8cs.html":[7,0,6,31],
 "LevelPacingMigrationTool_8cs.html":[7,0,6,32],
-"LevelPacingValidator_8cs.html":[7,0,3,9,21]
+"LevelPacingValidator_8cs.html":[7,0,3,9,21],
+"LevelPacingWindow_8cs.html":[7,0,6,33],
+"LevelParameters_8cs.html":[7,0,3,9,22]
 };

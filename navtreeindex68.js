@@ -1,7 +1,5 @@
 var NAVTREEINDEX68 =
 {
-"classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#a8ca6a070722181af5b6054c890782dd3":[6,0,0,6,2,15,19],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#aa8ef539a1adcce533d5a007699a4a14b":[5,0,0,6,2,15,13],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#aa8ef539a1adcce533d5a007699a4a14b":[6,0,0,6,2,15,13],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#aabfdea02b0ba2afe99d0e67c86085191":[5,0,0,6,2,15,28],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#aabfdea02b0ba2afe99d0e67c86085191":[6,0,0,6,2,15,28],
@@ -249,5 +247,7 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1GameOverQuitController.html#a83741c036be95fe9ca78935fe4782592":[6,0,0,6,19,4],
 "classBalloonParty_1_1Game_1_1GameOverQuitController.html#a8828ed7130d2c1b27e60d4c15658f05d":[5,0,0,6,19,6],
 "classBalloonParty_1_1Game_1_1GameOverQuitController.html#a8828ed7130d2c1b27e60d4c15658f05d":[6,0,0,6,19,6],
-"classBalloonParty_1_1Game_1_1GameOverQuitController.html#a8d94068c0bb454152589d81124bc2a3b":[5,0,0,6,19,7]
+"classBalloonParty_1_1Game_1_1GameOverQuitController.html#a8d94068c0bb454152589d81124bc2a3b":[5,0,0,6,19,7],
+"classBalloonParty_1_1Game_1_1GameOverQuitController.html#a8d94068c0bb454152589d81124bc2a3b":[6,0,0,6,19,7],
+"classBalloonParty_1_1Game_1_1GameOverQuitController.html#af83c0c4ca2cf9182b174a685281c82d1":[5,0,0,6,19,3]
 };

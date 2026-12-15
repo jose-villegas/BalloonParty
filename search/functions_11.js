@@ -394,10 +394,9 @@ var searchData=
   ['runripples_391',['RunRipples',['../classBalloonParty_1_1Solver_1_1ShotSimulator.html#aed2871b116cede6f4ae6a610f5bed907',1,'BalloonParty::Solver::ShotSimulator']]],
   ['runsaverecorder_392',['RunSaveRecorder',['../classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#abdd331585b230da1c13902a4985be2ad',1,'BalloonParty::Game::Run::RunSaveRecorder']]],
   ['runscheduledbalance_393',['RunScheduledBalance',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a3f7ea8c14e5855c4a095731541ec5a0c',1,'BalloonParty::Balloon::Controller::BalloonBalancer']]],
-  ['runseconds_394',['RunSeconds',['../classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa2dd9536293d2d14f212e4cbc008ca83',1,'BalloonParty::Haptics::LanceFlight']]],
-  ['runseed_395',['RunSeed',['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html#aa99c2b703281af7c60a8b42149a22958',1,'BalloonParty.Game.Run.RunSeed.RunSeed(IRetryState retryState)'],['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html#ac2480a7b843efdd2e4ef0e534f35b439',1,'BalloonParty.Game.Run.RunSeed.RunSeed(IRetryState retryState, System.Random rolls)']]],
-  ['runstagesasync_396',['RunStagesAsync',['../classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html#a4569ec2087c4548967e720a7bd4e99e2',1,'BalloonParty::Slots::Spawner::GridSpawnerCoordinator']]],
-  ['runstarted_397',['RunStarted',['../classBalloonParty_1_1Editor_1_1TestRunner_1_1EditModeTestRunner_1_1ResultWriter.html#a64327031f62040d5159e8e1c5f98b4d6',1,'BalloonParty::Editor::TestRunner::EditModeTestRunner::ResultWriter']]],
-  ['runsweep_398',['RunSweep',['../classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#af5734e1f80400aad103b00b26e694b9c',1,'BalloonParty::Editor::ShotSolver::ShotSolverWindow']]],
-  ['runupgrades_399',['RunUpgrades',['../classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a11699648e5d47772eb9e3e91f0f2ca46',1,'BalloonParty::Game::Upgrades::RunUpgrades']]]
+  ['runseed_394',['RunSeed',['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html#aa99c2b703281af7c60a8b42149a22958',1,'BalloonParty.Game.Run.RunSeed.RunSeed(IRetryState retryState)'],['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html#ac2480a7b843efdd2e4ef0e534f35b439',1,'BalloonParty.Game.Run.RunSeed.RunSeed(IRetryState retryState, System.Random rolls)']]],
+  ['runstagesasync_395',['RunStagesAsync',['../classBalloonParty_1_1Slots_1_1Spawner_1_1GridSpawnerCoordinator.html#a4569ec2087c4548967e720a7bd4e99e2',1,'BalloonParty::Slots::Spawner::GridSpawnerCoordinator']]],
+  ['runstarted_396',['RunStarted',['../classBalloonParty_1_1Editor_1_1TestRunner_1_1EditModeTestRunner_1_1ResultWriter.html#a64327031f62040d5159e8e1c5f98b4d6',1,'BalloonParty::Editor::TestRunner::EditModeTestRunner::ResultWriter']]],
+  ['runsweep_397',['RunSweep',['../classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#af5734e1f80400aad103b00b26e694b9c',1,'BalloonParty::Editor::ShotSolver::ShotSolverWindow']]],
+  ['runupgrades_398',['RunUpgrades',['../classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a11699648e5d47772eb9e3e91f0f2ca46',1,'BalloonParty::Game::Upgrades::RunUpgrades']]]
 ];
