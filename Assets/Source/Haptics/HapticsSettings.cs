@@ -7,7 +7,9 @@ namespace BalloonParty.Haptics
 {
     /// <summary>
     ///     The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates
-    ///     where it is heard. Streams of sound (shots, wall bounces, loops) have none.
+    ///     where it is heard, with an effect that feels like what it does. Only events have one: what happens on every
+    ///     shot (ordinary pops, bounces, the shot's end) has none, so a vibration always means something. Each pulse's
+    ///     length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it.
     /// </summary>
     [CreateAssetMenu(menuName = "Configuration/Haptics Settings", fileName = "HapticsSettings")]
     internal sealed class HapticsSettings : ScriptableObject, IHapticsSettings
@@ -15,43 +17,37 @@ namespace BalloonParty.Haptics
         [Tooltip("The sound cues that vibrate, each with its pulse. A cue listed twice plays its first.")]
         [SerializeField] private HapticCue[] _cues =
         {
-            new(GameSoundId.BalloonPop, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonPopTough, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonPopTougher, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonPopRainbow, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonPopSilver, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonPopGold, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.MushroomBounce, HapticPrimitive.Tick, 0.4f, 15),
-            new(GameSoundId.BalloonDeflect, HapticPrimitive.LowTick, 0.5f, 20),
-            new(GameSoundId.BalloonDeflectTough, HapticPrimitive.LowTick, 0.5f, 20),
-            new(GameSoundId.BalloonDeflectTougher, HapticPrimitive.LowTick, 0.5f, 20),
-            new(GameSoundId.BalloonDeflectUnbreakable, HapticPrimitive.LowTick, 0.6f, 20),
-            new(GameSoundId.BalloonDeflectGolden, HapticPrimitive.LowTick, 0.5f, 20),
-            new(GameSoundId.BalloonDeflectDisco, HapticPrimitive.LowTick, 0.5f, 20),
-            new(GameSoundId.BalloonDeflectNuke, HapticPrimitive.LowTick, 0.6f, 20),
-            new(GameSoundId.BalloonPopUnbreakable, HapticPrimitive.Thud, 0.8f, 60),
-            new(GameSoundId.BalloonPopHeart, HapticPrimitive.QuickRise, 0.8f, 80),
-            new(GameSoundId.BalloonPopGolden, HapticPrimitive.QuickRise, 0.8f, 80),
-            new(GameSoundId.BalloonPopDisco, HapticPrimitive.QuickRise, 0.8f, 80),
-            new(GameSoundId.BalloonPopNuke, HapticPrimitive.Thud, 1f, 400),
-            new(GameSoundId.NukeArmed, HapticPrimitive.Click, 1f, 40),
-            new(GameSoundId.NukeCountdownBeep, HapticPrimitive.Tick, 0.6f, 20),
-            new(GameSoundId.ItemBomb, HapticPrimitive.Thud, 1f, 120),
-            new(GameSoundId.ItemLaser, HapticPrimitive.QuickRise, 0.8f, 100),
-            new(GameSoundId.ItemLightning, HapticPrimitive.Click, 0.8f, 50),
-            new(GameSoundId.ItemPaint, HapticPrimitive.QuickRise, 0.5f, 60),
-            new(GameSoundId.ItemSnipe, HapticPrimitive.Click, 0.6f, 30),
-            new(GameSoundId.ItemShield, HapticPrimitive.Click, 0.6f, 30),
-            new(GameSoundId.ShieldLost, HapticPrimitive.Click, 0.7f, 40),
-            new(GameSoundId.ProjectileDeath, HapticPrimitive.QuickFall, 0.7f, 80),
-            new(GameSoundId.Strikethrough, HapticPrimitive.LowTick, 0.6f, 40),
-            new(GameSoundId.OverflowThud, HapticPrimitive.Thud, 1f, 150),
-            new(GameSoundId.HeartDrain, HapticPrimitive.Thud, 1f, 200),
+            // A hard balloon breaks with a crack, heavier the harder it is.
+            new(GameSoundId.BalloonPopTough, HapticPrimitive.Click, 0.6f, 30),
+            new(GameSoundId.BalloonPopTougher, HapticPrimitive.Click, 0.85f, 30),
+            new(GameSoundId.BalloonPopUnbreakable, HapticPrimitive.Thud, 0.7f, 300),
+
+            // A gift gives: a swell, long and warm for a heart; the rainbow and the disco ball whirl.
+            new(GameSoundId.BalloonPopHeart, HapticPrimitive.SlowRise, 0.7f, 500),
+            new(GameSoundId.BalloonPopGolden, HapticPrimitive.QuickRise, 0.9f, 150),
+            new(GameSoundId.BalloonPopRainbow, HapticPrimitive.Spin, 0.6f, 133),
+            new(GameSoundId.BalloonPopDisco, HapticPrimitive.Spin, 1f, 133),
+
+            // A blast knocks; the nuke's fuse clicks down to it.
+            new(GameSoundId.NukeArmed, HapticPrimitive.Click, 1f, 30),
+            new(GameSoundId.NukeCountdownBeep, HapticPrimitive.Click, 0.5f, 30),
+            new(GameSoundId.BalloonPopNuke, HapticPrimitive.Thud, 1f, 300),
+            new(GameSoundId.ItemBomb, HapticPrimitive.Thud, 0.9f, 300),
+
+            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a lance and a shield
+            // charge up.
+            new(GameSoundId.ItemLaser, HapticPrimitive.QuickRise, 1f, 150),
+            new(GameSoundId.ItemLightning, HapticPrimitive.Click, 1f, 30),
+            new(GameSoundId.ItemPaint, HapticPrimitive.QuickFall, 0.6f, 100),
+            new(GameSoundId.ItemSnipe, HapticPrimitive.QuickRise, 0.7f, 150),
+            new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.5f, 150),
+
+            // The run: a loss knocks, a level won swells.
+            new(GameSoundId.HeartDrain, HapticPrimitive.Thud, 0.9f, 300),
             new(GameSoundId.GameOver, HapticPrimitive.Thud, 1f, 300),
-            new(GameSoundId.LevelCompletePop, HapticPrimitive.Click, 0.8f, 40),
-            new(GameSoundId.LevelUp, HapticPrimitive.SlowRise, 0.8f, 300),
-            new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 0.8f, 120),
-            new(GameSoundId.UiConfirm, HapticPrimitive.Tick, 0.7f, 20)
+            new(GameSoundId.LevelCompletePop, HapticPrimitive.Click, 0.8f, 30),
+            new(GameSoundId.LevelUp, HapticPrimitive.SlowRise, 0.9f, 500),
+            new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150)
         };
 
         [Tooltip("The pulse the vibration slider plays at its new strength as it moves.")]

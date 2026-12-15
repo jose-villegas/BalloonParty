@@ -119,6 +119,30 @@ namespace BalloonParty.Tests.Haptics
             Assert.That(_settings.TryGetCue((GameSoundId)9999, out _), Is.False);
         }
 
+        [Test]
+        public void WhatEveryShotDoes_VibratesNothing_AndHardKillsGiftsAndItemsDo()
+        {
+            foreach (var often in new[]
+                     {
+                         GameSoundId.BalloonPop, GameSoundId.BalloonPopSilver, GameSoundId.BalloonPopGold,
+                         GameSoundId.BalloonDeflect, GameSoundId.BalloonDeflectTough,
+                         GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.ProjectileDeath
+                     })
+            {
+                Assert.That(_settings.TryGetCue(often, out _), Is.False, often.ToString());
+            }
+
+            foreach (var moment in new[]
+                     {
+                         GameSoundId.BalloonPopTough, GameSoundId.BalloonPopTougher, GameSoundId.BalloonPopUnbreakable,
+                         GameSoundId.BalloonPopRainbow, GameSoundId.BalloonPopGolden, GameSoundId.ItemBomb,
+                         GameSoundId.ItemLaser
+                     })
+            {
+                Assert.That(_settings.TryGetCue(moment, out _), Is.True, moment.ToString());
+            }
+        }
+
         private GameHaptics Make()
         {
             return new GameHaptics(_store, _settings, new DeviceHaptics(_output, () => _now), () => _now);

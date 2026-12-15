@@ -7,11 +7,29 @@ package `com.sharedkit.haptics`; this folder decides what vibrates, and keeps th
 **What vibrates is what sounds.** Every sound cue passes through `HapticSoundPlayer`, the game's `ISoundPlayer`,
 on its way to `Audio/SfxService`; a cue listed in `HapticsSettings` plays its pulse as it is asked for. So every
 sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is
-throttled or the effects are muted. Streams of sound (shots, wall bounces, loops) have no pulse.
+throttled or the effects are muted.
+
+**Only events vibrate, each with an effect that feels like what it does.** What happens on every shot has no pulse
+(ordinary pops, silver and gold ones too, coats coming off, bounces, the shot's end), nor do buttons, so a vibration
+always means something happened.
+
+| Outcome | Effect |
+|---|---|
+| A tough or tougher balloon broken | A crack (`Click`), stronger for the tougher |
+| An unbreakable broken | A heavy knock (`Thud`) |
+| A heart gift | A long, warm swell (`SlowRise`) |
+| A golden gift | A bright swell (`QuickRise`) |
+| A rainbow or a disco ball | A whirl (`Spin`), stronger for the disco ball |
+| A bomb, the nuke's blast | The heaviest knocks (`Thud`); the nuke's fuse clicks as it is armed and on each count |
+| A laser | A surge (`QuickRise`) at full strength; a lance (Snipe) and a shield charge up more softly |
+| Lightning | The sharpest crack (`Click`) at full strength |
+| Paint | A splash that dies away (`QuickFall`) |
+| A heart lost, the game over | A knock (`Thud`) |
+| The level's last point, the level-up, a board clear | A click, a long swell, a full swell |
 
 | File | What it owns |
 |---|---|
-| `HapticsSettings`, `IHapticsSettings`, `HapticCue` | The config asset (`Assets/Configuration/HapticsSettings.asset`): the sound cues that vibrate, each with its pulse (`Shared.Haptics.HapticPulse`: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them. A pop is a light tick, a deflection a low tick, a gift balloon's pop or a level's board clear a swell, a bomb, a lost heart and the game over a thud, a button a tick |
+| `HapticsSettings`, `IHapticsSettings`, `HapticCue` | The config asset (`Assets/Configuration/HapticsSettings.asset`): the sound cues that vibrate, each with its pulse (`Shared.Haptics.HapticPulse`: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them. |
 | `IVibrationSetting`, `IHapticPlayer` / `GameHaptics` | The player's strength (Model), 0 (off) to 1, one `ReactiveProperty`, and the device's haptics at that strength. Read from the store once, full if never set; `Set` keeps it to 0..1 and writes it to the store, `Save` flushes the store. `Supported` is false where the device can't vibrate (true in the Editor, which plays nothing). `Preview` plays the slider's pulse, at most once per `PreviewIntervalSeconds` of real time, as the menu pauses the game |
 | `IVibrationStore` / `PlayerPrefsVibrationStore` | Where the strength lasts between launches: one `PlayerPrefs` float, `Haptics.Intensity` |
 | `HapticSoundPlayer` | The game's `ISoundPlayer`: plays a cue's pulse, then hands every call to the sound service |
