@@ -1,5 +1,13 @@
 var NAVTREEINDEX82 =
 {
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a641fe01d49ef9e22a7a8aba0179626c7":[6,0,0,6,12,5,70],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a656d9e3e9e43b6efad965a5351a5f228":[5,0,0,6,12,5,46],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a656d9e3e9e43b6efad965a5351a5f228":[6,0,0,6,12,5,46],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a667b8232e76a5a537423b9a0bad85c5a":[5,0,0,6,12,5,5],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a667b8232e76a5a537423b9a0bad85c5a":[6,0,0,6,12,5,5],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6ba90e7ea13f34da1c6355006d8b6dd2":[5,0,0,6,12,5,76],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6ba90e7ea13f34da1c6355006d8b6dd2":[6,0,0,6,12,5,76],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6ea340064d65bfb3e4a80835b0299486":[5,0,0,6,12,5,36],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6ea340064d65bfb3e4a80835b0299486":[6,0,0,6,12,5,36],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6f3c1d15d8fe5f3dcaeb83cdd7261779":[5,0,0,6,12,5,71],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a6f3c1d15d8fe5f3dcaeb83cdd7261779":[6,0,0,6,12,5,71],
@@ -241,13 +249,5 @@ var NAVTREEINDEX82 =
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3029d6006aa377f9fc3da41e7613220e":[6,0,0,7,11,10],
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a33e30484a8852b1d40b3b7fc812befc8":[5,0,0,7,11,5],
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a33e30484a8852b1d40b3b7fc812befc8":[6,0,0,7,11,5],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3d0a2875b982e07fd048208ec8176217":[5,0,0,7,11,20],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3d0a2875b982e07fd048208ec8176217":[6,0,0,7,11,20],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a4400ec1f1a95751afc17a99d8397eccb":[5,0,0,7,11,9],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a4400ec1f1a95751afc17a99d8397eccb":[6,0,0,7,11,9],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a48e01617adba35f1af263513f8af0199":[5,0,0,7,11,6],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a48e01617adba35f1af263513f8af0199":[6,0,0,7,11,6],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a5090f8bbc0bef111c5b04fba521eee42":[5,0,0,7,11,13],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a5090f8bbc0bef111c5b04fba521eee42":[6,0,0,7,11,13],
-"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a5d5770b9ea04e9851cf6f7d9617097ee":[5,0,0,7,11,2]
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3d0a2875b982e07fd048208ec8176217":[5,0,0,7,11,20]
 };

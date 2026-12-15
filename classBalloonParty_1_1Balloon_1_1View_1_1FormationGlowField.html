@@ -166,6 +166,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a0d33fb8ec78fa2fabd8c9df48db70169"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac0be3676983b07adff2dc3cf5f6bd5d0" id="r_ac0be3676983b07adff2dc3cf5f6bd5d0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField_1_1Ring.html">Ring</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac0be3676983b07adff2dc3cf5f6bd5d0">Rent</a> (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a> source, float target)</td></tr>
 <tr class="separator:ac0be3676983b07adff2dc3cf5f6bd5d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a966794775a8cfa582f4e0eb9104c5d07" id="r_a966794775a8cfa582f4e0eb9104c5d07"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a966794775a8cfa582f4e0eb9104c5d07">Target</a> (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a> source, int index, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings)</td></tr>
+<tr class="separator:a966794775a8cfa582f4e0eb9104c5d07"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7956bdda0cb1fe9bbdaee5e88f41a2ed" id="r_a7956bdda0cb1fe9bbdaee5e88f41a2ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7956bdda0cb1fe9bbdaee5e88f41a2ed">Write</a> (Vector4[] points, float[] formations, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings, out Rect bounds)</td></tr>
 <tr class="separator:a7956bdda0cb1fe9bbdaee5e88f41a2ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -182,7 +184,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Which rings the formation glow draws (<code>FormationGlow</code> shader), how brightly, and how far each has dissolved. </p>
-<p>A ring is connected while its member is in a formation with a fellow member of that formation within <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#afd284355139d437f85a549f661378a98" title="A member this far from every other of its formation glows not at all; one with no other left glows fu...">IFormationGlowSettings.FadeDistance</a>: its brightness follows how close the nearest fellow is, full at <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#ac912e5acfaa578540e3768cb4cfb4c61" title="A member this close to another (world units) glows fully.">IFormationGlowSettings.FullDistance</a>. A member with no fellow left in its formation is still in it, and glows fully. Rings join into one outline only with the rings of their own formation; two formations standing side by side keep an outline each. Disconnected for any reason (out of formation, popped, cleared with the board), the ring stays where its member was last and dissolves over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#a957ef19397b8683a5c8951ca90d98ac0" title="Seconds a ring takes to dissolve once its member is disconnected (out of formation,...">IFormationGlowSettings.DissolveSeconds</a> at the brightness it had, instead of vanishing. A ring connecting dissolves in the same way, over the same time. </p>
+<p>A member standing in a formation, or stepping or turning with it, glows fully, whatever the formation and however few or far its fellows. One still gliding in is connected once a fellow member is within <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#afd284355139d437f85a549f661378a98" title="A member gliding in, this far from every other of its formation, glows not at all.">IFormationGlowSettings.FadeDistance</a>: its brightness follows how close the nearest is, full at <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#ac912e5acfaa578540e3768cb4cfb4c61" title="A member gliding in, this close to another (world units), glows fully, as one standing does.">IFormationGlowSettings.FullDistance</a>. Rings join into one outline only with the rings of their own formation; two formations standing side by side keep an outline each. Disconnected for any reason (out of formation, popped, cleared with the board), the ring stays where its member was last and dissolves over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#a957ef19397b8683a5c8951ca90d98ac0" title="Seconds a ring takes to dissolve once its member is disconnected (out of formation,...">IFormationGlowSettings.DissolveSeconds</a> at the brightness it had, instead of vanishing. A ring connecting dissolves in the same way, over the same time. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a35ed52ad8a5dd2daa279dbdf2f087d02" name="a35ed52ad8a5dd2daa279dbdf2f087d02"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35ed52ad8a5dd2daa279dbdf2f087d02">&#9670;&#160;</a></span>Advance()</h2>
@@ -489,6 +491,40 @@ Private Attributes</h2></td></tr>
 
 <p>Moves the rings on by <em>deltaTime</em>  and writes the ones to draw into <em>points</em>  (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves) and each one's formation into <em>formations</em> , returning how many; <em>bounds</em>  covers their light. </p>
 <p>The rings of one formation are written next to each other, which is how the shader tells where one formation's outline ends. Past <a class="el" href="#a3b651dd216dbd80e4fa32ea8ae0de038" title="The shader&#39;s fixed array size (MAX_POINTS).">MaxPoints</a>, the rest are left out. </p>
+
+</div>
+</div>
+<a id="a966794775a8cfa582f4e0eb9104c5d07" name="a966794775a8cfa582f4e0eb9104c5d07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a966794775a8cfa582f4e0eb9104c5d07">&#9670;&#160;</a></span>Target()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Balloon.View.FormationGlowField.Target </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a></td>          <td class="paramname"><span class="paramname"><em>source</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>index</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a></td>          <td class="paramname"><span class="paramname"><em>settings</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

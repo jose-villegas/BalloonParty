@@ -18,6 +18,8 @@ var classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen =
     [ "ShowPins", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#adc948183e902213198b8798c3dc8162d", null ],
     [ "ShowRetryOffer", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#ad2e5b8891498403fd31c802b06447fa7", null ],
     [ "Start", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#ae65b29869f8d062de5ae87a06bbf71d9", null ],
+    [ "StartPulse", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a011b885ffef8163d9bc3aa6fb32f02bd", null ],
+    [ "StopPulse", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#aedefecd3ad60ff4991aa29624d254f44", null ],
     [ "Write", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a5bbcf8645446df23279dda265fe62834", null ],
     [ "_bestLabel", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a68ae55d31b29fbb8b96bf0791996a5ed", null ],
     [ "_bonusRetryButton", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a514fc688aa4f1d691fbc11ddc7e1970f", null ],
@@ -41,15 +43,16 @@ var classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen =
     [ "_pinLeftColor", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a20f21523a5868c2f4fccb92c07f6449c", null ],
     [ "_pinUsedColor", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#ad46241feb82c1dcf39b6ebf239433f5b", null ],
     [ "_presentationGate", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a69b813007435a5b0b12070a97e02fb47", null ],
-    [ "_primaryButton", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a04b577fd502ba7c5c842cb6593b435d6", null ],
     [ "_pulse", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a45de6b52660ffae943f36ffae5d4ab97", null ],
     [ "_pulseDelaySeconds", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#af7aa91b697cbd059cdce2351dddcc307", null ],
     [ "_pulsePeriodSeconds", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#abcbd06b5fc6b24eb7da96ff7eb696352", null ],
     [ "_pulseScale", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a367c9ca6de8a56219d8349225ced1894", null ],
+    [ "_pulsing", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#aa2dbb3d6d99c450df3668f4903da3464", null ],
     [ "_quitPublisher", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a61c19581b55ee1df85072fbf7696530e", null ],
     [ "_retryAdBadge", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a0bc5c99cb5017a184a4cb7a1ec24aa48", null ],
     [ "_retryButton", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#abf0ebfda434bf133f93cd7455acbb0d1", null ],
     [ "_retryLabel", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a7b2ed413a7b22c54affdf78bbdd72922", null ],
     [ "_retryPinFill", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#ac41852a111303ad7ca59b618ccee1311", null ],
-    [ "_runMeta", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a87af3404b9ff57d845d141770147254a", null ]
+    [ "_runMeta", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a87af3404b9ff57d845d141770147254a", null ],
+    [ "PulseButton", "classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a44e38ea713432e4d46223f011fca2e8d", null ]
 ];

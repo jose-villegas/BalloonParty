@@ -1,5 +1,13 @@
 var NAVTREEINDEX65 =
 {
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a14e736d092256787026a63b1eae77f19":[6,0,0,6,0,0,1],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a159ee567adf29750de3f579d9afc7f87":[5,0,0,6,0,0,13],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a159ee567adf29750de3f579d9afc7f87":[6,0,0,6,0,0,13],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a35ac53fe7f0459a69ff77eb11c3eadcd":[5,0,0,6,0,0,2],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a35ac53fe7f0459a69ff77eb11c3eadcd":[6,0,0,6,0,0,2],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a592d04018c38a685dc96c0d9b463a2a7":[5,0,0,6,0,0,9],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a592d04018c38a685dc96c0d9b463a2a7":[6,0,0,6,0,0,9],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a5c533a6ca730090212338c5c521f7024":[5,0,0,6,0,0,10],
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a5c533a6ca730090212338c5c521f7024":[6,0,0,6,0,0,10],
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a735a2e2c4f83d2db1f3c210ed9b91567":[5,0,0,6,0,0,5],
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#a735a2e2c4f83d2db1f3c210ed9b91567":[6,0,0,6,0,0,5],
@@ -241,13 +249,5 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a652af528e4f8c07616ed674d05edba84":[6,0,0,6,1,1,21],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a6b04ffbb812ebd78f86135d1b2893f89":[5,0,0,6,1,1,29],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a6b04ffbb812ebd78f86135d1b2893f89":[6,0,0,6,1,1,29],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a77abecc18fd2d946584fb8a5971fcb28":[5,0,0,6,1,1,1],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a77abecc18fd2d946584fb8a5971fcb28":[6,0,0,6,1,1,1],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a87413acc6a4d2ce312f414f388b5572b":[5,0,0,6,1,1,26],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a87413acc6a4d2ce312f414f388b5572b":[6,0,0,6,1,1,26],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a9827c944a3c115b219783c2d8f8d3f38":[5,0,0,6,1,1,11],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a9827c944a3c115b219783c2d8f8d3f38":[6,0,0,6,1,1,11],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a9848c68a3af98e7fc6e7fa7ce2c6aefb":[5,0,0,6,1,1,12],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a9848c68a3af98e7fc6e7fa7ce2c6aefb":[6,0,0,6,1,1,12],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a9aaa23f16c7b73cb34b43c2e889784b1":[5,0,0,6,1,1,3]
+"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#a77abecc18fd2d946584fb8a5971fcb28":[5,0,0,6,1,1,1]
 };

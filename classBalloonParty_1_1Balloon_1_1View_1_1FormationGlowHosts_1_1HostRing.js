@@ -7,5 +7,6 @@ var classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing =
     [ "Registration", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#aa89df9fc707d0fad57dbcd62760d4e8c", null ],
     [ "GlowCentre", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a6e44526f3d084e225ba4a0396b1f8820", null ],
     [ "GlowFormation", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a2a2044c5c472f0244093a7cee32d0ecf", null ],
-    [ "GlowsInFormation", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a74c15220aa24318bc30fd5246e1e5a15", null ]
+    [ "GlowsInFormation", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a74c15220aa24318bc30fd5246e1e5a15", null ],
+    [ "StandsInFormation", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a5fad18d77c6de794246ef135b2125939", null ]
 ];
