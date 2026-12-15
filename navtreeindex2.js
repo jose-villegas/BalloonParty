@@ -1,7 +1,9 @@
 var NAVTREEINDEX2 =
 {
-"IHapticPlayer_8cs.html":[7,0,8,4],
-"IHapticsSettings_8cs.html":[7,0,8,5],
+"IGroundSettings_8cs.html":[7,0,3,5,10],
+"IGrowingDiscView_8cs.html":[7,0,1,6,17],
+"IHapticPlayer_8cs.html":[7,0,8,6],
+"IHapticsSettings_8cs.html":[7,0,8,7],
 "IHasColor_8cs.html":[7,0,17,1,5],
 "IHasDeflectStamp_8cs.html":[7,0,17,1,6],
 "IHasDurability_8cs.html":[7,0,17,1,7],
@@ -146,8 +148,8 @@ var NAVTREEINDEX2 =
 "IUnbreakableFormationSettings_8cs.html":[7,0,3,0,25],
 "IUpgradeDraft_8cs.html":[7,0,7,12,3],
 "IUpgradeSettings_8cs.html":[7,0,16,41],
-"IVibrationSetting_8cs.html":[7,0,8,6],
-"IVibrationStore_8cs.html":[7,0,8,7],
+"IVibrationSetting_8cs.html":[7,0,8,8],
+"IVibrationStore_8cs.html":[7,0,8,9],
 "IWashesProjectileColor_8cs.html":[7,0,17,1,17],
 "IWeaponStats_8cs.html":[7,0,7,12,4],
 "IWeightedEntry_8cs.html":[7,0,3,11,0],
@@ -200,6 +202,8 @@ var NAVTREEINDEX2 =
 "JsonLinesTelemetrySink_8cs.html":[7,0,7,11,14],
 "JumpToScenarioCheat_8cs.html":[7,0,2,16],
 "KeepOut_8cs.html":[7,0,20,2,3],
+"LanceFlight_8cs.html":[7,0,8,10],
+"LanceHaptics_8cs.html":[7,0,8,11],
 "LanguageOptionView_8cs.html":[7,0,7,28],
 "LaserCross_8cs.html":[7,0,9,2,0],
 "LaserItemHandler_8cs.html":[7,0,9,2,1],
@@ -245,9 +249,5 @@ var NAVTREEINDEX2 =
 "LevelPacingMigrationTool_8cs.html":[7,0,6,32],
 "LevelPacingValidator_8cs.html":[7,0,3,9,21],
 "LevelPacingWindow_8cs.html":[7,0,6,33],
-"LevelParameters_8cs.html":[7,0,3,9,22],
-"LevelRangeEntryDrawer_8cs.html":[7,0,6,34],
-"LevelRangeEntry_8cs.html":[7,0,3,9,23],
-"LevelReachedSubmitter_8cs.html":[7,0,7,7,4],
-"LevelScoringCurve_8cs.html":[7,0,3,9,24]
+"LevelParameters_8cs.html":[7,0,3,9,22]
 };

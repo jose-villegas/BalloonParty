@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DisturbanceFieldService_8cs.html":[7,0,16,3,2],
 "DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
 "DisturbancePulseExtensions_8cs.html":[7,0,16,4,7],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
@@ -71,8 +72,8 @@ var NAVTREEINDEX1 =
 "FreesoundTokenSource_8cs.html":[7,0,0,1,5],
 "GameDisplayConfigurationDrawer_8cs.html":[7,0,3,4,1],
 "GameDisplayConfiguration_8cs.html":[7,0,3,13],
-"GameHaptics_8cs.html":[7,0,8,0],
-"GameHaptics_8cs.html#a1da898fcc599eabc3354c700ebe1f8f3":[7,0,8,0,1],
+"GameHaptics_8cs.html":[7,0,8,1],
+"GameHaptics_8cs.html#a1da898fcc599eabc3354c700ebe1f8f3":[7,0,8,1,1],
 "GameLifetimeScope_8cs.html":[7,0,7,18],
 "GameOverDismissedMessage_8cs.html":[7,0,16,7,14],
 "GameOverLayoutBuilder_8cs.html":[7,0,6,23],
@@ -129,9 +130,9 @@ var NAVTREEINDEX1 =
 "GroundView_8cs.html":[7,0,15,0,2],
 "GrowingDiscView_8cs.html":[7,0,1,6,10],
 "HandwrittenHeadsUp_8cs.html":[7,0,20,5,0],
-"HapticCue_8cs.html":[7,0,8,1],
-"HapticSoundPlayer_8cs.html":[7,0,8,2],
-"HapticsSettings_8cs.html":[7,0,8,3],
+"HapticCue_8cs.html":[7,0,8,2],
+"HapticSoundPlayer_8cs.html":[7,0,8,3],
+"HapticsSettings_8cs.html":[7,0,8,4],
 "HeadsUpAnchor_8cs.html":[7,0,7,5,1],
 "HeadsUpBuilder_8cs.html":[7,0,6,27],
 "HeadsUpHandle_8cs.html":[7,0,7,5,2],
@@ -150,6 +151,7 @@ var NAVTREEINDEX1 =
 "HealthUILifetimeScope_8cs.html":[7,0,20,6,1],
 "HeartBalloonModel_8cs.html":[7,0,1,2,9],
 "HeartDrainCinematic_8cs.html":[7,0,7,2,10],
+"HeartLossHaptics_8cs.html":[7,0,8,5],
 "HeartTrailController_8cs.html":[7,0,20,6,2],
 "HeartTrailFocus_8cs.html":[7,0,7,2,11],
 "HeartTrailTracker_8cs.html":[7,0,7,6,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "IGraphicsQuality_8cs.html":[7,0,16,10,7],
 "IGridActorConfiguration_8cs.html":[7,0,3,6,3],
 "IGridActorModel_8cs.html":[7,0,17,0,0,15],
-"IGridSpawner_8cs.html":[7,0,17,3,1],
-"IGroundSettings_8cs.html":[7,0,3,5,10],
-"IGrowingDiscView_8cs.html":[7,0,1,6,17]
+"IGridSpawner_8cs.html":[7,0,17,3,1]
 };

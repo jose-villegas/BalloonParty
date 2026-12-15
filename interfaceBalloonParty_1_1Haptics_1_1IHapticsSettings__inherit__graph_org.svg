@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s.">
+<g id="a_Node000001"><a xlink:title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,...">
 <polygon fill="#999999" stroke="#666666" points="158.5,-103 0,-103 0,-69.5 158.5,-69.5 158.5,-103"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Haptics.IHaptics</text>
 <text xml:space="preserve" text-anchor="middle" x="79.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>

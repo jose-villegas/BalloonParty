@@ -1,5 +1,9 @@
 var NAVTREEINDEX34 =
 {
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a71b5eee7174e095451271c40388fb642":[5,0,0,3,0,31,24],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a71b5eee7174e095451271c40388fb642":[6,0,0,3,0,31,24],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a749e4277e86a191fbde059fe549bc86f":[5,0,0,3,0,31,38],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a749e4277e86a191fbde059fe549bc86f":[6,0,0,3,0,31,38],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a74a8bbd34d757b6c64989a0cf2536f3d":[5,0,0,3,0,31,35],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a74a8bbd34d757b6c64989a0cf2536f3d":[6,0,0,3,0,31,35],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a74c06c306fcd116ecc8e437d94196aa6":[5,0,0,3,0,31,77],
@@ -245,9 +249,5 @@ var NAVTREEINDEX34 =
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#aec3ac2f6887a4e058177049626f1fb68":[5,0,0,3,0,33,1],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#aec3ac2f6887a4e058177049626f1fb68":[6,0,0,3,0,33,1],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#af1faf93d863550ddbded0b8b84a960d0":[5,0,0,3,0,33,17],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#af1faf93d863550ddbded0b8b84a960d0":[6,0,0,3,0,33,17],
-"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html":[5,0,0,3,1,0],
-"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html":[6,0,0,3,1,0],
-"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a075af2587b088fdd2eeb856eaf189456":[5,0,0,3,1,0,1],
-"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a075af2587b088fdd2eeb856eaf189456":[6,0,0,3,1,0,1]
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#af1faf93d863550ddbded0b8b84a960d0":[6,0,0,3,0,33,17]
 };

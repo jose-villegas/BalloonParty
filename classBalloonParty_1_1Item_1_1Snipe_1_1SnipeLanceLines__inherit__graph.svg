@@ -32,7 +32,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" target="_top" xlink:title="What SnipeItemHandler tells the pencil line when it arms a lance.">
+<g id="a_Node000002"><a xlink:href="interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" target="_top" xlink:title="What SnipeItemHandler tells the pencil line and the lance&#39;s vibration when it arms a lance.">
 <polygon fill="white" stroke="#666666" points="134.5,-103 0,-103 0,-69.5 134.5,-69.5 134.5,-103"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Item.Snipe.</text>
 <text xml:space="preserve" text-anchor="middle" x="67.25" y="-76.75" font-family="Helvetica,sans-Serif" font-size="10.00">ISnipeLanceArming</text>

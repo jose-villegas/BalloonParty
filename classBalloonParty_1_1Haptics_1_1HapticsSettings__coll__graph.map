@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="The game&#39;s pulses: each sound cue listed plays its pulse whenever it is asked to sound,..." alt="" coords="320,57,527,102"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="54,5,182,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="198,32,322,58,317,60,198,37"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s." alt="" coords="12,57,224,102"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,..." alt="" coords="12,57,224,102"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="239,77,322,79,317,80,239,82"/>
 <area shape="rect" id="Node000004" href="$structBalloonParty_1_1Haptics_1_1HapticCue.html" title="The pulse a sound cue plays with it." alt="" coords="5,125,231,153"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="206,119,317,100,322,99,207,124"/>

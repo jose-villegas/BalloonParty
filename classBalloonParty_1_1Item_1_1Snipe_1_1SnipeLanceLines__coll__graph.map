@@ -1,6 +1,6 @@
 <map id="BalloonParty.Item.Snipe.SnipeLanceLines" name="BalloonParty.Item.Snipe.SnipeLanceLines">
 <area shape="rect" id="Node000001" title="Draws a carbon pencil line along the straight run a Snipe lance is spent on." alt="" coords="628,264,808,309"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" title="What SnipeItemHandler tells the pencil line when it arms a lance." alt="" coords="283,5,462,50"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" title="What SnipeItemHandler tells the pencil line and the lance&#39;s vibration when it arms a lance." alt="" coords="283,5,462,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="471,53,541,84,575,104,606,128,638,162,667,198,707,264,702,263,662,201,634,165,603,132,572,109,539,89,471,58"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="330,74,415,102"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="429,96,485,112,548,137,606,174,658,218,700,264,695,263,655,222,603,178,546,142,483,117,431,101"/>

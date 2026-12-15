@@ -1,5 +1,9 @@
 var NAVTREEINDEX4 =
 {
+"RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
+"ReleasePublisher_8cs.html":[7,0,6,4,0],
+"ReleaseUploadWindow_8cs.html":[7,0,6,4,1],
+"ReleaseUploadWindow_8cs.html#a0100be52d45f14348918ea69ec09f959":[7,0,6,4,1,2],
 "RendererExtensions_8cs.html":[7,0,16,4,15],
 "ResolvedGridActorGate_8cs.html":[7,0,3,6,6],
 "RestartRiseStartedMessage_8cs.html":[7,0,16,7,48],
@@ -245,9 +249,5 @@ var NAVTREEINDEX4 =
 "TailGrowthMode_8cs.html":[7,0,3,9,36],
 "TapRelay_8cs.html":[7,0,20,23],
 "TelemetryEnvelopeSerializer_8cs.html":[7,0,7,11,28],
-"TelemetryEnvelope_8cs.html":[7,0,7,11,27],
-"TelemetryLogMenu_8cs.html":[7,0,6,58],
-"TelemetrySinkBase_8cs.html":[7,0,7,11,29],
-"TelemetryStopwatch_8cs.html":[7,0,7,11,30],
-"TemplateApplier_8cs.html":[7,0,1,1,21]
+"TelemetryEnvelope_8cs.html":[7,0,7,11,27]
 };

@@ -585,7 +585,10 @@ var hierarchy =
         [ "BalloonParty.Game.Telemetry.TelemetrySinkBase", "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html", null ]
       ] ],
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ],
+      [ "BalloonParty.Haptics.ChainPopHaptics", "classBalloonParty_1_1Haptics_1_1ChainPopHaptics.html", null ],
       [ "BalloonParty.Haptics.GameHaptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html", null ],
+      [ "BalloonParty.Haptics.HeartLossHaptics", "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html", null ],
+      [ "BalloonParty.Haptics.LanceHaptics", "classBalloonParty_1_1Haptics_1_1LanceHaptics.html", null ],
       [ "BalloonParty.Item.ItemActivator", "classBalloonParty_1_1Item_1_1ItemActivator.html", null ],
       [ "BalloonParty.Item.ItemAssigner", "classBalloonParty_1_1Item_1_1ItemAssigner.html", null ],
       [ "BalloonParty.Item.Laser.LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html", null ],
@@ -1306,6 +1309,7 @@ var hierarchy =
       [ "BalloonParty.Item.Snipe.SnipeChanceRoll", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html", null ]
     ] ],
     [ "BalloonParty.Item.Snipe.ISnipeLanceArming", "interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html", [
+      [ "BalloonParty.Haptics.LanceHaptics", "classBalloonParty_1_1Haptics_1_1LanceHaptics.html", null ],
       [ "BalloonParty.Item.Snipe.SnipeLanceLines", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html", null ]
     ] ],
     [ "BalloonParty.Audio.Configuration.ISoundBankConfiguration", "interfaceBalloonParty_1_1Audio_1_1Configuration_1_1ISoundBankConfiguration.html", [
@@ -1400,6 +1404,9 @@ var hierarchy =
       [ "BalloonParty.Game.Score.ScoreTrailService", "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService.html", null ],
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ],
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ],
+      [ "BalloonParty.Haptics.ChainPopHaptics", "classBalloonParty_1_1Haptics_1_1ChainPopHaptics.html", null ],
+      [ "BalloonParty.Haptics.HeartLossHaptics", "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html", null ],
+      [ "BalloonParty.Haptics.LanceHaptics", "classBalloonParty_1_1Haptics_1_1LanceHaptics.html", null ],
       [ "BalloonParty.Item.ItemActivator", "classBalloonParty_1_1Item_1_1ItemActivator.html", null ],
       [ "BalloonParty.Item.ItemAssigner", "classBalloonParty_1_1Item_1_1ItemAssigner.html", null ],
       [ "BalloonParty.Item.Laser.LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html", null ],
@@ -1565,6 +1572,7 @@ var hierarchy =
     ] ],
     [ "BalloonParty.UI.ClothRibbon.KeepOut", "structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html", null ],
     [ "BalloonParty.Editor.UiTheme.Kit", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html", null ],
+    [ "BalloonParty.Haptics.LanceFlight", "classBalloonParty_1_1Haptics_1_1LanceFlight.html", null ],
     [ "BalloonParty.Editor.SettingsMenuBuilder.LanguageListParts", "structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1LanguageListParts.html", null ],
     [ "BalloonParty.Item.Laser.LaserCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserCross.html", null ],
     [ "BalloonParty.Item.Laser.LaserCrossParams", "structBalloonParty_1_1Item_1_1Laser_1_1LaserCrossParams.html", null ],

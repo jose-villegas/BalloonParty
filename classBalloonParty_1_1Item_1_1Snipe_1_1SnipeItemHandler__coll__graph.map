@@ -1,28 +1,26 @@
 <map id="BalloonParty.Item.Snipe.SnipeItemHandler" name="BalloonParty.Item.Snipe.SnipeItemHandler">
-<area shape="rect" id="Node000001" title="Handles the Snipe item: arms the shot that popped the holder as a piercing lance — it plows through b..." alt="" coords="709,261,888,306"/>
+<area shape="rect" id="Node000001" title="Handles the Snipe item: arms the shot that popped the holder as a piercing lance — it plows through b..." alt="" coords="705,229,884,274"/>
 <area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1IBalloonItem.html" title=" " alt="" coords="346,5,568,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,36,569,42,606,60,633,78,687,128,745,197,787,261,781,260,741,201,683,132,630,82,603,65,567,47,553,41"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,36,569,42,604,61,637,83,697,134,745,185,779,229,774,228,741,189,693,138,634,87,601,65,567,47,553,41"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Item_1_1IItem.html" title=" " alt="" coords="17,5,190,33"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="205,17,347,17,343,21,207,22"/>
 <area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeArmer.html" title="Arms a shot as a Snipe lance without a pickup: what SnipeItemHandler does for one." alt="" coords="367,57,546,102"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="550,104,569,111,630,137,687,172,739,216,780,260,775,260,735,220,683,176,628,142,567,116,551,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="550,104,569,111,627,136,682,166,768,228,763,228,680,171,625,140,567,116,550,110"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="415,125,499,153"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="514,149,569,163,629,183,686,209,768,260,763,260,684,214,627,188,567,168,514,154"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="514,149,569,163,626,180,682,199,747,228,741,228,680,204,624,185,567,168,515,155"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="382,177,532,205"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="547,205,686,239,742,260,737,261,684,244,547,211"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="547,203,681,226,707,233,702,233,681,231,547,208"/>
 <area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="359,229,555,274"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="570,259,711,274,706,276,571,264"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="570,249,707,250,702,252,571,254"/>
 <area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="5,301,202,346"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="217,317,568,300,711,291,706,293,568,305,218,322"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="217,321,383,316,476,310,568,300,640,287,713,273,707,275,642,293,568,305,476,315,383,322,218,327"/>
 <area shape="rect" id="Node000009" href="$classBalloonParty_1_1Item_1_1ItemEffectPlayer.html" title="Plays an item&#39;s one&#45;shot activation effect, pooled and tinted by the popped balloon&#39;s colour." alt="" coords="354,364,560,408"/>
 <area shape="poly" id="edge10_Node000009_Node000008" title=" " alt="" coords="216,347,226,348,356,371,351,373,225,353,218,352"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="575,374,630,364,684,348,728,328,765,307,769,305,730,332,686,353,631,369,576,379"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="575,377,628,367,680,348,708,332,733,312,773,275,777,273,736,316,711,337,682,353,630,372,576,383"/>
 <area shape="rect" id="Node000010" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" title=" " alt="" coords="10,378,197,423"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="212,399,322,396,356,396,351,398,322,401,213,404"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="212,399,322,396,356,396,351,397,322,401,213,404"/>
 <area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Projectile_1_1Buffs_1_1IProjectileBuffs.html" title="Applies a buff to a shot." alt="" coords="372,433,542,478"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="557,439,621,421,684,394,713,374,739,350,779,307,783,304,743,354,716,378,686,398,623,426,558,444"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="557,443,620,426,651,414,679,398,713,370,742,336,780,275,785,272,746,339,717,373,683,402,653,419,622,432,558,448"/>
 <area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html" title="Which shots exist right now: the one held in the thrower, and every one in flight (oldest first)." alt="" coords="372,502,542,547"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="557,506,622,485,654,470,683,451,719,417,748,377,771,338,786,308,790,304,775,340,753,380,723,421,687,456,657,475,624,490,558,511"/>
-<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Item_1_1Snipe_1_1ISnipeLanceArming.html" title="What SnipeItemHandler tells the pencil line when it arms a lance." alt="" coords="367,572,546,616"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="561,577,625,556,656,540,683,519,707,495,727,468,758,408,779,350,791,308,795,304,784,352,763,410,731,471,711,499,687,524,659,544,627,560,562,582"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="556,510,620,490,651,476,679,457,701,437,720,413,750,362,772,313,785,275,789,272,777,315,755,365,724,416,705,440,683,461,654,480,622,495,557,515"/>
 </map>

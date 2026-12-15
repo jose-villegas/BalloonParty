@@ -1,0 +1,11 @@
+<map id="BalloonParty.Haptics.HeartLossHaptics" name="BalloonParty.Haptics.HeartLossHaptics">
+<area shape="rect" id="Node000001" title="One knock as a line costs hearts." alt="" coords="328,80,522,124"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="69,5,153,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="168,31,217,43,304,66,344,78,339,79,303,71,216,48,168,36"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="36,57,186,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="201,77,330,91,325,94,201,83"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticPlayer.html" title="Plays a pulse at the player&#39;s vibration strength." alt="" coords="9,109,213,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="229,118,330,110,325,112,230,123"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,..." alt="" coords="5,178,217,223"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="199,170,303,138,349,126,354,124,304,143,201,175"/>
+</map>

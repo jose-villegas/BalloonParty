@@ -51,7 +51,7 @@
 <area shape="rect" id="Node000026" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IGroundSettings.html" title="Read&#45;only tuning for the surface backdrops (ground, water and the bonus levels&#39; paper) (see GroundVie..." alt="" coords="323,976,520,1021"/>
 <area shape="rect" id="Node000025" href="$classBalloonParty_1_1Configuration_1_1Effects_1_1GroundSettings.html" title="Authored tuning for the surface backdrops: the floor quad and the grass blades over it on ground leve..." alt="" coords="614,976,811,1021"/>
 <area shape="poly" id="edge19_Node000026_Node000025" title=" " alt="" coords="534,996,616,997,612,1000,537,1001"/>
-<area shape="rect" id="Node000078" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s." alt="" coords="316,1045,527,1090"/>
+<area shape="rect" id="Node000078" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,..." alt="" coords="316,1045,527,1090"/>
 <area shape="rect" id="Node000077" href="$classBalloonParty_1_1Haptics_1_1HapticsSettings.html" title="The game&#39;s pulses: each sound cue listed plays its pulse whenever it is asked to sound,..." alt="" coords="609,1045,816,1090"/>
 <area shape="poly" id="edge20_Node000078_Node000077" title=" " alt="" coords="541,1065,611,1066,606,1069,544,1070"/>
 <area shape="rect" id="Node000053" href="$interfaceBalloonParty_1_1Configuration_1_1HeadsUp_1_1IHeadsUpSettings.html" title="The heads&#45;ups&#39; rules and looks (see Plans/PLAN&#45;HeadsUp.md §6): how many may show at once,..." alt="" coords="321,1115,522,1159"/>

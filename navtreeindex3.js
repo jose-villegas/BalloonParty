@@ -1,5 +1,9 @@
 var NAVTREEINDEX3 =
 {
+"LevelRangeEntryDrawer_8cs.html":[7,0,6,34],
+"LevelRangeEntry_8cs.html":[7,0,3,9,23],
+"LevelReachedSubmitter_8cs.html":[7,0,7,7,4],
+"LevelScoringCurve_8cs.html":[7,0,3,9,24],
 "LevelSeedHash_8cs.html":[7,0,3,9,25],
 "LevelSteps_8cs.html":[7,0,3,9,26],
 "LevelTransitionCompletedMessage_8cs.html":[7,0,16,7,22],
@@ -169,7 +173,7 @@ var NAVTREEINDEX3 =
 "PlayerPrefsGraphicsQualityStore_8cs.html":[7,0,16,10,10],
 "PlayerPrefsRunClockStore_8cs.html":[7,0,7,9,21],
 "PlayerPrefsRunSave_8cs.html":[7,0,7,9,22],
-"PlayerPrefsVibrationStore_8cs.html":[7,0,8,8],
+"PlayerPrefsVibrationStore_8cs.html":[7,0,8,12],
 "PointFocus_8cs.html":[7,0,7,2,16],
 "PoolChannel_8cs.html":[7,0,16,9,9],
 "PoolManagerExtensions_8cs.html":[7,0,16,4,14],
@@ -245,9 +249,5 @@ var NAVTREEINDEX3 =
 "ReadmeShotCapture_8cs.html":[7,0,6,46],
 "RecordField_8cs.html":[7,0,20,10,7],
 "RecordKind_8cs.html":[7,0,7,11,24],
-"RectAnchorMath_8cs.html":[7,0,20,20],
-"RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
-"ReleasePublisher_8cs.html":[7,0,6,4,0],
-"ReleaseUploadWindow_8cs.html":[7,0,6,4,1],
-"ReleaseUploadWindow_8cs.html#a0100be52d45f14348918ea69ec09f959":[7,0,6,4,1,2]
+"RectAnchorMath_8cs.html":[7,0,20,20]
 };

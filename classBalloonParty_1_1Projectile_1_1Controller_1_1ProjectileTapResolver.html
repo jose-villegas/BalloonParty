@@ -130,6 +130,9 @@ Package Functions</h2></td></tr>
 <tr class="memitem:ab13eb8fabbeb9ade5843841196c00061" id="r_ab13eb8fabbeb9ade5843841196c00061"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab13eb8fabbeb9ade5843841196c00061">ResolveSpeed</a> (<a class="el" href="interfaceBalloonParty_1_1Projectile_1_1Model_1_1IWriteableProjectileModel.html">IWriteableProjectileModel</a> model, float deltaTime)</td></tr>
 <tr class="memdesc:ab13eb8fabbeb9ade5843841196c00061"><td class="mdescLeft">&#160;</td><td class="mdescRight">The flight speed for this step: the tap count sets the target, and whichever speed transition is in flight eases toward it from its own anchor.  <br /></td></tr>
 <tr class="separator:ab13eb8fabbeb9ade5843841196c00061"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a051dbd87913978aae2dfce4e038a45" id="r_a4a051dbd87913978aae2dfce4e038a45"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a051dbd87913978aae2dfce4e038a45">SettledSpeed</a> (<a class="el" href="interfaceBalloonParty_1_1Projectile_1_1Model_1_1IProjectileModel.html">IProjectileModel</a> model)</td></tr>
+<tr class="memdesc:a4a051dbd87913978aae2dfce4e038a45"><td class="mdescLeft">&#160;</td><td class="mdescRight">The speed the shot flies at once no transition is easing it: its base, buffs and taps.  <br /></td></tr>
+<tr class="separator:a4a051dbd87913978aae2dfce4e038a45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa6a8e3ce07ae1a3c48860a44d6e150ba" id="r_aa6a8e3ce07ae1a3c48860a44d6e150ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Projectile_1_1Controller.html#a269c35de6ac7d821e1a397646dd92704">ProjectileSweepOutcome</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa6a8e3ce07ae1a3c48860a44d6e150ba">TryAwardSweepTap</a> (<a class="el" href="interfaceBalloonParty_1_1Projectile_1_1Model_1_1IWriteableProjectileModel.html">IWriteableProjectileModel</a> model, Vector3 wallHitPosition, Vector3 travelDirection, PathTrace.SegmentBlocked corridorBlocked)</td></tr>
 <tr class="memdesc:aa6a8e3ce07ae1a3c48860a44d6e150ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">The Sweep rule at a wall: a RUN of <code>SweepTapThreshold</code> consecutive segments spent breezing through 1-HP balloons.  <br /></td></tr>
 <tr class="separator:aa6a8e3ce07ae1a3c48860a44d6e150ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -298,6 +301,33 @@ Private Attributes</h2></td></tr>
 
 <p>The flight speed for this step: the tap count sets the target, and whichever speed transition is in flight eases toward it from its own anchor. </p>
 <p>A tap beat anchors at a standstill and an arm ramp at the speed the shot armed with, which is the only difference between them — for a beat, <code>Lerp(0, target, curve)</code> is exactly the old "target × curve" envelope. Publishes the result on the model so velocity-scaled feedback reads the real speed. </p>
+
+</div>
+</div>
+<a id="a4a051dbd87913978aae2dfce4e038a45" name="a4a051dbd87913978aae2dfce4e038a45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a051dbd87913978aae2dfce4e038a45">&#9670;&#160;</a></span>SettledSpeed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Projectile.Controller.ProjectileTapResolver.SettledSpeed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Projectile_1_1Model_1_1IProjectileModel.html">IProjectileModel</a></td>          <td class="paramname"><span class="paramname"><em>model</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The speed the shot flies at once no transition is easing it: its base, buffs and taps. </p>
 
 </div>
 </div>

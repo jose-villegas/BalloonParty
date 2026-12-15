@@ -8,6 +8,6 @@
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="207,154,340,156,335,158,207,160"/>
 <area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html" title="Where GameHaptics keeps the player&#39;s vibration strength between launches." alt="" coords="5,195,227,239"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="241,191,340,174,335,176,243,196"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s." alt="" coords="10,264,222,309"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,..." alt="" coords="10,264,222,309"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="207,256,226,249,312,213,386,181,391,179,315,218,228,254,209,261"/>
 </map>

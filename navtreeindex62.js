@@ -1,5 +1,9 @@
 var NAVTREEINDEX62 =
 {
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html":[5,0,0,5,5,2],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html":[6,0,0,5,5,2],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#a057bba57ad911ecf3292387e63704f7b":[5,0,0,5,5,2,6],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#a057bba57ad911ecf3292387e63704f7b":[6,0,0,5,5,2,6],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#a0abf428587f33fcaae9d0fda487dbd7c":[5,0,0,5,5,2,11],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#a0abf428587f33fcaae9d0fda487dbd7c":[6,0,0,5,5,2,11],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#a0dceca9f6fcc79db57d6f66dd01214f0":[5,0,0,5,5,2,12],
@@ -245,9 +249,5 @@ var NAVTREEINDEX62 =
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a3dba98063a90b53dbcd6b4bb80d54a3e":[5,0,0,5,8,0,7],
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a3dba98063a90b53dbcd6b4bb80d54a3e":[6,0,0,5,8,0,7],
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a53d10782c516a317ff96876a6eaa3882":[5,0,0,5,8,0,6],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a53d10782c516a317ff96876a6eaa3882":[6,0,0,5,8,0,6],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a6309897d505269b0c994df680ea4e932":[5,0,0,5,8,0,10],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a6309897d505269b0c994df680ea4e932":[6,0,0,5,8,0,10],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a6a5221c03d86568fe9f7449ae017e5dc":[5,0,0,5,8,0,1],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a6a5221c03d86568fe9f7449ae017e5dc":[6,0,0,5,8,0,1]
+"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a53d10782c516a317ff96876a6eaa3882":[6,0,0,5,8,0,6]
 };

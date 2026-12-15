@@ -4,6 +4,7 @@ var classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver =
     [ "ClearedTheSegment", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a9ea6fbc768b8a622a4a685d3e4899231", null ],
     [ "IsInTapBeat", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#ad790384dd5fb0e3e645c2e9d919c0bf1", null ],
     [ "ResolveSpeed", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#ab13eb8fabbeb9ade5843841196c00061", null ],
+    [ "SettledSpeed", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#a4a051dbd87913978aae2dfce4e038a45", null ],
     [ "TargetMultiplier", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#adc58fc5a639dc1e81d949403f151474e", null ],
     [ "TransitionDuration", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#ab1aeb00fd8707b7665ef845b28aaf190", null ],
     [ "TryAwardSweepTap", "classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileTapResolver.html#aa6a8e3ce07ae1a3c48860a44d6e150ba", null ],

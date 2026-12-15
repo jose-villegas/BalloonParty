@@ -175,6 +175,7 @@ var NAVTREEINDEX0 =
 "ChainLightningPreviewModule_8cs.html":[7,0,6,1,0],
 "ChainLightningViewEditor_8cs.html":[7,0,6,18],
 "ChainLightningView_8cs.html":[7,0,9,3,1],
+"ChainPopHaptics_8cs.html":[7,0,8,0],
 "CheatConsoleView_8cs.html":[7,0,2,5],
 "CheatInput_8cs.html":[7,0,2,6],
 "CheatLayout_8cs.html":[7,0,2,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
 "DiscoWave_8cs.html":[7,0,1,3,1],
 "DisturbanceFieldCoordinates_8cs.html":[7,0,16,3,0],
-"DisturbanceFieldResources_8cs.html":[7,0,16,3,1],
-"DisturbanceFieldService_8cs.html":[7,0,16,3,2]
+"DisturbanceFieldResources_8cs.html":[7,0,16,3,1]
 };

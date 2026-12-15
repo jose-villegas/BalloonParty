@@ -113,6 +113,8 @@ $(function(){initNavTree('dir_b0feec2be7d8a305398333701b33d185.html',''); initRe
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ChainPopHaptics_8cs.html">ChainPopHaptics.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="GameHaptics_8cs.html">GameHaptics.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="HapticCue_8cs.html">HapticCue.cs</a></td></tr>
@@ -121,6 +123,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="HapticsSettings_8cs.html">HapticsSettings.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="HeartLossHaptics_8cs.html">HeartLossHaptics.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IHapticPlayer_8cs.html">IHapticPlayer.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IHapticsSettings_8cs.html">IHapticsSettings.cs</a></td></tr>
@@ -128,6 +132,10 @@ Files</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IVibrationSetting_8cs.html">IVibrationSetting.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="IVibrationStore_8cs.html">IVibrationStore.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LanceFlight_8cs.html">LanceFlight.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="LanceHaptics_8cs.html">LanceHaptics.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="PlayerPrefsVibrationStore_8cs.html">PlayerPrefsVibrationStore.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -154,15 +162,23 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A rainbow   </td><td class="markdownTableBodyNone">Barely felt: the lightest tick (<code>LowTick</code>), as rainbows are common    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A bomb, the nuke's blast   </td><td class="markdownTableBodyNone">The heaviest knocks (<code>Thud</code>); the nuke's fuse clicks as it is armed and on each count    </td></tr>
+<td class="markdownTableBodyNone">A bomb   </td><td class="markdownTableBodyNone">A strong punch that fades away over half a second (<code>Blast</code>)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength; a lance (Snipe) and a shield charge up more softly    </td></tr>
+<td class="markdownTableBodyNone">The nuke's blast   </td><td class="markdownTableBodyNone">The heaviest knock (<code>Thud</code>); its fuse clicks as it is armed and on each count    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Lightning   </td><td class="markdownTableBodyNone">The sharpest crack (<code>Click</code>) at full strength    </td></tr>
+<td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A lance (Snipe)   </td><td class="markdownTableBodyNone">A swell (<code>Swell</code>) as long as the lance flies to the first wall, peaking as it hits    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A shield   </td><td class="markdownTableBodyNone">The laser's surge, barely felt    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Lightning   </td><td class="markdownTableBodyNone">The sharpest crack (<code>Click</code>) at full strength, then softer clicks along the chain as it pops, about one for every two balloons    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Paint   </td><td class="markdownTableBodyNone">A splash that dies away (<code>QuickFall</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A line that costs hearts   </td><td class="markdownTableBodyNone">One knock (<code>Thud</code>) at half strength, however many balloons it turns away    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A heart lost, the game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>)    </td></tr>
+<td class="markdownTableBodyNone">The game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>) at full strength    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">The level's last point, a board clear   </td><td class="markdownTableBodyNone">A click, a full swell; the level-up and the ascent after it have none   </td></tr>
 </table>
@@ -172,10 +188,16 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>HapticsSettings</code>, <code>IHapticsSettings</code>, <code>HapticCue</code>   </td><td class="markdownTableBodyNone">The config asset (<code>Assets/Configuration/HapticsSettings.asset</code>): the sound cues that vibrate, each with its pulse (<code>Shared.Haptics.HapticPulse</code>: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them.    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Preview</code> plays the slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
+<td class="markdownTableBodyNone"><code>ChainPopHaptics</code>   </td><td class="markdownTableBodyNone">The clicks along a lightning chain: on the hits carrying <code>DamageFlags.Chain</code> that pop, at most once per <code>ChainPopIntervalSeconds</code>, as the chain pops a balloon every 50 ms and a click on each would run into a buzz. A chain that turns balloons rainbow pops none, so it only cracks    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>HeartLossHaptics</code>   </td><td class="markdownTableBodyNone">The knock of a line that costs hearts (<code>WaveDamageMessage</code>). The sound heard then, <code>HeartDrain</code>, plays for every balloon turned away, so it carries no pulse    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>LanceHaptics</code>, <code>LanceFlight</code>   </td><td class="markdownTableBodyNone">A lance's swell, its length worked out as the run begins: the distance to the first wall over the lance's speed, stretched by the slow motion it flies in (the dip after a discharge for a lance re-armed at that wall; the game's own pace otherwise). Hears of arming as the pencil line does (<code>ISnipeLanceArming</code>); a ball armed in the thrower swells as it is fired, and a charge banked on a running lance when it re-arms it. A lance left with nothing ahead and no shields glides to its wall over a set time, so its swell starts over at that length    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Preview</code> plays the slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>HapticSoundPlayer</code>   </td><td class="markdownTableBodyNone">The game's <code>ISoundPlayer</code>: plays a cue's pulse, then hands every call to the sound service   </td></tr>
 </table>
 <p><code>GameScopeRegistration.RegisterHaptics</code> registers the settings, the store and <code>GameHaptics</code> in <code>AppLifetimeScope</code>, so the launch screen's settings menu and the game's share one strength; <code>RegisterAudioCore</code> puts <code>HapticSoundPlayer</code> in front of <code>SfxService</code>.</p>

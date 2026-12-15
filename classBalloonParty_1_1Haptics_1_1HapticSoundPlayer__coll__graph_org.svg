@@ -70,7 +70,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" target="_top" xlink:title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s.">
+<g id="a_Node000004"><a xlink:href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" target="_top" xlink:title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,...">
 <polygon fill="white" stroke="#666666" points="158.5,-33.5 0,-33.5 0,0 158.5,0 158.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Haptics.IHaptics</text>
 <text xml:space="preserve" text-anchor="middle" x="79.25" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Settings</text>
