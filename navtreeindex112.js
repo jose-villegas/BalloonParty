@@ -1,5 +1,11 @@
 var NAVTREEINDEX112 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a86f373c61e7ff1af2013ec0bc6b0d8c8":[5,0,0,15,0,0,22,30],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a86f373c61e7ff1af2013ec0bc6b0d8c8":[6,0,0,15,0,0,22,30],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#aa7eb2efa6e61a3746620a92a1aa1a91c":[5,0,0,15,0,0,22,15],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#aa7eb2efa6e61a3746620a92a1aa1a91c":[6,0,0,15,0,0,22,15],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#aab089ccd2b915ecc6b553e4be5d78c2d":[5,0,0,15,0,0,22,18],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#aab089ccd2b915ecc6b553e4be5d78c2d":[6,0,0,15,0,0,22,18],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#ab012c764ed9ee7e21118b70d10d82470":[5,0,0,15,0,0,22,4],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#ab012c764ed9ee7e21118b70d10d82470":[6,0,0,15,0,0,22,4],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#ab585f36fe3723c7c29f687e290224dbe":[5,0,0,15,0,0,22,22],
@@ -243,11 +249,5 @@ var NAVTREEINDEX112 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#aeea603989c71dc3bc1e1c9910d7291b5":[5,0,0,15,0,0,24,7],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#aeea603989c71dc3bc1e1c9910d7291b5":[6,0,0,15,0,0,24,7],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#af3a5a297cab736f01bb093726e32efb4":[5,0,0,15,0,0,24,17],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#af3a5a297cab736f01bb093726e32efb4":[6,0,0,15,0,0,24,17],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html":[5,0,0,15,0,0,25],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html":[6,0,0,15,0,0,25],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#a0293b3a9efb48aac44850b2aadf8e4eb":[5,0,0,15,0,0,25,8],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#a0293b3a9efb48aac44850b2aadf8e4eb":[6,0,0,15,0,0,25,8],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#a05fd2b9c13ec2501bbb7c5a11a1ae187":[5,0,0,15,0,0,25,5],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#a05fd2b9c13ec2501bbb7c5a11a1ae187":[6,0,0,15,0,0,25,5]
+"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudView.html#af3a5a297cab736f01bb093726e32efb4":[6,0,0,15,0,0,24,17]
 };

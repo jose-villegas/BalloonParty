@@ -1,5 +1,11 @@
 var NAVTREEINDEX86 =
 {
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#accdabe3734f8b3af775633c26e84ae36":[5,0,0,8,25,11],
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#accdabe3734f8b3af775633c26e84ae36":[6,0,0,8,25,11],
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#ad06fe94c148fd180feda557db46df014":[5,0,0,8,25,10],
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#ad06fe94c148fd180feda557db46df014":[6,0,0,8,25,10],
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#ad2f7a67e92aa36980fe83e586a29326d":[5,0,0,8,25,9],
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#ad2f7a67e92aa36980fe83e586a29326d":[6,0,0,8,25,9],
 "classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#adb224cbbb75bf67bd9fa4b1700e4e6b1":[5,0,0,8,25,16],
 "classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#adb224cbbb75bf67bd9fa4b1700e4e6b1":[6,0,0,8,25,16],
 "classBalloonParty_1_1Item_1_1Preview_1_1BombRangePreview.html":[5,0,0,8,5,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX86 =
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9b8741cd8b26f7324b4cb888ed65dc62":[5,0,0,8,5,10,87],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9b8741cd8b26f7324b4cb888ed65dc62":[6,0,0,8,5,10,87],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9db82bfeb27fe20e0d024d4fdc8a41b8":[5,0,0,8,5,10,57],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9db82bfeb27fe20e0d024d4fdc8a41b8":[6,0,0,8,5,10,57],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9efcc1aeae7784f89d1b82cc97b3bb55":[5,0,0,8,5,10,47],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9efcc1aeae7784f89d1b82cc97b3bb55":[6,0,0,8,5,10,47],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#aa4e63aaf2de4fd161cabbf887db8e0d3":[5,0,0,8,5,10,61],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#aa4e63aaf2de4fd161cabbf887db8e0d3":[6,0,0,8,5,10,61],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#aa5a17a0fdd2a4cde50b16da7e7e34c7c":[5,0,0,8,5,10,19],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#aa5a17a0fdd2a4cde50b16da7e7e34c7c":[6,0,0,8,5,10,19]
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9db82bfeb27fe20e0d024d4fdc8a41b8":[6,0,0,8,5,10,57]
 };

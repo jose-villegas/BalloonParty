@@ -1,5 +1,11 @@
 var NAVTREEINDEX73 =
 {
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a79ec3b83c05f2106b62081dba13d0e9b":[5,0,0,6,8,7,23],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a79ec3b83c05f2106b62081dba13d0e9b":[6,0,0,6,8,7,23],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7aedd59f89d3c03ca453d72e916116fb":[5,0,0,6,8,7,30],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7aedd59f89d3c03ca453d72e916116fb":[6,0,0,6,8,7,30],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7e490dd6a1383f974e851bd9f5cc0191":[5,0,0,6,8,7,10],
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7e490dd6a1383f974e851bd9f5cc0191":[6,0,0,6,8,7,10],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a89c507cf0999c56ec120492ee467e93d":[5,0,0,6,8,7,9],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a89c507cf0999c56ec120492ee467e93d":[6,0,0,6,8,7,9],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a948b710a55336caad47c7ce6137c852b":[5,0,0,6,8,7,13],
@@ -243,11 +249,5 @@ var NAVTREEINDEX73 =
 "classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#a7ac2f221d580b3f61d554e4f165f07f4":[5,0,0,6,9,4,0],
 "classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#a7ac2f221d580b3f61d554e4f165f07f4":[6,0,0,6,9,4,0],
 "classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#ab5267fa391ed24f46851daaa49524516":[5,0,0,6,9,4,2],
-"classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#ab5267fa391ed24f46851daaa49524516":[6,0,0,6,9,4,2],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html":[5,0,0,6,9,5],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html":[6,0,0,6,9,5],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#a8f6c10698d89a5c801fbf4e78e6e2e4f":[5,0,0,6,9,5,1],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#a8f6c10698d89a5c801fbf4e78e6e2e4f":[6,0,0,6,9,5,1],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#a940608d660bbd83b2ac942233a49de44":[5,0,0,6,9,5,2],
-"classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#a940608d660bbd83b2ac942233a49de44":[6,0,0,6,9,5,2]
+"classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html#ab5267fa391ed24f46851daaa49524516":[6,0,0,6,9,4,2]
 };

@@ -1,5 +1,11 @@
 var NAVTREEINDEX64 =
 {
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a8f58faeb681b0d1daa897e7aca67141f":[5,0,0,5,62,64],
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a8f58faeb681b0d1daa897e7aca67141f":[6,0,0,5,62,64],
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a958ccd010d149aa5bed0bebbe7a5d304":[5,0,0,5,62,13],
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a958ccd010d149aa5bed0bebbe7a5d304":[6,0,0,5,62,13],
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a9ae98c0d2972c26b43501b9fbe1313c8":[5,0,0,5,62,38],
+"classBalloonParty_1_1Editor_1_1UiTheme.html#a9ae98c0d2972c26b43501b9fbe1313c8":[6,0,0,5,62,38],
 "classBalloonParty_1_1Editor_1_1UiTheme.html#a9da9126f4433128301c213b3e9016327":[5,0,0,5,62,37],
 "classBalloonParty_1_1Editor_1_1UiTheme.html#a9da9126f4433128301c213b3e9016327":[6,0,0,5,62,37],
 "classBalloonParty_1_1Editor_1_1UiTheme.html#aa0e134ad9b358d74a4ef579053f5cf21":[5,0,0,5,62,42],
@@ -243,11 +249,5 @@ var NAVTREEINDEX64 =
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#ad836c7e329c6d72e403c826e811763e3":[5,0,0,6,0,0,12],
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#ad836c7e329c6d72e403c826e811763e3":[6,0,0,6,0,0,12],
 "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#ae5d894c45e8c71aaa5c54ef8f4ef70a8":[5,0,0,6,0,0,4],
-"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#ae5d894c45e8c71aaa5c54ef8f4ef70a8":[6,0,0,6,0,0,4],
-"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#af8acf7e4269ba9dee795c7fb51435671":[5,0,0,6,0,0,3],
-"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#af8acf7e4269ba9dee795c7fb51435671":[6,0,0,6,0,0,3],
-"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html":[5,0,0,6,0,1],
-"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html":[6,0,0,6,0,1],
-"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a017685f227054f9a3c23ea188130d388":[5,0,0,6,0,1,13],
-"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a017685f227054f9a3c23ea188130d388":[6,0,0,6,0,1,13]
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#ae5d894c45e8c71aaa5c54ef8f4ef70a8":[6,0,0,6,0,0,4]
 };

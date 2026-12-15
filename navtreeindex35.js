@@ -1,5 +1,11 @@
 var NAVTREEINDEX35 =
 {
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a075af2587b088fdd2eeb856eaf189456":[5,0,0,3,1,0,1],
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a075af2587b088fdd2eeb856eaf189456":[6,0,0,3,1,0,1],
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a5a76bcadf39eeaf34326978b2858f4ea":[5,0,0,3,1,0,0],
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffConfiguration.html#a5a76bcadf39eeaf34326978b2858f4ea":[6,0,0,3,1,0,0],
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffEntry.html":[5,0,0,3,1,1],
+"classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffEntry.html":[6,0,0,3,1,1],
 "classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffEntry.html#a7c03644e6b5fc9acd18c79944dcf33d7":[5,0,0,3,1,1,3],
 "classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffEntry.html#a7c03644e6b5fc9acd18c79944dcf33d7":[6,0,0,3,1,1,3],
 "classBalloonParty_1_1Configuration_1_1Buffs_1_1BuffEntry.html#aa4701155f5dcd23388e59329d1cec2bd":[5,0,0,3,1,1,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX35 =
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af27479823407b5f1f57a14612dcea405":[5,0,0,3,2,0,38],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af27479823407b5f1f57a14612dcea405":[6,0,0,3,2,0,38],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af3bd0afd3ead250e1341f60fe8c96ff6":[5,0,0,3,2,0,46],
-"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af3bd0afd3ead250e1341f60fe8c96ff6":[6,0,0,3,2,0,46],
-"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af503b32b09d5fb91b873a6d161431fda":[5,0,0,3,2,0,118],
-"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af503b32b09d5fb91b873a6d161431fda":[6,0,0,3,2,0,118],
-"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af9c80f5a3c4a10aeabed9a2b9a80217b":[5,0,0,3,2,0,24],
-"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af9c80f5a3c4a10aeabed9a2b9a80217b":[6,0,0,3,2,0,24],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html":[5,0,0,3,3,0],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html":[6,0,0,3,3,0]
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#af3bd0afd3ead250e1341f60fe8c96ff6":[6,0,0,3,2,0,46]
 };

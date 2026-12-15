@@ -3,6 +3,7 @@ var interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationS
     [ "BeatSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af878da69efc6cff720ede5832a9b476a", null ],
     [ "BeatsPerCycle", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a02cca91833529db2620546083d03cf68", null ],
     [ "BottomClearance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#abf9e9826d99af0a92744527a179189d9", null ],
+    [ "CompletionBias", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af0a5cd4364a607c15046388780ffb79d", null ],
     [ "Enabled", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a84106b8faf66b27add61798fa20625ef", null ],
     [ "GiftCoverPreference", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a0132b253190bfa0bd75e94bc057e36b9", null ],
     [ "GrowthBias", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aced534e15232fc0fa6dd0661ef72c4a8", null ],

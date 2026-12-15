@@ -1,5 +1,11 @@
 var NAVTREEINDEX78 =
 {
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#ae2b5be3fa274acaa4945ba237ba6d379":[5,0,0,6,10,4,9],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#ae2b5be3fa274acaa4945ba237ba6d379":[6,0,0,6,10,4,9],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#af0b119c6c4ee16f9c25238e92091c03d":[5,0,0,6,10,4,7],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#af0b119c6c4ee16f9c25238e92091c03d":[6,0,0,6,10,4,7],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#afa30002226082a5378488bf1779183a2":[5,0,0,6,10,4,32],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#afa30002226082a5378488bf1779183a2":[6,0,0,6,10,4,32],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService.html":[5,0,0,6,10,5],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService.html":[6,0,0,6,10,5],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService.html#a03bc474a01dd4d222fa0146272324f6b":[5,0,0,6,10,5,17],
@@ -243,11 +249,5 @@ var NAVTREEINDEX78 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[5,0,0,6,11,6,1],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a02334dae849b30e2c95d8243d568ddb6":[6,0,0,6,11,6,1],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[5,0,0,6,11,6,8],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[6,0,0,6,11,6,8],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[5,0,0,6,11,6,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a0bf5529e941e24d5d3084e1776177b4e":[6,0,0,6,11,6,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a206833bb3def0c73a13b1946a3aaa34c":[5,0,0,6,11,6,0],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a206833bb3def0c73a13b1946a3aaa34c":[6,0,0,6,11,6,0],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a56a34e72d7e4184b1c5c20dcd7c0019e":[5,0,0,6,11,6,6],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a56a34e72d7e4184b1c5c20dcd7c0019e":[6,0,0,6,11,6,6]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1FlightMetricsSnapshot.html#a065b4c055153c459d77d1e33c385edb5":[6,0,0,6,11,6,8]
 };

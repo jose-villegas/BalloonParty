@@ -153,8 +153,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a59277ad4a479a6a32cdca5d1f684c9b9" id="r_a59277ad4a479a6a32cdca5d1f684c9b9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59277ad4a479a6a32cdca5d1f684c9b9">UnbreakableFormationService</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a> balloonsConfig, <a class="el" href="interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html">IProjectileRegistry</a> projectiles=null, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html">IActiveLevelParameters</a> level=null, <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html">IUnbreakableCaller</a> caller=null)</td></tr>
-<tr class="separator:a59277ad4a479a6a32cdca5d1f684c9b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a61b99cd7105b00759d70345b060738ad" id="r_a61b99cd7105b00759d70345b060738ad"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61b99cd7105b00759d70345b060738ad">UnbreakableFormationService</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a> balloonsConfig, <a class="el" href="interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html">IProjectileRegistry</a> projectiles=null, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html">IActiveLevelParameters</a> level=null, <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html">IUnbreakableCaller</a> caller=null, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html">ILevelProgress</a> progress=null)</td></tr>
+<tr class="separator:a61b99cd7105b00759d70345b060738ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a712e1a5de168e7ee63ac4b80fd49083b" id="r_a712e1a5de168e7ee63ac4b80fd49083b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a712e1a5de168e7ee63ac4b80fd49083b">ArrangeOnCycle</a> (Action&lt; IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html">SlotMove</a> &gt; &gt; relocate)</td></tr>
 <tr class="memdesc:a712e1a5de168e7ee63ac4b80fd49083b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs once per cycle of the unbreakables' clock, with or without unbreakables on the board.  <br /></td></tr>
 <tr class="separator:a712e1a5de168e7ee63ac4b80fd49083b"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -247,8 +247,8 @@ Private Attributes</h2></td></tr>
 <p>The balloon an item cover stands round is its host (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html" title="The balloons item covers stand round now, for views that draw a cover as one body with what it covers...">ICoveredHosts</a>) for as long as the cover holds that shape, and the service holds it in its slot meanwhile (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html" title="A balloon a cover formation (or a ring, at its centre) can stand round and hold where it is,...">IWriteableCoverHost</a>), anchored as the members are, so it stays inside. </p>
 <p>The work is done by plain collaborators it owns, which share its formations: <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html" title="The formations standing on the board and who is in them: hands out formation objects and ids,...">FormationRoster</a> (with <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html" title="Holds the balloon an item cover, or a ring, stands round in its slot (IWriteableCoverHost) for as lon...">CoverHolds</a>), <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html" title="The board&#39;s reshape: picks a template from the catalog (TemplateSelector), hands its parts the standi...">TemplateApplier</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1ToughSnakeKeeper.html" title="Keeps the toughs&#39; one snake (IUnbreakableFormationSettings.ToughSnakes): starts it from the biggest g...">ToughSnakeKeeper</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html" title="Steps a snake, unbreakable or tough, once along the board (SnakeWalk), and answers the board reads ev...">SnakeStepper</a> and <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" title="Turns a ring or a spinner once about its centre (FormationRing, FormationSpinner),...">FormationTurner</a>. The service keeps the clock's entry points and the guard that tells its own moves from a member lost. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a59277ad4a479a6a32cdca5d1f684c9b9" name="a59277ad4a479a6a32cdca5d1f684c9b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a59277ad4a479a6a32cdca5d1f684c9b9">&#9670;&#160;</a></span>UnbreakableFormationService()</h2>
+<a id="a61b99cd7105b00759d70345b060738ad" name="a61b99cd7105b00759d70345b060738ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a61b99cd7105b00759d70345b060738ad">&#9670;&#160;</a></span>UnbreakableFormationService()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -279,7 +279,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html">IUnbreakableCaller</a></td>          <td class="paramname"><span class="paramname"><em>caller</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Formation_1_1IUnbreakableCaller.html">IUnbreakableCaller</a></td>          <td class="paramname"><span class="paramname"><em>caller</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html">ILevelProgress</a></td>          <td class="paramname"><span class="paramname"><em>progress</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
       </table>
   </td>

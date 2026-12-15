@@ -140,6 +140,9 @@ Properties</h2></td></tr>
 <tr class="memitem:ab5c0ad5596ec2193680a896854ae5369" id="r_ab5c0ad5596ec2193680a896854ae5369"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab5c0ad5596ec2193680a896854ae5369">BottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:ab5c0ad5596ec2193680a896854ae5369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a formation never uses, so spawn lines always have room to enter.  <br /></td></tr>
 <tr class="separator:ab5c0ad5596ec2193680a896854ae5369"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49cc2d06a381cacf74aba82abfca6cd8" id="r_a49cc2d06a381cacf74aba82abfca6cd8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49cc2d06a381cacf74aba82abfca6cd8">CompletionBias</a><code> [get]</code></td></tr>
+<tr class="memdesc:a49cc2d06a381cacf74aba82abfca6cd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much the level's completion favours the templates that grow the board, by how much they grow it.  <br /></td></tr>
+<tr class="separator:a49cc2d06a381cacf74aba82abfca6cd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7909bcc38346b71d0414ae7d06ce131a" id="r_a7909bcc38346b71d0414ae7d06ce131a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7909bcc38346b71d0414ae7d06ce131a">Enabled</a><code> [get]</code></td></tr>
 <tr class="separator:a7909bcc38346b71d0414ae7d06ce131a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8cd971a90b91950740d391c9af3d4d3" id="r_ab8cd971a90b91950740d391c9af3d4d3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8cd971a90b91950740d391c9af3d4d3">GiftCoverPreference</a><code> [get]</code></td></tr>
@@ -187,6 +190,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:aec3ac2f6887a4e058177049626f1fb68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a88838cb7d01d1dbde6216d9758885fec" id="r_a88838cb7d01d1dbde6216d9758885fec"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a88838cb7d01d1dbde6216d9758885fec">_bottomClearance</a> = 2</td></tr>
 <tr class="separator:a88838cb7d01d1dbde6216d9758885fec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5b31c430baab0646b63f1a44e6ade153" id="r_a5b31c430baab0646b63f1a44e6ade153"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b31c430baab0646b63f1a44e6ade153">_completionBias</a> = 1f</td></tr>
+<tr class="separator:a5b31c430baab0646b63f1a44e6ade153"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a93acf9f2d01c02dcf4cf2628752908f3" id="r_a93acf9f2d01c02dcf4cf2628752908f3"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93acf9f2d01c02dcf4cf2628752908f3">_enabled</a> = true</td></tr>
 <tr class="separator:a93acf9f2d01c02dcf4cf2628752908f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9a2de710fe31a75df7845e6384a1a15d" id="r_a9a2de710fe31a75df7845e6384a1a15d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a2de710fe31a75df7845e6384a1a15d">_giftCoverPreference</a> = 2f</td></tr>
@@ -270,6 +275,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._bottomClearance = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5b31c430baab0646b63f1a44e6ade153" name="a5b31c430baab0646b63f1a44e6ade153"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b31c430baab0646b63f1a44e6ade153">&#9670;&#160;</a></span>_completionBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._completionBias = 1f</td>
         </tr>
       </table>
   </td>
@@ -647,6 +674,33 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a49cc2d06a381cacf74aba82abfca6cd8" name="a49cc2d06a381cacf74aba82abfca6cd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49cc2d06a381cacf74aba82abfca6cd8">&#9670;&#160;</a></span>CompletionBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings.CompletionBias</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much the level's completion favours the templates that grow the board, by how much they grow it. </p>
+<p>It adds to <a class="el" href="#a2cad0f090c9e9bdb584f1be29a595dd1" title="How much each reshape that leaves the board no bigger favours the templates that grow it,...">GrowthBias</a>'s pull: a template that brings n unbreakables more weighs (1 + (this × completion, 0 to 1, + that pull) × n) times its own weight. 0: the level's completion makes no difference. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af0a5cd4364a607c15046388780ffb79d">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
 <a id="a7909bcc38346b71d0414ae7d06ce131a" name="a7909bcc38346b71d0414ae7d06ce131a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7909bcc38346b71d0414ae7d06ce131a">&#9670;&#160;</a></span>Enabled</h2>
 
@@ -719,7 +773,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight. </p>
-<p>0: the weights alone. </p>
+<p>0: the board's size makes no difference. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aced534e15232fc0fa6dd0661ef72c4a8">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
 

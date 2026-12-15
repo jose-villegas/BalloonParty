@@ -1,5 +1,11 @@
 var NAVTREEINDEX69 =
 {
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#aa35fe48e122a09a54462754e64911ad3":[5,0,0,6,20,1],
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#aa35fe48e122a09a54462754e64911ad3":[6,0,0,6,20,1],
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#abf18195fbf25281dfb39d595558cd61f":[5,0,0,6,20,2],
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#abf18195fbf25281dfb39d595558cd61f":[6,0,0,6,20,2],
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ac84be211dd198c29be04fbc860708884":[5,0,0,6,20,0],
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ac84be211dd198c29be04fbc860708884":[6,0,0,6,20,0],
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ac9cc573bae12930ccb06f867ea7a55f9":[5,0,0,6,20,6],
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ac9cc573bae12930ccb06f867ea7a55f9":[6,0,0,6,20,6],
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#ad6d1de178ce3bbc0052c8d6f51613e4e":[5,0,0,6,20,15],
@@ -243,11 +249,5 @@ var NAVTREEINDEX69 =
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html#adcc9a10549d3bc997a748af9c7765d0f":[5,0,0,6,5,0,3,6],
 "classBalloonParty_1_1Game_1_1HeadsUp_1_1Routing_1_1ProgressHeadsUpRouter.html#adcc9a10549d3bc997a748af9c7765d0f":[6,0,0,6,5,0,3,6],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html":[5,0,0,6,6,0],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html":[6,0,0,6,6,0],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a51771533121d50ffda6a40277086093e":[5,0,0,6,6,0,5],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a51771533121d50ffda6a40277086093e":[6,0,0,6,6,0,5],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a75e9de12fa0d6e027d5d74e48ae44aea":[5,0,0,6,6,0,1],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a75e9de12fa0d6e027d5d74e48ae44aea":[6,0,0,6,6,0,1],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a87eaf146cf2814909f6a038ef0eee7cb":[5,0,0,6,6,0,0],
-"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a87eaf146cf2814909f6a038ef0eee7cb":[6,0,0,6,6,0,0]
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html":[6,0,0,6,6,0]
 };

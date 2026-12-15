@@ -1,6 +1,7 @@
 var structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery =
 [
-    [ "TemplateQuery", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a6d9ce0ddcf7405777d1c6b67c0992363", null ],
+    [ "TemplateQuery", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a17ec13147d2b63d180eb05fa7145ca9b", null ],
+    [ "Completion", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a89c978e1e3abc291110cbba76ec6443c", null ],
     [ "Level", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a90ab3e3ecd6c221bf0f0bc81112ffa30", null ],
     [ "MaxCalls", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a929e31e6cb9813584e3034f586128f8b", null ],
     [ "ReshapesWithoutGrowth", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a483baf0f9bc38d1bebf7e8f551626b04", null ],

@@ -1,5 +1,15 @@
 var NAVTREEINDEX166 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a0da7151418a7189b74382b3d7b9e1ca1":[5,0,0,15,0,26,2],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a0da7151418a7189b74382b3d7b9e1ca1":[6,0,0,15,0,26,2],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a13b7485907ca7c83893f04b089026a98":[5,0,0,15,0,26,15],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a13b7485907ca7c83893f04b089026a98":[6,0,0,15,0,26,15],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a17bafef32f3d440d78139d4898eb83e2":[5,0,0,15,0,26,19],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a17bafef32f3d440d78139d4898eb83e2":[6,0,0,15,0,26,19],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a192287adec40b1f92186231ea514b0c4":[5,0,0,15,0,26,24],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a192287adec40b1f92186231ea514b0c4":[6,0,0,15,0,26,24],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a1d7597fca7e0187551b8b70eefd77c07":[5,0,0,15,0,26,16],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a1d7597fca7e0187551b8b70eefd77c07":[6,0,0,15,0,26,16],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a236dfcc6299d64faa1080e853de8c59a":[5,0,0,15,0,26,17],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a236dfcc6299d64faa1080e853de8c59a":[6,0,0,15,0,26,17],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeTuning.html#a2e0115992950e530e0b6cb5e03b9526f":[5,0,0,15,0,26,10],
@@ -239,15 +249,5 @@ var NAVTREEINDEX166 =
 "structBalloonParty_1_1Solver_1_1ColorProfile.html#a10db03ea1fe533d0ceafa39422863a4b":[5,0,0,16,1,1],
 "structBalloonParty_1_1Solver_1_1ColorProfile.html#a10db03ea1fe533d0ceafa39422863a4b":[6,0,0,16,1,1],
 "structBalloonParty_1_1Solver_1_1ColorProfile.html#a29c6a6e0d7a78917906e23f1e7d02d04":[5,0,0,16,1,2],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#a29c6a6e0d7a78917906e23f1e7d02d04":[6,0,0,16,1,2],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#afb96aba372ec349615dc726f5f0dca91":[5,0,0,16,1,0],
-"structBalloonParty_1_1Solver_1_1ColorProfile.html#afb96aba372ec349615dc726f5f0dca91":[6,0,0,16,1,0],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html":[5,0,0,16,2],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html":[6,0,0,16,2],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a12634ca24b86602ca5823948a3b6ab87":[5,0,0,16,2,0],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a12634ca24b86602ca5823948a3b6ab87":[6,0,0,16,2,0],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a14184ca30373fee05a6fb1b2448b71dd":[5,0,0,16,2,1],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a14184ca30373fee05a6fb1b2448b71dd":[6,0,0,16,2,1],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a6b552737640998745750e8ba2f68126d":[5,0,0,16,2,2],
-"structBalloonParty_1_1Solver_1_1ItemProfile.html#a6b552737640998745750e8ba2f68126d":[6,0,0,16,2,2]
+"structBalloonParty_1_1Solver_1_1ColorProfile.html#a29c6a6e0d7a78917906e23f1e7d02d04":[6,0,0,16,1,2]
 };

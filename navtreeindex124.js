@@ -1,5 +1,11 @@
 var NAVTREEINDEX124 =
 {
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a1dee919f96e520c333b4f5dced940661":[5,0,0,18,3,1,15],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a1dee919f96e520c333b4f5dced940661":[6,0,0,18,3,1,15],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a2f717fbc6fb2a21c50499f2b7b132d8d":[5,0,0,18,3,1,1],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a2f717fbc6fb2a21c50499f2b7b132d8d":[6,0,0,18,3,1,1],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a3b267ed85f92a9c6cde4328d93318182":[5,0,0,18,3,1,2],
+"classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a3b267ed85f92a9c6cde4328d93318182":[6,0,0,18,3,1,2],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a4f20319df6ec6936fe176daa9581b68f":[5,0,0,18,3,1,4],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a4f20319df6ec6936fe176daa9581b68f":[6,0,0,18,3,1,4],
 "classBalloonParty_1_1UI_1_1Danger_1_1DangerHeartLossView.html#a540156b3f223615b326ad20eb549414d":[5,0,0,18,3,1,16],
@@ -243,11 +249,5 @@ var NAVTREEINDEX124 =
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3cf7bd7c3d54458714c75d1d0318067a":[5,0,0,18,5,0,6],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3cf7bd7c3d54458714c75d1d0318067a":[6,0,0,18,5,0,6],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a481859440795e74a9e61d9e4c781b1c2":[5,0,0,18,5,0,43],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a481859440795e74a9e61d9e4c781b1c2":[6,0,0,18,5,0,43],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[5,0,0,18,5,0,3],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[6,0,0,18,5,0,3],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5cd0946d43ec3ff5b3ba6c9aff3e957a":[5,0,0,18,5,0,5],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5cd0946d43ec3ff5b3ba6c9aff3e957a":[6,0,0,18,5,0,5],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a6891cc9e44683a290a2c0e03331eabf8":[5,0,0,18,5,0,21],
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a6891cc9e44683a290a2c0e03331eabf8":[6,0,0,18,5,0,21]
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a481859440795e74a9e61d9e4c781b1c2":[6,0,0,18,5,0,43]
 };

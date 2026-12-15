@@ -1,5 +1,11 @@
 var NAVTREEINDEX71 =
 {
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a013499260915ba7126bd6bc79e4d3f64":[5,0,0,6,31,16],
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a013499260915ba7126bd6bc79e4d3f64":[6,0,0,6,31,16],
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a08545a01a2202aa907ca1c1a0bb1a282":[5,0,0,6,31,11],
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a08545a01a2202aa907ca1c1a0bb1a282":[6,0,0,6,31,11],
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a19f804f0b21f42ca6bdc478cdc36ee3f":[5,0,0,6,31,17],
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a19f804f0b21f42ca6bdc478cdc36ee3f":[6,0,0,6,31,17],
 "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d":[5,0,0,6,31,5],
 "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d":[6,0,0,6,31,5],
 "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a213e9d57d664800031303c026862f5e7":[5,0,0,6,31,13],
@@ -243,11 +249,5 @@ var NAVTREEINDEX71 =
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a387d9cbc91052b6bcd7c87675ec9a9ea":[5,0,0,6,7,8,20],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a387d9cbc91052b6bcd7c87675ec9a9ea":[6,0,0,6,7,8,20],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a41b6b54d64665072cee6d1c64935cbf4":[5,0,0,6,7,8,21],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a41b6b54d64665072cee6d1c64935cbf4":[6,0,0,6,7,8,21],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a60b7ae130213d076de5ee0c48ed2a215":[5,0,0,6,7,8,4],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a60b7ae130213d076de5ee0c48ed2a215":[6,0,0,6,7,8,4],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a651895ab06fb9a530bd9ffdc3637a7a2":[5,0,0,6,7,8,22],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a651895ab06fb9a530bd9ffdc3637a7a2":[6,0,0,6,7,8,22],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a7fb90eddd8f01f544c2da163f3118989":[5,0,0,6,7,8,14],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a7fb90eddd8f01f544c2da163f3118989":[6,0,0,6,7,8,14]
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a41b6b54d64665072cee6d1c64935cbf4":[6,0,0,6,7,8,21]
 };

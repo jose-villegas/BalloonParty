@@ -1,5 +1,11 @@
 var NAVTREEINDEX125 =
 {
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[5,0,0,18,5,0,3],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[6,0,0,18,5,0,3],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5cd0946d43ec3ff5b3ba6c9aff3e957a":[5,0,0,18,5,0,5],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5cd0946d43ec3ff5b3ba6c9aff3e957a":[6,0,0,18,5,0,5],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a6891cc9e44683a290a2c0e03331eabf8":[5,0,0,18,5,0,21],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a6891cc9e44683a290a2c0e03331eabf8":[6,0,0,18,5,0,21],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a733510da400d110a7c2104de066972c8":[5,0,0,18,5,0,22],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a733510da400d110a7c2104de066972c8":[6,0,0,18,5,0,22],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a784cf5098ee3796e76f3f37571d0c90c":[5,0,0,18,5,0,36],
@@ -243,11 +249,5 @@ var NAVTREEINDEX125 =
 "classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html":[5,0,0,18,6,2],
 "classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html":[6,0,0,18,6,2],
 "classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a0cc59bab04561947f17b6b4304c42900":[5,0,0,18,6,2,5],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a0cc59bab04561947f17b6b4304c42900":[6,0,0,18,6,2,5],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a155405173e500033ed6649af81221df8":[5,0,0,18,6,2,4],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a155405173e500033ed6649af81221df8":[6,0,0,18,6,2,4],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a16ad6246fb8f0aa091daca7cb8873cbf":[5,0,0,18,6,2,8],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a16ad6246fb8f0aa091daca7cb8873cbf":[6,0,0,18,6,2,8],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a1e727be3fb6f054009dcbb62a9a5de92":[5,0,0,18,6,2,12],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a1e727be3fb6f054009dcbb62a9a5de92":[6,0,0,18,6,2,12]
+"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a0cc59bab04561947f17b6b4304c42900":[6,0,0,18,6,2,5]
 };

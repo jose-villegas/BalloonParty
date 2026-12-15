@@ -1,5 +1,13 @@
 var NAVTREEINDEX147 =
 {
+"plan_bubble_cluster_hit_feedback.html#autotoc_md401":[3,2,0,6,0],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md402":[3,2,0,6,1],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md403":[3,2,0,6,2],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md404":[3,2,0,6,3],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md406":[3,2,0,7],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md408":[3,2,0,8],
+"plan_bubble_cluster_hit_feedback.html#autotoc_md410":[3,2,0,9],
+"plan_card_reveal.html":[3,23],
 "plan_card_reveal.html#autotoc_md411":[3,23,0],
 "plan_card_reveal.html#autotoc_md413":[3,23,0,0],
 "plan_card_reveal.html#autotoc_md414":[3,23,0,1],
@@ -241,13 +249,5 @@ var NAVTREEINDEX147 =
 "plan_grid_actor_expansion.html#autotoc_md711":[3,3,0,2,5,0],
 "plan_grid_actor_expansion.html#autotoc_md712":[3,3,0,2,5,1],
 "plan_grid_actor_expansion.html#autotoc_md714":[3,3,0,2,6],
-"plan_grid_actor_expansion.html#autotoc_md715":[3,3,0,2,6,0],
-"plan_grid_actor_expansion.html#autotoc_md716":[3,3,0,2,6,1],
-"plan_grid_actor_expansion.html#autotoc_md717":[3,3,0,2,6,2],
-"plan_grid_actor_expansion.html#autotoc_md718":[3,3,0,2,6,3],
-"plan_grid_actor_expansion.html#autotoc_md719":[3,3,0,2,6,4],
-"plan_grid_actor_expansion.html#autotoc_md720":[3,3,0,2,6,5],
-"plan_grid_actor_expansion.html#autotoc_md722":[3,3,0,2,7],
-"plan_grid_actor_expansion.html#autotoc_md723":[3,3,0,2,7,0],
-"plan_grid_actor_expansion.html#autotoc_md724":[3,3,0,2,7,1]
+"plan_grid_actor_expansion.html#autotoc_md715":[3,3,0,2,6,0]
 };

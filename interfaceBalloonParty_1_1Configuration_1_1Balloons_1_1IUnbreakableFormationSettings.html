@@ -135,6 +135,9 @@ Properties</h2></td></tr>
 <tr class="memitem:abf9e9826d99af0a92744527a179189d9" id="r_abf9e9826d99af0a92744527a179189d9"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf9e9826d99af0a92744527a179189d9">BottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:abf9e9826d99af0a92744527a179189d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a formation never uses, so spawn lines always have room to enter.  <br /></td></tr>
 <tr class="separator:abf9e9826d99af0a92744527a179189d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0a5cd4364a607c15046388780ffb79d" id="r_af0a5cd4364a607c15046388780ffb79d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0a5cd4364a607c15046388780ffb79d">CompletionBias</a><code> [get]</code></td></tr>
+<tr class="memdesc:af0a5cd4364a607c15046388780ffb79d"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much the level's completion favours the templates that grow the board, by how much they grow it.  <br /></td></tr>
+<tr class="separator:af0a5cd4364a607c15046388780ffb79d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84106b8faf66b27add61798fa20625ef" id="r_a84106b8faf66b27add61798fa20625ef"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84106b8faf66b27add61798fa20625ef">Enabled</a><code> [get]</code></td></tr>
 <tr class="separator:a84106b8faf66b27add61798fa20625ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0132b253190bfa0bd75e94bc057e36b9" id="r_a0132b253190bfa0bd75e94bc057e36b9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0132b253190bfa0bd75e94bc057e36b9">GiftCoverPreference</a><code> [get]</code></td></tr>
@@ -256,6 +259,33 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="af0a5cd4364a607c15046388780ffb79d" name="af0a5cd4364a607c15046388780ffb79d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0a5cd4364a607c15046388780ffb79d">&#9670;&#160;</a></span>CompletionBias</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings.CompletionBias</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much the level's completion favours the templates that grow the board, by how much they grow it. </p>
+<p>It adds to <a class="el" href="#aced534e15232fc0fa6dd0661ef72c4a8" title="How much each reshape that leaves the board no bigger favours the templates that grow it,...">GrowthBias</a>'s pull: a template that brings n unbreakables more weighs (1 + (this × completion, 0 to 1, + that pull) × n) times its own weight. 0: the level's completion makes no difference. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a49cc2d06a381cacf74aba82abfca6cd8">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
 <a id="a84106b8faf66b27add61798fa20625ef" name="a84106b8faf66b27add61798fa20625ef"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a84106b8faf66b27add61798fa20625ef">&#9670;&#160;</a></span>Enabled</h2>
 
@@ -328,7 +358,7 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>How much each reshape that leaves the board no bigger favours the templates that grow it, by how much they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth × n) times its own weight. </p>
-<p>0: the weights alone. </p>
+<p>0: the board's size makes no difference. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a2cad0f090c9e9bdb584f1be29a595dd1">BalloonParty.Configuration.Balloons.UnbreakableFormationSettings</a>.</p>
 

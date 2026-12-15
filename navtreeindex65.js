@@ -1,5 +1,11 @@
 var NAVTREEINDEX65 =
 {
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#af8acf7e4269ba9dee795c7fb51435671":[5,0,0,6,0,0,3],
+"classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html#af8acf7e4269ba9dee795c7fb51435671":[6,0,0,6,0,0,3],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html":[5,0,0,6,0,1],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html":[6,0,0,6,0,1],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a017685f227054f9a3c23ea188130d388":[5,0,0,6,0,1,13],
+"classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a017685f227054f9a3c23ea188130d388":[6,0,0,6,0,1,13],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a1d688290837f1b472e654877fa018a51":[5,0,0,6,0,1,0],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a1d688290837f1b472e654877fa018a51":[6,0,0,6,0,1,0],
 "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html#a2a5b47be3ed44bf39bbb60b2b2b0e420":[5,0,0,6,0,1,14],
@@ -243,11 +249,5 @@ var NAVTREEINDEX65 =
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#aced2faf1f4e3638f99fee5fcf731d57e":[5,0,0,6,1,1,5],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#aced2faf1f4e3638f99fee5fcf731d57e":[6,0,0,6,1,1,5],
 "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#acf4883c6ad6b15bea9cb7d6d176dd114":[5,0,0,6,1,1,0],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#acf4883c6ad6b15bea9cb7d6d176dd114":[6,0,0,6,1,1,0],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad0626894ffb8799a0636248cb5fe42e9":[5,0,0,6,1,1,18],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad0626894ffb8799a0636248cb5fe42e9":[6,0,0,6,1,1,18],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad3a774f88dfa6a9307612e9e4d4bd1d9":[5,0,0,6,1,1,6],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad3a774f88dfa6a9307612e9e4d4bd1d9":[6,0,0,6,1,1,6],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad8606a7469e79115a773bd5b61684a24":[5,0,0,6,1,1,15],
-"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#ad8606a7469e79115a773bd5b61684a24":[6,0,0,6,1,1,15]
+"classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealController.html#acf4883c6ad6b15bea9cb7d6d176dd114":[6,0,0,6,1,1,0]
 };

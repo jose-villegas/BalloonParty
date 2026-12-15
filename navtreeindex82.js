@@ -1,5 +1,11 @@
 var NAVTREEINDEX82 =
 {
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#aac068daabdf0b0a0c761c322f6675b81":[5,0,0,6,12,5,32],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#aac068daabdf0b0a0c761c322f6675b81":[6,0,0,6,12,5,32],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ab44fddd81fc8ab7bd9b53f04d85d8984":[5,0,0,6,12,5,9],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ab44fddd81fc8ab7bd9b53f04d85d8984":[6,0,0,6,12,5,9],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ab6bf1f506e233830f7217f55f1a5a25d":[5,0,0,6,12,5,72],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ab6bf1f506e233830f7217f55f1a5a25d":[6,0,0,6,12,5,72],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#abd2248656aae0efac4a937b9b5866dff":[5,0,0,6,12,5,62],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#abd2248656aae0efac4a937b9b5866dff":[6,0,0,6,12,5,62],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#ac23022848a26d4f1c861b5d1b42d443c":[5,0,0,6,12,5,21],
@@ -243,11 +249,5 @@ var NAVTREEINDEX82 =
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a6c8ff2ad0965891ce8f32f608de2b2d4":[5,0,0,8,15,2],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a6c8ff2ad0965891ce8f32f608de2b2d4":[6,0,0,8,15,2],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a7cebd1840a7a050b4a51d67626df028a":[5,0,0,8,15,1],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#a7cebd1840a7a050b4a51d67626df028a":[6,0,0,8,15,1],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#a8e4e107fd6a32efae9602b239f3f5c2c":[5,0,0,8,15,9],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#a8e4e107fd6a32efae9602b239f3f5c2c":[6,0,0,8,15,9],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#a951704c43c86a5490a620e61c764d485":[5,0,0,8,15,7],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#a951704c43c86a5490a620e61c764d485":[6,0,0,8,15,7],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#ac557a8c3e54036c1b4882f948f608f73":[5,0,0,8,15,0],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#ac557a8c3e54036c1b4882f948f608f73":[6,0,0,8,15,0]
+"classBalloonParty_1_1Item_1_1ItemActivator.html#a7cebd1840a7a050b4a51d67626df028a":[6,0,0,8,15,1]
 };

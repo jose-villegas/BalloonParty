@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier =
 [
-    [ "TemplateApplier", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a48deb9ff21aa65c4c86eb42a9db445f3", null ],
+    [ "TemplateApplier", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#afd619b9a58c5feb1828b396194c165f4", null ],
     [ "ApplyTemplate", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a73139cd12152fe85a79b12ffcd6b8050", null ],
     [ "CallUnbreakables", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a4be24f76bd9d3db66884754f9fef299c", null ],
     [ "Catalog", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a87d00a28c5195e28f7c04f537bbb2059", null ],
@@ -35,6 +35,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier =
     [ "_partFormations", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#aba7b19dc93bb1836bad61ef9dbd18c75", null ],
     [ "_pickIndex", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ab4924c82b12ba9afcf5362fb41dffdc5", null ],
     [ "_plan", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a9ee3af1dd3ec64596fdbb45d8f0fbc2f", null ],
+    [ "_progress", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a22a954cdb1e81cccd0b77b4d407a360b", null ],
     [ "_random01", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a58f6c3a2a2b7704dc512c2729b43c8d5", null ],
     [ "_reshapesWithoutGrowth", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ae7089ed3069722d8162b40888330a602", null ],
     [ "_retiring", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a40f0bb5c96b3d8fcda1c8a26112b6875", null ],

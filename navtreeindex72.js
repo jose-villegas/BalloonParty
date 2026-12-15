@@ -1,5 +1,11 @@
 var NAVTREEINDEX72 =
 {
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a60b7ae130213d076de5ee0c48ed2a215":[5,0,0,6,7,8,4],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a60b7ae130213d076de5ee0c48ed2a215":[6,0,0,6,7,8,4],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a651895ab06fb9a530bd9ffdc3637a7a2":[5,0,0,6,7,8,22],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a651895ab06fb9a530bd9ffdc3637a7a2":[6,0,0,6,7,8,22],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a7fb90eddd8f01f544c2da163f3118989":[5,0,0,6,7,8,14],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a7fb90eddd8f01f544c2da163f3118989":[6,0,0,6,7,8,14],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a883c1ff24c8741d368211495e3100b87":[5,0,0,6,7,8,15],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a883c1ff24c8741d368211495e3100b87":[6,0,0,6,7,8,15],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a8bb9940dd07fa18c06113fefcdd26797":[5,0,0,6,7,8,33],
@@ -243,11 +249,5 @@ var NAVTREEINDEX72 =
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a4c484dea875655215b8ef8dd05babe67":[5,0,0,6,8,7,1],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a4c484dea875655215b8ef8dd05babe67":[6,0,0,6,8,7,1],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a4c941de5b82aa5d6d7a40c03d22b2fe8":[5,0,0,6,8,7,15],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a4c941de5b82aa5d6d7a40c03d22b2fe8":[6,0,0,6,8,7,15],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a79ec3b83c05f2106b62081dba13d0e9b":[5,0,0,6,8,7,23],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a79ec3b83c05f2106b62081dba13d0e9b":[6,0,0,6,8,7,23],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7aedd59f89d3c03ca453d72e916116fb":[5,0,0,6,8,7,30],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7aedd59f89d3c03ca453d72e916116fb":[6,0,0,6,8,7,30],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7e490dd6a1383f974e851bd9f5cc0191":[5,0,0,6,8,7,10],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a7e490dd6a1383f974e851bd9f5cc0191":[6,0,0,6,8,7,10]
+"classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#a4c941de5b82aa5d6d7a40c03d22b2fe8":[6,0,0,6,8,7,15]
 };

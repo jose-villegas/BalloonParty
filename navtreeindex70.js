@@ -1,5 +1,11 @@
 var NAVTREEINDEX70 =
 {
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a51771533121d50ffda6a40277086093e":[5,0,0,6,6,0,5],
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a51771533121d50ffda6a40277086093e":[6,0,0,6,6,0,5],
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a75e9de12fa0d6e027d5d74e48ae44aea":[5,0,0,6,6,0,1],
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a75e9de12fa0d6e027d5d74e48ae44aea":[6,0,0,6,6,0,1],
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a87eaf146cf2814909f6a038ef0eee7cb":[5,0,0,6,6,0,0],
+"classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#a87eaf146cf2814909f6a038ef0eee7cb":[6,0,0,6,6,0,0],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#acc2cc676c92d5f459b56e3559b80d668":[5,0,0,6,6,0,4],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#acc2cc676c92d5f459b56e3559b80d668":[6,0,0,6,6,0,4],
 "classBalloonParty_1_1Game_1_1Health_1_1HeartTrailTracker.html#ad06573d449e9574902ba2d028eac7051":[5,0,0,6,6,0,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX70 =
 "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ae4d99f2e24a7ddb1bde03af9658b1721":[5,0,0,6,30,0],
 "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ae4d99f2e24a7ddb1bde03af9658b1721":[6,0,0,6,30,0],
 "classBalloonParty_1_1Game_1_1LaunchChoiceView.html":[5,0,0,6,31],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html":[6,0,0,6,31],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a013499260915ba7126bd6bc79e4d3f64":[5,0,0,6,31,16],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a013499260915ba7126bd6bc79e4d3f64":[6,0,0,6,31,16],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a08545a01a2202aa907ca1c1a0bb1a282":[5,0,0,6,31,11],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a08545a01a2202aa907ca1c1a0bb1a282":[6,0,0,6,31,11],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a19f804f0b21f42ca6bdc478cdc36ee3f":[5,0,0,6,31,17],
-"classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a19f804f0b21f42ca6bdc478cdc36ee3f":[6,0,0,6,31,17]
+"classBalloonParty_1_1Game_1_1LaunchChoiceView.html":[6,0,0,6,31]
 };
