@@ -1,5 +1,9 @@
 var NAVTREEINDEX148 =
 {
+"plan_audio.html#autotoc_md362":[3,15,0,4],
+"plan_audio.html#autotoc_md364":[3,15,0,5],
+"plan_audio.html#autotoc_md366":[3,15,0,6],
+"plan_audio.html#autotoc_md367":[3,15,0,6,0],
 "plan_audio.html#autotoc_md368":[3,15,0,6,1],
 "plan_audio.html#autotoc_md369":[3,15,0,6,2],
 "plan_audio.html#autotoc_md370":[3,15,0,6,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX148 =
 "plan_gameplay_telemetry.html#autotoc_md675":[3,13,0,5,0],
 "plan_gameplay_telemetry.html#autotoc_md676":[3,13,0,5,0,0],
 "plan_gameplay_telemetry.html#autotoc_md677":[3,13,0,5,0,1],
-"plan_gameplay_telemetry.html#autotoc_md678":[3,13,0,5,1],
-"plan_gameplay_telemetry.html#autotoc_md680":[3,13,0,6],
-"plan_grid_actor_expansion.html":[3,3],
-"plan_grid_actor_expansion.html#autotoc_md681":[3,3,0],
-"plan_grid_actor_expansion.html#autotoc_md683":[3,3,0,0]
+"plan_gameplay_telemetry.html#autotoc_md678":[3,13,0,5,1]
 };

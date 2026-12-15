@@ -1,5 +1,9 @@
 var NAVTREEINDEX131 =
 {
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a0e587cba284fabb37c248f198136886f":[6,0,0,18,26,8],
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a177411091c75694478f3c98dbdc48cf8":[5,0,0,18,26,6],
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a177411091c75694478f3c98dbdc48cf8":[6,0,0,18,26,6],
+"classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3350005a1736a41444cc04a168ba45bb":[5,0,0,18,26,9],
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3350005a1736a41444cc04a168ba45bb":[6,0,0,18,26,9],
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3fecf383d549211f7feb00e53789940b":[5,0,0,18,26,7],
 "classBalloonParty_1_1UI_1_1TimeOfDaySwap.html#a3fecf383d549211f7feb00e53789940b":[6,0,0,18,26,7],
@@ -245,9 +249,5 @@ var NAVTREEINDEX131 =
 "editor_bush.html#autotoc_md153":[4,0,2,1],
 "editor_bush.html#autotoc_md154":[4,0,3],
 "files.html":[7,0],
-"functions.html":[6,3,0],
-"functions.html":[6,3,0,0],
-"functions_a.html":[6,3,0,1],
-"functions_b.html":[6,3,0,2],
-"functions_c.html":[6,3,0,3]
+"functions.html":[6,3,0]
 };

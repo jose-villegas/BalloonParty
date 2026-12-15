@@ -1,5 +1,9 @@
 var NAVTREEINDEX152 =
 {
+"structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#a33bed9ab27e05f782b142b18e6a1e303":[5,0,0,1,2,5,3],
+"structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#a33bed9ab27e05f782b142b18e6a1e303":[6,0,0,1,2,5,3],
+"structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#a8ab46ebb0882b5b29a59706676b0eb64":[5,0,0,1,2,5,1],
+"structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#a8ab46ebb0882b5b29a59706676b0eb64":[6,0,0,1,2,5,1],
 "structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#ab088b51374afac16b606801738a44307":[5,0,0,1,2,5,2],
 "structBalloonParty_1_1Balloon_1_1Model_1_1ColorSource.html#ab088b51374afac16b606801738a44307":[6,0,0,1,2,5,2],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html":[5,0,0,1,3,12],
@@ -245,9 +249,5 @@ var NAVTREEINDEX152 =
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a67f3c5c1905caa09c9194ce721a4193a":[5,0,0,3,13,20],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a67f3c5c1905caa09c9194ce721a4193a":[6,0,0,3,13,20],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a70e6c028371335c51551f9f53a8412b8":[5,0,0,3,13,1],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a70e6c028371335c51551f9f53a8412b8":[6,0,0,3,13,1],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a79a41d6c018ae094b4dd0b391af51a7d":[5,0,0,3,13,7],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a79a41d6c018ae094b4dd0b391af51a7d":[6,0,0,3,13,7],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a7c8853b7fcd9c9c38ef795bdfe771ce6":[5,0,0,3,13,0],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a7c8853b7fcd9c9c38ef795bdfe771ce6":[6,0,0,3,13,0]
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a70e6c028371335c51551f9f53a8412b8":[6,0,0,3,13,1]
 };

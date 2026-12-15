@@ -1,5 +1,9 @@
 var NAVTREEINDEX126 =
 {
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3c1dfb313621b8add3418de05756ffff":[6,0,0,18,5,0,41],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3cf7bd7c3d54458714c75d1d0318067a":[5,0,0,18,5,0,6],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a3cf7bd7c3d54458714c75d1d0318067a":[6,0,0,18,5,0,6],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a481859440795e74a9e61d9e4c781b1c2":[5,0,0,18,5,0,43],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a481859440795e74a9e61d9e4c781b1c2":[6,0,0,18,5,0,43],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[5,0,0,18,5,0,3],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a5180f6fa5b1fa5bf8f147a38209a5109":[6,0,0,18,5,0,3],
@@ -245,9 +249,5 @@ var NAVTREEINDEX126 =
 "classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a1c6c137be83ab243f7c90ff255c9ec83":[6,0,0,18,6,1,2],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a683f1c60cf9bf3db0ebfeb6a90f0c20f":[5,0,0,18,6,1,0],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#a683f1c60cf9bf3db0ebfeb6a90f0c20f":[6,0,0,18,6,1,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#ae02d80e3e41e349eee4ab879322be110":[5,0,0,18,6,1,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#ae02d80e3e41e349eee4ab879322be110":[6,0,0,18,6,1,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html":[5,0,0,18,6,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html":[6,0,0,18,6,2],
-"classBalloonParty_1_1UI_1_1Health_1_1HeartTrailController.html#a0cc59bab04561947f17b6b4304c42900":[5,0,0,18,6,2,5]
+"classBalloonParty_1_1UI_1_1Health_1_1HealthUILifetimeScope.html#ae02d80e3e41e349eee4ab879322be110":[5,0,0,18,6,1,1]
 };

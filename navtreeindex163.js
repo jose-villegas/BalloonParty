@@ -1,5 +1,9 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html":[5,0,0,14,7,28],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html":[6,0,0,14,7,28],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a179dc3a8afd8ca5660b392569b2a74d9":[5,0,0,14,7,28,6],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a179dc3a8afd8ca5660b392569b2a74d9":[6,0,0,14,7,28,6],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a2386bbf78e5d0089227b080715ffb7bb":[5,0,0,14,7,28,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a2386bbf78e5d0089227b080715ffb7bb":[6,0,0,14,7,28,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a3a64bacbd297cbbbcb6eab0935379850":[5,0,0,14,7,28,5],
@@ -245,9 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html#ad8aa19a501c10c649c8f7bbc82aadb8f":[5,0,0,14,7,51,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html#ad8aa19a501c10c649c8f7bbc82aadb8f":[6,0,0,14,7,51,2],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html":[5,0,0,14,7,52],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html":[6,0,0,14,7,52],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html":[5,0,0,14,7,53],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html":[6,0,0,14,7,53],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a5a183fb7d135213880a8bf7b0bb36104":[5,0,0,14,7,53,1],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a5a183fb7d135213880a8bf7b0bb36104":[6,0,0,14,7,53,1]
+"structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html":[6,0,0,14,7,52]
 };
