@@ -169,9 +169,6 @@ namespace BalloonParty.Game
 
             // Core audio (SfxService, voice pool, bank config) — app-wide so any scene can play sounds.
             builder.RegisterAudioCore(_soundBank, _sfxVoicePrefab, _audioMixerSettings);
-
-            // Inject ISoundPlayer into any UiSfxEmitter instances already in the scene.
-            builder.RegisterBuildCallback(InjectUiSfxEmitters);
         }
 
         private void InjectEffectsMaps(IObjectResolver resolver)
@@ -179,14 +176,6 @@ namespace BalloonParty.Game
             foreach (var compositor in GetComponentsInChildren<EffectsMapCompositor>(true))
             {
                 resolver.Inject(compositor);
-            }
-        }
-
-        private static void InjectUiSfxEmitters(IObjectResolver resolver)
-        {
-            foreach (var emitter in FindObjectsByType<Audio.View.UiSfxEmitter>())
-            {
-                resolver.Inject(emitter);
             }
         }
     }

@@ -32,6 +32,7 @@ namespace BalloonParty.Game
         protected override void Configure(IContainerBuilder builder)
         {
             IntroVideoLog.Warn = message => Log.Warn("Launch", message);
+            builder.RegisterBuildCallback(GameScopeRegistration.InjectUiSfxEmitters);
             if (_introView != null)
             {
                 builder.RegisterComponent(_introView);

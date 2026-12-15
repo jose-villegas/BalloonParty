@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using BalloonParty.Audio;
+using BalloonParty.Audio.View;
 using BalloonParty.UI;
 using Shared.Localization;
 using TMPro;
@@ -348,6 +350,19 @@ namespace BalloonParty.Editor
             var fields = new SerializedObject(localized);
             fields.FindProperty("source").enumValueIndex = (int)source;
             fields.FindProperty("key").stringValue = key;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>The sound a press of this button makes, the same for all of them.</summary>
+        internal static void PressSound(GameObject button)
+        {
+            if (!button.TryGetComponent<UiSfxEmitter>(out var emitter))
+            {
+                emitter = button.AddComponent<UiSfxEmitter>();
+            }
+
+            var fields = new SerializedObject(emitter);
+            fields.FindProperty("_soundId").intValue = (int)GameSoundId.UiConfirm;
             fields.ApplyModifiedPropertiesWithoutUndo();
         }
 

@@ -157,6 +157,7 @@ namespace BalloonParty.Editor
             Ensure<GraphicRaycaster>(badge.gameObject);
             var view = Ensure<SettingsButtonView>(badge.gameObject);
             var press = Ensure<ScaleDownButton>(badge.gameObject);
+            PressSound(badge.gameObject);
             var fields = new SerializedObject(press);
             fields.FindProperty("_target").objectReferenceValue = badge;
             fields.FindProperty("_targetScale").vector3Value = PressedScale;

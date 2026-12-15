@@ -19,7 +19,8 @@ always means something happened.
 | An unbreakable broken | A heavy knock (`Thud`) |
 | A heart gift | A long, warm swell (`SlowRise`) |
 | A golden gift | A bright swell (`QuickRise`) |
-| A rainbow or a disco ball | A whirl (`Spin`), stronger for the disco ball |
+| A disco ball | A whirl (`Spin`) at full strength |
+| A rainbow | Barely felt: the lightest tick (`LowTick`), as rainbows are common |
 | A bomb, the nuke's blast | The heaviest knocks (`Thud`); the nuke's fuse clicks as it is armed and on each count |
 | A laser | A surge (`QuickRise`) at full strength; a lance (Snipe) and a shield charge up more softly |
 | Lightning | The sharpest crack (`Click`) at full strength |

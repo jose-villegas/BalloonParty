@@ -120,6 +120,7 @@ namespace BalloonParty.Editor
             var image = dim.gameObject.AddComponent<Image>();
             image.color = Dim;
             var button = dim.gameObject.AddComponent<Button>();
+            PressSound(dim.gameObject);
             button.targetGraphic = image;
             button.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(button.onClick, view.Close);
@@ -329,6 +330,7 @@ namespace BalloonParty.Editor
             var taps = node.gameObject.AddComponent<Image>();
             taps.color = Color.clear;
             var button = node.gameObject.AddComponent<Button>();
+            PressSound(node.gameObject);
             button.targetGraphic = Layers(node, kit, Green, ButtonCorner, SignInLip);
             var label = Label(node, "Text", "Sign in", kit.TitleFont, kit.ButtonGreen, SignInTextSize, Color.white);
             Stretch((RectTransform)label.transform, 2f);

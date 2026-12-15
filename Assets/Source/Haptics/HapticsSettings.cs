@@ -22,10 +22,11 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BalloonPopTougher, HapticPrimitive.Click, 0.85f, 30),
             new(GameSoundId.BalloonPopUnbreakable, HapticPrimitive.Thud, 0.7f, 300),
 
-            // A gift gives: a swell, long and warm for a heart; the rainbow and the disco ball whirl.
+            // A gift gives: a swell, long and warm for a heart; the disco ball whirls. A rainbow is common, so it is
+            // barely felt.
             new(GameSoundId.BalloonPopHeart, HapticPrimitive.SlowRise, 0.7f, 500),
             new(GameSoundId.BalloonPopGolden, HapticPrimitive.QuickRise, 0.9f, 150),
-            new(GameSoundId.BalloonPopRainbow, HapticPrimitive.Spin, 0.6f, 133),
+            new(GameSoundId.BalloonPopRainbow, HapticPrimitive.LowTick, 0.3f, 12),
             new(GameSoundId.BalloonPopDisco, HapticPrimitive.Spin, 1f, 133),
 
             // A blast knocks; the nuke's fuse clicks down to it.

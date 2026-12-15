@@ -28,6 +28,7 @@ namespace BalloonParty.Editor
     ///     the buttons are. The dim and Done close the menu. With the run's actions, a row over Done holds Restart
     ///     level, in the plaque's vermilion, and Quit, in the theme's red for the heavy choice. It starts hidden, and
     ///     so does the language list.
+    ///     Every button sounds as it is pressed (<see cref="UiTheme.PressSound" />), the dims too.
     ///     Every fixed label gets its string-table key (<see cref="UiTheme.Localize" />).
     ///     <see cref="LaunchBalloonsBuilder" /> calls it for the launch screen, as the launch canvas's last child,
     ///     and <see cref="GameSettingsBuilder" /> for the game's, with the run's actions. Its tabs and Done are
@@ -133,6 +134,7 @@ namespace BalloonParty.Editor
             var image = dim.gameObject.AddComponent<Image>();
             image.color = Dim;
             var button = dim.gameObject.AddComponent<Button>();
+            PressSound(dim.gameObject);
             button.targetGraphic = image;
             button.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(button.onClick, view.Close);
@@ -309,6 +311,7 @@ namespace BalloonParty.Editor
             var dimImage = dim.gameObject.AddComponent<Image>();
             dimImage.color = Dim;
             var dimButton = dim.gameObject.AddComponent<Button>();
+            PressSound(dim.gameObject);
             dimButton.targetGraphic = dimImage;
             dimButton.transition = Selectable.Transition.None;
             UnityEventTools.AddPersistentListener(dimButton.onClick, view.CloseLanguages);
@@ -380,6 +383,7 @@ namespace BalloonParty.Editor
             var tab = node.gameObject.AddComponent<Image>();
             Rounded(tab, kit.Flat, new Color(Blue.r, Blue.g, Blue.b, ChoiceTabAlpha), CornerFor(ChoiceCorner));
             var button = node.gameObject.AddComponent<Button>();
+            PressSound(node.gameObject);
             button.targetGraphic = tab;
             var label = ChoiceText(node, kit, text, kit.Plain, Blue);
 
@@ -458,6 +462,7 @@ namespace BalloonParty.Editor
             var taps = node.gameObject.AddComponent<Image>();
             taps.color = Color.clear;
             var button = node.gameObject.AddComponent<Button>();
+            PressSound(node.gameObject);
             button.targetGraphic = Layers(node, kit, palette, ButtonCorner, ActionLip);
             var label = Label(node, "Text", text, kit.TitleFont, labelMaterial, ActionTextSize, Color.white);
             ChoiceLabel(label);
@@ -475,6 +480,7 @@ namespace BalloonParty.Editor
             var taps = node.gameObject.AddComponent<Image>();
             taps.color = Color.clear;
             var button = node.gameObject.AddComponent<Button>();
+            PressSound(node.gameObject);
             button.targetGraphic = PrimaryButton(node, kit);
             var label = Node("Text", node).gameObject.AddComponent<TextMeshProUGUI>();
             StylePrimaryLabel(label, "Done", kit);

@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
@@ -31,6 +32,10 @@ namespace BalloonParty.UI
         private Tween _tween;
         private bool _playing;
         private Vector3 _restScale;
+
+        /// <summary>A press starts: the button takes it and its animation begins, however it came (a tap here, a
+        /// <see cref="TapRelay" />'s).</summary>
+        internal event Action Pressed;
 
         // Read by autoplay to find the button that does a thing, so it can tap that button as a player would.
         internal UnityEventBase OnScaleComplete => _onScaleComplete;
@@ -67,15 +72,16 @@ namespace BalloonParty.UI
             }
 
             _playing = true;
+            Pressed?.Invoke();
             _tween?.Kill();
             _tween = _target.DOScale(_targetScale, _duration)
                 .SetEase(_ease)
                 .SetUpdate(_useUnscaledTime)
                 .SetLink(gameObject)
-                .OnComplete(Pressed);
+                .OnComplete(CompletePress);
         }
 
-        private void Pressed()
+        private void CompletePress()
         {
             _playing = false;
             _onScaleComplete?.Invoke();

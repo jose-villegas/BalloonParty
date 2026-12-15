@@ -28,7 +28,6 @@ namespace BalloonParty.Audio.Routing
         private readonly ISubscriber<LevelTransitionCompletedMessage> _levelTransitionSubscriber;
         private readonly ISubscriber<BoardClearMessage> _boardClearSubscriber;
         private readonly ISubscriber<GameOverMessage> _gameOverSubscriber;
-        private readonly ISubscriber<GameOverDismissedMessage> _gameOverDismissedSubscriber;
         private readonly ISubscriber<LevelAscendStartedMessage> _ascendStartedSubscriber;
         private readonly ISubscriber<LevelDescendStartedMessage> _descendStartedSubscriber;
         private readonly ISubscriber<ProgressBarCompletedMessage> _progressBarCompletedSubscriber;
@@ -47,7 +46,6 @@ namespace BalloonParty.Audio.Routing
             ISubscriber<LevelTransitionCompletedMessage> levelTransitionSubscriber,
             ISubscriber<BoardClearMessage> boardClearSubscriber,
             ISubscriber<GameOverMessage> gameOverSubscriber,
-            ISubscriber<GameOverDismissedMessage> gameOverDismissedSubscriber,
             ISubscriber<LevelAscendStartedMessage> ascendStartedSubscriber,
             ISubscriber<LevelDescendStartedMessage> descendStartedSubscriber,
             ISubscriber<ProgressBarCompletedMessage> progressBarCompletedSubscriber,
@@ -68,7 +66,6 @@ namespace BalloonParty.Audio.Routing
             _levelTransitionSubscriber = levelTransitionSubscriber;
             _boardClearSubscriber = boardClearSubscriber;
             _gameOverSubscriber = gameOverSubscriber;
-            _gameOverDismissedSubscriber = gameOverDismissedSubscriber;
             _ascendStartedSubscriber = ascendStartedSubscriber;
             _descendStartedSubscriber = descendStartedSubscriber;
             _progressBarCompletedSubscriber = progressBarCompletedSubscriber;
@@ -86,7 +83,6 @@ namespace BalloonParty.Audio.Routing
             _levelTransitionSubscriber.Subscribe(OnLevelTransition).AddTo(_subscriptions);
             _boardClearSubscriber.Subscribe(OnBoardClear).AddTo(_subscriptions);
             _gameOverSubscriber.Subscribe(OnGameOver).AddTo(_subscriptions);
-            _gameOverDismissedSubscriber.Subscribe(OnGameOverDismissed).AddTo(_subscriptions);
             _ascendStartedSubscriber.Subscribe(OnAscendStarted).AddTo(_subscriptions);
             _descendStartedSubscriber.Subscribe(OnDescendStarted).AddTo(_subscriptions);
             _progressBarCompletedSubscriber.Subscribe(OnProgressBarCompleted).AddTo(_subscriptions);
@@ -161,11 +157,6 @@ namespace BalloonParty.Audio.Routing
             }
 
             _player.Play(GameSoundId.GameOver, null);
-        }
-
-        private void OnGameOverDismissed(GameOverDismissedMessage message)
-        {
-            _player.Play(GameSoundId.UiConfirm, null);
         }
 
         private void OnAscendStarted(LevelAscendStartedMessage message)

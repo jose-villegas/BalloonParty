@@ -358,7 +358,7 @@ brokers are already registered at `Game/GameScopeRegistration.cs:59-94`.
 | Level transition done | `LevelTransitionCompletedMessage` | `Game/Level/LevelTransitionController.cs:155` | `LevelTransition` | Progression | |
 | Board clear | `BoardClearMessage` | `Game/Run/BoardClearController.cs:20` | `BoardClear` | Progression | |
 | Game over | `GameOverMessage` | `Game/Run/RunController.cs:96` | `GameOver` | Progression | Loss sting; high priority; stops loops; `Stinger`. |
-| Game over dismissed | `GameOverDismissedMessage` | `UI/GameOver/GameOverScreen.cs:65` | `UiConfirm` | Progression | `UI` channel. |
+| A button pressed | `ScaleDownButton.Pressed`, else the `Button`'s click | `Audio/View/UiSfxEmitter.cs` | `UiConfirm` | — | `UI` channel; a component on each button. |
 | Overflow heart (danger) | `OverflowHeartRequestedMessage` | `Balloon/Spawner/RejectedBalloonEffect.cs:254` | `HeartDrain` | Item/Prog | Danger beat. |
 | Wave damage | `WaveDamageMessage` | `Balloon/Spawner/BalloonSpawner.cs` | `Strikethrough` | Item | Played per doomed-line strikethrough by `HeartTrailController`. |
 | Run reset | `RunResetMessage` | `Game/Run/RunController.cs:120` | *(control)* | — | **Flush all voices + stop loops**, no sound. |

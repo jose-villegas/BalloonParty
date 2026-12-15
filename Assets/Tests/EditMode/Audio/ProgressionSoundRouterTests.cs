@@ -44,7 +44,6 @@ namespace BalloonParty.Tests.Audio
             _navigation = Substitute.For<INavigation>();
             _navigation.Current.Returns(_navState);
             var gameOverSubscriber = CaptureSubscriber<GameOverMessage>(_ => { });
-            var gameOverDismissedSubscriber = CaptureSubscriber<GameOverDismissedMessage>(_ => { });
             var ascendStartedSubscriber = CaptureSubscriber<LevelAscendStartedMessage>(_ => { });
             var descendStartedSubscriber = CaptureSubscriber<LevelDescendStartedMessage>(_ => { });
             var progressBarCompletedSubscriber = CaptureSubscriber<ProgressBarCompletedMessage>(h => _progressBarHandler = h);
@@ -59,7 +58,7 @@ namespace BalloonParty.Tests.Audio
             var router = new ProgressionSoundRouter(
                 _player, _melodic, palette, levelProgress, streakSubscriber, scoreTrailSubscriber, levelUpSubscriber,
                 levelUpFillSubscriber, levelUpDismissedSubscriber, levelTransitionSubscriber,
-                boardClearSubscriber, gameOverSubscriber, gameOverDismissedSubscriber,
+                boardClearSubscriber, gameOverSubscriber,
                 ascendStartedSubscriber, descendStartedSubscriber, progressBarCompletedSubscriber,
                 new ProjectileRegistry(), _colorStreak, _navigation);
             router.Start();

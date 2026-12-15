@@ -509,6 +509,7 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<GameOverQuitController>();
 
             builder.RegisterBuildCallback(InjectSceneViews);
+            builder.RegisterBuildCallback(InjectUiSfxEmitters);
             return;
 
             // Found rather than registered: none is required in the scene, and RegisterComponentInHierarchy
@@ -587,6 +588,16 @@ namespace BalloonParty.Game
                 resolver.Resolve<IHapticPlayer>(), resolver.Resolve<IHapticsSettings>()), Lifetime.Singleton);
 
             builder.RegisterEntryPoint<SfxVoicePoolBootstrap>();
+        }
+
+        /// <summary>Gives the loaded scenes' button sounds their player, the hidden menus' too. Each scene's scope calls
+        /// it: the launch scene is loaded anew on every return to it.</summary>
+        internal static void InjectUiSfxEmitters(IObjectResolver resolver)
+        {
+            foreach (var emitter in UnityEngine.Object.FindObjectsByType<UiSfxEmitter>(FindObjectsInactive.Include))
+            {
+                resolver.Inject(emitter);
+            }
         }
 
         /// <summary>The device's haptics at the player's vibration strength, and the pulses the game plays.</summary>

@@ -9,6 +9,7 @@ using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;
+using VContainer.Unity;
 
 namespace BalloonParty.Game
 {
@@ -56,6 +57,7 @@ namespace BalloonParty.Game
 
         [Inject] private ILocalizer _localizer;
         [Inject] private IScriptFonts _scriptFonts;
+        [Inject] private IObjectResolver _resolver;
 
         private readonly Subject<float> _effectsChanged = new();
         private readonly Subject<float> _musicChanged = new();
@@ -244,6 +246,8 @@ namespace BalloonParty.Game
                 var index = _languageOptions.Count;
                 var option = Instantiate(_languageOption, _languageOption.transform.parent);
                 option.name = _languageOption.name + " " + index;
+                // A copy doesn't keep what was injected into the template: its press sound's player.
+                _resolver.InjectGameObject(option.gameObject);
                 option.Pressed.Subscribe(_ => Pick(index)).AddTo(_optionPresses);
                 _languageOptions.Add(option);
             }
