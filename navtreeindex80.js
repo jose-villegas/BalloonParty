@@ -1,5 +1,9 @@
 var NAVTREEINDEX80 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#aae8574085cd7c56db07a1430bd80d54b":[6,0,0,6,11,7,98],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#aaff942c85f15154794e7b2373cde68f5":[5,0,0,6,11,7,51],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#aaff942c85f15154794e7b2373cde68f5":[6,0,0,6,11,7,51],
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ab311a8662bb911c3b718e1094c3ea6bd":[5,0,0,6,11,7,1],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ab311a8662bb911c3b718e1094c3ea6bd":[6,0,0,6,11,7,1],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ab311a8662bb911c3b718e1094c3ea6bda0157fbb99be9622bdaa6e544270c0622":[5,0,0,6,11,7,1,4],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#ab311a8662bb911c3b718e1094c3ea6bda0157fbb99be9622bdaa6e544270c0622":[6,0,0,6,11,7,1,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX80 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a1dc66cd7d09d4f157435ca8f8d1264d7":[6,0,0,6,11,17,6],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a3cdaeda8e5ba6d48debb2ed5ea305dbf":[5,0,0,6,11,17,16],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a3cdaeda8e5ba6d48debb2ed5ea305dbf":[6,0,0,6,11,17,16],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a749e023a22eaeb0c02315f93b6d26546":[5,0,0,6,11,17,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a749e023a22eaeb0c02315f93b6d26546":[6,0,0,6,11,17,2],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a89ba69d9d35247ea8a3696c7cf68a6f7":[5,0,0,6,11,17,0],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a89ba69d9d35247ea8a3696c7cf68a6f7":[6,0,0,6,11,17,0],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a9383011c3c1dd15a3515fdf200672e85":[5,0,0,6,11,17,9]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1MetricSet.html#a749e023a22eaeb0c02315f93b6d26546":[5,0,0,6,11,17,2]
 };

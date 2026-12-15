@@ -1,5 +1,13 @@
 var NAVTREEINDEX157 =
 {
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#a8755605515e536ee392b113e715cda98":[5,0,0,5,7,0,0,4],
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#a8755605515e536ee392b113e715cda98":[6,0,0,5,7,0,0,4],
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#a97c5fdcd664ca9ac0602e99edd74f91e":[5,0,0,5,7,0,0,6],
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#a97c5fdcd664ca9ac0602e99edd74f91e":[6,0,0,5,7,0,0,6],
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#acec98aa606a3b2d7aa7efa4149afe75b":[5,0,0,5,7,0,0,3],
+"structBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow_1_1ShotSolverWindowEntry.html#acec98aa606a3b2d7aa7efa4149afe75b":[6,0,0,5,7,0,0,3],
+"structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html":[5,0,0,5,62,1],
+"structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html":[6,0,0,5,62,1],
 "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html#a0de4cf0b8e7dfd4f5c19d76c9906d040":[5,0,0,5,62,1,2],
 "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html#a0de4cf0b8e7dfd4f5c19d76c9906d040":[6,0,0,5,62,1,2],
 "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html#a13a8319de303ab7b0d0bbdc14fe0f233":[5,0,0,5,62,1,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX157 =
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a625106d67734fff9f9254d667e5b2f86":[5,0,0,6,10,0,2,2],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a625106d67734fff9f9254d667e5b2f86":[6,0,0,6,10,0,2,2],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a8ac3e824ccf4baa32ae052559a6c9c8e":[5,0,0,6,10,0,2,11],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a8ac3e824ccf4baa32ae052559a6c9c8e":[6,0,0,6,10,0,2,11],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a91117299f6a6dd33c8bf0933b832725d":[5,0,0,6,10,0,2,1],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a91117299f6a6dd33c8bf0933b832725d":[6,0,0,6,10,0,2,1],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a9382d4ea8d0615b4b400fa11c220a9a6":[5,0,0,6,10,0,2,4],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a9382d4ea8d0615b4b400fa11c220a9a6":[6,0,0,6,10,0,2,4],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aa64450b6c336781fd5cd4dd7ae60ddd7":[5,0,0,6,10,0,2,9],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aa64450b6c336781fd5cd4dd7ae60ddd7":[6,0,0,6,10,0,2,9],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aac771a32f8c5c767958ebb802407ec74":[5,0,0,6,10,0,2,6],
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aac771a32f8c5c767958ebb802407ec74":[6,0,0,6,10,0,2,6]
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#a8ac3e824ccf4baa32ae052559a6c9c8e":[6,0,0,6,10,0,2,11]
 };

@@ -1,10 +1,17 @@
 <map id="BalloonParty.Game.Leaderboard.ScoreboardView" name="BalloonParty.Game.Leaderboard.ScoreboardView">
-<area shape="rect" id="Node000001" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),..." alt="" coords="542,33,776,78"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,13,129,40"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="143,15,222,8,316,3,418,4,519,13,595,33,589,33,518,18,417,10,316,9,222,13,145,20"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html" title="One row of the scoreboard: rank, name, and the level reached with its time; the player&#39;s own marked." alt="" coords="178,33,411,78"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="144,34,180,40,175,42,145,39"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="178,103,411,147"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="426,97,539,78,544,78,427,103"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="427,53,544,55,539,56,427,58"/>
+<area shape="rect" id="Node000001" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),..." alt="" coords="844,84,1077,129"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="220,74,343,102"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="358,87,845,101,842,106,358,92"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1PopupFloat.html" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="498,124,694,152"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="358,97,508,123,503,124,358,103"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html" title="One row of the scoreboard: rank, name, and the level reached with its time; the player&#39;s own marked." alt="" coords="479,5,713,50"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="358,70,481,49,476,51,359,76"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="479,176,713,221"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="702,169,867,130,872,129,703,174"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="709,129,819,121,846,121,840,121,820,126,710,135"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="183,136,379,181"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="395,157,455,154,500,152,495,153,456,159,395,162"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,144,134,172"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="149,156,185,158,180,159,150,161"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="728,47,820,66,880,83,875,83,819,72,728,53"/>
 </map>

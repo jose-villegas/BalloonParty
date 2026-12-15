@@ -1,5 +1,13 @@
 var NAVTREEINDEX149 =
 {
+"plan_future_ideas.html#autotoc_md641":[3,5,0,14,1],
+"plan_future_ideas.html#autotoc_md642":[3,5,0,14,2],
+"plan_future_ideas.html#autotoc_md643":[3,5,0,15],
+"plan_future_ideas.html#autotoc_md644":[3,5,0,16],
+"plan_future_ideas.html#autotoc_md646":[3,5,0,17],
+"plan_gameplay_telemetry.html":[3,13],
+"plan_gameplay_telemetry.html#autotoc_md647":[3,13,0],
+"plan_gameplay_telemetry.html#autotoc_md649":[3,13,0,0],
 "plan_gameplay_telemetry.html#autotoc_md650":[3,13,0,0,0],
 "plan_gameplay_telemetry.html#autotoc_md652":[3,13,0,1],
 "plan_gameplay_telemetry.html#autotoc_md654":[3,13,0,2],
@@ -241,13 +249,5 @@ var NAVTREEINDEX149 =
 "plan_nuke_balloon.html#autotoc_md914":[3,26,0],
 "plan_nuke_balloon.html#autotoc_md916":[3,26,0,0],
 "plan_nuke_balloon.html#autotoc_md917":[3,26,0,1],
-"plan_nuke_balloon.html#autotoc_md918":[3,26,0,2],
-"plan_nuke_balloon.html#autotoc_md919":[3,26,0,3],
-"plan_nuke_balloon.html#autotoc_md920":[3,26,0,4],
-"plan_nuke_balloon.html#autotoc_md921":[3,26,0,5],
-"plan_nuke_balloon.html#autotoc_md922":[3,26,0,6],
-"plan_nuke_balloon.html#autotoc_md923":[3,26,0,7],
-"plan_nuke_balloon.html#autotoc_md924":[3,26,0,8],
-"plan_nuke_balloon.html#autotoc_md925":[3,26,0,9],
-"plan_performance_recovery.html":[3,14]
+"plan_nuke_balloon.html#autotoc_md918":[3,26,0,2]
 };

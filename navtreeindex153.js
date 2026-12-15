@@ -1,5 +1,13 @@
 var NAVTREEINDEX153 =
 {
+"structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html#adc3a791c06a54ebdcdf8b696ef62c2a7":[5,0,0,3,0,9,3],
+"structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html#adc3a791c06a54ebdcdf8b696ef62c2a7":[6,0,0,3,0,9,3],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html":[5,0,0,3,13],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html":[6,0,0,3,13],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a16b9c1a7c8eb1b722923295a908551a6":[5,0,0,3,13,11],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a16b9c1a7c8eb1b722923295a908551a6":[6,0,0,3,13,11],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a1dbf8327e2619cbee94d66db3e1e3947":[5,0,0,3,13,8],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a1dbf8327e2619cbee94d66db3e1e3947":[6,0,0,3,13,8],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a2219d4ef1fbbd636fb6bd1f53ab00a92":[5,0,0,3,13,2],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a2219d4ef1fbbd636fb6bd1f53ab00a92":[6,0,0,3,13,2],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a27979f52af89d38bb946bfa123092843":[5,0,0,3,13,13],
@@ -241,13 +249,5 @@ var NAVTREEINDEX153 =
 "structBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorTypeGate.html#aa72e8e26365234448a3dab030fe00fa4":[5,0,0,3,6,2,1],
 "structBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorTypeGate.html#aa72e8e26365234448a3dab030fe00fa4":[6,0,0,3,6,2,1],
 "structBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorTypeGate.html#ad69c3bf3729fbd004ef69fcdddead56f":[5,0,0,3,6,2,5],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorTypeGate.html#ad69c3bf3729fbd004ef69fcdddead56f":[6,0,0,3,6,2,5],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html":[5,0,0,3,6,6],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html":[6,0,0,3,6,6],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a1ba579b6c7a023fa4699abc4ebf51ba0":[5,0,0,3,6,6,6],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a1ba579b6c7a023fa4699abc4ebf51ba0":[6,0,0,3,6,6,6],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a1f000e7d29a2321319f5d6b52cd7b364":[5,0,0,3,6,6,4],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a1f000e7d29a2321319f5d6b52cd7b364":[6,0,0,3,6,6,4],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a5e941c375cc2e8da1e3840cf4c80846a":[5,0,0,3,6,6,0],
-"structBalloonParty_1_1Configuration_1_1GridActors_1_1ResolvedGridActorGate.html#a5e941c375cc2e8da1e3840cf4c80846a":[6,0,0,3,6,6,0]
+"structBalloonParty_1_1Configuration_1_1GridActors_1_1GridActorTypeGate.html#ad69c3bf3729fbd004ef69fcdddead56f":[6,0,0,3,6,2,5]
 };

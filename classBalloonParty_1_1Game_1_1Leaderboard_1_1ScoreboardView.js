@@ -21,6 +21,7 @@ var classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView =
     [ "_countryFlag", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a244ac898d23e8d19ae53dcb650709795", null ],
     [ "_countryTab", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a03867a8be5f6c6f9e7aaf8cf1bd8c5cc", null ],
     [ "_flags", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a387d9cbc91052b6bcd7c87675ec9a9ea", null ],
+    [ "_float", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#ae4c5e6d6d552818df5679e17d662bba3", null ],
     [ "_list", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a41b6b54d64665072cee6d1c64935cbf4", null ],
     [ "_pinned", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#a651895ab06fb9a530bd9ffdc3637a7a2", null ],
     [ "_pinnedRow", "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#abef2bc3c16895fea9a016cfbb534527c", null ],

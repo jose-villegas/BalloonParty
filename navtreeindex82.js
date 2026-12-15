@@ -1,5 +1,9 @@
 var NAVTREEINDEX82 =
 {
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a54105c0a9217f409f976e51c55a11bae":[6,0,0,6,12,5,25],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5817776b752764eae460e33e18d2227f":[5,0,0,6,12,5,56],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5817776b752764eae460e33e18d2227f":[6,0,0,6,12,5,56],
+"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5a1356ed35eb9313ebd8e4cb2078ee2e":[5,0,0,6,12,5,48],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5a1356ed35eb9313ebd8e4cb2078ee2e":[6,0,0,6,12,5,48],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5d1ba05030351d7faaba994dbf8c04b4":[5,0,0,6,12,5,19],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a5d1ba05030351d7faaba994dbf8c04b4":[6,0,0,6,12,5,19],
@@ -245,9 +249,5 @@ var NAVTREEINDEX82 =
 "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html#acda535d1968cb925c2eafff4b19af340":[6,0,0,7,10,0],
 "classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html":[5,0,0,8,8],
 "classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html":[6,0,0,8,8],
-"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#a0f53a6f28672bed64ea131d01c4d7913":[5,0,0,8,8,0],
-"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#a0f53a6f28672bed64ea131d01c4d7913":[6,0,0,8,8,0],
-"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#a1f8c6f6a1523323c1e6227530b35cc24":[5,0,0,8,8,3],
-"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#a1f8c6f6a1523323c1e6227530b35cc24":[6,0,0,8,8,3],
-"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#aa429a63aa65733eb909d423abec76f55":[5,0,0,8,8,1]
+"classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html#a0f53a6f28672bed64ea131d01c4d7913":[5,0,0,8,8,0]
 };

@@ -1,9 +1,16 @@
 <map id="BalloonParty.Editor.SettingsMenuBuilder.LanguageListParts" name="BalloonParty.Editor.SettingsMenuBuilder.LanguageListParts">
-<area shape="rect" id="Node000001" title=" " alt="" coords="51,242,275,286"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="57,132,269,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="165,191,165,242,161,240,161,194"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,14,129,42"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="87,51,149,131,144,132,85,56"/>
-<area shape="rect" id="Node000004" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="153,5,365,50"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="235,61,182,133,178,130,231,65"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="835,67,1059,111"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1UI_1_1PopupFloat.html" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="536,44,732,72"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="748,67,837,78,832,78,748,72"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="227,79,350,107"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="365,83,538,68,533,69,366,88"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="528,96,740,141"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="366,96,530,110,525,111,366,101"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="190,5,387,50"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="402,35,538,49,533,50,402,40"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,14,134,42"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="149,25,193,26,188,29,150,30"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="755,111,810,106,831,106,837,106,811,111,755,116"/>
+<area shape="rect" id="Node000007" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="183,137,394,182"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="409,154,504,146,541,142,546,141,505,151,410,160"/>
 </map>

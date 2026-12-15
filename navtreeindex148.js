@@ -1,5 +1,13 @@
 var NAVTREEINDEX148 =
 {
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html":[5,0,0,18,10],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311":[5,0,0,18,10,6],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a216ab40cda5c7c00ff42a4efb1827d89":[5,0,0,18,10,6,0],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a77164eaa52cdc11297689e1e352e1a68":[5,0,0,18,10,6,2],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311acaa5a841cedce7269799aa1a4d7e2b94":[5,0,0,18,10,6,3],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311aefb4777327e6f704fb1519c1882f93ec":[5,0,0,18,10,6,1],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77":[5,0,0,18,10,5],
+"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77a2e60444f13c2ace190f35dd92c02e85c":[5,0,0,18,10,5,1],
 "namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77a834503eb6bcc82d4654b6b363403b74c":[5,0,0,18,10,5,0],
 "namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77ac5301693c4e792bcd5a479ef38fb8f8d":[5,0,0,18,10,5,2],
 "namespaceBalloonParty_1_1UI_1_1Telemetry.html#ad494c6376608e68b63b9ef7a06b6a9be":[5,0,0,18,10,7],
@@ -241,13 +249,5 @@ var NAVTREEINDEX148 =
 "plan_future_ideas.html#autotoc_md636":[3,5,0,13,6],
 "plan_future_ideas.html#autotoc_md637":[3,5,0,13,7],
 "plan_future_ideas.html#autotoc_md639":[3,5,0,14],
-"plan_future_ideas.html#autotoc_md640":[3,5,0,14,0],
-"plan_future_ideas.html#autotoc_md641":[3,5,0,14,1],
-"plan_future_ideas.html#autotoc_md642":[3,5,0,14,2],
-"plan_future_ideas.html#autotoc_md643":[3,5,0,15],
-"plan_future_ideas.html#autotoc_md644":[3,5,0,16],
-"plan_future_ideas.html#autotoc_md646":[3,5,0,17],
-"plan_gameplay_telemetry.html":[3,13],
-"plan_gameplay_telemetry.html#autotoc_md647":[3,13,0],
-"plan_gameplay_telemetry.html#autotoc_md649":[3,13,0,0]
+"plan_future_ideas.html#autotoc_md640":[3,5,0,14,0]
 };

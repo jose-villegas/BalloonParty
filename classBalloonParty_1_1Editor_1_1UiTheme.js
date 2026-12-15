@@ -7,6 +7,7 @@ var classBalloonParty_1_1Editor_1_1UiTheme =
     [ "Column", "classBalloonParty_1_1Editor_1_1UiTheme.html#a29536882102c917622c7ae579fe75e3e", null ],
     [ "CornerFor", "classBalloonParty_1_1Editor_1_1UiTheme.html#a47e60a0cc5445188e0a0766a5b31d444", null ],
     [ "Floats", "classBalloonParty_1_1Editor_1_1UiTheme.html#aea7f0f3413525e27522ebef25997401b", null ],
+    [ "Floats", "classBalloonParty_1_1Editor_1_1UiTheme.html#ab9d01bbb0f5b3860ce9252cf04ecd6dc", null ],
     [ "GlowInset", "classBalloonParty_1_1Editor_1_1UiTheme.html#a5a2673b8afb0c188cc106b787a3a8331", null ],
     [ "Hex", "classBalloonParty_1_1Editor_1_1UiTheme.html#ad4cadf95314489b66622e5fcad59f23f", null ],
     [ "Icon", "classBalloonParty_1_1Editor_1_1UiTheme.html#aeedd60199be9650babb3249e976d1d76", null ],

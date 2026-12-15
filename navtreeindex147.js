@@ -1,5 +1,13 @@
 var NAVTREEINDEX147 =
 {
+"namespaceBalloonParty_1_1Nudge.html#a4d2e641b1da2f9eb813f7185abd74329a8dcaa9830edefdedd7236657133675fa":[5,0,0,10,6,2],
+"namespaceBalloonParty_1_1Nudge.html#a4d2e641b1da2f9eb813f7185abd74329ab1c94ca2fbc3e78fc30069c8d0f01680":[5,0,0,10,6,5],
+"namespaceBalloonParty_1_1Nudge.html#a4d2e641b1da2f9eb813f7185abd74329ad911b34823c7674c292556dc56148c27":[5,0,0,10,6,4],
+"namespaceBalloonParty_1_1Nudge_1_1Editor.html":[5,0,0,10,0],
+"namespaceBalloonParty_1_1Prediction.html":[5,0,0,11],
+"namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809b":[5,0,0,11,8],
+"namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba68e6202e50e4806f18d28cab574e0d82":[5,0,0,11,8,2],
+"namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba694d154d83bf9e21a5dccd5cbf861add":[5,0,0,11,8,0],
 "namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba8500b63132a4f08ad0e93aa4802c3b13":[5,0,0,11,8,3],
 "namespaceBalloonParty_1_1Prediction.html#a254a3b76e2281f08bf6f5a0b1024809ba94e8a499539d1a472f3b5dbbb85508c0":[5,0,0,11,8,1],
 "namespaceBalloonParty_1_1Projectile.html":[5,0,0,12],
@@ -241,13 +249,5 @@ var NAVTREEINDEX147 =
 "namespaceBalloonParty_1_1UI_1_1Score.html#a86f03547512dfa6ce827879a999ee3dba58fa788345ab5ac21c2cef38907d4580":[5,0,0,18,8,10,2],
 "namespaceBalloonParty_1_1UI_1_1Score.html#a86f03547512dfa6ce827879a999ee3dba7a1920d61156abc05a60135aefe8bc67":[5,0,0,18,8,10,0],
 "namespaceBalloonParty_1_1UI_1_1Score.html#a86f03547512dfa6ce827879a999ee3dba988fd738de9c6d177440c5dcf69e73ce":[5,0,0,18,8,10,1],
-"namespaceBalloonParty_1_1UI_1_1Shields.html":[5,0,0,18,9],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html":[5,0,0,18,10],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311":[5,0,0,18,10,6],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a216ab40cda5c7c00ff42a4efb1827d89":[5,0,0,18,10,6,0],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311a77164eaa52cdc11297689e1e352e1a68":[5,0,0,18,10,6,2],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311acaa5a841cedce7269799aa1a4d7e2b94":[5,0,0,18,10,6,3],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a20e80a757cebf98f741774a57e8c5311aefb4777327e6f704fb1519c1882f93ec":[5,0,0,18,10,6,1],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77":[5,0,0,18,10,5],
-"namespaceBalloonParty_1_1UI_1_1Telemetry.html#a3acaa3bd12ee4bc300546178f76f6f77a2e60444f13c2ace190f35dd92c02e85c":[5,0,0,18,10,5,1]
+"namespaceBalloonParty_1_1UI_1_1Shields.html":[5,0,0,18,9]
 };

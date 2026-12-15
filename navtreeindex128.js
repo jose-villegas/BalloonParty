@@ -1,5 +1,13 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a4294cd6f49ea50f9b1d40bbf7d84e601":[6,0,0,18,20,1],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a6ea4b401799f38b12263b9a67e4008ce":[5,0,0,18,20,6],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a6ea4b401799f38b12263b9a67e4008ce":[6,0,0,18,20,6],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a71fc928f774144c81e2e9aa1c02d6984":[5,0,0,18,20,0],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a71fc928f774144c81e2e9aa1c02d6984":[6,0,0,18,20,0],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a9447b8fd85e0bdeca7ee33538dd1b243":[5,0,0,18,20,2],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#a9447b8fd85e0bdeca7ee33538dd1b243":[6,0,0,18,20,2],
+"classBalloonParty_1_1UI_1_1PopupFloatTuning.html#ac1523da2bbc4452164d396e46eb61fdf":[5,0,0,18,20,7],
 "classBalloonParty_1_1UI_1_1PopupFloatTuning.html#ac1523da2bbc4452164d396e46eb61fdf":[6,0,0,18,20,7],
 "classBalloonParty_1_1UI_1_1PopupFloatTuning.html#ad228b865c60b4fd1509bc9d7ce3bbb4d":[5,0,0,18,20,5],
 "classBalloonParty_1_1UI_1_1PopupFloatTuning.html#ad228b865c60b4fd1509bc9d7ce3bbb4d":[6,0,0,18,20,5],
@@ -241,13 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#af9bcaafde73ae31611cc0f32c177bbd8":[6,0,0,18,8,0,46],
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#aff586a6c1528b0ae4d4607d5aea0fb67":[5,0,0,18,8,0,34],
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#aff586a6c1528b0ae4d4607d5aea0fb67":[6,0,0,18,8,0,34],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html":[5,0,0,18,8,1],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html":[6,0,0,18,8,1],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a0871b8645394b9b25d02fcb8b11e1d90":[5,0,0,18,8,1,35],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a0871b8645394b9b25d02fcb8b11e1d90":[6,0,0,18,8,1,35],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a0ceeb254b424a12a3a47b75d72fe1a81":[5,0,0,18,8,1,17],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a0ceeb254b424a12a3a47b75d72fe1a81":[6,0,0,18,8,1,17],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a1178e6ac99cffd147e5c2dc2702bff06":[5,0,0,18,8,1,40],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a1178e6ac99cffd147e5c2dc2702bff06":[6,0,0,18,8,1,40],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a18d207222e2b122950d0e63994e6f0c3":[5,0,0,18,8,1,39]
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html":[5,0,0,18,8,1]
 };

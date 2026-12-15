@@ -1,74 +1,75 @@
 <map id="BalloonParty.Game.LaunchLifetimeScope" name="BalloonParty.Game.LaunchLifetimeScope">
-<area shape="rect" id="Node000001" title=" " alt="" coords="2191,632,2385,677"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="1903,451,2018,479"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2032,479,2059,488,2116,515,2168,550,2221,591,2265,632,2260,631,2218,595,2165,554,2113,519,2057,493,2032,484"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Game_1_1LaunchChoiceView.html" title="The launch screen&#39;s balloons and what their ribbons say." alt="" coords="1863,503,2058,547"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="2034,551,2231,632,2226,631,2033,556"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="686,678,809,706"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="788,668,848,639,927,605,1015,572,1107,548,1210,530,1317,518,1423,510,1526,506,1716,507,1865,517,1860,518,1715,513,1527,512,1423,515,1317,523,1211,535,1108,553,1017,577,929,610,851,644,791,673"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri..." alt="" coords="1522,265,1717,310"/>
-<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="758,661,775,625,800,581,834,539,876,504,901,492,931,483,1003,472,1087,466,1176,464,1350,459,1423,449,1453,442,1478,432,1518,405,1553,372,1581,338,1602,312,1607,309,1586,341,1557,376,1521,410,1480,437,1454,447,1424,455,1351,464,1176,470,1087,472,1003,477,932,488,903,497,879,509,838,542,804,584,779,627,762,665"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="1121,320,1328,365"/>
-<area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="756,661,772,619,797,567,832,513,876,466,922,439,990,411,1142,364,1137,366,991,416,924,443,879,470,836,516,802,569,777,621,760,665"/>
-<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="1519,764,1720,809"/>
-<area shape="poly" id="edge27_Node000019_Node000004" title=" " alt="" coords="825,697,1521,774,1516,777,825,703"/>
-<area shape="rect" id="Node000021" href="$classBalloonParty_1_1UI_1_1PopupFloat.html" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="1126,802,1322,830"/>
-<area shape="poly" id="edge30_Node000021_Node000004" title=" " alt="" coords="776,713,823,748,850,764,878,777,941,795,1005,807,1069,813,1129,818,1123,818,1068,819,1005,812,939,801,876,782,847,769,820,752,775,719"/>
-<area shape="rect" id="Node000024" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="1119,853,1330,898"/>
-<area shape="poly" id="edge34_Node000024_Node000004" title=" " alt="" coords="770,715,816,765,846,790,879,811,932,832,978,839,1025,841,1084,848,1121,857,1115,856,1083,853,1024,846,977,844,931,837,876,815,843,795,813,769,768,720"/>
-<area shape="rect" id="Node000026" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),..." alt="" coords="1503,632,1736,677"/>
-<area shape="poly" id="edge37_Node000026_Node000004" title=" " alt="" coords="825,692,1056,695,1198,693,1341,686,1505,672,1500,672,1341,692,1198,698,1056,700,825,697"/>
-<area shape="rect" id="Node000028" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html" title="One row of the scoreboard: rank, name, and the level reached with its time; the player&#39;s own marked." alt="" coords="1108,632,1341,677"/>
-<area shape="poly" id="edge40_Node000028_Node000004" title=" " alt="" coords="825,683,1110,663,1105,664,826,688"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="1520,443,1719,487"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1734,482,1866,508,1860,508,1734,488"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1653,318,1745,402,1803,447,1865,488,1890,502,1885,502,1862,493,1800,452,1741,406,1652,323"/>
-<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="1589,247,1600,241,1620,239,1638,241,1650,246,1656,255,1654,266,1650,263,1651,257,1646,250,1636,246,1620,244,1602,246,1591,252"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html" title="Draws a RibbonCloth&#39;s line as a thin strip through its points." alt="" coords="877,152,1084,197"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="1099,179,1280,198,1381,214,1480,236,1564,264,1558,265,1478,241,1380,220,1279,204,1100,184"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="359,216,492,244"/>
-<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="506,213,642,193,764,182,879,177,874,179,764,188,642,198,509,218"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html" title="Draws a RibbonCloth&#39;s ribbon: its three rows of points as a strip, notched at both ends,..." alt="" coords="644,208,851,253"/>
-<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="507,228,646,229,642,232,509,233"/>
-<area shape="rect" id="Node000013" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,..." alt="" coords="644,347,851,391"/>
-<area shape="poly" id="edge17_Node000013_Node000008" title=" " alt="" coords="507,237,566,255,594,268,620,286,629,298,633,310,636,322,644,332,662,346,657,346,640,336,631,324,628,312,624,300,616,290,592,273,564,260,509,242"/>
-<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="866,235,1525,280,1520,283,867,241"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s..." alt="" coords="323,347,529,391"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="482,337,557,300,641,263,676,252,671,255,643,267,559,305,485,341"/>
-<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="544,366,646,368,642,370,546,372"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html" title="The spring line and cloth ribbon&#39;s shape and physics, in canvas units and seconds." alt="" coords="5,389,212,434"/>
-<area shape="poly" id="edge21_Node000006_Node000011" title=" " alt="" coords="226,419,438,430,716,433,870,429,1028,418,1186,400,1340,374,1458,343,1563,310,1558,311,1460,348,1342,380,1187,406,1028,423,870,434,716,439,437,435,228,424"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="226,393,324,381,320,385,229,398"/>
-<area shape="poly" id="edge14_Node000006_Node000012" title=" " alt="" coords="1342,323,1525,300,1520,302,1344,329"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="866,365,1083,355,1123,354,1118,356,1084,361,867,370"/>
-<area shape="rect" id="Node000014" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html" title=" " alt="" coords="644,277,851,322"/>
-<area shape="poly" id="edge19_Node000012_Node000014" title=" " alt="" coords="866,308,1123,332,1118,334,867,313"/>
-<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Game_1_1BalloonWanderSettings.html" title="How a BalloonWander drifts, in canvas units and seconds." alt="" coords="327,85,524,130"/>
-<area shape="poly" id="edge20_Node000006_Node000015" title=" " alt="" coords="539,101,699,100,900,106,1121,123,1233,138,1342,157,1412,177,1479,205,1538,235,1586,265,1580,265,1535,240,1477,210,1410,182,1340,162,1232,143,1120,129,899,111,699,106,541,106"/>
-<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Game_1_1BalloonWander.html" title="A balloon drifting about an area on its own: it heads for one spot after another, picked at random am..." alt="" coords="649,37,846,82"/>
-<area shape="poly" id="edge24_Node000017_Node000015" title=" " alt="" coords="539,88,651,73,646,76,541,93"/>
-<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Game_1_1BalloonDrift.html" title="One launch balloon&#39;s motion, with nothing of the engine&#39;s in it: its body&#39;s centre wandering a room (..." alt="" coords="1126,37,1323,82"/>
-<area shape="poly" id="edge22_Node000006_Node000016" title=" " alt="" coords="1338,57,1411,70,1447,82,1480,99,1526,136,1563,181,1592,226,1611,266,1606,264,1587,229,1559,184,1522,140,1478,103,1445,87,1410,75,1339,63"/>
-<area shape="poly" id="edge23_Node000016_Node000017" title=" " alt="" coords="861,57,1127,58,1123,61,863,62"/>
-<area shape="rect" id="Node000018" href="$structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html" title="A round area to stay out of, stretched upward into a capsule: every point within Radius of the segmen..." alt="" coords="323,5,529,50"/>
-<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="543,37,651,49,646,51,545,42"/>
-<area shape="poly" id="edge26_Node000001_Node000019" title=" " alt="" coords="1735,761,2187,674,2193,673,1736,766"/>
-<area shape="rect" id="Node000020" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="1122,923,1327,967"/>
-<area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="1317,915,1340,908,1381,898,1414,892,1444,882,1477,860,1485,851,1488,841,1492,830,1501,819,1519,810,1524,808,1505,823,1497,832,1493,842,1490,853,1481,864,1446,887,1415,897,1382,903,1342,913,1318,920"/>
-<area shape="poly" id="edge29_Node000019_Node000021" title=" " alt="" coords="1338,807,1479,798,1521,797,1516,797,1479,803,1338,813"/>
-<area shape="rect" id="Node000022" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="650,844,846,889"/>
-<area shape="poly" id="edge31_Node000021_Node000022" title=" " alt="" coords="861,854,1083,831,1128,829,1123,829,1084,837,862,859"/>
-<area shape="rect" id="Node000023" title=" " alt="" coords="362,852,490,880"/>
-<area shape="poly" id="edge32_Node000022_Node000023" title=" " alt="" coords="505,864,652,866,646,867,506,869"/>
-<area shape="poly" id="edge33_Node000019_Node000024" title=" " alt="" coords="1345,858,1412,846,1478,829,1502,819,1535,810,1541,809,1504,823,1480,834,1413,851,1346,863"/>
-<area shape="rect" id="Node000025" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="642,913,853,958"/>
-<area shape="poly" id="edge35_Node000024_Node000025" title=" " alt="" coords="869,918,1083,891,1115,890,1121,889,1084,896,869,923"/>
-<area shape="poly" id="edge36_Node000001_Node000026" title=" " alt="" coords="1752,652,2193,654,2188,655,1752,657"/>
-<area shape="rect" id="Node000027" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="1108,563,1341,607"/>
-<area shape="poly" id="edge38_Node000026_Node000027" title=" " alt="" coords="1356,593,1480,612,1550,631,1544,631,1478,617,1356,599"/>
-<area shape="poly" id="edge39_Node000026_Node000028" title=" " alt="" coords="1356,652,1505,654,1500,655,1357,657"/>
-<area shape="rect" id="Node000029" href="$classBalloonParty_1_1Game_1_1StudioIntroView.html" title="The studio&#39;s logo, the package&#39;s IntroVideo: played once as the app opens, over the launch screen." alt="" coords="1866,793,2055,838"/>
-<area shape="poly" id="edge41_Node000001_Node000029" title=" " alt="" coords="2070,796,2119,781,2165,761,2195,742,2223,719,2265,678,2270,676,2226,723,2198,746,2168,766,2120,786,2071,801"/>
-<area shape="rect" id="Node000030" title=" " alt="" coords="1576,832,1664,860"/>
-<area shape="poly" id="edge42_Node000029_Node000030" title=" " alt="" coords="1679,838,1863,824,1868,824,1679,844"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="2191,640,2385,685"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="1903,447,2018,475"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2033,474,2059,484,2123,518,2181,560,2231,603,2268,640,2262,639,2227,606,2178,564,2120,523,2057,489,2032,480"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Game_1_1LaunchChoiceView.html" title="The launch screen&#39;s balloons and what their ribbons say." alt="" coords="1863,499,2058,543"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="2029,547,2237,640,2231,639,2028,553"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="686,666,809,694"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="791,656,929,597,1017,567,1107,544,1211,527,1317,515,1527,504,1716,505,1866,513,1860,514,1716,510,1527,509,1317,520,1211,532,1108,549,1018,572,931,602,793,661"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1LaunchBalloonView.html" title="A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spri..." alt="" coords="1522,232,1717,277"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="759,650,777,615,802,574,835,534,876,500,955,481,1108,454,1340,414,1411,395,1478,364,1542,319,1593,279,1597,276,1545,324,1480,369,1413,400,1342,420,1108,460,956,487,879,505,839,537,807,577,781,618,763,654"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="1121,360,1328,405"/>
+<area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="756,649,772,608,797,557,831,506,852,483,876,463,903,445,928,434,974,425,1023,422,1083,413,1130,404,1125,406,1084,418,1024,427,975,430,930,439,906,450,879,467,856,487,836,509,802,560,777,610,760,653"/>
+<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="1519,800,1720,845"/>
+<area shape="poly" id="edge27_Node000019_Node000004" title=" " alt="" coords="781,700,841,738,919,783,1011,824,1059,841,1108,853,1162,861,1217,865,1327,864,1430,855,1516,844,1521,843,1431,860,1327,870,1217,871,1161,866,1107,858,1058,846,1009,829,917,788,838,743,781,705"/>
+<area shape="rect" id="Node000021" href="$classBalloonParty_1_1UI_1_1PopupFloat.html" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="1126,747,1322,775"/>
+<area shape="poly" id="edge30_Node000021_Node000004" title=" " alt="" coords="793,697,834,713,878,726,942,739,1007,747,1128,759,1123,759,1006,753,941,744,877,732,833,718,793,703"/>
+<area shape="rect" id="Node000024" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="1119,929,1330,974"/>
+<area shape="poly" id="edge34_Node000024_Node000004" title=" " alt="" coords="762,705,781,742,806,784,839,826,879,861,936,893,998,916,1060,932,1121,944,1116,944,1059,937,996,921,934,898,876,866,835,830,802,787,776,745,760,710"/>
+<area shape="rect" id="Node000026" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html" title="The scoreboard screen: two board tabs (World, and the player&#39;s country, its flag beside its code),..." alt="" coords="1503,640,1736,685"/>
+<area shape="poly" id="edge37_Node000026_Node000004" title=" " alt="" coords="825,680,1056,686,1198,686,1341,682,1505,673,1500,674,1341,688,1198,691,1056,691,825,685"/>
+<area shape="rect" id="Node000028" href="$classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardRowView.html" title="One row of the scoreboard: rank, name, and the level reached with its time; the player&#39;s own marked." alt="" coords="1108,628,1341,673"/>
+<area shape="poly" id="edge41_Node000028_Node000004" title=" " alt="" coords="825,672,1110,657,1105,658,826,678"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="1520,439,1719,483"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1734,478,1866,504,1860,504,1734,484"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1649,286,1689,331,1740,384,1800,437,1865,484,1889,498,1883,498,1862,489,1796,441,1736,387,1685,335,1648,291"/>
+<area shape="poly" id="edge7_Node000006_Node000006" title=" " alt="" coords="1589,214,1600,208,1620,205,1638,207,1650,213,1656,222,1654,233,1650,230,1651,223,1646,217,1636,213,1620,211,1602,213,1591,219"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html" title="Draws a RibbonCloth&#39;s line as a thin strip through its points." alt="" coords="877,191,1084,235"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="1099,218,1524,247,1520,249,1100,223"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="359,232,492,260"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="507,239,879,217,875,221,509,244"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html" title="Draws a RibbonCloth&#39;s ribbon: its three rows of points as a strip, notched at both ends,..." alt="" coords="644,251,851,295"/>
+<area shape="poly" id="edge11_Node000009_Node000008" title=" " alt="" coords="507,251,647,263,642,266,509,256"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,..." alt="" coords="644,320,851,365"/>
+<area shape="poly" id="edge17_Node000013_Node000008" title=" " alt="" coords="501,262,619,296,643,305,679,319,673,320,641,310,617,301,502,267"/>
+<area shape="poly" id="edge10_Node000006_Node000009" title=" " alt="" coords="866,274,1087,276,1341,272,1525,262,1520,264,1341,278,1087,282,867,279"/>
+<area shape="rect" id="Node000010" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s..." alt="" coords="323,295,529,339"/>
+<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="543,298,646,286,642,289,545,303"/>
+<area shape="poly" id="edge18_Node000013_Node000010" title=" " alt="" coords="490,343,553,361,599,364,646,363,642,365,598,370,553,366,491,348"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html" title="The spring line and cloth ribbon&#39;s shape and physics, in canvas units and seconds." alt="" coords="5,147,212,191"/>
+<area shape="poly" id="edge21_Node000006_Node000011" title=" " alt="" coords="147,135,200,98,267,61,343,32,384,23,424,20,1226,20,1302,25,1360,41,1415,69,1481,111,1518,139,1552,171,1604,232,1599,231,1549,175,1515,143,1477,115,1412,74,1358,46,1301,30,1226,25,425,25,385,28,345,37,269,66,203,103,151,138"/>
+<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="169,196,324,269,374,293,370,295,322,274,171,201"/>
+<area shape="poly" id="edge14_Node000006_Node000012" title=" " alt="" coords="1342,364,1411,349,1478,329,1534,303,1582,278,1587,276,1537,308,1480,334,1412,354,1344,369"/>
+<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="866,347,1084,364,1123,369,1118,371,1083,369,867,352"/>
+<area shape="rect" id="Node000014" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html" title=" " alt="" coords="644,389,851,434"/>
+<area shape="poly" id="edge19_Node000012_Node000014" title=" " alt="" coords="866,408,1083,398,1123,396,1118,398,1084,403,867,413"/>
+<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Game_1_1BalloonWanderSettings.html" title="How a BalloonWander drifts, in canvas units and seconds." alt="" coords="327,69,524,114"/>
+<area shape="poly" id="edge20_Node000006_Node000015" title=" " alt="" coords="539,85,698,81,898,82,1120,91,1341,112,1413,121,1443,129,1480,144,1514,163,1547,186,1598,232,1593,232,1543,190,1512,168,1478,149,1441,134,1412,126,1341,117,1119,97,898,88,698,87,541,90"/>
+<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Game_1_1BalloonWander.html" title="A balloon drifting about an area on its own: it heads for one spot after another, picked at random am..." alt="" coords="649,127,846,171"/>
+<area shape="poly" id="edge24_Node000017_Node000015" title=" " alt="" coords="539,114,553,117,651,134,646,136,553,122,541,119"/>
+<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Game_1_1BalloonDrift.html" title="One launch balloon&#39;s motion, with nothing of the engine&#39;s in it: its body&#39;s centre wandering a room (..." alt="" coords="1126,127,1323,171"/>
+<area shape="poly" id="edge22_Node000006_Node000016" title=" " alt="" coords="1337,161,1409,174,1480,192,1529,209,1576,231,1570,232,1527,214,1478,197,1408,179,1338,166"/>
+<area shape="poly" id="edge23_Node000016_Node000017" title=" " alt="" coords="861,146,1127,148,1123,150,863,152"/>
+<area shape="rect" id="Node000018" href="$structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html" title="A round area to stay out of, stretched upward into a capsule: every point within Radius of the segmen..." alt="" coords="323,147,529,191"/>
+<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="543,168,618,165,651,163,646,166,618,170,546,173"/>
+<area shape="poly" id="edge26_Node000001_Node000019" title=" " alt="" coords="1731,793,2189,686,2194,685,1732,798"/>
+<area shape="rect" id="Node000020" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="1122,799,1327,843"/>
+<area shape="poly" id="edge28_Node000019_Node000020" title=" " alt="" coords="1343,823,1365,824,1479,824,1521,825,1516,826,1479,829,1365,829,1343,828"/>
+<area shape="poly" id="edge29_Node000019_Node000021" title=" " alt="" coords="1319,777,1342,784,1366,796,1443,813,1521,822,1516,822,1442,818,1364,802,1340,789,1319,782"/>
+<area shape="poly" id="edge39_Node000026_Node000021" title=" " alt="" coords="1337,755,1408,747,1478,731,1534,709,1581,686,1586,684,1536,714,1480,737,1409,752,1338,761"/>
+<area shape="rect" id="Node000022" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="650,885,846,930"/>
+<area shape="poly" id="edge31_Node000021_Node000022" title=" " alt="" coords="823,877,955,831,1107,784,1149,776,1154,775,1108,789,957,836,825,882"/>
+<area shape="rect" id="Node000023" title=" " alt="" coords="362,894,490,922"/>
+<area shape="poly" id="edge32_Node000022_Node000023" title=" " alt="" coords="505,905,652,907,646,908,506,910"/>
+<area shape="poly" id="edge33_Node000019_Node000024" title=" " alt="" coords="1345,957,1380,953,1415,945,1448,933,1477,915,1487,902,1489,887,1491,871,1501,855,1517,846,1522,844,1505,859,1496,873,1494,888,1492,904,1481,919,1450,938,1416,951,1381,958,1345,962"/>
+<area shape="rect" id="Node000025" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="642,984,853,1029"/>
+<area shape="poly" id="edge35_Node000024_Node000025" title=" " alt="" coords="869,1013,974,1013,1029,1009,1083,1002,1131,989,1173,975,1178,974,1132,994,1084,1007,1030,1015,974,1019,869,1019"/>
+<area shape="poly" id="edge36_Node000001_Node000026" title=" " alt="" coords="1752,660,2193,662,2188,663,1752,665"/>
+<area shape="rect" id="Node000027" href="$interfaceBalloonParty_1_1Game_1_1Leaderboard_1_1IScoreboardView.html" title="The scoreboard screen as Scoreboard sees it." alt="" coords="1108,559,1341,603"/>
+<area shape="poly" id="edge38_Node000026_Node000027" title=" " alt="" coords="1356,591,1480,613,1561,639,1555,639,1478,618,1356,597"/>
+<area shape="poly" id="edge40_Node000026_Node000028" title=" " alt="" coords="1356,652,1505,658,1500,659,1357,657"/>
+<area shape="rect" id="Node000029" href="$classBalloonParty_1_1Game_1_1StudioIntroView.html" title="The studio&#39;s logo, the package&#39;s IntroVideo: played once as the app opens, over the launch screen." alt="" coords="1866,828,2055,873"/>
+<area shape="poly" id="edge42_Node000001_Node000029" title=" " alt="" coords="2069,821,2118,803,2165,778,2196,756,2224,731,2267,686,2271,684,2227,735,2199,761,2168,783,2120,807,2070,826"/>
+<area shape="rect" id="Node000030" title=" " alt="" coords="1576,868,1664,896"/>
+<area shape="poly" id="edge43_Node000029_Node000030" title=" " alt="" coords="1679,874,1863,859,1868,859,1679,879"/>
 </map>
