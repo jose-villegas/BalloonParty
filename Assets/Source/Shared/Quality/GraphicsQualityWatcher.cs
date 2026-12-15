@@ -12,7 +12,7 @@ namespace BalloonParty.Shared.Quality
     ///     runs hot, would otherwise keep it. Only play counts: frames in a pause, a cinematic or another screen, and
     ///     hitches past <see cref="IGraphicsQualityWatchSettings.HitchSeconds" /> (a load, a return from the
     ///     background), are left out, and so is the time after play starts while it settles. The step is kept on the
-    ///     device and is never taken back on its own; the player can still pick any quality.
+    ///     device until the game is updated; the player can still pick any quality.
     /// </summary>
     /// <remarks>
     ///     Off on anything but a phone or tablet, as Auto's pick is: the Editor would otherwise lower its own Auto

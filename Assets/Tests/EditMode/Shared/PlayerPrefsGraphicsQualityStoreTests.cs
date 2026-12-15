@@ -15,6 +15,8 @@ namespace BalloonParty.Tests.Shared
         private const string Key = "Tests.GraphicsQuality";
         private const string CeilingKey = Key + ".AutoCeiling";
 
+        private const string Build = "build1";
+
         private PlayerPrefsGraphicsQualityStore _store;
 
         [SetUp]
@@ -22,7 +24,7 @@ namespace BalloonParty.Tests.Shared
         {
             PlayerPrefs.DeleteKey(Key);
             PlayerPrefs.DeleteKey(CeilingKey);
-            _store = new PlayerPrefsGraphicsQualityStore(Key);
+            _store = new PlayerPrefsGraphicsQualityStore(Key, Build);
         }
 
         [TearDown]
@@ -83,12 +85,24 @@ namespace BalloonParty.Tests.Shared
             _store.WriteAutoCeiling(GraphicsQuality.Medium);
 
             Assert.That(_store.ReadAutoCeiling(), Is.EqualTo(GraphicsQuality.Medium));
-            Assert.That(PlayerPrefs.GetString(CeilingKey), Is.EqualTo("Medium"));
+            Assert.That(PlayerPrefs.GetString(CeilingKey), Does.StartWith("Medium"));
             Assert.That(_store.Read(), Is.EqualTo(GraphicsQualityChoice.Auto));
         }
 
-        [TestCase("Ultra")]
-        [TestCase("7")]
+        [Test]
+        public void AnotherBuildsCeiling_ReadsNone()
+        {
+            _store.WriteAutoCeiling(GraphicsQuality.Low);
+
+            var updated = new PlayerPrefsGraphicsQualityStore(Key, "build2");
+
+            Assert.That(updated.ReadAutoCeiling(), Is.Null, "an update may be faster");
+            Assert.That(_store.ReadAutoCeiling(), Is.EqualTo(GraphicsQuality.Low), "the same build keeps it");
+        }
+
+        [TestCase("Low", Description = "Saved without its build")]
+        [TestCase("Ultra " + Build)]
+        [TestCase("7 " + Build)]
         public void AnUnknownCeiling_ReadsNone(string saved)
         {
             PlayerPrefs.SetString(CeilingKey, saved);

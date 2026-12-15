@@ -64,7 +64,8 @@ frames while the player is on Auto, and steps Auto down one quality when play st
   drops the window under way but keeps the streak of slow windows.
 
 The step is a **ceiling** on what Auto gives this device, written to the store and flushed at once, so
-the next launch starts under it; the menu's "Auto: ..." shows it. It is never raised on its own. The
+the next launch starts under it; the menu's "Auto: ..." shows it. It holds for the build that found it: an update
+may be faster, so it starts from the device's pick again and steps down only if play is still slow. The
 player can still pick any quality, which the ceiling doesn't touch. Off a phone or tablet the watcher
 is off, as the pick is: the Editor would otherwise lower its own Auto under the profiler. Each step is
 logged as a warning (`[GraphicsQuality] Auto stepped down ...`), so it shows in a release build's logcat.
@@ -77,7 +78,7 @@ logged as a warning (`[GraphicsQuality] Auto stepped down ...`), so it shows in 
 | `GraphicsQualityChoice` | What the player picked: Auto, or one of the qualities |
 | `IGraphicsQuality` | The quality the game draws at: `Current` (reactive) and its `Tier`. What the effects read |
 | `IGraphicsQualitySelection` / `GraphicsQualityModel` | The player's side, for the settings menu: the `Detected` quality Auto gives (under any ceiling) and the player's `Choice`. `Choose` holds at once and writes the choice to the store; `Save` flushes it, as the menu does on closing. `StepDownAuto` lowers the ceiling, for the watcher. The model (plain C#) is both |
-| `IGraphicsQualityStore` / `PlayerPrefsGraphicsQualityStore` | Keeps the choice between launches, by name (key `GraphicsQuality`; nothing saved is Auto), and Auto's ceiling (key `GraphicsQuality.AutoCeiling`; nothing saved is none) |
+| `IGraphicsQualityStore` / `PlayerPrefsGraphicsQualityStore` | Keeps the choice between launches, by name (key `GraphicsQuality`; nothing saved is Auto), and Auto's ceiling with the build that found it (`Application.buildGUID`; key `GraphicsQuality.AutoCeiling`; nothing saved, or another build's, is none) |
 | `GraphicsQualityWatcher` | Plain C# (`ITickable`). Steps Auto down a quality when play stays too slow (above) |
 | `GraphicsQualityController` | Plain C# (`IStartable`). Lays the render scale and the frame-rate cap on as the quality changes, and puts the pipeline's render scale back on leaving (in the Editor the pipeline asset is a file on disk) |
 | `GraphicsQualityDetection` | Auto's pick for a `DeviceProfile` |
