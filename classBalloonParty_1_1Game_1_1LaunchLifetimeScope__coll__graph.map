@@ -10,7 +10,7 @@
 <area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="465,475,509,452,559,430,610,415,654,406,731,399,807,392,851,384,903,370,973,344,1040,309,1139,259,1144,256,1043,314,975,349,904,376,853,389,808,397,731,404,655,412,611,421,561,436,512,456,468,480"/>
 <area shape="rect" id="Node000012" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="684,316,890,361"/>
 <area shape="poly" id="edge15_Node000012_Node000004" title=" " alt="" coords="456,473,501,434,559,397,620,372,685,356,681,358,622,377,561,402,505,438,459,477"/>
-<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="1081,537,1283,582"/>
+<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Game_1_1SettingsMenuView.html" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="1081,537,1283,582"/>
 <area shape="poly" id="edge24_Node000018_Node000004" title=" " alt="" coords="507,500,688,508,904,522,1042,538,1084,546,1078,546,1041,544,903,528,688,513,508,505"/>
 <area shape="rect" id="Node000020" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="681,607,892,651"/>
 <area shape="poly" id="edge27_Node000020_Node000004" title=" " alt="" coords="479,517,671,592,708,606,703,606,669,597,479,523"/>

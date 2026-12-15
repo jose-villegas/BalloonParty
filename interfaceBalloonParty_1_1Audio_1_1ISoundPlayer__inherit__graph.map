@@ -1,5 +1,7 @@
 <map id="BalloonParty.Audio.ISoundPlayer" name="BalloonParty.Audio.ISoundPlayer">
-<area shape="rect" id="Node000001" title=" " alt="" coords="18,5,208,50"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Audio_1_1SfxService.html" title=" " alt="" coords="5,98,221,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,64,115,98,111,96,111,68"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="134,5,324,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Audio_1_1SfxService.html" title=" " alt="" coords="5,106,221,134"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,59,131,108,128,104,187,60"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html" title="The game&#39;s ISoundPlayer: hands every call to the sound service, and plays a sound cue&#39;s pulse (IHapti..." alt="" coords="245,98,445,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="269,57,320,98,315,97,267,62"/>
 </map>

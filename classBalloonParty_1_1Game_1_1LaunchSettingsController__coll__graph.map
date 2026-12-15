@@ -1,24 +1,26 @@
 <map id="BalloonParty.Game.LaunchSettingsController" name="BalloonParty.Game.LaunchSettingsController">
-<area shape="rect" id="Node000001" title="The launch screen&#39;s settings menu." alt="" coords="918,141,1112,186"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="655,5,739,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="754,25,817,43,864,65,910,90,985,141,980,140,907,95,862,70,815,48,754,31"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="648,57,746,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="760,81,816,94,954,140,949,140,815,99,761,86"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="598,109,796,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="812,140,920,153,915,154,812,145"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="258,178,463,223"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="478,195,639,190,815,180,920,173,915,174,816,185,639,195,479,201"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="578,252,816,280"/>
-<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="468,224,488,228,604,251,598,252,487,233,469,229"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html" title="The launch screen&#39;s way out into the game: the cloud ascent, then the switch. Taken once." alt="" coords="598,304,796,348"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="810,299,852,284,892,266,921,247,948,226,991,187,996,185,952,230,924,252,895,271,854,289,812,304"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="830,246,893,228,939,207,978,187,983,185,941,212,895,233,831,251"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="286,257,436,285"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="451,267,581,267,576,268,452,272"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="267,309,454,354"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="469,308,624,280,619,281,470,313"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="259,378,462,423"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="445,370,462,363,511,349,530,341,553,326,560,317,563,308,568,298,577,289,596,281,601,279,580,293,572,301,568,310,564,320,556,330,533,346,512,354,464,368,446,375"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,378,209,423"/>
-<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="224,398,261,400,256,401,224,403"/>
+<area shape="rect" id="Node000001" title="The launch screen&#39;s settings menu." alt="" coords="936,141,1130,186"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="673,5,757,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="772,25,835,43,882,65,928,90,1003,141,998,140,925,95,880,70,833,48,772,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="666,57,764,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="778,81,834,94,972,140,967,140,833,99,779,86"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="616,109,814,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="830,140,938,153,933,154,830,145"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="266,173,471,218"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="487,192,651,188,833,180,938,174,932,175,834,185,651,194,488,197"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="596,263,834,290"/>
+<area shape="poly" id="edge8_Node000007_Node000005" title=" " alt="" coords="468,219,504,228,645,261,640,263,503,233,468,225"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Game_1_1ILaunchAscent.html" title="The launch screen&#39;s way out into the game: the cloud ascent, then the switch. Taken once." alt="" coords="616,314,814,359"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="827,306,870,290,910,269,966,226,1009,187,1013,185,969,230,913,273,872,295,828,311"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="816,256,864,244,911,228,956,207,995,187,1000,185,958,212,913,233,865,249,817,261"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="294,241,444,269"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="459,258,598,268,593,270,459,263"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="275,293,462,338"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="477,300,598,289,593,290,478,306"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche..." alt="" coords="258,362,479,407"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="484,355,528,339,571,319,583,309,595,300,622,292,628,290,598,304,586,314,574,324,530,344,485,360"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="267,432,470,476"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="484,426,531,403,552,388,570,371,579,353,581,336,583,318,594,300,610,292,615,290,598,304,588,319,586,336,584,354,574,374,555,392,534,408,486,431"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,432,209,476"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="224,451,269,454,264,454,225,456"/>
 </map>

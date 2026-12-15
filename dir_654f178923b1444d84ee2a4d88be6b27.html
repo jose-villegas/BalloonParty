@@ -181,7 +181,7 @@ Folder structure</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>SoundHandle</code>   </td><td class="markdownTableBodyNone">Readonly struct returned by <code>Play()</code> for loops — the only way to <code>Stop()</code> a specific playing voice. See <em>The <code>SoundHandle</code> generation guard</em> below    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>ISoundPlayer</code> / <code>SfxService</code>   </td><td class="markdownTableBodyNone">The orchestrator (Controller). <code>Play(id, position)</code> resolves the id to clips/tuning, throttles, caps voices, and plays; <code>Stop(handle)</code> ends a loop    </td></tr>
+<td class="markdownTableBodyNone"><code>ISoundPlayer</code> / <code>SfxService</code>   </td><td class="markdownTableBodyNone">The orchestrator (Controller); the registered <code>ISoundPlayer</code> is <code>Haptics/HapticSoundPlayer</code>, which vibrates for the cues that have a pulse and hands every call on to <code>SfxService</code>. <code>Play(id, position)</code> resolves the id to clips/tuning, throttles, caps voices, and plays; <code>Stop(handle)</code> ends a loop    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>IMelodicContext</code>   </td><td class="markdownTableBodyNone">Narrow interface <code>SfxService</code> also implements — <code>SetStreak(int)</code> feeds the current combo streak into the melodic pop system    </td></tr>
 <tr class="markdownTableRowOdd">

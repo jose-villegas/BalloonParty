@@ -24,7 +24,7 @@ var searchData=
   ['launchformation_21',['LaunchFormation',['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker.html#a1845eee893251097e4ab1043914fce83',1,'BalloonParty::Game::Score::Behaviours::ShapeFormationTicker']]],
   ['launchheart_22',['LaunchHeart',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html#a745295d155606c86badba6a573807333',1,'BalloonParty::Balloon::Spawner::RejectedBalloonEffect']]],
   ['launchscoreboardcontroller_23',['LaunchScoreboardController',['../classBalloonParty_1_1Game_1_1LaunchScoreboardController.html#a17f0c2ecfa0576e3c6ade8c24f93de09',1,'BalloonParty::Game::LaunchScoreboardController']]],
-  ['launchsettingscontroller_24',['LaunchSettingsController',['../classBalloonParty_1_1Game_1_1LaunchSettingsController.html#a48497e65092af3e3e11fa900abb08014',1,'BalloonParty::Game::LaunchSettingsController']]],
+  ['launchsettingscontroller_24',['LaunchSettingsController',['../classBalloonParty_1_1Game_1_1LaunchSettingsController.html#a2908e8e492f907aa70fdf2143eb12bb5',1,'BalloonParty::Game::LaunchSettingsController']]],
   ['lay_25',['Lay',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html#ac4e0765a951d1fc56bc5b649b2b5a57b',1,'BalloonParty::UI::ClothRibbon::RibbonCloth']]],
   ['layer_26',['Layer',['../classBalloonParty_1_1Editor_1_1UiTheme.html#ac6df4d38274f972d80873d6b583b901d',1,'BalloonParty::Editor::UiTheme']]],
   ['layers_27',['Layers',['../classBalloonParty_1_1Editor_1_1UiTheme.html#af741195d15f8462212553c1db7db3810',1,'BalloonParty::Editor::UiTheme']]],

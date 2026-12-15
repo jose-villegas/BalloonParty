@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.SettingsMenuView" name="BalloonParty.Game.SettingsMenuView">
-<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume and one for the music&#39;s,..." alt="" coords="724,42,925,87"/>
+<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="724,42,925,87"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="49,5,173,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,15,418,17,559,25,700,39,726,45,721,45,700,44,559,30,418,23,189,20"/>
 <area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="351,42,562,87"/>

@@ -7,6 +7,7 @@ var namespaceBalloonParty =
     [ "Display", "namespaceBalloonParty_1_1Display.html", "namespaceBalloonParty_1_1Display" ],
     [ "Editor", "namespaceBalloonParty_1_1Editor.html", "namespaceBalloonParty_1_1Editor" ],
     [ "Game", "namespaceBalloonParty_1_1Game.html", "namespaceBalloonParty_1_1Game" ],
+    [ "Haptics", "namespaceBalloonParty_1_1Haptics.html", "namespaceBalloonParty_1_1Haptics" ],
     [ "Item", "namespaceBalloonParty_1_1Item.html", "namespaceBalloonParty_1_1Item" ],
     [ "Localization", "namespaceBalloonParty_1_1Localization.html", "namespaceBalloonParty_1_1Localization" ],
     [ "Nudge", "namespaceBalloonParty_1_1Nudge.html", "namespaceBalloonParty_1_1Nudge" ],

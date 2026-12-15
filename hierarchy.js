@@ -250,6 +250,7 @@ var hierarchy =
     [ "BalloonParty.Scenario.GroundRevealFrame", "structBalloonParty_1_1Scenario_1_1GroundRevealFrame.html", null ],
     [ "BalloonParty.Scenario.GroundRevealPlanner", "classBalloonParty_1_1Scenario_1_1GroundRevealPlanner.html", null ],
     [ "BalloonParty.Balloon.View.RipeBubbleBurstView.Handout", "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1Handout.html", null ],
+    [ "BalloonParty.Haptics.HapticCue", "structBalloonParty_1_1Haptics_1_1HapticCue.html", null ],
     [ "BalloonParty.Localization.LocalizationKeys.HeadsUp", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html", null ],
     [ "BalloonParty.Game.HeadsUp.HeadsUpAnchor", "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html", null ],
     [ "BalloonParty.Editor.HeadsUpBuilder", "classBalloonParty_1_1Editor_1_1HeadsUpBuilder.html", null ],
@@ -584,6 +585,7 @@ var hierarchy =
         [ "BalloonParty.Game.Telemetry.TelemetrySinkBase", "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetrySinkBase.html", null ]
       ] ],
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ],
+      [ "BalloonParty.Haptics.GameHaptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html", null ],
       [ "BalloonParty.Item.ItemActivator", "classBalloonParty_1_1Item_1_1ItemActivator.html", null ],
       [ "BalloonParty.Item.ItemAssigner", "classBalloonParty_1_1Item_1_1ItemAssigner.html", null ],
       [ "BalloonParty.Item.Laser.LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html", null ],
@@ -756,6 +758,12 @@ var hierarchy =
       [ "BalloonParty.Balloon.View.INukeBlastView", "interfaceBalloonParty_1_1Balloon_1_1View_1_1INukeBlastView.html", [
         [ "BalloonParty.Balloon.View.NukeBlastView", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html", null ]
       ] ]
+    ] ],
+    [ "BalloonParty.Haptics.IHapticPlayer", "interfaceBalloonParty_1_1Haptics_1_1IHapticPlayer.html", [
+      [ "BalloonParty.Haptics.GameHaptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html", null ]
+    ] ],
+    [ "BalloonParty.Haptics.IHapticsSettings", "interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html", [
+      [ "BalloonParty.Haptics.HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", null ]
     ] ],
     [ "BalloonParty.Slots.Capabilities.IHasColor", "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasColor.html", [
       [ "BalloonParty.Slots.Capabilities.IHasItemSlot", "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasItemSlot.html", [
@@ -1304,7 +1312,8 @@ var hierarchy =
       [ "BalloonParty.Audio.Configuration.SoundBankConfiguration", "classBalloonParty_1_1Audio_1_1Configuration_1_1SoundBankConfiguration.html", null ]
     ] ],
     [ "BalloonParty.Audio.ISoundPlayer", "interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html", [
-      [ "BalloonParty.Audio.SfxService", "classBalloonParty_1_1Audio_1_1SfxService.html", null ]
+      [ "BalloonParty.Audio.SfxService", "classBalloonParty_1_1Audio_1_1SfxService.html", null ],
+      [ "BalloonParty.Haptics.HapticSoundPlayer", "classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html", null ]
     ] ],
     [ "BalloonParty.Balloon.Spawner.ISpawnClock", "interfaceBalloonParty_1_1Balloon_1_1Spawner_1_1ISpawnClock.html", [
       [ "BalloonParty.Balloon.Spawner.SpawnClock", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html", null ]
@@ -1534,6 +1543,12 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Shared.IUpgradeSettings", "interfaceBalloonParty_1_1Shared_1_1IUpgradeSettings.html", [
       [ "BalloonParty.Configuration.UpgradeSettings", "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html", null ]
+    ] ],
+    [ "BalloonParty.Haptics.IVibrationSetting", "interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html", [
+      [ "BalloonParty.Haptics.GameHaptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html", null ]
+    ] ],
+    [ "BalloonParty.Haptics.IVibrationStore", "interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html", [
+      [ "BalloonParty.Haptics.PlayerPrefsVibrationStore", "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html", null ]
     ] ],
     [ "BalloonParty.Slots.Capabilities.IWashesProjectileColor", "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IWashesProjectileColor.html", [
       [ "BalloonParty.Balloon.Model.BubbleClusterModel", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html", null ]
@@ -2018,7 +2033,8 @@ var hierarchy =
       [ "BalloonParty.Configuration.RunConfig", "classBalloonParty_1_1Configuration_1_1RunConfig.html", null ],
       [ "BalloonParty.Configuration.ScoreTrailBehaviourConfiguration", "classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html", null ],
       [ "BalloonParty.Configuration.SlotGridConfig", "classBalloonParty_1_1Configuration_1_1SlotGridConfig.html", null ],
-      [ "BalloonParty.Configuration.ThermalGovernorSettings", "classBalloonParty_1_1Configuration_1_1ThermalGovernorSettings.html", null ]
+      [ "BalloonParty.Configuration.ThermalGovernorSettings", "classBalloonParty_1_1Configuration_1_1ThermalGovernorSettings.html", null ],
+      [ "BalloonParty.Haptics.HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", null ]
     ] ],
     [ "ScriptableSingleton", null, [
       [ "BalloonParty.Editor.Bush.BushBakerState", "classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerState.html", null ]

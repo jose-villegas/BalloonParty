@@ -1,0 +1,5 @@
+<map id="BalloonParty.Haptics.HapticSoundPlayer" name="BalloonParty.Haptics.HapticSoundPlayer">
+<area shape="rect" id="Node000001" title="The game&#39;s ISoundPlayer: hands every call to the sound service, and plays a sound cue&#39;s pulse (IHapti..." alt="" coords="5,98,206,143"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="10,5,201,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="107,64,108,99,103,97,104,68"/>
+</map>

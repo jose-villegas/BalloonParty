@@ -8,6 +8,7 @@ var files_dup =
     [ "Display", "dir_24817a301ba3256d5cc3ff5fb28dbe0b.html", "dir_24817a301ba3256d5cc3ff5fb28dbe0b" ],
     [ "Editor", "dir_14eca4e58e6d71e3a9859288c1bd2735.html", "dir_14eca4e58e6d71e3a9859288c1bd2735" ],
     [ "Game", "dir_c33286056d2acf479cd8641ef845fec1.html", "dir_c33286056d2acf479cd8641ef845fec1" ],
+    [ "Haptics", "dir_b0feec2be7d8a305398333701b33d185.html", "dir_b0feec2be7d8a305398333701b33d185" ],
     [ "Item", "dir_a2ee3c219a349d2fa420a04c54f658ee.html", "dir_a2ee3c219a349d2fa420a04c54f658ee" ],
     [ "Localization", "dir_b3249ec0a9c8177ea7b3c4369fa904fd.html", "dir_b3249ec0a9c8177ea7b3c4369fa904fd" ],
     [ "Nudge", "dir_7bcb44a7ea512b9c03d20311c9d95666.html", "dir_7bcb44a7ea512b9c03d20311c9d95666" ],

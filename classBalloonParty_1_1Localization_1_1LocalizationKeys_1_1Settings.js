@@ -13,5 +13,6 @@ var classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings =
     [ "QualityMedium", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a669fb027b3897f82e8fa78554da4af8d", null ],
     [ "Quit", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a4d7e6aab50fc102b60e805de34be4f5a", null ],
     [ "Restart", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a369467fead81912d688caa6d2b2abc3e", null ],
-    [ "Title", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a92b27fb8981de94b5e0f2760cb53e032", null ]
+    [ "Title", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a92b27fb8981de94b5e0f2760cb53e032", null ],
+    [ "Vibration", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Settings.html#a3327576bb27e6c78d3a5b05c17795705", null ]
 ];

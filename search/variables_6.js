@@ -99,7 +99,7 @@ var searchData=
   ['frontier_96',['Frontier',['../classBalloonParty_1_1Slots_1_1Actor_1_1ClusterSlotSelectionStrategy_1_1ClusterFill.html#afe5b55d6593f7a7c627a3c94ebc4639f',1,'BalloonParty::Slots::Actor::ClusterSlotSelectionStrategy::ClusterFill']]],
   ['frozenribbontime_97',['FrozenRibbonTime',['../classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#aff0799102deca42e5bcb26fdba057f73',1,'BalloonParty::UI::Score::FlyingTrail']]],
   ['frustumpadding_98',['FrustumPadding',['../classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a9bae027003046be7fdc761a02ab37772',1,'BalloonParty::Game::Cinematics::CinematicCameraRig']]],
-  ['full_99',['Full',['../classBalloonParty_1_1Audio_1_1AudioVolumes.html#ac29d56522f85f24ef28e1ff63129990f',1,'BalloonParty::Audio::AudioVolumes']]],
+  ['full_99',['Full',['../classBalloonParty_1_1Audio_1_1AudioVolumes.html#ac29d56522f85f24ef28e1ff63129990f',1,'BalloonParty.Audio.AudioVolumes.Full'],['../classBalloonParty_1_1Haptics_1_1GameHaptics.html#a9af3caf953cec60476abeecdc00f155c',1,'BalloonParty.Haptics.GameHaptics.Full']]],
   ['fullalphakeys_100',['FullAlphaKeys',['../classBalloonParty_1_1Prediction_1_1PredictionTraceView.html#a9371ae2720a7fd0478b0524188bc4cce',1,'BalloonParty::Prediction::PredictionTraceView']]],
   ['fullholdstarvationmultiplier_101',['FullHoldStarvationMultiplier',['../classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#a697a2a5410268b653162a3a2c608136d',1,'BalloonParty::Item::Preview::ItemRangePreviewController']]],
   ['fullspeed_102',['FullSpeed',['../structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a0a98a6d64f7e42c958c0cbb0b7d0bed2',1,'BalloonParty::Slots::Actor::MushroomSporeHit']]],

@@ -16,6 +16,8 @@ var classBalloonParty_1_1Game_1_1SettingsMenuView =
     [ "Show", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ac1b72e23eaad6066fd6ae96fa6be4b79", null ],
     [ "ShowLanguages", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ab19f1d2e6f590a938abb4c37d44b7970", null ],
     [ "ShowQuality", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a413731fb6383095c5d877e9f76b438b0", null ],
+    [ "ShowVibration", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ae034f880bacfe47cee14785332c22e35", null ],
+    [ "VibrationChanged", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a98d3c83a4b1d9804ec8b0c1536eac659", null ],
     [ "_chosenLanguage", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#afc3497f93456678683ef6be4ae689bf2", null ],
     [ "_closed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a579d6c94cba1e43b544e443e0b4e377e", null ],
     [ "_effects", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ada21daa2f67a17856a47ee4309b1f3a8", null ],
@@ -36,11 +38,15 @@ var classBalloonParty_1_1Game_1_1SettingsMenuView =
     [ "_quitPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a0197aa00e7e3eca71ab4b9f4032cd75b", null ],
     [ "_restartPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#af752ccf7272e37860cf530be99b470c9", null ],
     [ "_scriptFonts", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a74ea1de4db305f3d6014c96ec082582b", null ],
+    [ "_vibration", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a075e98cb8c38163f04c33c9d4450b490", null ],
+    [ "_vibrationChanged", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a3f0ec1b3863b48394bc1815b867d8c05", null ],
+    [ "_vibrationParts", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a25a8e3e85d8005eeaf7e2fc77102bb7f", null ],
     [ "Closed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#aaa379b30bce73b1d7999aa99f1ee6d67", null ],
     [ "EffectsChanged", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a3cce4e38ef62ec0c413ca22058489753", null ],
     [ "LanguagePicked", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a1c187a94184f4fdf63e67bf7843bc050", null ],
     [ "MusicChanged", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a7860eae8aa57608d6c1cc50f9fd2f6d7", null ],
     [ "QualityChosen", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ad1daf5b38ee81607222b320376e81635", null ],
     [ "QuitPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a432b11587d4b79d261194c3f674de397", null ],
-    [ "RestartPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ad36f3c1039b81eb6bbff1b2a4d089b65", null ]
+    [ "RestartPressed", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#ad36f3c1039b81eb6bbff1b2a4d089b65", null ],
+    [ "VibrationChanged", "classBalloonParty_1_1Game_1_1SettingsMenuView.html#a18203565205bf1a490271b8d37c703ae", null ]
 ];

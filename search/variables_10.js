@@ -147,8 +147,9 @@ var searchData=
   ['propertiesminwidth_144',['PropertiesMinWidth',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerWindow.html#a9dda09aa3eb24282e85c5ef43a803939',1,'BalloonParty::Editor::Bush::BushBakerWindow']]],
   ['props_145',['Props',['../structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1LeafBatch.html#ab1ee633425c41395f03ee7b4ded6e0b8',1,'BalloonParty::Slots::Actor::Archetype::LeafBatch']]],
   ['providerid_146',['ProviderId',['../classBalloonParty_1_1Audio_1_1Editor_1_1AttributionRecord.html#a7a656f0e4fc118159ec27a0581a0e2e0',1,'BalloonParty.Audio.Editor.AttributionRecord.ProviderId'],['../structBalloonParty_1_1Audio_1_1Editor_1_1SfxCandidate.html#a8adc8e3111f5c4b1d27fa0d9780e0109',1,'BalloonParty.Audio.Editor.SfxCandidate.ProviderId']]],
-  ['pulseid_147',['PulseId',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a118d5304d7a3e3e38b211bdcd8ac2ba7',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
-  ['pulseswellid_148',['PulseSwellId',['../classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#ad628a047e085032cbb5f40a2633c73d0',1,'BalloonParty::Editor::MushroomPrefabBuilder']]],
-  ['purpleatcompletion_149',['PurpleAtCompletion',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#af78a10d22eab21e967c6fcb7a17b9408',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]],
-  ['purplechances_150',['PurpleChances',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]]
+  ['pulse_147',['Pulse',['../structBalloonParty_1_1Haptics_1_1HapticCue.html#a92d53a2a35c908f5c6c6ee55eadb24b8',1,'BalloonParty::Haptics::HapticCue']]],
+  ['pulseid_148',['PulseId',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a118d5304d7a3e3e38b211bdcd8ac2ba7',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
+  ['pulseswellid_149',['PulseSwellId',['../classBalloonParty_1_1Editor_1_1MushroomPrefabBuilder.html#ad628a047e085032cbb5f40a2633c73d0',1,'BalloonParty::Editor::MushroomPrefabBuilder']]],
+  ['purpleatcompletion_150',['PurpleAtCompletion',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#af78a10d22eab21e967c6fcb7a17b9408',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]],
+  ['purplechances_151',['PurpleChances',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]]
 ];

@@ -1,5 +1,17 @@
 var NAVTREEINDEX67 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a12edbe09825c3323306dd94d839229a1":[5,0,0,6,2,9,5],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a12edbe09825c3323306dd94d839229a1":[6,0,0,6,2,9,5],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a1cdb6431ae75ee5086832cce440e05c0":[5,0,0,6,2,9,45],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a1cdb6431ae75ee5086832cce440e05c0":[6,0,0,6,2,9,45],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a214264b20af3396cfc954bf1d139a2c7":[5,0,0,6,2,9,22],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a214264b20af3396cfc954bf1d139a2c7":[6,0,0,6,2,9,22],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a21911b313d1683912c4c9131151398da":[5,0,0,6,2,9,2],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a21911b313d1683912c4c9131151398da":[6,0,0,6,2,9,2],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a34e3f59426eeb757aea93a8409675280":[5,0,0,6,2,9,41],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a34e3f59426eeb757aea93a8409675280":[6,0,0,6,2,9,41],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a3526693c8fe8ad5608f15d6665eeb225":[5,0,0,6,2,9,49],
+"classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a3526693c8fe8ad5608f15d6665eeb225":[6,0,0,6,2,9,49],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a35ac8b540c04036c46213884186a8888":[5,0,0,6,2,9,16],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a35ac8b540c04036c46213884186a8888":[6,0,0,6,2,9,16],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a3764c071035eebb25c9fdd6ad1bd0e57":[5,0,0,6,2,9,24],
@@ -237,17 +249,5 @@ var NAVTREEINDEX67 =
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35":[5,0,0,6,2,15,26],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#afd4bf8f3b0997fb44a6da1b1430daf35":[6,0,0,6,2,15,26],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html":[5,0,0,6,2,16],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html":[6,0,0,6,2,16],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#a49fbc9664c52c6ab7dcd4546c5011dc1":[5,0,0,6,2,16,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#a49fbc9664c52c6ab7dcd4546c5011dc1":[6,0,0,6,2,16,0],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#aa464872e134a5419213381e8e4fad9d9":[5,0,0,6,2,16,1],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#aa464872e134a5419213381e8e4fad9d9":[6,0,0,6,2,16,1],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#af081cd43ab8f72d020dd8695486b1dd9":[5,0,0,6,2,16,2],
-"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html#af081cd43ab8f72d020dd8695486b1dd9":[6,0,0,6,2,16,2],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html":[5,0,0,6,3,1],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html":[6,0,0,6,3,1],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#a0215f46f9ce929b20a1ceaa2d4bd403c":[5,0,0,6,3,1,12],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#a0215f46f9ce929b20a1ceaa2d4bd403c":[6,0,0,6,3,1,12],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#a0f7423a8bfb8aeaa316b768315f2b1bf":[5,0,0,6,3,1,0],
-"classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html#a0f7423a8bfb8aeaa316b768315f2b1bf":[6,0,0,6,3,1,0]
+"classBalloonParty_1_1Game_1_1Cinematics_1_1PointFocus.html":[6,0,0,6,2,16]
 };

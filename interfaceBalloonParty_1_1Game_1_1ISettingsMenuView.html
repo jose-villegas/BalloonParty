@@ -138,6 +138,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:abc6f6858f24a90d935f63847b60f073c" id="r_abc6f6858f24a90d935f63847b60f073c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abc6f6858f24a90d935f63847b60f073c">ShowQuality</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> detected)</td></tr>
 <tr class="memdesc:abc6f6858f24a90d935f63847b60f073c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen graphics button, and names what Auto gives this device.  <br /></td></tr>
 <tr class="separator:abc6f6858f24a90d935f63847b60f073c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae231c6358672b2976a974b98a9fba984" id="r_ae231c6358672b2976a974b98a9fba984"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae231c6358672b2976a974b98a9fba984">ShowVibration</a> (float level, bool supported)</td></tr>
+<tr class="memdesc:ae231c6358672b2976a974b98a9fba984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the vibration slider without reporting it as moved, and hides it where the device can't vibrate.  <br /></td></tr>
+<tr class="separator:ae231c6358672b2976a974b98a9fba984"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -162,6 +165,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a05ea1c4c54e4fc6def877639094fbdb4" id="r_a05ea1c4c54e4fc6def877639094fbdb4"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a05ea1c4c54e4fc6def877639094fbdb4">RestartPressed</a><code> [get]</code></td></tr>
 <tr class="memdesc:a05ea1c4c54e4fc6def877639094fbdb4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart level was pressed. Only the game's menu has the button.  <br /></td></tr>
 <tr class="separator:a05ea1c4c54e4fc6def877639094fbdb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a80840ce3e884e035571019df88b72067" id="r_a80840ce3e884e035571019df88b72067"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80840ce3e884e035571019df88b72067">VibrationChanged</a><code> [get]</code></td></tr>
+<tr class="memdesc:a80840ce3e884e035571019df88b72067"><td class="mdescLeft">&#160;</td><td class="mdescRight">The vibration slider moved, to a strength from 0 (off) to 1.  <br /></td></tr>
+<tr class="separator:a80840ce3e884e035571019df88b72067"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The settings menu as its controllers see it: the launch screen's, and the game's with the run's actions. </p>
@@ -262,6 +268,31 @@ Properties</h2></td></tr>
 <p>Marks the chosen graphics button, and names what Auto gives this device. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html#a413731fb6383095c5d877e9f76b438b0">BalloonParty.Game.SettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="ae231c6358672b2976a974b98a9fba984" name="ae231c6358672b2976a974b98a9fba984"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae231c6358672b2976a974b98a9fba984">&#9670;&#160;</a></span>ShowVibration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.ISettingsMenuView.ShowVibration </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>supported</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the vibration slider without reporting it as moved, and hides it where the device can't vibrate. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html#ae034f880bacfe47cee14785332c22e35">BalloonParty.Game.SettingsMenuView</a>.</p>
 
 </div>
 </div>
@@ -445,6 +476,32 @@ Properties</h2></td></tr>
 <p>Restart level was pressed. Only the game's menu has the button. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html#ad36f3c1039b81eb6bbff1b2a4d089b65">BalloonParty.Game.SettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="a80840ce3e884e035571019df88b72067" name="a80840ce3e884e035571019df88b72067"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80840ce3e884e035571019df88b72067">&#9670;&#160;</a></span>VibrationChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IObservable&lt;float&gt; BalloonParty.Game.ISettingsMenuView.VibrationChanged</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The vibration slider moved, to a strength from 0 (off) to 1. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenuView.html#a18203565205bf1a490271b8d37c703ae">BalloonParty.Game.SettingsMenuView</a>.</p>
 
 </div>
 </div>

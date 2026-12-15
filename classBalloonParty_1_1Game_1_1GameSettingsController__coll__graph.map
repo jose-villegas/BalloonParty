@@ -1,36 +1,38 @@
 <map id="BalloonParty.Game.GameSettingsController" name="BalloonParty.Game.GameSettingsController">
-<area shape="rect" id="Node000001" title="The settings menu in play." alt="" coords="962,294,1202,339"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="656,5,740,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="755,20,799,26,847,37,895,56,939,82,966,106,989,133,1028,192,1057,248,1075,295,1070,293,1052,251,1024,194,985,136,962,110,936,87,893,61,846,43,798,31,756,25"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="649,57,747,85"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="761,70,804,74,850,83,896,98,939,120,986,159,1024,207,1053,254,1073,295,1068,293,1049,257,1020,210,982,163,936,124,894,103,849,88,803,80,763,75"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html" title=" " alt="" coords="595,109,801,154"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="816,137,879,151,939,174,979,200,1015,232,1067,294,1062,293,1011,236,976,205,936,179,877,156,817,142"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="258,173,464,218"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="479,192,579,196,695,206,818,224,938,254,1035,293,1030,294,937,259,817,230,695,211,579,201,480,197"/>
-<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="579,243,817,270"/>
-<area shape="poly" id="edge14_Node000013_Node000005" title=" " alt="" coords="450,219,489,228,581,244,576,246,488,233,451,225"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html" title="Injectable seam over the static Navigation, testable without global state." alt="" coords="601,294,795,339"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="810,314,964,316,959,317,811,319"/>
-<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1ICinematicState.html" title="Injectable seam over the static Cinematic state, testable without global state." alt="" coords="601,364,795,408"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="809,363,964,337,959,339,811,368"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html" title="Reference&#45;counted per source so nested pause calls don&#39;t prematurely resume." alt="" coords="600,433,796,478"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="791,426,816,418,877,400,937,379,1032,340,1037,338,939,384,878,405,817,423,793,431"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="258,433,464,478"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="479,453,602,454,597,456,480,458"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1Pause_1_1ITimeScaleClaims.html" title="Write surface of the time&#45;scale claim stack." alt="" coords="600,502,796,547"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="795,494,816,487,878,464,936,433,1003,384,1055,340,1060,338,1006,388,939,437,880,469,818,492,797,500"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html" title=" " alt="" coords="590,572,806,616"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="812,564,876,538,907,521,936,501,978,461,1015,416,1066,341,1070,338,1019,419,982,464,939,505,910,525,879,543,814,569"/>
-<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html" title=" " alt="" coords="599,641,797,686"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="812,640,877,615,908,598,936,577,963,549,987,518,1026,451,1054,387,1072,341,1076,338,1059,389,1031,453,991,521,967,553,939,581,911,602,879,620,813,645"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="807,271,938,291,964,297,959,298,937,296,807,276"/>
-<area shape="rect" id="Node000014" title=" " alt="" coords="286,241,436,269"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="450,255,488,255,581,257,576,259,488,260,452,260"/>
-<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="268,293,455,338"/>
-<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="469,294,616,270,612,272,471,299"/>
-<area shape="rect" id="Node000016" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="260,362,463,407"/>
-<area shape="poly" id="edge16_Node000013_Node000016" title=" " alt="" coords="444,354,464,347,511,334,531,327,554,313,561,305,565,297,569,288,578,280,603,270,598,272,581,284,573,291,569,299,565,308,557,317,534,332,513,339,465,352,446,359"/>
-<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,362,209,407"/>
-<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="223,382,261,383,257,386,225,387"/>
+<area shape="rect" id="Node000001" title="The settings menu in play." alt="" coords="979,304,1219,348"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="673,5,757,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="772,20,816,26,864,37,913,55,956,82,983,107,1007,136,1047,197,1075,256,1093,304,1088,302,1070,258,1042,200,1003,139,979,111,953,87,910,60,863,42,815,31,773,25"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="666,57,764,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="779,70,821,74,867,83,913,97,956,120,981,139,1004,162,1043,212,1072,262,1091,304,1086,302,1067,265,1039,215,1000,165,978,143,953,124,911,102,866,88,820,79,780,75"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ISettingsButtonView.html" title=" " alt="" coords="612,109,818,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="832,136,896,150,956,174,997,203,1033,237,1085,303,1080,302,1029,241,994,207,953,179,894,155,833,141"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="266,166,471,211"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="486,190,588,197,707,210,832,232,955,263,1052,303,1047,303,954,268,831,237,706,216,588,202,487,195"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="596,252,834,280"/>
+<area shape="poly" id="edge14_Node000013_Node000005" title=" " alt="" coords="463,213,504,223,632,250,627,252,503,228,464,218"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1INavigation.html" title="Injectable seam over the static Navigation, testable without global state." alt="" coords="618,304,812,348"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="827,323,981,325,976,326,828,328"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1GameState_1_1ICinematicState.html" title="Injectable seam over the static Cinematic state, testable without global state." alt="" coords="618,373,812,418"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="826,372,981,347,976,348,828,378"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Shared_1_1Pause_1_1PauseService.html" title="Reference&#45;counted per source so nested pause calls don&#39;t prematurely resume." alt="" coords="617,442,813,487"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="808,435,833,427,894,409,954,388,1049,350,1054,348,956,393,895,414,834,432,810,440"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="266,494,472,539"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="486,496,619,478,614,480,487,501"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1Pause_1_1ITimeScaleClaims.html" title="Write surface of the time&#45;scale claim stack." alt="" coords="617,512,813,556"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="812,504,833,497,895,473,953,442,1020,393,1072,350,1077,347,1023,397,956,446,897,478,835,502,814,509"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html" title=" " alt="" coords="607,581,823,626"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="829,573,893,547,924,530,953,510,995,470,1032,425,1083,350,1087,347,1036,428,999,474,956,514,927,535,896,552,831,578"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html" title=" " alt="" coords="616,650,814,695"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="829,649,894,625,925,607,953,586,980,558,1004,527,1043,460,1071,397,1089,351,1093,347,1076,399,1048,463,1008,530,984,562,956,590,928,612,896,629,830,654"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="824,280,955,301,981,307,976,307,954,306,824,285"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="294,235,444,262"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="458,250,598,259,593,261,460,256"/>
+<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="275,286,462,331"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="477,293,599,279,595,282,478,298"/>
+<area shape="rect" id="Node000016" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche..." alt="" coords="258,356,479,400"/>
+<area shape="poly" id="edge16_Node000013_Node000016" title=" " alt="" coords="485,348,529,332,571,311,582,300,595,289,625,279,621,282,598,293,586,304,574,316,532,337,488,353"/>
+<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="267,425,470,470"/>
+<area shape="poly" id="edge17_Node000013_Node000017" title=" " alt="" coords="484,421,531,398,552,383,570,365,580,346,581,328,582,308,594,289,610,282,614,279,598,293,587,310,586,328,585,348,574,368,555,387,534,403,486,425"/>
+<area shape="rect" id="Node000018" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,425,209,470"/>
+<area shape="poly" id="edge18_Node000017_Node000018" title=" " alt="" coords="224,445,269,446,264,448,225,450"/>
 </map>

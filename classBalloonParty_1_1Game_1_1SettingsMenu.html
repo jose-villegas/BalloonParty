@@ -117,7 +117,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1SettingsMenu.html',''); i
 </div><!--header-->
 <div class="contents">
 
-<p>What every settings menu does with its settings, for the launch screen's controller and the game's: opens with the player's volumes on the sliders and their graphics and language choices marked, sets a volume on every slider move (<a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches.">IAudioVolumes</a>, which the mixer follows), the quality on every graphics button (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them.">IGraphicsQualitySelection</a>) and the language on a pick from the language list (ILanguageSelection, which rewrites the text at once; Auto, then each language in the tables' order), and keeps them all on the device as it closes.  
+<p>What every settings menu does with its settings, for the launch screen's controller and the game's: opens with the player's volumes and vibration on the sliders and their graphics and language choices marked, sets a volume on every slider move (<a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches.">IAudioVolumes</a>, which the mixer follows), the vibration's strength on its slider's, with a pulse at the new strength (<a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche...">IVibrationSetting</a>), the quality on every graphics button (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them.">IGraphicsQualitySelection</a>) and the language on a pick from the language list (ILanguageSelection, which rewrites the text at once; Auto, then each language in the tables' order), and keeps them all on the device as it closes.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.SettingsMenu:</div>
@@ -131,7 +131,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1SettingsMenu.html',''); i
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1SettingsMenu__coll__graph.svg" width="100%" height="484"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1SettingsMenu__coll__graph.svg" width="100%" height="536"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -141,8 +141,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a6f339c671fe97e8cd1432855adc1537d" id="r_a6f339c671fe97e8cd1432855adc1537d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f339c671fe97e8cd1432855adc1537d">SettingsMenu</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a> view, <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a> volumes, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html">IGraphicsQualitySelection</a> quality, ILanguageSelection language)</td></tr>
-<tr class="separator:a6f339c671fe97e8cd1432855adc1537d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa08d648bc9a5667432b7d0d9a051c04d" id="r_aa08d648bc9a5667432b7d0d9a051c04d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa08d648bc9a5667432b7d0d9a051c04d">SettingsMenu</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a> view, <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a> volumes, <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html">IVibrationSetting</a> vibration, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html">IGraphicsQualitySelection</a> quality, ILanguageSelection language)</td></tr>
+<tr class="separator:aa08d648bc9a5667432b7d0d9a051c04d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afb88ad11cb4af8711ac7bcb81099b6ac" id="r_afb88ad11cb4af8711ac7bcb81099b6ac"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afb88ad11cb4af8711ac7bcb81099b6ac">Close</a> ()</td></tr>
 <tr class="separator:afb88ad11cb4af8711ac7bcb81099b6ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad277f62e050b469ae539bef80c2e30d2" id="r_ad277f62e050b469ae539bef80c2e30d2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad277f62e050b469ae539bef80c2e30d2">Open</a> ()</td></tr>
@@ -156,6 +156,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:aeb946b1b83e41fbe65df3ea530116672"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7feb62da146f0dcbf39bbf6b5e99a823" id="r_a7feb62da146f0dcbf39bbf6b5e99a823"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7feb62da146f0dcbf39bbf6b5e99a823">ShowLanguages</a> ()</td></tr>
 <tr class="separator:a7feb62da146f0dcbf39bbf6b5e99a823"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0752f80ab0202777545d14b9b14ff946" id="r_a0752f80ab0202777545d14b9b14ff946"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0752f80ab0202777545d14b9b14ff946">Vibrate</a> (float level)</td></tr>
+<tr class="separator:a0752f80ab0202777545d14b9b14ff946"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -165,16 +167,18 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ae3acf8a4908dd4db6f45d8332c2ee667"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a54a01ea3366879f50eb7d7d87751b87c" id="r_a54a01ea3366879f50eb7d7d87751b87c"><td class="memItemLeft" align="right" valign="top">readonly CompositeDisposable&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54a01ea3366879f50eb7d7d87751b87c">_subscriptions</a> = new()</td></tr>
 <tr class="separator:a54a01ea3366879f50eb7d7d87751b87c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a381434b7d3cfce7b06f2053fbbf22f78" id="r_a381434b7d3cfce7b06f2053fbbf22f78"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html">IVibrationSetting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a381434b7d3cfce7b06f2053fbbf22f78">_vibration</a></td></tr>
+<tr class="separator:a381434b7d3cfce7b06f2053fbbf22f78"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac54b7ca247e89a304721fd267975cf6b" id="r_ac54b7ca247e89a304721fd267975cf6b"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac54b7ca247e89a304721fd267975cf6b">_view</a></td></tr>
 <tr class="separator:ac54b7ca247e89a304721fd267975cf6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad017a7b67437ea26958ecc8a91aa96f0" id="r_ad017a7b67437ea26958ecc8a91aa96f0"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad017a7b67437ea26958ecc8a91aa96f0">_volumes</a></td></tr>
 <tr class="separator:ad017a7b67437ea26958ecc8a91aa96f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>What every settings menu does with its settings, for the launch screen's controller and the game's: opens with the player's volumes on the sliders and their graphics and language choices marked, sets a volume on every slider move (<a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches.">IAudioVolumes</a>, which the mixer follows), the quality on every graphics button (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them.">IGraphicsQualitySelection</a>) and the language on a pick from the language list (ILanguageSelection, which rewrites the text at once; Auto, then each language in the tables' order), and keeps them all on the device as it closes. </p>
+<div class="textblock"><p>What every settings menu does with its settings, for the launch screen's controller and the game's: opens with the player's volumes and vibration on the sliders and their graphics and language choices marked, sets a volume on every slider move (<a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches.">IAudioVolumes</a>, which the mixer follows), the vibration's strength on its slider's, with a pulse at the new strength (<a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche...">IVibrationSetting</a>), the quality on every graphics button (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them.">IGraphicsQualitySelection</a>) and the language on a pick from the language list (ILanguageSelection, which rewrites the text at once; Auto, then each language in the tables' order), and keeps them all on the device as it closes. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a6f339c671fe97e8cd1432855adc1537d" name="a6f339c671fe97e8cd1432855adc1537d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f339c671fe97e8cd1432855adc1537d">&#9670;&#160;</a></span>SettingsMenu()</h2>
+<a id="aa08d648bc9a5667432b7d0d9a051c04d" name="aa08d648bc9a5667432b7d0d9a051c04d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa08d648bc9a5667432b7d0d9a051c04d">&#9670;&#160;</a></span>SettingsMenu()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -191,6 +195,11 @@ Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html">IAudioVolumes</a></td>          <td class="paramname"><span class="paramname"><em>volumes</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html">IVibrationSetting</a></td>          <td class="paramname"><span class="paramname"><em>vibration</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -355,6 +364,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a0752f80ab0202777545d14b9b14ff946" name="a0752f80ab0202777545d14b9b14ff946"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0752f80ab0202777545d14b9b14ff946">&#9670;&#160;</a></span>Vibrate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.SettingsMenu.Vibrate </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Member Data Documentation</h2>
 <a id="a2453cd347b7be06082df6f5e17ec64f0" name="a2453cd347b7be06082df6f5e17ec64f0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2453cd347b7be06082df6f5e17ec64f0">&#9670;&#160;</a></span>_language</h2>
@@ -411,6 +445,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly CompositeDisposable BalloonParty.Game.SettingsMenu._subscriptions = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a381434b7d3cfce7b06f2053fbbf22f78" name="a381434b7d3cfce7b06f2053fbbf22f78"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a381434b7d3cfce7b06f2053fbbf22f78">&#9670;&#160;</a></span>_vibration</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html">IVibrationSetting</a> BalloonParty.Game.SettingsMenu._vibration</td>
         </tr>
       </table>
   </td>

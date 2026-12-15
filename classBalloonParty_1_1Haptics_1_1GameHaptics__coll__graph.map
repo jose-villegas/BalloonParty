@@ -1,0 +1,13 @@
+<map id="BalloonParty.Haptics.GameHaptics" name="BalloonParty.Haptics.GameHaptics">
+<area shape="rect" id="Node000001" title="The device&#39;s haptics at the player&#39;s vibration strength (Model), read from IVibrationStore once and w..." alt="" coords="338,135,535,179"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche..." alt="" coords="5,5,227,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,53,228,60,315,96,392,134,386,135,312,101,226,65,208,58"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticPlayer.html" title="Plays a pulse at the player&#39;s vibration strength." alt="" coords="14,75,218,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,116,340,137,335,140,234,122"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="41,143,191,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="207,154,340,156,335,158,207,160"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html" title="Where GameHaptics keeps the player&#39;s vibration strength between launches." alt="" coords="5,195,227,239"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="241,191,340,174,335,176,243,196"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, and the vibration slider&#39;s." alt="" coords="10,264,222,309"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="207,256,226,249,312,213,386,181,391,179,315,218,228,254,209,261"/>
+</map>

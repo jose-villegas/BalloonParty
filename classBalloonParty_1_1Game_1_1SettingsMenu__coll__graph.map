@@ -1,13 +1,15 @@
 <map id="BalloonParty.Game.SettingsMenu" name="BalloonParty.Game.SettingsMenu">
-<area shape="rect" id="Node000001" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="578,100,816,128"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="286,5,436,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="435,35,464,42,555,67,653,99,648,100,554,72,463,47,436,40"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="258,57,463,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="479,89,581,101,575,102,479,94"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="267,126,454,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="470,135,581,126,576,127,470,140"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="259,196,462,240"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="450,188,647,129,652,128,451,193"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,196,209,240"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="224,215,261,218,256,218,224,220"/>
+<area shape="rect" id="Node000001" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o..." alt="" coords="596,135,834,162"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="294,5,444,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="455,35,480,42,596,88,689,134,683,134,594,93,478,47,456,40"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="266,57,471,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="487,100,645,134,640,135,487,105"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Audio_1_1IAudioVolumes.html" title="The player&#39;s volumes, 0 (silent) to 1 (as mixed), kept between launches." alt="" coords="275,126,462,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="477,146,598,148,593,149,478,151"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche..." alt="" coords="258,196,479,240"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="494,190,644,162,639,164,495,195"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html" title="The player&#39;s side of the graphics quality: what they chose, and what Auto would give them." alt="" coords="267,265,470,310"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="459,257,478,250,592,203,682,164,687,162,595,208,480,255,461,262"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="5,265,209,310"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="224,285,269,287,264,287,225,290"/>
 </map>

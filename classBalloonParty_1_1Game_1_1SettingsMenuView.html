@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1SettingsMenuView.html',''
 </div><!--header-->
 <div class="contents">
 
-<p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a backdrop that closes it.  
+<p>The settings menu: a slider for the sound effects' volume, one for the music's and one for the vibration's strength (hidden where the device can't vibrate), a row of graphics buttons (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a backdrop that closes it.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.SettingsMenuView:</div>
@@ -154,6 +154,8 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a02f6bd1ff1f9d5dfffd72195a23ae0e2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a34dfd8f60403e3ee445b9da5f8aaa1a7" id="r_a34dfd8f60403e3ee445b9da5f8aaa1a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a> ()</td></tr>
 <tr class="separator:a34dfd8f60403e3ee445b9da5f8aaa1a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a98d3c83a4b1d9804ec8b0c1536eac659" id="r_a98d3c83a4b1d9804ec8b0c1536eac659"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98d3c83a4b1d9804ec8b0c1536eac659">VibrationChanged</a> (float level)</td></tr>
+<tr class="separator:a98d3c83a4b1d9804ec8b0c1536eac659"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -178,6 +180,9 @@ Properties</h2></td></tr>
 <tr class="memitem:ad36f3c1039b81eb6bbff1b2a4d089b65" id="r_ad36f3c1039b81eb6bbff1b2a4d089b65"><td class="memItemLeft" align="right" valign="top">IObservable&lt; Unit &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad36f3c1039b81eb6bbff1b2a4d089b65">RestartPressed</a><code> [get]</code></td></tr>
 <tr class="memdesc:ad36f3c1039b81eb6bbff1b2a4d089b65"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart level was pressed. Only the game's menu has the button.  <br /></td></tr>
 <tr class="separator:ad36f3c1039b81eb6bbff1b2a4d089b65"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a18203565205bf1a490271b8d37c703ae" id="r_a18203565205bf1a490271b8d37c703ae"><td class="memItemLeft" align="right" valign="top">IObservable&lt; float &gt; ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18203565205bf1a490271b8d37c703ae">VibrationChanged</a><code> [get]</code></td></tr>
+<tr class="memdesc:a18203565205bf1a490271b8d37c703ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">The vibration slider moved, to a strength from 0 (off) to 1.  <br /></td></tr>
+<tr class="separator:a18203565205bf1a490271b8d37c703ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -198,6 +203,9 @@ Private Member Functions</h2></td></tr>
 <tr class="memitem:a413731fb6383095c5d877e9f76b438b0" id="r_a413731fb6383095c5d877e9f76b438b0"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a413731fb6383095c5d877e9f76b438b0">ShowQuality</a> (<a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd">GraphicsQualityChoice</a> choice, <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a0afcab90366f940f2d0ba4b7872488c0">GraphicsQuality</a> detected)</td></tr>
 <tr class="memdesc:a413731fb6383095c5d877e9f76b438b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the chosen graphics button, and names what Auto gives this device.  <br /></td></tr>
 <tr class="separator:a413731fb6383095c5d877e9f76b438b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae034f880bacfe47cee14785332c22e35" id="r_ae034f880bacfe47cee14785332c22e35"><td class="memItemLeft" align="right" valign="top">void ISettingsMenuView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae034f880bacfe47cee14785332c22e35">ShowVibration</a> (float level, bool supported)</td></tr>
+<tr class="memdesc:ae034f880bacfe47cee14785332c22e35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the vibration slider without reporting it as moved, and hides it where the device can't vibrate.  <br /></td></tr>
+<tr class="separator:ae034f880bacfe47cee14785332c22e35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -246,10 +254,16 @@ Private Attributes</h2></td></tr>
 <tr class="separator:af752ccf7272e37860cf530be99b470c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a74ea1de4db305f3d6014c96ec082582b" id="r_a74ea1de4db305f3d6014c96ec082582b"><td class="memItemLeft" align="right" valign="top">IScriptFonts&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a74ea1de4db305f3d6014c96ec082582b">_scriptFonts</a></td></tr>
 <tr class="separator:a74ea1de4db305f3d6014c96ec082582b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a075e98cb8c38163f04c33c9d4450b490" id="r_a075e98cb8c38163f04c33c9d4450b490"><td class="memItemLeft" align="right" valign="top">Slider&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a075e98cb8c38163f04c33c9d4450b490">_vibration</a></td></tr>
+<tr class="separator:a075e98cb8c38163f04c33c9d4450b490"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f0ec1b3863b48394bc1815b867d8c05" id="r_a3f0ec1b3863b48394bc1815b867d8c05"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3f0ec1b3863b48394bc1815b867d8c05">_vibrationChanged</a> = new()</td></tr>
+<tr class="separator:a3f0ec1b3863b48394bc1815b867d8c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25a8e3e85d8005eeaf7e2fc77102bb7f" id="r_a25a8e3e85d8005eeaf7e2fc77102bb7f"><td class="memItemLeft" align="right" valign="top">GameObject[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25a8e3e85d8005eeaf7e2fc77102bb7f">_vibrationParts</a> = Array.Empty&lt;GameObject&gt;()</td></tr>
+<tr class="separator:a25a8e3e85d8005eeaf7e2fc77102bb7f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a backdrop that closes it. </p>
-<p>Pressing the language opens a list over the menu of Auto and every language, each in its own words and its own script's font, the choice marked and across the middle; the list scrolls and settles a row across the middle, and a tap on a row picks it and closes the list, as a tap beside it does. The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to <a class="el" href="#a3cce4e38ef62ec0c413ca22058489753" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a> or <a class="el" href="#a7860eae8aa57608d6c1cc50f9fd2f6d7" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a>, each graphics button's On Click to <a class="el" href="#aaad18ae17508f5418373fb9a86ac2104">ChooseQuality</a> with its <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd" title="The player&#39;s pick in the settings menu: one of the qualities, or Auto for the one the device gets.">GraphicsQualityChoice</a> as a number, the language's to <a class="el" href="#a2e09f9e367b0928933d4e986f4344e8e" title="Opens the language list with the choice across its middle.">OpenLanguages</a>, the list's backdrop's to <a class="el" href="#a800ea70c0afe90d4e59c2a5adb059aee">CloseLanguages</a>, Restart level's to <a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a>, Quit's to <a class="el" href="#a02f6bd1ff1f9d5dfffd72195a23ae0e2">Quit</a>, and Done's and the backdrop's to <a class="el" href="#aafe3576725095de890ad228d7d06df6a">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> and <a class="el" href="classBalloonParty_1_1Game_1_1GameSettingsController.html" title="The settings menu in play.">GameSettingsController</a> open it and keep the settings. </p>
+<div class="textblock"><p>The settings menu: a slider for the sound effects' volume, one for the music's and one for the vibration's strength (hidden where the device can't vibrate), a row of graphics buttons (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a backdrop that closes it. </p>
+<p>Pressing the language opens a list over the menu of Auto and every language, each in its own words and its own script's font, the choice marked and across the middle; the list scrolls and settles a row across the middle, and a tap on a row picks it and closes the list, as a tap beside it does. The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to <a class="el" href="#a3cce4e38ef62ec0c413ca22058489753" title="The sound effects slider moved, to a level from 0 to 1.">EffectsChanged</a>, <a class="el" href="#a7860eae8aa57608d6c1cc50f9fd2f6d7" title="The music slider moved, to a level from 0 to 1.">MusicChanged</a> or <a class="el" href="#a18203565205bf1a490271b8d37c703ae" title="The vibration slider moved, to a strength from 0 (off) to 1.">VibrationChanged</a>, each graphics button's On Click to <a class="el" href="#aaad18ae17508f5418373fb9a86ac2104">ChooseQuality</a> with its <a class="el" href="namespaceBalloonParty_1_1Shared_1_1Quality.html#a274f95549e1d55a759ecc8b2955aa8bd" title="The player&#39;s pick in the settings menu: one of the qualities, or Auto for the one the device gets.">GraphicsQualityChoice</a> as a number, the language's to <a class="el" href="#a2e09f9e367b0928933d4e986f4344e8e" title="Opens the language list with the choice across its middle.">OpenLanguages</a>, the list's backdrop's to <a class="el" href="#a800ea70c0afe90d4e59c2a5adb059aee">CloseLanguages</a>, Restart level's to <a class="el" href="#a34dfd8f60403e3ee445b9da5f8aaa1a7">RestartLevel</a>, Quit's to <a class="el" href="#a02f6bd1ff1f9d5dfffd72195a23ae0e2">Quit</a>, and Done's and the backdrop's to <a class="el" href="#aafe3576725095de890ad228d7d06df6a">Close</a>. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> and <a class="el" href="classBalloonParty_1_1Game_1_1GameSettingsController.html" title="The settings menu in play.">GameSettingsController</a> open it and keep the settings. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="aaad18ae17508f5418373fb9a86ac2104" name="aaad18ae17508f5418373fb9a86ac2104"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaad18ae17508f5418373fb9a86ac2104">&#9670;&#160;</a></span>ChooseQuality()</h2>
@@ -621,6 +635,56 @@ Private Attributes</h2></td></tr>
 <p>Marks the chosen graphics button, and names what Auto gives this device. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#abc6f6858f24a90d935f63847b60f073c">BalloonParty.Game.ISettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="ae034f880bacfe47cee14785332c22e35" name="ae034f880bacfe47cee14785332c22e35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae034f880bacfe47cee14785332c22e35">&#9670;&#160;</a></span>ShowVibration()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ISettingsMenuView. BalloonParty.Game.SettingsMenuView.ShowVibration </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>supported</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Sets the vibration slider without reporting it as moved, and hides it where the device can't vibrate. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#ae231c6358672b2976a974b98a9fba984">BalloonParty.Game.ISettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="a98d3c83a4b1d9804ec8b0c1536eac659" name="a98d3c83a4b1d9804ec8b0c1536eac659"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98d3c83a4b1d9804ec8b0c1536eac659">&#9670;&#160;</a></span>VibrationChanged()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.SettingsMenuView.VibrationChanged </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>level</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -1065,6 +1129,72 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a075e98cb8c38163f04c33c9d4450b490" name="a075e98cb8c38163f04c33c9d4450b490"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a075e98cb8c38163f04c33c9d4450b490">&#9670;&#160;</a></span>_vibration</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Slider BalloonParty.Game.SettingsMenuView._vibration</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3f0ec1b3863b48394bc1815b867d8c05" name="a3f0ec1b3863b48394bc1815b867d8c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f0ec1b3863b48394bc1815b867d8c05">&#9670;&#160;</a></span>_vibrationChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly Subject&lt;float&gt; BalloonParty.Game.SettingsMenuView._vibrationChanged = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a25a8e3e85d8005eeaf7e2fc77102bb7f" name="a25a8e3e85d8005eeaf7e2fc77102bb7f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25a8e3e85d8005eeaf7e2fc77102bb7f">&#9670;&#160;</a></span>_vibrationParts</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GameObject [] BalloonParty.Game.SettingsMenuView._vibrationParts = Array.Empty&lt;GameObject&gt;()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Property Documentation</h2>
 <a id="aaa379b30bce73b1d7999aa99f1ee6d67" name="aaa379b30bce73b1d7999aa99f1ee6d67"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaa379b30bce73b1d7999aa99f1ee6d67">&#9670;&#160;</a></span>Closed</h2>
@@ -1245,6 +1375,32 @@ Private Attributes</h2></td></tr>
 <p>Restart level was pressed. Only the game's menu has the button. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a05ea1c4c54e4fc6def877639094fbdb4">BalloonParty.Game.ISettingsMenuView</a>.</p>
+
+</div>
+</div>
+<a id="a18203565205bf1a490271b8d37c703ae" name="a18203565205bf1a490271b8d37c703ae"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a18203565205bf1a490271b8d37c703ae">&#9670;&#160;</a></span>VibrationChanged</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">IObservable&lt;float&gt; ISettingsMenuView. BalloonParty.Game.SettingsMenuView.VibrationChanged</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The vibration slider moved, to a strength from 0 (off) to 1. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html#a80840ce3e884e035571019df88b72067">BalloonParty.Game.ISettingsMenuView</a>.</p>
 
 </div>
 </div>

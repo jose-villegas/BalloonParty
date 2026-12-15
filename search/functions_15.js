@@ -8,11 +8,13 @@ var searchData=
   ['variationpicker_5',['VariationPicker',['../classBalloonParty_1_1Audio_1_1VariationPicker.html#a936861279e0b55428c950497a9f61ff8',1,'BalloonParty::Audio::VariationPicker']]],
   ['varied_6',['Varied',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomView.html#a477872a3460da0db10d18f154900a346',1,'BalloonParty::Slots::Actor::Archetype::MushroomView']]],
   ['verbatim_7',['Verbatim',['../classBalloonParty_1_1Editor_1_1UiTheme.html#a18906c4ddb43b014856be181d64a8870',1,'BalloonParty::Editor::UiTheme']]],
-  ['victim_8',['Victim',['../classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8',1,'BalloonParty::Game::HeadsUp::HeadsUpQueue']]],
-  ['viewat_9',['ViewAt',['../classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#a076fe38496de37cd9c047710149a1e36',1,'BalloonParty::Slots::Grid::SlotGrid']]],
-  ['viewof_10',['ViewOf',['../classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html#a38dfd0840937c9d903f2aff3a6a2dcf3',1,'BalloonParty::Balloon::View::ToughSnakeSpringView']]],
-  ['viewrect_11',['ViewRect',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpPacking.html#aca077434b1d702637407aa139995bffc',1,'BalloonParty::UI::HeadsUp::HeadsUpPacking']]],
-  ['voicelimiter_12',['VoiceLimiter',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#af5af0ef1951b7d299b431f75d9a9589f',1,'BalloonParty::Audio::VoiceLimiter']]],
-  ['voiceplayback_13',['VoicePlayback',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#ae6db35d64462ca2faaa20b87913099ad',1,'BalloonParty::Audio::VoicePlayback']]],
-  ['volumeparamfor_14',['VolumeParamFor',['../classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4',1,'BalloonParty.Audio.Configuration.AudioMixerSettings.VolumeParamFor()'],['../interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21',1,'BalloonParty.Audio.Configuration.IAudioMixerSettings.VolumeParamFor()']]]
+  ['vibrate_8',['Vibrate',['../classBalloonParty_1_1Game_1_1SettingsMenu.html#a0752f80ab0202777545d14b9b14ff946',1,'BalloonParty::Game::SettingsMenu']]],
+  ['vibrationchanged_9',['VibrationChanged',['../classBalloonParty_1_1Game_1_1SettingsMenuView.html#a98d3c83a4b1d9804ec8b0c1536eac659',1,'BalloonParty::Game::SettingsMenuView']]],
+  ['victim_10',['Victim',['../classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue.html#a158503cbb47e29c7c200c37f40a5e3d8',1,'BalloonParty::Game::HeadsUp::HeadsUpQueue']]],
+  ['viewat_11',['ViewAt',['../classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#a076fe38496de37cd9c047710149a1e36',1,'BalloonParty::Slots::Grid::SlotGrid']]],
+  ['viewof_12',['ViewOf',['../classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html#a38dfd0840937c9d903f2aff3a6a2dcf3',1,'BalloonParty::Balloon::View::ToughSnakeSpringView']]],
+  ['viewrect_13',['ViewRect',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpPacking.html#aca077434b1d702637407aa139995bffc',1,'BalloonParty::UI::HeadsUp::HeadsUpPacking']]],
+  ['voicelimiter_14',['VoiceLimiter',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#af5af0ef1951b7d299b431f75d9a9589f',1,'BalloonParty::Audio::VoiceLimiter']]],
+  ['voiceplayback_15',['VoicePlayback',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#ae6db35d64462ca2faaa20b87913099ad',1,'BalloonParty::Audio::VoicePlayback']]],
+  ['volumeparamfor_16',['VolumeParamFor',['../classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4',1,'BalloonParty.Audio.Configuration.AudioMixerSettings.VolumeParamFor()'],['../interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21',1,'BalloonParty.Audio.Configuration.IAudioMixerSettings.VolumeParamFor()']]]
 ];

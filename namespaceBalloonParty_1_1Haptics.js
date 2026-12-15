@@ -1,0 +1,12 @@
+var namespaceBalloonParty_1_1Haptics =
+[
+    [ "GameHaptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html", "classBalloonParty_1_1Haptics_1_1GameHaptics" ],
+    [ "HapticCue", "structBalloonParty_1_1Haptics_1_1HapticCue.html", "structBalloonParty_1_1Haptics_1_1HapticCue" ],
+    [ "HapticSoundPlayer", "classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html", "classBalloonParty_1_1Haptics_1_1HapticSoundPlayer" ],
+    [ "HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", "classBalloonParty_1_1Haptics_1_1HapticsSettings" ],
+    [ "IHapticPlayer", "interfaceBalloonParty_1_1Haptics_1_1IHapticPlayer.html", "interfaceBalloonParty_1_1Haptics_1_1IHapticPlayer" ],
+    [ "IHapticsSettings", "interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html", "interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings" ],
+    [ "IVibrationSetting", "interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting.html", "interfaceBalloonParty_1_1Haptics_1_1IVibrationSetting" ],
+    [ "IVibrationStore", "interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html", "interfaceBalloonParty_1_1Haptics_1_1IVibrationStore" ],
+    [ "PlayerPrefsVibrationStore", "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html", "classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore" ]
+];

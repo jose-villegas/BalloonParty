@@ -1,0 +1,5 @@
+<map id="BalloonParty.Haptics.IVibrationSetting" name="BalloonParty.Haptics.IVibrationSetting">
+<area shape="rect" id="Node000001" title="The player&#39;s vibration strength, 0 (off) to 1 (each pulse at its full strength), kept between launche..." alt="" coords="5,5,227,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Haptics_1_1GameHaptics.html" title="The device&#39;s haptics at the player&#39;s vibration strength (Model), read from IVibrationStore once and w..." alt="" coords="17,98,215,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,64,118,99,114,97,114,68"/>
+</map>
