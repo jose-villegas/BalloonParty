@@ -205,6 +205,7 @@ namespace BalloonParty.Game
             builder.Register<TrailEndpointRegistry>(Lifetime.Singleton);
             builder.Register<PauseService>(Lifetime.Singleton).AsSelf().As<IRunResettable>();
             builder.RegisterEntryPoint<TimeScaleService>().AsSelf().As<ITimeScaleClaims>().As<IRunResettable>();
+            builder.RegisterEntryPoint<UnscaledClockTweens>();
             builder.RegisterEntryPoint<ProjectileDoomedTimeScaleController>();
             builder.Register<ProjectileRegistry>(Lifetime.Singleton)
                 .As<IProjectileRegistry>().As<IProjectileRegistryWriter>();

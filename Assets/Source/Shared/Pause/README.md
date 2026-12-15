@@ -111,7 +111,8 @@ Current claimants:
   play holds the board (`PauseSource.CardReveal`) until its card is out; then play comes back from a
   standstill, eased up to full speed over `ICardRevealSettings.BoardReturnSeconds` of real time.
 - **`GameSettingsController`** (`TimeScaleSource.Menu`, `Game/`) — the settings menu in play holds the
-  world still (0) while open, and pauses the game (`PauseSource.Menu`). Quit lets go of the time but keeps
+  world still (0) while open, and pauses the game (`PauseSource.Menu`). Its claim beats every other, an
+  exclusive one too, and holds the `UnscaledClock` the ceremonies run on. Quit lets go of the time but keeps
   the pause, so the run left behind waits still until the launch screen is up and the run resets under it.
 
 `PauseService` handles *logical* pause coordination (projectile, trail spawning);

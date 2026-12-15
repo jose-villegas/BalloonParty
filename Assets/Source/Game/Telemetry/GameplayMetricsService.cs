@@ -923,16 +923,6 @@ namespace BalloonParty.Game.Telemetry
                 return;
             }
 
-            // A loss restored with a saved run was recorded in the launch it happened in. The resumed level
-            // opened by the reset was never played, so nothing of it is written either.
-            if (message.Restored)
-            {
-                DiscardFlights();
-                _state = LevelState.Ended;
-                RefreshClocks();
-                return;
-            }
-
             // A loss deferred by the level-up gate is re-fired from RunController.OnNavigationChanged,
             // which LevelController drives from inside its OWN LevelTransitionCompletedMessage handler —
             // so on that path the GameOver below lands nested, before this service has seen the

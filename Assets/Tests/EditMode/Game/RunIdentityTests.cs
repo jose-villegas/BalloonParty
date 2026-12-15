@@ -144,16 +144,6 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void ARestoredGameOver_WritesNothing()
-        {
-            Resume(level: 6, retriesUsed: 2);
-
-            _harness.GameOver.Handle(new GameOverMessage(6, 900, restored: true));
-
-            Assert.IsEmpty(_harness.Written, "the loss was recorded in the launch it happened in");
-        }
-
-        [Test]
         public void LevelAttemptOrdinal_CountsTheReplayedLevelOnly()
         {
             // Walk the chain up to level 3, so level 3 has been opened exactly once.

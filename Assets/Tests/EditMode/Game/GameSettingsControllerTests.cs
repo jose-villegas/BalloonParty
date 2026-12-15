@@ -14,8 +14,9 @@ using UniRx;
 namespace BalloonParty.Tests.Game
 {
     /// <summary>
-    ///     The in-game settings menu: the cog opens it only in plain play, it holds the game still while open,
-    ///     and its Restart level and Quit actions let go of the hold the way the launch screen and the restart expect.
+    ///     The in-game settings menu: the cog opens it whenever the game shows, it holds the game still while
+    ///     open, and its Restart level and Quit actions let go of the hold the way the launch screen and the restart
+    ///     expect, waiting for a level's end or a loss to finish first.
     /// </summary>
     [TestFixture]
     public class GameSettingsControllerTests
@@ -86,51 +87,149 @@ namespace BalloonParty.Tests.Game
         }
 
         // By name: the test is public and the state internal.
-        [TestCase(nameof(NavigationState.Launch))]
         [TestCase(nameof(NavigationState.LevelUp))]
         [TestCase(nameof(NavigationState.GameOver))]
-        public void TheCog_OutsidePlay_OpensNothing(string state)
+        public void TheCog_OverALevelUpOrALoss_OpensTheMenu_AndHoldsTheGame(string state)
         {
             _navState.Value = Enum.Parse<NavigationState>(state);
 
             _button.Pressed.OnNext(Unit.Default);
 
-            AssertNotOpened();
+            AssertOpened();
         }
 
         [Test]
-        public void TheCog_OverACinematic_OpensNothing()
+        public void TheCog_OnTheLaunchScreen_OpensNothing()
         {
-            _cinematic.IsPlaying.Returns(true);
-            _cinematic.Current.Returns(CinematicState.LevelCompleteHit);
+            _navState.Value = NavigationState.Launch;
 
             _button.Pressed.OnNext(Unit.Default);
 
-            AssertNotOpened();
+            Assert.That(_menu.Open, Is.False);
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.False);
+            _timeScale.DidNotReceiveWithAnyArgs().Claim(default, default);
         }
 
-        // Losing hearts is when a player most wants to stop; the drain ends under the menu.
+        [TestCase(nameof(CinematicState.LevelCompleteHit))]
+        [TestCase(nameof(CinematicState.LevelAscend))]
         [TestCase(nameof(CinematicState.HeartDrain))]
-        [TestCase(nameof(CinematicState.HeartDrainRestore))]
-        public void TheCog_OverAHeartDrain_OpensTheMenu_AndHoldsTheGame(string state)
+        public void TheCog_OverACinematic_OpensTheMenu_AndHoldsTheGame(string state)
         {
-            _cinematic.IsPlaying.Returns(true);
-            _cinematic.Current.Returns(Enum.Parse<CinematicState>(state));
+            Play(Enum.Parse<CinematicState>(state));
 
             _button.Pressed.OnNext(Unit.Default);
 
-            Assert.That(_menu.Open, Is.True);
-            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.True);
+            AssertOpened();
         }
 
         [Test]
-        public void TheCog_WhileAnotherPauseHolds_OpensNothing()
+        public void TheCog_WhileAnotherPauseHolds_OpensTheMenu_AndLeavesThatPauseOnClosing()
         {
-            _pause.Pause(PauseSource.LevelUp);
+            _pause.Pause(PauseSource.CardReveal);
 
             _button.Pressed.OnNext(Unit.Default);
+            AssertOpened();
+            _menu.Closed.OnNext(Unit.Default);
 
-            AssertNotOpened();
+            Assert.That(_pause.IsPaused(PauseSource.CardReveal), Is.True);
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.False);
+        }
+
+        [Test]
+        public void RestartLevel_DuringALevelsEnd_WaitsForItToFinish()
+        {
+            BeginLevelsEnd();
+            _button.Pressed.OnNext(Unit.Default);
+
+            _menu.Restart.OnNext(Unit.Default);
+            _controller.Tick();
+
+            Assert.That(_menu.Open, Is.False);
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.False, "the level's end plays on");
+            Assert.That(_restart.Restarts, Is.EqualTo(0), "a reset now would swap the board under it");
+
+            FinishLevelsEnd();
+            _controller.Tick();
+            _controller.Tick();
+
+            Assert.That(_restart.Restarts, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Quit_DuringALevelsEnd_WaitsForItToFinish()
+        {
+            BeginLevelsEnd();
+            _button.Pressed.OnNext(Unit.Default);
+
+            _menu.Quit.OnNext(Unit.Default);
+            _controller.Tick();
+            Assert.That(_launchReturn.Returns, Is.EqualTo(0));
+
+            FinishLevelsEnd();
+            _controller.Tick();
+
+            Assert.That(_launchReturn.Returns, Is.EqualTo(1));
+            Assert.That(_navState.Value, Is.EqualTo(NavigationState.Launch));
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.True, "the run left behind must not play on");
+        }
+
+        [Test]
+        public void OpeningTheMenuAgain_TakesBackAWaitingQuit()
+        {
+            BeginLevelsEnd();
+            _button.Pressed.OnNext(Unit.Default);
+            _menu.Quit.OnNext(Unit.Default);
+
+            _button.Pressed.OnNext(Unit.Default);
+            _menu.Closed.OnNext(Unit.Default);
+            FinishLevelsEnd();
+            _controller.Tick();
+
+            Assert.That(_launchReturn.Returns, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void Quit_DuringALoss_WaitsForTheGameOverScreen()
+        {
+            _navState.Value = NavigationState.GameOver;
+            Play(CinematicState.GameOverLoss);
+            _pause.Pause(PauseSource.Cinematic);
+            _button.Pressed.OnNext(Unit.Default);
+
+            _menu.Quit.OnNext(Unit.Default);
+            _controller.Tick();
+            Assert.That(_launchReturn.Returns, Is.EqualTo(0));
+
+            _cinematic.IsPlaying.Returns(false);
+            _controller.Tick();
+
+            Assert.That(_launchReturn.Returns, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void RestartLevel_OverALoss_LeavesTheRetryToTheGameOverScreen()
+        {
+            _navState.Value = NavigationState.GameOver;
+            _button.Pressed.OnNext(Unit.Default);
+
+            _menu.Restart.OnNext(Unit.Default);
+            _controller.Tick();
+            _navState.Value = NavigationState.Game;
+            _controller.Tick();
+
+            Assert.That(_menu.Open, Is.False);
+            Assert.That(_restart.Restarts, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void RestartLevel_DuringACardReveal_RestartsAtOnce()
+        {
+            _pause.Pause(PauseSource.CardReveal);
+            _button.Pressed.OnNext(Unit.Default);
+
+            _menu.Restart.OnNext(Unit.Default);
+
+            Assert.That(_restart.Restarts, Is.EqualTo(1), "the reset drops the reveal");
         }
 
         [Test]
@@ -259,11 +358,31 @@ namespace BalloonParty.Tests.Game
             _navigation.DidNotReceiveWithAnyArgs().TransitionTo(default);
         }
 
-        private void AssertNotOpened()
+        private void AssertOpened()
         {
-            Assert.That(_menu.Open, Is.False);
-            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.False);
-            _timeScale.DidNotReceiveWithAnyArgs().Claim(default, default);
+            Assert.That(_menu.Open, Is.True);
+            Assert.That(_pause.IsPaused(PauseSource.Menu), Is.True);
+            _timeScale.Received(1).Claim(TimeScaleSource.Menu, 0f);
+        }
+
+        private void Play(CinematicState state)
+        {
+            _cinematic.IsPlaying.Returns(true);
+            _cinematic.Current.Returns(state);
+        }
+
+        private void BeginLevelsEnd()
+        {
+            _navState.Value = NavigationState.LevelUp;
+            Play(CinematicState.LevelAscend);
+            _pause.Pause(PauseSource.LevelTransition);
+        }
+
+        private void FinishLevelsEnd()
+        {
+            _cinematic.IsPlaying.Returns(false);
+            _pause.Resume(PauseSource.LevelTransition);
+            _navState.Value = NavigationState.Game;
         }
 
         private sealed class FakeButton : ISettingsButtonView

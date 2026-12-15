@@ -1,8 +1,8 @@
-using System;
 using System.Collections.Generic;
 using System.Threading;
 using BalloonParty.Balloon.Controller;
 using BalloonParty.Configuration.Cinematics;
+using BalloonParty.Shared;
 using BalloonParty.Slots.Actor;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
@@ -57,7 +57,12 @@ namespace BalloonParty.Game.Cinematics
                     FloatOne(view, settings);
                 }
 
-                await UniTask.Delay(TimeSpan.FromSeconds(settings.FloatDuration), ignoreTimeScale: true, cancellationToken: ct);
+                var elapsed = 0f;
+                while (elapsed < settings.FloatDuration)
+                {
+                    await UniTask.Yield(PlayerLoopTiming.Update, ct);
+                    elapsed += UnscaledClock.DeltaTime;
+                }
             }
             finally
             {
@@ -87,7 +92,7 @@ namespace BalloonParty.Game.Cinematics
                 .OnUpdate(() => ApplyStep(actor, pivot, start, settings, phase, swayTurns, riseScale, progress));
 
             var sequence = DOTween.Sequence()
-                .SetUpdate(true)
+                .OnUnscaledClock()
                 .Join(rise);
 
             view.TweenTracker.Append(sequence);

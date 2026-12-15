@@ -25,6 +25,7 @@ namespace BalloonParty.Tests.Game
     public class RunResumeTests
     {
         private const int FreeRetries = 3;
+        private const int MaxHearts = 4;
 
         private MemoryRunSave _save;
         private MemoryRunClockStore _clocks;
@@ -218,7 +219,52 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void KilledOnTheGameOverScreen_ComesBackToItWithTheSameOffer()
+        public void LostThenRelaunched_Continue_PlaysTheLostLevelAgain_WithFullHearts()
+        {
+            var first = new Launch(_save, _clocks);
+            first.Play();
+            first.ReachLevel(6, levelStartScore: 900, hearts: 1);
+            first.PlayFor(20d);
+            first.Lose(finalScore: 1100);
+
+            var next = new Launch(_save, _clocks);
+            next.Continue();
+            next.Show();
+            next.Resume.Tick();
+
+            Assert.AreEqual(NavigationState.Game, next.Navigation.Value, "Continue goes into play, not back to the loss");
+            Assert.IsEmpty(next.GameOvers);
+            Assert.AreEqual(6, next.LevelSetUp);
+            Assert.AreEqual(first.Seed.Value, next.Seed.Value);
+            Assert.AreEqual(MaxHearts, next.ResumedHearts);
+            Assert.AreEqual(20d, next.Clock.Seconds, 1e-4, "the lost attempt's time stays on the run");
+        }
+
+        [Test]
+        public void ContinuingALostLevel_SpendsItsRetry_OnceHoweverOftenItIsContinued()
+        {
+            var first = new Launch(_save, _clocks);
+            first.Play();
+            first.ReachLevel(6, levelStartScore: 900, hearts: 1);
+            first.Lose();
+            first.Retry();
+            first.Lose();
+
+            var next = new Launch(_save, _clocks);
+            next.Continue();
+            next.Show();
+            Assert.AreEqual(2, next.Tracker.RetriesUsed);
+
+            var again = new Launch(_save, _clocks);
+            again.Continue();
+            again.Show();
+
+            Assert.AreEqual(2, again.Tracker.RetriesUsed, "killed mid-level, the same attempt goes on");
+            Assert.AreEqual(6, again.LevelSetUp);
+        }
+
+        [Test]
+        public void ContinuingALostLevel_PastTheFreeRetries_StillPlays()
         {
             var first = new Launch(_save, _clocks);
             first.Play();
@@ -229,57 +275,53 @@ namespace BalloonParty.Tests.Game
                 first.Retry();
             }
 
-            first.Lose(finalScore: 1100);
-            var offered = first.Offers.Current;
-            Assert.IsTrue(offered.RetryNeedsAd, "the free retries are used: the next one costs an ad");
+            first.Lose();
+            Assert.IsTrue(first.Offers.Current.RetryNeedsAd);
 
             var next = new Launch(_save, _clocks);
             next.Continue();
             next.Show();
             next.Resume.Tick();
 
-            Assert.AreEqual(NavigationState.GameOver, next.Navigation.Value);
-            Assert.AreEqual(1, next.GameOvers.Count);
-            Assert.IsTrue(next.GameOvers[0].Restored);
-            Assert.AreEqual(6, next.GameOvers[0].FinalLevel);
-            Assert.AreEqual(1100, next.GameOvers[0].FinalScore);
-            next.RunMeta.DidNotReceiveWithAnyArgs().RecordRun(default, default);
-
-            var restored = next.Offers.Current;
-            Assert.AreEqual(offered.RetryNeedsAd, restored.RetryNeedsAd, "relaunching never gets around the ad");
-            Assert.AreEqual(offered.FreeRetriesLeft, restored.FreeRetriesLeft);
-            Assert.AreEqual(offered.CanRetry, restored.CanRetry);
+            Assert.AreEqual(NavigationState.Game, next.Navigation.Value);
+            Assert.AreEqual(FreeRetries + 1, next.Tracker.RetriesUsed);
+            Assert.IsTrue(next.Offers.Current.RetryNeedsAd, "the next retry on the game-over screen still asks for its ad");
         }
 
         [Test]
-        public void TheGameOverScreen_WaitsForTheGameToShow()
+        public void RestartLevel_AfterContinuingALostLevel_BeginsThatLevelAgain()
         {
             var first = new Launch(_save, _clocks);
             first.Play();
-            first.ReachLevel(2, levelStartScore: 100, hearts: 3);
-            first.Lose(finalScore: 150);
-
+            first.ReachLevel(6, levelStartScore: 900, hearts: 1);
+            first.Lose();
             var next = new Launch(_save, _clocks);
             next.Continue();
-            next.Resume.Tick();
+            next.Show();
 
-            Assert.IsEmpty(next.GameOvers, "the loss comes back once the launch screen has gone");
-            Assert.AreEqual(NavigationState.Launch, next.Navigation.Value);
+            next.Resume.RestartLevel();
+
+            Assert.AreEqual(6, next.LevelSetUp);
+            Assert.AreEqual(1, next.Tracker.RetriesUsed);
         }
 
         [Test]
-        public void ARestoredGameOver_StaysTheSave_UntilTheScreenIsLeft()
+        public void QuitOnTheGameOverScreen_ThenContinue_PlaysTheLostLevelAgain()
         {
-            var first = new Launch(_save, _clocks);
-            first.Play();
-            first.ReachLevel(2, levelStartScore: 100, hearts: 3);
-            first.Lose(finalScore: 150);
+            var launch = new Launch(_save, _clocks);
+            launch.Play();
+            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
+            launch.Lose(finalScore: 1300);
 
-            var next = new Launch(_save, _clocks);
-            next.Continue();
+            launch.ReturnToLaunch();
+            launch.Continue();
+            launch.Show();
+            launch.Resume.Tick();
 
-            Assert.IsTrue(_save.TryLoad(out var saved));
-            Assert.IsTrue(saved.OnGameOver, "a resume reset mustn't turn the game-over save into a playable level");
+            Assert.AreEqual(NavigationState.Game, launch.Navigation.Value);
+            Assert.AreEqual(1, launch.GameOvers.Count, "the loss itself, and no second one");
+            Assert.AreEqual(5, launch.LevelSetUp);
+            Assert.AreEqual(1, launch.Tracker.RetriesUsed);
         }
 
         [Test]
@@ -478,25 +520,6 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(5, saved.Level);
         }
 
-        [Test]
-        public void QuitOnTheGameOverScreen_ThenContinue_ComesBackToIt()
-        {
-            var launch = new Launch(_save, _clocks);
-            launch.Play();
-            launch.ReachLevel(5, levelStartScore: 1200, hearts: 2);
-            launch.Lose(finalScore: 1300);
-
-            launch.ReturnToLaunch();
-            launch.Continue();
-            launch.Show();
-            launch.Resume.Tick();
-
-            Assert.AreEqual(NavigationState.GameOver, launch.Navigation.Value);
-            Assert.AreEqual(2, launch.GameOvers.Count);
-            Assert.IsTrue(launch.GameOvers[1].Restored);
-            Assert.AreEqual(1300, launch.GameOvers[1].FinalScore);
-        }
-
         private sealed class MemoryRunSave : IRunSave
         {
             private string _json;
@@ -563,6 +586,7 @@ namespace BalloonParty.Tests.Game
             private int _levelStartScore;
 
             internal int LevelSetUp { get; private set; }
+            internal int ResumedHearts { get; private set; }
             internal int Resets { get; private set; }
             internal int BoardResets { get; private set; }
 
@@ -582,6 +606,7 @@ namespace BalloonParty.Tests.Game
                 levelProgress.Level.Returns(_level);
                 var health = Substitute.For<IPlayerHealth>();
                 health.Current.Returns(_hearts);
+                health.Max.Returns(MaxHearts);
 
                 var navigation = Substitute.For<INavigation>();
                 navigation.Current.Returns(Navigation);
@@ -610,6 +635,7 @@ namespace BalloonParty.Tests.Game
                     Resets++;
                     LevelSetUp = Tracker.RetryLevel > 0 ? Tracker.RetryLevel : 1;
                     _level.Value = LevelSetUp;
+                    ResumedHearts = Tracker.Resuming?.Hearts ?? 0;
                 });
 
                 var cinematic = Substitute.For<ICinematicState>();
@@ -621,7 +647,7 @@ namespace BalloonParty.Tests.Game
                     });
                 Controller.Start();
 
-                Resume = new RunResumeController(_request, Tracker, save, Controller, navigation);
+                Resume = new RunResumeController(_request, Tracker, save, Controller, navigation, health);
                 Resume.Start();
             }
 

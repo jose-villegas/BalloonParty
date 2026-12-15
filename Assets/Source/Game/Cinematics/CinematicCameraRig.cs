@@ -1,6 +1,7 @@
 using System;
 using BalloonParty.Configuration;
 using BalloonParty.Display;
+using BalloonParty.Shared;
 using BalloonParty.Shared.Extensions;
 using DG.Tweening;
 using UnityEngine;
@@ -9,7 +10,7 @@ using BalloonParty.Configuration.Cinematics;
 namespace BalloonParty.Game.Cinematics
 {
     /// <summary>
-    ///     The shared cinematic camera driver — all tweens run in unscaled time since segments warp Time.timeScale.
+    ///     The shared cinematic camera driver — all tweens run on the unscaled clock since segments warp Time.timeScale.
     /// </summary>
     internal class CinematicCameraRig : IDisposable
     {
@@ -57,7 +58,7 @@ namespace BalloonParty.Game.Cinematics
                         _baseOrthoSize - segment.ZoomAmount,
                         segment.TimeScaleCurve.Duration())
                     .SetEase(Ease.OutQuad)
-                    .SetUpdate(true);
+                    .OnUnscaledClock();
             }
         }
 
@@ -70,7 +71,7 @@ namespace BalloonParty.Game.Cinematics
 
             var moveTween = _camera.transform.DOMove(_basePosition, duration)
                 .SetEase(Ease.InOutQuad)
-                .SetUpdate(true);
+                .OnUnscaledClock();
 
             var sizeTween = DOTween.To(
                     () => _camera.orthographicSize,
@@ -78,9 +79,9 @@ namespace BalloonParty.Game.Cinematics
                     _baseOrthoSize,
                     duration)
                 .SetEase(Ease.InOutQuad)
-                .SetUpdate(true);
+                .OnUnscaledClock();
 
-            _tween = DOTween.Sequence().SetUpdate(true).Join(moveTween).Join(sizeTween);
+            _tween = DOTween.Sequence().OnUnscaledClock().Join(moveTween).Join(sizeTween);
         }
 
         /// <summary>
@@ -160,7 +161,7 @@ namespace BalloonParty.Game.Cinematics
                     x =>
                     {
                         elapsed = x;
-                        var dt = Time.unscaledDeltaTime;
+                        var dt = UnscaledClock.DeltaTime;
                         var t = zoomCurve.Evaluate(x);
 
                         _camera.orthographicSize = Mathf.LerpUnclamped(startSize, _baseOrthoSize, t);
@@ -178,7 +179,7 @@ namespace BalloonParty.Game.Cinematics
                     duration,
                     duration)
                 .SetEase(Ease.Linear)
-                .SetUpdate(true)
+                .OnUnscaledClock()
                 .OnComplete(() =>
                 {
                     Restore();

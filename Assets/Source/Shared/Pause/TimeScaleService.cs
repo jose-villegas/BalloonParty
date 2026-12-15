@@ -6,7 +6,7 @@ using VContainer.Unity;
 
 namespace BalloonParty.Shared.Pause
 {
-    /// <summary>The only legal writer of <c>Time.timeScale</c> (style-audit rule bans writes elsewhere); lowest active claim wins.</summary>
+    /// <summary>The only legal writer of <c>Time.timeScale</c> (style-audit rule bans writes elsewhere); lowest active claim wins. The settings menu's claim also holds the <see cref="UnscaledClock" />.</summary>
     internal sealed class TimeScaleService : IStartable, IRunResettable, ITimeScaleClaims
     {
         private readonly Dictionary<TimeScaleSource, float> _claims = new();
@@ -76,6 +76,15 @@ namespace BalloonParty.Shared.Pause
 
         private void Apply()
         {
+            // The menu stops everything, an exclusive ceremony too, and with it the clock the ceremonies run on.
+            var menuOpen = _claims.TryGetValue(TimeScaleSource.Menu, out var menu);
+            UnscaledClock.Hold(menuOpen);
+            if (menuOpen)
+            {
+                Time.timeScale = menu;
+                return;
+            }
+
             var scale = 1f;
             if (_exclusiveOwner.HasValue && _claims.TryGetValue(_exclusiveOwner.Value, out var owned))
             {

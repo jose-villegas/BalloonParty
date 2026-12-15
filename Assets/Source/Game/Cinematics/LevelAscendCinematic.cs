@@ -1,6 +1,7 @@
 using System;
 using System.Threading;
 using BalloonParty.Configuration;
+using BalloonParty.Shared;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Slots.Actor;
@@ -60,7 +61,7 @@ namespace BalloonParty.Game.Cinematics
                     stagingRoot.SetTravel(curve.Evaluate(elapsed) * height);
 
                     await UniTask.Yield(PlayerLoopTiming.Update, ct);
-                    elapsed += Time.unscaledDeltaTime * followSpeed;
+                    elapsed += UnscaledClock.DeltaTime * followSpeed;
                 }
 
                 if (!spawnCueFired)

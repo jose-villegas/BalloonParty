@@ -305,28 +305,6 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(1, boardResets);
         }
 
-        [Test]
-        public void RestoreLoss_PublishesARestoredGameOver_WithoutRecordingTheRunAgain()
-        {
-            CreateController().RestoreLoss(6, 1100);
-
-            _gameOverPublisher.Received(1).Publish(
-                Arg.Is<GameOverMessage>(m => m.Restored && m.FinalLevel == 6 && m.FinalScore == 1100));
-            _navigation.Received(1).TransitionTo(NavigationState.GameOver);
-            _runMeta.DidNotReceiveWithAnyArgs().RecordRun(default, default);
-        }
-
-        [Test]
-        public void RestoreLoss_BeforeTheGameShows_DoesNothing()
-        {
-            _navState.Value = NavigationState.Launch;
-
-            CreateController().RestoreLoss(6, 1100);
-
-            _gameOverPublisher.DidNotReceiveWithAnyArgs().Publish(default);
-            _navigation.DidNotReceiveWithAnyArgs().TransitionTo(default);
-        }
-
         private RunController CreateController(params IRunResettable[] resettables)
         {
             return new RunController(

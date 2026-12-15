@@ -1,3 +1,4 @@
+using BalloonParty.Shared;
 using BalloonParty.Shared.Pause;
 using NUnit.Framework;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace BalloonParty.Tests.Shared
         public void TearDown()
         {
             // Never leak a warped editor clock into other tests.
+            _service.ResetRun(0);
             Time.timeScale = 1f;
         }
 
@@ -135,6 +137,43 @@ namespace BalloonParty.Tests.Shared
             _service.ResetRun(1);
 
             Assert.AreEqual(1f, Time.timeScale, 0.001f);
+        }
+
+        [Test]
+        public void TheMenu_StopsAnExclusiveCeremonyToo_AndGivesItBackOnClosing()
+        {
+            _service.ClaimExclusive(TimeScaleSource.LevelUpCeremony, 0.6f);
+
+            _service.Claim(TimeScaleSource.Menu, 0f);
+            _service.ClaimExclusive(TimeScaleSource.LevelUpCeremony, 0.7f);
+            Assert.AreEqual(0f, Time.timeScale, 0.001f);
+
+            _service.Release(TimeScaleSource.Menu);
+            Assert.AreEqual(0.7f, Time.timeScale, 0.001f);
+        }
+
+        [Test]
+        public void TheMenu_HoldsTheUnscaledClock_UntilItCloses()
+        {
+            _service.Claim(TimeScaleSource.Menu, 0f);
+            var held = UnscaledClock.Now;
+
+            Assert.AreEqual(0f, UnscaledClock.DeltaTime);
+
+            _service.Release(TimeScaleSource.Menu);
+
+            Assert.AreEqual(held, UnscaledClock.Now, 0.001f, "it runs on from where it stopped");
+            Assert.AreEqual(Time.unscaledDeltaTime, UnscaledClock.DeltaTime, 0.001f);
+        }
+
+        [Test]
+        public void ARunReset_LetsGoOfTheUnscaledClock()
+        {
+            _service.Claim(TimeScaleSource.Menu, 0f);
+
+            _service.ResetRun(1);
+
+            Assert.AreEqual(Time.unscaledDeltaTime, UnscaledClock.DeltaTime, 0.001f);
         }
 
         // --- Exclusivity tests ---

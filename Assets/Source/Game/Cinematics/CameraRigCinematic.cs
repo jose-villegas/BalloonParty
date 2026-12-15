@@ -1,4 +1,5 @@
 using BalloonParty.Configuration;
+using BalloonParty.Shared;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pause;
 using DG.Tweening;
@@ -111,7 +112,7 @@ namespace BalloonParty.Game.Cinematics
 
         private void PanInTick()
         {
-            var dt = Time.unscaledDeltaTime;
+            var dt = UnscaledClock.DeltaTime;
             _realElapsed += dt;
 
             var curve = _panInSegment.TimeScaleCurve;
@@ -166,7 +167,7 @@ namespace BalloonParty.Game.Cinematics
                         restoreSeconds,
                         restoreSeconds)
                     .SetEase(Ease.Linear)
-                    .SetUpdate(true)
+                    .OnUnscaledClock()
                     .OnComplete(() => _director.CompleteScene());
             }
             else
@@ -178,7 +179,7 @@ namespace BalloonParty.Game.Cinematics
                         1f,
                         restoreSeconds)
                     .SetEase(Ease.InOutQuad)
-                    .SetUpdate(true)
+                    .OnUnscaledClock()
                     .OnComplete(() => _director.CompleteScene());
             }
 

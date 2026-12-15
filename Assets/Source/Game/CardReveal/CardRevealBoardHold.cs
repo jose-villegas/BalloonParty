@@ -1,6 +1,7 @@
 using System;
 using BalloonParty.Configuration.CardReveal;
 using BalloonParty.Game.Run;
+using BalloonParty.Shared;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Pause;
 using UniRx;
@@ -52,7 +53,7 @@ namespace BalloonParty.Game.CardReveal
 
         public void Tick()
         {
-            Advance(Time.unscaledDeltaTime);
+            Advance(UnscaledClock.DeltaTime);
         }
 
         // A run reset clears the pause and time-scale claims itself; the return just stops, so it can't claim again.

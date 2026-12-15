@@ -4,6 +4,7 @@ using System.Threading;
 using BalloonParty.Configuration.Cinematics;
 using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
+using BalloonParty.Shared;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
@@ -117,7 +118,7 @@ namespace BalloonParty.Game.Cinematics
         {
             _holdSeconds = Settings.EntryOf(CinematicState.GameOverLoss).Rig.TimeScaleCurve.Duration();
             _restoreFloorSeconds = Settings.EntryOf(CinematicState.GameOverLossRestore).Rig.TimeScaleCurve.Duration();
-            _gameOverSubscription = _gameOverSubscriber.Subscribe(OnGameOver);
+            _gameOverSubscription = _gameOverSubscriber.Subscribe(_ => OnGameOver());
             _dismissedSubscription = _dismissedSubscriber.Subscribe(_ => OnDismissed());
             _navigationSubscription = _navigation.Current.Where(state => state == NavigationState.Launch)
                 .Subscribe(_ => DropHeldBeat());
@@ -133,18 +134,10 @@ namespace BalloonParty.Game.Cinematics
             ResumeCinematicPause();
         }
 
-        private void OnGameOver(GameOverMessage message)
+        private void OnGameOver()
         {
             _gate.Arm();
             _awaitingDismiss = false;
-
-            // A loss brought back with a saved run already had its beat: the screen shows bare, and a dismiss
-            // takes the skip path's immediate restart.
-            if (message.Restored)
-            {
-                _gate.Open();
-                return;
-            }
 
             PlayPanInAsync().Forget();
         }
@@ -191,7 +184,7 @@ namespace BalloonParty.Game.Cinematics
                 }
 
                 await UniTask.Yield(PlayerLoopTiming.Update, _cts.Token);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += UnscaledClock.DeltaTime;
             }
 
             return Runner.TryBegin();
@@ -323,7 +316,7 @@ namespace BalloonParty.Game.Cinematics
                 _scenarioRoot.SetTravel(Mathf.Lerp(-height, 0f, curve.Evaluate(elapsed)));
 
                 await UniTask.Yield(PlayerLoopTiming.Update, ct);
-                elapsed += Time.unscaledDeltaTime;
+                elapsed += UnscaledClock.DeltaTime;
             }
 
             if (!cueFired)

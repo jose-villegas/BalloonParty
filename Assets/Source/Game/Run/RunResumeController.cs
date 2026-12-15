@@ -1,4 +1,5 @@
 using System;
+using BalloonParty.Game.Health;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
 using UniRx;
@@ -9,7 +10,8 @@ namespace BalloonParty.Game.Run
     /// <summary>
     ///     Takes the launch screen's Continue (<see cref="IRunResumeRequest" />) and resumes the saved run while
     ///     the launch screen is still up: stages it as a retry of its level that spends no retry, and resets the
-    ///     run. A run saved on the game-over screen goes back to it once the game shows. Leaving the launch screen
+    ///     run. A run saved on the game-over screen begins the level it was lost on again, as Try again there would: full
+    ///     hearts, and the retry is spent, though with no ad asked for. Leaving the launch screen
     ///     any other way starts a new run, which drops the save. Back on the launch screen from a run (Quit, in the
     ///     settings menu or on the game-over screen), it puts the game back as boot shows it, the save kept
     ///     (<see cref="RunController.ReturnToLaunch" />), and takes the choice again: Continue resumes the save, and
@@ -23,9 +25,9 @@ namespace BalloonParty.Game.Run
         private readonly IRunSave _save;
         private readonly RunController _runController;
         private readonly INavigation _navigation;
+        private readonly IPlayerHealth _health;
         private readonly CompositeDisposable _subscriptions = new();
 
-        private RunSnapshot _pendingLoss;
         private bool _resumed;
         private bool _leftLaunch;
         private bool _keepSave;
@@ -36,13 +38,15 @@ namespace BalloonParty.Game.Run
             IRunResumeStaging staging,
             IRunSave save,
             RunController runController,
-            INavigation navigation)
+            INavigation navigation,
+            IPlayerHealth health)
         {
             _request = request;
             _staging = staging;
             _save = save;
             _runController = runController;
             _navigation = navigation;
+            _health = health;
         }
 
         // The request first: one made before this scope finished loading must be seen before navigation is.
@@ -62,15 +66,6 @@ namespace BalloonParty.Game.Run
                 _returnPending = false;
                 _runController.ReturnToLaunch();
             }
-
-            if (_pendingLoss == null || _navigation.Current.Value != NavigationState.Game)
-            {
-                return;
-            }
-
-            var loss = _pendingLoss;
-            _pendingLoss = null;
-            _runController.RestoreLoss(loss.Level, loss.FinalScore);
         }
 
         public void Dispose()
@@ -116,10 +111,16 @@ namespace BalloonParty.Game.Run
 
             // The resume resets the board too, so a return reset still to come would only undo it.
             _returnPending = false;
+            if (snapshot.OnGameOver)
+            {
+                // Saved as spent: closing the app mid-level and continuing again plays on from this same retry.
+                snapshot.SpendRetry(_health.Max);
+                _save.Write(snapshot);
+            }
+
             _staging.PrepareResume(snapshot);
             _runController.ResumeRun();
             _resumed = true;
-            _pendingLoss = snapshot.OnGameOver ? snapshot : null;
         }
 
         private void OnNavigationChanged(NavigationState state)
@@ -157,7 +158,6 @@ namespace BalloonParty.Game.Run
             _leftLaunch = false;
             _resumed = false;
             _keepSave = false;
-            _pendingLoss = null;
             _returnPending = true;
         }
     }

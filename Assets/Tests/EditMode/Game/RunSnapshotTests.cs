@@ -17,7 +17,6 @@ namespace BalloonParty.Tests.Game
                 Hearts = 4,
                 RetriesUsed = 2,
                 OnGameOver = true,
-                FinalScore = 1310,
                 FreeCardsDealt = 1,
                 BonusCard = "Shield",
                 RunSeconds = 754.3d,
@@ -33,7 +32,6 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(4, loaded.Hearts);
             Assert.AreEqual(2, loaded.RetriesUsed);
             Assert.IsTrue(loaded.OnGameOver);
-            Assert.AreEqual(1310, loaded.FinalScore);
             Assert.AreEqual(1, loaded.FreeCardsDealt);
             Assert.AreEqual("Shield", loaded.BonusCard);
             Assert.AreEqual(1, loaded.Cards.Count);
@@ -81,19 +79,17 @@ namespace BalloonParty.Tests.Game
             Assert.IsFalse(RunSnapshot.TryParse(json, out _));
         }
 
-        [TestCase(0, 2, false, 0, TestName = "no level")]
-        [TestCase(3, 0, false, 0, TestName = "a level begun with no hearts")]
-        [TestCase(3, -1, true, 50, TestName = "negative hearts")]
-        [TestCase(3, 0, true, 10, TestName = "a final score below the level's start")]
-        public void TryParse_ImpossibleValues_AreDiscarded(int level, int hearts, bool onGameOver, int finalScore)
+        [TestCase(0, 2, false, TestName = "no level")]
+        [TestCase(3, 0, false, TestName = "a level begun with no hearts")]
+        [TestCase(3, -1, true, TestName = "negative hearts")]
+        public void TryParse_ImpossibleValues_AreDiscarded(int level, int hearts, bool onGameOver)
         {
             var json = new RunSnapshot
             {
                 Level = level,
                 Hearts = hearts,
                 OnGameOver = onGameOver,
-                LevelStartScore = 20,
-                FinalScore = finalScore
+                LevelStartScore = 20
             }.ToJson();
 
             Assert.IsFalse(RunSnapshot.TryParse(json, out _));
@@ -102,7 +98,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void TryParse_TheGameOverScreen_MayHaveNoHearts()
         {
-            var json = new RunSnapshot { Level = 3, Hearts = 0, OnGameOver = true, FinalScore = 40 }.ToJson();
+            var json = new RunSnapshot { Level = 3, Hearts = 0, OnGameOver = true }.ToJson();
 
             Assert.IsTrue(RunSnapshot.TryParse(json, out _));
         }

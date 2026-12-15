@@ -133,20 +133,6 @@ namespace BalloonParty.Game.Run
             _resetPublisher.Publish(new RunResetMessage(true, keepsSave: true));
         }
 
-        // A resumed run that was saved on the game-over screen goes back to it once the game shows: the loss
-        // is published again, marked restored, so the screen fills in and offers what it offered.
-        public void RestoreLoss(int level, int score)
-        {
-            if (_navigation.Current.Value != NavigationState.Game)
-            {
-                return;
-            }
-
-            Log.Info("Run", $"Game over restored — level {level}, score {score}");
-            _gameOverPublisher.Publish(new GameOverMessage(level, score, restored: true));
-            _navigation.TransitionTo(NavigationState.GameOver);
-        }
-
         private void ResetRunState(bool resetBoard)
         {
             _lossPending = false;

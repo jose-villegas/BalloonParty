@@ -9,7 +9,7 @@ namespace BalloonParty.Game.Run
     ///     A run saved at a level boundary, so a run the OS killed can be picked up on the next launch. It holds
     ///     what the saved level began with (score, hearts, cards), the run's seed and the retries it has used, so
     ///     resuming plays that level as its retry would, without spending a retry. Saved on the game-over screen,
-    ///     it brings that screen back instead, with the same offer.
+    ///     the level was lost, and resuming it spends the retry (<see cref="SpendRetry" />).
     /// </summary>
     [Serializable]
     internal sealed class RunSnapshot
@@ -24,7 +24,6 @@ namespace BalloonParty.Game.Run
         public int Hearts;
         public int RetriesUsed;
         public bool OnGameOver;
-        public int FinalScore;
         public List<HeldCardRecord> Cards = new();
         public int FreeCardsDealt;
         public string BonusCard;
@@ -78,6 +77,17 @@ namespace BalloonParty.Game.Run
             return JsonUtility.ToJson(this);
         }
 
+        /// <summary>
+        ///     Turns a run saved on the game-over screen into the start of the level it was lost on, as Try again
+        ///     there would: <paramref name="hearts" /> back, one more retry used.
+        /// </summary>
+        internal void SpendRetry(int hearts)
+        {
+            OnGameOver = false;
+            Hearts = hearts;
+            RetriesUsed++;
+        }
+
         // Hearts at zero only on the game-over screen: a level can't begin with none.
         private bool IsValid()
         {
@@ -88,11 +98,6 @@ namespace BalloonParty.Game.Run
             }
 
             if (Hearts == 0 && !OnGameOver)
-            {
-                return false;
-            }
-
-            if (OnGameOver && FinalScore < LevelStartScore)
             {
                 return false;
             }

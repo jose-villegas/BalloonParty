@@ -268,7 +268,7 @@ namespace BalloonParty.Game.Level
             if (_phase.Value == LevelUpPhase.Completing)
             {
                 // Unscaled: this beat is warping the very clock the ramp is measured against.
-                _completingElapsed += FrameSeconds(Time.unscaledDeltaTime);
+                _completingElapsed += FrameSeconds(UnscaledClock.DeltaTime);
 
                 if (_windowAOpen)
                 {
@@ -306,7 +306,7 @@ namespace BalloonParty.Game.Level
 
             if (_rampingUp)
             {
-                _rampUpElapsed += FrameSeconds(Time.unscaledDeltaTime);
+                _rampUpElapsed += FrameSeconds(UnscaledClock.DeltaTime);
                 var rampDuration = _runConfig.LevelCompleteRampUpDuration;
                 var rampT = rampDuration > 0f ? Mathf.Clamp01(_rampUpElapsed / rampDuration) : 1f;
                 var scale = Mathf.Lerp(1f, _runConfig.LevelCompleteRampUpScale, rampT);

@@ -105,7 +105,7 @@ namespace BalloonParty.Game.Run
                     SaveLevelStart();
                     break;
                 case ResetKind.Resume:
-                    // Already saved; and a game-over save must stay one until the screen is back.
+                    // The save it came from is this level's start.
                     break;
             }
         }
@@ -127,14 +127,8 @@ namespace BalloonParty.Game.Run
         private void OnGameOver(GameOverMessage message)
         {
             _lost = true;
-            if (message.Restored)
-            {
-                return;
-            }
-
             var snapshot = Snapshot(message.FinalLevel);
             snapshot.OnGameOver = true;
-            snapshot.FinalScore = message.FinalScore;
             _cards.RecordHeld(snapshot, withBonus: false);
             _save.Write(snapshot);
         }
