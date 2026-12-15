@@ -182,6 +182,8 @@ var NAVTREEINDEX3 =
 "PoolableParticle_8cs.html":[7,0,16,9,8],
 "PopPulse_8cs.html":[7,0,3,0,29],
 "PopSheetLoader_8cs.html":[7,0,20,1,1],
+"PopupFloatTuning_8cs.html":[7,0,20,20],
+"PopupFloat_8cs.html":[7,0,20,19],
 "PredictionSightProbe_8cs.html":[7,0,13,0],
 "PredictionSightSpiral_8cs.html":[7,0,9,28],
 "PredictionTraceCalculator_8cs.html":[7,0,13,1],
@@ -245,9 +247,7 @@ var NAVTREEINDEX3 =
 "RangedInt_8cs.html":[7,0,3,11,2],
 "RangedLevelParameters_8cs.html":[7,0,3,9,27],
 "ReactiveBinderRegistration_8cs.html":[7,0,20,0,2],
-"ReactiveCounterLabel_8cs.html":[7,0,20,19],
+"ReactiveCounterLabel_8cs.html":[7,0,20,21],
 "ReactivePropertyBinder_8cs.html":[7,0,20,0,3],
-"ReadmeShotCapture_8cs.html":[7,0,6,46],
-"RecordField_8cs.html":[7,0,20,10,7],
-"RecordKind_8cs.html":[7,0,7,11,24]
+"ReadmeShotCapture_8cs.html":[7,0,6,46]
 };

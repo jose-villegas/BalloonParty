@@ -1,12 +1,19 @@
 <map id="BalloonParty.Game.SettingsMenuView" name="BalloonParty.Game.SettingsMenuView">
-<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="724,42,925,87"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="49,5,173,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,15,418,17,559,25,700,39,726,45,721,45,700,44,559,30,418,23,189,20"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="351,42,562,87"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="188,27,352,49,348,52,188,32"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="354,112,559,156"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="574,109,721,84,727,83,575,114"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="577,62,726,64,721,65,578,67"/>
-<area shape="rect" id="Node000005" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="5,70,217,115"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="232,93,326,88,353,87,348,88,327,93,232,98"/>
+<area shape="rect" id="Node000001" title="The settings menu: a slider for the sound effects&#39; volume, one for the music&#39;s and one for the vibrat..." alt="" coords="902,103,1103,147"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="227,91,350,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="366,104,902,120,900,125,366,110"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1PopupFloat.html" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="536,40,732,68"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="365,91,538,68,533,70,366,96"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Game_1_1LanguageOptionView.html" title="One row of the settings menu&#39;s language list: Auto, or a language in its own words,..." alt="" coords="528,143,740,187"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="366,116,530,146,525,147,366,121"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html" title="The settings menu as its controllers see it: the launch screen&#39;s, and the game&#39;s with the run&#39;s actio..." alt="" coords="531,212,737,257"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="726,204,922,148,927,148,727,210"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="748,63,878,85,935,102,930,102,877,90,748,69"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="190,5,387,50"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="402,34,538,46,533,48,403,39"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,14,134,42"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="148,25,192,26,188,29,150,30"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="754,151,877,138,904,138,898,138,878,143,755,156"/>
+<area shape="rect" id="Node000008" href="$structBalloonParty_1_1Game_1_1LanguageOptionView_1_1Face.html" title=" " alt="" coords="183,171,394,215"/>
+<area shape="poly" id="edge9_Node000007_Node000008" title=" " alt="" coords="410,193,504,188,531,188,525,188,505,194,410,199"/>
 </map>

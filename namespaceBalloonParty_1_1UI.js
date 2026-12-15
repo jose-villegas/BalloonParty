@@ -19,6 +19,8 @@ var namespaceBalloonParty_1_1UI =
     [ "FadeImage", "classBalloonParty_1_1UI_1_1FadeImage.html", "classBalloonParty_1_1UI_1_1FadeImage" ],
     [ "FormattedLabel", "structBalloonParty_1_1UI_1_1FormattedLabel.html", "structBalloonParty_1_1UI_1_1FormattedLabel" ],
     [ "PlainCounterDisplay", "classBalloonParty_1_1UI_1_1PlainCounterDisplay.html", "classBalloonParty_1_1UI_1_1PlainCounterDisplay" ],
+    [ "PopupFloat", "classBalloonParty_1_1UI_1_1PopupFloat.html", "classBalloonParty_1_1UI_1_1PopupFloat" ],
+    [ "PopupFloatTuning", "classBalloonParty_1_1UI_1_1PopupFloatTuning.html", "classBalloonParty_1_1UI_1_1PopupFloatTuning" ],
     [ "ReactiveCounterLabel", "classBalloonParty_1_1UI_1_1ReactiveCounterLabel.html", "classBalloonParty_1_1UI_1_1ReactiveCounterLabel" ],
     [ "RectAnchorMath", "classBalloonParty_1_1UI_1_1RectAnchorMath.html", "classBalloonParty_1_1UI_1_1RectAnchorMath" ],
     [ "RollingCounterDisplay", "classBalloonParty_1_1UI_1_1RollingCounterDisplay.html", "classBalloonParty_1_1UI_1_1RollingCounterDisplay" ],

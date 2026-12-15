@@ -1,0 +1,9 @@
+<map id="BalloonParty.UI.PopupFloat" name="BalloonParty.UI.PopupFloat">
+<area shape="rect" id="Node000001" title="How a pop&#45;up comes and goes: it floats up, like a balloon." alt="" coords="5,192,202,220"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="20,91,144,118"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,132,103,192,98,192,86,135"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1UI_1_1PopupFloatTuning.html" title="How every pop&#45;up floats (PopupFloat), in one asset they share." alt="" coords="168,82,364,127"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,136,126,194,124,189,215,135"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="202,5,330,33"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="268,46,269,83,264,81,265,51"/>
+</map>

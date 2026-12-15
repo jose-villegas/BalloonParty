@@ -1,5 +1,13 @@
 var NAVTREEINDEX83 =
 {
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html":[6,0,0,7,11],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a13731f9d9bd04ae8787bfb31353c9548":[5,0,0,7,11,18],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a13731f9d9bd04ae8787bfb31353c9548":[6,0,0,7,11,18],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3029d6006aa377f9fc3da41e7613220e":[5,0,0,7,11,10],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3029d6006aa377f9fc3da41e7613220e":[6,0,0,7,11,10],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a33e30484a8852b1d40b3b7fc812befc8":[5,0,0,7,11,5],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a33e30484a8852b1d40b3b7fc812befc8":[6,0,0,7,11,5],
+"classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3d0a2875b982e07fd048208ec8176217":[5,0,0,7,11,20],
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a3d0a2875b982e07fd048208ec8176217":[6,0,0,7,11,20],
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a4400ec1f1a95751afc17a99d8397eccb":[5,0,0,7,11,9],
 "classBalloonParty_1_1Haptics_1_1LanceHaptics.html#a4400ec1f1a95751afc17a99d8397eccb":[6,0,0,7,11,9],
@@ -241,13 +249,5 @@ var NAVTREEINDEX83 =
 "classBalloonParty_1_1Item_1_1ItemAssigner.html#a963611e5b361246ad88d19a2ff7a1e4e":[6,0,0,8,16,27],
 "classBalloonParty_1_1Item_1_1ItemAssigner.html#a970f7eba952691dfc6958f42f0a06f0a":[5,0,0,8,16,34],
 "classBalloonParty_1_1Item_1_1ItemAssigner.html#a970f7eba952691dfc6958f42f0a06f0a":[6,0,0,8,16,34],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa44d5be45270094545a45f844a8940de":[5,0,0,8,16,8],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa44d5be45270094545a45f844a8940de":[6,0,0,8,16,8],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa7637091ec3720fbbb3cb84c3300ed05":[5,0,0,8,16,28],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa7637091ec3720fbbb3cb84c3300ed05":[6,0,0,8,16,28],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa99f70ee8f6049d2c94c09eea6329348":[5,0,0,8,16,12],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa99f70ee8f6049d2c94c09eea6329348":[6,0,0,8,16,12],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aaa975a5e40fc14869bf2687c73d1c7cc":[5,0,0,8,16,41],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aaa975a5e40fc14869bf2687c73d1c7cc":[6,0,0,8,16,41],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html#aac43979cf73fd7ca2deeb106f3b2c552":[5,0,0,8,16,30]
+"classBalloonParty_1_1Item_1_1ItemAssigner.html#aa44d5be45270094545a45f844a8940de":[5,0,0,8,16,8]
 };

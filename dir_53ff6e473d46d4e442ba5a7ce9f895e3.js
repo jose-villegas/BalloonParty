@@ -19,6 +19,8 @@ var dir_53ff6e473d46d4e442ba5a7ce9f895e3 =
     [ "FadeImage.cs", "FadeImage_8cs.html", "FadeImage_8cs" ],
     [ "FormattedLabel.cs", "FormattedLabel_8cs.html", "FormattedLabel_8cs" ],
     [ "PlainCounterDisplay.cs", "PlainCounterDisplay_8cs.html", "PlainCounterDisplay_8cs" ],
+    [ "PopupFloat.cs", "PopupFloat_8cs.html", "PopupFloat_8cs" ],
+    [ "PopupFloatTuning.cs", "PopupFloatTuning_8cs.html", "PopupFloatTuning_8cs" ],
     [ "ReactiveCounterLabel.cs", "ReactiveCounterLabel_8cs.html", "ReactiveCounterLabel_8cs" ],
     [ "RectAnchorMath.cs", "RectAnchorMath_8cs.html", "RectAnchorMath_8cs" ],
     [ "RollingCounterDisplay.cs", "RollingCounterDisplay_8cs.html", "RollingCounterDisplay_8cs" ],

@@ -1,5 +1,7 @@
 var NAVTREEINDEX44 =
 {
+"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a4a52538ee11ce94a20305f5424a58963":[6,0,0,3,8,6,0],
+"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a630029154c9c5117f899eded41a30305":[5,0,0,3,8,6,8],
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a630029154c9c5117f899eded41a30305":[6,0,0,3,8,6,8],
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a67513904c64266ccb75bed4187853907":[5,0,0,3,8,6,10],
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a67513904c64266ccb75bed4187853907":[6,0,0,3,8,6,10],
@@ -247,7 +249,5 @@ var NAVTREEINDEX44 =
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#acba9af6805647d30f6636a50f8f1873a":[6,0,0,3,9,17,20],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#ad49b37de1383c0451284b156ec46aa96":[5,0,0,3,9,17,2],
 "classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#ad49b37de1383c0451284b156ec46aa96":[6,0,0,3,9,17,2],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#ae066120aa7742a410e1c0e7d332f4800":[5,0,0,3,9,17,18],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#ae066120aa7742a410e1c0e7d332f4800":[6,0,0,3,9,17,18],
-"classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#affd1cf07455aa9127b9e5a55d07fddf9":[5,0,0,3,9,17,11]
+"classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerationSettings.html#ae066120aa7742a410e1c0e7d332f4800":[5,0,0,3,9,17,18]
 };

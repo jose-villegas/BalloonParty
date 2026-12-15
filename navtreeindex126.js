@@ -1,5 +1,9 @@
 var NAVTREEINDEX126 =
 {
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a2fe86ad99a1d486982a38ea8096d7739":[6,0,0,18,5,0,14],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69":[5,0,0,18,5,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69":[6,0,0,18,5,0,0],
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09462a0d784f710178c34eaba146810d":[5,0,0,18,5,0,0,2],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09462a0d784f710178c34eaba146810d":[6,0,0,18,5,0,0,2],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09b43b300d21b48ec64a94a9dab2f407":[5,0,0,18,5,0,0,4],
 "classBalloonParty_1_1UI_1_1HeadsUp_1_1HandwrittenHeadsUp.html#a331fe9b3c5a1628e11d7fc47df206b69a09b43b300d21b48ec64a94a9dab2f407":[6,0,0,18,5,0,0,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX126 =
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a2d075bd227612a1a5676285618f8f921":[6,0,0,18,6,0,6],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a56288ac071b175c68ac46f376fee791f":[5,0,0,18,6,0,7],
 "classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a56288ac071b175c68ac46f376fee791f":[6,0,0,18,6,0,7],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[5,0,0,18,6,0,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[6,0,0,18,6,0,1],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a8d5793b443106b64e922677277a8ab28":[5,0,0,18,6,0,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a8d5793b443106b64e922677277a8ab28":[6,0,0,18,6,0,0],
-"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#ad31f216a2f0295b8f5df01c07aa44152":[5,0,0,18,6,0,5]
+"classBalloonParty_1_1UI_1_1Health_1_1HealthCounterLabel.html#a7507b9255f8a6961066b6966ee6906a5":[5,0,0,18,6,0,1]
 };

@@ -312,6 +312,7 @@ var searchData=
   ['swayphase_309',['SwayPhase',['../structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Flight.html#ab27082e054a3cad697752879c5923488',1,'BalloonParty::Editor::CardRevealBuilder::Flight']]],
   ['sweepenabled_310',['SweepEnabled',['../structBalloonParty_1_1Solver_1_1ShotCruiseConfig.html#aefed61ba8e3cbe96b985e906430f1b71',1,'BalloonParty::Solver::ShotCruiseConfig']]],
   ['sweeptapthreshold_311',['SweepTapThreshold',['../structBalloonParty_1_1Solver_1_1ShotCruiseConfig.html#a0e6a24ff33d96c776ac6b46c68b5163b',1,'BalloonParty::Solver::ShotCruiseConfig']]],
-  ['swirlangleid_312',['SwirlAngleId',['../classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#aa5369a50f8f93f4580777cdd55430dec',1,'BalloonParty::Slots::Actor::SpeckField']]],
-  ['switches_313',['Switches',['../classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a692440339ae26f2b8455916f26bc0453',1,'BalloonParty::Editor::AndroidResolverManual']]]
+  ['swing_312',['Swing',['../classBalloonParty_1_1UI_1_1PopupFloat.html#ad75729952a35b41f680ce3710ed1a5e8',1,'BalloonParty::UI::PopupFloat']]],
+  ['swirlangleid_313',['SwirlAngleId',['../classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#aa5369a50f8f93f4580777cdd55430dec',1,'BalloonParty::Slots::Actor::SpeckField']]],
+  ['switches_314',['Switches',['../classBalloonParty_1_1Editor_1_1AndroidResolverManual.html#a692440339ae26f2b8455916f26bc0453',1,'BalloonParty::Editor::AndroidResolverManual']]]
 ];

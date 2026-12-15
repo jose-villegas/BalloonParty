@@ -1775,6 +1775,7 @@ var hierarchy =
       [ "BalloonParty.UI.LevelUp.LevelUpPopUp", "classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html", null ],
       [ "BalloonParty.UI.LevelUp.UpgradeCardView", "classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html", null ],
       [ "BalloonParty.UI.PlainCounterDisplay", "classBalloonParty_1_1UI_1_1PlainCounterDisplay.html", null ],
+      [ "BalloonParty.UI.PopupFloat", "classBalloonParty_1_1UI_1_1PopupFloat.html", null ],
       [ "BalloonParty.UI.ReactiveCounterLabel", "classBalloonParty_1_1UI_1_1ReactiveCounterLabel.html", null ],
       [ "BalloonParty.UI.RollingCounterDisplay", "classBalloonParty_1_1UI_1_1RollingCounterDisplay.html", null ],
       [ "BalloonParty.UI.ScaleDownButton", "classBalloonParty_1_1UI_1_1ScaleDownButton.html", null ],
@@ -2044,7 +2045,8 @@ var hierarchy =
       [ "BalloonParty.Configuration.ScoreTrailBehaviourConfiguration", "classBalloonParty_1_1Configuration_1_1ScoreTrailBehaviourConfiguration.html", null ],
       [ "BalloonParty.Configuration.SlotGridConfig", "classBalloonParty_1_1Configuration_1_1SlotGridConfig.html", null ],
       [ "BalloonParty.Configuration.ThermalGovernorSettings", "classBalloonParty_1_1Configuration_1_1ThermalGovernorSettings.html", null ],
-      [ "BalloonParty.Haptics.HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", null ]
+      [ "BalloonParty.Haptics.HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", null ],
+      [ "BalloonParty.UI.PopupFloatTuning", "classBalloonParty_1_1UI_1_1PopupFloatTuning.html", null ]
     ] ],
     [ "ScriptableSingleton", null, [
       [ "BalloonParty.Editor.Bush.BushBakerState", "classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerState.html", null ]

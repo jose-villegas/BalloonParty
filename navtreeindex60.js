@@ -1,5 +1,7 @@
 var NAVTREEINDEX60 =
 {
+"classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html#a5b131794a3cec803bfad4a8869d68cfb":[6,0,0,5,41,10],
+"classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html#a5ff6121fef126b6d7213f38ffa071565":[5,0,0,5,41,9],
 "classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html#a5ff6121fef126b6d7213f38ffa071565":[6,0,0,5,41,9],
 "classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html#aa055910d048e11d482e50e104bb02816":[5,0,0,5,41,1],
 "classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html#aa055910d048e11d482e50e104bb02816":[6,0,0,5,41,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX60 =
 "classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a6118475ee995a1db0f087e17809cd642":[6,0,0,5,49,2],
 "classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a851404487fcda4d4af3a3f3436412131":[5,0,0,5,49,4],
 "classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#a851404487fcda4d4af3a3f3436412131":[6,0,0,5,49,4],
-"classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#ad3a34074e68d0b1e8a4443cf2842cc27":[5,0,0,5,49,0],
-"classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#ad3a34074e68d0b1e8a4443cf2842cc27":[6,0,0,5,49,0],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html":[5,0,0,5,50]
+"classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html#ad3a34074e68d0b1e8a4443cf2842cc27":[5,0,0,5,49,0]
 };
