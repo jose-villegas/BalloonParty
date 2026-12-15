@@ -10,7 +10,8 @@ sound router's events vibrate without knowing of haptics, and the pulse plays ev
 throttled or the effects are muted.
 
 **Only events vibrate, each with an effect that feels like what it does.** What happens on every shot has no pulse
-(ordinary pops, silver and gold ones too, coats coming off, bounces, the shot's end), nor do buttons, so a vibration
+(ordinary pops, silver and gold ones too, coats coming off, bounces but those off
+a golden balloon or a disco ball, the shot's end), nor do buttons, so a vibration
 always means something happened.
 
 | Outcome | Effect |
@@ -20,13 +21,14 @@ always means something happened.
 | A heart gift | A long, warm swell (`SlowRise`) |
 | A golden gift | A bright swell (`QuickRise`) |
 | A disco ball | A whirl (`Spin`) at full strength |
+| The ball bouncing off a golden balloon's plates or a disco ball's mirrors | A click (`Click`) at half strength for the gold, a lighter `Tick` for the mirrors |
 | A rainbow | Barely felt: the lightest tick (`LowTick`), as rainbows are common |
 | A bomb, the nuke's blast | The heaviest knocks (`Thud`); the nuke's fuse clicks as it is armed and on each count |
 | A laser | A surge (`QuickRise`) at full strength; a lance (Snipe) and a shield charge up more softly |
 | Lightning | The sharpest crack (`Click`) at full strength |
 | Paint | A splash that dies away (`QuickFall`) |
 | A heart lost, the game over | A knock (`Thud`) |
-| The level's last point, the level-up, a board clear | A click, a long swell, a full swell |
+| The level's last point, a board clear | A click, a full swell; the level-up and the ascent after it have none |
 
 | File | What it owns |
 |---|---|

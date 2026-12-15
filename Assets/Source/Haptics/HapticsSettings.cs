@@ -8,7 +8,7 @@ namespace BalloonParty.Haptics
     /// <summary>
     ///     The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates
     ///     where it is heard, with an effect that feels like what it does. Only events have one: what happens on every
-    ///     shot (ordinary pops, bounces, the shot's end) has none, so a vibration always means something. Each pulse's
+    ///     shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. Each pulse's
     ///     length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it.
     /// </summary>
     [CreateAssetMenu(menuName = "Configuration/Haptics Settings", fileName = "HapticsSettings")]
@@ -29,6 +29,11 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BalloonPopRainbow, HapticPrimitive.LowTick, 0.3f, 12),
             new(GameSoundId.BalloonPopDisco, HapticPrimitive.Spin, 1f, 133),
 
+            // Their plates turn the ball away with a click, the mirrors' lighter than the gold's: each hit counts
+            // toward the gift.
+            new(GameSoundId.BalloonDeflectGolden, HapticPrimitive.Click, 0.5f, 30),
+            new(GameSoundId.BalloonDeflectDisco, HapticPrimitive.Tick, 1f, 5),
+
             // A blast knocks; the nuke's fuse clicks down to it.
             new(GameSoundId.NukeArmed, HapticPrimitive.Click, 1f, 30),
             new(GameSoundId.NukeCountdownBeep, HapticPrimitive.Click, 0.5f, 30),
@@ -43,11 +48,11 @@ namespace BalloonParty.Haptics
             new(GameSoundId.ItemSnipe, HapticPrimitive.QuickRise, 0.7f, 150),
             new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.5f, 150),
 
-            // The run: a loss knocks, a level won swells.
+            // The run: a loss knocks, the point that wins a level clicks. The level-up has none: the board is already
+            // on its way up.
             new(GameSoundId.HeartDrain, HapticPrimitive.Thud, 0.9f, 300),
             new(GameSoundId.GameOver, HapticPrimitive.Thud, 1f, 300),
             new(GameSoundId.LevelCompletePop, HapticPrimitive.Click, 0.8f, 30),
-            new(GameSoundId.LevelUp, HapticPrimitive.SlowRise, 0.9f, 500),
             new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150)
         };
 

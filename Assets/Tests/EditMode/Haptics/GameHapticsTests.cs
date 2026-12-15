@@ -126,7 +126,8 @@ namespace BalloonParty.Tests.Haptics
                      {
                          GameSoundId.BalloonPop, GameSoundId.BalloonPopSilver, GameSoundId.BalloonPopGold,
                          GameSoundId.BalloonDeflect, GameSoundId.BalloonDeflectTough,
-                         GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.ProjectileDeath
+                         GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.ProjectileDeath,
+                         GameSoundId.LevelUp, GameSoundId.LevelAscend
                      })
             {
                 Assert.That(_settings.TryGetCue(often, out _), Is.False, often.ToString());
@@ -135,7 +136,8 @@ namespace BalloonParty.Tests.Haptics
             foreach (var moment in new[]
                      {
                          GameSoundId.BalloonPopTough, GameSoundId.BalloonPopTougher, GameSoundId.BalloonPopUnbreakable,
-                         GameSoundId.BalloonPopRainbow, GameSoundId.BalloonPopGolden, GameSoundId.ItemBomb,
+                         GameSoundId.BalloonPopRainbow, GameSoundId.BalloonPopGolden,
+                         GameSoundId.BalloonDeflectGolden, GameSoundId.BalloonDeflectDisco, GameSoundId.ItemBomb,
                          GameSoundId.ItemLaser
                      })
             {
