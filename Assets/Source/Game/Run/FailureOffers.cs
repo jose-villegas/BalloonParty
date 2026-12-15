@@ -7,7 +7,7 @@ namespace BalloonParty.Game.Run
 {
     /// <summary>
     ///     Reads the run's retry state against <see cref="IRunConfig.RetriesBeforeAd" />: the first retries
-    ///     are free, every one after needs a rewarded ad. An ad that can't be shown never costs the player
+    ///     are free, every one after needs a short ad. An ad that can't be shown never costs the player
     ///     the retry; only skipping one does. The bonus retry is a reward, so it needs its ad watched.
     /// </summary>
     internal sealed class FailureOffers : IFailureOffers
@@ -51,7 +51,7 @@ namespace BalloonParty.Game.Run
                 return false;
             }
 
-            if (offer.RetryNeedsAd && await _ads.TryShowRewardedAsync(AdPlacement.RetryGate, ct) == AdResult.Skipped)
+            if (offer.RetryNeedsAd && await _ads.TryShowAsync(AdPlacement.RetryGate, ct) == AdResult.Skipped)
             {
                 return false;
             }
@@ -61,7 +61,7 @@ namespace BalloonParty.Game.Run
 
         public async UniTask<bool> TryBonusRetryAsync(int level, CancellationToken ct)
         {
-            if (!Current.CanBonusRetry || await _ads.TryShowRewardedAsync(AdPlacement.BonusRetry, ct) != AdResult.Watched)
+            if (!Current.CanBonusRetry || await _ads.TryShowAsync(AdPlacement.BonusRetry, ct) != AdResult.Watched)
             {
                 return false;
             }

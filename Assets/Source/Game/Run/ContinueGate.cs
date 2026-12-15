@@ -32,7 +32,7 @@ namespace BalloonParty.Game.Run
                 return true;
             }
 
-            var result = await _ads.TryShowRewardedAsync(AdPlacement.RetryGate, ct);
+            var result = await _ads.TryShowAsync(AdPlacement.RetryGate, ct);
             return result != AdResult.Skipped && !ct.IsCancellationRequested;
         }
     }

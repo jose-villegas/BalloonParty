@@ -18,12 +18,12 @@ namespace BalloonParty.Game.Run
         }
 
         /// <summary>Shows the ad. A cancelled one reads as skipped, and a broken SDK as no ad.</summary>
-        internal static async UniTask<AdResult> TryShowRewardedAsync(
+        internal static async UniTask<AdResult> TryShowAsync(
             this IAdService ads, AdPlacement placement, CancellationToken ct)
         {
             try
             {
-                return await ads.ShowRewardedAsync(placement, ct);
+                return await ads.ShowAsync(placement, ct);
             }
             catch (OperationCanceledException)
             {

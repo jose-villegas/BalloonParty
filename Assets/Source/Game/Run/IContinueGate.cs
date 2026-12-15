@@ -6,7 +6,7 @@ namespace BalloonParty.Game.Run
     /// <summary>What the launch screen's Continue costs, settled before the launch screen goes.</summary>
     internal interface IContinueGate
     {
-        /// <summary>The saved run was lost, and the retry that goes on with it needs a rewarded ad.</summary>
+        /// <summary>The saved run was lost, and the retry that goes on with it needs a short ad.</summary>
         bool NeedsAd { get; }
 
         /// <summary>

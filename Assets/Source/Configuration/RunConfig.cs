@@ -17,15 +17,19 @@ namespace BalloonParty.Configuration
         [Tooltip("Retries at the level reached, per run. 0 (or less) = unlimited.")]
         [SerializeField] private int _maxRetries;
 
-        [Tooltip("Free retries per run; each retry after them needs a rewarded ad. 0 = retries never " +
+        [Tooltip("Free retries per run; each retry after them needs an ad. 0 = retries never " +
                  "need an ad. In the Editor and self-playing runs the stand-in counts every ad as watched.")]
         [SerializeField] [Min(0)] private int _retriesBeforeAd;
 
-        [Tooltip("The AdMob rewarded ad unit on Android. Empty = Google's test unit, which checked builds " +
+        [Tooltip("The AdMob interstitial unit a plain retry plays on Android: short, closed after a few seconds. " +
+                 "Empty = Google's test unit, which checked builds always use.")]
+        [SerializeField] private string _retryAdUnitAndroid = "";
+
+        [Tooltip("The AdMob rewarded unit a bonus retry plays on Android. Empty = Google's test unit, which checked builds " +
                  "always use.")]
         [SerializeField] private string _rewardedAdUnitAndroid = "";
 
-        [Tooltip("Unscaled seconds a retry waits for a rewarded ad that hasn't loaded yet; after that it goes on " +
+        [Tooltip("Unscaled seconds a retry waits for an ad that hasn't loaded yet; after that it goes on " +
                  "as if there were no ad.")]
         [SerializeField] [Min(0f)] private float _adLoadTimeout = 3f;
 
@@ -65,6 +69,7 @@ namespace BalloonParty.Configuration
         public int LevelUpHeartRefill => _levelUpHeartRefill;
         public int MaxRetries => _maxRetries;
         public int RetriesBeforeAd => Mathf.Max(0, _retriesBeforeAd);
+        public string RetryAdUnitAndroid => _retryAdUnitAndroid;
         public string RewardedAdUnitAndroid => _rewardedAdUnitAndroid;
         public float AdLoadTimeout => Mathf.Max(0f, _adLoadTimeout);
         public bool StreakGrantsShields => _streakGrantsShields;

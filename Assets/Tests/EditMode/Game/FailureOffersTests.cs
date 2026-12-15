@@ -143,7 +143,7 @@ namespace BalloonParty.Tests.Game
             Assert.IsTrue(TryRetry(7));
 
             _staging.Received(1).PrepareRetry(7, false);
-            _ads.DidNotReceiveWithAnyArgs().ShowRewardedAsync(default, default);
+            _ads.DidNotReceiveWithAnyArgs().ShowAsync(default, default);
         }
 
         [Test]
@@ -153,7 +153,7 @@ namespace BalloonParty.Tests.Game
 
             Assert.IsTrue(TryRetry(7));
 
-            _ads.Received(1).ShowRewardedAsync(AdPlacement.RetryGate, Arg.Any<CancellationToken>());
+            _ads.Received(1).ShowAsync(AdPlacement.RetryGate, Arg.Any<CancellationToken>());
             _staging.Received(1).PrepareRetry(7, false);
         }
 
@@ -181,7 +181,7 @@ namespace BalloonParty.Tests.Game
         public void TryRetry_AdServiceThrows_GrantsTheRetry()
         {
             _retryState.RetriesUsed.Returns(2);
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Throws(new InvalidOperationException("sdk down"));
 
             Assert.IsTrue(TryRetry(7), "a broken SDK reads as no ad, not as a skip");
@@ -207,7 +207,7 @@ namespace BalloonParty.Tests.Game
             RunOutOfRetries();
 
             Assert.IsFalse(TryRetry(7));
-            _ads.DidNotReceiveWithAnyArgs().ShowRewardedAsync(default, default);
+            _ads.DidNotReceiveWithAnyArgs().ShowAsync(default, default);
             _staging.DidNotReceiveWithAnyArgs().PrepareRetry(default, default);
         }
 
@@ -238,7 +238,7 @@ namespace BalloonParty.Tests.Game
         {
             Assert.IsTrue(TryBonusRetry(7));
 
-            _ads.Received(1).ShowRewardedAsync(AdPlacement.BonusRetry, Arg.Any<CancellationToken>());
+            _ads.Received(1).ShowAsync(AdPlacement.BonusRetry, Arg.Any<CancellationToken>());
             _staging.Received(1).PrepareRetry(7, true);
         }
 
@@ -249,8 +249,8 @@ namespace BalloonParty.Tests.Game
 
             Assert.IsTrue(TryBonusRetry(7));
 
-            _ads.Received(1).ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>());
-            _ads.DidNotReceive().ShowRewardedAsync(AdPlacement.RetryGate, Arg.Any<CancellationToken>());
+            _ads.Received(1).ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>());
+            _ads.DidNotReceive().ShowAsync(AdPlacement.RetryGate, Arg.Any<CancellationToken>());
             _staging.Received(1).PrepareRetry(7, true);
         }
 
@@ -275,7 +275,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void TryBonusRetry_AdServiceThrows_StagesNothing()
         {
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Throws(new InvalidOperationException("sdk down"));
 
             Assert.IsFalse(TryBonusRetry(7));
@@ -288,14 +288,14 @@ namespace BalloonParty.Tests.Game
             _bonusCards.CanDealBonus.Returns(false);
 
             Assert.IsFalse(TryBonusRetry(7));
-            _ads.DidNotReceiveWithAnyArgs().ShowRewardedAsync(default, default);
+            _ads.DidNotReceiveWithAnyArgs().ShowAsync(default, default);
         }
 
         [Test]
         public void TryRetry_AdCancelledMidFlight_StagesNothing()
         {
             _retryState.RetriesUsed.Returns(2);
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Throws(new OperationCanceledException());
 
             Assert.IsFalse(TryRetry(7), "a cancelled ad reads as skipped, not as no fill");
@@ -307,7 +307,7 @@ namespace BalloonParty.Tests.Game
         {
             _retryState.RetriesUsed.Returns(2);
             using var cts = new CancellationTokenSource();
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Returns(_ =>
                 {
                     cts.Cancel();
@@ -329,14 +329,14 @@ namespace BalloonParty.Tests.Game
             var staged = _offers.TryRetryAsync(7, cts.Token).GetAwaiter().GetResult();
 
             Assert.IsFalse(staged);
-            _ads.DidNotReceiveWithAnyArgs().ShowRewardedAsync(default, default);
+            _ads.DidNotReceiveWithAnyArgs().ShowAsync(default, default);
             _staging.DidNotReceiveWithAnyArgs().PrepareRetry(default, default);
         }
 
         [Test]
         public void TryBonusRetry_AdCancelledMidFlight_StagesNothing()
         {
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Throws(new OperationCanceledException());
 
             Assert.IsFalse(TryBonusRetry(7));
@@ -347,7 +347,7 @@ namespace BalloonParty.Tests.Game
         public void TryBonusRetry_ScreenMovesOnWhileTheAdPlays_StagesNothing()
         {
             using var cts = new CancellationTokenSource();
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Returns(_ =>
                 {
                     cts.Cancel();
@@ -366,7 +366,7 @@ namespace BalloonParty.Tests.Game
             RunOutOfRetries();
 
             Assert.IsFalse(TryBonusRetry(7));
-            _ads.DidNotReceiveWithAnyArgs().ShowRewardedAsync(default, default);
+            _ads.DidNotReceiveWithAnyArgs().ShowAsync(default, default);
             _staging.DidNotReceiveWithAnyArgs().PrepareRetry(default, default);
         }
 
@@ -406,7 +406,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void NoAdService_CountsEveryAdAsWatched()
         {
-            var result = new NoAdService().ShowRewardedAsync(AdPlacement.RetryGate, CancellationToken.None)
+            var result = new NoAdService().ShowAsync(AdPlacement.RetryGate, CancellationToken.None)
                 .GetAwaiter().GetResult();
 
             Assert.AreEqual(AdResult.Watched, result);
@@ -424,7 +424,7 @@ namespace BalloonParty.Tests.Game
 
         private void AdEnds(AdResult result)
         {
-            _ads.ShowRewardedAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
+            _ads.ShowAsync(Arg.Any<AdPlacement>(), Arg.Any<CancellationToken>())
                 .Returns(UniTask.FromResult(result));
         }
 

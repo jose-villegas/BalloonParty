@@ -9,7 +9,7 @@ namespace BalloonParty.Game.Run
         /// <summary>Retry at the level reached, with the same seeded mix.</summary>
         public readonly bool CanRetry;
 
-        /// <summary>The retry costs a rewarded ad: the run has used its free retries.</summary>
+        /// <summary>The retry costs a short ad: the run has used its free retries.</summary>
         public readonly bool RetryNeedsAd;
 
         /// <summary>Retries left this run; -1 when they're unlimited.</summary>

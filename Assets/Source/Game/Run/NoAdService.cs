@@ -10,7 +10,7 @@ namespace BalloonParty.Game.Run
     /// </summary>
     internal sealed class NoAdService : IAdService
     {
-        public UniTask<AdResult> ShowRewardedAsync(AdPlacement placement, CancellationToken ct)
+        public UniTask<AdResult> ShowAsync(AdPlacement placement, CancellationToken ct)
         {
             Log.Info("Ads", $"No ad SDK: {placement} counts as watched");
             return UniTask.FromResult(AdResult.Watched);

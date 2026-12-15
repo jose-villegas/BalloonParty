@@ -15,14 +15,17 @@ namespace BalloonParty.Shared
         int MaxRetries { get; }
 
         /// <summary>
-        ///     Free retries per run; every retry after them needs a rewarded ad (0 = retries never need one).
+        ///     Free retries per run; every retry after them needs an ad (0 = retries never need one).
         /// </summary>
         int RetriesBeforeAd { get; }
 
-        /// <summary>The AdMob rewarded ad unit on Android; empty for Google's test unit.</summary>
+        /// <summary>The AdMob interstitial unit a plain retry plays on Android; empty for Google's test unit.</summary>
+        string RetryAdUnitAndroid { get; }
+
+        /// <summary>The AdMob rewarded unit a bonus retry plays on Android; empty for Google's test unit.</summary>
         string RewardedAdUnitAndroid { get; }
 
-        /// <summary>Unscaled seconds a retry waits for a rewarded ad still loading before going on without one.</summary>
+        /// <summary>Unscaled seconds a retry waits for an ad still loading before going on without one.</summary>
         float AdLoadTimeout { get; }
 
         /// <summary>
