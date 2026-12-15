@@ -41,11 +41,12 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BalloonPopNuke, HapticPrimitive.Thud, 1f, 300),
             new(GameSoundId.ItemBomb, HapticPrimitive.Blast, 0.9f, 500),
 
-            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a shield charges
-            // up, barely felt. A lance's is as long as its flight (LanceStrength).
+            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a lance charges
+            // up as it is armed, a shield barely so.
             new(GameSoundId.ItemLaser, HapticPrimitive.QuickRise, 1f, 150),
             new(GameSoundId.ItemLightning, HapticPrimitive.Click, 1f, 30),
             new(GameSoundId.ItemPaint, HapticPrimitive.QuickFall, 0.6f, 100),
+            new(GameSoundId.ItemSnipe, HapticPrimitive.QuickRise, 0.7f, 150),
             new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.2f, 150),
 
             // The run: its end knocks, the point that wins a level clicks. The level-up has none: the board is already
@@ -68,9 +69,6 @@ namespace BalloonParty.Haptics
         [Tooltip("The pulse of a line that costs hearts, one however many hearts it takes or balloons it turns away.")]
         [SerializeField] private HapticPulse _heartLoss = new(HapticPrimitive.Thud, 0.5f, 300);
 
-        [Tooltip("How strong a lance's swell is as it reaches its wall. It lasts as long as the lance flies.")]
-        [SerializeField] [Range(0f, 1f)] private float _lanceStrength = 0.7f;
-
         [Tooltip("The pulse of a volume slider at each tenth it passes.")]
         [SerializeField] private HapticPulse _sliderNotch = new(HapticPrimitive.Tick, 0.4f, 5);
 
@@ -87,8 +85,6 @@ namespace BalloonParty.Haptics
         public float ChainPopIntervalSeconds => _chainPopIntervalSeconds;
 
         public HapticPulse HeartLoss => _heartLoss;
-
-        public float LanceStrength => _lanceStrength;
 
         public HapticPulse SliderNotch => _sliderNotch;
 

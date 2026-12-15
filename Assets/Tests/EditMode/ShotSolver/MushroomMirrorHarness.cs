@@ -301,7 +301,7 @@ namespace BalloonParty.Tests.ShotSolver
                 .Returns(Substitute.For<IDisposable>());
             _snipe = new SnipeItemHandler(
                 itemConfig, palette, new ItemEffectPlayer(new PoolManager(), palette), buffs, _registry,
-                dischargedSubscriber, new[] { Substitute.For<ISnipeLanceArming>() });
+                dischargedSubscriber, Substitute.For<ISnipeLanceArming>());
             _snipe.Start();
 
             var bouncedSubscriber = Substitute.For<ISubscriber<MushroomBouncedMessage>>();
