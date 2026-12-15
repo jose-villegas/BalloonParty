@@ -143,7 +143,8 @@ Files</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Short vibrations for what happens in play, at a strength the player sets in the settings menu. The device side (Android's haptic primitives, the plain vibrator where a phone has none, the browser's on the web) is the shared package <code>com.sharedkit.haptics</code>; this folder decides what vibrates, and keeps the player's strength.</p>
 <p><b>What vibrates is what sounds.</b> Every sound cue passes through <code>HapticSoundPlayer</code>, the game's <code>ISoundPlayer</code>, on its way to <code>Audio/SfxService</code>; a cue listed in <code>HapticsSettings</code> plays its pulse as it is asked for. So every sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is throttled or the effects are muted.</p>
-<p><b>Only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces but those off a golden balloon or a disco ball, the shot's end), nor do buttons, so a vibration always means something happened.</p>
+<p><b>In play only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces but those off a golden balloon or a disco ball, the shot's end), so a vibration always means something happened.</p>
+<p><b>A press in the UI ticks</b>, lighter than anything in play: every button through its press sound (<code>UiConfirm</code>), and a volume slider at each tenth it passes.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Outcome   </th><th class="markdownTableHeadNone">Effect    </th></tr>
@@ -180,13 +181,17 @@ Files</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">The game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>) at full strength    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">A button pressed, on any screen   </td><td class="markdownTableBodyNone">A tick (<code>Tick</code>)    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">A volume slider passing a tenth   </td><td class="markdownTableBodyNone">The same tick at half the strength    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">The level's last point, a board clear   </td><td class="markdownTableBodyNone">A click, a full swell; the level-up and the ascent after it have none   </td></tr>
 </table>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadNone">What it owns    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>HapticsSettings</code>, <code>IHapticsSettings</code>, <code>HapticCue</code>   </td><td class="markdownTableBodyNone">The config asset (<code>Assets/Configuration/HapticsSettings.asset</code>): the sound cues that vibrate, each with its pulse (<code>Shared.Haptics.HapticPulse</code>: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them.    </td></tr>
+<td class="markdownTableBodyNone"><code>HapticsSettings</code>, <code>IHapticsSettings</code>, <code>HapticCue</code>   </td><td class="markdownTableBodyNone">The config asset (<code>Assets/Configuration/HapticsSettings.asset</code>): the sound cues that vibrate, each with its pulse (<code>Shared.Haptics.HapticPulse</code>: a primitive, a strength at full intensity and a length), the volume sliders' notch, and the vibration slider's pulse and the least time between two of them.    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>ChainPopHaptics</code>   </td><td class="markdownTableBodyNone">The clicks along a lightning chain: on the hits carrying <code>DamageFlags.Chain</code> that pop, at most once per <code>ChainPopIntervalSeconds</code>, as the chain pops a balloon every 50 ms and a click on each would run into a buzz. A chain that turns balloons rainbow pops none, so it only cracks    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -194,7 +199,7 @@ Files</h2></td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>LanceHaptics</code>, <code>LanceFlight</code>   </td><td class="markdownTableBodyNone">A lance's swell, its length worked out as the run begins: the distance to the first wall over the lance's speed, stretched by the slow motion it flies in (the dip after a discharge for a lance re-armed at that wall; the game's own pace otherwise). Hears of arming as the pencil line does (<code>ISnipeLanceArming</code>); a ball armed in the thrower swells as it is fired, and a charge banked on a running lance when it re-arms it. A lance left with nothing ahead and no shields glides to its wall over a set time, so its swell starts over at that length    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Preview</code> plays the slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
+<td class="markdownTableBodyNone"><code>IVibrationSetting</code>, <code>IHapticPlayer</code> / <code>GameHaptics</code>   </td><td class="markdownTableBodyNone">The player's strength (Model), 0 (off) to 1, one <code>ReactiveProperty</code>, and the device's haptics at that strength. Read from the store once, full if never set; <code>Set</code> keeps it to 0..1 and writes it to the store, <code>Save</code> flushes the store. <code>Supported</code> is false where the device can't vibrate (true in the Editor, which plays nothing). <code>Notch</code> plays a volume slider's tick. <code>Preview</code> plays the vibration slider's pulse, at most once per <code>PreviewIntervalSeconds</code> of real time, as the menu pauses the game    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
 <tr class="markdownTableRowOdd">

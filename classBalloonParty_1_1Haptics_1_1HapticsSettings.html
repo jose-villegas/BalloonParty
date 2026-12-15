@@ -162,6 +162,9 @@ Properties</h2></td></tr>
 <tr class="memitem:aa7205659ad9f2a2772ed0d629231dc0d" id="r_aa7205659ad9f2a2772ed0d629231dc0d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa7205659ad9f2a2772ed0d629231dc0d">PreviewIntervalSeconds</a><code> [get]</code></td></tr>
 <tr class="memdesc:aa7205659ad9f2a2772ed0d629231dc0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The least time between two of the slider's pulses, in real seconds.  <br /></td></tr>
 <tr class="separator:aa7205659ad9f2a2772ed0d629231dc0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aed6fb15f92bdc7712ebd48d68cac0a8f" id="r_aed6fb15f92bdc7712ebd48d68cac0a8f"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed6fb15f92bdc7712ebd48d68cac0a8f">SliderNotch</a><code> [get]</code></td></tr>
+<tr class="memdesc:aed6fb15f92bdc7712ebd48d68cac0a8f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pulse of a volume slider at each tenth it passes.  <br /></td></tr>
+<tr class="separator:aed6fb15f92bdc7712ebd48d68cac0a8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -191,10 +194,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a8076788facd91446befb9c6d6cd0de84"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae8ac8ceda943314f52cb8ca09b6aa329" id="r_ae8ac8ceda943314f52cb8ca09b6aa329"><td class="memItemLeft" align="right" valign="top">HapticPulse[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8ac8ceda943314f52cb8ca09b6aa329">_pulseBySound</a></td></tr>
 <tr class="separator:ae8ac8ceda943314f52cb8ca09b6aa329"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb5fb14d1bf3351b1e65df35a2fd0632" id="r_aeb5fb14d1bf3351b1e65df35a2fd0632"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb5fb14d1bf3351b1e65df35a2fd0632">_sliderNotch</a> = new(HapticPrimitive.Tick, 0.4f, 5)</td></tr>
+<tr class="separator:aeb5fb14d1bf3351b1e65df35a2fd0632"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates where it is heard, with an effect that feels like what it does. </p>
-<p>Only events have one: what happens on every shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. Each pulse's length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it. </p>
+<p>In play only events have one: what happens on every shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. A press in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> ticks, lighter than any of them. Each pulse's length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a269fb7a86aef803cb4b2cde735e05f4d" name="a269fb7a86aef803cb4b2cde735e05f4d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a269fb7a86aef803cb4b2cde735e05f4d">&#9670;&#160;</a></span>IndexBySound()</h2>
@@ -449,6 +454,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="aeb5fb14d1bf3351b1e65df35a2fd0632" name="aeb5fb14d1bf3351b1e65df35a2fd0632"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb5fb14d1bf3351b1e65df35a2fd0632">&#9670;&#160;</a></span>_sliderNotch</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HapticPulse BalloonParty.Haptics.HapticsSettings._sliderNotch = new(HapticPrimitive.Tick, 0.4f, 5)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Property Documentation</h2>
 <a id="a6d20f87c2befdb21f355d8fd23aafa09" name="a6d20f87c2befdb21f355d8fd23aafa09"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6d20f87c2befdb21f355d8fd23aafa09">&#9670;&#160;</a></span>ChainPop</h2>
@@ -603,6 +630,32 @@ Private Attributes</h2></td></tr>
 <p>The least time between two of the slider's pulses, in real seconds. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html#a642dd6245135db40b8cea38ab5908b73">BalloonParty.Haptics.IHapticsSettings</a>.</p>
+
+</div>
+</div>
+<a id="aed6fb15f92bdc7712ebd48d68cac0a8f" name="aed6fb15f92bdc7712ebd48d68cac0a8f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed6fb15f92bdc7712ebd48d68cac0a8f">&#9670;&#160;</a></span>SliderNotch</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">HapticPulse BalloonParty.Haptics.HapticsSettings.SliderNotch</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The pulse of a volume slider at each tenth it passes. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html#a66772e9866944c32c33c500a8d603439">BalloonParty.Haptics.IHapticsSettings</a>.</p>
 
 </div>
 </div>

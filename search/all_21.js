@@ -77,7 +77,7 @@ var searchData=
   ['watch_74',['What to watch',['../plan_ripe_bubble_cluster.html#autotoc_md1009',1,'']]],
   ['watch_20for_20damage_75',['Tier 3 — leave alone, or watch for damage',['../plan_hdr.html#autotoc_md745',1,'']]],
   ['watchdog_20regardless_76',['11. Keep the watchdog regardless',['../plan_level_up_timing.html#autotoc_md854',1,'']]],
-  ['watched_77',['Watched',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a8c0ae519495321d5cc73e3dda7490abc',1,'BalloonParty.Shared.Rendering.LayerPresence.Watched'],['../namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1a8a10e06466b3311c50c21b05b44206aa',1,'BalloonParty.Game.Run.Watched']]],
+  ['watched_77',['Watched',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a8c0ae519495321d5cc73e3dda7490abc',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
   ['watchnukecloud_78',['WatchNukeCloud',['../classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a6ad71ff469475d0ceacd2855bddc6981',1,'BalloonParty::Game::GameScopeRegistration']]],
   ['water_79',['Water',['../namespaceBalloonParty_1_1Configuration_1_1Balloons.html#a5003374d5302cddd9ae73b2c6885db63a27634ff8002b12e75d98e07ccd005d18',1,'BalloonParty.Configuration.Balloons.Water'],['../namespaceBalloonParty_1_1Configuration_1_1Level.html#a01e4593a9e3e5db9a1d18043a7098c08a27634ff8002b12e75d98e07ccd005d18',1,'BalloonParty.Configuration.Level.Water'],['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Scenario/README.md#autotoc_md1195',1,'Water']]],
   ['water_80',['3. Bubbles that build up on water',['../plan_water_scenario.html#autotoc_md1087',1,'']]],

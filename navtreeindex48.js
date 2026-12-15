@@ -1,7 +1,5 @@
 var NAVTREEINDEX48 =
 {
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ab779baf137ca780db50ada2f7235b6fc":[6,0,0,3,34,17],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#abaaafe05a0f98b57cc6d71206210271b":[5,0,0,3,34,23],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#abaaafe05a0f98b57cc6d71206210271b":[6,0,0,3,34,23],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac2f59d9bb0ae0d60b22f038eb1eeb0b4":[5,0,0,3,34,49],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#ac2f59d9bb0ae0d60b22f038eb1eeb0b4":[6,0,0,3,34,49],
@@ -249,5 +247,7 @@ var NAVTREEINDEX48 =
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#af3aaaacf0cb976b787dd96a746586d6f":[6,0,0,3,42,13],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html":[5,0,0,3,43],
 "classBalloonParty_1_1Configuration_1_1UpgradeSettings.html":[6,0,0,3,43],
-"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a0e516ee54bad96bf0120ab7bcb669cd7":[5,0,0,3,43,7]
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a0e516ee54bad96bf0120ab7bcb669cd7":[5,0,0,3,43,7],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a0e516ee54bad96bf0120ab7bcb669cd7":[6,0,0,3,43,7],
+"classBalloonParty_1_1Configuration_1_1UpgradeSettings.html#a1e57d61269a0cd519cfd7f91d7049910":[5,0,0,3,43,10]
 };

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BalloonParty: BalloonParty.Game.Run.NoAdService Class Reference</title>
+<title>BalloonParty: BalloonParty.Game.Run.AdsRegistration Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -81,7 +81,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html',''); initResizable(true); });
+$(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration.html',''); initResizable(true); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -108,69 +108,99 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html',
 
 <div class="header">
   <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">BalloonParty.Game.Run.NoAdService Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
+<a href="classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">BalloonParty.Game.Run.AdsRegistration Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Where no ad is shown (the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>, a run that plays itself): every ad counts as watched, so a gated retry goes straight through.  
+<p>Registers the shared package's ad service with the game's units and log.  
  <a href="#details">More...</a></p>
-<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
-  <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Run.NoAdService:</div>
-<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1Run_1_1NoAdService__inherit__graph.svg" width="210" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
-<div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
-  <img id="dynsection-1-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Game.Run.NoAdService:</div>
-<div id="dynsection-1-summary" class="dynsummary" style="display:block;">
-</div>
-<div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1Run_1_1NoAdService__coll__graph.svg" width="210" height="148"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
-Public Member Functions</h2></td></tr>
-<tr class="memitem:a829de01eb5add617d90cec762da1d1c7" id="r_a829de01eb5add617d90cec762da1d1c7"><td class="memItemLeft" align="right" valign="top">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a829de01eb5add617d90cec762da1d1c7">ShowAsync</a> (<a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a> placement, CancellationToken ct)</td></tr>
-<tr class="separator:a829de01eb5add617d90cec762da1d1c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:aed5ad165c9b22da2366878f6f83e3bec" id="r_aed5ad165c9b22da2366878f6f83e3bec"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed5ad165c9b22da2366878f6f83e3bec">RegisterAds</a> (this IContainerBuilder builder, <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html">IRunConfig</a> config, bool playsItself)</td></tr>
+<tr class="memdesc:aed5ad165c9b22da2366878f6f83e3bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Real ads on an Android device, the first loading from launch.  <br /></td></tr>
+<tr class="separator:aed5ad165c9b22da2366878f6f83e3bec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:ad3d0c79a8de4732cafad88aa385e563d" id="r_ad3d0c79a8de4732cafad88aa385e563d"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3d0c79a8de4732cafad88aa385e563d">LogTag</a> = &quot;Ads&quot;</td></tr>
+<tr class="separator:ad3d0c79a8de4732cafad88aa385e563d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Where no ad is shown (the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>, a run that plays itself): every ad counts as watched, so a gated retry goes straight through. </p>
+<div class="textblock"><p>Registers the shared package's ad service with the game's units and log. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a829de01eb5add617d90cec762da1d1c7" name="a829de01eb5add617d90cec762da1d1c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a829de01eb5add617d90cec762da1d1c7">&#9670;&#160;</a></span>ShowAsync()</h2>
+<a id="aed5ad165c9b22da2366878f6f83e3bec" name="aed5ad165c9b22da2366878f6f83e3bec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aed5ad165c9b22da2366878f6f83e3bec">&#9670;&#160;</a></span>RegisterAds()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt; BalloonParty.Game.Run.NoAdService.ShowAsync </td>
+          <td class="memname">static void BalloonParty.Game.Run.AdsRegistration.RegisterAds </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a></td>          <td class="paramname"><span class="paramname"><em>placement</em></span>, </td>
+          <td class="paramtype">this IContainerBuilder</td>          <td class="paramname"><span class="paramname"><em>builder</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html">IRunConfig</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>playsItself</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html#a7b7230230c9d729de432aa5c718e1f03">BalloonParty.Game.Run.IAdService</a>.</p>
+<p>Real ads on an Android device, the first loading from launch. </p>
+<p>The <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a> shows none, and a run that plays itself (<em>playsItself</em> ) has no one to close one, so both count every ad as watched. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="ad3d0c79a8de4732cafad88aa385e563d" name="ad3d0c79a8de4732cafad88aa385e563d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3d0c79a8de4732cafad88aa385e563d">&#9670;&#160;</a></span>LogTag</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.Game.Run.AdsRegistration.LogTag = &quot;Ads&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>Game/Run/<a class="el" href="NoAdService_8cs.html">NoAdService.cs</a></li>
+<li>Game/Run/<a class="el" href="AdsRegistration_8cs.html">AdsRegistration.cs</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespaceBalloonParty.html">BalloonParty</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game.html">Game</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html">Run</a></li><li class="navelem"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html">NoAdService</a></li>
+    <li class="navelem"><a class="el" href="namespaceBalloonParty.html">BalloonParty</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game.html">Game</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html">Run</a></li><li class="navelem"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration.html">AdsRegistration</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>

@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.13.2"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>BalloonParty: BalloonParty.Game.Run.AdExtensions Class Reference</title>
+<title>BalloonParty: BalloonParty.Game.Run.RetryAds Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -81,7 +81,7 @@ $(function() {
 </div>
 <script type="text/javascript">
 /* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html',''); initResizable(true); });
+$(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html',''); initResizable(true); });
 /* @license-end */
 </script>
 <div id="doc-content">
@@ -109,23 +109,35 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html'
 <div class="header">
   <div class="summary">
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
-<a href="classBalloonParty_1_1Game_1_1Run_1_1AdExtensions-members.html">List of all members</a>  </div>
-  <div class="headertitle"><div class="title">BalloonParty.Game.Run.AdExtensions Class Reference</div></div>
+<a href="#pac-static-attribs">Static Package Attributes</a> &#124;
+<a href="classBalloonParty_1_1Game_1_1Run_1_1RetryAds-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">BalloonParty.Game.Run.RetryAds Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>What each way back from a loss costs: once both cost an ad, the one that gives more asks for more, so the two stay a choice.  
+ <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
-<tr class="memitem:ac9e54ef71c94f05338c015bb13f6daef" id="r_ac9e54ef71c94f05338c015bb13f6daef"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac9e54ef71c94f05338c015bb13f6daef">RetryNeedsAd</a> (this <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html">IRunConfig</a> config, int retriesUsed)</td></tr>
-<tr class="memdesc:ac9e54ef71c94f05338c015bb13f6daef"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a run that has used <em>retriesUsed</em>  retries pays an ad for the next: the first <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs an ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a> are free, and 0 of them means none ever needs one.  <br /></td></tr>
-<tr class="separator:ac9e54ef71c94f05338c015bb13f6daef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:add73a40c2a60a8acb5d43db8df79735e" id="r_add73a40c2a60a8acb5d43db8df79735e"><td class="memItemLeft" align="right" valign="top">static async UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add73a40c2a60a8acb5d43db8df79735e">TryShowAsync</a> (this <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html">IAdService</a> ads, <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a> placement, CancellationToken ct)</td></tr>
-<tr class="memdesc:add73a40c2a60a8acb5d43db8df79735e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shows the ad. A cancelled one reads as skipped, and a broken SDK as no ad.  <br /></td></tr>
-<tr class="separator:add73a40c2a60a8acb5d43db8df79735e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa38e26da03a8f59e61ba9cd4d704aa51" id="r_aa38e26da03a8f59e61ba9cd4d704aa51"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa38e26da03a8f59e61ba9cd4d704aa51">RetryNeedsAd</a> (this <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html">IRunConfig</a> config, int retriesUsed)</td></tr>
+<tr class="memdesc:aa38e26da03a8f59e61ba9cd4d704aa51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a run that has used <em>retriesUsed</em>  retries pays an ad for the next.  <br /></td></tr>
+<tr class="separator:aa38e26da03a8f59e61ba9cd4d704aa51"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
+Static Package Attributes</h2></td></tr>
+<tr class="memitem:a3aa74da821945341ebd38b4e076f3993" id="r_a3aa74da821945341ebd38b4e076f3993"><td class="memItemLeft" align="right" valign="top">const AdKind&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3aa74da821945341ebd38b4e076f3993">Bonus</a> = AdKind.Rewarded</td></tr>
+<tr class="memdesc:a3aa74da821945341ebd38b4e076f3993"><td class="mdescLeft">&#160;</td><td class="mdescRight">A retry with a bonus card for that attempt: an ad to watch through.  <br /></td></tr>
+<tr class="separator:a3aa74da821945341ebd38b4e076f3993"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af78e4027c936db00a9d055ac3506f920" id="r_af78e4027c936db00a9d055ac3506f920"><td class="memItemLeft" align="right" valign="top">const AdKind&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af78e4027c936db00a9d055ac3506f920">Retry</a> = AdKind.Interstitial</td></tr>
+<tr class="memdesc:af78e4027c936db00a9d055ac3506f920"><td class="mdescLeft">&#160;</td><td class="mdescRight">A plain retry past the free ones, or Continue on a lost run: a short ad.  <br /></td></tr>
+<tr class="separator:af78e4027c936db00a9d055ac3506f920"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="ac9e54ef71c94f05338c015bb13f6daef" name="ac9e54ef71c94f05338c015bb13f6daef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac9e54ef71c94f05338c015bb13f6daef">&#9670;&#160;</a></span>RetryNeedsAd()</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>What each way back from a loss costs: once both cost an ad, the one that gives more asks for more, so the two stay a choice. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="aa38e26da03a8f59e61ba9cd4d704aa51" name="aa38e26da03a8f59e61ba9cd4d704aa51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa38e26da03a8f59e61ba9cd4d704aa51">&#9670;&#160;</a></span>RetryNeedsAd()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -134,7 +146,7 @@ Static Package Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool BalloonParty.Game.Run.AdExtensions.RetryNeedsAd </td>
+          <td class="memname">static bool BalloonParty.Game.Run.RetryAds.RetryNeedsAd </td>
           <td>(</td>
           <td class="paramtype">this <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html">IRunConfig</a></td>          <td class="paramname"><span class="paramname"><em>config</em></span>, </td>
         </tr>
@@ -151,12 +163,13 @@ Static Package Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Whether a run that has used <em>retriesUsed</em>  retries pays an ad for the next: the first <a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs an ad (0 = retries never need one).">IRunConfig.RetriesBeforeAd</a> are free, and 0 of them means none ever needs one. </p>
+<p>Whether a run that has used <em>retriesUsed</em>  retries pays an ad for the next. </p>
 
 </div>
 </div>
-<a id="add73a40c2a60a8acb5d43db8df79735e" name="add73a40c2a60a8acb5d43db8df79735e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add73a40c2a60a8acb5d43db8df79735e">&#9670;&#160;</a></span>TryShowAsync()</h2>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a3aa74da821945341ebd38b4e076f3993" name="a3aa74da821945341ebd38b4e076f3993"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3aa74da821945341ebd38b4e076f3993">&#9670;&#160;</a></span>Bonus</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -165,19 +178,7 @@ Static Package Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static async UniTask&lt; <a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#a860ea73c21c91390602565c41dbd77f1">AdResult</a> &gt; BalloonParty.Game.Run.AdExtensions.TryShowAsync </td>
-          <td>(</td>
-          <td class="paramtype">this <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html">IAdService</a></td>          <td class="paramname"><span class="paramname"><em>ads</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html#ae32b042f074527467706d741395e3a74">AdPlacement</a></td>          <td class="paramname"><span class="paramname"><em>placement</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">CancellationToken</td>          <td class="paramname"><span class="paramname"><em>ct</em></span>&#160;)</td>
+          <td class="memname">const AdKind BalloonParty.Game.Run.RetryAds.Bonus = AdKind.Rewarded</td>
         </tr>
       </table>
   </td>
@@ -187,19 +188,43 @@ Static Package Functions</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Shows the ad. A cancelled one reads as skipped, and a broken SDK as no ad. </p>
+<p>A retry with a bonus card for that attempt: an ad to watch through. </p>
+
+</div>
+</div>
+<a id="af78e4027c936db00a9d055ac3506f920" name="af78e4027c936db00a9d055ac3506f920"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af78e4027c936db00a9d055ac3506f920">&#9670;&#160;</a></span>Retry</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const AdKind BalloonParty.Game.Run.RetryAds.Retry = AdKind.Interstitial</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>A plain retry past the free ones, or Continue on a lost run: a short ad. </p>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>Game/Run/<a class="el" href="AdExtensions_8cs.html">AdExtensions.cs</a></li>
+<li>Game/Run/<a class="el" href="RetryAds_8cs.html">RetryAds.cs</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
-    <li class="navelem"><a class="el" href="namespaceBalloonParty.html">BalloonParty</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game.html">Game</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html">Run</a></li><li class="navelem"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html">AdExtensions</a></li>
+    <li class="navelem"><a class="el" href="namespaceBalloonParty.html">BalloonParty</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game.html">Game</a></li><li class="navelem"><a class="el" href="namespaceBalloonParty_1_1Game_1_1Run.html">Run</a></li><li class="navelem"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html">RetryAds</a></li>
     <li class="footer">Generated by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.13.2 </li>
   </ul>
 </div>

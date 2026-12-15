@@ -2,7 +2,7 @@ var hierarchy =
 [
     [ "BalloonParty.Shared.Messages.ActorHitMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ActorHitMessage.html", null ],
     [ "BalloonParty.Shared.Extensions.ActorHitMessageExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1ActorHitMessageExtensions.html", null ],
-    [ "BalloonParty.Game.Run.AdExtensions", "classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html", null ],
+    [ "BalloonParty.Game.Run.AdsRegistration", "classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration.html", null ],
     [ "BalloonParty.Shared.AimAngleGrid", "classBalloonParty_1_1Shared_1_1AimAngleGrid.html", null ],
     [ "BalloonParty.Thrower.AimDirectionHistory", "classBalloonParty_1_1Thrower_1_1AimDirectionHistory.html", null ],
     [ "BalloonParty.Configuration.Editor.AimFanSceneOverlay", "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html", null ],
@@ -275,10 +275,6 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Scenario.IActiveScenario", "interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html", [
       [ "BalloonParty.Scenario.ActiveScenario", "classBalloonParty_1_1Scenario_1_1ActiveScenario.html", null ]
-    ] ],
-    [ "BalloonParty.Game.Run.IAdService", "interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html", [
-      [ "BalloonParty.Game.Run.AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", null ],
-      [ "BalloonParty.Game.Run.NoAdService", "classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html", null ]
     ] ],
     [ "BalloonParty.Game.Assist.IArmourNeed", "interfaceBalloonParty_1_1Game_1_1Assist_1_1IArmourNeed.html", [
       [ "BalloonParty.Game.Assist.ArmourNeed", "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html", null ]
@@ -570,8 +566,6 @@ var hierarchy =
       [ "BalloonParty.Game.Level.LevelTransitionController", "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html", null ],
       [ "BalloonParty.Game.Level.ScenarioController", "classBalloonParty_1_1Game_1_1Level_1_1ScenarioController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
-      [ "BalloonParty.Game.Run.AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", null ],
-      [ "BalloonParty.Game.Run.AdMobAdService.AdSlot< TAd >", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService_1_1AdSlot-1-g.html", null ],
       [ "BalloonParty.Game.Run.PlayerPrefsRunClockStore", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html", null ],
       [ "BalloonParty.Game.Run.RunController", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
@@ -1401,7 +1395,6 @@ var hierarchy =
       [ "BalloonParty.Game.Level.LevelTransitionController", "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html", null ],
       [ "BalloonParty.Game.Level.ScenarioController", "classBalloonParty_1_1Game_1_1Level_1_1ScenarioController.html", null ],
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
-      [ "BalloonParty.Game.Run.AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", null ],
       [ "BalloonParty.Game.Run.RunController", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
       [ "BalloonParty.Game.Run.RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html", null ],
@@ -1975,6 +1968,7 @@ var hierarchy =
     [ "BalloonParty.Shared.Messages.RestartRiseStartedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RestartRiseStartedMessage.html", null ],
     [ "BalloonParty.Audio.Editor.FreesoundResponseParser.Result", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Result.html", null ],
     [ "BalloonParty.Shared.Pause.ResumedMessage", "structBalloonParty_1_1Shared_1_1Pause_1_1ResumedMessage.html", null ],
+    [ "BalloonParty.Game.Run.RetryAds", "classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html", null ],
     [ "BalloonParty.Game.CardReveal.RevealedCard", "classBalloonParty_1_1Game_1_1CardReveal_1_1RevealedCard.html", null ],
     [ "BalloonParty.Balloon.Reward.RewardBalloonPop", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder.Ribbon", "structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html", null ],

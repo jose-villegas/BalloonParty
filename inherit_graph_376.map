@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classBalloonParty_1_1Haptics_1_1LanceFlight.html" title="How long a lance&#39;s run to its wall lasts in real seconds, through the slow motion it flies in." alt="" coords="5,5,202,50"/>
+<area shape="rect" id="Node000000" href="$interfaceBalloonParty_1_1Haptics_1_1IVibrationStore.html" title="Where GameHaptics keeps the player&#39;s vibration strength between launches." alt="" coords="5,5,227,50"/>
+<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html" title="IVibrationStore as one float in PlayerPrefs." alt="" coords="275,5,474,50"/>
+<area shape="poly" id="edge760_Node000000_Node000001" title=" " alt="" coords="242,25,277,28,271,28,242,30"/>
 </map>

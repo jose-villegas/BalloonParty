@@ -1,7 +1,5 @@
 var NAVTREEINDEX5 =
 {
-"TailGrowthMode_8cs.html":[7,0,3,9,36],
-"TapRelay_8cs.html":[7,0,20,23],
 "TelemetryEnvelopeSerializer_8cs.html":[7,0,7,11,28],
 "TelemetryEnvelope_8cs.html":[7,0,7,11,27],
 "TelemetryLogMenu_8cs.html":[7,0,6,58],
@@ -249,5 +247,7 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[6,0,0,0,8,6],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2324ca77d5cf62504206fa1dbe46ac2f":[5,0,0,0,8,5],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2324ca77d5cf62504206fa1dbe46ac2f":[6,0,0,0,8,5],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2dcded810a6cded4888b20fa80dbc1b5":[5,0,0,0,8,1]
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2dcded810a6cded4888b20fa80dbc1b5":[5,0,0,0,8,1],
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2dcded810a6cded4888b20fa80dbc1b5":[6,0,0,0,8,1],
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a40f8e331baa813d0e58d296420571829":[5,0,0,0,8,4]
 };

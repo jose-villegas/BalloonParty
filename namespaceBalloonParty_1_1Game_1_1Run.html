@@ -108,18 +108,15 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Game_1_1Run.html',''); initRe
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#enum-members">Enumerations</a>  </div>
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Run Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html">AdExtensions</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html">AdMobAdService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ads through Google Mobile Ads (AdMob), a kind for each placement: a plain retry plays an interstitial, which can be closed after a few seconds, and a bonus retry a rewarded ad, which is longer and earns its reward only when watched through.  <a href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration.html">AdsRegistration</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Registers the shared package's ad service with the game's units and log.  <a href="classBalloonParty_1_1Game_1_1Run_1_1AdsRegistration.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html">BoardClearController</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MessagePipe publishes synchronously, so the board is empty by the time <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html#ac765bbdf0736fe446613fd12522375eb">ResetRun</a> returns.  <a href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html#details">More...</a><br /></td></tr>
@@ -138,9 +135,6 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html">HeldCardRecord</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A held upgrade card, by its title, and how many times the run holds it.  <a href="classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html">IAdService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The seam an ad SDK plugs into.  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html">IBoardResettable</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks a resettable whose work is board population/teardown (clearing or respawning actors), as opposed to run state (score, level, health).  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html#details">More...</a><br /></td></tr>
@@ -189,14 +183,14 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed.html">IRunSeed</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The run's own roll, mixed into what may differ from one run to the next (which levels are on the ground).  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html">NoAdService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where no ad is shown (the <a class="el" href="namespaceBalloonParty_1_1Editor.html">Editor</a>, a run that plays itself): every ad counts as watched, so a gated retry goes straight through.  <a href="classBalloonParty_1_1Game_1_1Run_1_1NoAdService.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html">PlayerPrefsRunClockStore</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClockStore.html" title="Where the run clock is kept during a level, between the run&#39;s level-boundary saves,...">IRunClockStore</a> as one <code>PlayerPrefs</code> string, <code>seed:seconds</code>.  <a href="classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave.html">PlayerPrefsRunSave</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSave.html" title="Where the interrupted run is kept between launches: one save at most, overwritten at each level bound...">IRunSave</a> as one JSON string in <code>PlayerPrefs</code>, beside the best-run record.  <a href="classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html">RetryAds</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What each way back from a loss costs: once both cost an ad, the one that gives more asks for more, so the two stay a choice.  <a href="classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html">RetryTracker</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tracks per-run retry state.  <a href="classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html#details">More...</a><br /></td></tr>
@@ -225,86 +219,7 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html">RunSnapshot</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A run saved at a level boundary, so a run the OS killed can be picked up on the next launch.  <a href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
-Enumerations</h2></td></tr>
-<tr class="memitem:ae32b042f074527467706d741395e3a74" id="r_ae32b042f074527467706d741395e3a74"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae32b042f074527467706d741395e3a74">AdPlacement</a> { <a class="el" href="#ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489">RetryGate</a>
-, <a class="el" href="#ae32b042f074527467706d741395e3a74a7b69c80559d67f1b49a821c83dbdba7d">BonusRetry</a>
- }</td></tr>
-<tr class="memdesc:ae32b042f074527467706d741395e3a74"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where in the game an ad is asked for, which decides its kind: what the player gets for it is what it asks of them.  <a href="#ae32b042f074527467706d741395e3a74">More...</a><br /></td></tr>
-<tr class="separator:ae32b042f074527467706d741395e3a74"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a860ea73c21c91390602565c41dbd77f1" id="r_a860ea73c21c91390602565c41dbd77f1"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a860ea73c21c91390602565c41dbd77f1">AdResult</a> { <a class="el" href="#a860ea73c21c91390602565c41dbd77f1a8a10e06466b3311c50c21b05b44206aa">Watched</a>
-, <a class="el" href="#a860ea73c21c91390602565c41dbd77f1ad9c8f187972e6320a34e9c40b4cba605">Skipped</a>
-, <a class="el" href="#a860ea73c21c91390602565c41dbd77f1a453e6aa38d87b28ccae545967c53004f">Unavailable</a>
- }</td></tr>
-<tr class="memdesc:a860ea73c21c91390602565c41dbd77f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How an ad ended.  <a href="#a860ea73c21c91390602565c41dbd77f1">More...</a><br /></td></tr>
-<tr class="separator:a860ea73c21c91390602565c41dbd77f1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="ae32b042f074527467706d741395e3a74" name="ae32b042f074527467706d741395e3a74"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae32b042f074527467706d741395e3a74">&#9670;&#160;</a></span>AdPlacement</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#ae32b042f074527467706d741395e3a74">BalloonParty.Game.Run.AdPlacement</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Where in the game an ad is asked for, which decides its kind: what the player gets for it is what it asks of them. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489" name="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489"></a>RetryGate&#160;</td><td class="fielddoc"><p>A retry past the run's free ones (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs an ad (0 = retries never need one).">Shared.IRunConfig.RetriesBeforeAd</a>), from the game-over screen or by continuing a lost run from the launch screen. </p>
-<p>A short ad, which counts as watched however soon the player closes it. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="ae32b042f074527467706d741395e3a74a7b69c80559d67f1b49a821c83dbdba7d" name="ae32b042f074527467706d741395e3a74a7b69c80559d67f1b49a821c83dbdba7d"></a>BonusRetry&#160;</td><td class="fielddoc"><p>A retry with a bonus card for that attempt, chosen from the game-over screen. </p>
-<p>A rewarded ad: longer, and closed early it earns nothing. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
-<a id="a860ea73c21c91390602565c41dbd77f1" name="a860ea73c21c91390602565c41dbd77f1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a860ea73c21c91390602565c41dbd77f1">&#9670;&#160;</a></span>AdResult</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#a860ea73c21c91390602565c41dbd77f1">BalloonParty.Game.Run.AdResult</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>How an ad ended. </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a860ea73c21c91390602565c41dbd77f1a8a10e06466b3311c50c21b05b44206aa" name="a860ea73c21c91390602565c41dbd77f1a8a10e06466b3311c50c21b05b44206aa"></a>Watched&#160;</td><td class="fielddoc"><p>The player watched what its placement asks: what it buys is earned. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a860ea73c21c91390602565c41dbd77f1ad9c8f187972e6320a34e9c40b4cba605" name="a860ea73c21c91390602565c41dbd77f1ad9c8f187972e6320a34e9c40b4cba605"></a>Skipped&#160;</td><td class="fielddoc"><p>The player closed a rewarded ad early, or the ad was called off before it showed. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="a860ea73c21c91390602565c41dbd77f1a453e6aa38d87b28ccae545967c53004f" name="a860ea73c21c91390602565c41dbd77f1a453e6aa38d87b28ccae545967c53004f"></a>Unavailable&#160;</td><td class="fielddoc"><p>No ad could be shown (no fill, not loaded, SDK error). Not the player's doing. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
