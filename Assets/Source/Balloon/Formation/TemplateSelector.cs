@@ -14,8 +14,8 @@ namespace BalloonParty.Balloon.Formation
     ///     more; exactly that count when none may be called), and when every one of its parts finds a spot on the
     ///     board, in order, each clear of the ones before it. Of those that match, one is picked at random by
     ///     weight, leaving out the template standing now unless nothing else fits. The longer the board has gone
-    ///     without growing, the more a template weighs for each unbreakable it would add. Its parts are planned with the
-    ///     spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
+    ///     without growing, and the more of the level is done, the more a template weighs for each unbreakable it
+    ///     would add. Its parts are planned with the spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
     ///     alone is dealt out of the snakes walking instead (<see cref="SnakeDealer" />). Pure: it reads the grid and
     ///     plans, and moves nothing.
     /// </summary>
@@ -75,7 +75,8 @@ namespace BalloonParty.Balloon.Formation
             // Drawn by weight one at a time, each tried on the board and set aside if it doesn't fit: the same odds
             // as a pick among those that fit, without trying them all.
             _onBoard = unbreakables.Count;
-            _growthPull = settings.GrowthBias * query.ReshapesWithoutGrowth;
+            _growthPull = settings.GrowthBias * query.ReshapesWithoutGrowth
+                          + settings.CompletionBias * query.Completion;
             while (_drawable.Count > 0)
             {
                 var index = Mathf.Max(0, _drawable.PickWeightedIndex(_weightOf, random01()));

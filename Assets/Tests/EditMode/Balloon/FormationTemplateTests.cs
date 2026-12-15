@@ -301,6 +301,26 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(expected, plan.Template.Name);
         }
 
+        // The same board and roll: at the level's start the three weigh 1, 1, 1 and it lands on the row; at its end,
+        // at a bias of 1, they weigh 1, 2, 3 and it lands on the tube.
+        [TestCase(0f, "Row")]
+        [TestCase(1f, "Tube")]
+        public void Selector_TheMoreOfTheLevelIsDone_TheMoreItFavoursTheBiggerJump(float completion, string expected)
+        {
+            _settings.CompletionBias.Returns(1f);
+            AddMembers(new Vector2Int(0, 0), new Vector2Int(2, 0));
+            var pair = Template("Pair", Part(FormationShape.Horizontal, 2));
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var tube = Template("Tube", Part(FormationShape.Tube, 2));
+            var plan = new TemplatePlan();
+
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { pair, row, tube },
+                new TemplateQuery(ScenarioKind.Sky, 5, MostOnTheBoard, null, completion: completion), _members,
+                _settings, _ => 0, () => 0.6f, plan));
+
+            Assert.AreEqual(expected, plan.Template.Name);
+        }
+
         [Test]
         public void Selector_WithNoGrowthBias_KeepsToTheWeights_HoweverLongTheBoardHasNotGrown()
         {

@@ -583,6 +583,13 @@ times (1 + `GrowthBias` × that count × the unbreakables it would add), so the 
 size, the likelier the next reshape grows it, and by more. With `GrowthBias` at 0.25, after two reshapes without
 growth a template that adds six is four times as likely as one of the board's count.
 
+**The pull of the level's completion.** The further the player is through the level (`LevelCompletion`, 0 to 1),
+the more the selector favours the templates that add unbreakables. It adds to the pull above: a template weighs
+its own weight times (1 + (`GrowthBias` × reshapes without growth + `CompletionBias` × completion) × the
+unbreakables it would add). With `CompletionBias` at 1 and no other pull, a template that adds six is four times
+as likely as one of the board's count halfway through a level, and seven times at its end. A new level starts
+with none of it.
+
 ## Settings
 
 The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfiguration` under
@@ -603,7 +610,9 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
 - `TurnReverseEveryCycles` (0: cycles between the beats on which every ring and every spinner turns the other way,
   all together; 0 never turns back by itself, so each turns one way until the board's reshape)
 - `GrowthBias` (0.25: how much each reshape that leaves the board no bigger favours the templates that grow it,
-  for each unbreakable they add; 0 for the weights alone. See "Templates" above)
+  for each unbreakable they add; 0 for no pull. See "Templates" above)
+- `CompletionBias` (1: how much the level's completion favours the templates that grow the board, for each
+  unbreakable they add; 0 for no pull. See "Templates" above)
 
 Each template carries its own weight and says how many snakes and unbreakables stand; the settings above hold only
 the clock, the clearances and the planner's own limits.

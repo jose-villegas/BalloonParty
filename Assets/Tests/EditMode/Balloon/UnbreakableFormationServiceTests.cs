@@ -33,6 +33,7 @@ namespace BalloonParty.Tests.Balloon
         private ProjectileRegistry _projectiles;
         private ILevelParameters _levelParameters;
         private IActiveLevelParameters _level;
+        private ILevelProgress _progress;
         private FakeUnbreakableCaller _caller;
         private List<UnbreakableBalloonModel> _unbreakables;
         private int _relocations;
@@ -65,7 +66,8 @@ namespace BalloonParty.Tests.Balloon
             _caller = new FakeUnbreakableCaller(_grid);
 
             _projectiles = new ProjectileRegistry();
-            _service = new UnbreakableFormationService(_grid, balloonsConfig, _projectiles, _level, _caller)
+            _progress = Substitute.For<ILevelProgress>();
+            _service = new UnbreakableFormationService(_grid, balloonsConfig, _projectiles, _level, _caller, _progress)
             {
                 Random01 = () => 0f,
             };
@@ -447,6 +449,28 @@ namespace BalloonParty.Tests.Balloon
 
             Arrange();
             Assert.AreEqual(3, _service.Members.Count, "control: the first reshape has no pull yet");
+            Arrange();
+
+            Assert.AreEqual(expected, _service.Members.Count);
+        }
+
+        // Three on the board and a roll of 0.3 again, now on the run's first reshape: with the level's goals not begun
+        // it takes the row of three, and with them nearly met the row of five.
+        [TestCase(0, 3)]
+        [TestCase(9, 5)]
+        public void TheLevelsCompletion_PullsAReshapeTowardATemplateThatGrowsTheBoard(int points, int expected)
+        {
+            _settings.CompletionBias.Returns(1f);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Row 5", Part(FormationShape.Horizontal, 5)));
+            _service.Random01 = () => 0.3f;
+            _caller.ArriveOnCall();
+            _levelParameters.AllowedColors.Returns(new[] { "Red" });
+            _progress.GetRequiredPoints().Returns(10);
+            _progress.GetProgress("Red").Returns(points);
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+
             Arrange();
 
             Assert.AreEqual(expected, _service.Members.Count);

@@ -85,6 +85,13 @@ namespace BalloonParty.Configuration.Balloons
                  "bringing six more is four times as likely as one of the board's count. 0 = the weights alone.")]
         [SerializeField] [Min(0f)] private float _growthBias = 0.25f;
 
+        [Tooltip("How much the level's completion favours the templates that grow the board, by how much they grow " +
+                 "it: a template that brings n unbreakables more weighs (1 + this × completion × n) times its own " +
+                 "weight, and Growth Bias adds its pull to that. At 1, halfway through a level a template bringing " +
+                 "six more is four times as likely as one of the board's count, and at its end seven times. " +
+                 "0 = the level's completion makes no difference.")]
+        [SerializeField] [Min(0f)] private float _completionBias = 1f;
+
         public bool Enabled => _enabled;
         public bool ToughSnakes => _toughSnakes;
         public float BeatSeconds => Mathf.Max(0.1f, _beatSeconds);
@@ -100,6 +107,7 @@ namespace BalloonParty.Configuration.Balloons
         public float GiftCoverPreference => Mathf.Max(0f, _giftCoverPreference);
         public int TurnReverseEveryCycles => Mathf.Max(0, _turnReverseEveryCycles);
         public float GrowthBias => Mathf.Max(0f, _growthBias);
+        public float CompletionBias => Mathf.Max(0f, _completionBias);
         public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }

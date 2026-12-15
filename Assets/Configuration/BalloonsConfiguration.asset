@@ -895,6 +895,7 @@ MonoBehaviour:
       _toLevel: 0
       _weight: 1
     _growthBias: 0.25
+    _completionBias: 1
   _formationGlow:
     _enabled: 1
     _ringRadius: 0.4

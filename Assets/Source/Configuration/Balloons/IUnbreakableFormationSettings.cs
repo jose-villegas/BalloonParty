@@ -80,9 +80,17 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>
         ///     How much each reshape that leaves the board no bigger favours the templates that grow it, by how much
         ///     they grow it: a template that brings n unbreakables more weighs (1 + this × reshapes without growth
-        ///     × n) times its own weight. 0: the weights alone.
+        ///     × n) times its own weight. 0: the board's size makes no difference.
         /// </summary>
         float GrowthBias { get; }
+
+        /// <summary>
+        ///     How much the level's completion favours the templates that grow the board, by how much they grow it.
+        ///     It adds to <see cref="GrowthBias" />'s pull: a template that brings n unbreakables more weighs
+        ///     (1 + (this × completion, 0 to 1, + that pull) × n) times its own weight. 0: the level's completion
+        ///     makes no difference.
+        /// </summary>
+        float CompletionBias { get; }
 
         /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
         IReadOnlyList<FormationTemplate> Templates { get; }

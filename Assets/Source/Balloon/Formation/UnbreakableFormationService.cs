@@ -92,7 +92,7 @@ namespace BalloonParty.Balloon.Formation
         [Inject]
         internal UnbreakableFormationService(
             SlotGrid grid, IBalloonsConfiguration balloonsConfig, IProjectileRegistry projectiles = null,
-            IActiveLevelParameters level = null, IUnbreakableCaller caller = null)
+            IActiveLevelParameters level = null, IUnbreakableCaller caller = null, ILevelProgress progress = null)
         {
             _grid = grid;
             _settings = balloonsConfig.UnbreakableFormation;
@@ -105,7 +105,7 @@ namespace BalloonParty.Balloon.Formation
             _stepper = new SnakeStepper(grid, _settings, projectiles);
             _turner = new FormationTurner(grid, _settings, _roster, _stepper);
             _keeper = new ToughSnakeKeeper(grid, _settings, _roster, _stepper, random01);
-            _applier = new TemplateApplier(grid, _settings, level, caller, _roster, _stepper, random01);
+            _applier = new TemplateApplier(grid, _settings, level, progress, caller, _roster, _stepper, random01);
         }
 
         public void Start()

@@ -26,6 +26,7 @@ namespace BalloonParty.Balloon.Formation
         private readonly SlotGrid _grid;
         private readonly IUnbreakableFormationSettings _settings;
         private readonly IActiveLevelParameters _level;
+        private readonly ILevelProgress _progress;
         private readonly IUnbreakableCaller _caller;
         private readonly FormationRoster _roster;
         private readonly CoverHolds _covers;
@@ -49,11 +50,12 @@ namespace BalloonParty.Balloon.Formation
 
         internal TemplateApplier(
             SlotGrid grid, IUnbreakableFormationSettings settings, IActiveLevelParameters level,
-            IUnbreakableCaller caller, FormationRoster roster, SnakeStepper stepper, Func<float> random01)
+            ILevelProgress progress, IUnbreakableCaller caller, FormationRoster roster, SnakeStepper stepper, Func<float> random01)
         {
             _grid = grid;
             _settings = settings;
             _level = level;
+            _progress = progress;
             _caller = caller;
             _roster = roster;
             _covers = roster.Covers;
@@ -194,7 +196,8 @@ namespace BalloonParty.Balloon.Formation
             var scenario = current?.ScheduledScenario ?? ScenarioKind.Sky;
             var maxCalls = KeepFormations() || (current?.IsExtraColorLevel ?? false) ? 0 : _grid.Columns;
             var level = CheatShapes() != FormationShapes.None ? int.MaxValue : _level?.Level ?? 0;
-            return new TemplateQuery(scenario, level, maxCalls, _standing, _reshapesWithoutGrowth);
+            var completion = _progress == null ? 0f : LevelCompletion.Of(_progress, current?.AllowedColors);
+            return new TemplateQuery(scenario, level, maxCalls, _standing, _reshapesWithoutGrowth, completion);
         }
 
         // With the cheat's shapes set, only the templates made of those shapes.

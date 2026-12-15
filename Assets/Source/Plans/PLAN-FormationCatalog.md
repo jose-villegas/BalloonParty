@@ -97,6 +97,10 @@ On a reshape, with N unbreakables on the board:
    jumps, and the bigger the jump the more it is favoured. `GrowthBias` is 0.25: after two reshapes without
    growth, a template bringing six more is four times as likely as one of the board's count, and after four,
    seven times. The calls cap the jump at a line's width (six), as before.
+   **The pull of the level's completion.** How much of the level is done, 0 to 1, adds to that pull: the weight is
+   times (1 + (`GrowthBias` × that count + `CompletionBias` × completion) × n). `CompletionBias` is 1: halfway
+   through a level a template bringing six more is four times as likely as one of the board's count, and at its
+   end seven times. A new level starts at none.
 4. **Place.** Each part's spot is a random pick among its cheapest few (`SpotChoices`), as today, so the same
    template stands somewhere else each time. The unbreakables on the board are given out to the parts in the
    order they are listed, each part taking those nearest its spot; whatever a part still lacks is spawned for
@@ -276,6 +280,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
    it, its swing of steps one way and as many back, or all the way round.
 7. **Bigger formations, and a pull toward growth** (2026-12-14): the catalog goes past 8, to 14, and the longer
    the board stays at its size, the likelier a reshape takes a bigger jump (section 3).
+8. **A pull from the level's completion** (2026-12-15): the further the player is through a level, the likelier a
+   reshape takes a template with more unbreakables (section 3).
 
 Still open:
 

@@ -6,8 +6,8 @@ namespace BalloonParty.Balloon.Formation
     /// <summary>
     ///     What a reshape asks of the catalog: the level's scheduled scenario (not its backdrop, which a bonus level
     ///     draws over it) and the level, the most unbreakables it may call from the spawner, the template standing
-    ///     now, which the pick leaves out unless nothing else fits, and how many reshapes in a row have left the board
-    ///     no bigger, which favours the templates that grow it.
+    ///     now, which the pick leaves out unless nothing else fits, and what favours the templates that grow the board:
+    ///     how many reshapes in a row have left it no bigger, and how much of the level is done, 0 to 1.
     /// </summary>
     internal readonly struct TemplateQuery
     {
@@ -16,16 +16,18 @@ namespace BalloonParty.Balloon.Formation
         internal readonly int MaxCalls;
         internal readonly FormationTemplate Standing;
         internal readonly int ReshapesWithoutGrowth;
+        internal readonly float Completion;
 
         internal TemplateQuery(
             ScenarioKind scheduledScenario, int level, int maxCalls, FormationTemplate standing,
-            int reshapesWithoutGrowth = 0)
+            int reshapesWithoutGrowth = 0, float completion = 0f)
         {
             ScheduledScenario = scheduledScenario;
             Level = level;
             MaxCalls = maxCalls;
             Standing = standing;
             ReshapesWithoutGrowth = reshapesWithoutGrowth;
+            Completion = completion;
         }
     }
 }
