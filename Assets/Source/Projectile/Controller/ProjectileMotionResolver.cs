@@ -145,7 +145,7 @@ namespace BalloonParty.Projectile.Controller
         // The walls: mirrors a ball that crossed one back inside, and spends the shield the bounce costs.
         private ProjectileStep ResolveWalls(IWriteableProjectileModel model, Vector3 position, float speed)
         {
-            position = _walls.Reflect(position, out var reflect, out var wallContact);
+            position = _walls.Reflect(position, model.Direction, out var reflect, out var wallContact);
 
             if (reflect == Vector3.zero)
             {

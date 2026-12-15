@@ -14,13 +14,13 @@ namespace BalloonParty.Projectile.Controller
 
     /// <summary>Result of one fixed-step advance by <see cref="ProjectileMotionResolver" />.
     /// On a bounce, <see cref="Position" /> is the mirror-reflected continuation (the exact billiard
-    /// point, up to a step INSIDE the field) while <see cref="WallContact" /> is the wall-projected
-    /// point the bounce visually happened at — VFX and shield-loss feedback belong there.</summary>
+    /// point, up to a step INSIDE the field) while <see cref="WallContact" /> is where the path
+    /// met the wall — VFX and shield-loss feedback belong there.</summary>
     internal readonly struct ProjectileStep
     {
         public readonly Vector3 Position;
 
-        /// <summary>The wall-projected point of a wall bounce. On a
+        /// <summary>Where the ball's path met the wall, the first of the two in a corner. On a
         /// <see cref="ProjectileStepOutcome.BumperBounced" /> step, where the ball's centre touched the last
         /// bumper it bounced off.</summary>
         public readonly Vector3 WallContact;

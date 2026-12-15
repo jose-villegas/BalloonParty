@@ -59,6 +59,43 @@ namespace BalloonParty.Tests.Projectile
         }
 
         [Test]
+        public void Step_CrossingWallAtASlant_ReportsWhereThePathMetTheWall([Values(0, 1)] int shields)
+        {
+            // From (4, 0) along (3, -4)/5 for 5 units: the path meets the right wall at (5, -4/3) and overshoots
+            // to (7, -4). The overshoot pushed straight back would report (5, -4).
+            var model = NewModel(direction: new Vector2(0.6f, -0.8f), speed: 5f, shields: shields);
+
+            var step = _resolver.Step(model, new Vector3(4f, 0f, 0f), 1f);
+
+            Assert.AreEqual(5f, step.WallContact.x, "on the wall itself");
+            Assert.AreEqual(-4f / 3f, step.WallContact.y, 1e-4f, "on the line the ball flew");
+        }
+
+        [Test]
+        public void Step_CrossingWallAtASlant_StartsTheNextLegWhereThePathMetTheWall()
+        {
+            var model = NewModel(direction: new Vector2(0.6f, -0.8f), speed: 5f, shields: 1);
+
+            var step = _resolver.Step(model, new Vector3(4f, 0f, 0f), 1f);
+
+            Assert.AreEqual(step.WallContact, model.Flight.SegmentStartPosition);
+            var leg = (Vector2)(step.Position - step.WallContact);
+            Assert.AreEqual(0f, Vector2.Angle(leg, model.Direction), 0.05f, "the ball is on the line from there");
+        }
+
+        [Test]
+        public void Step_CrossingBothWallsOfACorner_ReportsTheFirstOneMet()
+        {
+            // From (4, 2) along (3, 4)/5 for 5 units: the right wall at (5, 10/3), then the top wall.
+            var model = NewModel(direction: new Vector2(0.6f, 0.8f), speed: 5f, shields: 1);
+
+            var step = _resolver.Step(model, new Vector3(4f, 2f, 0f), 1f);
+
+            Assert.AreEqual(5f, step.WallContact.x, "the right wall came first");
+            Assert.AreEqual(10f / 3f, step.WallContact.y, 1e-4f);
+        }
+
+        [Test]
         public void Step_CrossingWallWithNoShieldLeft_Destroys()
         {
             var model = NewModel(direction: Vector2.up, speed: 1f, shields: 0);

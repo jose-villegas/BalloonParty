@@ -414,15 +414,13 @@ namespace BalloonParty.Tests.ShotSolver
                 Announce(ball, step, afterWall: false);
                 if (step.Outcome == ProjectileStepOutcome.Bounced || step.Outcome == ProjectileStepOutcome.Destroyed)
                 {
-                    if (!FliesEveryFlight && IsOnAVerticalWall(step.WallContact)
-                        && IsOnAHorizontalWall(step.WallContact))
+                    if (!FliesEveryFlight && TurnedOnBothAxes(_heading, step.WallDirection))
                     {
                         _flight.Unplaceable = MirrorUnplaceable.TwoWalls;
                         break;
                     }
 
-                    // The step reports the wall for show, as the point its overshoot projects onto. Where the
-                    // ball's line really met the wall is worked out from the leg it flew into it.
+                    // Worked out from the leg the ball flew into the wall, not read from the step under test.
                     var crossing = _walls.TryFindCrossing(_stepPath[^1], _heading, out var met, out _)
                         ? met
                         : step.WallContact;
@@ -721,6 +719,12 @@ namespace BalloonParty.Tests.ShotSolver
 
             entry = -along - Mathf.Sqrt(discriminant);
             return entry > -SeamOverlap && entry <= length;
+        }
+
+        // One step that met a vertical and a horizontal wall, for one shield.
+        private static bool TurnedOnBothAxes(Vector2 arriving, Vector2 leaving)
+        {
+            return arriving.x * leaving.x < 0f && arriving.y * leaving.y < 0f;
         }
 
         private bool IsOnAVerticalWall(Vector3 point)

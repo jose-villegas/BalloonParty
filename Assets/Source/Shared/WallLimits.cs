@@ -97,45 +97,70 @@ namespace BalloonParty.Shared
         ///     Mirror-reflects <paramref name="position" /> back across every wall it crossed (the
         ///     exact billiard continuation — the overshoot travels on along the reflected heading, so
         ///     neither distance nor time is lost), reporting the summed inward normal
-        ///     (<see cref="Vector3.zero" /> if none) and the wall-projected contact point for
-        ///     presentation. Clamping instead would keep the full parallel advance while zeroing the
+        ///     (<see cref="Vector3.zero" /> if none) and where the path along
+        ///     <paramref name="direction" /> met the wall, the first of the two in a corner. Clamping instead would keep the full parallel advance while zeroing the
         ///     perpendicular overshoot, displacing every post-bounce path laterally by up to one step
         ///     — an error the deterministic-shot work cannot absorb.
         /// </summary>
-        public Vector3 Reflect(Vector3 position, out Vector3 reflectNormal, out Vector3 wallContact)
+        public Vector3 Reflect(
+            Vector3 position, Vector3 direction, out Vector3 reflectNormal, out Vector3 wallContact)
         {
             reflectNormal = Vector3.zero;
-            wallContact = position;
+            wallContact = FindContact(position, direction);
 
             if (position.y > Top)
             {
                 reflectNormal += Vector3.down;
-                wallContact.y = Top;
                 position.y = 2f * Top - position.y;
             }
 
             if (position.x > Right)
             {
                 reflectNormal += Vector3.left;
-                wallContact.x = Right;
                 position.x = 2f * Right - position.x;
             }
 
             if (position.y < Bottom)
             {
                 reflectNormal += Vector3.up;
-                wallContact.y = Bottom;
                 position.y = 2f * Bottom - position.y;
             }
 
             if (position.x < Left)
             {
                 reflectNormal += Vector3.right;
-                wallContact.x = Left;
                 position.x = 2f * Left - position.x;
             }
 
             return position;
+        }
+
+        // Walks the overshoot back along the path. Pushing it straight back onto the wall instead would slide
+        // the contact along the wall by up to a step's length, which for a fast shot is a visible miss.
+        private Vector3 FindContact(Vector3 position, Vector3 direction)
+        {
+            var wall = ClampInside(position);
+            var backX = StepsBack(position.x - wall.x, direction.x);
+            var backY = StepsBack(position.y - wall.y, direction.y);
+            var contact = ClampInside(position - (direction * Mathf.Max(backX, backY)));
+
+            // The wall met first is the one furthest back. It is set exactly, clear of rounding.
+            if (backX > backY)
+            {
+                contact.x = wall.x;
+            }
+            else if (backY > 0f)
+            {
+                contact.y = wall.y;
+            }
+
+            return contact;
+        }
+
+        // 0 when the axis crossed no wall, or the path doesn't lead to it.
+        private static float StepsBack(float overshoot, float direction)
+        {
+            return overshoot * direction > 0f ? overshoot / direction : 0f;
         }
     }
 }
