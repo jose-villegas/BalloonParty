@@ -135,7 +135,7 @@ Files</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Short vibrations for what happens in play, at a strength the player sets in the settings menu. The device side (Android's haptic primitives, the plain vibrator where a phone has none, the browser's on the web) is the shared package <code>com.sharedkit.haptics</code>; this folder decides what vibrates, and keeps the player's strength.</p>
 <p><b>What vibrates is what sounds.</b> Every sound cue passes through <code>HapticSoundPlayer</code>, the game's <code>ISoundPlayer</code>, on its way to <code>Audio/SfxService</code>; a cue listed in <code>HapticsSettings</code> plays its pulse as it is asked for. So every sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is throttled or the effects are muted.</p>
-<p><b>Only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces, the shot's end), nor do buttons, so a vibration always means something happened.</p>
+<p><b>Only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces but those off a golden balloon or a disco ball, the shot's end), nor do buttons, so a vibration always means something happened.</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Outcome   </th><th class="markdownTableHeadNone">Effect    </th></tr>
@@ -150,19 +150,21 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A disco ball   </td><td class="markdownTableBodyNone">A whirl (<code>Spin</code>) at full strength    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">The ball bouncing off a golden balloon's plates or a disco ball's mirrors   </td><td class="markdownTableBodyNone">A click (<code>Click</code>) at half strength for the gold, a lighter <code>Tick</code> for the mirrors    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A rainbow   </td><td class="markdownTableBodyNone">Barely felt: the lightest tick (<code>LowTick</code>), as rainbows are common    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">A bomb, the nuke's blast   </td><td class="markdownTableBodyNone">The heaviest knocks (<code>Thud</code>); the nuke's fuse clicks as it is armed and on each count    </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength; a lance (Snipe) and a shield charge up more softly    </td></tr>
-<tr class="markdownTableRowOdd">
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">Lightning   </td><td class="markdownTableBodyNone">The sharpest crack (<code>Click</code>) at full strength    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Paint   </td><td class="markdownTableBodyNone">A splash that dies away (<code>QuickFall</code>)    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A heart lost, the game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>)    </td></tr>
+<td class="markdownTableBodyNone">Paint   </td><td class="markdownTableBodyNone">A splash that dies away (<code>QuickFall</code>)    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">The level's last point, the level-up, a board clear   </td><td class="markdownTableBodyNone">A click, a long swell, a full swell   </td></tr>
+<td class="markdownTableBodyNone">A heart lost, the game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>)    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">The level's last point, a board clear   </td><td class="markdownTableBodyNone">A click, a full swell; the level-up and the ascent after it have none   </td></tr>
 </table>
 <table class="markdownTable">
 <tr class="markdownTableHead">
