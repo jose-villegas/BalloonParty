@@ -35,11 +35,11 @@ namespace BalloonParty.Tests.Haptics
         [Test]
         public void ACueWithAPulse_Sounds_AndVibrates()
         {
-            _settings.TryGetCue(GameSoundId.HeartDrain, out var pulse);
+            _settings.TryGetCue(GameSoundId.ItemBomb, out var pulse);
 
-            _player.Play(GameSoundId.HeartDrain, Vector3.one, 2, 3, 0.5f);
+            _player.Play(GameSoundId.ItemBomb, Vector3.one, 2, 3, 0.5f);
 
-            _sounds.Received(1).Play(GameSoundId.HeartDrain, Vector3.one, 2, 3, 0.5f);
+            _sounds.Received(1).Play(GameSoundId.ItemBomb, Vector3.one, 2, 3, 0.5f);
             Assert.That(_haptics.Played, Is.EqualTo(new[] { pulse }));
         }
 

@@ -615,6 +615,7 @@ namespace BalloonParty.Game
         {
             builder.RegisterEntryPoint<CombatSoundRouter>();
             builder.RegisterEntryPoint<ChainPopHaptics>();
+            builder.RegisterEntryPoint<HeartLossHaptics>();
             builder.RegisterEntryPoint<ProgressionSoundRouter>();
             builder.RegisterEntryPoint<ItemSoundRouter>();
             builder.RegisterEntryPoint<DangerSoundRouter>();

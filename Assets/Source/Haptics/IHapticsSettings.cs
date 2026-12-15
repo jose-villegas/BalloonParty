@@ -5,7 +5,7 @@ namespace BalloonParty.Haptics
 {
     /// <summary>
     ///     The pulses the game plays: one for each sound cue that has one, the pops' of a lightning
-    ///     chain, a lance's and the vibration slider's.
+    ///     chain, a lance's, lost hearts' and the vibration slider's.
     /// </summary>
     internal interface IHapticsSettings
     {
@@ -14,6 +14,9 @@ namespace BalloonParty.Haptics
 
         /// <summary>The least time between two of a chain's pulses, in real seconds.</summary>
         float ChainPopIntervalSeconds { get; }
+
+        /// <summary>The pulse of a line that costs hearts.</summary>
+        HapticPulse HeartLoss { get; }
 
         /// <summary>How strong a lance's swell is as it reaches its wall, at full intensity.</summary>
         float LanceStrength { get; }

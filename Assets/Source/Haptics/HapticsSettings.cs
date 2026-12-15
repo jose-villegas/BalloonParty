@@ -47,9 +47,8 @@ namespace BalloonParty.Haptics
             new(GameSoundId.ItemPaint, HapticPrimitive.QuickFall, 0.6f, 100),
             new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.2f, 150),
 
-            // The run: a loss knocks, the point that wins a level clicks. The level-up has none: the board is already
+            // The run: its end knocks, the point that wins a level clicks. The level-up has none: the board is already
             // on its way up.
-            new(GameSoundId.HeartDrain, HapticPrimitive.Thud, 0.9f, 300),
             new(GameSoundId.GameOver, HapticPrimitive.Thud, 1f, 300),
             new(GameSoundId.LevelCompletePop, HapticPrimitive.Click, 0.8f, 30),
             new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150)
@@ -61,6 +60,9 @@ namespace BalloonParty.Haptics
         [Tooltip("The least time between two of a chain's pulses, in real seconds: its pops come faster than that, " +
                  "and a click on each would run together into a buzz.")]
         [SerializeField] [Min(0f)] private float _chainPopIntervalSeconds = 0.08f;
+
+        [Tooltip("The pulse of a line that costs hearts, one however many hearts it takes or balloons it turns away.")]
+        [SerializeField] private HapticPulse _heartLoss = new(HapticPrimitive.Thud, 0.5f, 300);
 
         [Tooltip("How strong a lance's swell is as it reaches its wall. It lasts as long as the lance flies.")]
         [SerializeField] [Range(0f, 1f)] private float _lanceStrength = 0.7f;
@@ -76,6 +78,8 @@ namespace BalloonParty.Haptics
         public HapticPulse ChainPop => _chainPop;
 
         public float ChainPopIntervalSeconds => _chainPopIntervalSeconds;
+
+        public HapticPulse HeartLoss => _heartLoss;
 
         public float LanceStrength => _lanceStrength;
 

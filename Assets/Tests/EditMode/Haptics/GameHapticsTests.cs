@@ -112,8 +112,8 @@ namespace BalloonParty.Tests.Haptics
         [Test]
         public void TheSoundCuesListed_HaveTheirPulse_AndAStreamHasNone()
         {
-            Assert.That(_settings.TryGetCue(GameSoundId.HeartDrain, out var heart), Is.True);
-            Assert.That(heart.Strength, Is.GreaterThan(0f));
+            Assert.That(_settings.TryGetCue(GameSoundId.ItemBomb, out var bomb), Is.True);
+            Assert.That(bomb.Strength, Is.GreaterThan(0f));
             Assert.That(_settings.TryGetCue(GameSoundId.ShotFired, out _), Is.False);
             Assert.That(_settings.TryGetCue(GameSoundId.WallHit, out _), Is.False);
             Assert.That(_settings.TryGetCue((GameSoundId)9999, out _), Is.False);
@@ -127,7 +127,8 @@ namespace BalloonParty.Tests.Haptics
                          GameSoundId.BalloonPop, GameSoundId.BalloonPopSilver, GameSoundId.BalloonPopGold,
                          GameSoundId.BalloonDeflect, GameSoundId.BalloonDeflectTough,
                          GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.ProjectileDeath,
-                         GameSoundId.LevelUp, GameSoundId.LevelAscend
+                         GameSoundId.LevelUp, GameSoundId.LevelAscend,
+                         GameSoundId.HeartDrain, GameSoundId.DangerWarn
                      })
             {
                 Assert.That(_settings.TryGetCue(often, out _), Is.False, often.ToString());

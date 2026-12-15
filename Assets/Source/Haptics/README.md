@@ -30,13 +30,15 @@ always means something happened.
 | A shield | The laser's surge, barely felt |
 | Lightning | The sharpest crack (`Click`) at full strength, then softer clicks along the chain as it pops, about one for every two balloons |
 | Paint | A splash that dies away (`QuickFall`) |
-| A heart lost, the game over | A knock (`Thud`) |
+| A line that costs hearts | One knock (`Thud`) at half strength, however many balloons it turns away |
+| The game over | A knock (`Thud`) at full strength |
 | The level's last point, a board clear | A click, a full swell; the level-up and the ascent after it have none |
 
 | File | What it owns |
 |---|---|
 | `HapticsSettings`, `IHapticsSettings`, `HapticCue` | The config asset (`Assets/Configuration/HapticsSettings.asset`): the sound cues that vibrate, each with its pulse (`Shared.Haptics.HapticPulse`: a primitive, a strength at full intensity and a length), and the vibration slider's pulse and the least time between two of them. |
 | `ChainPopHaptics` | The clicks along a lightning chain: on the hits carrying `DamageFlags.Chain` that pop, at most once per `ChainPopIntervalSeconds`, as the chain pops a balloon every 50 ms and a click on each would run into a buzz. A chain that turns balloons rainbow pops none, so it only cracks |
+| `HeartLossHaptics` | The knock of a line that costs hearts (`WaveDamageMessage`). The sound heard then, `HeartDrain`, plays for every balloon turned away, so it carries no pulse |
 | `LanceHaptics`, `LanceFlight` | A lance's swell, its length worked out as the run begins: the distance to the first wall over the lance's speed, stretched by the slow motion it flies in (the dip after a discharge for a lance re-armed at that wall; the game's own pace otherwise). Hears of arming as the pencil line does (`ISnipeLanceArming`); a ball armed in the thrower swells as it is fired, and a charge banked on a running lance when it re-arms it. A lance left with nothing ahead and no shields glides to its wall over a set time, so its swell starts over at that length |
 | `IVibrationSetting`, `IHapticPlayer` / `GameHaptics` | The player's strength (Model), 0 (off) to 1, one `ReactiveProperty`, and the device's haptics at that strength. Read from the store once, full if never set; `Set` keeps it to 0..1 and writes it to the store, `Save` flushes the store. `Supported` is false where the device can't vibrate (true in the Editor, which plays nothing). `Preview` plays the slider's pulse, at most once per `PreviewIntervalSeconds` of real time, as the menu pauses the game |
 | `IVibrationStore` / `PlayerPrefsVibrationStore` | Where the strength lasts between launches: one `PlayerPrefs` float, `Haptics.Intensity` |
