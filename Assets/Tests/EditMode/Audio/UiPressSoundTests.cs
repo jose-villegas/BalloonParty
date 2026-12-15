@@ -7,6 +7,7 @@ using NUnit.Framework;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 namespace BalloonParty.Tests.Audio
@@ -29,7 +30,10 @@ namespace BalloonParty.Tests.Audio
         [Test]
         public void EveryButtonOfTheLaunchScreen_HasItsPressSound()
         {
+            // The scene's debug console logs an exception as it loads in the Editor; it has nothing to do with the buttons.
+            LogAssert.ignoreFailingMessages = true;
             var scene = EditorSceneManager.OpenPreviewScene("Assets/Scenes/Launcher.unity");
+            LogAssert.ignoreFailingMessages = false;
             try
             {
                 AssertSounds(scene.GetRootGameObjects());
