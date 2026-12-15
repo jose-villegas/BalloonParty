@@ -138,7 +138,9 @@ namespace BalloonParty.Editor.Staging
 
             // In the background the Editor stops the player loop unless told otherwise.
             Application.runInBackground = true;
-            if (Object.FindAnyObjectByType<GameLifetimeScope>() == null)
+            // The scope is in the scene a moment before its container is built, and nothing resolves until then.
+            var scope = Object.FindAnyObjectByType<GameLifetimeScope>();
+            if (scope == null || scope.Container == null)
             {
                 return "loading";
             }
