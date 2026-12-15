@@ -32,16 +32,17 @@ namespace BalloonParty.Configuration.Balloons
         [Min(0f)]
         [SerializeField] private float _hdrBoost = 2.5f;
 
-        [Tooltip("A member this close to another (world units) glows fully: next to each other is a slot, 0.75.")]
+        [Tooltip("A member gliding in glows fully this close to another (world units): next to each other is a slot, " +
+                 "0.75. One standing in its formation always does.")]
         [Min(0f)]
         [SerializeField] private float _fullDistance = 0.8f;
 
-        [Tooltip("A member this far from every other glows not at all. Keep it past twice the reach, so a member " +
+        [Tooltip("A member gliding in, this far from every other, glows not at all. Keep it past twice the reach, so a member " +
                  "fades out before its field can touch another's.")]
         [Min(0f)]
         [SerializeField] private float _fadeDistance = 2.2f;
 
-        [Tooltip("Seconds a ring takes to dissolve once its member is disconnected: out of formation, left alone, " +
+        [Tooltip("Seconds a ring takes to dissolve once its member is disconnected: out of formation, " +
                  "popped or cleared with the board. Its line erodes along a noise and shrinks back into the member, " +
                  "easing off its merge with its neighbours. A connecting ring dissolves in over the same time: it " +
                  "grows out of the member and its line fills in along the same noise.")]

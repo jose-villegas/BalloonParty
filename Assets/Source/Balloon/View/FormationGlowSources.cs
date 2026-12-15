@@ -14,6 +14,12 @@ namespace BalloonParty.Balloon.View
         bool GlowsInFormation { get; }
 
         /// <summary>
+        ///     Whether it stands in its formation, or steps or turns with it: its ring is whole wherever its fellows
+        ///     are. While it glides in, its ring lights by how close they are.
+        /// </summary>
+        bool StandsInFormation { get; }
+
+        /// <summary>
         ///     Which formation it is in, or was last: rings join only with the rings of their own formation
         ///     (<c>IFormationMember.FormationId</c>).
         /// </summary>
@@ -45,6 +51,7 @@ namespace BalloonParty.Balloon.View
 
             public Vector2 GlowCentre => _source.GlowCentre;
             public bool GlowsInFormation => _source.GlowsInFormation;
+            public bool StandsInFormation => _source.StandsInFormation;
             public int GlowFormation => _source.GlowFormation;
 
             internal Registration(IFormationGlowSource source, List<IFormationGlowSource> sources)

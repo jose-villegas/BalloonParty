@@ -25,10 +25,10 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Brightness over the palette blue; above 1 the ring blooms.</summary>
         float HdrBoost { get; }
 
-        /// <summary>A member this close to another (world units) glows fully.</summary>
+        /// <summary>A member gliding in, this close to another (world units), glows fully, as one standing does.</summary>
         float FullDistance { get; }
 
-        /// <summary>A member this far from every other of its formation glows not at all; one with no other left glows fully.</summary>
+        /// <summary>A member gliding in, this far from every other of its formation, glows not at all.</summary>
         float FadeDistance { get; }
 
         /// <summary>

@@ -94,6 +94,7 @@ namespace BalloonParty.Balloon.View
 
             // Listed only while covered: it lights, as a member's does, by how close the cover's members have drawn.
             public bool GlowsInFormation => true;
+            public bool StandsInFormation => false;
             public int GlowFormation => Formation;
         }
     }

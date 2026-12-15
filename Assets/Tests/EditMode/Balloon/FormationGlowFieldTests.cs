@@ -132,8 +132,51 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(1f, _points[0].w, 1e-4f);
         }
 
+        // A spinner five long down to its two ends: each is past the fade distance from the other.
         [Test]
-        public void Step_MembersPastTheFadeDistance_NeverLight()
+        public void Step_StandingMembersPastTheFadeDistance_GlowFully()
+        {
+            Add(0f, 0f).Stands = true;
+            Add(4f * Pitch, 0f).Stands = true;
+
+            Assert.AreEqual(2, Step(Settled));
+            Assert.AreEqual(1f, RingAt(Vector2.zero).z, 1e-4f);
+            Assert.AreEqual(1f, RingAt(new Vector2(4f * Pitch, 0f)).z, 1e-4f);
+        }
+
+        [Test]
+        public void Step_AStandingMember_KeepsItsWholeRing_AsItsNearFellowsGo()
+        {
+            Add(0f, 0f).Stands = true;
+            var near = Add(Pitch, 0f);
+            Add(4f * Pitch, 0f).Stands = true;
+            near.Stands = true;
+            Step(Settled);
+
+            _sources.Remove(near);
+
+            for (var i = 0; i < 10; i++)
+            {
+                Step(Dissolve * 0.2f);
+                Assert.AreEqual(1f, RingAt(Vector2.zero).z, 1e-4f, "brightness");
+                Assert.AreEqual(1f, RingAt(Vector2.zero).w, 1e-4f, "presence");
+            }
+        }
+
+        [Test]
+        public void Step_AMemberGlidingIn_StillLightsByHowCloseTheStandingOneIs()
+        {
+            Add(0f, 0f).Stands = true;
+            var arriving = Add(FadeDistance + 0.1f, 0f);
+
+            Assert.AreEqual(1, Step(Settled), "only the one standing");
+
+            arriving.Centre = new Vector2(Pitch, 0f);
+            Assert.AreEqual(2, Step(Settled));
+        }
+
+        [Test]
+        public void Step_MembersGlidingPastTheFadeDistance_NeverLight()
         {
             Add(0f, 0f);
             Add(FadeDistance + 0.1f, 0f);
@@ -455,10 +498,12 @@ namespace BalloonParty.Tests.Balloon
         {
             public Vector2 Centre;
             public bool InFormation;
+            public bool Stands;
             public int Formation;
 
             public Vector2 GlowCentre => Centre;
             public bool GlowsInFormation => InFormation;
+            public bool StandsInFormation => InFormation && Stands;
             public int GlowFormation => Formation;
         }
     }

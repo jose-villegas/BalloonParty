@@ -365,6 +365,7 @@ namespace BalloonParty.Tests.Balloon
 
             public Vector2 GlowCentre => Centre;
             public bool GlowsInFormation => InFormation;
+            public bool StandsInFormation => false;
             public int GlowFormation => Formation;
         }
     }

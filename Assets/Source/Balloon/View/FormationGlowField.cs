@@ -6,10 +6,10 @@ namespace BalloonParty.Balloon.View
 {
     /// <summary>
     ///     Which rings the formation glow draws (<c>FormationGlow</c> shader), how brightly, and how far each has
-    ///     dissolved. A ring is connected while its member is in a formation with a fellow member of that formation
-    ///     within <see cref="IFormationGlowSettings.FadeDistance" />: its brightness follows how close the nearest
-    ///     fellow is, full at <see cref="IFormationGlowSettings.FullDistance" />. A member with no fellow left in
-    ///     its formation is still in it, and glows fully. Rings join into one outline only
+    ///     dissolved. A member standing in a formation, or stepping or turning with it, glows fully, whatever the
+    ///     formation and however few or far its fellows. One still gliding in is connected once a fellow member
+    ///     is within <see cref="IFormationGlowSettings.FadeDistance" />: its brightness follows how close the
+    ///     nearest is, full at <see cref="IFormationGlowSettings.FullDistance" />. Rings join into one outline only
     ///     with the rings of their own formation; two formations standing side by side keep an outline each.
     ///     Disconnected for any reason (out of formation,
     ///     popped, cleared with the board), the ring stays where its member was last and dissolves over
@@ -122,7 +122,7 @@ namespace BalloonParty.Balloon.View
             for (var i = 0; i < sources.Count; i++)
             {
                 var source = sources[i];
-                var target = source.GlowsInFormation ? Closeness(index++, settings) : 0f;
+                var target = source.GlowsInFormation ? Target(source, index++, settings) : 0f;
                 var ring = Find(source);
                 if (ring == null)
                 {
@@ -218,8 +218,13 @@ namespace BalloonParty.Balloon.View
             return count;
         }
 
+        private float Target(IFormationGlowSource source, int index, IFormationGlowSettings settings)
+        {
+            return source.StandsInFormation ? 1f : Closeness(index, settings);
+        }
+
         // How close the nearest fellow member of its own formation is to the one at index, as a weight. With no
-        // fellow left in formation it is still a member, so it glows fully.
+        // fellow in formation there is nothing to draw close to, so it glows fully.
         private float Closeness(int index, IFormationGlowSettings settings)
         {
             var nearest = float.PositiveInfinity;

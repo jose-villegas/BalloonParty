@@ -67,6 +67,9 @@ namespace BalloonParty.Balloon.Type
         // what shows the members drawing together.
         bool IFormationGlowSource.GlowsInFormation => _model is IFormationMember { InFormation: { Value: true } };
 
+        bool IFormationGlowSource.StandsInFormation =>
+            _model is IFormationMember { InFormation: { Value: true } } && ShowsFormation(_model);
+
         int IFormationGlowSource.GlowFormation => _model is IFormationMember member ? member.FormationId : 0;
 
         private void Awake()

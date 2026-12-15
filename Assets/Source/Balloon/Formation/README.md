@@ -476,11 +476,13 @@ item, and a ring's members, and a spinner's outer members, head along their arcs
 match. All the blue comes from the palette's `UnbreakableFormation` entry. See `Balloon/Type/README.md`.
 
 Under the members, on the ground, a blue ring of light circles each one, and neighbouring rings join into
-one outline the way metaballs do. A ring lights only as its member draws close to a fellow member: none
+one outline the way metaballs do. A member standing in its formation, or stepping or turning with it, has its
+whole ring, whatever the formation and however few or far its fellows: the last one left of a wide spinner
+glows like any other. While a member is still gliding in, its ring lights as it draws close to a fellow member: none
 while the nearest is past `FadeDistance` (2.2 world units), full at `FullDistance` (0.8, about one slot
 apart). So members gliding in to form a line brighten and merge as they arrive, and a snake's rings flow
 along with it as it walks. Unlike the blue lights, the ring counts a member from the moment it is assigned,
-gliding in or not, since the drawing together is what it shows. A member with no fellow of its formation left still stands in it, so its ring glows fully, on its own. The toughs never glow.
+gliding in or not, since the drawing together is what it shows. The toughs never glow.
 
 A ring never just vanishes. Once its member is disconnected, for whatever reason (it leaves its formation, it pops, or the board is cleared at a level's end or a run reset), the ring dissolves over `DissolveSeconds` (0.6). It keeps the brightness it
 had, its line erodes along a world-space noise with a brighter edge where it eats, and it draws back into
@@ -512,7 +514,7 @@ adds no coverage to the capture and casts no shadow. The capture is 8 bits, so t
 there toward cyan. Rings join only with the rings of their own formation: two formations standing side by
 side keep an outline each, crossing where they overlap, so each reads as the unit it moves as (the owner's
 ask, 2026-11-19; before it, every ring in reach joined and a stack of formations read as one wall). A
-member's brightness likewise follows its nearest fellow of its own formation. The
+member gliding in is likewise lit by its nearest fellow of its own formation. The
 settings are `IFormationGlowSettings`, `BalloonsConfiguration`'s "Formation Glow".
 
 The balloon an item cover stands round gets a ring of that formation too, so the outline closes over it
