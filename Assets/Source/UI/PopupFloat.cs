@@ -22,8 +22,8 @@ namespace BalloonParty.UI
 
         [SerializeField] private CanvasGroup _group;
 
-        [Tooltip("What is moved: the layer round the panel, as the panel's own place is read to fit it to " +
-                 "the screen (CardFit).")]
+        [Tooltip("What is moved: the layer round a panel whose own place is read to fit it to the " +
+                 "screen (CardFit), else the panel itself.")]
         [SerializeField] private RectTransform _carrier;
 
         [Tooltip("What is scaled: the panel.")]
@@ -46,6 +46,22 @@ namespace BalloonParty.UI
         private void Update()
         {
             Advance(Mathf.Min(Time.unscaledDeltaTime, LongestStep));
+        }
+
+        /// <summary>Shows a pop-up whose object is inactive while it is closed.</summary>
+        internal void Open()
+        {
+            gameObject.SetActive(true);
+            Enter();
+        }
+
+        /// <summary>Lets go of a pop-up <see cref="Open" /> showed; its object goes inactive once it has faded.</summary>
+        internal void Close()
+        {
+            if (gameObject.activeSelf && _phase != Phase.Leaving)
+            {
+                Leave(() => gameObject.SetActive(false));
+            }
         }
 
         /// <summary>Shows the pop-up, floating up into its place. A pop-up still on its way out comes back.</summary>

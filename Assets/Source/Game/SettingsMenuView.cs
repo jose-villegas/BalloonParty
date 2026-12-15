@@ -50,7 +50,7 @@ namespace BalloonParty.Game
         [SerializeField] private TMP_Text[] _languageLabels = Array.Empty<TMP_Text>();
 
         [Tooltip("The list of languages over the menu, hidden until the language is pressed.")]
-        [SerializeField] private GameObject _languageList;
+        [SerializeField] private PopupFloat _languageList;
 
         [SerializeField] private CarouselSnap _languageCarousel;
 
@@ -107,8 +107,7 @@ namespace BalloonParty.Game
         {
             _effects.SetValueWithoutNotify(effects);
             _music.SetValueWithoutNotify(music);
-            gameObject.SetActive(true);
-            _float.Enter();
+            _float.Open();
         }
 
         void ISettingsMenuView.ShowVibration(float level, bool supported)
@@ -177,10 +176,7 @@ namespace BalloonParty.Game
         void ISettingsMenuView.Hide()
         {
             CloseLanguages();
-            if (gameObject.activeSelf)
-            {
-                _float.Leave(() => gameObject.SetActive(false));
-            }
+            _float.Close();
         }
 
         public void EffectsChanged(float level)
@@ -214,7 +210,7 @@ namespace BalloonParty.Game
                 return;
             }
 
-            _languageList.SetActive(true);
+            _languageList.Open();
             if (_languageCarousel != null)
             {
                 _languageCarousel.Centre(_chosenLanguage);
@@ -225,7 +221,7 @@ namespace BalloonParty.Game
         {
             if (_languageList != null)
             {
-                _languageList.SetActive(false);
+                _languageList.Close();
             }
         }
 

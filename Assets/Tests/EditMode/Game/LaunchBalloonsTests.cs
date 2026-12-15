@@ -382,6 +382,7 @@ namespace BalloonParty.Tests.Game
             Assert.That(_menu.transform.GetSiblingIndex(), Is.EqualTo(_menu.transform.parent.childCount - 1),
                 "the launch canvas's last child, drawn over the balloons");
             PopupFloatTests.AssertFloats(_menu);
+            PopupFloatTests.AssertLanguageListFloats(_menu);
 
             var effects = Reference<Slider>(_menu, "_effects");
             var music = Reference<Slider>(_menu, "_music");
@@ -408,6 +409,7 @@ namespace BalloonParty.Tests.Game
         public void TheScoreboard_ShipsHidden_UnderTheMenu_WithItsTabsAndWaysOutWired()
         {
             Assert.That(_board.gameObject.activeSelf, Is.False, "closed until Scoreboard is pressed");
+            PopupFloatTests.AssertFloats(_board);
             Assert.That(_board.transform.parent, Is.SameAs(_menu.transform.parent), "on the launch canvas");
             Assert.That(_board.transform.GetSiblingIndex(), Is.LessThan(_menu.transform.GetSiblingIndex()),
                 "drawn over the balloons, under the menu");

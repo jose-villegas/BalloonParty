@@ -120,6 +120,25 @@ namespace BalloonParty.Tests.UI
         }
 
         [Test]
+        public void Close_HidesItsObject_OnlyOnceItHasGone_HoweverOftenItIsAsked()
+        {
+            _root.SetActive(false);
+            _float.Close();
+            Assert.That(_root.activeSelf, Is.False, "already closed");
+
+            _float.Open();
+            Assert.That(_root.activeSelf, Is.True);
+            _float.Advance(_tuning.InSeconds);
+
+            _float.Close();
+            _float.Advance(_tuning.OutSeconds * 0.6f);
+            _float.Close();
+            Assert.That(_root.activeSelf, Is.True);
+            _float.Advance(_tuning.OutSeconds * 0.6f);
+            Assert.That(_root.activeSelf, Is.False, "asking again doesn't start it over");
+        }
+
+        [Test]
         public void LeaveWhileEntering_GoesFromWhereItIs()
         {
             _float.Enter();
@@ -153,8 +172,22 @@ namespace BalloonParty.Tests.UI
         public void TheGamesSettingsMenu_AndTheGameOverScreen_Float()
         {
             var canvas = AssetDatabase.LoadAssetAtPath<GameObject>(GameCanvasPath);
-            AssertFloats(canvas.GetComponentInChildren<BalloonParty.Game.SettingsMenuView>(true));
+            var menu = canvas.GetComponentInChildren<BalloonParty.Game.SettingsMenuView>(true);
+            AssertFloats(menu);
+            AssertLanguageListFloats(menu);
             AssertFloats(AssetDatabase.LoadAssetAtPath<GameObject>(GameOverPath).GetComponent<GameOverScreen>());
+        }
+
+        internal static void AssertLanguageListFloats(BalloonParty.Game.SettingsMenuView menu)
+        {
+            var list = new SerializedObject(menu).FindProperty("_languageList").objectReferenceValue as PopupFloat;
+            Assert.That(list, Is.Not.Null);
+            Assert.That(list.gameObject.activeSelf, Is.False, "closed until the language is pressed");
+            var fields = new SerializedObject(list);
+            foreach (var field in new[] { "_group", "_carrier", "_panel", "_tuning" })
+            {
+                Assert.That(fields.FindProperty(field).objectReferenceValue, Is.Not.Null, field);
+            }
         }
 
         internal static void AssertFloats(Component popup)

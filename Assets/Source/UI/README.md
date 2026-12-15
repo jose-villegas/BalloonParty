@@ -38,13 +38,15 @@ Root-level helpers: `TimeOfDayTurn` (turns a shine drawn facing right to face th
 
 `PopupFloat` moves a pop-up like a balloon, always up. It fades in rising to its place from a little below, growing to
 its size, goes slightly past it and settles back; closed, it leaves the same way, up from its place and gathering speed
-as it fades. Its backdrop fades with it, and at rest nothing moves or runs. The settings menus and the game-over screen use
-it; `Editor/UiTheme.Floats` puts it on a pop-up whose card `UiTheme.Card` built.
+as it fades. Its backdrop fades with it, and at rest nothing moves or runs. Every pop-up uses it: the settings menus, the
+language list over them, the scoreboard and the game-over screen. A new one gets it from `Editor/UiTheme.Floats`.
+(The level-up pop-up, switched off by its `_pickScreen`, has an Animator of its own.)
 
 - **One tuning for all.** Every pop-up shares `Configuration/PopupFloatTuning.asset`: how long each way
   takes, how far it travels and its first size.
-- **The owner decides what closing means.** `Leave` calls back once the pop-up has faded, for what must wait (the
-  settings menu's object goes inactive then). It takes no taps from the moment it is let go.
+- **`Open` and `Close`** are for a pop-up whose object is inactive while it is closed: it goes inactive once it has
+  faded. `Enter` and `Leave` are for one that stays active, as the game-over screen must. Either way it takes no taps
+  from the moment it is let go.
 - **It moves the layer round the panel** (`CardFit`'s), not the panel, whose place `CardFit` reads to fit it to the
   screen. Only the scale is the panel's own.
 - **It runs on real time**, as the settings menu stops the game's.

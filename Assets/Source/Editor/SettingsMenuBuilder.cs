@@ -372,7 +372,7 @@ namespace BalloonParty.Editor
             carouselFields.ApplyModifiedPropertiesWithoutUndo();
 
             list.gameObject.SetActive(false);
-            return new LanguageListParts(list.gameObject, carousel, option);
+            return new LanguageListParts(Floats(list.gameObject, box, box), carousel, option);
         }
 
         // A pale tab with its text in the well's blue, and its chosen look over it, hidden: the green of the buttons
@@ -525,11 +525,11 @@ namespace BalloonParty.Editor
         // What the language list gives the view: the list to show, its carousel and its template row.
         private readonly struct LanguageListParts
         {
-            internal readonly GameObject List;
+            internal readonly PopupFloat List;
             internal readonly CarouselSnap Carousel;
             internal readonly LanguageOptionView Option;
 
-            internal LanguageListParts(GameObject list, CarouselSnap carousel, LanguageOptionView option)
+            internal LanguageListParts(PopupFloat list, CarouselSnap carousel, LanguageOptionView option)
             {
                 List = list;
                 Carousel = carousel;

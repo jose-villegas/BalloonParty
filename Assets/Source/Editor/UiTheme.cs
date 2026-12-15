@@ -120,6 +120,12 @@ namespace BalloonParty.Editor
         internal static PopupFloat Floats(GameObject popup)
         {
             var fit = popup.transform.Find(FitName);
+            return Floats(popup, fit, fit.Find(PanelName));
+        }
+
+        /// <summary>The same for a pop-up with a panel of its own making: what moves, and what grows.</summary>
+        internal static PopupFloat Floats(GameObject popup, Transform carrier, Transform panel)
+        {
             if (!popup.TryGetComponent<CanvasGroup>(out var group))
             {
                 group = popup.AddComponent<CanvasGroup>();
@@ -132,8 +138,8 @@ namespace BalloonParty.Editor
 
             var fields = new SerializedObject(floats);
             fields.FindProperty("_group").objectReferenceValue = group;
-            fields.FindProperty("_carrier").objectReferenceValue = fit;
-            fields.FindProperty("_panel").objectReferenceValue = fit.Find(PanelName);
+            fields.FindProperty("_carrier").objectReferenceValue = carrier;
+            fields.FindProperty("_panel").objectReferenceValue = panel;
             fields.FindProperty("_tuning").objectReferenceValue =
                 AssetDatabase.LoadAssetAtPath<PopupFloatTuning>(PopupFloatPath);
             fields.ApplyModifiedPropertiesWithoutUndo();

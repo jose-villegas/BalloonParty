@@ -80,6 +80,7 @@ namespace BalloonParty.Editor
             TintFaces(panel);
 
             var fields = new SerializedObject(view);
+            fields.FindProperty("_float").objectReferenceValue = Floats(root.gameObject);
             var tabsField = fields.FindProperty("_tabChosen");
             tabsField.arraySize = tabs.Length;
             for (var i = 0; i < tabs.Length; i++)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using BalloonParty.UI;
 using Shared.Leaderboards;
 using TMPro;
 using UniRx;
@@ -20,6 +21,8 @@ namespace BalloonParty.Game.Leaderboard
     /// </summary>
     public class ScoreboardView : MonoBehaviour, IScoreboardView
     {
+        [SerializeField] private PopupFloat _float;
+
         [Tooltip("Each tab's chosen look, in the order of LeaderboardSpan: shown on the chosen one.")]
         [SerializeField] private GameObject[] _tabChosen = Array.Empty<GameObject>();
 
@@ -80,12 +83,12 @@ namespace BalloonParty.Game.Leaderboard
 
         void IScoreboardView.Show()
         {
-            gameObject.SetActive(true);
+            _float.Open();
         }
 
         void IScoreboardView.Hide()
         {
-            gameObject.SetActive(false);
+            _float.Close();
         }
 
         void IScoreboardView.ShowBoards(string country)

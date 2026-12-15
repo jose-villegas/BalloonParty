@@ -1041,6 +1041,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 37922469}
+  - component: {fileID: 37922471}
+  - component: {fileID: 37922470}
   m_Layer: 6
   m_Name: LanguageList
   m_TagString: Untagged
@@ -1069,6 +1071,34 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &37922470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37922468}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a20b02b00ed4f119c5c101a988de77c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.UI.PopupFloat
+  _group: {fileID: 37922471}
+  _carrier: {fileID: 1132471258}
+  _panel: {fileID: 1132471258}
+  _tuning: {fileID: 11400000, guid: 34b144b0fbf230a4db82185c0aebf34b, type: 2}
+--- !u!225 &37922471
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 37922468}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &42557904
 GameObject:
   m_ObjectHideFlags: 0
@@ -6687,7 +6717,7 @@ MonoBehaviour:
   _languageLabels:
   - {fileID: 640389302}
   - {fileID: 436490890}
-  _languageList: {fileID: 37922468}
+  _languageList: {fileID: 37922470}
   _languageCarousel: {fileID: 1132471259}
   _languageOption: {fileID: 1108494790}
 --- !u!114 &361317356
@@ -23831,6 +23861,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1445157250}
   - component: {fileID: 1445157249}
+  - component: {fileID: 1445157252}
+  - component: {fileID: 1445157251}
   m_Layer: 6
   m_Name: Scoreboard
   m_TagString: Untagged
@@ -23850,6 +23882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70c4a8072b6245de8613e8a5ed7e9e49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Game.Leaderboard.ScoreboardView
+  _float: {fileID: 1445157251}
   _tabChosen:
   - {fileID: 776372557}
   - {fileID: 1217649848}
@@ -23935,6 +23968,34 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1445157251
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445157248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a20b02b00ed4f119c5c101a988de77c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.UI.PopupFloat
+  _group: {fileID: 1445157252}
+  _carrier: {fileID: 1388204825}
+  _panel: {fileID: 967019083}
+  _tuning: {fileID: 11400000, guid: 34b144b0fbf230a4db82185c0aebf34b, type: 2}
+--- !u!225 &1445157252
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445157248}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1482785508
 GameObject:
   m_ObjectHideFlags: 0
