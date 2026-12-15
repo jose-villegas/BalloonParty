@@ -526,6 +526,9 @@ const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
   p.shadow = { el: shadow, pivot: [cx, cy] };
   return p;
 });
+// How the fruit comes in: let go this far above where it rests, landing after `fall` ms, keeping this much of its speed
+// at each bounce, and fading in over the first of the fall; its shadow's fade and spread as BIRD_SHADOW's.
+const FRUIT_DROP = { height: 190, fall: 290, keep: 0.55, fadeIn: 150, shadow: { fade: 200, spread: 160 } };
 
 // The macaw: flying parts and the perched bird, all at one scale (the body is as long as the perched bird).
 const BIRD_H = 250;
@@ -566,6 +569,28 @@ const spring = (u, freq = 2.6, damp = 5.5) => u <= 0 ? 0 : 1 - Math.exp(-damp * 
 // A ringing that starts at 1 and dies away (for wobbles and swings).
 const ring = (u, freq = 3, damp = 5) => u <= 0 ? 0 : Math.exp(-damp * u) * Math.sin(freq * 2 * Math.PI * u);
 const lerp = (a, b, u) => a + (b - a) * u;
+// How high a ball is, t ms after it is let go from a height: it takes `fall` ms to land, and leaves each bounce with
+// `keep` of the speed it hit at, so every hop is `keep` as long as the last and its square as high.
+function bounceHeight(t, { height, fall, keep }) {
+  if (t < fall) {
+    return height * (1 - Math.pow(Math.max(0, t) / fall, 2));
+  }
+  let into = t - fall, hop = 2 * fall * keep, top = height * keep * keep;
+  while (top > 0.2) {
+    if (into < hop) {
+      return top * 4 * (into / hop) * (1 - into / hop);
+    }
+    into -= hop;
+    hop *= keep;
+    top *= keep * keep;
+  }
+  return 0;
+}
+// A soft shadow under something at a height: wider (twice at `spread`) and fainter (gone at `fade`) the higher it is.
+function shadowFrom(height, { fade, spread }) {
+  const grow = 1 + height / spread;
+  return { grow, op: clamp01(1 - height / fade) / Math.sqrt(grow) };
+}
 
 function setT(p, { tx = 0, ty = 0, rot = 0, sx = 1, sy = 1, op = 1, pivot = p.pivot }) {
   const [px, py] = pivot;
@@ -583,7 +608,7 @@ function bezier(p0, p1, p2, p3, u) {
 const T = {
   capy: 150,                                               // the capybara, and the storefront with it
   counter: 150, cols: 300, beam: 550, arch: 650,
-  signs: 950, syllable: 400, mangoes: 1250,               // BǍI, YUÁN and DIÀN, a syllable apart, 百元店 with them
+  signs: 950, syllable: 400, fruit: 1100,                 // BǍI, YUÁN and DIÀN, a syllable apart, 百元店 with them
   arm: 1450,                                               // the tag, once the storefront has landed
   topSign: 1650,                                           // TODO A 100 falls as the tag goes up
   scene: 650,                                              // the window, open before the tag is lifted
@@ -1091,14 +1116,16 @@ function render(t) {
       const u = seg(t, T.signs + i * T.syllable, T.signs + i * T.syllable + 650);
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
-    // The fruit pops up after them along the ledge, left to right, each from where it rests.
+    // The fruit drops in after them along the ledge, left to right, fading in as it starts to fall, and bounces to rest.
     const fruitIn = fruit.map(p => [p, 160 + (p.at(0.5, 1)[0] - 452) * 0.7]);
     for (const [p, delay] of [[mangoL, 0], [mangoR, 110], ...fruitIn]) {
-      const u = seg(t, T.mangoes + delay, T.mangoes + delay + 500);
-      const feet = p.at(0.5, 1);
-      setT(p, { sx: spring(u, 2, 6), sy: spring(u, 2, 6), rot: p.rot ?? 0, op: u > 0 ? 1 : 0, pivot: feet });
+      const since = t - T.fruit - delay;
+      const height = bounceHeight(since, FRUIT_DROP);
+      const there = seg(since, 0, FRUIT_DROP.fadeIn);
+      setT(p, { ty: -height, rot: p.rot ?? 0, op: there, pivot: p.at(0.5, 1) });
       if (p.shadow) {
-        setT(p.shadow, { sx: clamp01(spring(u, 2, 6)), op: u > 0 ? 1 : 0 });
+        const { grow, op } = shadowFrom(height, FRUIT_DROP.shadow);
+        setT(p.shadow, { sx: grow, sy: grow, op: op * there });
       }
     }
   }
@@ -1215,13 +1242,12 @@ function renderBird(t) {
 // The bird's shadow under x, its height above the perch, and its squash on landing: it fades in from the counter's
 // end and with nearness, and spreads with height.
 function birdShadow(x, height, squash) {
-  const { y, dx, fade, spread, counter: [from, to] } = BIRD_SHADOW;
-  const above = Math.max(0, height);
+  const { y, dx, counter: [from, to] } = BIRD_SHADOW;
   const over = clamp01((to - x) / 60) * clamp01((x - from) / 60);
-  const grow = 1 + above / spread;
+  const { grow, op } = shadowFrom(Math.max(0, height), BIRD_SHADOW);
   perchShadow.setAttribute("cx", x + dx);
   setT({ el: perchShadow }, { sx: grow * (1 + squash * 1.2), sy: grow,
-    op: over * clamp01(1 - above / fade) / Math.sqrt(grow), pivot: [x + dx, y] });
+    op: over * op, pivot: [x + dx, y] });
 }
 
 let start = performance.now();

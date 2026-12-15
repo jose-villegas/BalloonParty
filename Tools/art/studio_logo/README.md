@@ -4,7 +4,7 @@ The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper po
 storefront as it builds itself around him, the shop's back doors behind him swing open onto a beach at sunset
 whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
 round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them as a girl's voice says each, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
-glasses, fruit pops up along the counter's ledge, and a macaw flies in and perches on it. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
+glasses, fruit drops onto the counter's ledge and bounces to rest, and a macaw flies in and perches on it. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
 `Assets/Art/StudioLogo/StudioLogo.mp4`.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
@@ -61,8 +61,9 @@ edges, with the composed reference as its style guide and the element sheet for 
 - `pineapple`, `bananas`, `papaya` (cut in half), `coconut`, `passion_fruit` (one whole, one cut open), `guava` (one
   whole, one cut): the fruit on the counter's ledge, in the mango's style. `FRUIT` in `logo.html` heaps them, with
   mangoes and repeats (some flipped or turned), in overlapping lumps between the pillars' signs and either side of
-  the macaw's perch, low under the shopkeeper's badge. Each casts a soft shadow on the ledge, and the macaw casts
-  one too: once it is over the counter its shadow falls on the ledge and the fruit under it, wide and faint while it
+  the macaw's perch, low under the shopkeeper's badge. Each fades in above its place, falls to it and bounces as a
+  ball does, every hop lower and shorter than the last (`FRUIT_DROP`). Each casts a soft shadow on the ledge that
+  gathers as it comes down, and the macaw casts one too: once it is over the counter its shadow falls on the ledge and the fruit under it, wide and faint while it
   is high, gathering under its talons as it lands (`BIRD_SHADOW`).
 - `macaw_body`, `macaw_wing_near`, `macaw_wing_far`: the flying macaw without its wings, and each wing spread with a clean root to turn about.
 - `macaw_perched`: the macaw perched with its wings folded.
