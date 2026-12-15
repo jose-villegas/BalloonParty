@@ -7,7 +7,8 @@ namespace BalloonParty.Configuration.Balloons
 {
     /// <summary>
     ///     One formation of a <see cref="FormationTemplate" />: a shape and how long it is. A tube's length is the
-    ///     length of each of its two lines, so it takes twice that many members; every other shape takes its length.
+    ///     length of each of its two lines, so it takes twice that many members; a cross's is that of
+    ///     each of its two lines, which share their middle; every other shape takes its length.
     /// </summary>
     [Serializable]
     public struct FormationPart
@@ -19,7 +20,7 @@ namespace BalloonParty.Configuration.Balloons
         [SerializeField] private FormationShape _shape;
 
         [Tooltip("Members, or for a tube the length of each of its two lines, or for a cross the length of each " +
-                 "of its two diagonals (odd: they share their middle).")]
+                 "of its two lines (odd: they share their middle; a spinning cross 3 or 5).")]
         [SerializeField] [Min(1)] private int _length;
 
         [Tooltip("A tube that starts where the tube part before it ends, its lines continuing that one's: the " +
@@ -39,7 +40,7 @@ namespace BalloonParty.Configuration.Balloons
         internal int Members => _shape switch
         {
             FormationShape.Tube or FormationShape.SlantedTube => _length * 2,
-            FormationShape.Cross => (_length * 2) - 1,
+            FormationShape.Cross or FormationShape.SpinningCross => (_length * 2) - 1,
             _ => _length,
         };
 

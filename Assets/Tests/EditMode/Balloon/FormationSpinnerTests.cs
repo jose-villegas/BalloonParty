@@ -118,6 +118,91 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
+        public void TryTurn_ACross_TurnsEveryArmAtOnce_OneLineIntoTheOthersSlots(
+            [Values(0, 1, 2)] int axis, [Values(1, 2)] int arm, [Values(true, false)] bool clockwise)
+        {
+            AddCross(axis, arm);
+            var turn = clockwise ? 1 : -1;
+            var start = _members.ToDictionary(m => m, m => Locate(m.SlotIndex.Value));
+
+            for (var turns = 1; turns <= 6; turns++)
+            {
+                Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, clockwise, null, _moves), "turn " + turns);
+                Assert.AreEqual(4 * arm, _moves.Count);
+                Apply(_moves);
+                foreach (var member in _members.Where(m => start[m].distance > 0))
+                {
+                    var (direction, distance) = start[member];
+                    Assert.AreEqual(Along(Centre, direction + (turns * turn), distance), member.SlotIndex.Value);
+                    Assert.AreSame(member, _grid.At(member.SlotIndex.Value));
+                }
+            }
+        }
+
+        [Test]
+        public void TryTurn_BalloonsInACrosssOpenLine_EachTakeASlotItLeaves(
+            [Values(1, 2)] int arm, [Values(true, false)] bool clockwise)
+        {
+            AddCross(0, arm);
+            var balloons = new List<BalloonModel>();
+            for (var distance = 1; distance <= arm; distance++)
+            {
+                balloons.Add(PlaceBalloon(Along(Centre, 2, distance)));
+                balloons.Add(PlaceBalloon(Along(Centre, 5, distance)));
+            }
+
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, clockwise, null, _moves));
+            Apply(_moves);
+
+            // Clockwise the cross leaves the line along 0; the other way, the one along 1.
+            var open = Enumerable.Range(1, arm).SelectMany(d => new[]
+            {
+                Along(Centre, clockwise ? 0 : 1, d), Along(Centre, clockwise ? 3 : 4, d)
+            });
+            CollectionAssert.AreEquivalent(open, balloons.Select(b => b.SlotIndex.Value));
+            Assert.IsTrue(balloons.All(b => _grid.At(b.SlotIndex.Value) == b), "every balloon on its slot");
+            Assert.IsTrue(_members.All(m => _grid.At(m.SlotIndex.Value) == m), "every member on its slot");
+        }
+
+        [Test]
+        public void TryTurn_ACrossTheLanceHasCut_StillGivesEachBalloonASlotOfItsOwn()
+        {
+            foreach (var direction in new[] { 0, 1, 3 })
+            {
+                AddMember(Along(Centre, direction, 1));
+            }
+
+            var first = PlaceBalloon(Along(Centre, 2, 1));
+            var second = PlaceBalloon(Along(Centre, 4, 1));
+
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves));
+
+            Assert.AreEqual(5, _moves.Select(m => m.Target).Distinct().Count(), "every slot taken once");
+            Apply(_moves);
+            Assert.AreSame(first, _grid.At(first.SlotIndex.Value));
+            Assert.AreSame(second, _grid.At(second.SlotIndex.Value));
+        }
+
+        [Test]
+        public void TryTurn_ACrossThatWouldCloseAShotWall_ReturnsFalse_AndLeavesTheWallAsItWas()
+        {
+            // Three columns, a cross on both diagonals about (1, 3): either way one of its lines goes flat.
+            BuildGrid(3, 8);
+            var centre = new Vector2Int(1, 3);
+            AddLine(centre, 1, 1);
+            AddMember(Along(centre, 2, 1));
+            AddMember(Along(centre, 5, 1));
+            var wall = new ShotWall();
+            wall.Load(_grid);
+            Assert.IsFalse(wall.Spans(), "control: the board is open before the turn");
+
+            Assert.IsFalse(FormationSpinner.TryTurn(_grid, centre, _members, true, wall, _moves));
+            Assert.IsFalse(FormationSpinner.TryTurn(_grid, centre, _members, false, wall, _moves));
+            Assert.IsFalse(wall.Spans());
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, centre, _members, true, null, _moves), "a null wall checks nothing");
+        }
+
+        [Test]
         public void TryTurn_MembersPivotOnTheCentre_AndTheBalloonsTheyTradeWithGoStraight()
         {
             AddLine(Centre, 0, 2);
@@ -391,6 +476,17 @@ namespace BalloonParty.Tests.Balloon
             }
 
             return line;
+        }
+
+        // Two of the lines through the middle: the one along axis and the next clockwise.
+        private void AddCross(int axis, int arm)
+        {
+            AddLine(Centre, axis, arm);
+            for (var distance = 1; distance <= arm; distance++)
+            {
+                AddMember(Along(Centre, axis + 1, distance));
+                AddMember(Along(Centre, axis + 4, distance));
+            }
         }
 
         private IWriteableFormationMember AddMember(Vector2Int slot)

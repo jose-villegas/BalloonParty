@@ -18,7 +18,9 @@ namespace BalloonParty.Balloon.Formation
         Ring = 1 << (int)FormationShape.Ring,
         Spinner = 1 << (int)FormationShape.Spinner,
         Hinge = 1 << (int)FormationShape.Hinge,
+        SpinningCross = 1 << (int)FormationShape.SpinningCross,
         All = Horizontal | DiagonalDownRight | DiagonalDownLeft | ItemCover | Snake | Ring | Spinner | Hinge
+              | SpinningCross
     }
 
     internal static class FormationShapesExtensions

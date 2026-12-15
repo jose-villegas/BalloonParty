@@ -287,6 +287,32 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
+        public void ASpinningCross_FormsWithCalledMembers_AndTurnsOnEveryBeat()
+        {
+            _settings.Catalog(Template("Spinning cross", Part(FormationShape.SpinningCross, 3)));
+            _caller.ArriveOnCall(stable: true);
+            AddUnbreakables(Line(1));
+
+            Arrange();
+
+            var cross = _service.Formations.Single();
+            Assert.AreEqual(FormationShape.SpinningCross, cross.Shape);
+            Assert.AreEqual(5, cross.MemberList.Count);
+            Assert.IsTrue(_service.HasTurningFormation);
+            for (var beat = 0; beat < 6; beat++)
+            {
+                var before = cross.MemberList.Select(m => m.SlotIndex.Value).ToList();
+
+                _service.TurnOnTheBeat(Relocate);
+
+                var after = cross.MemberList.Select(m => m.SlotIndex.Value).ToList();
+                Assert.AreEqual(4, before.Zip(after, (from, to) => from != to).Count(moved => moved), "all but the middle");
+                Assert.AreEqual(5, after.Distinct().Count());
+                Assert.IsTrue(cross.MemberList.All(m => _grid.At(m.SlotIndex.Value) == m));
+            }
+        }
+
+        [Test]
         public void ASpinner_TurnsTheOtherWayOnTheReverseCycle()
         {
             var spinner = FormSpinner();

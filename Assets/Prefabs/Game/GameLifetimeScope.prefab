@@ -52,7 +52,6 @@ MonoBehaviour:
   _projectileFlightConfig: {fileID: 11400000, guid: 4f8bcc06cbc44ce9ad22dac2d15559c7, type: 2}
   _slotGridConfig: {fileID: 11400000, guid: ffa53c785e3e4c29b94729b88ea8b579, type: 2}
   _predictionTraceConfig: {fileID: 11400000, guid: 5e5f149233cc4031a25da6fba034815d, type: 2}
-  _runConfig: {fileID: 11400000, guid: e61722ff405c947f5a297c493e47d729, type: 2}
   _itemConfiguration: {fileID: 11400000, guid: 96695d3f4e4804c36a07426bdef377c3, type: 2}
   _gamePalette: {fileID: 11400000, guid: 5000030a039a46e8807ca639499df679, type: 2}
   _balloonsConfiguration: {fileID: 11400000, guid: 61708d778c4e342aa9841e216cc88726, type: 2}

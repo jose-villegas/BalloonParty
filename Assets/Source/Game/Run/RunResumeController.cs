@@ -11,7 +11,8 @@ namespace BalloonParty.Game.Run
     ///     Takes the launch screen's Continue (<see cref="IRunResumeRequest" />) and resumes the saved run while
     ///     the launch screen is still up: stages it as a retry of its level that spends no retry, and resets the
     ///     run. A run saved on the game-over screen begins the level it was lost on again, as Try again there would: full
-    ///     hearts, and the retry is spent, though with no ad asked for. Leaving the launch screen
+    ///     hearts, and the retry is spent; the launch screen has already asked for its ad (<see cref="IContinueGate" />).
+    ///     Leaving the launch screen
     ///     any other way starts a new run, which drops the save. Back on the launch screen from a run (Quit, in the
     ///     settings menu or on the game-over screen), it puts the game back as boot shows it, the save kept
     ///     (<see cref="RunController.ReturnToLaunch" />), and takes the choice again: Continue resumes the save, and

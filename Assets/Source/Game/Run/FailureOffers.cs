@@ -1,7 +1,6 @@
 using System;
 using System.Threading;
 using BalloonParty.Shared;
-using BalloonParty.Shared.Diagnostics;
 using Cysharp.Threading.Tasks;
 
 namespace BalloonParty.Game.Run
@@ -27,7 +26,7 @@ namespace BalloonParty.Game.Run
                 var canRetry = unlimited || _retryState.RetriesRemaining > 0;
                 var freeRetries = _config.RetriesBeforeAd;
                 var used = _retryState.RetriesUsed;
-                var needsAd = freeRetries > 0 && used >= freeRetries;
+                var needsAd = _config.RetryNeedsAd(used);
                 var free = FreeRetries(freeRetries, unlimited, used);
                 return new FailureOffer(canRetry, needsAd, unlimited ? -1 : _retryState.RetriesRemaining,
                     _bonusCards.CanDealBonus, free, free - used);
@@ -52,7 +51,7 @@ namespace BalloonParty.Game.Run
                 return false;
             }
 
-            if (offer.RetryNeedsAd && await ShowAdAsync(AdPlacement.RetryGate, ct) == AdResult.Skipped)
+            if (offer.RetryNeedsAd && await _ads.TryShowRewardedAsync(AdPlacement.RetryGate, ct) == AdResult.Skipped)
             {
                 return false;
             }
@@ -62,7 +61,7 @@ namespace BalloonParty.Game.Run
 
         public async UniTask<bool> TryBonusRetryAsync(int level, CancellationToken ct)
         {
-            if (!Current.CanBonusRetry || await ShowAdAsync(AdPlacement.BonusRetry, ct) != AdResult.Watched)
+            if (!Current.CanBonusRetry || await _ads.TryShowRewardedAsync(AdPlacement.BonusRetry, ct) != AdResult.Watched)
             {
                 return false;
             }
@@ -92,24 +91,6 @@ namespace BalloonParty.Game.Run
 
             _staging.PrepareRetry(level, withBonusCard);
             return true;
-        }
-
-        // A cancelled ad reads as skipped (nothing is staged after it anyway); a broken SDK reads as no ad.
-        private async UniTask<AdResult> ShowAdAsync(AdPlacement placement, CancellationToken ct)
-        {
-            try
-            {
-                return await _ads.ShowRewardedAsync(placement, ct);
-            }
-            catch (OperationCanceledException)
-            {
-                return AdResult.Skipped;
-            }
-            catch (Exception e)
-            {
-                Log.Warn("FailureOffers", $"{placement} ad failed: {e.Message}");
-                return AdResult.Unavailable;
-            }
         }
     }
 }

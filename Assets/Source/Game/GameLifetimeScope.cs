@@ -36,7 +36,6 @@ namespace BalloonParty.Game
         [SerializeField] private ProjectileFlightConfig _projectileFlightConfig;
         [SerializeField] private SlotGridConfig _slotGridConfig;
         [SerializeField] private PredictionTraceConfig _predictionTraceConfig;
-        [SerializeField] private RunConfig _runConfig;
         [SerializeField] private ItemConfiguration _itemConfiguration;
         [SerializeField] private GamePalette _gamePalette;
         [SerializeField] private BalloonsConfiguration _balloonsConfiguration;
@@ -127,9 +126,6 @@ namespace BalloonParty.Game
         {
             builder.RegisterInstance<ISlotGridConfig>(_slotGridConfig);
             builder.RegisterInstance<IPredictionTraceConfig>(_predictionTraceConfig);
-            builder.RegisterInstance<IRunConfig>(_runConfig);
-            builder.RegisterInstance<IUpgradeSettings>(_runConfig.Upgrades);
-            builder.RegisterInstance<IAssistSettings>(_runConfig.Assist);
             builder.RegisterInstance<IItemConfiguration>(_itemConfiguration);
             builder.RegisterInstance<IGamePalette>(_gamePalette);
             builder.RegisterInstance<IBalloonsConfiguration>(_balloonsConfiguration);

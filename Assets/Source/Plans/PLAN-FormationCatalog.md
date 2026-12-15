@@ -197,6 +197,7 @@ level deals.
 | Slanted tube | Slanted tube 3 | 6 | Sky, Water | 13 |
 | Two wheels | Spinner 3, Spinner 3 | 6 | Sky, Water | 13 |
 | Wheel and row | Spinner 3, Row 3 | 6 | Sky, Water | 14 |
+| Spinning cross | Spinning cross 3 | 5 | Sky, Water | 15 |
 | Wheel and halo | Spinner 3, Ring 4 | 7 | Sky, Water | 16 |
 | Halo and guard | Ring 4, Cover 3 | 7 | Sky, Water | 18 |
 | Twin halos | Ring 4, Ring 4 | 8 | Sky, Water | 20 |

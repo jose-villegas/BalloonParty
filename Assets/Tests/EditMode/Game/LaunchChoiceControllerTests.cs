@@ -1,7 +1,9 @@
 using System;
+using System.Threading;
 using BalloonParty.Game;
 using BalloonParty.Game.Run;
 using BalloonParty.Tests.Localization;
+using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using Shared.Localization;
 using UniRx;
@@ -19,6 +21,7 @@ namespace BalloonParty.Tests.Game
         private FakeView _view;
         private FakeAscent _ascent;
         private FakeSave _save;
+        private FakeGate _gate;
         private RunResumeRequest _request;
         private Localizer _localizer;
 
@@ -28,6 +31,7 @@ namespace BalloonParty.Tests.Game
             _view = new FakeView();
             _ascent = new FakeAscent();
             _save = new FakeSave();
+            _gate = new FakeGate();
             _request = new RunResumeRequest();
             _localizer = TestLocalizer.Create(
                 "launch.play = play\nlaunch.continue = continue\nlaunch.start_over = start over\nlaunch.settings = settings\n" +
@@ -140,6 +144,53 @@ namespace BalloonParty.Tests.Game
             Assert.That(_request.Pending.Value, Is.False);
         }
 
+        [TestCase(true, true, true)]
+        [TestCase(true, false, false)]
+        [TestCase(false, true, false)]
+        public void TheBigBalloonAsksForAnAd_OnlyWhileContinueNeedsOne(bool saved, bool needsAd, bool expected)
+        {
+            _gate.NeedsAd = needsAd;
+
+            Start(saved);
+
+            Assert.That(_view.Ask != null, Is.EqualTo(expected));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void AskedForTheAd_TheBigBalloonGoesOnOnlyOnceItIsSettled(bool passes)
+        {
+            _gate.NeedsAd = true;
+            Start(saved: true);
+
+            var asked = _view.Ask();
+
+            Assert.That(asked.Status, Is.EqualTo(UniTaskStatus.Pending), "the ad is still up");
+            _gate.Passed.TrySetResult(passes);
+            Assert.That(asked.GetAwaiter().GetResult(), Is.EqualTo(passes));
+        }
+
+        [Test]
+        public void AnotherBalloonsPress_OrLeaving_CallsOffTheAdStillLoading()
+        {
+            _gate.NeedsAd = true;
+            var controller = Start(saved: true);
+
+            _view.Ask().Forget();
+            Assert.That(_gate.Token.IsCancellationRequested, Is.False);
+            _view.Settings.OnNext(Unit.Default);
+            Assert.That(_gate.Token.IsCancellationRequested, Is.True, "Settings");
+
+            _view.Ask().Forget();
+            Assert.That(_gate.Token.IsCancellationRequested, Is.False, "asked again");
+            _view.StartOver.OnNext(Unit.Default);
+            Assert.That(_gate.Token.IsCancellationRequested, Is.True, "Start over");
+
+            _view.Ask().Forget();
+            controller.Dispose();
+            Assert.That(_gate.Token.IsCancellationRequested, Is.True, "the launch screen goes");
+        }
+
         [Test]
         public void AfterDispose_APressDoesNothing()
         {
@@ -155,7 +206,7 @@ namespace BalloonParty.Tests.Game
         private LaunchChoiceController Start(bool saved)
         {
             _save.Saved = saved;
-            var controller = new LaunchChoiceController(_view, _ascent, _save, _request, _localizer);
+            var controller = new LaunchChoiceController(_view, _ascent, _save, _request, _localizer, _gate);
             controller.Start();
             return controller;
         }
@@ -166,6 +217,7 @@ namespace BalloonParty.Tests.Game
             internal readonly Subject<Unit> StartOver = new();
             internal readonly Subject<Unit> Settings = new();
 
+            internal Func<UniTask<bool>> Ask { get; private set; }
             internal bool? Offered { get; private set; }
             internal (string Main, string StartOver, string Settings, string Scoreboard) Written { get; private set; }
 
@@ -176,6 +228,11 @@ namespace BalloonParty.Tests.Game
             public IObservable<Unit> SettingsPressed => Settings;
 
             public IObservable<Unit> ScoreboardPressed => Observable.Never<Unit>();
+
+            public void AskForAd(Func<UniTask<bool>> ask)
+            {
+                Ask = ask;
+            }
 
             public void Offer(bool saved)
             {
@@ -197,6 +254,21 @@ namespace BalloonParty.Tests.Game
             public void Play()
             {
                 Plays++;
+            }
+        }
+
+        private sealed class FakeGate : IContinueGate
+        {
+            internal readonly UniTaskCompletionSource<bool> Passed = new();
+
+            public bool NeedsAd { get; internal set; }
+
+            internal CancellationToken Token { get; private set; }
+
+            public UniTask<bool> TryPassAsync(CancellationToken ct)
+            {
+                Token = ct;
+                return Passed.Task;
             }
         }
 

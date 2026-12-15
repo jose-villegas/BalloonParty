@@ -10,7 +10,8 @@ namespace BalloonParty.Balloon.Formation
     ///     A spinner's geometry: a straight line of three or five through one slot, its centre, which the member
     ///     in the middle holds. It turns about that member: each of the others moves 60° round the centre at its
     ///     own distance from it, so the line goes from flat to one diagonal to the other and round again
-    ///     (<see cref="HexCoordinates.Step" /> numbers the six directions from east, clockwise). Pure: it reads
+    ///     (<see cref="HexCoordinates.Step" /> numbers the six directions from east, clockwise). A spinning cross
+    ///     is two of those lines through one centre, turning the same way. Pure: it reads
     ///     the grid and plans moves, and moves nothing.
     /// </summary>
     internal static class FormationSpinner
@@ -122,10 +123,10 @@ namespace BalloonParty.Balloon.Formation
                     return false;
                 }
 
-                // A line never turns into a slot of its own: its members lie on one line, and the turn takes each
-                // to another.
+                // A cross turns one of its lines into the slots of the other. A slot a fellow member holds is free
+                // by the time this one lands: the batch lifts every mover first.
                 var target = Out(centre, direction + turn, distance);
-                if (!grid.InBounds(target) || !SnakeWalk.IsOpen(grid, target))
+                if (!grid.InBounds(target) || (!StandsOn(members, target) && !SnakeWalk.IsOpen(grid, target)))
                 {
                     moves.Clear();
                     return false;
@@ -140,21 +141,83 @@ namespace BalloonParty.Balloon.Formation
                 return false;
             }
 
-            // The balloon each member lands on takes the slot that member left.
-            var turning = moves.Count;
-            for (var i = 0; i < turning; i++)
-            {
-                var target = moves[i].Target;
-                if (!grid.IsEmpty(target.x, target.y) && grid.At(target) is IWriteableDynamicSlotActor balloon)
-                {
-                    moves.Add(new SlotMove(balloon, moves[i].Actor.SlotIndex.Value));
-                }
-            }
-
+            MoveBalloonsBehind(grid, members, moves);
             return true;
         }
 
-        // The line's unbreakables off the slots they leave and onto those they turn into, then back.
+        // A balloon a member lands on takes the slot that member left, or where another member turns into that one,
+        // the nearest slot left at the same distance out: as many are left there as are taken.
+        private static void MoveBalloonsBehind(
+            SlotGrid grid, IReadOnlyList<IWriteableFormationMember> members, List<SlotMove> moves)
+        {
+            var turning = moves.Count;
+            for (var i = 0; i < turning; i++)
+            {
+                var taken = moves[i].Target;
+                if (StandsOn(members, taken) || grid.IsEmpty(taken.x, taken.y)
+                    || grid.At(taken) is not IWriteableDynamicSlotActor balloon)
+                {
+                    continue;
+                }
+
+                var centre = moves[i].Pivot.GetValueOrDefault();
+                var left = moves[i].Actor.SlotIndex.Value;
+                if (IsTarget(moves, left))
+                {
+                    left = NearestLeft(moves, turning, centre, taken);
+                }
+
+                moves.Add(new SlotMove(balloon, left));
+            }
+        }
+
+        private static Vector2Int NearestLeft(
+            IReadOnlyList<SlotMove> moves, int turning, Vector2Int centre, Vector2Int taken)
+        {
+            var nearest = taken;
+            var least = int.MaxValue;
+            for (var i = 0; i < turning; i++)
+            {
+                var left = moves[i].Actor.SlotIndex.Value;
+                var away = HexCoordinates.Distance(left, taken);
+                if (away < least && !IsTarget(moves, left)
+                    && HexCoordinates.Distance(left, centre) == HexCoordinates.Distance(taken, centre))
+                {
+                    nearest = left;
+                    least = away;
+                }
+            }
+
+            return nearest;
+        }
+
+        private static bool IsTarget(IReadOnlyList<SlotMove> moves, Vector2Int slot)
+        {
+            for (var i = 0; i < moves.Count; i++)
+            {
+                if (moves[i].Target == slot)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool StandsOn(IReadOnlyList<IWriteableFormationMember> members, Vector2Int slot)
+        {
+            for (var i = 0; i < members.Count; i++)
+            {
+                if (members[i].SlotIndex.Value == slot)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        // The members off the slots they leave and onto those they turn into, then back.
         private static bool ClosesWall(
             IReadOnlyList<IWriteableFormationMember> members, ShotWall wall, IReadOnlyList<SlotMove> moves)
         {
@@ -171,10 +234,15 @@ namespace BalloonParty.Balloon.Formation
 
         private static void Shift(ShotWall wall, IReadOnlyList<SlotMove> moves, bool turned)
         {
+            // Every slot emptied before any is filled: one member's target can be another's slot.
             for (var i = 0; i < moves.Count; i++)
             {
-                wall.Set(moves[i].Actor.SlotIndex.Value, !turned);
-                wall.Set(moves[i].Target, turned);
+                wall.Set(turned ? moves[i].Actor.SlotIndex.Value : moves[i].Target, false);
+            }
+
+            for (var i = 0; i < moves.Count; i++)
+            {
+                wall.Set(turned ? moves[i].Target : moves[i].Actor.SlotIndex.Value, true);
             }
         }
     }

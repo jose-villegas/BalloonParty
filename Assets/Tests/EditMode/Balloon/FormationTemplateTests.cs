@@ -491,6 +491,10 @@ namespace BalloonParty.Tests.Balloon
         [TestCase((int)FormationShape.Cross, 5, true)]
         [TestCase((int)FormationShape.Cross, 7, false)]
         [TestCase((int)FormationShape.Cross, 9, true)]
+        [TestCase((int)FormationShape.SpinningCross, 3, false)]
+        [TestCase((int)FormationShape.SpinningCross, 5, true)]
+        [TestCase((int)FormationShape.SpinningCross, 9, true)]
+        [TestCase((int)FormationShape.SpinningCross, 13, false)]
         public void TakesCount_FollowsEachShapesRule(int shape, int count, bool expected)
         {
             Assert.AreEqual(expected, FormationPlanner.TakesCount((FormationShape)shape, count));
@@ -610,6 +614,27 @@ namespace BalloonParty.Tests.Balloon
             var middle = slots.Single(s => slots.All(o => o == s || HexCoordinates.Distance(s, o) == 1));
             var expected = new[] { 0, 1, 2, 4, 5 }.Select(d => d == 0 ? middle : HexCoordinates.Step(middle, d));
             CollectionAssert.AreEquivalent(expected, slots, "the middle and one slot each way along both diagonals");
+        }
+
+        // A wheel beside it must keep out of everything both sweep.
+        [Test]
+        public void SpinningCross_IsTwoLinesThroughTheSlotItTurnsAbout_AndKeepsItsDiscClear()
+        {
+            var part = new FormationPart(FormationShape.SpinningCross, 3);
+            Assert.AreEqual(5, part.Members);
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsTrue(PlanPart(part, free: none));
+
+            var centre = _planner.TurnCentre.Value;
+            var slots = Slots();
+            Assert.AreEqual(5, slots.Distinct().Count());
+            Assert.IsTrue(slots.Contains(centre));
+            var arms = slots.Where(s => s != centre).Select(s => HexCoordinates.DirectionBetween(centre, s)).ToList();
+            Assert.IsTrue(arms.All(d => arms.Contains(HexCoordinates.Turn(d, 3))), "each arm has its opposite");
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Spinner, 3), free: none));
+            Assert.Greater(HexCoordinates.Distance(centre, _planner.TurnCentre.Value), 2, "neither turns into the other");
         }
 
         [Test]

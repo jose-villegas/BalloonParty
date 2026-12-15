@@ -6,10 +6,10 @@ using BalloonParty.Slots.Grid;
 namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
-    ///     Turns a ring or a spinner once about its centre (<see cref="FormationRing" />,
+    ///     Turns a ring, a spinner or a spinning cross once about its centre (<see cref="FormationRing" />,
     ///     <see cref="FormationSpinner" />), or a hinge about its pivot, back and forth across its arc
-    ///     (<see cref="FormationHinge" />), and turns every ring and spinner standing the other way on the board's
-    ///     turn-back beat. Owned by <see cref="UnbreakableFormationService" />.
+    ///     (<see cref="FormationHinge" />), and turns every one of them but the hinges the other way on the
+    ///     board's turn-back beat. Owned by <see cref="UnbreakableFormationService" />.
     /// </summary>
     internal sealed class FormationTurner
     {
@@ -31,7 +31,8 @@ namespace BalloonParty.Balloon.Formation
         // The shapes that turn about a centre on the beat.
         internal static bool TurnsOnBeat(FormationShape shape)
         {
-            return shape is FormationShape.Ring or FormationShape.Spinner or FormationShape.Hinge;
+            return shape is FormationShape.Ring or FormationShape.Spinner or FormationShape.Hinge
+                or FormationShape.SpinningCross;
         }
 
         internal void Turn(StandingFormation formation, Action<IReadOnlyList<SlotMove>> relocate)
@@ -83,7 +84,7 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // Turning back has a beat of its own, one for the whole board: every TurnReverseEveryCycles cycles, every
-        // ring and every spinner standing turns the other way, together. A hinge swings back at the ends of its arc
+        // ring, spinner and spinning cross standing turns the other way, together. A hinge swings back at the ends of its arc
         // instead, unless it turns all the way round.
         internal void TurnBackOnTheBeat(int cycles)
         {

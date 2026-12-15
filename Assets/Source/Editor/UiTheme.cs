@@ -3,6 +3,7 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.View;
 using BalloonParty.UI;
 using Shared.Localization;
+using BalloonParty.Localization;
 using TMPro;
 using UnityEditor;
 using UnityEngine;
@@ -280,6 +281,35 @@ namespace BalloonParty.Editor
             layout.childControlHeight = true;
             layout.childForceExpandWidth = false;
             layout.childForceExpandHeight = false;
+        }
+
+        // A white pill with the play mark and "AD" in the given ink: the one picture for "this plays an ad".
+        // label is moved in and restyled; null makes a new one.
+        internal static Transform AdPill(Transform parent, Kit kit, Color ink, TMP_Text label)
+        {
+            var pill = Node("Pill", parent);
+            var pillFace = pill.gameObject.AddComponent<Image>();
+            Rounded(pillFace, kit.Flat, Color.white, 10f);
+            pillFace.raycastTarget = false;
+            ((RectTransform)pill).sizeDelta = new Vector2(42f, 16f);
+            Size(pill.gameObject, 42f, 16f);
+            var play = Icon(pill, "Play", kit.Play, ink, 11f);
+            var playRect = (RectTransform)play.transform;
+            playRect.anchorMin = playRect.anchorMax = new Vector2(0f, 0.5f);
+            playRect.anchoredPosition = new Vector2(10f, 0f);
+
+            if (label == null)
+            {
+                label = Node("Text", pill).gameObject.AddComponent<TextMeshProUGUI>();
+            }
+
+            label.transform.SetParent(pill, false);
+            StyleLabel(label, "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
+            Localize(label, LocalizationKeys.GameOver.Ad);
+            var labelRect = (RectTransform)label.transform;
+            Stretch(labelRect, 0f);
+            labelRect.offsetMin = new Vector2(14f, 0f);
+            return pill;
         }
 
         internal static Transform Node(string name, Transform parent)

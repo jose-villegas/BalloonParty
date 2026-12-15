@@ -23,7 +23,7 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 
 | File | What it does |
 |---|---|
-| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board), `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), `Cross` (two diagonals of one odd length sharing their middle slot) and `Hinge` (a line of two to four turning about its end member, back and forth); only templates deal the last four |
+| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board), `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), `Cross` (two diagonals of one odd length sharing their middle slot) `Hinge` (a line of two to four turning about its end member, back and forth) and `SpinningCross` (a cross turning about its middle member on the beat); only templates deal the last five |
 | `FormationShapes` | A set of those shapes, one bit each: the cheat `CheatState.FormationShapes` keeps a board's templates to those made of them. `Allows(shape)` asks it |
 | `SnakeWalk` | Where a snake's head steps next: straight on if it can, else the gentlest open turn |
 | `FormationHinge` | A hinge's geometry, pure: the slots its arc sweeps about its pivot, and whether a slot can be a pivot for an arc. Its turn is the spinner's (`FormationSpinner.TryTurn` with the pivot as centre) |
@@ -252,6 +252,14 @@ the way a clock hand turns about its pin.
   template's other turning parts sweep.
 
 The shot solver does not predict a spinner's turn either.
+
+### Spinning crosses
+
+A spinning cross is two of the three lines through its centre: five members, or nine with arms of two. It is a
+spinner in every other way (the same centre rule, the same turn, the same clearances and the same geometry,
+`FormationSpinner`). Each beat turns one of its lines into the slots of the other, and the open line, the way
+through to its middle, comes round with it. A balloon on the slots it turns into takes the nearest slot the cross
+leaves at the same distance out.
 
 ## Hinges
 
@@ -558,7 +566,7 @@ catalog is the list in the formation settings, `BalloonsConfiguration.asset`'s `
 backdrop) and whose total is the board's count of unbreakables or more, but by no more than the query's
 `MaxCalls`, so none is ever left out. It draws among them by weight, pulled toward growth (below), and tries
 each drawn template on the board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on the slots the parts
-before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring, a spinner or a
+before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring, a spinner, a spinning cross or a
 hinge keeps clear every slot it sweeps as it turns, so two never turn into each other; a cover keeps its host, so no
 other part takes it or stands round it; a tube needs its middle line open, clear of every other part; a part
 marked `Joined` is a tube whose middle line runs on from the middle of the tube listed just before it, the two

@@ -404,35 +404,6 @@ namespace BalloonParty.Editor
             return graphic;
         }
 
-        // A white pill with the play mark and "AD" in the given ink: the one picture for "this plays an ad".
-        // label is moved in and restyled; null makes a new one.
-        private static Transform AdPill(Transform parent, Kit kit, Color ink, TMP_Text label)
-        {
-            var pill = Node("Pill", parent);
-            var pillFace = pill.gameObject.AddComponent<Image>();
-            Rounded(pillFace, kit.Flat, Color.white, 10f);
-            pillFace.raycastTarget = false;
-            ((RectTransform)pill).sizeDelta = new Vector2(42f, 16f);
-            Size(pill.gameObject, 42f, 16f);
-            var play = Icon(pill, "Play", kit.Play, ink, 11f);
-            var playRect = (RectTransform)play.transform;
-            playRect.anchorMin = playRect.anchorMax = new Vector2(0f, 0.5f);
-            playRect.anchoredPosition = new Vector2(10f, 0f);
-
-            if (label == null)
-            {
-                label = Node("Text", pill).gameObject.AddComponent<TextMeshProUGUI>();
-            }
-
-            label.transform.SetParent(pill, false);
-            StyleLabel(label, "AD", kit.TitleFont, kit.Plain, 10.5f, ink);
-            Localize(label, LocalizationKeys.GameOver.Ad);
-            var labelRect = (RectTransform)label.transform;
-            Stretch(labelRect, 0f);
-            labelRect.offsetMin = new Vector2(14f, 0f);
-            return pill;
-        }
-
         // A ribbon across the tile's top-right corner, saying what the tile gives. It runs past the tile's
         // edges into a soft-edged clip a little larger than the corner, so it reads as wrapped round it.
         private static void Sash(Transform tile, string text, string key, Kit kit)

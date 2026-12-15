@@ -268,6 +268,10 @@ namespace BalloonParty.Tests.Game
 
             public IObservable<Unit> ScoreboardPressed => Observable.Never<Unit>();
 
+            public void AskForAd(Func<Cysharp.Threading.Tasks.UniTask<bool>> ask)
+            {
+            }
+
             public void Offer(bool saved)
             {
             }

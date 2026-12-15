@@ -54,6 +54,7 @@ namespace BalloonParty.Game
         [SerializeField] private LocalizationSettings _localizationSettings;
         [SerializeField] private LeaderboardSettings _leaderboardSettings;
         [SerializeField] private Haptics.HapticsSettings _hapticsSettings;
+        [SerializeField] private RunConfig _runConfig;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -146,6 +147,13 @@ namespace BalloonParty.Game
             // Game scope, because the launch screen reads the save and makes the request.
             builder.Register<Run.IRunSave, Run.PlayerPrefsRunSave>(Lifetime.Singleton);
             builder.Register<Run.IRunResumeRequest, Run.RunResumeRequest>(Lifetime.Singleton);
+
+            // The run's rules and its ads: the game-over screen and the launch screen's Continue both ask for one, and
+            // here the first is loading from launch.
+            builder.RegisterInstance<IRunConfig>(_runConfig);
+            builder.RegisterInstance<IUpgradeSettings>(_runConfig.Upgrades);
+            builder.RegisterInstance<IAssistSettings>(_runConfig.Assist);
+            GameScopeRegistration.RegisterAds(builder);
 
             // The leaderboard: the game sends to it, and the launch screen's scoreboard reads it.
             builder.RegisterLeaderboard(_leaderboardSettings, GameScopeRegistration.PlaysItself());

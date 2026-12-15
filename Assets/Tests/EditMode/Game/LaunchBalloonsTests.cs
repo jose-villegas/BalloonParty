@@ -166,6 +166,51 @@ namespace BalloonParty.Tests.Game
             }
         }
 
+        // The tap goes through the mark to the balloon, and the two balloons still trade colours without it.
+        [Test]
+        public void TheAdMark_IsOnTheBigBalloonAlone_HiddenUntilContinueNeedsAnAd()
+        {
+            var badge = Reference<GameObject>(_choice, "_adBadge");
+
+            Assert.That(badge, Is.Not.Null);
+            Assert.That(badge.transform.parent, Is.EqualTo(_main.Balloon));
+            Assert.That(badge.activeSelf, Is.False, "ships hidden");
+            foreach (var graphic in badge.GetComponentsInChildren<Graphic>(true))
+            {
+                Assert.That(graphic.raycastTarget, Is.False, graphic.name);
+            }
+
+            ((ILaunchChoiceView)_choice).AskForAd(() => Cysharp.Threading.Tasks.UniTask.FromResult(false));
+            Assert.That(badge.activeSelf, Is.True);
+            badge.SetActive(false);
+            ButtonOf(_main).AskFirst = null;
+        }
+
+        [Test]
+        public void AnAdTurnedDown_LeavesTheBigBalloonWhereItWas_AndItCanBePressedAgain()
+        {
+            var button = ButtonOf(_main);
+            var scale = _main.Balloon.localScale;
+            var asked = 0;
+            button.AskFirst = () =>
+            {
+                asked++;
+                return Cysharp.Threading.Tasks.UniTask.FromResult(false);
+            };
+            try
+            {
+                button.Play();
+                button.Play();
+            }
+            finally
+            {
+                button.AskFirst = null;
+            }
+
+            Assert.That(asked, Is.EqualTo(2));
+            Assert.That(_main.Balloon.localScale, Is.EqualTo(scale));
+        }
+
         // Settings has a colour of its own, the UI theme's: that of the menu it opens, on the menu's title plaque.
         [Test]
         public void Settings_IsInTheUiThemesColour()

@@ -49,6 +49,11 @@ namespace BalloonParty.Editor
     ///         built by <see cref="ScoreboardBuilder" /> just before the menu, so the menu stays the canvas's last
     ///         child). It always shows.
     ///     </para>
+    ///     <para>
+    ///         The big balloon carries the game-over screen's ad mark (<see cref="UiTheme.AdPill" />) in the middle of
+    ///         its body, hidden until Continue plays an ad. It is the balloon's last child, added once the others are
+    ///         copied from it, so only the big one has it.
+    ///     </para>
     ///     Every ribbon is its balloon's banner: it takes a tap where it hangs and passes it on to its own balloon's
     ///     button (<see cref="TapRelay" />). The balloons share the screen stacked while they show: Scoreboard and
     ///     Settings side by side at the top (four stacked leave a 3:4 tablet no room), the big balloon under them and
@@ -72,6 +77,8 @@ namespace BalloonParty.Editor
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
+        private const string AdBadgeName = "AdBadge";
+        private const float AdBadgeScale = 1.3f;
 
         // A ribbon's shadow reaches past it by half its height, soft all the way in, as the balloon's blurred one
         // fades past the balloon.
@@ -117,6 +124,9 @@ namespace BalloonParty.Editor
         // A little above the middle of the room it drifts in: alone, the ribbon hangs about the middle of the screen.
         private static readonly Vector2 MainStart = new(0.5f, 0.57f);
 
+        // The middle of the balloon's body, as its view has it.
+        private static readonly Vector2 AdBadgeAt = new(0f, 5f);
+
         private static readonly Color White = new(0.97f, 0.97f, 0.98f, 1f);
 
         // The body art is a flat silhouette; the balloon's depth is all in its specular glows. A white body under
@@ -145,6 +155,52 @@ namespace BalloonParty.Editor
             if (openedHere)
             {
                 EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        /// <summary>Builds the ad mark alone on the balloons the scene has, and leaves the rest as it is.</summary>
+        [MenuItem("Tools/BalloonParty/Launch/Build Ad Badge")]
+        internal static void BuildAdBadge()
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            var kit = UiTheme.Kit.Load();
+            var choice = scene.isLoaded ? Find<LaunchChoiceView>(scene) : null;
+            var button = scene.isLoaded ? FindMainButton(scene) : null;
+            if (kit == null || choice == null || button == null)
+            {
+                Debug.LogError("[LaunchBalloonsBuilder] Open the Launcher scene with its balloons built first.");
+                return;
+            }
+
+            RemoveAdBadge(button);
+            AddAdBadge(button, choice, kit);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        private static void AddAdBadge(ScaleDownButton button, LaunchChoiceView choice, UiTheme.Kit kit)
+        {
+            var badge = UiTheme.AdPill(button.transform, kit, UiTheme.Plum.Lip, null);
+            badge.name = AdBadgeName;
+            badge.gameObject.layer = button.gameObject.layer;
+            Undo.RegisterCreatedObjectUndo(badge.gameObject, UndoName);
+            var rect = (RectTransform)badge;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = AdBadgeAt;
+            rect.localScale = new Vector3(AdBadgeScale, AdBadgeScale, 1f);
+            badge.gameObject.SetActive(false);
+
+            var fields = new SerializedObject(choice);
+            fields.FindProperty("_adBadge").objectReferenceValue = badge.gameObject;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void RemoveAdBadge(ScaleDownButton button)
+        {
+            var badge = button.transform.Find(AdBadgeName);
+            if (badge != null)
+            {
+                Undo.DestroyObjectImmediate(badge.gameObject);
             }
         }
 
@@ -179,6 +235,7 @@ namespace BalloonParty.Editor
             }
 
             RemoveBuilt(scene, mainButton, play);
+            RemoveAdBadge(mainButton);
             var source = mainButton.gameObject;
             var mainView = BuildMain(mainButton, out var choice);
             var startOverView = BuildStartOver(source, choice);
@@ -200,6 +257,7 @@ namespace BalloonParty.Editor
             choiceObject.FindProperty("_settings").objectReferenceValue = settingsView;
             choiceObject.FindProperty("_scoreboard").objectReferenceValue = scoreboardView;
             choiceObject.ApplyModifiedPropertiesWithoutUndo();
+            AddAdBadge(mainButton, choice, kit);
 
             var scopeObject = new SerializedObject(scope);
             scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;

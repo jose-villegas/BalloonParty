@@ -25,7 +25,7 @@ namespace BalloonParty.Game
         [SerializeField] private StudioIntroView _introView;
 
         // AppLifetimeScope (the persistent project root) owns the display config, the ambient time-of-day, the
-        // single shared camera pipeline, the run save, the player's volumes and the leaderboard, all resolved from
+        // single shared camera pipeline, the run save and rules, the ads, the player's volumes and the leaderboard, all resolved from
         // the parent. The begin-screen's live clouds are driven by the app scope's fields and by static hand-offs;
         // the balloons' choice, the settings menu and the scoreboard are the launch controls with injected logic of
         // their own.
@@ -46,6 +46,7 @@ namespace BalloonParty.Game
 
             builder.RegisterComponent(_choiceView).As<ILaunchChoiceView>();
             builder.RegisterComponentInHierarchy<LaunchPlayTrigger>().As<ILaunchAscent>();
+            builder.Register<Run.IContinueGate, Run.ContinueGate>(Lifetime.Singleton);
             builder.RegisterEntryPoint<LaunchChoiceController>();
 
             if (_settingsView == null)

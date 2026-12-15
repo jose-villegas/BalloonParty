@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Events;
@@ -37,6 +38,12 @@ namespace BalloonParty.UI
         /// <see cref="TapRelay" />'s).</summary>
         internal event Action Pressed;
 
+        /// <summary>
+        ///     Asked on a press, before the animation and the actions: false, and the button stays as it was. Null to
+        ///     go straight on.
+        /// </summary>
+        internal Func<UniTask<bool>> AskFirst { get; set; }
+
         // Read by autoplay to find the button that does a thing, so it can tap that button as a player would.
         internal UnityEventBase OnScaleComplete => _onScaleComplete;
 
@@ -73,6 +80,35 @@ namespace BalloonParty.UI
 
             _playing = true;
             Pressed?.Invoke();
+            if (AskFirst != null)
+            {
+                AskThenPlayAsync().Forget();
+                return;
+            }
+
+            Shrink();
+        }
+
+        // Disabled while it waited, the press is over (OnDisable clears _playing): nothing is left to animate.
+        private async UniTaskVoid AskThenPlayAsync()
+        {
+            var goOn = await AskFirst();
+            if (this == null || !_playing)
+            {
+                return;
+            }
+
+            if (goOn)
+            {
+                Shrink();
+                return;
+            }
+
+            _playing = false;
+        }
+
+        private void Shrink()
+        {
             _tween?.Kill();
             _tween = _target.DOScale(_targetScale, _duration)
                 .SetEase(_ease)

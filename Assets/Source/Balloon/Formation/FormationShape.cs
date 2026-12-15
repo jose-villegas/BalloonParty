@@ -16,7 +16,8 @@ namespace BalloonParty.Balloon.Formation
         Snake,
 
         // Four or five round one slot, so at least one of its six neighbours stays open. On every beat the whole
-        // ring turns one slot round its centre, and now and then every ring and spinner turns the other way together.
+        // ring turns one slot round its centre, and now and then every ring, spinner and spinning cross turns the
+        // other way together.
         Ring,
 
         // A straight line of three or five that turns about the member in its middle, 60° on every beat: flat,
@@ -31,11 +32,15 @@ namespace BalloonParty.Balloon.Formation
         SlantedTube,
 
         // Two diagonals of the same odd length, one each way, crossing at the slot in both their middles. It stands
-        // still.
+        // still; SpinningCross is the one that turns.
         Cross,
 
         // A line of two to four turning 60° about its end member, the pivot, on every beat: its swing of steps one
         // way, then as many back (FormationHinge).
-        Hinge
+        Hinge,
+
+        // A cross that turns as a spinner does: two of the three lines through its middle member, the open one
+        // coming round with each turn. FormationSpinner is its geometry too.
+        SpinningCross
     }
 }

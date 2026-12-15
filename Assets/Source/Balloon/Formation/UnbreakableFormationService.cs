@@ -75,7 +75,7 @@ namespace BalloonParty.Balloon.Formation
         internal bool HasUnbreakableSnake => _roster.HasShape(FormationShape.Snake);
         internal bool HasTurningFormation =>
             _roster.HasShape(FormationShape.Ring) || _roster.HasShape(FormationShape.Spinner)
-            || _roster.HasShape(FormationShape.Hinge);
+            || _roster.HasShape(FormationShape.Hinge) || _roster.HasShape(FormationShape.SpinningCross);
 
         public IReadOnlyList<ISlotActor> ToughSnakeMembers =>
             _roster.ToughSnake() is { } snake ? snake.MemberList : Array.Empty<ISlotActor>();

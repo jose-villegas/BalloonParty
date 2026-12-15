@@ -502,6 +502,15 @@ MonoBehaviour:
       _fromLevel: 14
       _toLevel: 0
       _weight: 1
+    - _name: Spinning cross
+      _parts:
+      - _shape: 11
+        _length: 3
+        _joined: 0
+      _scenarios: 5
+      _fromLevel: 15
+      _toLevel: 0
+      _weight: 1
     - _name: Wheel and halo
       _parts:
       - _shape: 6

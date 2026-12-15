@@ -6,7 +6,10 @@ namespace BalloonParty.Game.Run
     /// <summary>Where in the game an ad is asked for, so an SDK can report and cap them per placement.</summary>
     internal enum AdPlacement
     {
-        /// <summary>A retry past the run's free ones (<see cref="Shared.IRunConfig.RetriesBeforeAd" />).</summary>
+        /// <summary>
+        ///     A retry past the run's free ones (<see cref="Shared.IRunConfig.RetriesBeforeAd" />), from the
+        ///     game-over screen or by continuing a lost run from the launch screen.
+        /// </summary>
         RetryGate,
 
         /// <summary>A retry with a bonus card for that attempt, chosen from the game-over screen.</summary>
@@ -29,7 +32,7 @@ namespace BalloonParty.Game.Run
     /// <summary>
     ///     The seam an ad SDK plugs into. The game shows ads only on failure, so the only call is a
     ///     rewarded ad the player chose to watch. It reports what happened; what that costs the player is
-    ///     <see cref="IFailureOffers" />'s call. <see cref="AdMobAdService" /> shows real ads on Android devices;
+    ///     the caller's call (<see cref="IFailureOffers" />, <see cref="IContinueGate" />). <see cref="AdMobAdService" /> shows real ads on Android devices;
     ///     <see cref="NoAdService" /> stands in for it in the Editor and in runs that play themselves.
     /// </summary>
     internal interface IAdService

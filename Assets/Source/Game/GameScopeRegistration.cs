@@ -236,7 +236,6 @@ namespace BalloonParty.Game
             builder.Register<RetryTracker>(Lifetime.Singleton)
                 .As<IRetryState>().As<IRetryStaging>().As<IRunResumeStaging>().As<IRunResettable>();
             builder.Register<RunSeed>(Lifetime.Singleton).As<IRunSeed>().As<IRunResettable>();
-            RegisterAds(builder);
             builder.Register<IFailureOffers, FailureOffers>(Lifetime.Singleton);
             builder.RegisterEntryPoint<RunUpgrades>()
                 .As<IWeaponStats>().As<IShieldsPerBall>().As<IUpgradeDraft>().As<IBonusCardSource>()
@@ -263,7 +262,7 @@ namespace BalloonParty.Game
 
         // Real ads on an Android device. The Editor shows none, and a run that plays itself has no one to close
         // an ad, so both count every ad as watched.
-        private static void RegisterAds(IContainerBuilder builder)
+        internal static void RegisterAds(IContainerBuilder builder)
         {
 #if UNITY_ANDROID && !UNITY_EDITOR
             if (!PlaysItself())

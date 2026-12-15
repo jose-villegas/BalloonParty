@@ -1,4 +1,5 @@
 using System;
+using Cysharp.Threading.Tasks;
 using UniRx;
 
 namespace BalloonParty.Game
@@ -23,6 +24,12 @@ namespace BalloonParty.Game
         ///     big balloon says Play alone.
         /// </summary>
         void Offer(bool saved);
+
+        /// <summary>
+        ///     Marks the big balloon as playing an ad, and has it call <paramref name="ask" /> on a press before
+        ///     anything else: on false the screen stays as it was and <see cref="MainPressed" /> never comes.
+        /// </summary>
+        void AskForAd(Func<UniTask<bool>> ask);
 
         /// <summary>Writes the ribbons: the big balloon's (Play or Continue), Start over's, Settings' and Scoreboard's.</summary>
         void Write(string main, string startOver, string settings, string scoreboard);

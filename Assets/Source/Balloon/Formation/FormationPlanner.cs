@@ -36,11 +36,8 @@ namespace BalloonParty.Balloon.Formation
         // formation takes it rather than shuffling the board.
         internal const int DisplacedBalloonCost = 3;
 
-        // Hex directions (HexCoordinates.Step) of a cross's diagonals.
-        private const int SouthEast = 1;
-        private const int SouthWest = 2;
-        private const int NorthWest = 4;
-        private const int NorthEast = 5;
+        // The line (FormationSpinner.Axes) a still cross starts from, the south-east one, so its two are the diagonals.
+        private const int DiagonalAxis = 1;
 
         // Hex directions (HexCoordinates.Step) in the order a cover takes them: below, the sides, above. The two
         // orders differ only in which of a pair comes first, so a cover with an odd count tries both.
@@ -87,8 +84,8 @@ namespace BalloonParty.Balloon.Formation
         internal Vector2Int? CoveredHost { get; private set; }
 
         /// <summary>
-        ///     The slot the last plan's ring, spinner or hinge turns about (a hinge's pivot); null after any other
-        ///     shape, or a plan that found no spot.
+        ///     The slot the last plan's ring, spinner, spinning cross or hinge turns about (a hinge's pivot); null
+        ///     after any other shape, or a plan that found no spot.
         /// </summary>
         internal Vector2Int? TurnCentre { get; private set; }
 
@@ -100,7 +97,7 @@ namespace BalloonParty.Balloon.Formation
         ///     the parts before it hold in <paramref name="layout" />, which it then records. The nearest of
         ///     <paramref name="free" /> fill its slots (<paramref name="assignmentsOut" />), as many as it takes; the
         ///     slots left over are for unbreakables called from the spawner (<paramref name="calledOut" />), each
-        ///     counting as the rows it rises. A ring, spinner or hinge also keeps clear every slot it sweeps as it turns, a
+        ///     counting as the rows it rises. A shape that turns also keeps clear every slot it sweeps as it turns, a
         ///     tube needs its middle line open, and a joined tube starts where the last one ends. False when no spot
         ///     fits, or the part asks for a count its shape can't take.
         /// </summary>
@@ -173,7 +170,7 @@ namespace BalloonParty.Balloon.Formation
                 {
                     CoveredHost = chosen.Anchor;
                 }
-                else if (shape is FormationShape.Ring or FormationShape.Spinner or FormationShape.Hinge)
+                else if (FormationTurner.TurnsOnBeat(shape))
                 {
                     TurnCentre = chosen.Anchor;
                 }
@@ -192,7 +189,7 @@ namespace BalloonParty.Balloon.Formation
 
         // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
         // side of its middle, a hinge is its pivot and one to three out, a cover fits round its host, a tube is two lines, a cross two odd diagonals sharing
-        // their middle (5, 9, ...). A template's count is the catalog's
+        // their middle (5, 9, ...), a spinning one only as far out as a spinner reaches. A template's count is the catalog's
         // own word: only the wall check keeps a long row from spanning the board.
         internal static bool TakesCount(FormationShape shape, int count)
         {
@@ -204,8 +201,16 @@ namespace BalloonParty.Balloon.Formation
                 FormationShape.ItemCover => count >= CoverMinMembers && count <= CoverMembers,
                 FormationShape.Tube or FormationShape.SlantedTube => count >= 2 && count % 2 == 0,
                 FormationShape.Cross => count >= 5 && (count - 1) % 4 == 0,
+                FormationShape.SpinningCross => count >= 5 && (count - 1) % 4 == 0
+                                                && ArmOf(shape, count) <= FormationSpinner.Reach,
                 _ => count >= 1,
             };
+        }
+
+        // How far out from the middle a spinner's or a cross's members stand.
+        private static int ArmOf(FormationShape shape, int count)
+        {
+            return shape == FormationShape.Spinner ? count / 2 : (count - 1) / 4;
         }
 
         // The wall as it will stand once the earlier parts are in: their unbreakables off the slots they leave, onto
@@ -253,9 +258,9 @@ namespace BalloonParty.Balloon.Formation
             {
                 _layout.KeepDisc(grid, anchor, 1);
             }
-            else if (shape == FormationShape.Spinner)
+            else if (shape is FormationShape.Spinner or FormationShape.SpinningCross)
             {
-                _layout.KeepDisc(grid, anchor, count / 2);
+                _layout.KeepDisc(grid, anchor, ArmOf(shape, count));
             }
             else if (shape == FormationShape.Hinge)
             {
@@ -288,7 +293,8 @@ namespace BalloonParty.Balloon.Formation
                     CollectRingSpots(grid, candidates, count, lastRow, anchor);
                     break;
                 case FormationShape.Spinner:
-                    CollectSpinnerSpots(grid, candidates, count, lastRow, anchor);
+                case FormationShape.SpinningCross:
+                    CollectSpinnerSpots(grid, shape, candidates, count, lastRow, anchor);
                     break;
                 case FormationShape.Hinge:
                     CollectHingeSpots(grid, candidates, count, lastRow, anchor);
@@ -349,14 +355,14 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // One spot for a centre the spinner can turn all the way round: the cheapest of the three lines through
-        // it. One for each line would fill the few cheapest spots with one centre's three, and the pick among
+        // it, or of a spinning cross's three pairs of them. One for each line would fill the few cheapest spots with one centre's three, and the pick among
         // them would nearly always stand the spinner in the same place.
         private void CollectSpinnerSpots(
-            SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, int lastRow,
-            Vector2Int centre)
+            SlotGrid grid, FormationShape shape, IReadOnlyList<IWriteableFormationMember> candidates, int count,
+            int lastRow, Vector2Int centre)
         {
-            if (!FormationSpinner.IsCentre(grid, centre, count / 2, lastRow, _lastFlatRow)
-                || !SweepsClear(centre, count / 2))
+            var arm = ArmOf(shape, count);
+            if (!FormationSpinner.IsCentre(grid, centre, arm, lastRow, _lastFlatRow) || !SweepsClear(centre, arm))
             {
                 return;
             }
@@ -364,7 +370,7 @@ namespace BalloonParty.Balloon.Formation
             var first = _spots.Count;
             for (var axis = 0; axis < FormationSpinner.Axes; axis++)
             {
-                if (BuildSlots(grid, FormationShape.Spinner, centre, count, lastRow, axis))
+                if (BuildSlots(grid, shape, centre, count, lastRow, axis))
                 {
                     TryAddSpot(grid, candidates, count, centre, axis);
                 }
@@ -755,7 +761,11 @@ namespace BalloonParty.Balloon.Formation
                     break;
 
                 case FormationShape.Cross:
-                    AddCrossSlots(anchor, (count - 1) / 4);
+                    AddCrossSlots(anchor, ArmOf(shape, count), DiagonalAxis);
+                    break;
+
+                case FormationShape.SpinningCross:
+                    AddCrossSlots(anchor, ArmOf(shape, count), variant);
                     break;
             }
 
@@ -781,20 +791,20 @@ namespace BalloonParty.Balloon.Formation
             return true;
         }
 
-        // The anchor is the shared middle: the down-right diagonal from its top end down, then the other's arms.
-        private void AddCrossSlots(Vector2Int middle, int arm)
+        // The line through the shared middle along axis from end to end, then the arms of the next line clockwise.
+        private void AddCrossSlots(Vector2Int middle, int arm, int axis)
         {
             for (var i = -arm; i <= arm; i++)
             {
                 _slots.Add(i < 0
-                    ? FormationSpinner.Out(middle, NorthWest, -i)
-                    : FormationSpinner.Out(middle, SouthEast, i));
+                    ? FormationSpinner.Out(middle, axis + FormationSpinner.Axes, -i)
+                    : FormationSpinner.Out(middle, axis, i));
             }
 
             for (var i = 1; i <= arm; i++)
             {
-                _slots.Add(FormationSpinner.Out(middle, NorthEast, i));
-                _slots.Add(FormationSpinner.Out(middle, SouthWest, i));
+                _slots.Add(FormationSpinner.Out(middle, axis + 1 + FormationSpinner.Axes, i));
+                _slots.Add(FormationSpinner.Out(middle, axis + 1, i));
             }
         }
 

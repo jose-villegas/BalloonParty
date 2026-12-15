@@ -1,5 +1,7 @@
 using System;
 using BalloonParty.Shared.Diagnostics;
+using BalloonParty.UI;
+using Cysharp.Threading.Tasks;
 using UniRx;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,6 +35,9 @@ namespace BalloonParty.Game
         [Tooltip("The Scoreboard balloon, always shown.")]
         [SerializeField] private LaunchBalloonView _scoreboard;
 
+        [Tooltip("The ad mark on the big balloon, shown while Continue plays an ad.")]
+        [SerializeField] private GameObject _adBadge;
+
         private readonly Subject<Unit> _mainPressed = new();
         private readonly Subject<Unit> _startOverPressed = new();
         private readonly Subject<Unit> _settingsPressed = new();
@@ -63,6 +68,15 @@ namespace BalloonParty.Game
             {
                 TradeColours();
                 _traded = saved;
+            }
+        }
+
+        void ILaunchChoiceView.AskForAd(Func<UniTask<bool>> ask)
+        {
+            _main.Balloon.GetComponent<ScaleDownButton>().AskFirst = ask;
+            if (_adBadge != null)
+            {
+                _adBadge.SetActive(true);
             }
         }
 
@@ -99,18 +113,20 @@ namespace BalloonParty.Game
             _scoreboardPressed.OnNext(Unit.Default);
         }
 
-        // The small balloon is a copy of the big one, so their graphics pair up in hierarchy order.
+        // The small balloon is a copy of the big one but for the ad mark, the big one's last child, so their
+        // graphics pair up in hierarchy order.
         private void TradeColours()
         {
             var big = _main.Balloon.GetComponentsInChildren<Graphic>(true);
             var small = _startOver.Balloon.GetComponentsInChildren<Graphic>(true);
-            if (big.Length != small.Length)
+            var marks = _adBadge != null ? _adBadge.GetComponentsInChildren<Graphic>(true).Length : 0;
+            if (big.Length - marks != small.Length)
             {
                 Log.Error("Launch", "The launch balloons aren't copies of one balloon: their colours stay put.", this);
                 return;
             }
 
-            for (var i = 0; i < big.Length; i++)
+            for (var i = 0; i < small.Length; i++)
             {
                 (big[i].color, small[i].color) = (small[i].color, big[i].color);
             }

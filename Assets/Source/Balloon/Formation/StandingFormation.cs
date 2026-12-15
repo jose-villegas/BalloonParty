@@ -53,12 +53,12 @@ namespace BalloonParty.Balloon.Formation
         internal bool HostLit { get; set; }
 
         /// <summary>
-        ///     The slot a ring, a spinner or a hinge turns about: a ring's members hold neighbours of it, a
-        ///     spinner's middle member stands on it, and a hinge's pivot.
+        ///     The slot a ring, a spinner, a spinning cross or a hinge turns about: a ring's members hold neighbours of
+        ///     it, the middle member of a spinner or a cross stands on it, and a hinge's pivot.
         /// </summary>
         internal Vector2Int TurnCentre { get; set; }
 
-        /// <summary>The way a ring, a spinner or a hinge turns on the beat.</summary>
+        /// <summary>The way a formation that turns on the beat is turning.</summary>
         internal bool Clockwise { get; set; }
 
         /// <summary>
