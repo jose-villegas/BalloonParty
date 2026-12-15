@@ -8118,7 +8118,6 @@ MonoBehaviour:
   _retryAdBadge: {fileID: 5420416992162026459}
   _bonusRetryButton: {fileID: 8090000293996829689}
   _panel: {fileID: 7060191294341161049}
-  _primaryButton: {fileID: 6302791899338610689}
   _entranceScale: 0.85
   _entranceSeconds: 0.35
   _entranceOvershoot: 1.3

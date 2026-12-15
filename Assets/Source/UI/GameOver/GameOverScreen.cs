@@ -54,9 +54,6 @@ namespace BalloonParty.UI.GameOver
         [Tooltip("Pops in when the screen shows. Optional.")]
         [SerializeField] private Transform _panel;
 
-        [Tooltip("Pulses now and then while the screen is up, to draw the eye to it. Optional.")]
-        [SerializeField] private Transform _primaryButton;
-
         [SerializeField] [Min(0f)] private float _entranceScale = 0.85f;
         [SerializeField] [Min(0f)] private float _entranceSeconds = 0.35f;
         [SerializeField] [Min(0f)] private float _entranceOvershoot = 1.3f;
@@ -65,6 +62,7 @@ namespace BalloonParty.UI.GameOver
             "dismiss it.")]
         [SerializeField] [Min(0f)] private float _inputGuardSeconds = 0.3f;
 
+        [Tooltip("Seconds before the bonus retry's first pulse (the plain retry's, with no bonus on offer).")]
         [SerializeField] [Min(0f)] private float _pulseDelaySeconds = 1.2f;
         [SerializeField] [Min(0.1f)] private float _pulsePeriodSeconds = 2.5f;
         [SerializeField] [Min(1f)] private float _pulseScale = 1.05f;
@@ -84,10 +82,15 @@ namespace BalloonParty.UI.GameOver
         private bool _claimingRetry;
         private Sequence _entrance;
         private Sequence _pulse;
+        private Transform _pulsing;
 
         // One per shown offer: cancelled when the screen dismisses or navigation leaves GameOver, so an ad
         // still playing can't stage a retry for a screen that's gone.
         private CancellationTokenSource _offerCts;
+
+        // The bonus retry is the one to draw the eye to; the plain retry stands in when there's none to offer.
+        internal UnityEngine.UI.Button PulseButton =>
+            _bonusRetryButton != null && _bonusRetryButton.gameObject.activeSelf ? _bonusRetryButton : _retryButton;
 
         private void Awake()
         {
@@ -228,6 +231,7 @@ namespace BalloonParty.UI.GameOver
                 // A skipped ad leaves the screen up with the same offers.
                 _canvasGroup.interactable = true;
                 ShowRetryOffer(_failureOffers.Current);
+                StartPulse();
                 return;
             }
 
@@ -287,34 +291,46 @@ namespace BalloonParty.UI.GameOver
             }
 
             _entrance.InsertCallback(_inputGuardSeconds, () => _canvasGroup.interactable = !_claimingRetry);
+            StartPulse();
+        }
 
-            if (_primaryButton == null)
+        private void StartPulse()
+        {
+            StopPulse();
+            if (PulseButton == null)
             {
                 return;
             }
 
+            _pulsing = PulseButton.transform;
             var half = Mathf.Min(0.3f, _pulsePeriodSeconds * 0.25f);
             _pulse = DOTween.Sequence().SetUpdate(true).SetLink(gameObject).SetDelay(_pulseDelaySeconds)
-                .Append(_primaryButton.DOScale(_pulseScale, half).SetEase(Ease.InOutSine))
-                .Append(_primaryButton.DOScale(1f, half).SetEase(Ease.InOutSine))
+                .Append(_pulsing.DOScale(_pulseScale, half).SetEase(Ease.InOutSine))
+                .Append(_pulsing.DOScale(1f, half).SetEase(Ease.InOutSine))
                 .AppendInterval(_pulsePeriodSeconds - 2f * half)
                 .SetLoops(-1);
         }
 
+        private void StopPulse()
+        {
+            _pulse?.Kill();
+            _pulse = null;
+            if (_pulsing != null)
+            {
+                _pulsing.localScale = Vector3.one;
+            }
+
+            _pulsing = null;
+        }
+
         private void KillMotion()
         {
+            StopPulse();
             _entrance?.Kill();
-            _pulse?.Kill();
             _entrance = null;
-            _pulse = null;
             if (_panel != null)
             {
                 _panel.localScale = Vector3.one;
-            }
-
-            if (_primaryButton != null)
-            {
-                _primaryButton.localScale = Vector3.one;
             }
         }
 

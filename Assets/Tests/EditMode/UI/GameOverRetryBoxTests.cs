@@ -91,6 +91,14 @@ namespace BalloonParty.Tests.UI
             Assert.That(_retry.gameObject.activeSelf, Is.True);
         }
 
+        [Test]
+        public void ThePulse_IsTheBonusRetrys_AndThePlainOnesWithNoBonusToDeal([Values] bool bonus)
+        {
+            _screen.ShowRetryOffer(new FailureOffer(true, false, -1, bonus, 3, 3));
+
+            Assert.That(_screen.PulseButton, Is.EqualTo(bonus ? _bonus : _retry));
+        }
+
         private static string Text(Object label)
         {
             return new SerializedObject(label).FindProperty("m_text").stringValue;

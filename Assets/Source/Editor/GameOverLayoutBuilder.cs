@@ -180,7 +180,6 @@ namespace BalloonParty.Editor
             fields.FindProperty("_retryPinFill").objectReferenceValue = RetryPins(retry.transform, kit);
             fields.FindProperty("_retryAdBadge").objectReferenceValue = retryAd;
             fields.FindProperty("_panel").objectReferenceValue = panel;
-            fields.FindProperty("_primaryButton").objectReferenceValue = retry.transform;
             fields.ApplyModifiedPropertiesWithoutUndo();
             return null;
         }
