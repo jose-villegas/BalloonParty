@@ -528,15 +528,20 @@ const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
 });
 // How the fruit comes in: each let go from a height of its own between the two above where it rests, all falling at
 // one gravity (frame units per ms squared), so the higher ones land later and bounce higher; keeping this much of its
-// speed at each bounce, and fading in over the first of the fall; let go `apart` ms after the one to its left; its
+// speed at each bounce, and fading in over the first of the fall; let go `apart` ms after the one before it; its
 // shadow's fade and spread as BIRD_SHADOW's.
 const FRUIT_DROP = { apart: 92, heights: [120, 290], gravity: 0.0045, keep: 0.55, fadeIn: 150,
   shadow: { fade: 200, spread: 160 } };
 // All of it runs on one clock, which starts at `slow` of full speed as the counter comes in and picks up evenly to full
 // speed over `pickUp` ms: the first fruit comes seldom and falls and bounces slowly, the last quickly.
 const FRUIT_PACE = { slow: 0.35, pickUp: 1500 };
-const fruitInTurn = [mangoL, mangoR, ...fruit].sort((a, b) => a.at(0.5, 1)[0] - b.at(0.5, 1)[0]);
-// Steps of the golden ratio: spread over the whole range, with no two neighbours near the same height.
+// A scattered number from 0 to 1 for each n, the same every time.
+const hash = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+// They come in a mixed-up order. FRUIT_ORDER picks which: in this one, no two in a row fall side by side.
+const FRUIT_ORDER = 20;
+const fruitInTurn = [mangoL, mangoR, ...fruit].map((p, i) => [hash(i + FRUIT_ORDER), p])
+  .sort(([a], [b]) => a - b).map(([, p]) => p);
+// Steps of the golden ratio: spread over the whole range, with no two in a row from near the same height.
 fruitInTurn.forEach((p, i) => {
   const [low, high] = FRUIT_DROP.heights;
   p.dropFrom = low + (high - low) * (i * 0.618 % 1);
@@ -711,7 +716,6 @@ const crests = Array.from({ length: 7 }, (_, i) => ({ offset: i * CREST_CYCLE / 
   el: svgEl("path", { fill: "none", stroke: "#fffbe8", "stroke-linecap": "round" }, water) }));
 const foam = [0, 1].map(i => ({ phase: i * Math.PI,
   el: svgEl("path", { fill: "none", stroke: "#fffdf2", "stroke-linecap": "round", "stroke-width": 3.4 - i * 1.2 }, water) }));
-const hash = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
 
 function renderWater(t) {
   const glintFill = sparkle("glint"), speckleFill = sparkle("speckle");
@@ -1134,7 +1138,7 @@ function render(t) {
       const u = seg(t, T.signs + i * T.syllable, T.signs + i * T.syllable + 650);
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
-    // The fruit drops in along the ledge one at a time, left to right, from when the counter comes in until the end,
+    // The fruit drops in along the ledge one at a time, here and there, from when the counter comes in until the end,
     // fading in as it starts to fall, and bounces to rest.
     const fruitClock = pickingUp(t - T.counter, FRUIT_PACE);
     for (const [i, p] of fruitInTurn.entries()) {
