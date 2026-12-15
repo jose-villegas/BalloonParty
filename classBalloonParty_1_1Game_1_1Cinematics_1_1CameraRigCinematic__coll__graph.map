@@ -8,7 +8,7 @@
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="535,73,772,91,767,94,536,79"/>
 <area shape="rect" id="Node000005" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicScene.html" title=" " alt="" coords="354,109,580,154"/>
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="594,119,772,108,767,110,596,124"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html" title="The shared cinematic camera driver — all tweens run in unscaled time since segments warp Time...." alt="" coords="770,229,995,274"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html" title="The shared cinematic camera driver — all tweens run on the unscaled clock since segments warp Time...." alt="" coords="770,229,995,274"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="999,275,1200,323,1195,323,999,280"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="418,177,516,205"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="531,198,772,234,767,236,531,203"/>

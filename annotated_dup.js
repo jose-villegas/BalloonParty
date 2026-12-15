@@ -1321,6 +1321,8 @@ var annotated_dup =
         [ "TrueReflectRule", "classBalloonParty_1_1Shared_1_1TrueReflectRule.html", "classBalloonParty_1_1Shared_1_1TrueReflectRule" ],
         [ "UnitCircleAttribute", "classBalloonParty_1_1Shared_1_1UnitCircleAttribute.html", null ],
         [ "UnscaledClock", "classBalloonParty_1_1Shared_1_1UnscaledClock.html", "classBalloonParty_1_1Shared_1_1UnscaledClock" ],
+        [ "UnscaledClockTweenExtensions", "classBalloonParty_1_1Shared_1_1UnscaledClockTweenExtensions.html", "classBalloonParty_1_1Shared_1_1UnscaledClockTweenExtensions" ],
+        [ "UnscaledClockTweens", "classBalloonParty_1_1Shared_1_1UnscaledClockTweens.html", "classBalloonParty_1_1Shared_1_1UnscaledClockTweens" ],
         [ "UpgradeCardText", "classBalloonParty_1_1Shared_1_1UpgradeCardText.html", "classBalloonParty_1_1Shared_1_1UpgradeCardText" ],
         [ "WallLimits", "structBalloonParty_1_1Shared_1_1WallLimits.html", "structBalloonParty_1_1Shared_1_1WallLimits" ],
         [ "XorShift32", "structBalloonParty_1_1Shared_1_1XorShift32.html", "structBalloonParty_1_1Shared_1_1XorShift32" ]

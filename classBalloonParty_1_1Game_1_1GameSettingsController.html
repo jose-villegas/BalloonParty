@@ -109,6 +109,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1GameSettingsController.ht
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pri-types">Private Types</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
@@ -124,7 +125,7 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1GameSettingsController.ht
 <div id="dynsection-0-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-0-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1GameSettingsController__inherit__graph.svg" width="251" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Game_1_1GameSettingsController__inherit__graph.svg" width="319" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <div id="dynsection-1" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-1-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Game.GameSettingsController:</div>
@@ -142,19 +143,35 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a774f734061018f0ecb4ac4231249fd85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19d585d2bc96f251be50549c522523a2" id="r_a19d585d2bc96f251be50549c522523a2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19d585d2bc96f251be50549c522523a2">Start</a> ()</td></tr>
 <tr class="separator:a19d585d2bc96f251be50549c522523a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9e1e92e22ed47d40c62dbca69527d8b0" id="r_a9e1e92e22ed47d40c62dbca69527d8b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9e1e92e22ed47d40c62dbca69527d8b0">Tick</a> ()</td></tr>
+<tr class="separator:a9e1e92e22ed47d40c62dbca69527d8b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-types" name="pri-types"></a>
+Private Types</h2></td></tr>
+<tr class="memitem:a6037c437198b3224ac0761e2b8609a2b" id="r_a6037c437198b3224ac0761e2b8609a2b"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a> { <a class="el" href="#a6037c437198b3224ac0761e2b8609a2ba6adf97f83acf6453d4a6a4b1070f3754">None</a>
+, <a class="el" href="#a6037c437198b3224ac0761e2b8609a2ba1d7b0876294d2e18020bda86302f785c">RestartLevel</a>
+, <a class="el" href="#a6037c437198b3224ac0761e2b8609a2ba0d82790b0612935992bd564a17ce37d6">Quit</a>
+ }</td></tr>
+<tr class="separator:a6037c437198b3224ac0761e2b8609a2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a735521cf6ff72258449296777ce83b10" id="r_a735521cf6ff72258449296777ce83b10"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a735521cf6ff72258449296777ce83b10">CanReset</a> ()</td></tr>
+<tr class="separator:a735521cf6ff72258449296777ce83b10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad107e327caaa0842f4e4580d19739d64" id="r_ad107e327caaa0842f4e4580d19739d64"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad107e327caaa0842f4e4580d19739d64">Close</a> ()</td></tr>
 <tr class="separator:ad107e327caaa0842f4e4580d19739d64"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae30302ed3c50d3492c428822c2f0d351" id="r_ae30302ed3c50d3492c428822c2f0d351"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae30302ed3c50d3492c428822c2f0d351">CloseMenu</a> ()</td></tr>
-<tr class="separator:ae30302ed3c50d3492c428822c2f0d351"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4b7c451ade9d95f07b9d4a5f22615e83" id="r_a4b7c451ade9d95f07b9d4a5f22615e83"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b7c451ade9d95f07b9d4a5f22615e83">Exit</a> (<a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a> exit)</td></tr>
+<tr class="separator:a4b7c451ade9d95f07b9d4a5f22615e83"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2175d366a775f52c1cff337d9a5a4fbb" id="r_a2175d366a775f52c1cff337d9a5a4fbb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2175d366a775f52c1cff337d9a5a4fbb">Leave</a> (<a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a> exit)</td></tr>
+<tr class="separator:a2175d366a775f52c1cff337d9a5a4fbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab76d72a43a85e7b5da4e7e69d4a2be08" id="r_ab76d72a43a85e7b5da4e7e69d4a2be08"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab76d72a43a85e7b5da4e7e69d4a2be08">Open</a> ()</td></tr>
 <tr class="separator:ab76d72a43a85e7b5da4e7e69d4a2be08"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afd52286c6d3fe970dcedf9aab046e22f" id="r_afd52286c6d3fe970dcedf9aab046e22f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afd52286c6d3fe970dcedf9aab046e22f">Quit</a> ()</td></tr>
 <tr class="separator:afd52286c6d3fe970dcedf9aab046e22f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a611686ad4b4d6001222f999b08e33d5d" id="r_a611686ad4b4d6001222f999b08e33d5d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a611686ad4b4d6001222f999b08e33d5d">RestartLevel</a> ()</td></tr>
 <tr class="separator:a611686ad4b4d6001222f999b08e33d5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abdaed6fca4d1d6adc868c2fd780801ad" id="r_abdaed6fca4d1d6adc868c2fd780801ad"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abdaed6fca4d1d6adc868c2fd780801ad">StillApplies</a> (<a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a> exit)</td></tr>
+<tr class="separator:abdaed6fca4d1d6adc868c2fd780801ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
@@ -185,11 +202,41 @@ Private Attributes</h2></td></tr>
 <tr class="separator:abe9742847fd9a2fd04ccc5e3793270fb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a63f07760b9b6760405c9e2dd49e34f1d" id="r_a63f07760b9b6760405c9e2dd49e34f1d"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a63f07760b9b6760405c9e2dd49e34f1d">_view</a></td></tr>
 <tr class="separator:a63f07760b9b6760405c9e2dd49e34f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e614aaf1ee8af28b32c34c0cf72fe24" id="r_a1e614aaf1ee8af28b32c34c0cf72fe24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1e614aaf1ee8af28b32c34c0cf72fe24">_waiting</a></td></tr>
+<tr class="separator:a1e614aaf1ee8af28b32c34c0cf72fe24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The settings menu in play. </p>
-<p>The cog on the score bar opens it (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o...">SettingsMenu</a>: the volumes and the graphics quality, with the run's actions under them) while the game is in play: not over a level's end, a cinematic other than a heart drain, or any other pause. A heart drain is play, and losing hearts is when a player most wants to stop. Open, it pauses the game and holds the world still; closing it lets go of both. Restart level begins the level again as it began (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a>). Quit leaves the run for the launch screen (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html">ILaunchReturn</a>), still paused behind it, until the return to the launch screen puts the game back as it is at boot, which lets go of every pause; Continue there begins the level again. </p>
-</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<p>The cog on the score bar opens it (<a class="el" href="classBalloonParty_1_1Game_1_1SettingsMenu.html" title="What every settings menu does with its settings, for the launch screen&#39;s controller and the game&#39;s: o...">SettingsMenu</a>: the volumes and the graphics quality, with the run's actions under them) at any time the game shows: in play, over a level-up, a card reveal or a loss. Open, it pauses the game and holds the world still, and the ceremonies with it (<a class="el" href="classBalloonParty_1_1Shared_1_1UnscaledClock.html" title="The unscaled clock the game&#39;s ceremonies run on: real time, whatever slow motion is on,...">UnscaledClock</a>); closing it lets go of both. Restart level begins the level again as it began (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html">ILevelRestart</a>). Quit leaves the run for the launch screen (<a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchReturn.html">ILaunchReturn</a>), still paused behind it, until the return to the launch screen puts the game back as it is at boot, which lets go of every pause; Continue there begins the level again. Both reset the run, which a level's end or a loss must not have happen under it while it swaps the board: asked for then, they wait for it to finish. </p>
+</div><h2 class="groupheader">Member Enumeration Documentation</h2>
+<a id="a6037c437198b3224ac0761e2b8609a2b" name="a6037c437198b3224ac0761e2b8609a2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6037c437198b3224ac0761e2b8609a2b">&#9670;&#160;</a></span>RunExit</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">BalloonParty.Game.GameSettingsController.RunExit</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6037c437198b3224ac0761e2b8609a2ba6adf97f83acf6453d4a6a4b1070f3754" name="a6037c437198b3224ac0761e2b8609a2ba6adf97f83acf6453d4a6a4b1070f3754"></a>None&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6037c437198b3224ac0761e2b8609a2ba1d7b0876294d2e18020bda86302f785c" name="a6037c437198b3224ac0761e2b8609a2ba1d7b0876294d2e18020bda86302f785c"></a>RestartLevel&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6037c437198b3224ac0761e2b8609a2ba0d82790b0612935992bd564a17ce37d6" name="a6037c437198b3224ac0761e2b8609a2ba0d82790b0612935992bd564a17ce37d6"></a>Quit&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a0875363cb2a633b561900a5f9cca4f89" name="a0875363cb2a633b561900a5f9cca4f89"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0875363cb2a633b561900a5f9cca4f89">&#9670;&#160;</a></span>GameSettingsController()</h2>
 
@@ -262,8 +309,8 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="ad107e327caaa0842f4e4580d19739d64" name="ad107e327caaa0842f4e4580d19739d64"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad107e327caaa0842f4e4580d19739d64">&#9670;&#160;</a></span>Close()</h2>
+<a id="a735521cf6ff72258449296777ce83b10" name="a735521cf6ff72258449296777ce83b10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a735521cf6ff72258449296777ce83b10">&#9670;&#160;</a></span>CanReset()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -272,7 +319,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void BalloonParty.Game.GameSettingsController.Close </td>
+          <td class="memname">bool BalloonParty.Game.GameSettingsController.CanReset </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -287,8 +334,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="ae30302ed3c50d3492c428822c2f0d351" name="ae30302ed3c50d3492c428822c2f0d351"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae30302ed3c50d3492c428822c2f0d351">&#9670;&#160;</a></span>CloseMenu()</h2>
+<a id="ad107e327caaa0842f4e4580d19739d64" name="ad107e327caaa0842f4e4580d19739d64"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad107e327caaa0842f4e4580d19739d64">&#9670;&#160;</a></span>Close()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -297,7 +344,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void BalloonParty.Game.GameSettingsController.CloseMenu </td>
+          <td class="memname">void BalloonParty.Game.GameSettingsController.Close </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -329,6 +376,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a4b7c451ade9d95f07b9d4a5f22615e83" name="a4b7c451ade9d95f07b9d4a5f22615e83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4b7c451ade9d95f07b9d4a5f22615e83">&#9670;&#160;</a></span>Exit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.GameSettingsController.Exit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a></td>          <td class="paramname"><span class="paramname"><em>exit</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab61c359e7ee6c47b84abfe70bd3e51e2" name="ab61c359e7ee6c47b84abfe70bd3e51e2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab61c359e7ee6c47b84abfe70bd3e51e2">&#9670;&#160;</a></span>IsHeartDrain()</h2>
 
@@ -348,6 +420,31 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a2175d366a775f52c1cff337d9a5a4fbb" name="a2175d366a775f52c1cff337d9a5a4fbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2175d366a775f52c1cff337d9a5a4fbb">&#9670;&#160;</a></span>Leave()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.GameSettingsController.Leave </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a></td>          <td class="paramname"><span class="paramname"><em>exit</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -437,6 +534,48 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">void BalloonParty.Game.GameSettingsController.Start </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abdaed6fca4d1d6adc868c2fd780801ad" name="abdaed6fca4d1d6adc868c2fd780801ad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abdaed6fca4d1d6adc868c2fd780801ad">&#9670;&#160;</a></span>StillApplies()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Game.GameSettingsController.StillApplies </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a></td>          <td class="paramname"><span class="paramname"><em>exit</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a9e1e92e22ed47d40c62dbca69527d8b0" name="a9e1e92e22ed47d40c62dbca69527d8b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e1e92e22ed47d40c62dbca69527d8b0">&#9670;&#160;</a></span>Tick()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.GameSettingsController.Tick </td>
           <td>(</td>
           <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
           <td></td>
@@ -678,6 +817,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1ISettingsMenuView.html">ISettingsMenuView</a> BalloonParty.Game.GameSettingsController._view</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1e614aaf1ee8af28b32c34c0cf72fe24" name="a1e614aaf1ee8af28b32c34c0cf72fe24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e614aaf1ee8af28b32c34c0cf72fe24">&#9670;&#160;</a></span>_waiting</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a6037c437198b3224ac0761e2b8609a2b">RunExit</a> BalloonParty.Game.GameSettingsController._waiting</td>
         </tr>
       </table>
   </td>

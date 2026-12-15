@@ -300,10 +300,10 @@
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html" target="_top" xlink:title="A run saved at a level boundary, so a run the OS killed can be picked up on the next launch.">
-<polygon fill="white" stroke="#666666" points="455,-33.5 303.25,-33.5 303.25,0 455,0 455,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="311.25" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Run.Run</text>
-<text xml:space="preserve" text-anchor="middle" x="379.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Snapshot</text>
+<g id="a_Node000015"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealth.html" target="_top" xlink:title="Read&#45;only view of the player&#39;s hit&#45;point pool.">
+<polygon fill="white" stroke="#666666" points="452.38,-33.5 305.88,-33.5 305.88,0 452.38,0 452.38,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="313.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Health.</text>
+<text xml:space="preserve" text-anchor="middle" x="379.12" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">IPlayerHealth</text>
 </a>
 </g>
 </g>
@@ -311,11 +311,11 @@
 <g id="edge17_Node000001_Node000015" class="edge">
 <title>Node15&#45;&gt;Node1</title>
 <g id="a_edge17_Node000001_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M466.95,-12.66C498.49,-15.26 532.68,-23.3 558.5,-43 623.28,-92.43 643.72,-196.62 649.41,-237.64"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="467.18,-9.16 456.98,-12.03 466.74,-16.15 467.18,-9.16"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M464.1,-12.44C496.41,-14.78 531.9,-22.7 558.5,-43 623.28,-92.43 643.72,-196.62 649.41,-237.64"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="464.51,-8.95 454.33,-11.91 464.13,-15.94 464.51,-8.95"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="522.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _pendingLoss</text>
+<text xml:space="preserve" text-anchor="middle" x="522.5" y="-46.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _health</text>
 </g>
 </g>
 </svg>

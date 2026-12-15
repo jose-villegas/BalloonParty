@@ -1,5 +1,6 @@
 var NAVTREEINDEX56 =
 {
+"classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a7255b9dffe6a183d8bb96728a4de76ef":[6,0,0,5,23,1],
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a742f92037ba47ababa00a3f8758e07ec":[5,0,0,5,23,3],
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a742f92037ba47ababa00a3f8758e07ec":[6,0,0,5,23,3],
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a77d9ab5d5d4d79ed5fb3ac6f26c35814":[5,0,0,5,23,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX56 =
 "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a92f114ddb8cb3f62d7b35147669f1b6f":[6,0,0,5,27,28],
 "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a951be48d5ed27143f89375a5f603721c":[5,0,0,5,27,1],
 "classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a951be48d5ed27143f89375a5f603721c":[6,0,0,5,27,1],
-"classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a9695c269f7279d42ae750d0e3591bb0a":[5,0,0,5,27,61],
-"classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a9695c269f7279d42ae750d0e3591bb0a":[6,0,0,5,27,61]
+"classBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder.html#a9695c269f7279d42ae750d0e3591bb0a":[5,0,0,5,27,61]
 };

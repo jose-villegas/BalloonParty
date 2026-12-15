@@ -2,7 +2,7 @@ var searchData=
 [
   ['gamehaptics_0',['GameHaptics',['../classBalloonParty_1_1Haptics_1_1GameHaptics.html#a66016fdf0821561aa3d14a60ec0b90cd',1,'BalloonParty.Haptics.GameHaptics.GameHaptics(IVibrationStore store, IHapticsSettings settings)'],['../classBalloonParty_1_1Haptics_1_1GameHaptics.html#aa125c42a05069bd596227a12b4931280',1,'BalloonParty.Haptics.GameHaptics.GameHaptics(IVibrationStore store, IHapticsSettings settings, DeviceHaptics haptics, Func&lt; double &gt; clock)']]],
   ['gameoverlosscinematic_1',['GameOverLossCinematic',['../classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a515c7f43749f4fb720eec76eccdac68b',1,'BalloonParty::Game::Cinematics::GameOverLossCinematic']]],
-  ['gameovermessage_2',['GameOverMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a865c527982a4225378ba9022fb937a0a',1,'BalloonParty::Shared::Messages::GameOverMessage']]],
+  ['gameovermessage_2',['GameOverMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a5ba7867532d4a3d61b082b9fb1ad7418',1,'BalloonParty::Shared::Messages::GameOverMessage']]],
   ['gameoverquitcontroller_3',['GameOverQuitController',['../classBalloonParty_1_1Game_1_1GameOverQuitController.html#a0b42fa57310ba2eb14d1e4bc76d204f6',1,'BalloonParty::Game::GameOverQuitController']]],
   ['gamepaletteadapter_4',['GamePaletteAdapter',['../classBalloonParty_1_1Editor_1_1GamePaletteAdapter.html#a6d8c7515b4ef777ea489085f016fd163',1,'BalloonParty::Editor::GamePaletteAdapter']]],
   ['gameplaymetricsservice_5',['GameplayMetricsService',['../classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a41e199719b3cc253f5b9c17f25c5a12d',1,'BalloonParty::Game::Telemetry::GameplayMetricsService']]],

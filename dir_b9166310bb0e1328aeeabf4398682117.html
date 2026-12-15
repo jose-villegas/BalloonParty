@@ -172,7 +172,7 @@ Theme</h1>
 <h1><a class="anchor" id="autotoc_md1340"></a>
 Interactions</h1>
 <ul>
-<li><b><code>GameOverMessage</code></b> — published by <code>RunController.EndRun</code> (see <code>Game/Run/</code>); carries the final level/score. Populates the labels and starts the loss cinematic; the screen reveals once the cinematic opens <code>GameOverPresentationGate</code>. A run killed on this screen comes back to it on the next launch: <code>RunController.RestoreLoss</code> publishes the message again with <code>Restored</code> set, the cinematic opens the gate without its beat, and the screen shows the same offer (the run's retries used are restored with it).</li>
+<li><b><code>GameOverMessage</code></b> — published by <code>RunController.EndRun</code> (see <code>Game/Run/</code>); carries the final level/score. Populates the labels and starts the loss cinematic; the screen reveals once the cinematic opens <code>GameOverPresentationGate</code>. A run left on this screen (Quit, or the app closed) is continued from the launch screen as a retry of its level (<code><a class="el" href="Game_2Run_2README_8md.html">Game/Run/README.md</a></code>), not brought back here.</li>
 <li><b><code>GameOverDismissedMessage</code></b> — published by the screen on Restart; <code>GameOverLossCinematic</code> plays the restore in response and restarts the run when it ends.</li>
 <li><b><code>IRunMeta</code></b> — read for best level/score (the only cross-run persisted progression).</li>
 <li><b><code>RunController</code></b> — <code>RestartRun</code> (invoked by the cinematic at the restore's end, not the button) clears the board and re-spawns a fresh run.</li>

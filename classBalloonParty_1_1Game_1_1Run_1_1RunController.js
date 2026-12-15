@@ -6,7 +6,6 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunController =
     [ "OnNavigationChanged", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a2b731e601e13d9caea5dd3faa80064fb", null ],
     [ "ResetRunState", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a6f2d75ee0486fcacd4bf7bc763c5e6f8", null ],
     [ "RestartRun", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a70ad4bf4c0af13fe1dd4ab0ffbc6716b", null ],
-    [ "RestoreLoss", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a50331342682ccf3f2a425c3ce2bed9bd", null ],
     [ "ResumeRun", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#aba6f8e2be2cfa36b982a0e480ee7ae92", null ],
     [ "ReturnToLaunch", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a19d6b84226ed11d283a64457136d1dfe", null ],
     [ "Start", "classBalloonParty_1_1Game_1_1Run_1_1RunController.html#a518c1dfd29c98c87fdac2ce77d6af9aa", null ],

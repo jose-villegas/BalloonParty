@@ -152,7 +152,7 @@
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html" target="_top" xlink:title="The shared cinematic camera driver — all tweens run in unscaled time since segments warp Time....">
+<g id="a_Node000009"><a xlink:href="classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html" target="_top" xlink:title="The shared cinematic camera driver — all tweens run on the unscaled clock since segments warp Time....">
 <polygon fill="white" stroke="#666666" points="774.75,-353.5 605.75,-353.5 605.75,-320 774.75,-320 774.75,-353.5"/>
 <text xml:space="preserve" text-anchor="start" x="613.75" y="-340" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Cinematics.</text>
 <text xml:space="preserve" text-anchor="middle" x="690.25" y="-327.25" font-family="Helvetica,sans-Serif" font-size="10.00">CinematicCameraRig</text>

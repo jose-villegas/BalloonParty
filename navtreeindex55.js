@@ -1,5 +1,6 @@
 var NAVTREEINDEX55 =
 {
+"classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa27b966c39735533a8751e76b19f3033":[6,0,0,5,1,6,6],
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa4b1f2fcbc4562de237e5699d55e455c":[5,0,0,5,1,6,12],
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa4b1f2fcbc4562de237e5699d55e455c":[6,0,0,5,1,6,12],
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa8edd8d501199f9ec0068094b554a110":[5,0,0,5,1,6,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX55 =
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a69e4a963ec4619d7dad684a7c57a531e":[6,0,0,5,23,6],
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a6d85bc44de04b9ae60c9e57f42c11e4f":[5,0,0,5,23,11],
 "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a6d85bc44de04b9ae60c9e57f42c11e4f":[6,0,0,5,23,11],
-"classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a7255b9dffe6a183d8bb96728a4de76ef":[5,0,0,5,23,1],
-"classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a7255b9dffe6a183d8bb96728a4de76ef":[6,0,0,5,23,1]
+"classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a7255b9dffe6a183d8bb96728a4de76ef":[5,0,0,5,23,1]
 };

@@ -129,8 +129,6 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a10870003b465739bdff339d18bde00d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2598bef228c0ec51703af198f080e968" id="r_a2598bef228c0ec51703af198f080e968"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2598bef228c0ec51703af198f080e968">Clocked</a></td></tr>
 <tr class="separator:a2598bef228c0ec51703af198f080e968"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b8f01a5da1dd8d914d173e414d1f991" id="r_a9b8f01a5da1dd8d914d173e414d1f991"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b8f01a5da1dd8d914d173e414d1f991">FinalScore</a></td></tr>
-<tr class="separator:a9b8f01a5da1dd8d914d173e414d1f991"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1526c6af61da1e6793a6efd36fb6686f" id="r_a1526c6af61da1e6793a6efd36fb6686f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1526c6af61da1e6793a6efd36fb6686f">FreeCardsDealt</a></td></tr>
 <tr class="separator:a1526c6af61da1e6793a6efd36fb6686f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5b9ee481326236c4a6b7c2a70c88e8d0" id="r_a5b9ee481326236c4a6b7c2a70c88e8d0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5b9ee481326236c4a6b7c2a70c88e8d0">Hearts</a></td></tr>
@@ -152,6 +150,9 @@ Public Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
+<tr class="memitem:af58cedfcab473f4ea643b9305f03242f" id="r_af58cedfcab473f4ea643b9305f03242f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af58cedfcab473f4ea643b9305f03242f">SpendRetry</a> (int hearts)</td></tr>
+<tr class="memdesc:af58cedfcab473f4ea643b9305f03242f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Turns a run saved on the game-over screen into the start of the level it was lost on, as Try again there would: <em>hearts</em>  back, one more retry used.  <br /></td></tr>
+<tr class="separator:af58cedfcab473f4ea643b9305f03242f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8bff0da0bfd634f76fa0a97b67e27f8" id="r_ab8bff0da0bfd634f76fa0a97b67e27f8"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8bff0da0bfd634f76fa0a97b67e27f8">ToJson</a> ()</td></tr>
 <tr class="separator:ab8bff0da0bfd634f76fa0a97b67e27f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -173,7 +174,7 @@ Private Member Functions</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A run saved at a level boundary, so a run the OS killed can be picked up on the next launch. </p>
-<p>It holds what the saved level began with (score, hearts, cards), the run's seed and the retries it has used, so resuming plays that level as its retry would, without spending a retry. Saved on the game-over screen, it brings that screen back instead, with the same offer. </p>
+<p>It holds what the saved level began with (score, hearts, cards), the run's seed and the retries it has used, so resuming plays that level as its retry would, without spending a retry. Saved on the game-over screen, the level was lost, and resuming it spends the retry (<a class="el" href="#af58cedfcab473f4ea643b9305f03242f" title="Turns a run saved on the game-over screen into the start of the level it was lost on,...">SpendRetry</a>). </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae01db99c7f53c39bda758d78dbe166cb" name="ae01db99c7f53c39bda758d78dbe166cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae01db99c7f53c39bda758d78dbe166cb">&#9670;&#160;</a></span>IsValid()</h2>
@@ -197,6 +198,33 @@ Private Member Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="af58cedfcab473f4ea643b9305f03242f" name="af58cedfcab473f4ea643b9305f03242f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af58cedfcab473f4ea643b9305f03242f">&#9670;&#160;</a></span>SpendRetry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.Run.RunSnapshot.SpendRetry </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>hearts</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Turns a run saved on the game-over screen into the start of the level it was lost on, as Try again there would: <em>hearts</em>  back, one more retry used. </p>
 
 </div>
 </div>
@@ -318,20 +346,6 @@ Private Member Functions</h2></td></tr>
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
   </tr>
 </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a9b8f01a5da1dd8d914d173e414d1f991" name="a9b8f01a5da1dd8d914d173e414d1f991"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9b8f01a5da1dd8d914d173e414d1f991">&#9670;&#160;</a></span>FinalScore</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int BalloonParty.Game.Run.RunSnapshot.FinalScore</td>
-        </tr>
-      </table>
 </div><div class="memdoc">
 
 </div>

@@ -54,7 +54,7 @@ var searchData=
   ['gameoverlosscinematic_51',['GameOverLossCinematic',['../classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html',1,'BalloonParty.Game.Cinematics.GameOverLossCinematic'],['../classBalloonParty_1_1Game_1_1Cinematics_1_1GameOverLossCinematic.html#a515c7f43749f4fb720eec76eccdac68b',1,'BalloonParty.Game.Cinematics.GameOverLossCinematic.GameOverLossCinematic()']]],
   ['gameoverlosscinematic_2ecs_52',['GameOverLossCinematic.cs',['../GameOverLossCinematic_8cs.html',1,'']]],
   ['gameoverlossrestore_53',['GameOverLossRestore',['../namespaceBalloonParty_1_1Shared_1_1GameState.html#a215f59d6ae03f95cde0cf7bc71abdd3ea292dd954ef4b0f7bcd509aa693d73abb',1,'BalloonParty::Shared::GameState']]],
-  ['gameovermessage_54',['GameOverMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html',1,'BalloonParty.Shared.Messages.GameOverMessage'],['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a865c527982a4225378ba9022fb937a0a',1,'BalloonParty.Shared.Messages.GameOverMessage.GameOverMessage()']]],
+  ['gameovermessage_54',['GameOverMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html',1,'BalloonParty.Shared.Messages.GameOverMessage'],['../structBalloonParty_1_1Shared_1_1Messages_1_1GameOverMessage.html#a5ba7867532d4a3d61b082b9fb1ad7418',1,'BalloonParty.Shared.Messages.GameOverMessage.GameOverMessage()']]],
   ['gameovermessage_2ecs_55',['GameOverMessage.cs',['../GameOverMessage_8cs.html',1,'']]],
   ['gameoverpresentationgate_56',['GameOverPresentationGate',['../classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html',1,'BalloonParty::Game::Run']]],
   ['gameoverpresentationgate_2ecs_57',['GameOverPresentationGate.cs',['../GameOverPresentationGate_8cs.html',1,'']]],

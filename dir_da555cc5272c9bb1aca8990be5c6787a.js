@@ -54,6 +54,7 @@ var dir_da555cc5272c9bb1aca8990be5c6787a =
     [ "TrueReflectRule.cs", "TrueReflectRule_8cs.html", "TrueReflectRule_8cs" ],
     [ "UnitCircleAttribute.cs", "UnitCircleAttribute_8cs.html", "UnitCircleAttribute_8cs" ],
     [ "UnscaledClock.cs", "UnscaledClock_8cs.html", "UnscaledClock_8cs" ],
+    [ "UnscaledClockTweens.cs", "UnscaledClockTweens_8cs.html", "UnscaledClockTweens_8cs" ],
     [ "UpgradeCardText.cs", "UpgradeCardText_8cs.html", "UpgradeCardText_8cs" ],
     [ "WallLimits.cs", "WallLimits_8cs.html", "WallLimits_8cs" ],
     [ "XorShift32.cs", "XorShift32_8cs.html", "XorShift32_8cs" ]

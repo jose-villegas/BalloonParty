@@ -285,7 +285,7 @@ var searchData=
   ['existing_20systems_282',['13.6 Integration points (existing systems)',['../plan_future_ideas.html#autotoc_md634',1,'']]],
   ['exists_20verified_202026_2011_2010_283',['What exists (verified 2026-11-10)',['../plan_water_scenario.html#autotoc_md1081',1,'']]],
   ['exists_20verified_202026_2011_2018_284',['What exists (verified 2026-11-18)',['../plan_ripe_bubble_cluster.html#autotoc_md994',1,'']]],
-  ['exit_285',['Exit',['../classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a8c8a6fea98ad336c6b6db99c683b7f8cafef46e5063ce3dc78b8ae64fa474241d',1,'BalloonParty::UI::Score::ProgressNotice']]],
+  ['exit_285',['Exit',['../classBalloonParty_1_1Game_1_1GameSettingsController.html#a4b7c451ade9d95f07b9d4a5f22615e83',1,'BalloonParty.Game.GameSettingsController.Exit()'],['../classBalloonParty_1_1UI_1_1Score_1_1ProgressNotice.html#a8c8a6fea98ad336c6b6db99c683b7f8cafef46e5063ce3dc78b8ae64fa474241d',1,'BalloonParty.UI.Score.ProgressNotice.Exit']]],
   ['exitby_286',['ExitBy',['../structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Flight.html#aa3e8ca64a0db06d08d23e7660e14fe76',1,'BalloonParty::Editor::CardRevealBuilder::Flight']]],
   ['exitspin_287',['ExitSpin',['../structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Flight.html#a976aa24c9ed82cc7aec123c26bfdf19d',1,'BalloonParty::Editor::CardRevealBuilder::Flight']]],
   ['expand_288',['Expand',['../classBalloonParty_1_1Balloon_1_1Controller_1_1PressurePropagation.html#aec70dc65a4ab1233a16f553738dac42f',1,'BalloonParty.Balloon.Controller.PressurePropagation.Expand()'],['../classBalloonParty_1_1UI_1_1Danger_1_1DangerGradientView.html#a2bd387f25c8338e8debfd1f1b717aed7',1,'BalloonParty.UI.Danger.DangerGradientView.Expand()']]],

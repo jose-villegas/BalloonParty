@@ -108,6 +108,7 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1UnscaledClock.html','')
 
 <div class="header">
   <div class="summary">
+<a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
 <a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Shared_1_1UnscaledClock-members.html">List of all members</a>  </div>
@@ -115,9 +116,15 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1UnscaledClock.html','')
 </div><!--header-->
 <div class="contents">
 
-<p>The unscaled clock as a recording sees it.  
+<p>The unscaled clock the game's ceremonies run on: real time, whatever slow motion is on, except that it stands still while the settings menu is open (<a class="el" href="#a0279f4bfc42a70e8282542830f7e5e1d" title="Stops the clock, or lets it run on from where it stopped. Only the time-scale service calls it.">Hold</a>), so a level-up, its camera and a card reveal wait for the player to come back.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
+Static Package Functions</h2></td></tr>
+<tr class="memitem:a0279f4bfc42a70e8282542830f7e5e1d" id="r_a0279f4bfc42a70e8282542830f7e5e1d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0279f4bfc42a70e8282542830f7e5e1d">Hold</a> (bool held)</td></tr>
+<tr class="memdesc:a0279f4bfc42a70e8282542830f7e5e1d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stops the clock, or lets it run on from where it stopped. Only the time-scale service calls it.  <br /></td></tr>
+<tr class="separator:a0279f4bfc42a70e8282542830f7e5e1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
 <tr class="memitem:a6e5b610542a940258f96317f8766a392" id="r_a6e5b610542a940258f96317f8766a392"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e5b610542a940258f96317f8766a392">DeltaTime</a><code> [get]</code></td></tr>
@@ -131,11 +138,43 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a924fb1a05b9b686218a3e487c4ca6182"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a19f388c042ad22b291d2cb0bc03e0673" id="r_a19f388c042ad22b291d2cb0bc03e0673"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19f388c042ad22b291d2cb0bc03e0673">_frame</a> = -1</td></tr>
 <tr class="separator:a19f388c042ad22b291d2cb0bc03e0673"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3063805d65d1d4812e204904d4061448" id="r_a3063805d65d1d4812e204904d4061448"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3063805d65d1d4812e204904d4061448">_held</a></td></tr>
+<tr class="separator:a3063805d65d1d4812e204904d4061448"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fb53596b4f8b2d020576c679eeba5d7" id="r_a4fb53596b4f8b2d020576c679eeba5d7"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fb53596b4f8b2d020576c679eeba5d7">_heldAt</a></td></tr>
+<tr class="separator:a4fb53596b4f8b2d020576c679eeba5d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The unscaled clock as a recording sees it. </p>
-<p>While a recording fixes each frame's length (Time.captureDeltaTime) and takes longer than that to make each frame, game time keeps to the recording but Time.unscaledTime runs on at real time, so what plays on it would race through the recording. Here a recorded frame lasts its fixed length on this clock too; otherwise it is Time.unscaledTime. A frame no one reads the clock on while recording isn't taken off it. </p>
-</div><h2 class="groupheader">Member Data Documentation</h2>
+<div class="textblock"><p>The unscaled clock the game's ceremonies run on: real time, whatever slow motion is on, except that it stands still while the settings menu is open (<a class="el" href="#a0279f4bfc42a70e8282542830f7e5e1d" title="Stops the clock, or lets it run on from where it stopped. Only the time-scale service calls it.">Hold</a>), so a level-up, its camera and a card reveal wait for the player to come back. </p>
+<p>A recording sees it too: while one fixes each frame's length (Time.captureDeltaTime) and takes longer than that to make each frame, game time keeps to the recording but Time.unscaledTime runs on at real time, so what plays on it would race through the recording. Here a recorded frame lasts its fixed length on this clock too; otherwise it is Time.unscaledTime. A frame no one reads the clock on while recording isn't taken off it. </p>
+</div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0279f4bfc42a70e8282542830f7e5e1d" name="a0279f4bfc42a70e8282542830f7e5e1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0279f4bfc42a70e8282542830f7e5e1d">&#9670;&#160;</a></span>Hold()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Shared.UnscaledClock.Hold </td>
+          <td>(</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>held</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Stops the clock, or lets it run on from where it stopped. Only the time-scale service calls it. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
 <a id="a924fb1a05b9b686218a3e487c4ca6182" name="a924fb1a05b9b686218a3e487c4ca6182"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a924fb1a05b9b686218a3e487c4ca6182">&#9670;&#160;</a></span>_ahead</h2>
 
@@ -169,6 +208,50 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int BalloonParty.Shared.UnscaledClock._frame = -1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3063805d65d1d4812e204904d4061448" name="a3063805d65d1d4812e204904d4061448"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3063805d65d1d4812e204904d4061448">&#9670;&#160;</a></span>_held</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Shared.UnscaledClock._held</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fb53596b4f8b2d020576c679eeba5d7" name="a4fb53596b4f8b2d020576c679eeba5d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fb53596b4f8b2d020576c679eeba5d7">&#9670;&#160;</a></span>_heldAt</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Shared.UnscaledClock._heldAt</td>
         </tr>
       </table>
   </td>

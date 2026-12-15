@@ -1,5 +1,6 @@
 var NAVTREEINDEX68 =
 {
+"classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#ae7dabc699eb5b434cca4ebf24219e9ac":[6,0,0,6,2,15,25],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#af1e6877cae263a3581b9c12e98917807":[5,0,0,6,2,15,0],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#af1e6877cae263a3581b9c12e98917807":[6,0,0,6,2,15,0],
 "classBalloonParty_1_1Game_1_1Cinematics_1_1LevelUpCinematic.html#af3ab11b62290ff37eabf3d6374eeccf4":[5,0,0,6,2,15,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX68 =
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a85b0d206de84f18fbff1ba830a293409":[6,0,0,6,20,4],
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a8615beecef807f85525d41aa4ed1b228":[5,0,0,6,20,6],
 "classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a8615beecef807f85525d41aa4ed1b228":[6,0,0,6,20,6],
-"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a96ea7d3372e36728938f4ad85c6376e5":[5,0,0,6,20,14],
-"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a96ea7d3372e36728938f4ad85c6376e5":[6,0,0,6,20,14]
+"classBalloonParty_1_1Game_1_1GameScopeRegistration.html#a96ea7d3372e36728938f4ad85c6376e5":[5,0,0,6,20,14]
 };

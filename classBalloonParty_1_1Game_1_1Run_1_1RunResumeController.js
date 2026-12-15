@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Game_1_1Run_1_1RunResumeController =
 [
-    [ "RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a97b3c019605bacfdddb87c6fe12a3b86", null ],
+    [ "RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a3e675de7ef8d64643ba193be4db686ba", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#afb10a6dc42af9603a962e42334f8ccdd", null ],
     [ "OnNavigationChanged", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a605fcb450d15667362111fd649b01fb5", null ],
     [ "OnRequested", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a000572a9341bad858b7a745cfa788d5b", null ],
@@ -8,10 +8,10 @@ var classBalloonParty_1_1Game_1_1Run_1_1RunResumeController =
     [ "RestartLevel", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a9a73c7efdf90ca8c733f5aada2f6d9d3", null ],
     [ "Start", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a34bcef22f6c7fd22ef7ed6f0bf44debd", null ],
     [ "Tick", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a15fef2181332eb767c06635074179a82", null ],
+    [ "_health", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a7ce3f3367a764a94422ab563765a8c86", null ],
     [ "_keepSave", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a70fd3ac52e7d527622933a745b807ea6", null ],
     [ "_leftLaunch", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a186a9eb96229031764ac2bd79d52b9f3", null ],
     [ "_navigation", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a41b5108a42fa622055a8aca628563d15", null ],
-    [ "_pendingLoss", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a5deab94ca3b48273db908df895179361", null ],
     [ "_request", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a78889732a9564c932dd40687cf93f89d", null ],
     [ "_resumed", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#ac031d0e96615e23ffabcda9f02f6b4b8", null ],
     [ "_returnPending", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html#a0e267451937248440c232e49aece5acc", null ],

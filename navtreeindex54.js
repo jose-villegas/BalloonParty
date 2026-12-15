@@ -1,5 +1,6 @@
 var NAVTREEINDEX54 =
 {
+"classBalloonParty_1_1Editor_1_1CheatsInReleaseToggle.html#a4ce4b1bdeb78438899f4ef8a53527095":[6,0,0,5,17,1],
 "classBalloonParty_1_1Editor_1_1CheatsInReleaseToggle.html#a841029c24ea35179bd3d696391cdc0b5":[5,0,0,5,17,4],
 "classBalloonParty_1_1Editor_1_1CheatsInReleaseToggle.html#a841029c24ea35179bd3d696391cdc0b5":[6,0,0,5,17,4],
 "classBalloonParty_1_1Editor_1_1CheatsInReleaseToggle.html#ad2623546e6093dc421040bcb8336a5e0":[5,0,0,5,17,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX54 =
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#a85b9ed53ddf9101146ad9b5094a283c6":[6,0,0,5,1,6,20],
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#a964f750d6770ac10d75f78e2033ef03e":[5,0,0,5,1,6,27],
 "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#a964f750d6770ac10d75f78e2033ef03e":[6,0,0,5,1,6,27],
-"classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa27b966c39735533a8751e76b19f3033":[5,0,0,5,1,6,6],
-"classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa27b966c39735533a8751e76b19f3033":[6,0,0,5,1,6,6]
+"classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule.html#aa27b966c39735533a8751e76b19f3033":[5,0,0,5,1,6,6]
 };

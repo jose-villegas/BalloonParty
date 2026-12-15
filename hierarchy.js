@@ -1486,6 +1486,7 @@ var hierarchy =
       [ "BalloonParty.Balloon.Spawner.SpawnClock", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html", null ],
       [ "BalloonParty.Game.CardReveal.CardRevealBoardHold", "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicDirector", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicDirector.html", null ],
+      [ "BalloonParty.Game.GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html", null ],
       [ "BalloonParty.Game.HeadsUp.HeadsUpService", "classBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpService.html", null ],
       [ "BalloonParty.Game.LaunchDisturbanceStamp", "classBalloonParty_1_1Game_1_1LaunchDisturbanceStamp.html", null ],
       [ "BalloonParty.Game.Level.LevelController", "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html", null ],
@@ -1505,6 +1506,7 @@ var hierarchy =
       [ "BalloonParty.Shared.SceneLight.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", null ],
       [ "BalloonParty.Shared.SceneLight.TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", null ],
       [ "BalloonParty.Shared.Thermal.ThermalFrameRateGovernor", "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html", null ],
+      [ "BalloonParty.Shared.UnscaledClockTweens", "classBalloonParty_1_1Shared_1_1UnscaledClockTweens.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.MushroomSporeRouter", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html", null ],
       [ "BalloonParty.Thrower.ThrowerController", "classBalloonParty_1_1Thrower_1_1ThrowerController.html", null ]
     ] ],
@@ -2199,6 +2201,7 @@ var hierarchy =
     [ "BalloonParty.Balloon.Formation.TurnArc", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html", null ],
     [ "BalloonParty.Editor.UiTheme", "classBalloonParty_1_1Editor_1_1UiTheme.html", null ],
     [ "BalloonParty.Shared.UnscaledClock", "classBalloonParty_1_1Shared_1_1UnscaledClock.html", null ],
+    [ "BalloonParty.Shared.UnscaledClockTweenExtensions", "classBalloonParty_1_1Shared_1_1UnscaledClockTweenExtensions.html", null ],
     [ "BalloonParty.Shared.Messages.UpgradeCardHeldMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1UpgradeCardHeldMessage.html", null ],
     [ "BalloonParty.Editor.UpgradeCardSlotBuilder", "classBalloonParty_1_1Editor_1_1UpgradeCardSlotBuilder.html", null ],
     [ "BalloonParty.Shared.UpgradeCardText", "classBalloonParty_1_1Shared_1_1UpgradeCardText.html", null ],

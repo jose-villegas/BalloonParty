@@ -29,6 +29,6 @@
 <area shape="poly" id="edge14_Node000009_Node000013" title=" " alt="" coords="243,356,307,374,369,399,393,416,422,430,417,431,390,421,366,404,305,379,244,361"/>
 <area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html" title="Read surface of the player&#39;s progression through levels." alt="" coords="31,383,219,428"/>
 <area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="234,416,411,439,407,442,234,422"/>
-<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html" title="A run saved at a level boundary, so a run the OS killed can be picked up on the next launch." alt="" coords="410,594,612,638"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="628,619,691,607,721,596,748,579,778,551,802,519,822,483,838,446,859,375,869,323,873,320,864,376,843,448,827,486,807,522,782,555,752,583,724,600,693,612,628,624"/>
+<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealth.html" title="Read&#45;only view of the player&#39;s hit&#45;point pool." alt="" coords="413,594,608,638"/>
+<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="624,619,689,608,720,596,748,579,778,551,802,519,822,483,838,446,859,375,869,323,873,320,864,376,843,448,827,486,807,522,782,555,752,583,723,601,691,613,624,624"/>
 </map>

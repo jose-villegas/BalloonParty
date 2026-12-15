@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.Cinematics.CinematicCameraRig" name="BalloonParty.Game.Cinematics.CinematicCameraRig">
-<area shape="rect" id="Node000001" title="The shared cinematic camera driver — all tweens run in unscaled time since segments warp Time...." alt="" coords="5,225,231,269"/>
+<area shape="rect" id="Node000001" title="The shared cinematic camera driver — all tweens run on the unscaled clock since segments warp Time...." alt="" coords="5,225,231,269"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="12,124,109,151"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,163,109,224,104,225,73,167"/>
 <area shape="rect" id="Node000003" href="$classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController.html" title=" " alt="" coords="133,115,362,160"/>

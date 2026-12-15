@@ -1,5 +1,6 @@
 var NAVTREEINDEX24 =
 {
+"classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a27302135e846a67488416839114c7fda":[6,0,0,1,4,11,5],
 "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a29ee069e745e2870e4558a1cf65b9955":[5,0,0,1,4,11,14],
 "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a29ee069e745e2870e4558a1cf65b9955":[6,0,0,1,4,11,14],
 "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html#a3004b2b048c0f4190bb8bdb6b1bd1385":[5,0,0,1,4,11,19],
@@ -248,6 +249,5 @@ var NAVTREEINDEX24 =
 "classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#aef156815c27e41ff53a73197fa887cf4":[6,0,0,1,5,5,25],
 "classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#aef884ac4227021458f887a4a222d3841":[5,0,0,1,5,5,17],
 "classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#aef884ac4227021458f887a4a222d3841":[6,0,0,1,5,5,17],
-"classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#af5ea099a1ddeb42624c0a65a9919dd58":[5,0,0,1,5,5,0],
-"classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#af5ea099a1ddeb42624c0a65a9919dd58":[6,0,0,1,5,5,0]
+"classBalloonParty_1_1Balloon_1_1Type_1_1RainbowBalloonVariant.html#af5ea099a1ddeb42624c0a65a9919dd58":[5,0,0,1,5,5,0]
 };
