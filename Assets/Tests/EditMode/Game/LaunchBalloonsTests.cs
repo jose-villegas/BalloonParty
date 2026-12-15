@@ -824,16 +824,20 @@ namespace BalloonParty.Tests.Game
             return default;
         }
 
-        private static Color[] ColoursOf(LaunchBalloonView view)
+        // The balloon's own, not the ad mark's on the big one.
+        private Color[] ColoursOf(LaunchBalloonView view)
         {
-            var graphics = view.Balloon.GetComponentsInChildren<Graphic>(true);
-            var colours = new Color[graphics.Length];
-            for (var i = 0; i < graphics.Length; i++)
+            var mark = Reference<GameObject>(_choice, "_adBadge").transform;
+            var colours = new List<Color>();
+            foreach (var graphic in view.Balloon.GetComponentsInChildren<Graphic>(true))
             {
-                colours[i] = graphics[i].color;
+                if (!graphic.transform.IsChildOf(mark))
+                {
+                    colours.Add(graphic.color);
+                }
             }
 
-            return colours;
+            return colours.ToArray();
         }
 
         private static T Reference<T>(Object owner, string field) where T : Object
