@@ -14,7 +14,8 @@
         "Unity.TextMeshPro",
         "Shared.Leaderboards",
         "Shared.Localization",
-        "Shared.Haptics"
+        "Shared.Haptics",
+        "Shared.Ads"
     ],
     "includePlatforms": [
         "Editor"

@@ -139,7 +139,7 @@ namespace BalloonParty.Tests.Haptics
                          GameSoundId.BalloonPopTough, GameSoundId.BalloonPopTougher, GameSoundId.BalloonPopUnbreakable,
                          GameSoundId.BalloonPopRainbow, GameSoundId.BalloonPopGolden,
                          GameSoundId.BalloonDeflectGolden, GameSoundId.BalloonDeflectDisco, GameSoundId.ItemBomb,
-                         GameSoundId.ItemLaser
+                         GameSoundId.ItemLaser, GameSoundId.UiConfirm
                      })
             {
                 Assert.That(_settings.TryGetCue(moment, out _), Is.True, moment.ToString());

@@ -1,6 +1,7 @@
 using System.Threading;
 using BalloonParty.Shared;
 using Cysharp.Threading.Tasks;
+using Shared.Ads;
 
 namespace BalloonParty.Game.Run
 {
@@ -27,13 +28,7 @@ namespace BalloonParty.Game.Run
 
         public async UniTask<bool> TryPassAsync(CancellationToken ct)
         {
-            if (!NeedsAd)
-            {
-                return true;
-            }
-
-            var result = await _ads.TryShowAsync(AdPlacement.RetryGate, ct);
-            return result != AdResult.Skipped && !ct.IsCancellationRequested;
+            return !NeedsAd || await _ads.PassAsync(RetryAds.Retry, ct);
         }
     }
 }

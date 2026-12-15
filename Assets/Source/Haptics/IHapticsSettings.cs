@@ -5,7 +5,7 @@ namespace BalloonParty.Haptics
 {
     /// <summary>
     ///     The pulses the game plays: one for each sound cue that has one, the pops' of a lightning
-    ///     chain, a lance's, lost hearts' and the vibration slider's.
+    ///     chain, a lance's, lost hearts' and the settings menu's sliders'.
     /// </summary>
     internal interface IHapticsSettings
     {
@@ -20,6 +20,9 @@ namespace BalloonParty.Haptics
 
         /// <summary>How strong a lance's swell is as it reaches its wall, at full intensity.</summary>
         float LanceStrength { get; }
+
+        /// <summary>The pulse of a volume slider at each tenth it passes.</summary>
+        HapticPulse SliderNotch { get; }
 
         /// <summary>The pulse the vibration slider plays at its new strength as it moves.</summary>
         HapticPulse Preview { get; }

@@ -7,8 +7,9 @@ namespace BalloonParty.Haptics
 {
     /// <summary>
     ///     The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates
-    ///     where it is heard, with an effect that feels like what it does. Only events have one: what happens on every
-    ///     shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. Each pulse's
+    ///     where it is heard, with an effect that feels like what it does. In play only events have one: what happens on
+    ///     every shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. A
+    ///     press in the UI ticks, lighter than any of them. Each pulse's
     ///     length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it.
     /// </summary>
     [CreateAssetMenu(menuName = "Configuration/Haptics Settings", fileName = "HapticsSettings")]
@@ -51,7 +52,10 @@ namespace BalloonParty.Haptics
             // on its way up.
             new(GameSoundId.GameOver, HapticPrimitive.Thud, 1f, 300),
             new(GameSoundId.LevelCompletePop, HapticPrimitive.Click, 0.8f, 30),
-            new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150)
+            new(GameSoundId.BoardClear, HapticPrimitive.QuickRise, 1f, 150),
+
+            // Every button's press sound.
+            new(GameSoundId.UiConfirm, HapticPrimitive.Tick, 0.8f, 5)
         };
 
         [Tooltip("The pulse of the balloons a lightning chain pops, after the crack it opens with.")]
@@ -66,6 +70,9 @@ namespace BalloonParty.Haptics
 
         [Tooltip("How strong a lance's swell is as it reaches its wall. It lasts as long as the lance flies.")]
         [SerializeField] [Range(0f, 1f)] private float _lanceStrength = 0.7f;
+
+        [Tooltip("The pulse of a volume slider at each tenth it passes.")]
+        [SerializeField] private HapticPulse _sliderNotch = new(HapticPrimitive.Tick, 0.4f, 5);
 
         [Tooltip("The pulse the vibration slider plays at its new strength as it moves.")]
         [SerializeField] private HapticPulse _preview = new(HapticPrimitive.Click, 1f, 30);
@@ -82,6 +89,8 @@ namespace BalloonParty.Haptics
         public HapticPulse HeartLoss => _heartLoss;
 
         public float LanceStrength => _lanceStrength;
+
+        public HapticPulse SliderNotch => _sliderNotch;
 
         public HapticPulse Preview => _preview;
 

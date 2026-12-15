@@ -3,6 +3,7 @@ using BalloonParty.Configuration.Effects;
 using BalloonParty.Display;
 using BalloonParty.Game.Cinematics;
 using BalloonParty.Game.Leaderboard;
+using BalloonParty.Game.Run;
 using BalloonParty.Localization;
 using BalloonParty.Scenario;
 using BalloonParty.Shared;
@@ -153,7 +154,7 @@ namespace BalloonParty.Game
             builder.RegisterInstance<IRunConfig>(_runConfig);
             builder.RegisterInstance<IUpgradeSettings>(_runConfig.Upgrades);
             builder.RegisterInstance<IAssistSettings>(_runConfig.Assist);
-            GameScopeRegistration.RegisterAds(builder);
+            builder.RegisterAds(_runConfig, GameScopeRegistration.PlaysItself());
 
             // The leaderboard: the game sends to it, and the launch screen's scoreboard reads it.
             builder.RegisterLeaderboard(_leaderboardSettings, GameScopeRegistration.PlaysItself());

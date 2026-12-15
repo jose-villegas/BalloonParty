@@ -65,6 +65,11 @@ namespace BalloonParty.Haptics
             _haptics.Play(_settings.Preview);
         }
 
+        public void Notch()
+        {
+            _haptics.Play(_settings.SliderNotch);
+        }
+
         public void Save()
         {
             _store.Flush();

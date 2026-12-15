@@ -18,6 +18,8 @@
         "Shared.Leaderboards.PlayGames",
         "Shared.IntroVideo",
         "Shared.Haptics",
+        "Shared.Ads",
+        "Shared.Ads.AdMob",
         "Shared.Localization"
     ],
     "includePlatforms": [],
@@ -25,10 +27,7 @@
     "allowUnsafeCode": false,
     "overrideReferences": true,
     "precompiledReferences": [
-        "DOTween.dll",
-        "GoogleMobileAds.dll",
-        "GoogleMobileAds.Core.dll",
-        "GoogleMobileAds.Common.dll"
+        "DOTween.dll"
     ],
     "autoReferenced": true,
     "defineConstraints": [],

@@ -1,10 +1,12 @@
 using System;
 using System.Threading;
+using System.Threading.Tasks;
 using BalloonParty.Game.Run;
 using BalloonParty.Shared;
-using Cysharp.Threading.Tasks;
 using NSubstitute;
+using NSubstitute.ExceptionExtensions;
 using NUnit.Framework;
+using Shared.Ads;
 
 namespace BalloonParty.Tests.Game
 {
@@ -65,8 +67,8 @@ namespace BalloonParty.Tests.Game
         public void Passing_FollowsHowTheAdEnded(int result, bool expected)
         {
             Save(lost: true, FreeRetries);
-            _ads.ShowAsync(AdPlacement.RetryGate, Arg.Any<CancellationToken>())
-                .Returns(UniTask.FromResult((AdResult)result));
+            _ads.ShowAsync(RetryAds.Retry, Arg.Any<CancellationToken>())
+                .Returns(Task.FromResult((AdResult)result));
 
             Assert.That(Pass(), Is.EqualTo(expected));
         }
@@ -75,7 +77,7 @@ namespace BalloonParty.Tests.Game
         public void Passing_WhenTheSdkThrows_NeverCostsThePlayerTheRun()
         {
             Save(lost: true, FreeRetries);
-            _ads.ShowAsync(default, default).ReturnsForAnyArgs(_ => throw new InvalidOperationException("sdk"));
+            _ads.ShowAsync(default, default).ThrowsForAnyArgs(new InvalidOperationException("sdk"));
 
             Assert.That(Pass(), Is.True);
         }
@@ -84,7 +86,7 @@ namespace BalloonParty.Tests.Game
         public void Passing_CalledOff_IsFalse()
         {
             Save(lost: true, FreeRetries);
-            _ads.ShowAsync(default, default).ReturnsForAnyArgs(UniTask.FromResult(AdResult.Watched));
+            _ads.ShowAsync(default, default).ReturnsForAnyArgs(Task.FromResult(AdResult.Watched));
             using var cancelled = new CancellationTokenSource();
             cancelled.Cancel();
 

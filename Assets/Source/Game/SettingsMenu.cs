@@ -5,13 +5,14 @@ using BalloonParty.Haptics;
 using BalloonParty.Shared.Quality;
 using Shared.Localization;
 using UniRx;
+using UnityEngine;
 
 namespace BalloonParty.Game
 {
     /// <summary>
     ///     What every settings menu does with its settings, for the launch screen's controller and the game's: opens
     ///     with the player's volumes and vibration on the sliders and their graphics and language choices marked, sets a
-    ///     volume on every slider move (<see cref="IAudioVolumes" />, which the mixer follows), the vibration's strength
+    ///     volume on every slider move (<see cref="IAudioVolumes" />, which the mixer follows), ticking at each tenth, the vibration's strength
     ///     on its slider's, with a pulse at the new strength (<see cref="IVibrationSetting" />), the quality on every graphics
     ///     button (<see cref="IGraphicsQualitySelection" />) and the language on a pick from the language list
     ///     (<see cref="ILanguageSelection" />, which rewrites the text at once; Auto, then each language in the tables'
@@ -19,6 +20,8 @@ namespace BalloonParty.Game
     /// </summary>
     internal sealed class SettingsMenu : IDisposable
     {
+        private const float NotchesPerSlider = 10f;
+
         private readonly ISettingsMenuView _view;
         private readonly IAudioVolumes _volumes;
         private readonly IVibrationSetting _vibration;
@@ -34,8 +37,8 @@ namespace BalloonParty.Game
             _vibration = vibration;
             _quality = quality;
             _language = language;
-            _view.EffectsChanged.Subscribe(level => _volumes.Set(AudioVolume.Effects, level)).AddTo(_subscriptions);
-            _view.MusicChanged.Subscribe(level => _volumes.Set(AudioVolume.Music, level)).AddTo(_subscriptions);
+            _view.EffectsChanged.Subscribe(level => SetVolume(AudioVolume.Effects, level)).AddTo(_subscriptions);
+            _view.MusicChanged.Subscribe(level => SetVolume(AudioVolume.Music, level)).AddTo(_subscriptions);
             _view.VibrationChanged.Subscribe(Vibrate).AddTo(_subscriptions);
             _view.QualityChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.LanguagePicked.Subscribe(Pick).AddTo(_subscriptions);
@@ -61,6 +64,16 @@ namespace BalloonParty.Game
             _quality.Save();
             _language.Save();
             _view.Hide();
+        }
+
+        private void SetVolume(AudioVolume volume, float level)
+        {
+            var before = _volumes.Of(volume).Value;
+            _volumes.Set(volume, level);
+            if (Mathf.RoundToInt(before * NotchesPerSlider) != Mathf.RoundToInt(level * NotchesPerSlider))
+            {
+                _vibration.Notch();
+            }
         }
 
         private void Vibrate(float level)

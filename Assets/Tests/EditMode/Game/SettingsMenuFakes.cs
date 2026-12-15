@@ -179,6 +179,8 @@ namespace BalloonParty.Tests.Game
 
         internal int Previews { get; private set; }
 
+        internal int Notches { get; private set; }
+
         internal int Saves { get; private set; }
 
         public void Set(float level)
@@ -189,6 +191,11 @@ namespace BalloonParty.Tests.Game
         public void Preview()
         {
             Previews++;
+        }
+
+        public void Notch()
+        {
+            Notches++;
         }
 
         public void Save()

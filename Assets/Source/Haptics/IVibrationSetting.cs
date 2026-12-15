@@ -16,6 +16,9 @@ namespace BalloonParty.Haptics
         /// <summary>Plays the slider's pulse at the strength set, unless one played too recently.</summary>
         void Preview();
 
+        /// <summary>Plays the pulse of another slider passing one of its notches.</summary>
+        void Notch();
+
         /// <summary>Writes the strength to the device's storage, which a slider's every move would be too often for.</summary>
         void Save();
     }

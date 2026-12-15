@@ -260,20 +260,6 @@ namespace BalloonParty.Game
 #endif
         }
 
-        // Real ads on an Android device. The Editor shows none, and a run that plays itself has no one to close
-        // an ad, so both count every ad as watched.
-        internal static void RegisterAds(IContainerBuilder builder)
-        {
-#if UNITY_ANDROID && !UNITY_EDITOR
-            if (!PlaysItself())
-            {
-                builder.RegisterEntryPoint<AdMobAdService>().As<IAdService>();
-                return;
-            }
-#endif
-            builder.Register<IAdService, NoAdService>(Lifetime.Singleton);
-        }
-
         internal static bool PlaysItself()
         {
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE

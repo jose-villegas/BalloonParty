@@ -64,6 +64,13 @@
       "dependencies": {},
       "url": "https://package.openupm.com"
     },
+    "com.sharedkit.ads": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.ads#ads/v0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "001599a44a91ca23374903e289f836d9e4eea4eb"
+    },
     "com.sharedkit.haptics": {
       "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.haptics#haptics/v0.2.0",
       "depth": 0,

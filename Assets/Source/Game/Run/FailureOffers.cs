@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using BalloonParty.Shared;
 using Cysharp.Threading.Tasks;
+using Shared.Ads;
 
 namespace BalloonParty.Game.Run
 {
@@ -51,7 +52,7 @@ namespace BalloonParty.Game.Run
                 return false;
             }
 
-            if (offer.RetryNeedsAd && await _ads.TryShowAsync(AdPlacement.RetryGate, ct) == AdResult.Skipped)
+            if (offer.RetryNeedsAd && !await _ads.PassAsync(RetryAds.Retry, ct))
             {
                 return false;
             }
@@ -61,7 +62,7 @@ namespace BalloonParty.Game.Run
 
         public async UniTask<bool> TryBonusRetryAsync(int level, CancellationToken ct)
         {
-            if (!Current.CanBonusRetry || await _ads.TryShowAsync(AdPlacement.BonusRetry, ct) != AdResult.Watched)
+            if (!Current.CanBonusRetry || !await _ads.EarnAsync(RetryAds.Bonus, ct))
             {
                 return false;
             }

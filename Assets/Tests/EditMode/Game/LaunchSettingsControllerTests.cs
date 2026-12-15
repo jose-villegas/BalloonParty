@@ -103,6 +103,20 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void AVolumeSlider_TicksAtEachTenthItPasses()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+
+            _menu.Effects.OnNext(0.42f);
+            Assert.That(_vibration.Notches, Is.EqualTo(0), "still at the tenth it opened on");
+
+            _menu.Effects.OnNext(0.52f);
+            _menu.Music.OnNext(0.6f);
+
+            Assert.That(_vibration.Notches, Is.EqualTo(2));
+        }
+
+        [Test]
         public void ClosingTheMenu_KeepsTheVibration()
         {
             _choice.Settings.OnNext(Unit.Default);

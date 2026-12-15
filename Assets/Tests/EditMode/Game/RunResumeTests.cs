@@ -11,6 +11,7 @@ using BalloonParty.Shared.Pause;
 using MessagePipe;
 using NSubstitute;
 using NUnit.Framework;
+using Shared.Ads;
 using UniRx;
 
 namespace BalloonParty.Tests.Game
