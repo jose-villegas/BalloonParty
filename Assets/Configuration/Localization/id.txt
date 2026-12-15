@@ -16,6 +16,7 @@ launch.scoreboard = skor
 settings.title = Pengaturan
 settings.effects = Efek suara
 settings.music = Musik
+settings.vibration = Getaran
 settings.graphics_auto = Grafis (otomatis: {quality})
 settings.language = Bahasa
 settings.language_auto = Otomatis: {language}

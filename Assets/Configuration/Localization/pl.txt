@@ -16,6 +16,7 @@ launch.scoreboard = wyniki
 settings.title = Ustawienia
 settings.effects = Efekty dźwiękowe
 settings.music = Muzyka
+settings.vibration = Wibracje
 settings.graphics_auto = Grafika (auto: {quality})
 settings.language = Język
 settings.language_auto = Auto: {language}

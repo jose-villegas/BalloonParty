@@ -16,6 +16,7 @@ launch.scoreboard = xếp hạng
 settings.title = Cài đặt
 settings.effects = Hiệu ứng âm thanh
 settings.music = Nhạc
+settings.vibration = Rung
 settings.graphics_auto = Đồ họa (tự động: {quality})
 settings.language = Ngôn ngữ
 settings.language_auto = Tự động: {language}

@@ -16,6 +16,7 @@ launch.scoreboard = scores
 settings.title = Instellingen
 settings.effects = Geluidseffecten
 settings.music = Muziek
+settings.vibration = Trillen
 settings.graphics_auto = Graphics (auto: {quality})
 settings.language = Taal
 settings.language_auto = Auto: {language}

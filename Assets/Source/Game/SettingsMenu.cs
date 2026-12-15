@@ -1,6 +1,7 @@
 using System;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
+using BalloonParty.Haptics;
 using BalloonParty.Shared.Quality;
 using Shared.Localization;
 using UniRx;
@@ -9,8 +10,9 @@ namespace BalloonParty.Game
 {
     /// <summary>
     ///     What every settings menu does with its settings, for the launch screen's controller and the game's: opens
-    ///     with the player's volumes on the sliders and their graphics and language choices marked, sets a volume on
-    ///     every slider move (<see cref="IAudioVolumes" />, which the mixer follows), the quality on every graphics
+    ///     with the player's volumes and vibration on the sliders and their graphics and language choices marked, sets a
+    ///     volume on every slider move (<see cref="IAudioVolumes" />, which the mixer follows), the vibration's strength
+    ///     on its slider's, with a pulse at the new strength (<see cref="IVibrationSetting" />), the quality on every graphics
     ///     button (<see cref="IGraphicsQualitySelection" />) and the language on a pick from the language list
     ///     (<see cref="ILanguageSelection" />, which rewrites the text at once; Auto, then each language in the tables'
     ///     order), and keeps them all on the device as it closes.
@@ -19,19 +21,22 @@ namespace BalloonParty.Game
     {
         private readonly ISettingsMenuView _view;
         private readonly IAudioVolumes _volumes;
+        private readonly IVibrationSetting _vibration;
         private readonly IGraphicsQualitySelection _quality;
         private readonly ILanguageSelection _language;
         private readonly CompositeDisposable _subscriptions = new();
 
-        internal SettingsMenu(ISettingsMenuView view, IAudioVolumes volumes, IGraphicsQualitySelection quality,
-            ILanguageSelection language)
+        internal SettingsMenu(ISettingsMenuView view, IAudioVolumes volumes, IVibrationSetting vibration,
+            IGraphicsQualitySelection quality, ILanguageSelection language)
         {
             _view = view;
             _volumes = volumes;
+            _vibration = vibration;
             _quality = quality;
             _language = language;
             _view.EffectsChanged.Subscribe(level => _volumes.Set(AudioVolume.Effects, level)).AddTo(_subscriptions);
             _view.MusicChanged.Subscribe(level => _volumes.Set(AudioVolume.Music, level)).AddTo(_subscriptions);
+            _view.VibrationChanged.Subscribe(Vibrate).AddTo(_subscriptions);
             _view.QualityChosen.Subscribe(Choose).AddTo(_subscriptions);
             _view.LanguagePicked.Subscribe(Pick).AddTo(_subscriptions);
         }
@@ -44,6 +49,7 @@ namespace BalloonParty.Game
         internal void Open()
         {
             _view.Show(_volumes.Of(AudioVolume.Effects).Value, _volumes.Of(AudioVolume.Music).Value);
+            _view.ShowVibration(_vibration.Level.Value, _vibration.Supported);
             _view.ShowQuality(_quality.Choice, _quality.Detected);
             ShowLanguages();
         }
@@ -51,9 +57,16 @@ namespace BalloonParty.Game
         internal void Close()
         {
             _volumes.Save();
+            _vibration.Save();
             _quality.Save();
             _language.Save();
             _view.Hide();
+        }
+
+        private void Vibrate(float level)
+        {
+            _vibration.Set(level);
+            _vibration.Preview();
         }
 
         private void Choose(GraphicsQualityChoice choice)

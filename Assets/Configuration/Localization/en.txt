@@ -18,6 +18,7 @@ launch.scoreboard = scores
 settings.title = Settings
 settings.effects = Sound effects
 settings.music = Music
+settings.vibration = Vibration
 settings.graphics_auto = Graphics (Auto: {quality})
 settings.language = Language
 settings.language_auto = Auto: {language}

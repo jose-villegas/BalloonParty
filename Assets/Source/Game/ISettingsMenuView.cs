@@ -15,6 +15,9 @@ namespace BalloonParty.Game
         /// <summary>The music slider moved, to a level from 0 to 1.</summary>
         IObservable<float> MusicChanged { get; }
 
+        /// <summary>The vibration slider moved, to a strength from 0 (off) to 1.</summary>
+        IObservable<float> VibrationChanged { get; }
+
         /// <summary>One of the graphics buttons was pressed.</summary>
         IObservable<GraphicsQualityChoice> QualityChosen { get; }
 
@@ -32,6 +35,9 @@ namespace BalloonParty.Game
 
         /// <summary>Opens the menu with its sliders at these levels, without reporting them as moved.</summary>
         void Show(float effects, float music);
+
+        /// <summary>Sets the vibration slider without reporting it as moved, and hides it where the device can't vibrate.</summary>
+        void ShowVibration(float level, bool supported);
 
         /// <summary>Marks the chosen graphics button, and names what Auto gives this device.</summary>
         void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected);

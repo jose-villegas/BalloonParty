@@ -31,6 +31,7 @@ using BalloonParty.Game.Score;
 using BalloonParty.Game.Score.Behaviours;
 using BalloonParty.Game.Telemetry;
 using BalloonParty.Game.Upgrades;
+using BalloonParty.Haptics;
 using BalloonParty.Item;
 using BalloonParty.Item.Bomb;
 using BalloonParty.Item.Laser;
@@ -579,9 +580,23 @@ namespace BalloonParty.Game
                 bank.MelodicRootSemitone));
 
             builder.Register<SfxService>(Lifetime.Singleton)
-                .As<ISoundPlayer>().As<IMelodicContext>().As<IRunResettable>().AsSelf();
+                .As<IMelodicContext>().As<IRunResettable>().AsSelf();
+
+            // Every sound cue goes through the haptics, which vibrate for the cues that have a pulse.
+            builder.Register<ISoundPlayer>(resolver => new HapticSoundPlayer(resolver.Resolve<SfxService>(),
+                resolver.Resolve<IHapticPlayer>(), resolver.Resolve<IHapticsSettings>()), Lifetime.Singleton);
 
             builder.RegisterEntryPoint<SfxVoicePoolBootstrap>();
+        }
+
+        /// <summary>The device's haptics at the player's vibration strength, and the pulses the game plays.</summary>
+        internal static void RegisterHaptics(this IContainerBuilder builder, HapticsSettings settings)
+        {
+            builder.RegisterInstance<IHapticsSettings>(settings != null
+                ? settings
+                : ScriptableObject.CreateInstance<HapticsSettings>());
+            builder.RegisterInstance<IVibrationStore>(new PlayerPrefsVibrationStore());
+            builder.Register<GameHaptics>(Lifetime.Singleton).As<IVibrationSetting, IHapticPlayer>();
         }
 
         internal static void RegisterAudioRouters(this IContainerBuilder builder)

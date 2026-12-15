@@ -1,5 +1,6 @@
 using System;
 using BalloonParty.Audio;
+using BalloonParty.Haptics;
 using BalloonParty.Shared.Quality;
 using Shared.Localization;
 using UniRx;
@@ -24,13 +25,14 @@ namespace BalloonParty.Game
             ISettingsMenuView view,
             ILaunchAscent ascent,
             IAudioVolumes volumes,
+            IVibrationSetting vibration,
             IGraphicsQualitySelection quality,
             ILanguageSelection language)
         {
             _choice = choice;
             _view = view;
             _ascent = ascent;
-            _menu = new SettingsMenu(view, volumes, quality, language);
+            _menu = new SettingsMenu(view, volumes, vibration, quality, language);
         }
 
         public void Start()

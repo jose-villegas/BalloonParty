@@ -16,6 +16,7 @@ launch.scoreboard = tulokset
 settings.title = Asetukset
 settings.effects = Ääniefektit
 settings.music = Musiikki
+settings.vibration = Värinä
 settings.graphics_auto = Grafiikka (auto: {quality})
 settings.language = Kieli
 settings.language_auto = Auto: {language}

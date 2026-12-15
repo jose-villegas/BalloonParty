@@ -4,6 +4,7 @@ using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using BalloonParty.Configuration;
 using BalloonParty.Game;
+using BalloonParty.Haptics;
 using BalloonParty.Shared.Quality;
 using Shared.Localization;
 using UniRx;
@@ -18,6 +19,7 @@ namespace BalloonParty.Tests.Game
     {
         internal readonly Subject<float> Effects = new();
         internal readonly Subject<float> Music = new();
+        internal readonly Subject<float> Vibration = new();
         internal readonly Subject<Unit> Closed = new();
         internal readonly Subject<GraphicsQualityChoice> Quality = new();
         internal readonly Subject<int> LanguagePicks = new();
@@ -27,6 +29,8 @@ namespace BalloonParty.Tests.Game
         internal bool Open { get; private set; } = true;
         internal float ShownEffects { get; private set; } = -1f;
         internal float ShownMusic { get; private set; } = -1f;
+        internal float ShownVibration { get; private set; } = -1f;
+        internal bool? VibrationShown { get; private set; }
         internal GraphicsQualityChoice? ShownQuality { get; private set; }
         internal GraphicsQuality? ShownDetected { get; private set; }
         internal bool LanguageShown { get; private set; }
@@ -38,6 +42,8 @@ namespace BalloonParty.Tests.Game
         IObservable<float> ISettingsMenuView.EffectsChanged => Effects;
 
         IObservable<float> ISettingsMenuView.MusicChanged => Music;
+
+        IObservable<float> ISettingsMenuView.VibrationChanged => Vibration;
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => Quality;
 
@@ -54,6 +60,12 @@ namespace BalloonParty.Tests.Game
             ShownEffects = effects;
             ShownMusic = music;
             Open = true;
+        }
+
+        public void ShowVibration(float level, bool supported)
+        {
+            ShownVibration = level;
+            VibrationShown = supported;
         }
 
         public void ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected)
@@ -153,6 +165,35 @@ namespace BalloonParty.Tests.Game
         public void Flush()
         {
             Flushes++;
+        }
+    }
+
+    /// <summary>The vibration strength, kept in memory, counting the slider's pulses and the saves.</summary>
+    internal sealed class FakeVibration : IVibrationSetting
+    {
+        private readonly ReactiveProperty<float> _level = new(1f);
+
+        public IReadOnlyReactiveProperty<float> Level => _level;
+
+        public bool Supported { get; set; } = true;
+
+        internal int Previews { get; private set; }
+
+        internal int Saves { get; private set; }
+
+        public void Set(float level)
+        {
+            _level.Value = level;
+        }
+
+        public void Preview()
+        {
+            Previews++;
+        }
+
+        public void Save()
+        {
+            Saves++;
         }
     }
 }

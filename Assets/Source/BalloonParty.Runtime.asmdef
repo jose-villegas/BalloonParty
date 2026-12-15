@@ -17,6 +17,7 @@
         "Shared.Leaderboards",
         "Shared.Leaderboards.PlayGames",
         "Shared.IntroVideo",
+        "Shared.Haptics",
         "Shared.Localization"
     ],
     "includePlatforms": [],

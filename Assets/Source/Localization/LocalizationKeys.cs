@@ -54,6 +54,7 @@ namespace BalloonParty.Localization
             internal const string Title = "settings.title";
             internal const string Effects = "settings.effects";
             internal const string Music = "settings.music";
+            internal const string Vibration = "settings.vibration";
 
             /// <summary>The graphics caption: what Auto gives the device, as <see cref="LocalizationArgs.Quality" />.</summary>
             internal const string GraphicsAuto = "settings.graphics_auto";

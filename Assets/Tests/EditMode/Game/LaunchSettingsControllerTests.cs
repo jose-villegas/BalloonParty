@@ -26,6 +26,7 @@ namespace BalloonParty.Tests.Game
         private AudioVolumes _volumes;
         private FakeQualitySelection _quality;
         private FakeLanguageSelection _language;
+        private FakeVibration _vibration;
         private LaunchSettingsController _controller;
 
         [SetUp]
@@ -40,7 +41,9 @@ namespace BalloonParty.Tests.Game
             _volumes = new AudioVolumes(_store);
             _quality = new FakeQualitySelection();
             _language = new FakeLanguageSelection();
-            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _quality, _language);
+            _vibration = new FakeVibration();
+            _controller = new LaunchSettingsController(_choice, _menu, _ascent, _volumes, _vibration, _quality,
+                _language);
             _controller.Start();
         }
 
@@ -65,6 +68,49 @@ namespace BalloonParty.Tests.Game
             Assert.That(_menu.Open, Is.True);
             Assert.That(_menu.ShownEffects, Is.EqualTo(0.4f).Within(0.0001f));
             Assert.That(_menu.ShownMusic, Is.EqualTo(0.7f).Within(0.0001f));
+        }
+
+        [Test]
+        public void TheMenu_OpensWithThePlayersVibration_ShownWhereTheDeviceCanVibrate()
+        {
+            _vibration.Set(0.3f);
+
+            _choice.Settings.OnNext(Unit.Default);
+
+            Assert.That(_menu.ShownVibration, Is.EqualTo(0.3f).Within(0.0001f));
+            Assert.That(_menu.VibrationShown, Is.True);
+        }
+
+        [Test]
+        public void OnADeviceThatCantVibrate_TheVibrationSliderIsHidden()
+        {
+            _vibration.Supported = false;
+
+            _choice.Settings.OnNext(Unit.Default);
+
+            Assert.That(_menu.VibrationShown, Is.False);
+        }
+
+        [Test]
+        public void TheVibrationSlider_SetsTheStrength_AndPlaysAPulseAtIt()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+
+            _menu.Vibration.OnNext(0.6f);
+
+            Assert.That(_vibration.Level.Value, Is.EqualTo(0.6f).Within(0.0001f));
+            Assert.That(_vibration.Previews, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ClosingTheMenu_KeepsTheVibration()
+        {
+            _choice.Settings.OnNext(Unit.Default);
+            _menu.Vibration.OnNext(0.2f);
+
+            _menu.Closed.OnNext(Unit.Default);
+
+            Assert.That(_vibration.Saves, Is.EqualTo(1));
         }
 
         [Test]

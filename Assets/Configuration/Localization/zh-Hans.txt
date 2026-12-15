@@ -17,6 +17,7 @@ launch.scoreboard = 排行榜
 settings.title = 设置
 settings.effects = 音效
 settings.music = 音乐
+settings.vibration = 振动
 settings.graphics_auto = 画质（自动：{quality}）
 settings.language = 语言
 settings.language_auto = 自动：{language}

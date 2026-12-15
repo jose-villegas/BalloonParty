@@ -85,6 +85,8 @@ namespace BalloonParty.Editor
             var effects = Setting(well, kit, "Effects", "Sound effects", LocalizationKeys.Settings.Effects,
                 view.EffectsChanged);
             var music = Setting(well, kit, "Music", "Music", LocalizationKeys.Settings.Music, view.MusicChanged);
+            var vibration = Setting(well, kit, "Vibration", "Vibration", LocalizationKeys.Settings.Vibration,
+                view.VibrationChanged);
             var graphics = ChoiceWell(panel, kit, "Graphics", "Quality", QualityChoices(), view.ChooseQuality);
             var languageLabels = LanguageWell(panel, kit, view);
             var languageList = LanguageList(root, kit, view);
@@ -99,6 +101,11 @@ namespace BalloonParty.Editor
             var fields = new SerializedObject(view);
             fields.FindProperty("_effects").objectReferenceValue = effects;
             fields.FindProperty("_music").objectReferenceValue = music;
+            fields.FindProperty("_vibration").objectReferenceValue = vibration;
+            var vibrationParts = fields.FindProperty("_vibrationParts");
+            vibrationParts.arraySize = 2;
+            vibrationParts.GetArrayElementAtIndex(0).objectReferenceValue = well.Find("VibrationLabel").gameObject;
+            vibrationParts.GetArrayElementAtIndex(1).objectReferenceValue = vibration.gameObject;
             fields.FindProperty("_qualityCaption").objectReferenceValue = graphics.Caption;
             SetChosen(fields.FindProperty("_qualityChosen"), graphics.Chosen);
             var labelsField = fields.FindProperty("_languageLabels");

@@ -17,6 +17,7 @@ launch.scoreboard = рекорды
 settings.title = Настройки
 settings.effects = Звуковые эффекты
 settings.music = Музыка
+settings.vibration = Вибрация
 settings.graphics_auto = Графика (авто: {quality})
 settings.language = Язык
 settings.language_auto = Авто: {language}

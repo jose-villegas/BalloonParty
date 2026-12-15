@@ -13,13 +13,15 @@ using VContainer;
 namespace BalloonParty.Game
 {
     /// <summary>
-    ///     The settings menu: a slider for the sound effects' volume and one for the music's, a row of graphics buttons
+    ///     The settings menu: a slider for the sound effects' volume, one for the music's and one for the vibration's
+    ///     strength (hidden where the device can't vibrate), a row of graphics buttons
     ///     (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a
     ///     backdrop that closes it. Pressing the language opens a list over the menu of Auto and every language, each
     ///     in its own words and its own script's font, the choice marked and across the middle; the list scrolls and
     ///     settles a row across the middle, and a tap on a row picks it and closes the list, as a tap beside it does.
     ///     The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to
-    ///     <see cref="EffectsChanged" /> or <see cref="MusicChanged" />, each graphics button's On Click to
+    ///     <see cref="EffectsChanged" />, <see cref="MusicChanged" /> or <see cref="VibrationChanged" />, each graphics
+    ///     button's On Click to
     ///     <see cref="ChooseQuality" /> with its <see cref="GraphicsQualityChoice" /> as a number, the language's to
     ///     <see cref="OpenLanguages" />, the list's backdrop's to <see cref="CloseLanguages" />, Restart level's to
     ///     <see cref="RestartLevel" />, Quit's to <see cref="Quit" />, and Done's and the backdrop's to
@@ -30,6 +32,10 @@ namespace BalloonParty.Game
     {
         [SerializeField] private Slider _effects;
         [SerializeField] private Slider _music;
+        [SerializeField] private Slider _vibration;
+
+        [Tooltip("The vibration's caption and slider, hidden where the device can't vibrate.")]
+        [SerializeField] private GameObject[] _vibrationParts = Array.Empty<GameObject>();
 
         [Tooltip("Each graphics button's chosen look, in the order of GraphicsQualityChoice: shown on the chosen one.")]
         [SerializeField] private GameObject[] _qualityChosen = Array.Empty<GameObject>();
@@ -53,6 +59,7 @@ namespace BalloonParty.Game
 
         private readonly Subject<float> _effectsChanged = new();
         private readonly Subject<float> _musicChanged = new();
+        private readonly Subject<float> _vibrationChanged = new();
         private readonly Subject<GraphicsQualityChoice> _qualityPressed = new();
         private readonly Subject<int> _languagePicked = new();
         private readonly Subject<Unit> _restartPressed = new();
@@ -66,6 +73,8 @@ namespace BalloonParty.Game
         IObservable<float> ISettingsMenuView.EffectsChanged => _effectsChanged;
 
         IObservable<float> ISettingsMenuView.MusicChanged => _musicChanged;
+
+        IObservable<float> ISettingsMenuView.VibrationChanged => _vibrationChanged;
 
         IObservable<GraphicsQualityChoice> ISettingsMenuView.QualityChosen => _qualityPressed;
 
@@ -82,6 +91,7 @@ namespace BalloonParty.Game
             _optionPresses.Dispose();
             _effectsChanged.Dispose();
             _musicChanged.Dispose();
+            _vibrationChanged.Dispose();
             _qualityPressed.Dispose();
             _languagePicked.Dispose();
             _restartPressed.Dispose();
@@ -94,6 +104,22 @@ namespace BalloonParty.Game
             _effects.SetValueWithoutNotify(effects);
             _music.SetValueWithoutNotify(music);
             gameObject.SetActive(true);
+        }
+
+        void ISettingsMenuView.ShowVibration(float level, bool supported)
+        {
+            if (_vibration != null)
+            {
+                _vibration.SetValueWithoutNotify(level);
+            }
+
+            foreach (var part in _vibrationParts)
+            {
+                if (part != null)
+                {
+                    part.SetActive(supported);
+                }
+            }
         }
 
         void ISettingsMenuView.ShowQuality(GraphicsQualityChoice choice, GraphicsQuality detected)
@@ -157,6 +183,11 @@ namespace BalloonParty.Game
         public void MusicChanged(float level)
         {
             _musicChanged.OnNext(level);
+        }
+
+        public void VibrationChanged(float level)
+        {
+            _vibrationChanged.OnNext(level);
         }
 
         public void ChooseQuality(int choice)

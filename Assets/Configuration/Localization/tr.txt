@@ -16,6 +16,7 @@ launch.scoreboard = skorlar
 settings.title = Ayarlar
 settings.effects = Ses efektleri
 settings.music = Müzik
+settings.vibration = Titreşim
 settings.graphics_auto = Grafik (otomatik: {quality})
 settings.language = Dil
 settings.language_auto = Otomatik: {language}

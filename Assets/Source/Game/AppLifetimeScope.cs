@@ -53,6 +53,7 @@ namespace BalloonParty.Game
         [SerializeField] private GraphicsQualitySettings _graphicsQualitySettings;
         [SerializeField] private LocalizationSettings _localizationSettings;
         [SerializeField] private LeaderboardSettings _leaderboardSettings;
+        [SerializeField] private Haptics.HapticsSettings _hapticsSettings;
 
         protected override void Configure(IContainerBuilder builder)
         {
@@ -153,6 +154,9 @@ namespace BalloonParty.Game
             // registers without them when audio is off.
             builder.RegisterInstance<Audio.IAudioVolumeStore>(new Audio.PlayerPrefsAudioVolumeStore());
             builder.Register<Audio.AudioVolumes>(Lifetime.Singleton).As<Audio.IAudioVolumes>();
+
+            // The vibration strength, set beside the volumes; the audio core's sound player plays the pulses.
+            builder.RegisterHaptics(_hapticsSettings);
 
             // Session identity for telemetry (R22 of @ref plan_gameplay_telemetry). Here, not in the Game
             // scope: a restart rebuilds that scope, and a per-scene session id would shatter one play

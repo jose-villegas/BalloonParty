@@ -11,7 +11,7 @@ Unity audio only (`AudioSource` + `AudioMixer`), no middleware.
 |---|---|
 | `GameSoundId` | Enum — the semantic identity of a sound moment (`BalloonPop`, `LevelUp`, …), decoupled from any message type. Append-only: entries are indexed by ordinal into the sound bank |
 | `SoundHandle` | Readonly struct returned by `Play()` for loops — the only way to `Stop()` a specific playing voice. See *The `SoundHandle` generation guard* below |
-| `ISoundPlayer` / `SfxService` | The orchestrator (Controller). `Play(id, position)` resolves the id to clips/tuning, throttles, caps voices, and plays; `Stop(handle)` ends a loop |
+| `ISoundPlayer` / `SfxService` | The orchestrator (Controller); the registered `ISoundPlayer` is `Haptics/HapticSoundPlayer`, which vibrates for the cues that have a pulse and hands every call on to `SfxService`. `Play(id, position)` resolves the id to clips/tuning, throttles, caps voices, and plays; `Stop(handle)` ends a loop |
 | `IMelodicContext` | Narrow interface `SfxService` also implements — `SetStreak(int)` feeds the current combo streak into the melodic pop system |
 | `IAudioMixerRouter` / `AudioMixerRouter` | Seam between `SfxService` and the real `AudioMixer` — resolves a channel to an `AudioMixerGroup`, ducks a channel on pause, and lays a player volume on its group (`SetVolume`). `AudioMixerRouter` is the registered implementation; `NullAudioMixerRouter` survives only as a test double |
 | `Configuration/AudioMixerSettings`, `IAudioMixerSettings` | The mixer's own config asset — `AudioMixer` reference, one `AudioMixerGroup` and one exposed volume-param name per `SfxChannel`, the duck volume in dB, and one exposed volume-param name per `AudioVolume` |

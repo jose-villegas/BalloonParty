@@ -17,6 +17,7 @@ launch.scoreboard = 순위
 settings.title = 설정
 settings.effects = 효과음
 settings.music = 음악
+settings.vibration = 진동
 settings.graphics_auto = 그래픽 (자동: {quality})
 settings.language = 언어
 settings.language_auto = 자동: {language}
