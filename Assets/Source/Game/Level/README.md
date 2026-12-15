@@ -38,7 +38,10 @@ keeps flying and the animations have a stable state to play against:
    `LevelCompleteRampUpDuration` (both from `IRunConfig`), using a **non-exclusive** `Claim` — the
    min-wins rule means any freeze (e.g. a popup pause) still overrides. The flight continues at the
    ramping speed until the **last** ball in flight dies. A 15 s watchdog (diagnostic only — it logs and abandons,
-   never force-destroys) fires if a ball still hasn't died. Separately, once the beat has played and `IRunConfig.LevelCompleteFlightGrace` more seconds have passed, any balls still flying are force-destroyed once (`ForceDestroyProjectileMessage`) so the level-up can present; a tough a piercing ball already plowed through still discharges and scores, and progress past the cap is banked.
+   never force-destroys) fires if a ball still hasn't died. These clocks count a frame as at most
+   `Time.maximumDeltaTime`: the first frame back from the background is as long as the time away, and counted whole
+   it would run out the watchdog at once. A complete level whose ceremony was abandoned while the run goes on is
+   detected again as the next flight ends, so it can't stay complete and unfinished. Separately, once the beat has played and `IRunConfig.LevelCompleteFlightGrace` more seconds have passed, any balls still flying are force-destroyed once (`ForceDestroyProjectileMessage`) so the level-up can present; a tough a piercing ball already plowed through still discharges and scores, and progress past the cap is banked.
 2. **`Completing → Pending`** — `ProjectileDestroyedMessage` of the last ball in flight is the **sole trigger** for presenting the
    popup (`LevelController` asks `IProjectileRegistry.InFlightCount` whether balls are still flying; the ceremony waits for the last one, not the first to land). A last ball that dies while the beat is still playing (a Snipe lance whose discharge at its death wall completes the level dies in the same step) does not cut the beat short: `Tick` presents when the beat ends, so the slow-mo focus lands on the ball, which the thrower holds where it died until then. `OnFlightEnded` releases any remaining time-scale claims, then — if the run is still in
    `NavigationState.Game` — snapshots the completed colours, publishes

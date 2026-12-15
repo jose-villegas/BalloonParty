@@ -268,7 +268,7 @@ namespace BalloonParty.Game.Level
             if (_phase.Value == LevelUpPhase.Completing)
             {
                 // Unscaled: this beat is warping the very clock the ramp is measured against.
-                _completingElapsed += Time.unscaledDeltaTime;
+                _completingElapsed += FrameSeconds(Time.unscaledDeltaTime);
 
                 if (_windowAOpen)
                 {
@@ -306,7 +306,7 @@ namespace BalloonParty.Game.Level
 
             if (_rampingUp)
             {
-                _rampUpElapsed += Time.unscaledDeltaTime;
+                _rampUpElapsed += FrameSeconds(Time.unscaledDeltaTime);
                 var rampDuration = _runConfig.LevelCompleteRampUpDuration;
                 var rampT = rampDuration > 0f ? Mathf.Clamp01(_rampUpElapsed / rampDuration) : 1f;
                 var scale = Mathf.Lerp(1f, _runConfig.LevelCompleteRampUpScale, rampT);
@@ -497,6 +497,13 @@ namespace BalloonParty.Game.Level
         // the registry's flights before its Destroyed goes out, so the count here already excludes it.
         private void OnFlightEnded()
         {
+            if (_phase.Value == LevelUpPhase.Playing && _navigation.Current.Value == NavigationState.Game)
+            {
+                // Complete and still Playing: a ceremony was abandoned in a run that goes on.
+                TryBeginCompleting();
+                return;
+            }
+
             if (_phase.Value != LevelUpPhase.Completing || _projectiles.InFlightCount > 0)
             {
                 return;
@@ -542,8 +549,8 @@ namespace BalloonParty.Game.Level
             _navigation.TransitionTo(NavigationState.LevelUp);
         }
 
-        // Leaves Completing without a ceremony. Progress stays complete so nothing re-detects — fine,
-        // because every path here means the run is ending or restarting.
+        // Leaves Completing without a ceremony. Progress stays complete and no claim can add to it, so where the run
+        // goes on after all, the next flight to end detects the level again (OnFlightEnded).
         private void AbandonCeremony(string reason)
         {
             if (_phase.Value != LevelUpPhase.Completing)
@@ -591,6 +598,13 @@ namespace BalloonParty.Game.Level
             _rampingUp = false;
             _timeScale.ReleaseExclusive(TimeScaleSource.LevelUpCeremony);
             _timeScale.Release(TimeScaleSource.LevelUpCeremony);
+        }
+
+        // The first frame back from the background is as long as the time away, with nothing simulated in it: counted
+        // whole, it ends the beat and runs out the watchdog at once, with the ball still flying.
+        internal static float FrameSeconds(float unscaledDeltaTime)
+        {
+            return Mathf.Min(unscaledDeltaTime, Time.maximumDeltaTime);
         }
 
         // A held level-up keeps every point a shot scores, past a full bar: the README film's shot that wins the level

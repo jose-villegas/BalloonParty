@@ -1304,6 +1304,44 @@ namespace BalloonParty.Tests.Game
             _forceDestroyPublisher.Received(2).Publish(Arg.Any<ForceDestroyProjectileMessage>());
         }
 
+        // The frame back from the background lasts as long as the time away.
+        [Test]
+        public void AFrameAsLongAsATimeAway_CountsAsOneLongFrame()
+        {
+            Assert.AreEqual(Time.maximumDeltaTime, LevelController.FrameSeconds(40f));
+            Assert.AreEqual(0.01f, LevelController.FrameSeconds(0.01f));
+        }
+
+        [Test]
+        public void TheWatchdogAbandonsACompleteLevel_TheNextFlightToEnd_PresentsIt()
+        {
+            CompleteLevelWithBallFlying(graceSeconds: 0f);
+            EndBeat();
+            SetField("_completingElapsed", 16f);
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Error,
+                new System.Text.RegularExpressions.Regex("watchdog"));
+            _controller.Tick();
+            Assert.AreEqual(LevelUpPhase.Playing, _controller.Phase.Value);
+
+            FireFlightEnded();
+
+            Assert.AreEqual(LevelUpPhase.Pending, _controller.Phase.Value);
+            _levelUpPublisher.Received(1).Publish(Arg.Any<ScoreLevelUpMessage>());
+        }
+
+        [Test]
+        public void AnAbandonedCompleteLevel_AFlightEndingOutsideTheGame_PresentsNothing()
+        {
+            CompleteLevelWithBallFlying(graceSeconds: 0f);
+            FireGameOver();
+            _navState.Value = NavigationState.GameOver;
+
+            FireFlightEnded();
+
+            Assert.AreEqual(LevelUpPhase.Playing, _controller.Phase.Value);
+            _levelUpPublisher.DidNotReceive().Publish(Arg.Any<ScoreLevelUpMessage>());
+        }
+
         // Level 1 completes (every colour needs one point) while a ball is airborne.
         private void CompleteLevelWithBallFlying(float graceSeconds)
         {
