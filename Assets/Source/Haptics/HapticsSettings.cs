@@ -40,13 +40,13 @@ namespace BalloonParty.Haptics
             new(GameSoundId.BalloonPopNuke, HapticPrimitive.Thud, 1f, 300),
             new(GameSoundId.ItemBomb, HapticPrimitive.Thud, 0.9f, 300),
 
-            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a lance and a shield
-            // charge up.
+            // The other items: a beam surges, lightning cracks, paint splashes and dies away, a lance charges
+            // up, a shield barely so.
             new(GameSoundId.ItemLaser, HapticPrimitive.QuickRise, 1f, 150),
             new(GameSoundId.ItemLightning, HapticPrimitive.Click, 1f, 30),
             new(GameSoundId.ItemPaint, HapticPrimitive.QuickFall, 0.6f, 100),
             new(GameSoundId.ItemSnipe, HapticPrimitive.QuickRise, 0.7f, 150),
-            new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.5f, 150),
+            new(GameSoundId.ItemShield, HapticPrimitive.QuickRise, 0.2f, 150),
 
             // The run: a loss knocks, the point that wins a level clicks. The level-up has none: the board is already
             // on its way up.

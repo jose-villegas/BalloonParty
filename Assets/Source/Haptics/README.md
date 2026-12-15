@@ -24,7 +24,7 @@ always means something happened.
 | The ball bouncing off a golden balloon's plates or a disco ball's mirrors | A click (`Click`) at half strength for the gold, a lighter `Tick` for the mirrors |
 | A rainbow | Barely felt: the lightest tick (`LowTick`), as rainbows are common |
 | A bomb, the nuke's blast | The heaviest knocks (`Thud`); the nuke's fuse clicks as it is armed and on each count |
-| A laser | A surge (`QuickRise`) at full strength; a lance (Snipe) and a shield charge up more softly |
+| A laser | A surge (`QuickRise`) at full strength; a lance (Snipe) charges up more softly, and a shield is barely felt |
 | Lightning | The sharpest crack (`Click`) at full strength |
 | Paint | A splash that dies away (`QuickFall`) |
 | A heart lost, the game over | A knock (`Thud`) |
