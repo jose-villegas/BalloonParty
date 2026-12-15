@@ -163,6 +163,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a6ed749323614530a74247cc7b00ebaa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a22d70bda3e089edfe5b0b0b9038eba5f" id="r_a22d70bda3e089edfe5b0b0b9038eba5f"><td class="memItemLeft" align="right" valign="top">readonly ILocalizer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22d70bda3e089edfe5b0b0b9038eba5f">_localizer</a></td></tr>
 <tr class="separator:a22d70bda3e089edfe5b0b0b9038eba5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a670518a98f9cf035b62d695bb44b6252" id="r_a670518a98f9cf035b62d695bb44b6252"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a670518a98f9cf035b62d695bb44b6252">_needsAd</a></td></tr>
+<tr class="separator:a670518a98f9cf035b62d695bb44b6252"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ade6e4c82281365d7b88e3db39a3bef11" id="r_ade6e4c82281365d7b88e3db39a3bef11"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResumeRequest.html">IRunResumeRequest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ade6e4c82281365d7b88e3db39a3bef11">_request</a></td></tr>
 <tr class="separator:ade6e4c82281365d7b88e3db39a3bef11"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace5b8e8e8313e92b3599d8074a7b3dcb" id="r_ace5b8e8e8313e92b3599d8074a7b3dcb"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSave.html">IRunSave</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ace5b8e8e8313e92b3599d8074a7b3dcb">_save</a></td></tr>
@@ -176,7 +178,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What the launch screen's balloons do. </p>
-<p>With no run saved the big balloon (and the banner) is Play: it starts a new run. While a run is saved it is Continue: it hands the resume to the game (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResumeRequest.html" title="The launch screen&#39;s Continue, handed to the game scope.">IRunResumeRequest</a>), which restores the run behind the launch screen, and the small Start over balloon starts a new run in its place. Continuing a lost run may cost an ad (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html" title="What the launch screen&#39;s Continue costs, settled before the launch screen goes.">IContinueGate</a>): the big balloon asks for it before it goes, and any other balloon's press calls off one still loading. Either way out plays the same ascent into the game, and only the first press counts. The ribbons are written in the player's language, and again when it changes. </p>
+<p>With no run saved the big balloon (and the banner) is Play: it starts a new run. While a run is saved it is Continue: it hands the resume to the game (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResumeRequest.html" title="The launch screen&#39;s Continue, handed to the game scope.">IRunResumeRequest</a>), which restores the run behind the launch screen, and the small Start over balloon starts a new run in its place. Continuing a lost run may cost an ad (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html" title="What the launch screen&#39;s Continue costs, settled before the launch screen goes.">IContinueGate</a>): the big balloon's ribbon says so and the balloon asks for it before it goes, and any other balloon's press calls off one still loading. Either way out plays the same ascent into the game, and only the first press counts. The ribbons are written in the player's language, and again when it changes. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a894289c7b35dc3800fa3c428a8a4b872" name="a894289c7b35dc3800fa3c428a8a4b872"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a894289c7b35dc3800fa3c428a8a4b872">&#9670;&#160;</a></span>LaunchChoiceController()</h2>
@@ -432,6 +434,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly ILocalizer BalloonParty.Game.LaunchChoiceController._localizer</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a670518a98f9cf035b62d695bb44b6252" name="a670518a98f9cf035b62d695bb44b6252"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a670518a98f9cf035b62d695bb44b6252">&#9670;&#160;</a></span>_needsAd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Game.LaunchChoiceController._needsAd</td>
         </tr>
       </table>
   </td>

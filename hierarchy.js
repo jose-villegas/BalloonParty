@@ -1652,6 +1652,7 @@ var hierarchy =
       [ "BalloonParty.UI.CardReveal.RibbonGraphic", "classBalloonParty_1_1UI_1_1CardReveal_1_1RibbonGraphic.html", null ],
       [ "BalloonParty.UI.CardReveal.RibbonStrike", "classBalloonParty_1_1UI_1_1CardReveal_1_1RibbonStrike.html", null ],
       [ "BalloonParty.UI.ClothRibbon.ClothRibbonGraphic", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html", null ],
+      [ "BalloonParty.UI.ClothRibbon.ClothRibbonMark", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html", null ],
       [ "BalloonParty.UI.ClothRibbon.SpringLineGraphic", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html", null ],
       [ "BalloonParty.UI.TimeOfDaySpecular", "classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html", null ]
     ] ],

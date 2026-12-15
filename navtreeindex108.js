@@ -1,10 +1,5 @@
 var NAVTREEINDEX108 =
 {
-"classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#ab0b5ba451848bc4e7c053dffb0ba7b7f":[5,0,0,14,10,8,3],
-"classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#ab0b5ba451848bc4e7c053dffb0ba7b7f":[6,0,0,14,10,8,3],
-"classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#abaa5e8627f6de850d89f34507f50c828":[5,0,0,14,10,8,10],
-"classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#abaa5e8627f6de850d89f34507f50c828":[6,0,0,14,10,8,10],
-"classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#afdbb136da0ecd30a7a62f88bd06f17b7":[5,0,0,14,10,8,1],
 "classBalloonParty_1_1Shared_1_1Quality_1_1PlayerPrefsGraphicsQualityStore.html#afdbb136da0ecd30a7a62f88bd06f17b7":[6,0,0,14,10,8,1],
 "classBalloonParty_1_1Shared_1_1Quality_1_1ScreenBuffer.html":[5,0,0,14,10,9],
 "classBalloonParty_1_1Shared_1_1Quality_1_1ScreenBuffer.html":[6,0,0,14,10,9],
@@ -249,5 +244,10 @@ var NAVTREEINDEX108 =
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a615006c99a56e904b07dbae0d5f87e6e":[5,0,0,14,12,3,11],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a615006c99a56e904b07dbae0d5f87e6e":[6,0,0,14,12,3,11],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a6527ddaadfbcd839067e3b060f9e221b":[5,0,0,14,12,3,4],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a6527ddaadfbcd839067e3b060f9e221b":[6,0,0,14,12,3,4]
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a6527ddaadfbcd839067e3b060f9e221b":[6,0,0,14,12,3,4],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a698915efbeae21d84bbe1b38a1b81bca":[5,0,0,14,12,3,21],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a698915efbeae21d84bbe1b38a1b81bca":[6,0,0,14,12,3,21],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a77a97f748c1f06476abbe4d1d731d8c3":[5,0,0,14,12,3,0],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a77a97f748c1f06476abbe4d1d731d8c3":[6,0,0,14,12,3,0],
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a7e35aa902879a5b4ca53bbba6fbe425a":[5,0,0,14,12,3,20]
 };

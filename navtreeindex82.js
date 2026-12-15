@@ -1,12 +1,5 @@
 var NAVTREEINDEX82 =
 {
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a38f78a561f12cd23182b54076643da27":[5,0,0,6,12,5,53],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a38f78a561f12cd23182b54076643da27":[6,0,0,6,12,5,53],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a390e0f1c7e76cb9c05fb4826f42241a1":[5,0,0,6,12,5,28],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a390e0f1c7e76cb9c05fb4826f42241a1":[6,0,0,6,12,5,28],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a3a5732c3fc864cb82ff2f67ca651262a":[5,0,0,6,12,5,10],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a3a5732c3fc864cb82ff2f67ca651262a":[6,0,0,6,12,5,10],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a44eaca3802c494ff27867d8dfd241ebb":[5,0,0,6,12,5,6],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a44eaca3802c494ff27867d8dfd241ebb":[6,0,0,6,12,5,6],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a47e885cc984196a0d32db2c9fa9db577":[5,0,0,6,12,5,49],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a47e885cc984196a0d32db2c9fa9db577":[6,0,0,6,12,5,49],
@@ -249,5 +242,12 @@ var NAVTREEINDEX82 =
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#ae0a347ed6a5d076d8db200344c841055":[5,0,0,7,5,3],
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#ae0a347ed6a5d076d8db200344c841055":[6,0,0,7,5,3],
 "classBalloonParty_1_1Haptics_1_1LanceFlight.html":[5,0,0,7,10],
-"classBalloonParty_1_1Haptics_1_1LanceFlight.html":[6,0,0,7,10]
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html":[6,0,0,7,10],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#a2079c65df2f36bd192b5e085bbc2afa4":[5,0,0,7,10,3],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#a2079c65df2f36bd192b5e085bbc2afa4":[6,0,0,7,10,3],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa18b1bbbdb909e6c67d6518f4820021d":[5,0,0,7,10,0],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa18b1bbbdb909e6c67d6518f4820021d":[6,0,0,7,10,0],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa2dd9536293d2d14f212e4cbc008ca83":[5,0,0,7,10,1],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa2dd9536293d2d14f212e4cbc008ca83":[6,0,0,7,10,1],
+"classBalloonParty_1_1Haptics_1_1LanceFlight.html#aa69ec704cfbd556d5f5bdcf2deab1668":[5,0,0,7,10,2]
 };

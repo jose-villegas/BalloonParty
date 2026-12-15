@@ -1,12 +1,5 @@
 var NAVTREEINDEX90 =
 {
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#a9b2ab27497172b99135f15a5db74435d":[5,0,0,8,28,16],
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#a9b2ab27497172b99135f15a5db74435d":[6,0,0,8,28,16],
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#ac0a97cbbd782fdd39c4ecfbd4e022615":[5,0,0,8,28,6],
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#ac0a97cbbd782fdd39c4ecfbd4e022615":[6,0,0,8,28,6],
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#ad06fe94c148fd180feda557db46df014":[5,0,0,8,28,10],
-"classBalloonParty_1_1Item_1_1SightGlitterDriftReaction.html#ad06fe94c148fd180feda557db46df014":[6,0,0,8,28,10],
-"classBalloonParty_1_1Item_1_1SightRampReaction.html":[5,0,0,8,29],
 "classBalloonParty_1_1Item_1_1SightRampReaction.html":[6,0,0,8,29],
 "classBalloonParty_1_1Item_1_1SightRampReaction.html#a006b12819976bcb8877e5ad1aa91e94f":[5,0,0,8,29,3],
 "classBalloonParty_1_1Item_1_1SightRampReaction.html#a006b12819976bcb8877e5ad1aa91e94f":[6,0,0,8,29,3],
@@ -249,5 +242,12 @@ var NAVTREEINDEX90 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#af0eecfc89c7a6e931b404452f762aa04":[5,0,0,8,7,1,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#af0eecfc89c7a6e931b404452f762aa04":[6,0,0,8,7,1,9],
 "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#af26348fe37f5abd74983033ac93a9c2e":[5,0,0,8,7,1,6],
-"classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#af26348fe37f5abd74983033ac93a9c2e":[6,0,0,8,7,1,6]
+"classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#af26348fe37f5abd74983033ac93a9c2e":[6,0,0,8,7,1,6],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html":[5,0,0,8,7,7],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html":[6,0,0,8,7,7],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html#a04330a024f4b197d73c8ff995cb2bd8c":[5,0,0,8,7,7,5],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html#a04330a024f4b197d73c8ff995cb2bd8c":[6,0,0,8,7,7,5],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html#a135f5d14b4cd33563c8321f461ebb8b6":[5,0,0,8,7,7,1],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html#a135f5d14b4cd33563c8321f461ebb8b6":[6,0,0,8,7,7,1],
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomChainController.html#a18c0d11ef7e006429c88cb88dd966bcc":[5,0,0,8,7,7,2]
 };

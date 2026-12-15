@@ -1,5 +1,6 @@
 var NAVTREEINDEX50 =
 {
+"classBalloonParty_1_1Display_1_1EffectsClearingStamps.html":[6,0,0,4,8],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamps.html#a12a3bb78686b9cb178313382b3563b68":[5,0,0,4,8,0],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamps.html#a12a3bb78686b9cb178313382b3563b68":[6,0,0,4,8,0],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamps.html#a9d093f9c6745ab4f235afaeb9dccdfff":[5,0,0,4,8,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX50 =
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab2256b538082344effa2afc025e57b2f":[6,0,0,4,15,34],
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab2d2dd720dcf2b63832c8263fe58e70b":[5,0,0,4,15,33],
 "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab2d2dd720dcf2b63832c8263fe58e70b":[6,0,0,4,15,33],
-"classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab3beadc8a263fc71516f885a57689261":[5,0,0,4,15,31],
-"classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab3beadc8a263fc71516f885a57689261":[6,0,0,4,15,31]
+"classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ab3beadc8a263fc71516f885a57689261":[5,0,0,4,15,31]
 };

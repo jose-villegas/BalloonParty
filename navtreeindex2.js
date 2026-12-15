@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IGraphicsQuality_8cs.html":[7,0,16,10,7],
 "IGridActorConfiguration_8cs.html":[7,0,3,6,3],
 "IGridActorModel_8cs.html":[7,0,17,0,0,15],
 "IGridSpawner_8cs.html":[7,0,17,3,1],
@@ -204,7 +205,7 @@ var NAVTREEINDEX2 =
 "ItemVisualView_8cs.html":[7,0,9,25],
 "JsonLinesTelemetrySink_8cs.html":[7,0,7,11,14],
 "JumpToScenarioCheat_8cs.html":[7,0,2,16],
-"KeepOut_8cs.html":[7,0,20,2,3],
+"KeepOut_8cs.html":[7,0,20,2,4],
 "LanceFlight_8cs.html":[7,0,8,10],
 "LanceHaptics_8cs.html":[7,0,8,11],
 "LanguageOptionView_8cs.html":[7,0,7,28],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "LevelLabel_8cs.html":[7,0,20,8,3],
 "LevelMetricsSnapshot_8cs.html":[7,0,7,11,15],
 "LevelPacingConfiguration_8cs.html":[7,0,3,9,20],
-"LevelPacingCurvePanel_8cs.html":[7,0,6,31],
-"LevelPacingMigrationTool_8cs.html":[7,0,6,32]
+"LevelPacingCurvePanel_8cs.html":[7,0,6,31]
 };

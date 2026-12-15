@@ -1,10 +1,5 @@
 var NAVTREEINDEX93 =
 {
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a830a3994dedd139be01894694eb9a1cf":[5,0,0,9,1,7,1],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a830a3994dedd139be01894694eb9a1cf":[6,0,0,9,1,7,1],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a8d0b9e3ac056f6382daf9660deb418e6":[5,0,0,9,1,7,2],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a8d0b9e3ac056f6382daf9660deb418e6":[6,0,0,9,1,7,2],
-"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#aa6388a2d1792987022b82f4c13a0bad4":[5,0,0,9,1,7,7],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#aa6388a2d1792987022b82f4c13a0bad4":[6,0,0,9,1,7,7],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#ad6041ee8c25505c53409fe3e3c36451f":[5,0,0,9,1,7,3],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#ad6041ee8c25505c53409fe3e3c36451f":[6,0,0,9,1,7,3],
@@ -249,5 +244,10 @@ var NAVTREEINDEX93 =
 "classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a07783de0c5f0aae6f135cbd5475732fe":[5,0,0,11,3,0],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a07783de0c5f0aae6f135cbd5475732fe":[6,0,0,11,3,0],
 "classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a313165548b819f949aad5b114daf5d06":[5,0,0,11,3,11],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a313165548b819f949aad5b114daf5d06":[6,0,0,11,3,11]
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a313165548b819f949aad5b114daf5d06":[6,0,0,11,3,11],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a341819c7b4c41197de82795c3265caba":[5,0,0,11,3,2],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a341819c7b4c41197de82795c3265caba":[6,0,0,11,3,2],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a54c4369d6a8b42774f0a800e1e72d7e8":[5,0,0,11,3,3],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a54c4369d6a8b42774f0a800e1e72d7e8":[6,0,0,11,3,3],
+"classBalloonParty_1_1Prediction_1_1PredictionTraceLights.html#a80cff1399ed49ccdd0d4dc4e2cbbb180":[5,0,0,11,3,8]
 };

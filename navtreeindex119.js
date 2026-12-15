@@ -1,10 +1,5 @@
 var NAVTREEINDEX119 =
 {
-"classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a59f4bd2ad7f4f2887cf47aafabcdc039":[5,0,0,16,23,15],
-"classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a59f4bd2ad7f4f2887cf47aafabcdc039":[6,0,0,16,23,15],
-"classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6859638b708e3f5ac7a2a9093d47b4f3":[5,0,0,16,23,34],
-"classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6859638b708e3f5ac7a2a9093d47b4f3":[6,0,0,16,23,34],
-"classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6b428142e0a48715d852921c09ac8c4e":[5,0,0,16,23,10],
 "classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6b428142e0a48715d852921c09ac8c4e":[6,0,0,16,23,10],
 "classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6df7824c5e4e6b6a0043566875bec0a2":[5,0,0,16,23,1],
 "classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#a6df7824c5e4e6b6a0043566875bec0a2":[6,0,0,16,23,1],
@@ -249,5 +244,10 @@ var NAVTREEINDEX119 =
 "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a209d43dd78101ce4f51ac0643e6a527e":[5,0,0,17,1,14],
 "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a209d43dd78101ce4f51ac0643e6a527e":[6,0,0,17,1,14],
 "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a24cc15d7e4222eda20c958663b737dbc":[5,0,0,17,1,34],
-"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a24cc15d7e4222eda20c958663b737dbc":[6,0,0,17,1,34]
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a24cc15d7e4222eda20c958663b737dbc":[6,0,0,17,1,34],
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a26815fefc5b2c8a97161000fa64d2958":[5,0,0,17,1,16],
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a26815fefc5b2c8a97161000fa64d2958":[6,0,0,17,1,16],
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a2886f889aa4a87c4ab8ed32d2c873f14":[5,0,0,17,1,12],
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a2886f889aa4a87c4ab8ed32d2c873f14":[6,0,0,17,1,12],
+"classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a2cc9bcc3840dbacd567057142e6a158c":[5,0,0,17,1,13]
 };

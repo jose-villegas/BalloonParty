@@ -1,10 +1,5 @@
 var NAVTREEINDEX114 =
 {
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#af9cf286a9f16465222bcb97af26c9291":[5,0,0,15,0,0,25,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#af9cf286a9f16465222bcb97af26c9291":[6,0,0,15,0,0,25,0],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html":[5,0,0,15,0,0,26],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html":[6,0,0,15,0,0,26],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html#a007d47bc8543a80976b69ceb091a2b72":[5,0,0,15,0,0,26,14],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html#a007d47bc8543a80976b69ceb091a2b72":[6,0,0,15,0,0,26,14],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html#a0248c69c87429795a6cc83e5c2facd38":[5,0,0,15,0,0,26,23],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html#a0248c69c87429795a6cc83e5c2facd38":[6,0,0,15,0,0,26,23],
@@ -249,5 +244,10 @@ var NAVTREEINDEX114 =
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a6891a2f01978e0133c827e9204f17b26":[5,0,0,15,0,1,7,24],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a6891a2f01978e0133c827e9204f17b26":[6,0,0,15,0,1,7,24],
 "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a694239718edf35a52e6fd91dd0e996de":[5,0,0,15,0,1,7,6],
-"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a694239718edf35a52e6fd91dd0e996de":[6,0,0,15,0,1,7,6]
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a694239718edf35a52e6fd91dd0e996de":[6,0,0,15,0,1,7,6],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a848f479134598a4e4de919cb0baa75c8":[5,0,0,15,0,1,7,25],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a848f479134598a4e4de919cb0baa75c8":[6,0,0,15,0,1,7,25],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a86c2243689711b152a1e83fb9fedd5b6":[5,0,0,15,0,1,7,12],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a86c2243689711b152a1e83fb9fedd5b6":[6,0,0,15,0,1,7,12],
+"classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html#a925a3ef7c8f9731a884263fc8fd1f5ba":[5,0,0,15,0,1,7,9]
 };

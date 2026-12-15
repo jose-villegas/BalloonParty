@@ -4,6 +4,7 @@ var classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit =
     [ "SpriteAt", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a34fb4ae270928dbb8e4d538ccab2acfb", null ],
     [ "TextMaterial", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a47b2dba935de11630ef483ee782de5bd", null ],
     [ "ButtonGreen", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#aeb68f405876773352a38c12d03d3a833", null ],
+    [ "ButtonPlum", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a228bf11d277eb74773670b96105be1e7", null ],
     [ "ButtonRed", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a2136ee30d03719362f195ef504f32e7e", null ],
     [ "CardPlus", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a7b0d2879aaae0ef1a3155ed59938bbcd", null ],
     [ "DropShadow", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html#a434fb1cdb9b0e59aff0fae9a518affb8", null ],

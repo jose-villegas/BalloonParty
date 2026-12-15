@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"ReadmeShotCapture_8cs.html":[7,0,6,46],
 "RecordField_8cs.html":[7,0,20,10,7],
 "RecordKind_8cs.html":[7,0,7,11,24],
 "RectAnchorMath_8cs.html":[7,0,20,20],
@@ -18,8 +19,8 @@ var NAVTREEINDEX4 =
 "RewardBalloonPop_8cs.html":[7,0,1,3,15],
 "RewardBalloonService_8cs.html":[7,0,1,3,16],
 "RewardBalloonSettings_8cs.html":[7,0,3,0,30],
-"RibbonClothSettings_8cs.html":[7,0,20,2,5],
-"RibbonCloth_8cs.html":[7,0,20,2,4],
+"RibbonClothSettings_8cs.html":[7,0,20,2,6],
+"RibbonCloth_8cs.html":[7,0,20,2,5],
 "RibbonGraphic_8cs.html":[7,0,20,1,2],
 "RibbonPiece_8cs.html":[7,0,20,1,3],
 "RibbonStrike_8cs.html":[7,0,20,1,4],
@@ -228,7 +229,7 @@ var NAVTREEINDEX4 =
 "SpeedTapMintedMessage_8cs.html":[7,0,16,7,61],
 "SpinSpace_8cs.html":[7,0,9,37],
 "SpringChain_8cs.html":[7,0,16,6,2],
-"SpringLineGraphic_8cs.html":[7,0,20,2,6],
+"SpringLineGraphic_8cs.html":[7,0,20,2,7],
 "SpriteColorableRenderer_8cs.html":[7,0,1,6,28],
 "SpriteLayerCombinerEditor_8cs.html":[7,0,6,8,0],
 "SpriteLayerCombiner_8cs.html":[7,0,16,11,15],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "StubThermalSource_8cs.html":[7,0,16,13,2],
 "StudioIntroBuilder_8cs.html":[7,0,6,57],
 "StudioIntroView_8cs.html":[7,0,7,41],
-"TailGrowthConfig_8cs.html":[7,0,3,9,35],
-"TailGrowthMode_8cs.html":[7,0,3,9,36]
+"TailGrowthConfig_8cs.html":[7,0,3,9,35]
 };

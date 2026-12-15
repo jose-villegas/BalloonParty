@@ -1,7 +1,15 @@
 <map id="BalloonParty.UI.ClothRibbon.ClothRibbonWriting" name="BalloonParty.UI.ClothRibbon.ClothRibbonWriting">
-<area shape="rect" id="Node000001" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="58,132,265,177"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,51,148,131,143,132,85,56"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html" title=" " alt="" coords="153,5,360,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="233,62,180,134,176,130,228,64"/>
+<area shape="rect" id="Node000001" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="945,57,1152,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="662,5,785,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="800,31,948,60,942,60,800,36"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,..." alt="" coords="620,57,826,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="842,77,948,79,943,79,842,82"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="359,41,492,69"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="508,59,622,71,617,71,508,64"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s..." alt="" coords="323,93,529,138"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="544,98,622,91,617,92,545,103"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html" title="The spring line and cloth ribbon&#39;s shape and physics, in canvas units and seconds." alt="" coords="5,93,212,138"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="227,113,325,115,320,116,227,118"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html" title=" " alt="" coords="620,126,826,171"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="841,131,921,116,978,103,983,102,922,121,842,136"/>
 </map>

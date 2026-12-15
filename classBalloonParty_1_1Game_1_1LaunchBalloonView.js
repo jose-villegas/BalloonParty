@@ -23,7 +23,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "StartIn", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#af1f0acd3ba84e9c5671f8380eee16a16", null ],
     [ "Tick", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a02314bf29134e1d5829ba1e844ddff85", null ],
     [ "Update", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aa10c38510482d07eb357ffddf0b42bf3", null ],
-    [ "Write", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#af73a26a8ba6b9f1e9f6c5bf52ae69bd5", null ],
+    [ "Write", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a7002d0e90f7136e195d7aa46132d150b", null ],
     [ "_area", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a529a2f51daaef43aee66b2eb32699de4", null ],
     [ "_balloon", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a4d80aa88ae025067568b9ab98bbe5ea0", null ],
     [ "_balloonAt", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a8163471de6e334f862ec757e1258ccf6", null ],
@@ -51,6 +51,7 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "_wander", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a368f20bcfa50f11c63ed157aad66a4ac", null ],
     [ "_writing", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a54d338f1e1aac5925f612d1cfb9edd1c", null ],
     [ "OrbitDistanceId", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ab60c0ea95a294ec5e5b458b9bde44600", null ],
+    [ "RibbonSwing", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ab7b9feb76a6b5b9565cfc7c5c9a21341", null ],
     [ "RotationPivotId", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aeb324e2f31b3e219cc9fe08b9adf8a30", null ],
     [ "ShadowReachId", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aaaf66450e7274341be9f4beba6446a69", null ],
     [ "Balloon", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a59d5c51fec02fd8f4e825ca57af83817", null ],
@@ -59,5 +60,6 @@ var classBalloonParty_1_1Game_1_1LaunchBalloonView =
     [ "Radius", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aeb25c40e8e38c0984e8c19c22c8c5e5e", null ],
     [ "Reach", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ab2bbf80c85355f23003a4ef5adae0da2", null ],
     [ "Scale", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#adf8318ef9e1fbe5a4c8cf5e8305068a5", null ],
-    [ "ShadowReach", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aab6a3981340e1248cef73fd18b3eabe6", null ]
+    [ "ShadowReach", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aab6a3981340e1248cef73fd18b3eabe6", null ],
+    [ "Writing", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#a4c0ef9a11fc096d84a79ce83b075b7e4", null ]
 ];

@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="The loss screen: the level reached and its points, the best run, and the ways on: retry the level (th...">
+<g id="a_Node000001"><a xlink:title="The loss screen: the level reached and its points, the best run, and the ways on: the two retries sid...">
 <polygon fill="#999999" stroke="#666666" points="665.5,-107.5 518.25,-107.5 518.25,-74 665.5,-74 665.5,-107.5"/>
 <text xml:space="preserve" text-anchor="start" x="526.25" y="-94" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.GameOver.</text>
 <text xml:space="preserve" text-anchor="middle" x="591.88" y="-81.25" font-family="Helvetica,sans-Serif" font-size="10.00">GameOverScreen</text>

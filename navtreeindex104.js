@@ -1,10 +1,5 @@
 var NAVTREEINDEX104 =
 {
-"classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#aa6420ee3fb66178105f5f22be8007e22":[5,0,0,14,4,2,2],
-"classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#aa6420ee3fb66178105f5f22be8007e22":[6,0,0,14,4,2,2],
-"classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#ac8dd36ed3c26aa3bc7e1f667f51b41de":[5,0,0,14,4,2,9],
-"classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#ac8dd36ed3c26aa3bc7e1f667f51b41de":[6,0,0,14,4,2,9],
-"classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#acdde3189e2830946d30f7e0e13c1edd0":[5,0,0,14,4,2,0],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#acdde3189e2830946d30f7e0e13c1edd0":[6,0,0,14,4,2,0],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#ada364afc5af95aa20ca800415cd1953d":[5,0,0,14,4,2,6],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html#ada364afc5af95aa20ca800415cd1953d":[6,0,0,14,4,2,6],
@@ -249,5 +244,10 @@ var NAVTREEINDEX104 =
 "classBalloonParty_1_1Shared_1_1Extensions_1_1WeightedPickExtensions.html#ab3d13e2ffed3103fce38b9b3bf81856c":[5,0,0,14,4,25,1],
 "classBalloonParty_1_1Shared_1_1Extensions_1_1WeightedPickExtensions.html#ab3d13e2ffed3103fce38b9b3bf81856c":[6,0,0,14,4,25,1],
 "classBalloonParty_1_1Shared_1_1ForgivingKickRule.html":[5,0,0,14,25],
-"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html":[6,0,0,14,25]
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html":[6,0,0,14,25],
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html#a5d14ec2e9215b1b0462be18ec78ae5bd":[5,0,0,14,25,2],
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html#a5d14ec2e9215b1b0462be18ec78ae5bd":[6,0,0,14,25,2],
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html#addd75193216554c753880f84990c2b16":[5,0,0,14,25,1],
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html#addd75193216554c753880f84990c2b16":[6,0,0,14,25,1],
+"classBalloonParty_1_1Shared_1_1ForgivingKickRule.html#ae5ed9aa3b91a242a44be20935b52d6d7":[5,0,0,14,25,0]
 };

@@ -1,12 +1,5 @@
 var NAVTREEINDEX74 =
 {
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#aba40bbea020d45e1cea9bae0c0896a99":[5,0,0,6,9,1,4],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#aba40bbea020d45e1cea9bae0c0896a99":[6,0,0,6,9,1,4],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#abf8ac0586eccb0047f36aa1e7c327efd":[5,0,0,6,9,1,5],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#abf8ac0586eccb0047f36aa1e7c327efd":[6,0,0,6,9,1,5],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#acbef06907388e1155ca39adb38d18406":[5,0,0,6,9,1,7],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#acbef06907388e1155ca39adb38d18406":[6,0,0,6,9,1,7],
-"classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#adba03188000e5ad023c7bb4ad6f168eb":[5,0,0,6,9,1,1],
 "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#adba03188000e5ad023c7bb4ad6f168eb":[6,0,0,6,9,1,1],
 "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#ae81703e0ea074b9040232b0645dc12da":[5,0,0,6,9,1,3],
 "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#ae81703e0ea074b9040232b0645dc12da":[6,0,0,6,9,1,3],
@@ -249,5 +242,12 @@ var NAVTREEINDEX74 =
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#aadecf2c45ab7cdb9da0b0c0b0e29dc1d":[5,0,0,6,9,31,4],
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#aadecf2c45ab7cdb9da0b0c0b0e29dc1d":[6,0,0,6,9,31,4],
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#ae34a98e7ab8179e2baeec38d1d1c20e2":[5,0,0,6,9,31,5],
-"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#ae34a98e7ab8179e2baeec38d1d1c20e2":[6,0,0,6,9,31,5]
+"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#ae34a98e7ab8179e2baeec38d1d1c20e2":[6,0,0,6,9,31,5],
+"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#aeb779df567146b6d405200c9a6df0c3c":[5,0,0,6,9,31,1],
+"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#aeb779df567146b6d405200c9a6df0c3c":[6,0,0,6,9,31,1],
+"classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html":[5,0,0,6,9,32],
+"classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html":[6,0,0,6,9,32],
+"classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html#a167cea44b44788d2f07cb407f1adf110":[5,0,0,6,9,32,0],
+"classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html#a167cea44b44788d2f07cb407f1adf110":[6,0,0,6,9,32,0],
+"classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html#a22725862afb2d48c5f902d16bd739087":[5,0,0,6,9,32,2]
 };

@@ -1,10 +1,5 @@
 var NAVTREEINDEX95 =
 {
-"classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#aa5fbbab51b000a363666db9c5c0f7b8f":[5,0,0,12,1,4,9],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#aa5fbbab51b000a363666db9c5c0f7b8f":[6,0,0,12,1,4,9],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#ab9359af4c7069923c94d63385852f7bf":[5,0,0,12,1,4,1],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#ab9359af4c7069923c94d63385852f7bf":[6,0,0,12,1,4,1],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#abf9b822001856e5e5d9af8aa2660ba6b":[5,0,0,12,1,4,3],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#abf9b822001856e5e5d9af8aa2660ba6b":[6,0,0,12,1,4,3],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#ac6b4203e6bc35749935b6cb7de346690":[5,0,0,12,1,4,4],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1DeflectChainController.html#ac6b4203e6bc35749935b6cb7de346690":[6,0,0,12,1,4,4],
@@ -249,5 +244,10 @@ var NAVTREEINDEX95 =
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileBuff.html#adcf005bd9254b831ab25817c9ea12b1c":[5,0,0,12,2,5,4],
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileBuff.html#adcf005bd9254b831ab25817c9ea12b1c":[6,0,0,12,2,5,4],
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileBuff.html#ae8929471315889052dc037e75b58acfe":[5,0,0,12,2,5,1],
-"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileBuff.html#ae8929471315889052dc037e75b58acfe":[6,0,0,12,2,5,1]
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileBuff.html#ae8929471315889052dc037e75b58acfe":[6,0,0,12,2,5,1],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html":[5,0,0,12,2,6],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html":[6,0,0,12,2,6],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#a0008e8d3f177927abdc4a13553346628":[5,0,0,12,2,6,26],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#a0008e8d3f177927abdc4a13553346628":[6,0,0,12,2,6,26],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#a141ee23889fdd14d87c727496ddace12":[5,0,0,12,2,6,23]
 };

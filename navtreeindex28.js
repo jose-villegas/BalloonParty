@@ -1,5 +1,6 @@
 var NAVTREEINDEX28 =
 {
+"classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowBeams.html#afbb391bfa40e556abca2b9e9f808cedb":[6,0,0,1,6,6,0],
 "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html":[5,0,0,1,6,7],
 "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html":[6,0,0,1,6,7],
 "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html#a07cd2d4ed3ceec2a34e4bcc834673509":[5,0,0,1,6,7,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX28 =
 "classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a5aa7940f09d767ecfcfec2bc65841612":[6,0,0,1,6,24,9],
 "classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a5facb3906f9e018d818dac3251b0b1e7":[5,0,0,1,6,24,1],
 "classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a5facb3906f9e018d818dac3251b0b1e7":[6,0,0,1,6,24,1],
-"classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a76f1e8456bd2dc87f3f10cf5c7e8fb12":[5,0,0,1,6,24,12],
-"classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a76f1e8456bd2dc87f3f10cf5c7e8fb12":[6,0,0,1,6,24,12]
+"classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html#a76f1e8456bd2dc87f3f10cf5c7e8fb12":[5,0,0,1,6,24,12]
 };

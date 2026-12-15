@@ -153,9 +153,9 @@ Package Functions</h2></td></tr>
 <tr class="memitem:ae91a9ec979f1745b851b4046806b9d53" id="r_ae91a9ec979f1745b851b4046806b9d53"><td class="memItemLeft" align="right" valign="top">Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae91a9ec979f1745b851b4046806b9d53">RoomOn</a> (Rect area)</td></tr>
 <tr class="memdesc:ae91a9ec979f1745b851b4046806b9d53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the body's centre may be on a screen of <em>area</em> : on screen with room below for what hangs from it, and in this balloon's part of the screen while others show.  <br /></td></tr>
 <tr class="separator:ae91a9ec979f1745b851b4046806b9d53"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af73a26a8ba6b9f1e9f6c5bf52ae69bd5" id="r_af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af73a26a8ba6b9f1e9f6c5bf52ae69bd5">Write</a> (string line)</td></tr>
-<tr class="memdesc:af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <em>line</em>  on the ribbon.  <br /></td></tr>
-<tr class="separator:af73a26a8ba6b9f1e9f6c5bf52ae69bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7002d0e90f7136e195d7aa46132d150b" id="r_a7002d0e90f7136e195d7aa46132d150b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7002d0e90f7136e195d7aa46132d150b">Write</a> (string line, string ad=null)</td></tr>
+<tr class="memdesc:a7002d0e90f7136e195d7aa46132d150b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes <em>line</em>  on the ribbon, ending in the ad mark with <em>ad</em>  as its word when one is given.  <br /></td></tr>
+<tr class="separator:a7002d0e90f7136e195d7aa46132d150b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -177,6 +177,9 @@ Properties</h2></td></tr>
 <tr class="memitem:aab6a3981340e1248cef73fd18b3eabe6" id="r_aab6a3981340e1248cef73fd18b3eabe6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aab6a3981340e1248cef73fd18b3eabe6">ShadowReach</a><code> [get]</code></td></tr>
 <tr class="memdesc:aab6a3981340e1248cef73fd18b3eabe6"><td class="mdescLeft">&#160;</td><td class="mdescRight">From the body's centre to as far as the shadow darkens, shifted any way, in canvas units.  <br /></td></tr>
 <tr class="separator:aab6a3981340e1248cef73fd18b3eabe6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4c0ef9a11fc096d84a79ce83b075b7e4" id="r_a4c0ef9a11fc096d84a79ce83b075b7e4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html">ClothRibbonWriting</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4c0ef9a11fc096d84a79ce83b075b7e4">Writing</a><code> [get]</code></td></tr>
+<tr class="memdesc:a4c0ef9a11fc096d84a79ce83b075b7e4"><td class="mdescLeft">&#160;</td><td class="mdescRight">The line on this balloon's ribbon.  <br /></td></tr>
+<tr class="separator:a4c0ef9a11fc096d84a79ce83b075b7e4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -281,6 +284,8 @@ Private Attributes</h2></td></tr>
 Static Private Attributes</h2></td></tr>
 <tr class="memitem:ab60c0ea95a294ec5e5b458b9bde44600" id="r_ab60c0ea95a294ec5e5b458b9bde44600"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab60c0ea95a294ec5e5b458b9bde44600">OrbitDistanceId</a> = Shader.PropertyToID(&quot;_OrbitDistance&quot;)</td></tr>
 <tr class="separator:ab60c0ea95a294ec5e5b458b9bde44600"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab7b9feb76a6b5b9565cfc7c5c9a21341" id="r_ab7b9feb76a6b5b9565cfc7c5c9a21341"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab7b9feb76a6b5b9565cfc7c5c9a21341">RibbonSwing</a> = 5f</td></tr>
+<tr class="separator:ab7b9feb76a6b5b9565cfc7c5c9a21341"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeb324e2f31b3e219cc9fe08b9adf8a30" id="r_aeb324e2f31b3e219cc9fe08b9adf8a30"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb324e2f31b3e219cc9fe08b9adf8a30">RotationPivotId</a> = Shader.PropertyToID(&quot;_RotationPivot&quot;)</td></tr>
 <tr class="separator:aeb324e2f31b3e219cc9fe08b9adf8a30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaaf66450e7274341be9f4beba6446a69" id="r_aaaf66450e7274341be9f4beba6446a69"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaaf66450e7274341be9f4beba6446a69">ShadowReachId</a> = Shader.PropertyToID(&quot;_ShadowReach&quot;)</td></tr>
@@ -863,8 +868,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="af73a26a8ba6b9f1e9f6c5bf52ae69bd5" name="af73a26a8ba6b9f1e9f6c5bf52ae69bd5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af73a26a8ba6b9f1e9f6c5bf52ae69bd5">&#9670;&#160;</a></span>Write()</h2>
+<a id="a7002d0e90f7136e195d7aa46132d150b" name="a7002d0e90f7136e195d7aa46132d150b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7002d0e90f7136e195d7aa46132d150b">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -875,8 +880,12 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Game.LaunchBalloonView.Write </td>
           <td>(</td>
-          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>line</em></span></td><td>)</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>line</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>ad</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -886,7 +895,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Writes <em>line</em>  on the ribbon. </p>
+<p>Writes <em>line</em>  on the ribbon, ending in the ad mark with <em>ad</em>  as its word when one is given. </p>
 <p>The ribbon's length follows its writing, so a balloon already drifting starts over with the new one. </p>
 
 </div>
@@ -1486,6 +1495,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ab7b9feb76a6b5b9565cfc7c5c9a21341" name="ab7b9feb76a6b5b9565cfc7c5c9a21341"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab7b9feb76a6b5b9565cfc7c5c9a21341">&#9670;&#160;</a></span>RibbonSwing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const float BalloonParty.Game.LaunchBalloonView.RibbonSwing = 5f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aeb324e2f31b3e219cc9fe08b9adf8a30" name="aeb324e2f31b3e219cc9fe08b9adf8a30"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aeb324e2f31b3e219cc9fe08b9adf8a30">&#9670;&#160;</a></span>RotationPivotId</h2>
 
@@ -1690,6 +1721,30 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>From the body's centre to as far as the shadow darkens, shifted any way, in canvas units. </p>
+
+</div>
+</div>
+<a id="a4c0ef9a11fc096d84a79ce83b075b7e4" name="a4c0ef9a11fc096d84a79ce83b075b7e4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4c0ef9a11fc096d84a79ce83b075b7e4">&#9670;&#160;</a></span>Writing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html">ClothRibbonWriting</a> BalloonParty.Game.LaunchBalloonView.Writing</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The line on this balloon's ribbon. </p>
 
 </div>
 </div>

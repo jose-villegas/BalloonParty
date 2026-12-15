@@ -1,10 +1,5 @@
 var NAVTREEINDEX102 =
 {
-"classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad1dd22612a09f2a9d0af3971461a854e":[5,0,0,14,0,2,7],
-"classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad1dd22612a09f2a9d0af3971461a854e":[6,0,0,14,0,2,7],
-"classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad4aa8ea6b66c7c1c4b3400d6b7373787":[5,0,0,14,0,2,25],
-"classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad4aa8ea6b66c7c1c4b3400d6b7373787":[6,0,0,14,0,2,25],
-"classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad4b756475dfecdb5f9d4ba4f0e19d72d":[5,0,0,14,0,2,14],
 "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ad4b756475dfecdb5f9d4ba4f0e19d72d":[6,0,0,14,0,2,14],
 "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ada8fb0e26e940a08b52affe019111f2a":[5,0,0,14,0,2,23],
 "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html#ada8fb0e26e940a08b52affe019111f2a":[6,0,0,14,0,2,23],
@@ -249,5 +244,10 @@ var NAVTREEINDEX102 =
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log.html#abce2131a0828ab88e3e1040fa7978c02":[5,0,0,14,2,3,1],
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log.html#abce2131a0828ab88e3e1040fa7978c02":[6,0,0,14,2,3,1],
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log.html#ac873f5851ea92ba72f0c88fc764a2dfe":[5,0,0,14,2,3,7],
-"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log.html#ac873f5851ea92ba72f0c88fc764a2dfe":[6,0,0,14,2,3,7]
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log.html#ac873f5851ea92ba72f0c88fc764a2dfe":[6,0,0,14,2,3,7],
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log_1_1TagPalette.html":[5,0,0,14,2,3,0],
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log_1_1TagPalette.html":[6,0,0,14,2,3,0],
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log_1_1TagPalette.html#ae7d47a224f57e397b20b2ddb09c2ab7e":[5,0,0,14,2,3,0,0],
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log_1_1TagPalette.html#ae7d47a224f57e397b20b2ddb09c2ab7e":[6,0,0,14,2,3,0,0],
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1Log_1_1TagPalette.html#af2548449a1e1c9aef7f4f9c2699fd89b":[5,0,0,14,2,3,0,1]
 };

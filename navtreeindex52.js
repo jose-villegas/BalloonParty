@@ -1,5 +1,6 @@
 var NAVTREEINDEX52 =
 {
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerWindow.html#af371a6e7bc37075871a59594c8e917c0":[6,0,0,5,0,1,47],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerWindow.html#afb4fba885ec06babc7945b3f7357d0ed":[5,0,0,5,0,1,57],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerWindow.html#afb4fba885ec06babc7945b3f7357d0ed":[6,0,0,5,0,1,57],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html":[5,0,0,5,0,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX52 =
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafExtractor.html#aeb903bcb13b6896c43fcd4eb449bf161":[6,0,0,5,0,7,2],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushVariantExporter.html":[5,0,0,5,0,8],
 "classBalloonParty_1_1Editor_1_1Bush_1_1BushVariantExporter.html":[6,0,0,5,0,8],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushVariantExporter.html#a8636e26ca72682697f6a193bc22669cd":[5,0,0,5,0,8,1],
-"classBalloonParty_1_1Editor_1_1Bush_1_1BushVariantExporter.html#a8636e26ca72682697f6a193bc22669cd":[6,0,0,5,0,8,1]
+"classBalloonParty_1_1Editor_1_1Bush_1_1BushVariantExporter.html#a8636e26ca72682697f6a193bc22669cd":[5,0,0,5,0,8,1]
 };

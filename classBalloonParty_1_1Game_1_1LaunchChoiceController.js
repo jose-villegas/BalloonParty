@@ -11,6 +11,7 @@ var classBalloonParty_1_1Game_1_1LaunchChoiceController =
     [ "_ascent", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a47f5310db70bd4160b57d562920f9fa3", null ],
     [ "_gate", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a6ed749323614530a74247cc7b00ebaa7", null ],
     [ "_localizer", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a22d70bda3e089edfe5b0b0b9038eba5f", null ],
+    [ "_needsAd", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a670518a98f9cf035b62d695bb44b6252", null ],
     [ "_request", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ade6e4c82281365d7b88e3db39a3bef11", null ],
     [ "_save", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ace5b8e8e8313e92b3599d8074a7b3dcb", null ],
     [ "_saved", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a59a2be3257abb10d2f543262cffa8c9c", null ],

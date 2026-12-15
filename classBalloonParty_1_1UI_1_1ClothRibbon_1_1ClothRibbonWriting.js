@@ -3,9 +3,13 @@ var classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting =
     [ "Face", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face" ],
     [ "AlongFor", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a8343ccce475e54b304b19f0f944df253", null ],
     [ "Bend", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af1ad1c08c8cf57a2dc80eea40791e0e9", null ],
-    [ "Layout", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a2f4228d8af3dcdf439cc74cc7aae2e7e", null ],
+    [ "Compose", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a264537b0195f16b2cadba6268bdd4cc8", null ],
+    [ "LayMark", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a8ba6cbc9a489bb040eca0388b658ac00", null ],
+    [ "Layout", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a6e5766692d08dca22a34739ed54194b9", null ],
+    [ "MeasureLine", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#aed25679398917b23a3e0d38caf7ffe1a", null ],
     [ "ShownFor", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#aa1bfc346a295c0d1922e54a22b473d54", null ],
-    [ "Write", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a5392bfbe52c0732b90038b73470200bf", null ],
+    [ "Write", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a0e52e0f0654be58eb835b941cc5c73ef", null ],
+    [ "_ad", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a841e44c2d5792f90d2b85a404dca982b", null ],
     [ "_back", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a0b916b00b50c215fd69800e743c0c502", null ],
     [ "_backFace", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a9f774344a1b656b438a12cdefcf2b183", null ],
     [ "_fade", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#ade6777c6cbdff102f4737252c26e1441", null ],
@@ -13,5 +17,11 @@ var classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting =
     [ "_frontFace", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#ae978f829fab5ecd38a644d15e19db7aa", null ],
     [ "_height", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af13764bafc3810740dcc712e6128bf0c", null ],
     [ "_length", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a89635fb53528b19e7c8c1d6c44ec425b", null ],
-    [ "_padding", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af48dab3746e0770bb4e50a30cbe5c52a", null ]
+    [ "_line", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#abf87f693e3e493993d44ac84a2d68d1a", null ],
+    [ "_mark", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af74e01768de30ad1e666c02c211a5ae0", null ],
+    [ "_markInk", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a9177969268ce04344ef9be782684cc03", null ],
+    [ "_markSize", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a9e0e61ce15f9f464f83464377b789cbe", null ],
+    [ "_padding", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af48dab3746e0770bb4e50a30cbe5c52a", null ],
+    [ "_scale", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#af7b59f28ca0525123a194211d6f75220", null ],
+    [ "Mark", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a6f131f9976782e5b50b4a78149133d9e", null ]
 ];

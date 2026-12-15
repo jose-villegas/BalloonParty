@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DiscoWave_8cs.html":[7,0,1,3,1],
 "DisturbanceFieldCoordinates_8cs.html":[7,0,16,3,0],
 "DisturbanceFieldResources_8cs.html":[7,0,16,3,1],
 "DisturbanceFieldService_8cs.html":[7,0,16,3,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "IGraphicsQualitySettings_8cs.html":[7,0,3,19],
 "IGraphicsQualityStore_8cs.html":[7,0,16,10,9],
 "IGraphicsQualityTier_8cs.html":[7,0,3,20],
-"IGraphicsQualityWatchSettings_8cs.html":[7,0,3,21],
-"IGraphicsQuality_8cs.html":[7,0,16,10,7]
+"IGraphicsQualityWatchSettings_8cs.html":[7,0,3,21]
 };

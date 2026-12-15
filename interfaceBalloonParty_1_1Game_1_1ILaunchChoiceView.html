@@ -128,14 +128,14 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.htm
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a0baf73a65e700969e7650d8d6ff9fbb7" id="r_a0baf73a65e700969e7650d8d6ff9fbb7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0baf73a65e700969e7650d8d6ff9fbb7">AskForAd</a> (Func&lt; UniTask&lt; bool &gt; &gt; ask)</td></tr>
-<tr class="memdesc:a0baf73a65e700969e7650d8d6ff9fbb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes.  <br /></td></tr>
+<tr class="memdesc:a0baf73a65e700969e7650d8d6ff9fbb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Has the big balloon call <em>ask</em> , which plays the ad, on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes.  <br /></td></tr>
 <tr class="separator:a0baf73a65e700969e7650d8d6ff9fbb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30030787577c98c1f8b5da6cf1b2ce68" id="r_a30030787577c98c1f8b5da6cf1b2ce68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30030787577c98c1f8b5da6cf1b2ce68">Offer</a> (bool saved)</td></tr>
 <tr class="memdesc:a30030787577c98c1f8b5da6cf1b2ce68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the big balloon says Play alone.  <br /></td></tr>
 <tr class="separator:a30030787577c98c1f8b5da6cf1b2ce68"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a497c6342d09d4649943c5f8e1444d27a" id="r_a497c6342d09d4649943c5f8e1444d27a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a497c6342d09d4649943c5f8e1444d27a">Write</a> (string main, string startOver, string settings, string scoreboard)</td></tr>
-<tr class="memdesc:a497c6342d09d4649943c5f8e1444d27a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the ribbons: the big balloon's (Play or Continue), Start over's, Settings' and Scoreboard's.  <br /></td></tr>
-<tr class="separator:a497c6342d09d4649943c5f8e1444d27a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bcd195aded183006a7ccb92136bf694" id="r_a1bcd195aded183006a7ccb92136bf694"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1bcd195aded183006a7ccb92136bf694">Write</a> (string main, string ad, string startOver, string settings, string scoreboard)</td></tr>
+<tr class="memdesc:a1bcd195aded183006a7ccb92136bf694"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the ribbons: the big balloon's (Play or Continue), Start over's, Settings' and Scoreboard's.  <br /></td></tr>
+<tr class="separator:a1bcd195aded183006a7ccb92136bf694"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -170,7 +170,7 @@ Properties</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes. </p>
+<p>Has the big balloon call <em>ask</em> , which plays the ad, on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a34294bd6618f7f92faefd0604ee1520e">BalloonParty.Game.LaunchChoiceView</a>.</p>
 
@@ -197,8 +197,8 @@ Properties</h2></td></tr>
 
 </div>
 </div>
-<a id="a497c6342d09d4649943c5f8e1444d27a" name="a497c6342d09d4649943c5f8e1444d27a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a497c6342d09d4649943c5f8e1444d27a">&#9670;&#160;</a></span>Write()</h2>
+<a id="a1bcd195aded183006a7ccb92136bf694" name="a1bcd195aded183006a7ccb92136bf694"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bcd195aded183006a7ccb92136bf694">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -207,6 +207,11 @@ Properties</h2></td></tr>
           <td class="memname">void BalloonParty.Game.ILaunchChoiceView.Write </td>
           <td>(</td>
           <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>main</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>ad</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -227,8 +232,9 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Writes the ribbons: the big balloon's (Play or Continue), Start over's, Settings' and Scoreboard's. </p>
+<p>The big one's line ends in the ad mark, with <em>ad</em>  as its word, unless that is null. </p>
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a9e62f1ad13b7f299a4e2a4a29302cfc0">BalloonParty.Game.LaunchChoiceView</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a42be6b693727ff115a9a8d8d3a127ec5">BalloonParty.Game.LaunchChoiceView</a>.</p>
 
 </div>
 </div>

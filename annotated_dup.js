@@ -1511,6 +1511,7 @@ var annotated_dup =
         ] ],
         [ "ClothRibbon", "namespaceBalloonParty_1_1UI_1_1ClothRibbon.html", [
           [ "ClothRibbonGraphic", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic" ],
+          [ "ClothRibbonMark", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark" ],
           [ "ClothRibbonWriting", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting" ],
           [ "KeepOut", "structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut.html", "structBalloonParty_1_1UI_1_1ClothRibbon_1_1KeepOut" ],
           [ "RibbonCloth", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth" ],

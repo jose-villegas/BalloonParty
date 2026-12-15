@@ -1,5 +1,5 @@
 <map id="BalloonParty.UI.GameOver.GameOverScreen" name="BalloonParty.UI.GameOver.GameOverScreen">
-<area shape="rect" id="Node000001" title="The loss screen: the level reached and its points, the best run, and the ways on: retry the level (th..." alt="" coords="696,80,893,124"/>
+<area shape="rect" id="Node000001" title="The loss screen: the level reached and its points, the best run, and the ways on: the two retries sid..." alt="" coords="696,80,893,124"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="343,5,466,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="482,25,574,38,673,58,736,79,730,79,672,63,573,43,482,30"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta.html" title="Persisted cross&#45;run record — best level and best score." alt="" coords="285,57,524,85"/>

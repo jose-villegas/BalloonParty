@@ -121,8 +121,11 @@ Package Functions</h2></td></tr>
 <tr class="separator:a7c08c58286cdaf5e27f6a7530a83689c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab590d0014ade9d86ef5f72eb700d9d45" id="r_ab590d0014ade9d86ef5f72eb700d9d45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab590d0014ade9d86ef5f72eb700d9d45">Bend</a> (TMP_Text text, <a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> cloth, float length, float height, float fade)</td></tr>
 <tr class="separator:ab590d0014ade9d86ef5f72eb700d9d45"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a056ac8ebdc41f0801040b5d233a7e893" id="r_a056ac8ebdc41f0801040b5d233a7e893"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a056ac8ebdc41f0801040b5d233a7e893">Capture</a> (TMP_Text text)</td></tr>
-<tr class="separator:a056ac8ebdc41f0801040b5d233a7e893"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad85218bdf6131b2e88e62b0b9b054713" id="r_ad85218bdf6131b2e88e62b0b9b054713"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad85218bdf6131b2e88e62b0b9b054713">Capture</a> (TMP_Text text, float shift)</td></tr>
+<tr class="separator:ad85218bdf6131b2e88e62b0b9b054713"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a024545a7f64d677cc82c2cb9051f9cb3" id="r_a024545a7f64d677cc82c2cb9051f9cb3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a024545a7f64d677cc82c2cb9051f9cb3">Raise</a> (TMP_Text text, int first, float by)</td></tr>
+<tr class="memdesc:a024545a7f64d677cc82c2cb9051f9cb3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the letters from <em>first</em>  on up the ribbon by <em>by</em> .  <br /></td></tr>
+<tr class="separator:a024545a7f64d677cc82c2cb9051f9cb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -204,8 +207,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a056ac8ebdc41f0801040b5d233a7e893" name="a056ac8ebdc41f0801040b5d233a7e893"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a056ac8ebdc41f0801040b5d233a7e893">&#9670;&#160;</a></span>Capture()</h2>
+<a id="ad85218bdf6131b2e88e62b0b9b054713" name="ad85218bdf6131b2e88e62b0b9b054713"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad85218bdf6131b2e88e62b0b9b054713">&#9670;&#160;</a></span>Capture()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -216,8 +219,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Face.Capture </td>
           <td>(</td>
-          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>text</em></span></td><td>)</td>
+          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>shift</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -226,6 +233,42 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a024545a7f64d677cc82c2cb9051f9cb3" name="a024545a7f64d677cc82c2cb9051f9cb3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a024545a7f64d677cc82c2cb9051f9cb3">&#9670;&#160;</a></span>Raise()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Face.Raise </td>
+          <td>(</td>
+          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>text</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>first</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>by</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Moves the letters from <em>first</em>  on up the ribbon by <em>by</em> . </p>
 
 </div>
 </div>

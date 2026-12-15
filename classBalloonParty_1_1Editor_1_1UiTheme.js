@@ -2,7 +2,7 @@ var classBalloonParty_1_1Editor_1_1UiTheme =
 [
     [ "Kit", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit" ],
     [ "Palette", "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html", "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette" ],
-    [ "AdPill", "classBalloonParty_1_1Editor_1_1UiTheme.html#a0423baca8f35795d4015a3bf7d64c915", null ],
+    [ "AdPill", "classBalloonParty_1_1Editor_1_1UiTheme.html#ac2ccb273aee9160841afd5545a10d99a", null ],
     [ "Card", "classBalloonParty_1_1Editor_1_1UiTheme.html#a0ba360baf6a9f6b760593873b060c7c4", null ],
     [ "Column", "classBalloonParty_1_1Editor_1_1UiTheme.html#a29536882102c917622c7ae579fe75e3e", null ],
     [ "CornerFor", "classBalloonParty_1_1Editor_1_1UiTheme.html#a47e60a0cc5445188e0a0766a5b31d444", null ],
@@ -54,8 +54,6 @@ var classBalloonParty_1_1Editor_1_1UiTheme =
     [ "Plum", "classBalloonParty_1_1Editor_1_1UiTheme.html#a6da12c86bef505ca7957bf490ed355df", null ],
     [ "PrimaryButtonHeight", "classBalloonParty_1_1Editor_1_1UiTheme.html#a32c5fd4f54f1b5b9ab2debb78f353f81", null ],
     [ "PrimaryLabelSize", "classBalloonParty_1_1Editor_1_1UiTheme.html#aa8d537c1bb52666e10c9302bd57073cf", null ],
-    [ "RibbonCream", "classBalloonParty_1_1Editor_1_1UiTheme.html#a1b7b6cac9b1f551df44d7b39c2329bb1", null ],
-    [ "RibbonShadow", "classBalloonParty_1_1Editor_1_1UiTheme.html#accece88b081990bf7140360226c8a0ae", null ],
     [ "ShadowColor", "classBalloonParty_1_1Editor_1_1UiTheme.html#aacb5741ad5b4ce03a0c2e55ad7763553", null ],
     [ "ShadowDrop", "classBalloonParty_1_1Editor_1_1UiTheme.html#a05fe6800c87690f1645ddf4ad6393c8d", null ],
     [ "ShadowPad", "classBalloonParty_1_1Editor_1_1UiTheme.html#a50bf5576fdb5bee7530b3115cf858017", null ],
