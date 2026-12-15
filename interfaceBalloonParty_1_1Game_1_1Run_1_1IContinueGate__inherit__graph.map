@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Run.IContinueGate" name="BalloonParty.Game.Run.IContinueGate">
+<area shape="rect" id="Node000001" title="What the launch screen&#39;s Continue costs, settled before the launch screen goes." alt="" coords="5,5,276,33"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html" title="Continuing a run saved on the game&#45;over screen spends a retry (RunSnapshot.SpendRetry),..." alt="" coords="7,81,274,109"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="142,47,143,82,138,79,139,51"/>
+</map>

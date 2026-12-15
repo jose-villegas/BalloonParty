@@ -1,7 +1,9 @@
 var namespaceBalloonParty_1_1Game_1_1Run =
 [
+    [ "AdExtensions", "classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html", "classBalloonParty_1_1Game_1_1Run_1_1AdExtensions" ],
     [ "AdMobAdService", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html", "classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService" ],
     [ "BoardClearController", "classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html", "classBalloonParty_1_1Game_1_1Run_1_1BoardClearController" ],
+    [ "ContinueGate", "classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html", "classBalloonParty_1_1Game_1_1Run_1_1ContinueGate" ],
     [ "FailureOffer", "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html", "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer" ],
     [ "FailureOffers", "classBalloonParty_1_1Game_1_1Run_1_1FailureOffers.html", "classBalloonParty_1_1Game_1_1Run_1_1FailureOffers" ],
     [ "GameOverPresentationGate", "classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate.html", "classBalloonParty_1_1Game_1_1Run_1_1GameOverPresentationGate" ],
@@ -9,6 +11,7 @@ var namespaceBalloonParty_1_1Game_1_1Run =
     [ "IAdService", "interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IAdService" ],
     [ "IBoardResettable", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBoardResettable" ],
     [ "IBonusCardSource", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource" ],
+    [ "IContinueGate", "interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate" ],
     [ "IFailureOffers", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers" ],
     [ "ILevelRestart", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1ILevelRestart" ],
     [ "IRetryStaging", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRetryStaging" ],

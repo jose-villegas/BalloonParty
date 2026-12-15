@@ -12,6 +12,7 @@ var classBalloonParty_1_1Game_1_1AppLifetimeScope =
     [ "_leaderboardSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a119a142166d2c5e885b4189f0d0de8fe", null ],
     [ "_localizationSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a8079e8a56dc710e07f410031adc95df1", null ],
     [ "_projectileFlightConfig", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a230305700c5f8ae5c6ed7cde6a983c4d", null ],
+    [ "_runConfig", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a21db185c8b52440f1199873da8239fb2", null ],
     [ "_sceneLightFieldSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a560bbc0d8e30ba1895182085b2a4cabd", null ],
     [ "_sfxVoicePrefab", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#af84e7e9b4ea31f26d3d5f3a81a5e8517", null ],
     [ "_skyScatterSettings", "classBalloonParty_1_1Game_1_1AppLifetimeScope.html#a935056c153c2f9a3af818efc7b300389", null ],

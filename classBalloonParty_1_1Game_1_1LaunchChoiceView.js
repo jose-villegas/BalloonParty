@@ -1,5 +1,6 @@
 var classBalloonParty_1_1Game_1_1LaunchChoiceView =
 [
+    [ "AskForAd", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a34294bd6618f7f92faefd0604ee1520e", null ],
     [ "Main", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ae6fa7ab266f05de133bca2c1443d71a2", null ],
     [ "Offer", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a92b6f9aacc93c2858c656fec754eb26d", null ],
     [ "OnDestroy", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a41aa9d4d17699e350946a3f31736e15d", null ],
@@ -8,6 +9,7 @@ var classBalloonParty_1_1Game_1_1LaunchChoiceView =
     [ "StartOver", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d", null ],
     [ "TradeColours", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ac31d6b1eacf0cc050c2546e99a97d3b8", null ],
     [ "Write", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a9e62f1ad13b7f299a4e2a4a29302cfc0", null ],
+    [ "_adBadge", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#aa447f46e0de2bab59e74dddf0b1d7535", null ],
     [ "_main", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ab9311a96f579bd83e489c38467145f15", null ],
     [ "_mainPressed", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a64e3f719c1b10008d2291ad43b294745", null ],
     [ "_scoreboard", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ad54378044cb2ebe9d90cc54b4cb48437", null ],

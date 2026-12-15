@@ -1,6 +1,5 @@
 var classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder =
 [
-    [ "AdPill", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#aea422f85f6c6c692c8dc25ddf2d8273c", null ],
     [ "Backdrop", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a6cc6d7fc46130c5d964a7c5fe58451bd", null ],
     [ "Build", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a4a3433649af026756c1caa19edfbcf8d", null ],
     [ "BuildFromMenu", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#affeeba6941c24a393b42ea516aed96c9", null ],

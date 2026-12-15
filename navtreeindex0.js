@@ -5,7 +5,8 @@ var NAVTREEINDEX0 =
 "ActiveScenario_8cs.html":[7,0,15,1],
 "ActorHitMessageExtensions_8cs.html":[7,0,16,4,0],
 "ActorHitMessage_8cs.html":[7,0,16,7,0],
-"AdMobAdService_8cs.html":[7,0,7,9,0],
+"AdExtensions_8cs.html":[7,0,7,9,0],
+"AdMobAdService_8cs.html":[7,0,7,9,1],
 "AddShieldCheat_8cs.html":[7,0,2,1],
 "AimAngleGrid_8cs.html":[7,0,16,14],
 "AimDirectionHistory_8cs.html":[7,0,19,0],
@@ -93,7 +94,7 @@ var NAVTREEINDEX0 =
 "BigScoreFormationGizmos_8cs.html":[7,0,7,10,0,0],
 "BigScoreTrailBehaviour_8cs.html":[7,0,7,10,0,1],
 "BlockLevelUpCheat_8cs.html":[7,0,2,4],
-"BoardClearController_8cs.html":[7,0,7,9,1],
+"BoardClearController_8cs.html":[7,0,7,9,2],
 "BoardClearMessage_8cs.html":[7,0,16,7,3],
 "BoardDepletedMessage_8cs.html":[7,0,16,7,4],
 "BoardDisc_8cs.html":[7,0,1,3,0],
@@ -223,6 +224,7 @@ var NAVTREEINDEX0 =
 "ContactRadius_8cs.html":[7,0,16,19],
 "ContentRole_8cs.html":[7,0,3,9,4],
 "ContentWeightRamp_8cs.html":[7,0,3,9,5],
+"ContinueGate_8cs.html":[7,0,7,9,3],
 "CoverHolds_8cs.html":[7,0,1,1,0],
 "CoveredBombNeed_8cs.html":[7,0,7,0,1],
 "DamageContext_8cs.html":[7,0,17,1,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
 "DiscoWaveSettings_8cs.html":[7,0,3,0,7],
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
-"DiscoWave_8cs.html":[7,0,1,3,1],
-"DisturbanceFieldCoordinates_8cs.html":[7,0,16,3,0],
-"DisturbanceFieldResources_8cs.html":[7,0,16,3,1]
+"DiscoWave_8cs.html":[7,0,1,3,1]
 };

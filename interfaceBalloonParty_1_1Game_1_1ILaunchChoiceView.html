@@ -127,6 +127,9 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.htm
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:a0baf73a65e700969e7650d8d6ff9fbb7" id="r_a0baf73a65e700969e7650d8d6ff9fbb7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0baf73a65e700969e7650d8d6ff9fbb7">AskForAd</a> (Func&lt; UniTask&lt; bool &gt; &gt; ask)</td></tr>
+<tr class="memdesc:a0baf73a65e700969e7650d8d6ff9fbb7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes.  <br /></td></tr>
+<tr class="separator:a0baf73a65e700969e7650d8d6ff9fbb7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30030787577c98c1f8b5da6cf1b2ce68" id="r_a30030787577c98c1f8b5da6cf1b2ce68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30030787577c98c1f8b5da6cf1b2ce68">Offer</a> (bool saved)</td></tr>
 <tr class="memdesc:a30030787577c98c1f8b5da6cf1b2ce68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the big balloon says Play alone.  <br /></td></tr>
 <tr class="separator:a30030787577c98c1f8b5da6cf1b2ce68"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -152,6 +155,27 @@ Properties</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's balloons as <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> sees them. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a0baf73a65e700969e7650d8d6ff9fbb7" name="a0baf73a65e700969e7650d8d6ff9fbb7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0baf73a65e700969e7650d8d6ff9fbb7">&#9670;&#160;</a></span>AskForAd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.ILaunchChoiceView.AskForAd </td>
+          <td>(</td>
+          <td class="paramtype">Func&lt; UniTask&lt; bool &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>ask</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#ae767e69973d3c24ca01110b0fbfce904" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a34294bd6618f7f92faefd0604ee1520e">BalloonParty.Game.LaunchChoiceView</a>.</p>
+
+</div>
+</div>
 <a id="a30030787577c98c1f8b5da6cf1b2ce68" name="a30030787577c98c1f8b5da6cf1b2ce68"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a30030787577c98c1f8b5da6cf1b2ce68">&#9670;&#160;</a></span>Offer()</h2>
 

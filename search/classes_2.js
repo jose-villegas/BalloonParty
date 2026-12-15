@@ -74,8 +74,9 @@ var searchData=
   ['compositetelemetrysink_71',['CompositeTelemetrySink',['../classBalloonParty_1_1Game_1_1Telemetry_1_1CompositeTelemetrySink.html',1,'BalloonParty::Game::Telemetry']]],
   ['contactradius_72',['ContactRadius',['../classBalloonParty_1_1Shared_1_1ContactRadius.html',1,'BalloonParty::Shared']]],
   ['contentweightramp_73',['ContentWeightRamp',['../structBalloonParty_1_1Configuration_1_1Level_1_1ContentWeightRamp.html',1,'BalloonParty::Configuration::Level']]],
-  ['coveredbombneed_74',['CoveredBombNeed',['../classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html',1,'BalloonParty::Game::Assist']]],
-  ['coveredhost_75',['CoveredHost',['../structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html',1,'BalloonParty::Balloon::Formation']]],
-  ['coverholds_76',['CoverHolds',['../classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html',1,'BalloonParty::Balloon::Formation']]],
-  ['cutcap_77',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
+  ['continuegate_74',['ContinueGate',['../classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html',1,'BalloonParty::Game::Run']]],
+  ['coveredbombneed_75',['CoveredBombNeed',['../classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html',1,'BalloonParty::Game::Assist']]],
+  ['coveredhost_76',['CoveredHost',['../structBalloonParty_1_1Balloon_1_1Formation_1_1CoveredHost.html',1,'BalloonParty::Balloon::Formation']]],
+  ['coverholds_77',['CoverHolds',['../classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html',1,'BalloonParty::Balloon::Formation']]],
+  ['cutcap_78',['CutCap',['../structBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard_1_1CutCap.html',1,'BalloonParty::Slots::Grid::MushroomBoard']]]
 ];

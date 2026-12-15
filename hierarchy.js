@@ -2,6 +2,7 @@ var hierarchy =
 [
     [ "BalloonParty.Shared.Messages.ActorHitMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ActorHitMessage.html", null ],
     [ "BalloonParty.Shared.Extensions.ActorHitMessageExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1ActorHitMessageExtensions.html", null ],
+    [ "BalloonParty.Game.Run.AdExtensions", "classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html", null ],
     [ "BalloonParty.Shared.AimAngleGrid", "classBalloonParty_1_1Shared_1_1AimAngleGrid.html", null ],
     [ "BalloonParty.Thrower.AimDirectionHistory", "classBalloonParty_1_1Thrower_1_1AimDirectionHistory.html", null ],
     [ "BalloonParty.Configuration.Editor.AimFanSceneOverlay", "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html", null ],
@@ -478,6 +479,9 @@ var hierarchy =
       [ "BalloonParty.Configuration.Level.BalloonContentEntry", "structBalloonParty_1_1Configuration_1_1Level_1_1BalloonContentEntry.html", null ],
       [ "BalloonParty.Configuration.Level.GridActorContentEntry", "structBalloonParty_1_1Configuration_1_1Level_1_1GridActorContentEntry.html", null ],
       [ "BalloonParty.Configuration.Level.ItemContentEntry", "structBalloonParty_1_1Configuration_1_1Level_1_1ItemContentEntry.html", null ]
+    ] ],
+    [ "BalloonParty.Game.Run.IContinueGate", "interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html", [
+      [ "BalloonParty.Game.Run.ContinueGate", "classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html", null ]
     ] ],
     [ "BalloonParty.UI.Binding.ICounterDisplay", "interfaceBalloonParty_1_1UI_1_1Binding_1_1ICounterDisplay.html", [
       [ "BalloonParty.UI.PlainCounterDisplay", "classBalloonParty_1_1UI_1_1PlainCounterDisplay.html", null ],

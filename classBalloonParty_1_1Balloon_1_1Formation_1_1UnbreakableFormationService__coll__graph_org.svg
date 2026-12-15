@@ -213,7 +213,7 @@
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a ring or a spinner once about its centre (FormationRing, FormationSpinner),...">
+<g id="a_Node000019"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a ring, a spinner or a spinning cross once about its centre (FormationRing, FormationSpinner),...">
 <polygon fill="white" stroke="#666666" points="1292,-773.5 1120.75,-773.5 1120.75,-740 1292,-740 1292,-773.5"/>
 <text xml:space="preserve" text-anchor="start" x="1128.75" y="-760" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="1206.38" y="-747.25" font-family="Helvetica,sans-Serif" font-size="10.00">FormationTurner</text>

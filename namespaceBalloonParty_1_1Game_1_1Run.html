@@ -116,11 +116,16 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Game_1_1Run.html',''); initRe
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdExtensions.html">AdExtensions</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html">AdMobAdService</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rewarded ads through Google Mobile Ads (AdMob).  <a href="classBalloonParty_1_1Game_1_1Run_1_1AdMobAdService.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html">BoardClearController</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">MessagePipe publishes synchronously, so the board is empty by the time <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html#ac765bbdf0736fe446613fd12522375eb">ResetRun</a> returns.  <a href="classBalloonParty_1_1Game_1_1Run_1_1BoardClearController.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html">ContinueGate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Continuing a run saved on the game-over screen spends a retry (<a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#af58cedfcab473f4ea643b9305f03242f" title="Turns a run saved on the game-over screen into the start of the level it was lost on,...">RunSnapshot.SpendRetry</a>), so past the run's free ones it costs the ad the game-over screen's Retry would.  <a href="classBalloonParty_1_1Game_1_1Run_1_1ContinueGate.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html">FailureOffer</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the game-over screen may offer right now.  <a href="structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html#details">More...</a><br /></td></tr>
@@ -142,6 +147,9 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html">IBonusCardSource</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a retry could be dealt a bonus card right now.  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IBonusCardSource.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html">IContinueGate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">What the launch screen's Continue costs, settled before the launch screen goes.  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IContinueGate.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html">IFailureOffers</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Decides what a loss offers the player: a plain retry, one gated behind an ad, and a retry with a bonus card bought with a rewarded ad.  <a href="interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html#details">More...</a><br /></td></tr>
@@ -255,7 +263,7 @@ Enumerations</h2></td></tr>
 
 <p>Where in the game an ad is asked for, so an SDK can report and cap them per placement. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489" name="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489"></a>RetryGate&#160;</td><td class="fielddoc"><p>A retry past the run's free ones (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs a rewarded ad (0 = retries never need one).">Shared.IRunConfig.RetriesBeforeAd</a>). </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489" name="ae32b042f074527467706d741395e3a74ab68aa5cb0ed52573b6fcf3453b68d489"></a>RetryGate&#160;</td><td class="fielddoc"><p>A retry past the run's free ones (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1IRunConfig.html#a4a8bda1ef35cbd1e9f6a5fd1da5dfc6d" title="Free retries per run; every retry after them needs a rewarded ad (0 = retries never need one).">Shared.IRunConfig.RetriesBeforeAd</a>), from the game-over screen or by continuing a lost run from the launch screen. </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ae32b042f074527467706d741395e3a74a7b69c80559d67f1b49a821c83dbdba7d" name="ae32b042f074527467706d741395e3a74a7b69c80559d67f1b49a821c83dbdba7d"></a>BonusRetry&#160;</td><td class="fielddoc"><p>A retry with a bonus card for that attempt, chosen from the game-over screen. </p>
 </td></tr>

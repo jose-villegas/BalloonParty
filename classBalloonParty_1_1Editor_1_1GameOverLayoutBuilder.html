@@ -127,8 +127,6 @@ Static Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
-<tr class="memitem:aea422f85f6c6c692c8dc25ddf2d8273c" id="r_aea422f85f6c6c692c8dc25ddf2d8273c"><td class="memItemLeft" align="right" valign="top">static Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aea422f85f6c6c692c8dc25ddf2d8273c">AdPill</a> (Transform parent, Kit kit, Color ink, TMP_Text label)</td></tr>
-<tr class="separator:aea422f85f6c6c692c8dc25ddf2d8273c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6cc6d7fc46130c5d964a7c5fe58451bd" id="r_a6cc6d7fc46130c5d964a7c5fe58451bd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6cc6d7fc46130c5d964a7c5fe58451bd">Backdrop</a> (Transform root)</td></tr>
 <tr class="separator:a6cc6d7fc46130c5d964a7c5fe58451bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:affeeba6941c24a393b42ea516aed96c9" id="r_affeeba6941c24a393b42ea516aed96c9"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#affeeba6941c24a393b42ea516aed96c9">BuildFromMenu</a> ()</td></tr>
@@ -191,45 +189,6 @@ Static Private Attributes</h2></td></tr>
 <div class="textblock"><p>Rebuilds the game-over screen in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> theme (<a class="el" href="classBalloonParty_1_1Editor_1_1UiTheme.html" title="The UI theme, &quot;glossy balloon&quot; (see UI/GameOver/README.md, Theme), for the builders that make screens...">UiTheme</a>, "glossy balloon": layered buttons and panels that carry the balloons' specular, see <code><a class="el" href="UI_2GameOver_2README_8md.html">UI/GameOver/README.md</a></code>). </p>
 <p>It makes a card sized to its content with the title on a plaque across its top edge, the result in a cream well, Retry as the one green primary button, the ways to make the retry easier as tiles (each with a ribbon across its corner saying what it gives), and under them Start Over, a red button smaller than Retry (it throws the run away), beside Quit, in vermilion, back to the launch screen. The Retry and bonus retry buttons are kept and moved in, so their clicks and sounds survive. The prefab is a variant of <code>Popup.prefab</code>, whose own Restart button can't move, so the builder replaces it with a copy of its components and the same click, and makes Quit the same way; it removes the rest of the old panel. Running it again rebuilds the screen the same way. Edges are soft (outlines are glows), the speculars run along each shape's rim toward the time-of-day light (<a class="el" href="classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html" title="A rounded UI shape&#39;s specular, lit like the balloons: a soft stroke that runs along the inside of the...">TimeOfDaySpecular</a>) and the faces take a little of its tint. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="aea422f85f6c6c692c8dc25ddf2d8273c" name="aea422f85f6c6c692c8dc25ddf2d8273c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aea422f85f6c6c692c8dc25ddf2d8273c">&#9670;&#160;</a></span>AdPill()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static Transform BalloonParty.Editor.GameOverLayoutBuilder.AdPill </td>
-          <td>(</td>
-          <td class="paramtype">Transform</td>          <td class="paramname"><span class="paramname"><em>parent</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Kit</td>          <td class="paramname"><span class="paramname"><em>kit</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Color</td>          <td class="paramname"><span class="paramname"><em>ink</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">TMP_Text</td>          <td class="paramname"><span class="paramname"><em>label</em></span>&#160;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a6cc6d7fc46130c5d964a7c5fe58451bd" name="a6cc6d7fc46130c5d964a7c5fe58451bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6cc6d7fc46130c5d964a7c5fe58451bd">&#9670;&#160;</a></span>Backdrop()</h2>
 

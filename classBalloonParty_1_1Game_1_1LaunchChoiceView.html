@@ -162,6 +162,9 @@ Properties</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
+<tr class="memitem:a34294bd6618f7f92faefd0604ee1520e" id="r_a34294bd6618f7f92faefd0604ee1520e"><td class="memItemLeft" align="right" valign="top">void ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a34294bd6618f7f92faefd0604ee1520e">AskForAd</a> (Func&lt; UniTask&lt; bool &gt; &gt; ask)</td></tr>
+<tr class="memdesc:a34294bd6618f7f92faefd0604ee1520e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#a19f804f0b21f42ca6bdc478cdc36ee3f" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes.  <br /></td></tr>
+<tr class="separator:a34294bd6618f7f92faefd0604ee1520e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a92b6f9aacc93c2858c656fec754eb26d" id="r_a92b6f9aacc93c2858c656fec754eb26d"><td class="memItemLeft" align="right" valign="top">void ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92b6f9aacc93c2858c656fec754eb26d">Offer</a> (bool saved)</td></tr>
 <tr class="memdesc:a92b6f9aacc93c2858c656fec754eb26d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the screen for whether a run is saved: the big balloon says Continue and Start over shows, or the big balloon says Play alone.  <br /></td></tr>
 <tr class="separator:a92b6f9aacc93c2858c656fec754eb26d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -175,6 +178,8 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:aa447f46e0de2bab59e74dddf0b1d7535" id="r_aa447f46e0de2bab59e74dddf0b1d7535"><td class="memItemLeft" align="right" valign="top">GameObject&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa447f46e0de2bab59e74dddf0b1d7535">_adBadge</a></td></tr>
+<tr class="separator:aa447f46e0de2bab59e74dddf0b1d7535"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab9311a96f579bd83e489c38467145f15" id="r_ab9311a96f579bd83e489c38467145f15"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9311a96f579bd83e489c38467145f15">_main</a></td></tr>
 <tr class="separator:ab9311a96f579bd83e489c38467145f15"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64e3f719c1b10008d2291ad43b294745" id="r_a64e3f719c1b10008d2291ad43b294745"><td class="memItemLeft" align="right" valign="top">readonly Subject&lt; Unit &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a64e3f719c1b10008d2291ad43b294745">_mainPressed</a> = new()</td></tr>
@@ -196,8 +201,37 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's balloons and what their ribbons say. </p>
-<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The colours go with the roles: the big balloon is built in Play's (the <code>GameStarter</code> balloon's) and the small one in Continue's, and while a run is saved the two trade them, Continue being the big balloon and a new run the small one. The Scoreboard and Settings balloons above them, side by side, always show. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code>ScaleDownButton</code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's, <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's and <a class="el" href="#aeab8116f4839c7ac56f552a20accd7ba">Scoreboard</a> to the Scoreboard balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does and <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a> what Scoreboard does. </p>
+<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The colours go with the roles: the big balloon is built in Play's (the <code>GameStarter</code> balloon's) and the small one in Continue's, and while a run is saved the two trade them, Continue being the big balloon and a new run the small one. The Scoreboard and Settings balloons above them, side by side, always show. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code><a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but...">ScaleDownButton</a></code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's, <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's and <a class="el" href="#aeab8116f4839c7ac56f552a20accd7ba">Scoreboard</a> to the Scoreboard balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does and <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a> what Scoreboard does. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a34294bd6618f7f92faefd0604ee1520e" name="a34294bd6618f7f92faefd0604ee1520e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a34294bd6618f7f92faefd0604ee1520e">&#9670;&#160;</a></span>AskForAd()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ILaunchChoiceView. BalloonParty.Game.LaunchChoiceView.AskForAd </td>
+          <td>(</td>
+          <td class="paramtype">Func&lt; UniTask&lt; bool &gt; &gt;</td>          <td class="paramname"><span class="paramname"><em>ask</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the big balloon as playing an ad, and has it call <em>ask</em>  on a press before anything else: on false the screen stays as it was and <a class="el" href="#a19f804f0b21f42ca6bdc478cdc36ee3f" title="The big balloon, or its banner, pressed.">MainPressed</a> never comes. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html#a0baf73a65e700969e7650d8d6ff9fbb7">BalloonParty.Game.ILaunchChoiceView</a>.</p>
+
+</div>
+</div>
 <a id="ae6fa7ab266f05de133bca2c1443d71a2" name="ae6fa7ab266f05de133bca2c1443d71a2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae6fa7ab266f05de133bca2c1443d71a2">&#9670;&#160;</a></span>Main()</h2>
 
@@ -389,6 +423,28 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="aa447f46e0de2bab59e74dddf0b1d7535" name="aa447f46e0de2bab59e74dddf0b1d7535"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa447f46e0de2bab59e74dddf0b1d7535">&#9670;&#160;</a></span>_adBadge</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">GameObject BalloonParty.Game.LaunchChoiceView._adBadge</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab9311a96f579bd83e489c38467145f15" name="ab9311a96f579bd83e489c38467145f15"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab9311a96f579bd83e489c38467145f15">&#9670;&#160;</a></span>_main</h2>
 

@@ -40,7 +40,8 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "Tube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ad70188f9e47cbdf2c73e82661025bcd1", null ],
       [ "SlantedTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822", null ],
       [ "Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ],
-      [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a18205404fe6507d42b3b2d25aaf62f21", null ]
+      [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a18205404fe6507d42b3b2d25aaf62f21", null ],
+      [ "SpinningCross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a5f19cda0a80bf1074829dd22e1588d6e", null ]
     ] ],
     [ "FormationShapes", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9", [
       [ "None", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754", null ],
@@ -52,6 +53,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "Ring", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9ad4db177c94738b72bf9ce61e988ab1f1", null ],
       [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a9b2c85dd7af17d4528bd7489e72c59c5", null ],
       [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a18205404fe6507d42b3b2d25aaf62f21", null ],
+      [ "SpinningCross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a5f19cda0a80bf1074829dd22e1588d6e", null ],
       [ "All", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9ab1c94ca2fbc3e78fc30069c8d0f01680", null ]
     ] ]
 ];

@@ -1,11 +1,15 @@
 var classBalloonParty_1_1Game_1_1LaunchChoiceController =
 [
-    [ "LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ae4d99f2e24a7ddb1bde03af9658b1721", null ],
+    [ "LaunchChoiceController", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a894289c7b35dc3800fa3c428a8a4b872", null ],
+    [ "CallOffAd", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a587e7b6497dcba578c4e5e70016258db", null ],
     [ "Dispose", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a214578814bf92dd70873d7693c81464c", null ],
     [ "Leave", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ae384a871594f72eaa3b8cb1a69996f71", null ],
+    [ "PassGateAsync", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a5294d78f005b87a8692c724e9fa0dd45", null ],
     [ "Start", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ad275f3262efc28d49a879e123627c761", null ],
     [ "WriteRibbons", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a20923a931c50ca33b2b0ce1250217ef7", null ],
+    [ "_ad", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a0e05274c834edc5a5e3bffbeda72733f", null ],
     [ "_ascent", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a47f5310db70bd4160b57d562920f9fa3", null ],
+    [ "_gate", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a6ed749323614530a74247cc7b00ebaa7", null ],
     [ "_localizer", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#a22d70bda3e089edfe5b0b0b9038eba5f", null ],
     [ "_request", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ade6e4c82281365d7b88e3db39a3bef11", null ],
     [ "_save", "classBalloonParty_1_1Game_1_1LaunchChoiceController.html#ace5b8e8e8313e92b3599d8074a7b3dcb", null ],

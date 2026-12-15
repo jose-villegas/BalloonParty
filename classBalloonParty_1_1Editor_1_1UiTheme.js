@@ -2,6 +2,7 @@ var classBalloonParty_1_1Editor_1_1UiTheme =
 [
     [ "Kit", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit.html", "classBalloonParty_1_1Editor_1_1UiTheme_1_1Kit" ],
     [ "Palette", "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette.html", "structBalloonParty_1_1Editor_1_1UiTheme_1_1Palette" ],
+    [ "AdPill", "classBalloonParty_1_1Editor_1_1UiTheme.html#a0423baca8f35795d4015a3bf7d64c915", null ],
     [ "Card", "classBalloonParty_1_1Editor_1_1UiTheme.html#a0ba360baf6a9f6b760593873b060c7c4", null ],
     [ "Column", "classBalloonParty_1_1Editor_1_1UiTheme.html#a29536882102c917622c7ae579fe75e3e", null ],
     [ "CornerFor", "classBalloonParty_1_1Editor_1_1UiTheme.html#a47e60a0cc5445188e0a0766a5b31d444", null ],

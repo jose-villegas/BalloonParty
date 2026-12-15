@@ -74,6 +74,7 @@ var searchData=
   ['contactradius_2ecs_71',['ContactRadius.cs',['../ContactRadius_8cs.html',1,'']]],
   ['contentrole_2ecs_72',['ContentRole.cs',['../ContentRole_8cs.html',1,'']]],
   ['contentweightramp_2ecs_73',['ContentWeightRamp.cs',['../ContentWeightRamp_8cs.html',1,'']]],
-  ['coveredbombneed_2ecs_74',['CoveredBombNeed.cs',['../CoveredBombNeed_8cs.html',1,'']]],
-  ['coverholds_2ecs_75',['CoverHolds.cs',['../CoverHolds_8cs.html',1,'']]]
+  ['continuegate_2ecs_74',['ContinueGate.cs',['../ContinueGate_8cs.html',1,'']]],
+  ['coveredbombneed_2ecs_75',['CoveredBombNeed.cs',['../CoveredBombNeed_8cs.html',1,'']]],
+  ['coverholds_2ecs_76',['CoverHolds.cs',['../CoverHolds_8cs.html',1,'']]]
 ];

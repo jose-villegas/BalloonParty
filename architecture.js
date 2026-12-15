@@ -5,124 +5,124 @@ var architecture =
       [ "Folder → Namespace Mapping", "architecture.html#autotoc_md4", null ]
     ] ],
     [ "MVC Pattern", "arch_mvc.html", [
-      [ "MVC Pattern", "arch_mvc.html#autotoc_md109", [
-        [ "What this diagram shows", "arch_mvc.html#autotoc_md110", null ],
-        [ "Guidance", "arch_mvc.html#autotoc_md111", null ]
+      [ "MVC Pattern", "arch_mvc.html#autotoc_md110", [
+        [ "What this diagram shows", "arch_mvc.html#autotoc_md111", null ],
+        [ "Guidance", "arch_mvc.html#autotoc_md112", null ]
       ] ]
     ] ],
     [ "VContainer Scope Hierarchy", "arch_scope_hierarchy.html", [
-      [ "VContainer Scope Hierarchy", "arch_scope_hierarchy.html#autotoc_md112", [
-        [ "What this diagram shows", "arch_scope_hierarchy.html#autotoc_md113", null ],
-        [ "Guidance", "arch_scope_hierarchy.html#autotoc_md114", null ]
+      [ "VContainer Scope Hierarchy", "arch_scope_hierarchy.html#autotoc_md113", [
+        [ "What this diagram shows", "arch_scope_hierarchy.html#autotoc_md114", null ],
+        [ "Guidance", "arch_scope_hierarchy.html#autotoc_md115", null ]
       ] ]
     ] ],
     [ "Hit, Spawn and Balance Pipeline", "arch_turn_pipeline.html", [
-      [ "Hit, Spawn and Balance Pipeline", "arch_turn_pipeline.html#autotoc_md139", [
-        [ "What this diagram shows", "arch_turn_pipeline.html#autotoc_md140", null ],
-        [ "Guidance", "arch_turn_pipeline.html#autotoc_md141", null ]
+      [ "Hit, Spawn and Balance Pipeline", "arch_turn_pipeline.html#autotoc_md140", [
+        [ "What this diagram shows", "arch_turn_pipeline.html#autotoc_md141", null ],
+        [ "Guidance", "arch_turn_pipeline.html#autotoc_md142", null ]
       ] ]
     ] ],
     [ "Balance Flow", "arch_balance_flow.html", [
-      [ "Balance Flow", "arch_balance_flow.html#autotoc_md87", [
-        [ "What this diagram shows", "arch_balance_flow.html#autotoc_md88", null ],
-        [ "Guidance", "arch_balance_flow.html#autotoc_md89", null ]
+      [ "Balance Flow", "arch_balance_flow.html#autotoc_md88", [
+        [ "What this diagram shows", "arch_balance_flow.html#autotoc_md89", null ],
+        [ "Guidance", "arch_balance_flow.html#autotoc_md90", null ]
       ] ]
     ] ],
     [ "Spawner Coordination", "arch_spawner_coordination.html", [
-      [ "Spawner Coordination", "arch_spawner_coordination.html#autotoc_md130", [
-        [ "What this diagram shows", "arch_spawner_coordination.html#autotoc_md131", null ],
-        [ "Guidance", "arch_spawner_coordination.html#autotoc_md132", null ]
+      [ "Spawner Coordination", "arch_spawner_coordination.html#autotoc_md131", [
+        [ "What this diagram shows", "arch_spawner_coordination.html#autotoc_md132", null ],
+        [ "Guidance", "arch_spawner_coordination.html#autotoc_md133", null ]
       ] ]
     ] ],
     [ "Message Flow", "arch_message_flow.html", [
-      [ "Message Flow", "arch_message_flow.html#autotoc_md106", [
-        [ "What this diagram shows", "arch_message_flow.html#autotoc_md107", null ],
-        [ "Guidance", "arch_message_flow.html#autotoc_md108", null ]
+      [ "Message Flow", "arch_message_flow.html#autotoc_md107", [
+        [ "What this diagram shows", "arch_message_flow.html#autotoc_md108", null ],
+        [ "Guidance", "arch_message_flow.html#autotoc_md109", null ]
       ] ]
     ] ],
     [ "Cinematics Architecture", "arch_cinematics_architecture.html", [
-      [ "Cinematics Architecture", "arch_cinematics_architecture.html#autotoc_md93", [
-        [ "What this diagram shows", "arch_cinematics_architecture.html#autotoc_md94", null ],
-        [ "Guidance", "arch_cinematics_architecture.html#autotoc_md95", null ]
+      [ "Cinematics Architecture", "arch_cinematics_architecture.html#autotoc_md94", [
+        [ "What this diagram shows", "arch_cinematics_architecture.html#autotoc_md95", null ],
+        [ "Guidance", "arch_cinematics_architecture.html#autotoc_md96", null ]
       ] ]
     ] ],
     [ "Score & Cinematic Pipeline", "arch_score_cinematic.html", [
-      [ "Score & Cinematic Pipeline", "arch_score_cinematic.html#autotoc_md115", [
-        [ "What this diagram shows", "arch_score_cinematic.html#autotoc_md116", null ],
-        [ "Guidance", "arch_score_cinematic.html#autotoc_md117", null ]
+      [ "Score & Cinematic Pipeline", "arch_score_cinematic.html#autotoc_md116", [
+        [ "What this diagram shows", "arch_score_cinematic.html#autotoc_md117", null ],
+        [ "Guidance", "arch_score_cinematic.html#autotoc_md118", null ]
       ] ]
     ] ],
     [ "Trail Utility Composition", "arch_trail_composition.html", [
-      [ "Trail Utility Composition", "arch_trail_composition.html#autotoc_md136", [
-        [ "What this diagram shows", "arch_trail_composition.html#autotoc_md137", null ],
-        [ "Guidance", "arch_trail_composition.html#autotoc_md138", null ]
+      [ "Trail Utility Composition", "arch_trail_composition.html#autotoc_md137", [
+        [ "What this diagram shows", "arch_trail_composition.html#autotoc_md138", null ],
+        [ "Guidance", "arch_trail_composition.html#autotoc_md139", null ]
       ] ]
     ] ],
     [ "Score Shape Formations", "arch_shape_formations.html", [
-      [ "Score Shape Formations", "arch_shape_formations.html#autotoc_md124", [
-        [ "What this diagram shows", "arch_shape_formations.html#autotoc_md125", null ],
-        [ "Key contracts this enforces", "arch_shape_formations.html#autotoc_md126", null ]
+      [ "Score Shape Formations", "arch_shape_formations.html#autotoc_md125", [
+        [ "What this diagram shows", "arch_shape_formations.html#autotoc_md126", null ],
+        [ "Key contracts this enforces", "arch_shape_formations.html#autotoc_md127", null ]
       ] ]
     ] ],
     [ "Item Activation Pipeline", "arch_item_activation.html", [
-      [ "Item Activation Pipeline", "arch_item_activation.html#autotoc_md96", [
-        [ "What this diagram shows", "arch_item_activation.html#autotoc_md97", null ],
-        [ "Guidance", "arch_item_activation.html#autotoc_md98", null ]
+      [ "Item Activation Pipeline", "arch_item_activation.html#autotoc_md97", [
+        [ "What this diagram shows", "arch_item_activation.html#autotoc_md98", null ],
+        [ "Guidance", "arch_item_activation.html#autotoc_md99", null ]
       ] ]
     ] ],
     [ "Static State — Navigation & Cinematic", "arch_static_state.html", [
-      [ "Static State — Navigation & Cinematic", "arch_static_state.html#autotoc_md133", [
-        [ "What this diagram shows", "arch_static_state.html#autotoc_md134", null ],
-        [ "Guidance", "arch_static_state.html#autotoc_md135", null ]
+      [ "Static State — Navigation & Cinematic", "arch_static_state.html#autotoc_md134", [
+        [ "What this diagram shows", "arch_static_state.html#autotoc_md135", null ],
+        [ "Guidance", "arch_static_state.html#autotoc_md136", null ]
       ] ]
     ] ],
     [ "Slot Actor Abstraction", "arch_slot_actor.html", [
-      [ "Slot Actor Abstraction", "arch_slot_actor.html#autotoc_md127", [
-        [ "What this diagram shows", "arch_slot_actor.html#autotoc_md128", null ],
-        [ "Guidance", "arch_slot_actor.html#autotoc_md129", null ]
+      [ "Slot Actor Abstraction", "arch_slot_actor.html#autotoc_md128", [
+        [ "What this diagram shows", "arch_slot_actor.html#autotoc_md129", null ],
+        [ "Guidance", "arch_slot_actor.html#autotoc_md130", null ]
       ] ]
     ] ],
     [ "Disturbance Field Service", "disturbance_field.html", [
-      [ "Disturbance Field Service", "disturbance_field.html#autotoc_md1217", [
-        [ "Contents", "disturbance_field.html#autotoc_md1218", null ],
-        [ "Architecture", "disturbance_field.html#autotoc_md1219", null ],
-        [ "How it works", "disturbance_field.html#autotoc_md1220", [
-          [ "RT layout", "disturbance_field.html#autotoc_md1221", null ],
-          [ "Stamp API", "disturbance_field.html#autotoc_md1222", null ],
-          [ "Diffusion tick", "disturbance_field.html#autotoc_md1223", null ],
-          [ "Lerp stamp lifecycle", "disturbance_field.html#autotoc_md1224", null ],
-          [ "Combined pass", "disturbance_field.html#autotoc_md1225", null ],
-          [ "Batched flush (stamp-only path)", "disturbance_field.html#autotoc_md1226", null ],
-          [ "World → UV conversion", "disturbance_field.html#autotoc_md1227", null ]
+      [ "Disturbance Field Service", "disturbance_field.html#autotoc_md1218", [
+        [ "Contents", "disturbance_field.html#autotoc_md1219", null ],
+        [ "Architecture", "disturbance_field.html#autotoc_md1220", null ],
+        [ "How it works", "disturbance_field.html#autotoc_md1221", [
+          [ "RT layout", "disturbance_field.html#autotoc_md1222", null ],
+          [ "Stamp API", "disturbance_field.html#autotoc_md1223", null ],
+          [ "Diffusion tick", "disturbance_field.html#autotoc_md1224", null ],
+          [ "Lerp stamp lifecycle", "disturbance_field.html#autotoc_md1225", null ],
+          [ "Combined pass", "disturbance_field.html#autotoc_md1226", null ],
+          [ "Batched flush (stamp-only path)", "disturbance_field.html#autotoc_md1227", null ],
+          [ "World → UV conversion", "disturbance_field.html#autotoc_md1228", null ]
         ] ],
-        [ "Consumers", "disturbance_field.html#autotoc_md1228", null ],
-        [ "Configuration", "disturbance_field.html#autotoc_md1229", null ],
-        [ "Interactions", "disturbance_field.html#autotoc_md1230", null ]
+        [ "Consumers", "disturbance_field.html#autotoc_md1229", null ],
+        [ "Configuration", "disturbance_field.html#autotoc_md1230", null ],
+        [ "Interactions", "disturbance_field.html#autotoc_md1231", null ]
       ] ]
     ] ],
     [ "Bush System", "arch_bush_system.html", [
-      [ "Bush System", "arch_bush_system.html#autotoc_md90", [
-        [ "What this diagram shows", "arch_bush_system.html#autotoc_md91", null ],
-        [ "Key design decisions", "arch_bush_system.html#autotoc_md92", null ]
+      [ "Bush System", "arch_bush_system.html#autotoc_md91", [
+        [ "What this diagram shows", "arch_bush_system.html#autotoc_md92", null ],
+        [ "Key design decisions", "arch_bush_system.html#autotoc_md93", null ]
       ] ]
     ] ],
     [ "Screen-Space Light (2D GI)", "arch_screen_space_light.html", [
-      [ "Screen-Space Light (2D GI)", "arch_screen_space_light.html#autotoc_md118", [
-        [ "What this diagram shows", "arch_screen_space_light.html#autotoc_md119", null ],
-        [ "Key design decisions & contracts", "arch_screen_space_light.html#autotoc_md120", null ],
-        [ "Deliberately not built", "arch_screen_space_light.html#autotoc_md121", null ],
-        [ "In-editor setup", "arch_screen_space_light.html#autotoc_md122", null ],
-        [ "Cost", "arch_screen_space_light.html#autotoc_md123", null ]
+      [ "Screen-Space Light (2D GI)", "arch_screen_space_light.html#autotoc_md119", [
+        [ "What this diagram shows", "arch_screen_space_light.html#autotoc_md120", null ],
+        [ "Key design decisions & contracts", "arch_screen_space_light.html#autotoc_md121", null ],
+        [ "Deliberately not built", "arch_screen_space_light.html#autotoc_md122", null ],
+        [ "In-editor setup", "arch_screen_space_light.html#autotoc_md123", null ],
+        [ "Cost", "arch_screen_space_light.html#autotoc_md124", null ]
       ] ]
     ] ],
     [ "Scene Light Field (2D Multi-Light)", "arch_light_field.html", [
-      [ "Scene Light Field (2D Multi-Light)", "arch_light_field.html#autotoc_md99", [
-        [ "What this diagram shows", "arch_light_field.html#autotoc_md100", null ],
-        [ "Key design decisions", "arch_light_field.html#autotoc_md101", null ],
-        [ "Channel encoding", "arch_light_field.html#autotoc_md102", null ],
-        [ "Current game sources", "arch_light_field.html#autotoc_md103", null ],
-        [ "Relationship to the GI", "arch_light_field.html#autotoc_md104", null ],
-        [ "See also", "arch_light_field.html#autotoc_md105", null ]
+      [ "Scene Light Field (2D Multi-Light)", "arch_light_field.html#autotoc_md100", [
+        [ "What this diagram shows", "arch_light_field.html#autotoc_md101", null ],
+        [ "Key design decisions", "arch_light_field.html#autotoc_md102", null ],
+        [ "Channel encoding", "arch_light_field.html#autotoc_md103", null ],
+        [ "Current game sources", "arch_light_field.html#autotoc_md104", null ],
+        [ "Relationship to the GI", "arch_light_field.html#autotoc_md105", null ],
+        [ "See also", "arch_light_field.html#autotoc_md106", null ]
       ] ]
     ] ]
 ];

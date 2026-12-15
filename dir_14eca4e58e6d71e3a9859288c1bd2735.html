@@ -249,7 +249,7 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Shared editor tooling — drawer infrastructure, custom inspectors, bake pipelines, and menu tools. Nothing in this folder is referenced at runtime — it compiles only in Editor builds.</p>
-<h1><a class="anchor" id="autotoc_md175"></a>
+<h1><a class="anchor" id="autotoc_md176"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -345,7 +345,7 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>TestRunner/</code>   </td><td class="markdownTableBodyNone"><code>EditModeTestRunner</code> — runs the EditMode suite inside the open editor (no batchmode project-lock) via <b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Run EditMode Tests</b>, writing the same <code>Tools/last-test-run.md</code> the headless runner produces. No README   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md176"></a>
+<h1><a class="anchor" id="autotoc_md177"></a>
 AutoFieldPropertyDrawer</h1>
 <p>Subclasses declare one required property and up to three optional overrides:</p>
 <table class="markdownTable">
@@ -360,19 +360,19 @@ AutoFieldPropertyDrawer</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>BuildFoldoutLabel</code>   </td><td class="markdownTableBodyNone">No   </td><td class="markdownTableBodyNone">Override to append contextual text to the foldout header (e.g. <code>Element 0 [Deflect]</code>, <code>Element 2 [Bomb]</code>)   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md177"></a>
+<h2><a class="anchor" id="autotoc_md178"></a>
 Draw order when expanded</h2>
 <div class="fragment"><div class="line">1. Foldout header        ← BuildFoldoutLabel</div>
 <div class="line">2. Pinned fields         ← DrawPinnedFields   (default: nothing)</div>
 <div class="line">3. Auto common fields    ← DrawCommonFields via PropertyDrawerHelper</div>
 <div class="line">4. Special fields        ← DrawSpecialFields</div>
-</div><!-- fragment --><h2><a class="anchor" id="autotoc_md178"></a>
+</div><!-- fragment --><h2><a class="anchor" id="autotoc_md179"></a>
 Adding new fields to a type</h2>
 <ul>
 <li><b>New common field</b> — add it to the data class. It appears in the Inspector automatically with a nicified name derived from the field name. No drawer changes needed.</li>
 <li><b>New field needing custom layout</b> — add its serialized name to <code>ExcludedFields</code> and handle it in <code>DrawPinnedFields</code> or <code>DrawSpecialFields</code> (with the matching height method).</li>
 </ul>
-<h1><a class="anchor" id="autotoc_md179"></a>
+<h1><a class="anchor" id="autotoc_md180"></a>
 Current drawers using this base</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -386,7 +386,7 @@ Current drawers using this base</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>NudgeOverrideDrawer</code>   </td><td class="markdownTableBodyNone"><code>Nudge/Editor/</code>   </td><td class="markdownTableBodyNone"><code>BuildFoldoutLabel</code> appends <code>[NudgeType]</code>; <code>_appliesTo</code> pinned to top via <code>DrawPinnedFields</code> using <code>EnumFlagsField</code>; <code>_falloff</code> conditional on Shockwave flag   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md180"></a>
+<h1><a class="anchor" id="autotoc_md181"></a>
 Standalone drawers</h1>
 <p>These drawers extend <code>PropertyDrawer</code> directly and handle their own rendering without the auto-field pattern:</p>
 <table class="markdownTable">
@@ -411,7 +411,7 @@ Standalone drawers</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>MetricBindingDrawer</code>   </td><td class="markdownTableBodyNone"><code>Editor/</code>   </td><td class="markdownTableBodyNone">Two popups for a <code>MetricBinding</code> — which snapshot, then which value out of it — generated from <code>MetricCatalog</code>/<code>TimerCatalog</code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md181"></a>
+<h1><a class="anchor" id="autotoc_md182"></a>
 Custom editors</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -439,7 +439,7 @@ Custom editors</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>SpriteLayerCombinerEditor</code>   </td><td class="markdownTableBodyNone"><code>SpriteLayerCombiner</code>   </td><td class="markdownTableBodyNone">Bake button + sprite-layer flattening pipeline — see <code><a class="el" href="Editor_2SpriteCombine_2README_8md.html">SpriteCombine/README.md</a></code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md182"></a>
+<h1><a class="anchor" id="autotoc_md183"></a>
 Scene overlays</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -449,7 +449,7 @@ Scene overlays</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>AimFanSceneOverlay</code>   </td><td class="markdownTableBodyNone"><code>[InitializeOnLoad]</code> static class (in <code><a class="el" href="ProjectileFlightConfigEditor_8cs.html">Configuration/Editor/ProjectileFlightConfigEditor.cs</a></code>, alongside <code>MapLimitsSceneOverlay</code>) — draws one ray per angle the quantized aim can actually reach, from the thrower's spawn point, clipped to the map limits (<code>WallLimits.TryFindCrossing</code>). Angles come from the exact <code>AimAngleGrid.ResolveSweepSampleCount</code>/<code>ResolveSweepAngle</code> helpers (<code>Shared/</code>) the Shot Solver and Fire Best Shot cheat sweep with, over the same config-sourced range (<code>IProjectileFlightConfig.AimAngleMinDegrees</code>/<code>AimAngleMaxDegrees</code>) the thrower itself clamps to, so the picture can't diverge from what those tools — and the player's own aim — consider reachable. Exists to make visible that a portrait board fired up its long axis does NOT map equal angular steps to equal board spacing — near-vertical rays run long and land far apart near the top, side rays hit the near walls and bunch up; the clipping is what shows this, an unclipped equal-length fan would hide it. Off by default; draws nothing when <code>AimAngleStepDegrees</code> is 0 (continuous aim has infinitely many reachable angles, so there is no finite fan to draw). Active in both edit and play mode. Toggle persisted via <code>EditorPrefs</code> and controllable from the <code>ProjectileFlightConfigEditor</code> inspector   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md183"></a>
+<h1><a class="anchor" id="autotoc_md184"></a>
 Menu tools</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -487,7 +487,7 @@ Menu tools</h1>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>PencilFontBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; HeadsUp &gt; Build Pencil Font</code>   </td><td class="markdownTableBodyNone">Makes the Patrick Hand TMP font asset on the pencil shader and sets it on the tooltip — see <code><a class="el" href="UI_2HeadsUp_2README_8md.html">UI/HeadsUp/README.md</a></code>    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>LaunchBalloonsBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Launch &gt; Build Balloons</code>   </td><td class="markdownTableBodyNone">Builds the launch screen's four drifting balloons, the scoreboard and the settings menu in the Launcher scene, replacing any built before: the big balloon's line and ribbon (taking the label off the <code>GameStarter</code> prefab), with its press going through <code>LaunchChoiceView.Main</code>, the small Start over balloon with its own, the small Scoreboard and Settings balloons side by side whose presses open the scoreboard and the menu, every ribbon made its balloon's banner (each ribbon through <code>Materials/UI/LaunchRibbon.mat</code>, made from the card reveal's ribbon material when missing, its drop shadow fading by the cloud field with the balloon shadow's smoke weight, copied at each build, and made with the balloon shadow art's strength, a soft edge and a floor of 0.05, so it all but goes between the clouds; the ribbon's shadow a graphic of its own just before the balloon, so it falls under it, reaching past the ribbon by half its height), the scoreboard (<code>Game/Leaderboard/ScoreboardView</code>, built by <code>ScoreboardBuilder</code>), and the menu (<code>SettingsMenuView</code>, built in the UI theme by <code>SettingsMenuBuilder</code>) as the launch canvas's last child; call the static <code>Build()</code> from automation — see <code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>    </td></tr>
+<td class="markdownTableBodyNone"><code>LaunchBalloonsBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Launch &gt; Build Balloons</code>   </td><td class="markdownTableBodyNone">Builds the launch screen's four drifting balloons, the scoreboard and the settings menu in the Launcher scene, replacing any built before: the big balloon's line and ribbon (taking the label off the <code>GameStarter</code> prefab), with its press going through <code>LaunchChoiceView.Main</code>, the small Start over balloon with its own, the small Scoreboard and Settings balloons side by side whose presses open the scoreboard and the menu, every ribbon made its balloon's banner (each ribbon through <code>Materials/UI/LaunchRibbon.mat</code>, made from the card reveal's ribbon material when missing, its drop shadow fading by the cloud field with the balloon shadow's smoke weight, copied at each build, and made with the balloon shadow art's strength, a soft edge and a floor of 0.05, so it all but goes between the clouds; the ribbon's shadow a graphic of its own just before the balloon, so it falls under it, reaching past the ribbon by half its height), the scoreboard (<code>Game/Leaderboard/ScoreboardView</code>, built by <code>ScoreboardBuilder</code>), and the menu (<code>SettingsMenuView</code>, built in the UI theme by <code>SettingsMenuBuilder</code>) as the launch canvas's last child, and the ad mark on the big balloon (<code>UiTheme.AdPill</code>, hidden until Continue plays an ad; <b>Build Ad Badge</b> rebuilds it alone); call the static <code>Build()</code> from automation — see <code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>StudioIntroBuilder</code>   </td><td class="markdownTableBodyNone"><code>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Launch &gt; Build Studio Intro</code>   </td><td class="markdownTableBodyNone">Builds the studio logo into the Launcher scene through the intro package's <code>IntroVideoBuilder</code>, replacing any built before: a canvas over everything in black, the logo's background colour with the video (<code>Assets/Art/StudioLogo/StudioLogo.mp4</code>) on it as large as the screen holds it whole, its <code>StudioIntroView</code> handed to <code>LaunchLifetimeScope</code>; call the static <code>Build()</code> from automation; see <code><a class="el" href="Game_2README_8md.html">Game/README.md</a></code>    </td></tr>
 <tr class="markdownTableRowOdd">

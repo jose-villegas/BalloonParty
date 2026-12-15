@@ -1,12 +1,15 @@
 var dir_a922d0da53072a69a8c84216d9a53ba4 =
 [
+    [ "AdExtensions.cs", "AdExtensions_8cs.html", "AdExtensions_8cs" ],
     [ "AdMobAdService.cs", "AdMobAdService_8cs.html", "AdMobAdService_8cs" ],
     [ "BoardClearController.cs", "BoardClearController_8cs.html", "BoardClearController_8cs" ],
+    [ "ContinueGate.cs", "ContinueGate_8cs.html", "ContinueGate_8cs" ],
     [ "FailureOffers.cs", "FailureOffers_8cs.html", "FailureOffers_8cs" ],
     [ "GameOverPresentationGate.cs", "GameOverPresentationGate_8cs.html", "GameOverPresentationGate_8cs" ],
     [ "IAdService.cs", "IAdService_8cs.html", "IAdService_8cs" ],
     [ "IBoardResettable.cs", "IBoardResettable_8cs.html", "IBoardResettable_8cs" ],
     [ "IBonusCardSource.cs", "IBonusCardSource_8cs.html", "IBonusCardSource_8cs" ],
+    [ "IContinueGate.cs", "IContinueGate_8cs.html", "IContinueGate_8cs" ],
     [ "IFailureOffers.cs", "IFailureOffers_8cs.html", "IFailureOffers_8cs" ],
     [ "ILevelRestart.cs", "ILevelRestart_8cs.html", "ILevelRestart_8cs" ],
     [ "IRetryStaging.cs", "IRetryStaging_8cs.html", "IRetryStaging_8cs" ],

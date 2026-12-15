@@ -723,7 +723,7 @@ var sectionId = 'dynsection-1';
 <!-- Node43 -->
 <g id="Node000043" class="node">
 <title>Node43</title>
-<g id="a_Node000043"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a ring or a spinner once about its centre (FormationRing, FormationSpinner),...">
+<g id="a_Node000043"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a ring, a spinner or a spinning cross once about its centre (FormationRing, FormationSpinner),...">
 <polygon fill="white" stroke="#666666" points="1453.5,-2845.5 1282.25,-2845.5 1282.25,-2812 1453.5,-2812 1453.5,-2845.5"/>
 <text xml:space="preserve" text-anchor="start" x="1290.25" y="-2832" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="1367.88" y="-2819.25" font-family="Helvetica,sans-Serif" font-size="10.00">FormationTurner</text>
