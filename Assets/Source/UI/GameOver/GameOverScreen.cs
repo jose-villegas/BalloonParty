@@ -51,12 +51,7 @@ namespace BalloonParty.UI.GameOver
         [SerializeField] private UnityEngine.UI.Button _bonusRetryButton;
 
         [Header("Motion")]
-        [Tooltip("Pops in when the screen shows. Optional.")]
-        [SerializeField] private Transform _panel;
-
-        [SerializeField] [Min(0f)] private float _entranceScale = 0.85f;
-        [SerializeField] [Min(0f)] private float _entranceSeconds = 0.35f;
-        [SerializeField] [Min(0f)] private float _entranceOvershoot = 1.3f;
+        [SerializeField] private PopupFloat _float;
 
         [Tooltip("Taps are ignored this long after the screen shows, so a tap meant for the board can't " +
             "dismiss it.")]
@@ -80,7 +75,8 @@ namespace BalloonParty.UI.GameOver
         private CanvasGroup _canvasGroup;
         private int _deathLevel;
         private bool _claimingRetry;
-        private Sequence _entrance;
+        private bool _shown;
+        private Tween _inputGuard;
         private Sequence _pulse;
         private Transform _pulsing;
 
@@ -100,7 +96,9 @@ namespace BalloonParty.UI.GameOver
                 _pinFills.Add(_retryPinFill);
             }
 
-            SetVisible(false);
+            _canvasGroup.alpha = 0f;
+            _canvasGroup.interactable = false;
+            _canvasGroup.blocksRaycasts = false;
         }
 
         private void Start()
@@ -113,7 +111,7 @@ namespace BalloonParty.UI.GameOver
                 .Subscribe(_ =>
                 {
                     CancelOffer();
-                    SetVisible(false);
+                    Hide();
                 })
                 .AddTo(this);
         }
@@ -121,7 +119,7 @@ namespace BalloonParty.UI.GameOver
         private void OnDestroy()
         {
             CancelOffer();
-            KillMotion();
+            StopMotion();
         }
 
         // Wired to the Restart button's onClick. Hides now; the restore cinematic then plays and
@@ -241,7 +239,7 @@ namespace BalloonParty.UI.GameOver
         private void Dismiss()
         {
             CancelOffer();
-            SetVisible(false);
+            Hide();
             _dismissedPublisher.Publish(new GameOverDismissedMessage());
         }
 
@@ -266,32 +264,33 @@ namespace BalloonParty.UI.GameOver
                 return;
             }
 
-            SetVisible(true);
-            PlayEntrance();
+            Show();
         }
 
-        private void SetVisible(bool visible)
+        private void Show()
         {
-            KillMotion();
-            _canvasGroup.alpha = visible ? 1f : 0f;
-            _canvasGroup.interactable = visible;
-            _canvasGroup.blocksRaycasts = visible;
-        }
-
-        // Unscaled: the screen shows over the loss cinematic's slowed-down frame.
-        private void PlayEntrance()
-        {
+            StopMotion();
+            _shown = true;
             _canvasGroup.interactable = false;
-            _entrance = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-            _entrance.Append(_canvasGroup.DOFade(1f, _entranceSeconds * 0.6f).From(0f));
-            if (_panel != null)
+            _float.Enter();
+
+            // Real time: the screen shows over the loss cinematic's slowed-down frame.
+            _inputGuard = DOVirtual.DelayedCall(
+                _inputGuardSeconds, () => _canvasGroup.interactable = !_claimingRetry).SetLink(gameObject);
+            StartPulse();
+        }
+
+        // The restart a dismissal leads to leaves GameOver and hides it again, while it may still be on its way out.
+        private void Hide()
+        {
+            if (!_shown)
             {
-                _panel.localScale = Vector3.one * _entranceScale;
-                _entrance.Join(_panel.DOScale(1f, _entranceSeconds).SetEase(Ease.OutBack, _entranceOvershoot));
+                return;
             }
 
-            _entrance.InsertCallback(_inputGuardSeconds, () => _canvasGroup.interactable = !_claimingRetry);
-            StartPulse();
+            _shown = false;
+            StopMotion();
+            _float.Leave();
         }
 
         private void StartPulse()
@@ -323,15 +322,11 @@ namespace BalloonParty.UI.GameOver
             _pulsing = null;
         }
 
-        private void KillMotion()
+        private void StopMotion()
         {
             StopPulse();
-            _entrance?.Kill();
-            _entrance = null;
-            if (_panel != null)
-            {
-                _panel.localScale = Vector3.one;
-            }
+            _inputGuard?.Kill();
+            _inputGuard = null;
         }
 
         private static void Write(TMP_Text label, string text)

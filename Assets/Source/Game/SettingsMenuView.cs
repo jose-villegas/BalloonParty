@@ -17,7 +17,7 @@ namespace BalloonParty.Game
     ///     The settings menu: a slider for the sound effects' volume, one for the music's and one for the vibration's
     ///     strength (hidden where the device can't vibrate), a row of graphics buttons
     ///     (Auto, Low, Medium, High) and the language (its name for itself, or Auto and the language Auto gives), over a
-    ///     backdrop that closes it. Pressing the language opens a list over the menu of Auto and every language, each
+    ///     backdrop that closes it. It floats in and away (<see cref="PopupFloat" />). Pressing the language opens a list over the menu of Auto and every language, each
     ///     in its own words and its own script's font, the choice marked and across the middle; the list scrolls and
     ///     settles a row across the middle, and a tap on a row picks it and closes the list, as a tap beside it does.
     ///     The game's has the run's actions too, Restart level and Quit. Wire each slider's On Value Changed to
@@ -31,6 +31,8 @@ namespace BalloonParty.Game
     /// </summary>
     public class SettingsMenuView : MonoBehaviour, ISettingsMenuView
     {
+        [SerializeField] private PopupFloat _float;
+
         [SerializeField] private Slider _effects;
         [SerializeField] private Slider _music;
         [SerializeField] private Slider _vibration;
@@ -106,6 +108,7 @@ namespace BalloonParty.Game
             _effects.SetValueWithoutNotify(effects);
             _music.SetValueWithoutNotify(music);
             gameObject.SetActive(true);
+            _float.Enter();
         }
 
         void ISettingsMenuView.ShowVibration(float level, bool supported)
@@ -174,7 +177,10 @@ namespace BalloonParty.Game
         void ISettingsMenuView.Hide()
         {
             CloseLanguages();
-            gameObject.SetActive(false);
+            if (gameObject.activeSelf)
+            {
+                _float.Leave(() => gameObject.SetActive(false));
+            }
         }
 
         public void EffectsChanged(float level)

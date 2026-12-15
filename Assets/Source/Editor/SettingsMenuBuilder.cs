@@ -100,6 +100,7 @@ namespace BalloonParty.Editor
             TintFaces(panel);
 
             var fields = new SerializedObject(view);
+            fields.FindProperty("_float").objectReferenceValue = Floats(root.gameObject);
             fields.FindProperty("_effects").objectReferenceValue = effects;
             fields.FindProperty("_music").objectReferenceValue = music;
             fields.FindProperty("_vibration").objectReferenceValue = vibration;

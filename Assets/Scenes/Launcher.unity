@@ -6628,6 +6628,8 @@ GameObject:
   m_Component:
   - component: {fileID: 361317354}
   - component: {fileID: 361317355}
+  - component: {fileID: 361317357}
+  - component: {fileID: 361317356}
   m_Layer: 6
   m_Name: SettingsMenu
   m_TagString: Untagged
@@ -6669,6 +6671,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dd7129cb19e41fcab57e502ed928f6f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Game.SettingsMenuView
+  _float: {fileID: 361317356}
   _effects: {fileID: 1518155712}
   _music: {fileID: 1638960361}
   _vibration: {fileID: 1350992537}
@@ -6687,6 +6690,34 @@ MonoBehaviour:
   _languageList: {fileID: 37922468}
   _languageCarousel: {fileID: 1132471259}
   _languageOption: {fileID: 1108494790}
+--- !u!114 &361317356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361317353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a20b02b00ed4f119c5c101a988de77c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.UI.PopupFloat
+  _group: {fileID: 361317357}
+  _carrier: {fileID: 1683519533}
+  _panel: {fileID: 60853964}
+  _tuning: {fileID: 11400000, guid: 34b144b0fbf230a4db82185c0aebf34b, type: 2}
+--- !u!225 &361317357
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361317353}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &363396776
 GameObject:
   m_ObjectHideFlags: 0

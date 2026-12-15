@@ -33,6 +33,13 @@ restarts once that pull-back ends.
   removes the base popup's panel, re-creates its Restart button (which a variant can't move), turns the
   popup's glow into a dark dim and hides its rays.
 
+## Motion
+
+The screen floats up into its place and drifts away upward when dismissed (`UI/PopupFloat`, see `UI/README.md`).
+The run goes on as soon as it is dismissed, so the restore plays behind it as it leaves; on its way out it takes
+no taps. Taps on its buttons count only from `_inputGuardSeconds` after it shows, so one meant for the board can't
+dismiss it.
+
 ## Theme
 
 The screen uses the UI theme, "glossy balloon": every panel and button is a stack of soft layers, back to

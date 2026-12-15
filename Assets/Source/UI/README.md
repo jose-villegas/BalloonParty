@@ -34,6 +34,21 @@ Each self-contained UI section has its own VContainer child scope, inheriting al
 
 Root-level helpers: `TimeOfDayTurn` (turns a shine drawn facing right to face the time-of-day light, for a shine with a direction of its own, such as the settings cog's arc; `TimeOfDayOrbit` moves a highlight round a centre without turning it), `ReactiveCounterLabel` (abstract base for counter labels — subscribes a reactive `int` property and delegates rendering to an `ICounterDisplay` sibling resolved via `GetComponent`), `RollingCounterDisplay` (rolling-odometer `ICounterDisplay` backed by `RollingTextAnimator`), `PlainCounterDisplay` (plain thousands-formatted `ICounterDisplay`), `FormattedLabel` (captures a label's authored text as a `{0}` template), `RectAnchorMath` (static `RectTransform` position math), `CameraFittedCanvas` (keeps a World Space canvas over the main camera's view each frame, sized as the `CanvasScaler` sizes a screen canvas, so UI laid out for the screen is drawn in the scene and lit with it; it follows the camera's zoom and pan — the card reveal's canvas, `CardReveal/README.md`), `CardFit` (between a pop-up and its card, stretched over the pop-up: scales the card down, never up, so that it, its title plaque and its shadow stay on the screen less a margin, on a 16:9 phone or the area a phone leaves around its camera cutout; it measures the card in the card's own space, so the card can animate its own scale on top, and refits when the card or the screen changes size; every card `Editor/UiTheme` builds has one), `TapRelay` (passes a tap on its object to a `ScaleDownButton` elsewhere, so that button's press plays and its actions run: each launch balloon's banner, its ribbon, presses that balloon; a hidden button isn't pressed), and `CanvasCameraBinder` (binds a Screen Space - Camera canvas's root at runtime to the persistent camera's HUD overlay, `Display/HudCamera`, found under `Camera.main`, so the HUD draws after the scene's tonemapping; that camera lives on a `DontDestroyOnLoad` prefab and can't be wired to a canvas at edit time — place it alongside each HUD's root `Canvas`).
 
+### How a pop-up comes and goes
+
+`PopupFloat` moves a pop-up like a balloon, always up. It fades in rising to its place from a little below, growing to
+its size, goes slightly past it and settles back; closed, it leaves the same way, up from its place and gathering speed
+as it fades. Its backdrop fades with it, and at rest nothing moves or runs. The settings menus and the game-over screen use
+it; `Editor/UiTheme.Floats` puts it on a pop-up whose card `UiTheme.Card` built.
+
+- **One tuning for all.** Every pop-up shares `Configuration/PopupFloatTuning.asset`: how long each way
+  takes, how far it travels and its first size.
+- **The owner decides what closing means.** `Leave` calls back once the pop-up has faded, for what must wait (the
+  settings menu's object goes inactive then). It takes no taps from the moment it is let go.
+- **It moves the layer round the panel** (`CardFit`'s), not the panel, whose place `CardFit` reads to fit it to the
+  screen. Only the scale is the panel's own.
+- **It runs on real time**, as the settings menu stops the game's.
+
 ## Game start
 
 Scene loading is handled by `SceneTransition` (in `Shared/`) — a MonoBehaviour wired directly to the start button's `onClick` in the Inspector. No dedicated start-screen component is needed.

@@ -47,6 +47,7 @@ namespace BalloonParty.Editor
         private const string HandFontPath = FontFolder + "/PatrickHand-Regular SDF.asset";
         internal const string PanelName = "Panel";
         internal const string FitName = "Fit";
+        private const string PopupFloatPath = "Assets/Configuration/PopupFloatTuning.asset";
         private const float ShadowDrop = 5f;
         private const float SpriteCornerPixels = 64f;
 
@@ -113,6 +114,30 @@ namespace BalloonParty.Editor
             fitter.FindProperty("_card").objectReferenceValue = panel;
             fitter.ApplyModifiedPropertiesWithoutUndo();
             return panel;
+        }
+
+        /// <summary>Makes a pop-up whose card is built float in and away, its backdrop fading with it.</summary>
+        internal static PopupFloat Floats(GameObject popup)
+        {
+            var fit = popup.transform.Find(FitName);
+            if (!popup.TryGetComponent<CanvasGroup>(out var group))
+            {
+                group = popup.AddComponent<CanvasGroup>();
+            }
+
+            if (!popup.TryGetComponent<PopupFloat>(out var floats))
+            {
+                floats = popup.AddComponent<PopupFloat>();
+            }
+
+            var fields = new SerializedObject(floats);
+            fields.FindProperty("_group").objectReferenceValue = group;
+            fields.FindProperty("_carrier").objectReferenceValue = fit;
+            fields.FindProperty("_panel").objectReferenceValue = fit.Find(PanelName);
+            fields.FindProperty("_tuning").objectReferenceValue =
+                AssetDatabase.LoadAssetAtPath<PopupFloatTuning>(PopupFloatPath);
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            return floats;
         }
 
         // The card's title in white on a vermilion plaque across its top edge.

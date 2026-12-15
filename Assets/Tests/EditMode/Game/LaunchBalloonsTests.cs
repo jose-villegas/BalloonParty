@@ -4,6 +4,7 @@ using BalloonParty.Game.Leaderboard;
 using BalloonParty.Localization;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Quality;
+using BalloonParty.Tests.UI;
 using BalloonParty.UI;
 using BalloonParty.UI.ClothRibbon;
 using BalloonParty.UI.GameOver;
@@ -380,6 +381,7 @@ namespace BalloonParty.Tests.Game
             Assert.That(_menu.gameObject.activeSelf, Is.False, "closed until Settings is pressed");
             Assert.That(_menu.transform.GetSiblingIndex(), Is.EqualTo(_menu.transform.parent.childCount - 1),
                 "the launch canvas's last child, drawn over the balloons");
+            PopupFloatTests.AssertFloats(_menu);
 
             var effects = Reference<Slider>(_menu, "_effects");
             var music = Reference<Slider>(_menu, "_music");

@@ -8073,7 +8073,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8415543240723045080, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5681390486441832339}
+    - targetCorrespondingSourceObject: {fileID: 8415543240723045080, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5810383951666496960}
   m_SourcePrefab: {fileID: 100100000, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
+--- !u!225 &50765417412796491 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 3511206739308145797, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
+  m_PrefabInstance: {fileID: 3462728312607526094}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4955110713242965526 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8415543240723045080, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
@@ -8117,14 +8125,27 @@ MonoBehaviour:
   _pinUsedColor: {r: 0.06, g: 0.14, b: 0.23, a: 0.35}
   _retryAdBadge: {fileID: 5420416992162026459}
   _bonusRetryButton: {fileID: 8090000293996829689}
-  _panel: {fileID: 7060191294341161049}
-  _entranceScale: 0.85
-  _entranceSeconds: 0.35
-  _entranceOvershoot: 1.3
+  _float: {fileID: 5810383951666496960}
   _inputGuardSeconds: 0.3
   _pulseDelaySeconds: 1.2
   _pulsePeriodSeconds: 2.5
   _pulseScale: 1.05
+--- !u!114 &5810383951666496960
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4955110713242965526}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a20b02b00ed4f119c5c101a988de77c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.UI.PopupFloat
+  _group: {fileID: 50765417412796491}
+  _carrier: {fileID: 7443491465561583506}
+  _panel: {fileID: 7060191294341161049}
+  _tuning: {fileID: 11400000, guid: 34b144b0fbf230a4db82185c0aebf34b, type: 2}
 --- !u!224 &8790242223415300187 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5328642053312601237, guid: 531c9e4be75954d02a3112e4230257fa, type: 3}
