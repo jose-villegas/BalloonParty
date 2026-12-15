@@ -526,9 +526,21 @@ const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
   p.shadow = { el: shadow, pivot: [cx, cy] };
   return p;
 });
-// How the fruit comes in: let go this far above where it rests, landing after `fall` ms, keeping this much of its speed
-// at each bounce, and fading in over the first of the fall; its shadow's fade and spread as BIRD_SHADOW's.
-const FRUIT_DROP = { height: 190, fall: 290, keep: 0.55, fadeIn: 150, shadow: { fade: 200, spread: 160 } };
+// How the fruit comes in: each let go from a height of its own between the two above where it rests, all falling at
+// one gravity (frame units per ms squared), so the higher ones land later and bounce higher; keeping this much of its
+// speed at each bounce, and fading in over the first of the fall; let go `apart` ms after the one to its left; its
+// shadow's fade and spread as BIRD_SHADOW's.
+const FRUIT_DROP = { apart: 92, heights: [120, 290], gravity: 0.0045, keep: 0.55, fadeIn: 150,
+  shadow: { fade: 200, spread: 160 } };
+// All of it runs on one clock, which starts at `slow` of full speed as the counter comes in and picks up evenly to full
+// speed over `pickUp` ms: the first fruit comes seldom and falls and bounces slowly, the last quickly.
+const FRUIT_PACE = { slow: 0.35, pickUp: 1500 };
+const fruitInTurn = [mangoL, mangoR, ...fruit].sort((a, b) => a.at(0.5, 1)[0] - b.at(0.5, 1)[0]);
+// Steps of the golden ratio: spread over the whole range, with no two neighbours near the same height.
+fruitInTurn.forEach((p, i) => {
+  const [low, high] = FRUIT_DROP.heights;
+  p.dropFrom = low + (high - low) * (i * 0.618 % 1);
+});
 
 // The macaw: flying parts and the perched bird, all at one scale (the body is as long as the perched bird).
 const BIRD_H = 250;
@@ -569,9 +581,10 @@ const spring = (u, freq = 2.6, damp = 5.5) => u <= 0 ? 0 : 1 - Math.exp(-damp * 
 // A ringing that starts at 1 and dies away (for wobbles and swings).
 const ring = (u, freq = 3, damp = 5) => u <= 0 ? 0 : Math.exp(-damp * u) * Math.sin(freq * 2 * Math.PI * u);
 const lerp = (a, b, u) => a + (b - a) * u;
-// How high a ball is, t ms after it is let go from a height: it takes `fall` ms to land, and leaves each bounce with
-// `keep` of the speed it hit at, so every hop is `keep` as long as the last and its square as high.
-function bounceHeight(t, { height, fall, keep }) {
+// How high a ball is, t ms after it is let go from a height: it leaves each bounce with `keep` of the speed it hit at,
+// so every hop is `keep` as long as the last and its square as high.
+function bounceHeight(t, height, { gravity, keep }) {
+  const fall = Math.sqrt(2 * height / gravity);
   if (t < fall) {
     return height * (1 - Math.pow(Math.max(0, t) / fall, 2));
   }
@@ -585,6 +598,11 @@ function bounceHeight(t, { height, fall, keep }) {
     top *= keep * keep;
   }
   return 0;
+}
+// How far a clock has run, t ms after it started, that picks up evenly from `slow` of full speed to full over `pickUp` ms.
+function pickingUp(t, { slow, pickUp }) {
+  const u = Math.min(Math.max(0, t), pickUp);
+  return slow * u + (1 - slow) * u * u / (2 * pickUp) + Math.max(0, t - pickUp);
 }
 // A soft shadow under something at a height: wider (twice at `spread`) and fainter (gone at `fade`) the higher it is.
 function shadowFrom(height, { fade, spread }) {
@@ -608,7 +626,7 @@ function bezier(p0, p1, p2, p3, u) {
 const T = {
   capy: 150,                                               // the capybara, and the storefront with it
   counter: 150, cols: 300, beam: 550, arch: 650,
-  signs: 950, syllable: 400, fruit: 1100,                 // BǍI, YUÁN and DIÀN, a syllable apart, 百元店 with them
+  signs: 950, syllable: 400,                              // BǍI, YUÁN and DIÀN, a syllable apart, 百元店 with them
   arm: 1450,                                               // the tag, once the storefront has landed
   topSign: 1650,                                           // TODO A 100 falls as the tag goes up
   scene: 650,                                              // the window, open before the tag is lifted
@@ -1116,11 +1134,12 @@ function render(t) {
       const u = seg(t, T.signs + i * T.syllable, T.signs + i * T.syllable + 650);
       setT(p, { [axis]: u > 0 ? Math.cos((1 - spring(u, 1.4, 6)) * Math.PI * 0.5) : 0, op: u > 0 ? 1 : 0 });
     }
-    // The fruit drops in after them along the ledge, left to right, fading in as it starts to fall, and bounces to rest.
-    const fruitIn = fruit.map(p => [p, 160 + (p.at(0.5, 1)[0] - 452) * 0.7]);
-    for (const [p, delay] of [[mangoL, 0], [mangoR, 110], ...fruitIn]) {
-      const since = t - T.fruit - delay;
-      const height = bounceHeight(since, FRUIT_DROP);
+    // The fruit drops in along the ledge one at a time, left to right, from when the counter comes in until the end,
+    // fading in as it starts to fall, and bounces to rest.
+    const fruitClock = pickingUp(t - T.counter, FRUIT_PACE);
+    for (const [i, p] of fruitInTurn.entries()) {
+      const since = fruitClock - i * FRUIT_DROP.apart;
+      const height = bounceHeight(since, p.dropFrom, FRUIT_DROP);
       const there = seg(since, 0, FRUIT_DROP.fadeIn);
       setT(p, { ty: -height, rot: p.rot ?? 0, op: there, pivot: p.at(0.5, 1) });
       if (p.shadow) {
