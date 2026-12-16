@@ -87,7 +87,7 @@ namespace BalloonParty.Projectile.View
         private Light _sparkFlashLight;
         private IDisposable _sparkFlashRegistration;
         private float _sparkFlashOffTime;
-        private int _sparksColorIndex = -1;
+        private LightTint _sparksTint;
         private IDisposable _deflectedSubscription;
         private IDisposable _cruiseSubscription;
         private IDisposable _doomedSubscription;
@@ -256,7 +256,7 @@ namespace BalloonParty.Projectile.View
 
                 // Colourless shots read as the Sparks tint; recoloured shots take their own colour
                 // (kept in step by UpdateGlowColor).
-                _light = new Light(transform.position, _visual.LightRadius, _visual.LightIntensity, LightColorIndex());
+                _light = new Light(transform.position, _visual.LightRadius, _visual.LightIntensity, ShotTint());
                 _lightRegistration = _lightField.RegisterLight(_light);
 
                 // Fade the glow in on fire, even before a colour hit — colourless shots use the
@@ -1023,22 +1023,17 @@ namespace BalloonParty.Projectile.View
         // Radius/intensity scale by the shot's velocity at the bounce (see ComputeVelocityT).
         private void FlashShieldLoss(Vector3 position, float velocityT)
         {
-            if (_sparksColorIndex < 0)
-            {
-                _sparksColorIndex = _palette.PaletteIndexOf(GamePalette.SparksColorId);
-            }
-
             var curve = _sceneLightSettings.ShieldLossLightVelocityCurve;
             var radius = curve.ScaleByVelocity(_visual.ShieldFlashRadius, velocityT);
             var intensity = curve.ScaleByVelocity(_visual.ShieldFlashIntensity, velocityT);
 
-            _shieldFlashLight ??= new Light(position, radius, intensity, _sparksColorIndex);
+            _shieldFlashLight ??= new Light(position, radius, intensity, SparksTint());
             _shieldFlashLight.Position = position;
             _shieldFlashLight.EndPosition = position;
             _shieldFlashLight.Radius = radius;
             _shieldFlashLight.EndRadius = radius;
             _shieldFlashLight.Intensity = intensity;
-            _shieldFlashLight.PaletteIndex = _sparksColorIndex;
+            _shieldFlashLight.Tint = SparksTint();
             _shieldFlashRegistration ??= _lightField.RegisterLight(_shieldFlashLight);
             _shieldFlashOffTime = Time.time + _visual.ShieldFlashDuration;
         }
@@ -1052,18 +1047,13 @@ namespace BalloonParty.Projectile.View
         // from OnTriggerEnter2D per plow, at the strike point.
         private void FlashPierceSpark(Vector3 position)
         {
-            if (_sparksColorIndex < 0)
-            {
-                _sparksColorIndex = _palette.PaletteIndexOf(GamePalette.SparksColorId);
-            }
-
-            _sparkFlashLight ??= new Light(position, _visual.PierceSparkRadius, _visual.PierceSparkIntensity, _sparksColorIndex);
+            _sparkFlashLight ??= new Light(position, _visual.PierceSparkRadius, _visual.PierceSparkIntensity, SparksTint());
             _sparkFlashLight.Position = position;
             _sparkFlashLight.EndPosition = position;
             _sparkFlashLight.Radius = _visual.PierceSparkRadius;
             _sparkFlashLight.EndRadius = _visual.PierceSparkRadius;
             _sparkFlashLight.Intensity = _visual.PierceSparkIntensity;
-            _sparkFlashLight.PaletteIndex = _sparksColorIndex;
+            _sparkFlashLight.Tint = SparksTint();
             _sparkFlashRegistration ??= _lightField.RegisterLight(_sparkFlashLight);
             _sparkFlashOffTime = Time.time + _visual.PierceSparkDuration;
         }
@@ -1280,7 +1270,7 @@ namespace BalloonParty.Projectile.View
             // The scene light follows the shot's colour too (colourless → Sparks).
             if (_light != null)
             {
-                _light.PaletteIndex = LightColorIndex();
+                _light.Tint = ShotTint();
             }
 
             // Colourless shots fall back to the Sparks palette tint so the glow stays visible.
@@ -1309,16 +1299,21 @@ namespace BalloonParty.Projectile.View
             LifecycleHelper.KillAndClear(ref _glowTween);
         }
 
-        // The palette index for the shot's light: its current colour, or the Sparks tint when colourless.
-        private int LightColorIndex()
+        // The shot's light: its current colour, or the Sparks tint when colourless.
+        private LightTint ShotTint()
         {
-            if (_sparksColorIndex < 0)
+            var tint = _palette.LightTintOf(_model.ColorName.Value);
+            return tint.HasColor ? tint : SparksTint();
+        }
+
+        private LightTint SparksTint()
+        {
+            if (!_sparksTint.HasColor)
             {
-                _sparksColorIndex = _palette.PaletteIndexOf(GamePalette.SparksColorId);
+                _sparksTint = _palette.LightTintOf(GamePalette.SparksColorId);
             }
 
-            var index = _palette.PaletteIndexOf(_model.ColorName.Value);
-            return index >= 0 ? index : _sparksColorIndex;
+            return _sparksTint;
         }
 
 #if UNITY_EDITOR

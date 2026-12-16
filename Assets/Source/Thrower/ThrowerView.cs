@@ -97,11 +97,11 @@ namespace BalloonParty.Thrower
                 .SetLink(gameObject);
         }
 
-        public void PlaySnipeWhirlwind(Color color, int skyLightPaletteIndex, float reloadSeconds)
+        internal void PlaySnipeWhirlwind(Color color, LightTint skyLightTint, float reloadSeconds)
         {
             if (_snipeWhirlwind != null)
             {
-                _snipeWhirlwind.Play(color, skyLightPaletteIndex, reloadSeconds);
+                _snipeWhirlwind.Play(color, skyLightTint, reloadSeconds);
             }
         }
 

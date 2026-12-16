@@ -117,7 +117,7 @@ namespace BalloonParty.Item.Laser
 
             var paletteIndex = _palette.PaletteIndexOf(balloon.GetColorId());
             StampCross(worldPosition, settings, laserRotation, paletteIndex);
-            LightCross(worldPosition, settings, laserRotation, paletteIndex, effect);
+            LightCross(worldPosition, settings, laserRotation, _palette.LightTintOf(balloon.GetColorId()), effect);
 
             return UniTask.CompletedTask;
         }
@@ -126,7 +126,7 @@ namespace BalloonParty.Item.Laser
         // along each beam, full along the axis and decaying to the sides. They live for the beam effect's
         // duration, then the registrations are disposed.
         private void LightCross(
-            Vector3 worldPosition, ItemSettings settings, Quaternion laserRotation, int paletteIndex, EffectView effect)
+            Vector3 worldPosition, ItemSettings settings, Quaternion laserRotation, LightTint tint, EffectView effect)
         {
             var distance = settings.Laser.RaycastDistance;
             var right = (Vector3)(Vector2)(laserRotation * Vector3.right) * distance;
@@ -139,10 +139,10 @@ namespace BalloonParty.Item.Laser
 
             var seconds = effect != null && effect.Duration > 0f ? effect.Duration : laserSettings.BeamLightFallbackSeconds;
             _lightField.Flash(
-                Light.Segment(worldPosition - right, worldPosition + right, halfWidth, intensity, paletteIndex, falloff),
+                Light.Segment(worldPosition - right, worldPosition + right, halfWidth, intensity, tint, falloff),
                 seconds);
             _lightField.Flash(
-                Light.Segment(worldPosition - up, worldPosition + up, halfWidth, intensity, paletteIndex, falloff),
+                Light.Segment(worldPosition - up, worldPosition + up, halfWidth, intensity, tint, falloff),
                 seconds);
         }
 

@@ -47,7 +47,7 @@ namespace BalloonParty.Balloon.View
         private FormationGlowSources _sources;
         private ICoveredHosts _coveredHosts;
         private SceneLightFieldService _lightField;
-        private int _lightColorIndex;
+        private LightTint _lightTint;
         private float _lightJoinDistance;
         private Material _material;
         private MeshRenderer _renderer;
@@ -102,7 +102,7 @@ namespace BalloonParty.Balloon.View
             _sources = sources;
             _coveredHosts = coveredHosts;
             _lightField = lightField;
-            _lightColorIndex = palette.PaletteIndexOf(GamePalette.UnbreakableFormationColorId);
+            _lightTint = palette.LightTintOf(GamePalette.UnbreakableFormationColorId);
             _lightJoinDistance = FormationGlowField.JoinDistance(_settings.RingRadius, _settings.Reach);
 
             var shader = _settings.Shader;
@@ -160,7 +160,7 @@ namespace BalloonParty.Balloon.View
 
                 var beam = _beams[i];
                 var light = _lights[i] ??= new Light(
-                    beam.Start, _settings.LightRadius, 0f, _lightColorIndex, _settings.LightFalloffPower);
+                    beam.Start, _settings.LightRadius, 0f, _lightTint, _settings.LightFalloffPower);
                 light.Position = beam.Start;
                 light.EndPosition = beam.End;
                 light.Intensity = _settings.LightIntensity * beam.Level;

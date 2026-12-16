@@ -22,16 +22,16 @@ namespace BalloonParty.Prediction
     {
         private readonly IPredictionTraceConfig _config;
         private readonly SceneLightFieldService _lightField;
-        private readonly int _paletteIndex;
+        private readonly LightTint _tint;
         private readonly List<Light> _lights = new();
         private readonly List<IDisposable> _registrations = new();
         private readonly List<float> _cumulativeLengths = new();
 
-        internal PredictionTraceLights(SceneLightFieldService lightField, IPredictionTraceConfig config, int paletteIndex)
+        internal PredictionTraceLights(SceneLightFieldService lightField, IPredictionTraceConfig config, LightTint tint)
         {
             _lightField = lightField;
             _config = config;
-            _paletteIndex = paletteIndex;
+            _tint = tint;
         }
 
         public void Dispose()
@@ -114,7 +114,7 @@ namespace BalloonParty.Prediction
                 var light = Light.Segment(Vector3.zero, Vector3.zero,
                     _config.LightHalfWidth,
                     _config.LightIntensity,
-                    _paletteIndex,
+                    _tint,
                     _config.LightFalloffPower);
                 _lights.Add(light);
                 _registrations.Add(_lightField.RegisterLight(light));

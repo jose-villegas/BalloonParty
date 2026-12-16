@@ -49,7 +49,7 @@ namespace BalloonParty.Cheats
                 return;
             }
 
-            var light = new Light(world.Value, LightRadius, LightIntensity, _paletteIndex);
+            var light = new Light(world.Value, LightRadius, LightIntensity, _palette.LightTintAt(_paletteIndex));
             _placed.Add(_field.RegisterLight(light));
         }
 

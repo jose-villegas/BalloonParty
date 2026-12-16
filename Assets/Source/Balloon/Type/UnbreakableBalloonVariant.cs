@@ -75,8 +75,10 @@ namespace BalloonParty.Balloon.Type
         private float _moveLightValue;
         private Vector3 _lastLightPos;
         private int _unbreakableColorIndex = -1;
-        private int _sparksColorIndex = -1;
         private int _formationColorIndex = -1;
+        private LightTint _unbreakableTint;
+        private LightTint _formationTint;
+        private LightTint _sparksTint;
 
         private void Awake()
         {
@@ -148,8 +150,10 @@ namespace BalloonParty.Balloon.Type
             _lightField = lightField;
             _deflectedSubscriber = deflectedSubscriber;
             _unbreakableColorIndex = palette.PaletteIndexOf(GamePalette.UnbreakableColorId);
-            _sparksColorIndex = palette.PaletteIndexOf(GamePalette.SparksColorId);
             _formationColorIndex = palette.PaletteIndexOf(GamePalette.UnbreakableFormationColorId);
+            _unbreakableTint = palette.LightTintOf(GamePalette.UnbreakableColorId);
+            _formationTint = palette.LightTintOf(GamePalette.UnbreakableFormationColorId);
+            _sparksTint = palette.LightTintOf(GamePalette.SparksColorId);
 
             // Settle the ref-count for an instance injected while already active.
             if (isActiveAndEnabled)
@@ -185,7 +189,7 @@ namespace BalloonParty.Balloon.Type
                 // fixed here at construction and TickLights only ever touches Position/Intensity.
                 _moveLightValue = 0f;
                 _lastLightPos = transform.position;
-                _moveLight = new Light(transform.position, _moveLightRadius, 0f, _unbreakableColorIndex);
+                _moveLight = new Light(transform.position, _moveLightRadius, 0f, _unbreakableTint);
                 _lightField.RegisterLight(_moveLight).AddTo(disposables);
                 _deflectedSubscriber.Subscribe(OnDeflected).AddTo(disposables);
                 disposables.Add(Disposable.Create(() => { EndFlash(); _moveLight = null; }));
@@ -247,9 +251,9 @@ namespace BalloonParty.Balloon.Type
                     // balloon's own lights. Set only while moving, so a fade-out keeps the colour it moved in.
                     if (moving)
                     {
-                        _moveLight.PaletteIndex = _model != null && UnbreakableFormationLook.ShowsFormation(_model)
-                            ? _formationColorIndex
-                            : _unbreakableColorIndex;
+                        _moveLight.Tint = _model != null && UnbreakableFormationLook.ShowsFormation(_model)
+                            ? _formationTint
+                            : _unbreakableTint;
                     }
 
                     var target = moving ? _moveLightIntensity : 0f;
@@ -279,7 +283,7 @@ namespace BalloonParty.Balloon.Type
             }
 
             _flashLight ??= new Light(
-                transform.position, _deflectFlashRadius, _deflectFlashIntensity, _sparksColorIndex);
+                transform.position, _deflectFlashRadius, _deflectFlashIntensity, _sparksTint);
             _flashLight.Radius = _deflectFlashRadius;
             _flashLight.EndRadius = _deflectFlashRadius;
             _flashLight.Intensity = _deflectFlashIntensity;

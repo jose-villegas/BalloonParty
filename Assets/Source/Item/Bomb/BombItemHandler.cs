@@ -129,7 +129,7 @@ namespace BalloonParty.Item.Bomb
                 lightRadius * settings.Bomb.BlastLightRadiusScale,
                 settings.Bomb.BlastLightIntensity,
                 lightSeconds,
-                _palette.PaletteIndexOf(sourceColorId));
+                _palette.LightTintOf(sourceColorId));
 
             if (converts != null)
             {

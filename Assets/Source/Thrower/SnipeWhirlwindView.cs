@@ -121,11 +121,11 @@ namespace BalloonParty.Thrower
         }
 
         /// <summary>
-        ///     Drops the sky light in palette slot <paramref name="skyLightPaletteIndex" /> onto the cannon, then
+        ///     Drops the sky light in <paramref name="skyLightTint" /> onto the cannon, then
         ///     plays the whirlwind in <paramref name="color" />, timed to end as a reload of
         ///     <paramref name="reloadSeconds" /> does. Restarts a play already running, from the sky.
         /// </summary>
-        internal void Play(Color color, int skyLightPaletteIndex, float reloadSeconds)
+        internal void Play(Color color, LightTint skyLightTint, float reloadSeconds)
         {
             _tween?.Kill();
             ReleaseSkyLight();
@@ -140,7 +140,7 @@ namespace BalloonParty.Thrower
             }
 
             _skyLight ??= new Light(transform.position);
-            _skyLight.PaletteIndex = skyLightPaletteIndex;
+            _skyLight.Tint = skyLightTint;
             _lastStampPosition = SkyLightPosition(transform.position, _skyLightHeight, 0f);
             _lastSmokePosition = _lastStampPosition;
             ApplySkyLight(0f);

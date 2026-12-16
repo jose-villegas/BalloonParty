@@ -1,8 +1,5 @@
-using System.Collections.Generic;
-using System.Reflection;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.SceneLight;
 using NSubstitute;
 using NUnit.Framework;
@@ -17,8 +14,8 @@ namespace BalloonParty.Tests.SceneLight
     [TestFixture]
     public class SceneLightFieldServiceTests
     {
-        private const int RedIndex = 0;
-        private const int BlueIndex = 1;
+        private const int RedTag = 3;
+        private const int BlueTag = 15;
 
         private static readonly int FieldTexId = Shader.PropertyToID("_SceneLightTex");
         private static readonly int ColorTexId = Shader.PropertyToID("_SceneLightColorTex");
@@ -113,9 +110,9 @@ namespace BalloonParty.Tests.SceneLight
         }
 
         [Test]
-        public void APaletteLight_CarriesItsColourAndItsTag()
+        public void AColouredLight_CarriesItsColourAndItsTag()
         {
-            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, BlueIndex));
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, new LightTint(Color.blue, BlueTag)));
             Tick();
 
             var colour = Colour(Vector2.zero);
@@ -123,21 +120,31 @@ namespace BalloonParty.Tests.SceneLight
             Assert.That(colour.b, Is.EqualTo(1f).Within(0.01f));
             Assert.That(colour.r, Is.EqualTo(0f).Within(0.01f));
             Assert.That(colour.a, Is.EqualTo(1f).Within(0.01f), "all of the light here is coloured");
-            Assert.That(Field(Vector2.zero).a, Is.EqualTo((BlueIndex + 1) / 16f).Within(1e-3f), "its tag");
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo((BlueTag + 1) / 16f).Within(1e-3f), "its tag");
         }
 
         [Test]
         public void TwoColouredLights_BlendByHowMuchEachAdds()
         {
-            _field.RegisterLight(new Light(Vector3.zero, 2f, 3f, RedIndex));
-            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, BlueIndex));
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 3f, new LightTint(Color.red, RedTag)));
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, new LightTint(Color.blue, BlueTag)));
             Tick();
 
             var colour = Colour(Vector2.zero);
 
             Assert.That(colour.r, Is.EqualTo(0.75f).Within(0.01f));
             Assert.That(colour.b, Is.EqualTo(0.25f).Within(0.01f));
-            Assert.That(Field(Vector2.zero).a, Is.EqualTo((RedIndex + 1) / 16f).Within(1e-3f), "the stronger one's tag");
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo((RedTag + 1) / 16f).Within(1e-3f), "the stronger one's tag");
+        }
+
+        [Test]
+        public void AColourWithoutATag_LightsInItsColour()
+        {
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, new LightTint(Color.green)));
+            Tick();
+
+            Assert.That(Colour(Vector2.zero).g, Is.EqualTo(1f).Within(0.01f));
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo(0f).Within(1e-3f));
         }
 
         [Test]
@@ -191,7 +198,8 @@ namespace BalloonParty.Tests.SceneLight
             AssertDraws(() => light.EndRadius = 3f, "end radius");
             AssertDraws(() => light.Intensity = 0.3f, "intensity");
             AssertDraws(() => light.FalloffPower = 1f, "falloff");
-            AssertDraws(() => light.PaletteIndex = RedIndex, "palette colour");
+            AssertDraws(() => light.Tint = new LightTint(Color.red), "colour");
+            AssertDraws(() => light.Tint = new LightTint(Color.red, RedTag), "tag");
         }
 
         [Test]
@@ -309,13 +317,6 @@ namespace BalloonParty.Tests.SceneLight
             Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
         }
 
-        private static PaletteEntry Entry(Color color)
-        {
-            var entry = new PaletteEntry();
-            typeof(PaletteEntry).GetField("_color", BindingFlags.NonPublic | BindingFlags.Instance)?.SetValue(entry, color);
-            return entry;
-        }
-
         private static RenderTexture FieldTexture()
         {
             return (RenderTexture)Shader.GetGlobalTexture(FieldTexId);
@@ -323,10 +324,7 @@ namespace BalloonParty.Tests.SceneLight
 
         private SceneLightFieldService CreateField()
         {
-            var palette = Substitute.For<IGamePalette>();
-            var colors = new List<PaletteEntry> { Entry(Color.red), Entry(Color.blue) };
-            palette.Colors.Returns(colors);
-            var field = new SceneLightFieldService(_display, palette, _settings, null);
+            var field = new SceneLightFieldService(_display, _settings, null);
             ((IStartable)field).Start();
             return field;
         }

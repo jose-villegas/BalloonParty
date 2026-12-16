@@ -88,7 +88,7 @@ namespace BalloonParty.Balloon.Type
                 _rayReach = _rays.sharedMaterial != null && _rays.sharedMaterial.HasProperty(RayReachId)
                     ? _rays.sharedMaterial.GetFloat(RayReachId)
                     : 0f;
-                _light = new Light(_rays.transform.position, MinLightRadius, 0f, -1, _lightFalloffPower);
+                _light = new Light(_rays.transform.position, MinLightRadius, 0f, default, _lightFalloffPower);
                 _lightField.RegisterLight(_light).AddTo(disposables);
                 disposables.Add(Disposable.Create(() => _light = null));
             }
@@ -111,10 +111,7 @@ namespace BalloonParty.Balloon.Type
                 return;
             }
 
-            // The light field tags a light with one of its palette slots; an entry past them lights in the key
-            // light's colour.
-            var index = _palette.PaletteIndexOf(colorId);
-            _light.PaletteIndex = index < PaletteChannelEncoding.Slots ? index : -1;
+            _light.Tint = _palette.LightTintOf(colorId);
             _light.Intensity = _lightIntensity * color.a;
         }
     }

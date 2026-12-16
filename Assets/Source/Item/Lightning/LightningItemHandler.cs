@@ -178,7 +178,7 @@ namespace BalloonParty.Item.Lightning
                 var lightning = settings.Lightning;
                 _lightField.Flash(
                     Light.Segment(positions[index], pos, lightning.PopLightRadius, lightning.PopLightIntensity,
-                        _palette.PaletteIndexOf(matchColor)),
+                        _palette.LightTintOf(matchColor)),
                     lightning.PopLightSeconds);
             }
         }

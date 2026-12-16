@@ -26,7 +26,7 @@ float  _SceneLightIntensity;
 
 // The light FIELD (SceneLightFieldService): R = LOCAL boost above the ambient (0 at rest — the ambient
 // magnitude is the global _SceneLightIntensity, added by the helpers below), GB = 0.5-biased toward-light
-// direction, A = palette-colour index, encoded (index+1)/16 (0 = untagged → use _SceneLightColor). Bounds
+// direction, A = the tag of the strongest tagged light, encoded (tag+1)/16 (0 = untagged). Bounds
 // map world XY → field UV; the on-flag is the fallback switch (0 = field absent, use the flat globals).
 sampler2D _SceneLightTex;
 float4    _SceneLightFieldBoundsMin;  // xy = world-space min corner of the field
@@ -34,13 +34,9 @@ float4    _SceneLightFieldBoundsSize; // xy = world-space size of the field
 float4    _SceneLightTexelSize;       // xy = 1/width, 1/height — for point-sampling the A index
 float     _SceneLightFieldOn;
 
-// The game palette, pushed once by SceneLightFieldService in the same slot order the lights encode
-// into A. A tagged light tints its region this colour instead of the global key light.
-float4 _SceneLightPalette[16];
-
-// The light-colour map, rendered with the field at a lower resolution: RGB = the tagged local lights'
-// palette colours, blended by how much light each adds here, times A; A = the share of the local light
-// that is tagged. Filtered, unlike the index in the field's A, so a light's colour has no texel edge and
+// The light-colour map, rendered with the field at a lower resolution: RGB = the coloured local lights'
+// colours, blended by how much light each adds here, times A; A = the share of the local light
+// that has a colour of its own. Filtered, unlike the index in the field's A, so a light's colour has no texel edge and
 // two coloured lights blend where they meet.
 sampler2D _SceneLightColorTex;
 

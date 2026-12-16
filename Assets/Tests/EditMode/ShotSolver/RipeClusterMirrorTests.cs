@@ -156,7 +156,7 @@ namespace BalloonParty.Tests.ShotSolver
                 _grid, clock, _balloons, levelProgress, new RipeBubbleBurst(
                     _grid, _dispatcher, Substitute.For<IBalloonPopper>(), _balloons, room, disturbanceField,
                     new SceneLightFieldService(
-                        Substitute.For<IGameDisplayConfiguration>(), _palette,
+                        Substitute.For<IGameDisplayConfiguration>(),
                         Substitute.For<ISceneLightFieldSettings>(), null),
                     Substitute.For<IPublisher<NudgeMessage>>()),
                 room, Capture<ActorHitMessage>(h => _rippleHears = h), Quiet<BubbleMergedMessage>(),

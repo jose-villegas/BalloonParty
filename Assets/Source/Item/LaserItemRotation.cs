@@ -158,10 +158,10 @@ namespace BalloonParty.Item
             }
 
             // Idle telegraph reads as the LaserAim colour; the fired beam takes the owner's colour.
-            var colorIndex = _palette.PaletteIndexOf(GamePalette.UnbreakableColorId);
+            var tint = _palette.LightTintOf(GamePalette.UnbreakableColorId);
             var center = transform.position;
-            _horizontal = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, colorIndex);
-            _vertical = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, colorIndex);
+            _horizontal = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
+            _vertical = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
             _horizontalRegistration = _lightField.RegisterLight(_horizontal);
             _verticalRegistration = _lightField.RegisterLight(_vertical);
             UpdateTelegraph();

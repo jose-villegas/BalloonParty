@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Disturbance;
@@ -16,7 +15,7 @@ namespace BalloonParty.Shared.SceneLight
     ///     Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field
     ///     architecture applied to light, see @ref plan_lighting "Milestone 3"). The field is purely
     ///     LOCAL: it carries only what registered lights stamp (R = local boost, GB = local direction
-    ///     weight, A = palette tag). The ambient (direction/colour/intensity) is owned and pushed by
+    ///     weight, A = tag). The ambient (direction/colour/intensity) is owned and pushed by
     ///     <see cref="TimeOfDayService"/>; consumers combine that local + ambient in-shader. A render runs a
     ///     three-pass ping-pong pipeline: <b>fill</b> to the empty rest state, <b>accumulate</b> every
     ///     registered light's cone into R (tagging A), then <b>gradient</b> to write the local direction
@@ -42,7 +41,6 @@ namespace BalloonParty.Shared.SceneLight
         private static readonly int BoundsMinId = Shader.PropertyToID("_SceneLightFieldBoundsMin");
         private static readonly int BoundsSizeId = Shader.PropertyToID("_SceneLightFieldBoundsSize");
         private static readonly int TexelSizeId = Shader.PropertyToID("_SceneLightTexelSize");
-        private static readonly int PaletteId = Shader.PropertyToID("_SceneLightPalette");
         private static readonly int FieldOnId = Shader.PropertyToID("_SceneLightFieldOn");
         private static readonly int MaxBoostId = Shader.PropertyToID("_MaxBoost");
         private static readonly int DirectionResponseId = Shader.PropertyToID("_DirectionResponse");
@@ -53,21 +51,21 @@ namespace BalloonParty.Shared.SceneLight
         private static readonly int StampEndRadiiId = Shader.PropertyToID("_StampEndRadii");
         private static readonly int StampMagnitudesId = Shader.PropertyToID("_StampMagnitudes");
         private static readonly int StampFalloffsId = Shader.PropertyToID("_StampFalloffs");
-        private static readonly int StampColorIndicesId = Shader.PropertyToID("_StampColorIndices");
+        private static readonly int StampColorsId = Shader.PropertyToID("_StampColors");
+        private static readonly int StampTagsId = Shader.PropertyToID("_StampTags");
 
         private readonly IGameDisplayConfiguration _displayConfig;
-        private readonly IGamePalette _palette;
         private readonly ISceneLightFieldSettings _settings;
         private readonly IGraphicsQuality _quality;
         private readonly SceneLightFieldResources _resources = new();
-        private readonly Vector4[] _paletteBuffer = new Vector4[PaletteChannelEncoding.Slots];
         private readonly List<Registration> _lights = new();
         private readonly Vector4[] _batchCenters = new Vector4[ShaderStampCapacity];
         private readonly float[] _batchRadii = new float[ShaderStampCapacity];
         private readonly float[] _batchEndRadii = new float[ShaderStampCapacity];
         private readonly float[] _batchMagnitudes = new float[ShaderStampCapacity];
         private readonly float[] _batchFalloffs = new float[ShaderStampCapacity];
-        private readonly float[] _batchColorIndices = new float[ShaderStampCapacity];
+        private readonly Vector4[] _batchColors = new Vector4[ShaderStampCapacity];
+        private readonly float[] _batchTags = new float[ShaderStampCapacity];
 
         // The batch actually last sent to the GPU, kept to compare against the freshly built one — see
         // BatchUnchanged. Mirrors the _batch* set shape/order so the two stay easy to read side by side.
@@ -76,7 +74,8 @@ namespace BalloonParty.Shared.SceneLight
         private readonly float[] _renderedEndRadii = new float[ShaderStampCapacity];
         private readonly float[] _renderedMagnitudes = new float[ShaderStampCapacity];
         private readonly float[] _renderedFalloffs = new float[ShaderStampCapacity];
-        private readonly float[] _renderedColorIndices = new float[ShaderStampCapacity];
+        private readonly Vector4[] _renderedColors = new Vector4[ShaderStampCapacity];
+        private readonly float[] _renderedTags = new float[ShaderStampCapacity];
 
         private DisturbanceFieldCoordinates _coords;
         private int _maxLights;
@@ -96,11 +95,9 @@ namespace BalloonParty.Shared.SceneLight
         internal RenderTexture FieldTexture => _resources.FieldTexture;
 
         internal SceneLightFieldService(
-            IGameDisplayConfiguration displayConfig, IGamePalette palette,
-            ISceneLightFieldSettings settings, IGraphicsQuality quality)
+            IGameDisplayConfiguration displayConfig, ISceneLightFieldSettings settings, IGraphicsQuality quality)
         {
             _displayConfig = displayConfig;
-            _palette = palette;
             _settings = settings;
             _quality = quality;
         }
@@ -112,9 +109,6 @@ namespace BalloonParty.Shared.SceneLight
             _resources.Initialize(
                 _coords.Width, _coords.Height, _settings.ColorDownscale,
                 _settings.FillShader, _settings.AccumulateShader, _settings.GradientShader);
-
-            // The palette is static config, so push it once as a global the include decodes A against.
-            PushGlobalPalette();
         }
 
         void ITickable.Tick()
@@ -199,7 +193,8 @@ namespace BalloonParty.Shared.SceneLight
             Array.Copy(_batchEndRadii, _renderedEndRadii, count);
             Array.Copy(_batchMagnitudes, _renderedMagnitudes, count);
             Array.Copy(_batchFalloffs, _renderedFalloffs, count);
-            Array.Copy(_batchColorIndices, _renderedColorIndices, count);
+            Array.Copy(_batchColors, _renderedColors, count);
+            Array.Copy(_batchTags, _renderedTags, count);
             _renderedCount = count;
 
             // The on-flag is static once the field is live; set it after the first full pipeline render.
@@ -220,10 +215,10 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         /// <summary>Fire-and-forget one-shot flash of a point light — see <see cref="Flash(Light,float)"/>.
-        /// -1 palette = key-light (neutral) flash.</summary>
-        internal void Flash(Vector3 position, float radius, float intensity, float seconds, int paletteIndex = -1)
+        /// Without a tint it flashes in the main light's colour.</summary>
+        internal void Flash(Vector3 position, float radius, float intensity, float seconds, LightTint tint = default)
         {
-            Flash(new Light(position, radius, intensity, paletteIndex), seconds);
+            Flash(new Light(position, radius, intensity, tint), seconds);
         }
 
         /// <summary>Turns <paramref name="light"/> (a point or a beam) on for <paramref name="seconds"/> of game time,
@@ -327,7 +322,9 @@ namespace BalloonParty.Shared.SceneLight
                 _batchEndRadii[count] = _coords.WorldRadiusToUV(light.EndRadius);
                 _batchMagnitudes[count] = light.Intensity;
                 _batchFalloffs[count] = light.FalloffPower;
-                _batchColorIndices[count] = PaletteChannelEncoding.Encode(light.PaletteIndex);
+                _batchColors[count] = light.Tint.Color;
+                // As the shaders read it: 0 for none, so the 16 tags are 1/16 to 1.
+                _batchTags[count] = (light.Tint.Tag + 1) / (float)LightTint.TagCount;
                 count++;
             }
 
@@ -365,9 +362,8 @@ namespace BalloonParty.Shared.SceneLight
                     return false;
                 }
 
-                // The encoded palette index is discrete, not a continuum — any change is a different
-                // colour, so this compares exactly rather than tolerating drift.
-                if (_batchColorIndices[i] != _renderedColorIndices[i])
+                // A tag is one or another, with nothing between, so any difference counts.
+                if (_batchColors[i] != _renderedColors[i] || _batchTags[i] != _renderedTags[i])
                 {
                     return false;
                 }
@@ -388,7 +384,8 @@ namespace BalloonParty.Shared.SceneLight
                 material.SetFloatArray(StampEndRadiiId, _batchEndRadii);
                 material.SetFloatArray(StampMagnitudesId, _batchMagnitudes);
                 material.SetFloatArray(StampFalloffsId, _batchFalloffs);
-                material.SetFloatArray(StampColorIndicesId, _batchColorIndices);
+                material.SetVectorArray(StampColorsId, _batchColors);
+                material.SetFloatArray(StampTagsId, _batchTags);
                 material.SetFloat(MaxBoostId, _settings.AccumulationCeiling);
                 material.SetFloat(StampAspectId, _stampAspect);
             }
@@ -445,18 +442,6 @@ namespace BalloonParty.Shared.SceneLight
             var bounds = _coords.Bounds;
             Shader.SetGlobalVector(BoundsMinId, new Vector4(bounds.xMin, bounds.yMin, 0f, 0f));
             Shader.SetGlobalVector(BoundsSizeId, new Vector4(bounds.width, bounds.height, 0f, 0f));
-        }
-
-        // The same slot order the lights encode into A (IGamePalette.Colors); unused slots stay black.
-        private void PushGlobalPalette()
-        {
-            var count = Mathf.Min(_palette.Colors.Count, _paletteBuffer.Length);
-            for (var i = 0; i < count; i++)
-            {
-                _paletteBuffer[i] = _palette.Colors[i].Color;
-            }
-
-            Shader.SetGlobalVectorArray(PaletteId, _paletteBuffer);
         }
 
         private sealed class Registration

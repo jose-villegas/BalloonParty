@@ -20,7 +20,7 @@ namespace BalloonParty.Shared.SceneLight
         private float _endRadius;
         private float _intensity;
         private float _falloffPower;
-        private int _paletteIndex;
+        private LightTint _tint;
 
         /// <summary>Where the light is in the world: the centre of a point light, one end of a beam.</summary>
         internal Vector3 Position
@@ -81,15 +81,15 @@ namespace BalloonParty.Shared.SceneLight
             set => Set(ref _falloffPower, value);
         }
 
-        /// <summary>The palette colour the light has; -1 for the main light's colour.</summary>
-        internal int PaletteIndex
+        /// <summary>The light's colour and tag; the default is the main light's colour.</summary>
+        internal LightTint Tint
         {
-            get => _paletteIndex;
+            get => _tint;
             set
             {
-                if (_paletteIndex != value)
+                if (!_tint.Equals(value))
                 {
-                    _paletteIndex = value;
+                    _tint = value;
                     Version++;
                 }
             }
@@ -99,7 +99,7 @@ namespace BalloonParty.Shared.SceneLight
         internal int Version { get; private set; }
 
         internal Light(Vector3 position, float radius = DefaultRadius, float intensity = DefaultIntensity,
-            int paletteIndex = -1, float falloffPower = DefaultFalloffPower)
+            LightTint tint = default, float falloffPower = DefaultFalloffPower)
         {
             _position = position;
             _endPosition = position;
@@ -107,16 +107,16 @@ namespace BalloonParty.Shared.SceneLight
             _endRadius = radius;
             _intensity = intensity;
             _falloffPower = falloffPower;
-            _paletteIndex = paletteIndex;
+            _tint = tint;
         }
 
         /// <summary>A beam between two world points, <paramref name="radius" /> its half-width, bright along its axis and
         /// fading to the sides. <paramref name="endRadius" /> tapers it.</summary>
         internal static Light Segment(Vector3 start, Vector3 end, float radius = DefaultRadius,
-            float intensity = DefaultIntensity, int paletteIndex = -1, float falloffPower = DefaultFalloffPower,
+            float intensity = DefaultIntensity, LightTint tint = default, float falloffPower = DefaultFalloffPower,
             float? endRadius = null)
         {
-            return new Light(start, radius, intensity, paletteIndex, falloffPower)
+            return new Light(start, radius, intensity, tint, falloffPower)
             {
                 EndPosition = end,
                 EndRadius = endRadius ?? radius

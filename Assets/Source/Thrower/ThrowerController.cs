@@ -204,7 +204,7 @@ namespace BalloonParty.Thrower
             // actors the line crosses read as noise, kept togglable rather than deleted. Constructed
             // unconditionally since every call is a no-op while the toggle is off.
             _traceLights = new PredictionTraceLights(
-                _lightField, _traceConfig, _palette.PaletteIndexOf(GamePalette.PredictionColorId));
+                _lightField, _traceConfig, _palette.LightTintOf(GamePalette.PredictionColorId));
             _view.SetTraceColor(_traceConfig.LineColor);
             // Off the prefab, not a spawned view: nothing has been fired yet, and ProjectileView
             // resolves its own radius in Awake, which a prefab asset never runs.
@@ -459,7 +459,7 @@ namespace BalloonParty.Thrower
             {
                 _view.PlaySnipeWhirlwind(
                     _palette.GetColor(GamePalette.SnipeWhirlwindColorId),
-                    _palette.PaletteIndexOf(GamePalette.SnipeSkyLightColorId),
+                    _palette.LightTintOf(GamePalette.SnipeSkyLightColorId),
                     _weapon.ReloadSeconds);
             }
 
