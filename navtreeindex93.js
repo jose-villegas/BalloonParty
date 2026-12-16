@@ -1,5 +1,7 @@
 var NAVTREEINDEX93 =
 {
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html#adcd6793395df7fdaa2c96f61148b7243":[6,0,0,9,1,2,1],
+"classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html#ae2d73b99c36a508932e8cb081aa56072":[5,0,0,9,1,2,2],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html#ae2d73b99c36a508932e8cb081aa56072":[6,0,0,9,1,2,2],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html#ae969d06941ef94882f9e35ab82390a63":[5,0,0,9,1,2,5],
 "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1HeadsUp.html#ae969d06941ef94882f9e35ab82390a63":[6,0,0,9,1,2,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX93 =
 "classBalloonParty_1_1Prediction_1_1PredictionSightProbe.html#af2e785a3fb1632cf77feaf589bac8352":[6,0,0,11,0,20],
 "classBalloonParty_1_1Prediction_1_1PredictionSightProbe.html#af8e4440da9b9b1095d764706a85c5bbd":[5,0,0,11,0,17],
 "classBalloonParty_1_1Prediction_1_1PredictionSightProbe.html#af8e4440da9b9b1095d764706a85c5bbd":[6,0,0,11,0,17],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html":[5,0,0,11,1],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html":[6,0,0,11,1],
-"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html#a21543fbc64976ecee4a4d6be27e0f272":[5,0,0,11,1,14]
+"classBalloonParty_1_1Prediction_1_1PredictionTraceCalculator.html":[5,0,0,11,1]
 };

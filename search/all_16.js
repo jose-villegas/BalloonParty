@@ -583,9 +583,10 @@ var searchData=
   ['lowbelowmemorymb_580',['LowBelowMemoryMb',['../classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#af409fc7a49efa2fd2d51bf9c03bf21dc',1,'BalloonParty.Configuration.GraphicsQualitySettings.LowBelowMemoryMb'],['../interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#a2d6fda8db0a78ab3553861070c09350b',1,'BalloonParty.Configuration.IGraphicsQualityDetectionSettings.LowBelowMemoryMb']]],
   ['lower_581',['Lower',['../classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aab58cbaa41a12f940defcb79b2c6b96e',1,'BalloonParty.Game.LaunchBalloonView.Lower'],['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#a102efbfb91d91104ec438b611b3a730e',1,'BalloonParty.Shared.Quality.GraphicsQualityDetection.Lower()']]],
   ['lowerlongest_582',['LowerLongest',['../structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a782c51c26534c35d3170ac27ce827429',1,'BalloonParty::Game::LaunchBalloonView::Berth']]],
-  ['lowestblockingrow_583',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
-  ['lowestlayer_584',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
-  ['lowestpriorityslot_585',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]],
-  ['lowqualitymp3_586',['LowQualityMp3',['../classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Previews.html#a7c29f096834b0d966f39e7a5d77d4474',1,'BalloonParty::Audio::Editor::FreesoundResponseParser::Previews']]],
-  ['luck_20levels_20proposal_20after_20phase_202_587',['10. Luck levels (proposal, after phase 2)',['../plan_coins.html#autotoc_md433',1,'']]]
+  ['lowerright_583',['LowerRight',['../structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#acea20028809f5ad219d965b763b61c61',1,'BalloonParty::Game::LaunchBalloonView::Berth']]],
+  ['lowestblockingrow_584',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
+  ['lowestlayer_585',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
+  ['lowestpriorityslot_586',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]],
+  ['lowqualitymp3_587',['LowQualityMp3',['../classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Previews.html#a7c29f096834b0d966f39e7a5d77d4474',1,'BalloonParty::Audio::Editor::FreesoundResponseParser::Previews']]],
+  ['luck_20levels_20proposal_20after_20phase_202_588',['10. Luck levels (proposal, after phase 2)',['../plan_coins.html#autotoc_md433',1,'']]]
 ];

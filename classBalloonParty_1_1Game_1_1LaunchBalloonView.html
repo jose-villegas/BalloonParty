@@ -201,8 +201,10 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a2f0d8ff51bbc99ad6040c179820f24b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c51652ca08f09d8455822e6fc10d6d5" id="r_a6c51652ca08f09d8455822e6fc10d6d5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6c51652ca08f09d8455822e6fc10d6d5">Begin</a> ()</td></tr>
 <tr class="separator:a6c51652ca08f09d8455822e6fc10d6d5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a61f253c2e5fea45041416a0aabec1d9d" id="r_a61f253c2e5fea45041416a0aabec1d9d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html">Berth</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a61f253c2e5fea45041416a0aabec1d9d">BerthIn</a> (Rect room, Rect column, bool hasLower)</td></tr>
-<tr class="separator:a61f253c2e5fea45041416a0aabec1d9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a59cd7e09770a5fe861164eff141f311f" id="r_a59cd7e09770a5fe861164eff141f311f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html">Berth</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59cd7e09770a5fe861164eff141f311f">BerthIn</a> (Rect room, Rect column, bool hasLower, bool narrow=false)</td></tr>
+<tr class="separator:a59cd7e09770a5fe861164eff141f311f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3df45d6dc0ffcbd3dd4a8efa15c33961" id="r_a3df45d6dc0ffcbd3dd4a8efa15c33961"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html">Berth</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3df45d6dc0ffcbd3dd4a8efa15c33961">BerthInRow</a> (List&lt; <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> &gt; row, Rect height, Rect area, float clearance, bool narrow)</td></tr>
+<tr class="separator:a3df45d6dc0ffcbd3dd4a8efa15c33961"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f333385401c67cb6da541e9f0dd3010" id="r_a8f333385401c67cb6da541e9f0dd3010"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f333385401c67cb6da541e9f0dd3010">CopyLitMaterials</a> ()</td></tr>
 <tr class="separator:a8f333385401c67cb6da541e9f0dd3010"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa12c47dc2b5221d57db8d74b71e84ed9" id="r_aa12c47dc2b5221d57db8d74b71e84ed9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa12c47dc2b5221d57db8d74b71e84ed9">CopyRibbonMaterial</a> ()</td></tr>
@@ -322,7 +324,7 @@ Static Private Attributes</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A launch screen balloon drifting about the screen, carrying a ribbon that says what it does on a spring line (<a class="el" href="classBalloonParty_1_1Game_1_1BalloonDrift.html" title="One launch balloon&#39;s motion, with nothing of the engine&#39;s in it: its body&#39;s centre wandering a room (...">BalloonDrift</a>). </p>
 <p>Scoreboard and Settings side by side at the top, the big balloon (Play or Continue) and the small one (Start over) each have one. Alone, a balloon has the whole screen; while others show they share it stacked by rank (<a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html" title="The room a drifting launch balloon takes up around its body&#39;s centre, and from that where the centre ...">BalloonReach</a>), a gap between everything of each and everything of the one below, so no balloon nor its ribbon can cover another's ribbon wherever they drift and however their ribbons swing. Balloons of one rank share their row side by side, each in its column's share of the width, its ribbon streaming within it. Sits stretched over the launch canvas, centred on it, so its own space is the canvas's and the balloons share it; the line, ribbon and writing sit at its centre. The balloon it moves is a child or a sibling: the big one's is the Play button itself, where the launch canvas has it. The ribbon's shadow is a graphic of its own, just before the balloon among its siblings, so it falls under the balloon as the balloon's own shadow does; it falls as far as the balloon's (<code>_shadowShift</code>) and shows while this does. </p>
-<p>More ribbons can hang from the same knot on longer lines, one below another (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1HangingRibbon.html" title="One more ribbon on a knot that already carries one: a line of its own with a ribbon and its writing,...">HangingRibbon</a>): the Scoreboard balloon's, with the week's best players. The balloon's room is made for them from the start, whether or not they have anything to say yet, so nothing moves when they come. On a screen too short for the stack with them, they stay away. A balloon carrying them keeps to the left of its column, with room for the longest on its right. </p>
+<p>More ribbons can hang from the same knot on longer lines, one below another (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1HangingRibbon.html" title="One more ribbon on a knot that already carries one: a line of its own with a ribbon and its writing,...">HangingRibbon</a>): the Scoreboard balloon's, with the week's best players. The balloon's room is made for them from the start, whether or not they have anything to say yet, so nothing moves when they come. A balloon carrying them keeps to the left of its column, with room for the longest on its right. On a screen too short to stack what is below under them (a tablet with a run saved), they hang beside it instead: they keep as far left as on a phone, and the balloon below keeps to their right. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="ae04dd02fa29ab77f7988a5eea036be9e" name="ae04dd02fa29ab77f7988a5eea036be9e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae04dd02fa29ab77f7988a5eea036be9e">&#9670;&#160;</a></span>AnyDrawnOver()</h2>
@@ -403,8 +405,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a61f253c2e5fea45041416a0aabec1d9d" name="a61f253c2e5fea45041416a0aabec1d9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61f253c2e5fea45041416a0aabec1d9d">&#9670;&#160;</a></span>BerthIn()</h2>
+<a id="a59cd7e09770a5fe861164eff141f311f" name="a59cd7e09770a5fe861164eff141f311f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59cd7e09770a5fe861164eff141f311f">&#9670;&#160;</a></span>BerthIn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -425,7 +427,56 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hasLower</em></span>&#160;)</td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>hasLower</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>narrow</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3df45d6dc0ffcbd3dd4a8efa15c33961" name="a3df45d6dc0ffcbd3dd4a8efa15c33961"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3df45d6dc0ffcbd3dd4a8efa15c33961">&#9670;&#160;</a></span>BerthInRow()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html">Berth</a> BalloonParty.Game.LaunchBalloonView.BerthInRow </td>
+          <td>(</td>
+          <td class="paramtype">List&lt; <a class="el" href="classBalloonParty_1_1Game_1_1LaunchBalloonView.html">LaunchBalloonView</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>row</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>height</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clearance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>narrow</em></span>&#160;)</td>
         </tr>
       </table>
   </td>

@@ -1,5 +1,11 @@
 var NAVTREEINDEX167 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a3b88b24e86e9ed8a651b6dab5652c1f7":[5,0,0,15,0,16,2],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a3b88b24e86e9ed8a651b6dab5652c1f7":[6,0,0,15,0,16,2],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a4e81dc642874f249b249e5ef4672068f":[5,0,0,15,0,16,3],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a4e81dc642874f249b249e5ef4672068f":[6,0,0,15,0,16,3],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a717aff8a98f6ae7666d55a03edac8f82":[5,0,0,15,0,16,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a717aff8a98f6ae7666d55a03edac8f82":[6,0,0,15,0,16,5],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a95a3d97abaef1c90a57f7080314ffa1c":[5,0,0,15,0,16,1],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a95a3d97abaef1c90a57f7080314ffa1c":[6,0,0,15,0,16,1],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#aa63dc265af0f0e7ce1daf8283046b4c4":[5,0,0,15,0,16,4],
@@ -243,11 +249,5 @@ var NAVTREEINDEX167 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a38f771594f37562d9a71a6e0089baded":[5,0,0,15,0,24,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a38f771594f37562d9a71a6e0089baded":[6,0,0,15,0,24,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a998c4754042d78ef7f876d37fbb7cc8a":[5,0,0,15,0,24,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a998c4754042d78ef7f876d37fbb7cc8a":[6,0,0,15,0,24,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[5,0,0,15,0,24,1],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[6,0,0,15,0,24,1],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[5,0,0,15,0,24,5],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[6,0,0,15,0,24,5],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[5,0,0,15,0,25],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[6,0,0,15,0,25]
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a998c4754042d78ef7f876d37fbb7cc8a":[6,0,0,15,0,24,6]
 };

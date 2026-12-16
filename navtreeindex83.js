@@ -1,5 +1,7 @@
 var NAVTREEINDEX83 =
 {
+"classBalloonParty_1_1Haptics_1_1ChainPopHaptics.html#affc8df9761d5ea1e3e531204349bd67d":[6,0,0,7,0,0],
+"classBalloonParty_1_1Haptics_1_1GameHaptics.html":[5,0,0,7,1],
 "classBalloonParty_1_1Haptics_1_1GameHaptics.html":[6,0,0,7,1],
 "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a4301af12a74cc69a7748b5a2d2719669":[5,0,0,7,1,8],
 "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a4301af12a74cc69a7748b5a2d2719669":[6,0,0,7,1,8],
@@ -247,7 +249,5 @@ var NAVTREEINDEX83 =
 "classBalloonParty_1_1Item_1_1ItemActivator.html#ac557a8c3e54036c1b4882f948f608f73":[6,0,0,8,15,0],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#add32f82f3ca7525c27fc12d052694338":[5,0,0,8,15,11],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#add32f82f3ca7525c27fc12d052694338":[6,0,0,8,15,11],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#ae97edac792725143e178eedad38e3aab":[5,0,0,8,15,5],
-"classBalloonParty_1_1Item_1_1ItemActivator.html#ae97edac792725143e178eedad38e3aab":[6,0,0,8,15,5],
-"classBalloonParty_1_1Item_1_1ItemAssigner.html":[5,0,0,8,16]
+"classBalloonParty_1_1Item_1_1ItemActivator.html#ae97edac792725143e178eedad38e3aab":[5,0,0,8,15,5]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX147 =
 {
+"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56dae7d31fc0602fb2ede144d18cdffd816b":[5,0,0,3,7,6,0],
+"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56daf4bb7b4d64f470dc5e5aca7aa1cfe624":[5,0,0,3,7,6,5],
 "namespaceBalloonParty_1_1Configuration_1_1Items.html":[5,0,0,3,8],
 "namespaceBalloonParty_1_1Configuration_1_1Items.html#a099921060840def79dc9111a19107f2b":[5,0,0,3,8,9],
 "namespaceBalloonParty_1_1Configuration_1_1Items.html#a099921060840def79dc9111a19107f2ba457ba641340a812b28f949a26fca3e7b":[5,0,0,3,8,9,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX147 =
 "namespaceBalloonParty_1_1Shared_1_1Animation.html#aadaa00068d0fdfa46a6b8e77f5899708a4f1f6016fc9f3f2353c0cc7c67b292bd":[5,0,0,14,0,6,0],
 "namespaceBalloonParty_1_1Shared_1_1Animation.html#aadaa00068d0fdfa46a6b8e77f5899708ae4a297a0f76119a442c2595ac040673e":[5,0,0,14,0,6,1],
 "namespaceBalloonParty_1_1Shared_1_1Cadence.html":[5,0,0,14,1],
-"namespaceBalloonParty_1_1Shared_1_1Diagnostics.html":[5,0,0,14,2],
-"namespaceBalloonParty_1_1Shared_1_1Diagnostics.html#a5f963220a502f8d8158c5bc0c226698e":[5,0,0,14,2,4],
-"namespaceBalloonParty_1_1Shared_1_1Diagnostics.html#a5f963220a502f8d8158c5bc0c226698ea2484212505dd018f28de3b901966464b":[5,0,0,14,2,4,1]
+"namespaceBalloonParty_1_1Shared_1_1Diagnostics.html":[5,0,0,14,2]
 };

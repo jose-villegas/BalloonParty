@@ -1,5 +1,7 @@
 var NAVTREEINDEX121 =
 {
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#aadf06e2db35f396fc78810ecfec3bf0b":[6,0,0,17,2,22],
+"classBalloonParty_1_1Thrower_1_1ThrowerController.html#ab0fa1c2f000104de10a66f3e150b8c94":[5,0,0,17,2,81],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ab0fa1c2f000104de10a66f3e150b8c94":[6,0,0,17,2,81],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ab11b159bd5fc60e843222c3b8a980b1b":[5,0,0,17,2,30],
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ab11b159bd5fc60e843222c3b8a980b1b":[6,0,0,17,2,30],
@@ -247,7 +249,5 @@ var NAVTREEINDEX121 =
 "classBalloonParty_1_1UI_1_1CameraFittedCanvas.html#aeda6518a3b962604d12d5141398766ea":[6,0,0,18,13,2],
 "classBalloonParty_1_1UI_1_1CanvasCameraBinder.html":[5,0,0,18,14],
 "classBalloonParty_1_1UI_1_1CanvasCameraBinder.html":[6,0,0,18,14],
-"classBalloonParty_1_1UI_1_1CanvasCameraBinder.html#a1aff80e89a16770d867d58cfaa1f2314":[5,0,0,18,14,2],
-"classBalloonParty_1_1UI_1_1CanvasCameraBinder.html#a1aff80e89a16770d867d58cfaa1f2314":[6,0,0,18,14,2],
-"classBalloonParty_1_1UI_1_1CanvasCameraBinder.html#a625b5369845cb2b1037aec33f6dc4673":[5,0,0,18,14,4]
+"classBalloonParty_1_1UI_1_1CanvasCameraBinder.html#a1aff80e89a16770d867d58cfaa1f2314":[5,0,0,18,14,2]
 };

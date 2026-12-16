@@ -1,5 +1,7 @@
 var NAVTREEINDEX109 =
 {
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#acb60187b163db1006bf9724479f3c578":[6,0,0,14,11,17,11],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ae2d9d4436dee33a029feeb788dc3c9c2":[5,0,0,14,11,17,15],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ae2d9d4436dee33a029feeb788dc3c9c2":[6,0,0,14,11,17,15],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#af614f0dd97f9b86129bd96d15af1ca4c":[5,0,0,14,11,17,0],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#af614f0dd97f9b86129bd96d15af1ca4c":[6,0,0,14,11,17,0],
@@ -247,7 +249,5 @@ var NAVTREEINDEX109 =
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#af947c9ac523e3ba6f8f10915b709eed4":[6,0,0,14,12,4,0,3],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[5,0,0,14,12,5],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[6,0,0,14,12,5],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a0335ede3e26e61884f213bb83fbcfc45":[5,0,0,14,12,5,6],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a0335ede3e26e61884f213bb83fbcfc45":[6,0,0,14,12,5,6],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a07425f8b14672fd15a95aa0077603f5e":[5,0,0,14,12,5,7]
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a0335ede3e26e61884f213bb83fbcfc45":[5,0,0,14,12,5,6]
 };

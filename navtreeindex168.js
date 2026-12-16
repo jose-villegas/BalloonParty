@@ -1,5 +1,11 @@
 var NAVTREEINDEX168 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[5,0,0,15,0,24,1],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#aabfba0192182042075965d456d74e3a4":[6,0,0,15,0,24,1],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[5,0,0,15,0,24,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[6,0,0,15,0,24,5],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[5,0,0,15,0,25],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[6,0,0,15,0,25],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[5,0,0,15,0,25,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[6,0,0,15,0,25,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a71cbd3768c728eb57438862faaa436cc":[5,0,0,15,0,25,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX168 =
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a1ba295c9ca35a3363a45126c43227fc1":[5,0,0,16,0,6],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a1ba295c9ca35a3363a45126c43227fc1":[6,0,0,16,0,6],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#a5bc782bc30b57819f858e8228a461666":[5,0,0,16,0,9],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a5bc782bc30b57819f858e8228a461666":[6,0,0,16,0,9],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d0fae0353346c2eedbd40504caed632":[5,0,0,16,0,8],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d0fae0353346c2eedbd40504caed632":[6,0,0,16,0,8],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d975419640dff5db7340fa4ebd9e8ec":[5,0,0,16,0,0],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a8d975419640dff5db7340fa4ebd9e8ec":[6,0,0,16,0,0],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a90f37c50898ec7470c80e8d9274a5527":[5,0,0,16,0,10],
-"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a90f37c50898ec7470c80e8d9274a5527":[6,0,0,16,0,10]
+"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a5bc782bc30b57819f858e8228a461666":[6,0,0,16,0,9]
 };

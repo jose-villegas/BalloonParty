@@ -134,5 +134,6 @@ var searchData=
   ['loosebonusname_131',['LooseBonusName',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#a4bf9c871f0623c55bcea3b70543fa288',1,'BalloonParty::Editor::GameOverLayoutBuilder']]],
   ['losttrigger_132',['LostTrigger',['../classBalloonParty_1_1UI_1_1Shields_1_1ShieldCounterAnimation.html#a1b941a2675d9b0f459fc260fd25a942e',1,'BalloonParty::UI::Shields::ShieldCounterAnimation']]],
   ['lowerlongest_133',['LowerLongest',['../structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a782c51c26534c35d3170ac27ce827429',1,'BalloonParty::Game::LaunchBalloonView::Berth']]],
-  ['lowqualitymp3_134',['LowQualityMp3',['../classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Previews.html#a7c29f096834b0d966f39e7a5d77d4474',1,'BalloonParty::Audio::Editor::FreesoundResponseParser::Previews']]]
+  ['lowerright_134',['LowerRight',['../structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#acea20028809f5ad219d965b763b61c61',1,'BalloonParty::Game::LaunchBalloonView::Berth']]],
+  ['lowqualitymp3_135',['LowQualityMp3',['../classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Previews.html#a7c29f096834b0d966f39e7a5d77d4474',1,'BalloonParty::Audio::Editor::FreesoundResponseParser::Previews']]]
 ];

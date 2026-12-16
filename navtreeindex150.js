@@ -1,5 +1,7 @@
 var NAVTREEINDEX150 =
 {
+"plan_grid_actor_expansion.html#autotoc_md729":[3,3,0,2,8,0],
+"plan_grid_actor_expansion.html#autotoc_md730":[3,3,0,2,8,1],
 "plan_grid_actor_expansion.html#autotoc_md732":[3,3,0,3],
 "plan_grid_actor_expansion.html#autotoc_md734":[3,3,0,4],
 "plan_hdr.html":[3,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX150 =
 "plan_ripe_bubble_cluster.html":[3,11],
 "plan_ripe_bubble_cluster.html#autotoc_md1000":[3,11,0,2,3],
 "plan_ripe_bubble_cluster.html#autotoc_md1001":[3,11,0,2,4],
-"plan_ripe_bubble_cluster.html#autotoc_md1002":[3,11,0,3],
-"plan_ripe_bubble_cluster.html#autotoc_md1003":[3,11,0,3,0],
-"plan_ripe_bubble_cluster.html#autotoc_md1004":[3,11,0,4]
+"plan_ripe_bubble_cluster.html#autotoc_md1002":[3,11,0,3]
 };

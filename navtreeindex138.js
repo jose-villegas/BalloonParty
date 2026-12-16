@@ -1,5 +1,7 @@
 var NAVTREEINDEX138 =
 {
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#ad2f23ded4f34d5ab2a7068c8a790ba8d":[5,0,0,3,5,11,10],
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#ad2f23ded4f34d5ab2a7068c8a790ba8d":[6,0,0,3,5,11,10],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#ad4db7b151c77e8961c9dfb67413b372e":[5,0,0,3,5,11,16],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#ad4db7b151c77e8961c9dfb67413b372e":[6,0,0,3,5,11,16],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#adc655400a4dcc44e2f1888dd9a700271":[5,0,0,3,5,11,12],
@@ -247,7 +249,5 @@ var NAVTREEINDEX138 =
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISpeckSpawnSettings.html#ac7d0c7be5c40c5ac5aabd32b07de1dcb":[5,0,0,3,5,23,0],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISpeckSpawnSettings.html#ac7d0c7be5c40c5ac5aabd32b07de1dcb":[6,0,0,3,5,23,0],
 "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html":[5,0,0,3,5,24],
-"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html":[6,0,0,3,5,24],
-"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#a4038f46dca0f086d64a19f0a87152e4f":[5,0,0,3,5,24,6],
-"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#a4038f46dca0f086d64a19f0a87152e4f":[6,0,0,3,5,24,6]
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html":[6,0,0,3,5,24]
 };

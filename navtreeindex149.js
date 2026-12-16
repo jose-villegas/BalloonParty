@@ -1,5 +1,7 @@
 var NAVTREEINDEX149 =
 {
+"plan_card_reveal.html#autotoc_md415":[3,23,0,1],
+"plan_card_reveal.html#autotoc_md416":[3,23,0,2],
 "plan_card_reveal.html#autotoc_md417":[3,23,0,3],
 "plan_card_reveal.html#autotoc_md418":[3,23,0,4],
 "plan_card_reveal.html#autotoc_md419":[3,23,0,5],
@@ -247,7 +249,5 @@ var NAVTREEINDEX149 =
 "plan_grid_actor_expansion.html#autotoc_md724":[3,3,0,2,7,0],
 "plan_grid_actor_expansion.html#autotoc_md725":[3,3,0,2,7,1],
 "plan_grid_actor_expansion.html#autotoc_md726":[3,3,0,2,7,2],
-"plan_grid_actor_expansion.html#autotoc_md728":[3,3,0,2,8],
-"plan_grid_actor_expansion.html#autotoc_md729":[3,3,0,2,8,0],
-"plan_grid_actor_expansion.html#autotoc_md730":[3,3,0,2,8,1]
+"plan_grid_actor_expansion.html#autotoc_md728":[3,3,0,2,8]
 };

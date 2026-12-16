@@ -1,5 +1,11 @@
 var NAVTREEINDEX164 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a3a64bacbd297cbbbcb6eab0935379850":[5,0,0,14,7,28,5],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a3a64bacbd297cbbbcb6eab0935379850":[6,0,0,14,7,28,5],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a8166396e8330474f1d44ae53aa6e3fcd":[5,0,0,14,7,28,0],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#a8166396e8330474f1d44ae53aa6e3fcd":[6,0,0,14,7,28,0],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aab40dd76cf0157034e9f20574e899371":[5,0,0,14,7,28,4],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aab40dd76cf0157034e9f20574e899371":[6,0,0,14,7,28,4],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#ab8a1d76c3cefc53ab588fecbb8b1160e":[5,0,0,14,7,28,7],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#ab8a1d76c3cefc53ab588fecbb8b1160e":[6,0,0,14,7,28,7],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aedc2a75b2b19d854ac4725dfc27b3eea":[5,0,0,14,7,28,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX164 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a5a183fb7d135213880a8bf7b0bb36104":[5,0,0,14,7,53,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a5a183fb7d135213880a8bf7b0bb36104":[6,0,0,14,7,53,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a96a74e90a4b1c08a1b09729a9be4779e":[5,0,0,14,7,53,2],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a96a74e90a4b1c08a1b09729a9be4779e":[6,0,0,14,7,53,2],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#ae33f053d0bf1945c57b04bbd9abf5dfe":[5,0,0,14,7,53,0],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#ae33f053d0bf1945c57b04bbd9abf5dfe":[6,0,0,14,7,53,0],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html":[5,0,0,14,7,54],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html":[6,0,0,14,7,54],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a0f930d8549ed530d4794e600151b8ac6":[5,0,0,14,7,54,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a0f930d8549ed530d4794e600151b8ac6":[6,0,0,14,7,54,5]
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScoreLevelUpMessage.html#a96a74e90a4b1c08a1b09729a9be4779e":[6,0,0,14,7,53,2]
 };
