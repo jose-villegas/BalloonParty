@@ -22,10 +22,22 @@ Two systems that work together (@ref arch_light_field, @ref arch_screen_space_li
 | **Light field** | Up to 32 point and beam lights are drawn into one small texture holding brightness, direction and colour. Any shader reads all of them with one or two samples, however many lights there are. |
 | **Bounce light** | A small copy of the scene is blurred along the light's direction. Nearby objects tint each other and cast soft shadows, and the result is laid over the frame with one blended quad. |
 
-**Call it bounce light and soft shadows, not full global illumination.** It gathers colour once, over a short
-distance, from what is on screen. It does not carry light around corners or through several bounces, which is
-what the radiance-cascade products on the store are built to do. The store requires the description to
-disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund.
+**Call it bounce light and soft shadows, not full global illumination.** The model is a sun high above a flat scene,
+tilted slightly to one side:
+
+- The tilt is fixed, so every shadow has the same short reach: one distance in the settings (0.65 world units in this
+  game). Turning the sun turns the shadows but never lengthens them, so there is no low sun and no long evening
+  shadow.
+- An object only blocks or tints what lies within that reach. Nothing farther away counts, and nothing off screen.
+- Light arrives from one direction plus the point and beam lights, not from the whole sky, so a corner doesn't darken
+  because its view of the sky is blocked.
+- Colour is gathered once. It does not travel around corners or through several bounces, which is what the
+  radiance-cascade products on the store are built to do.
+
+That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit
+a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description
+to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1
+keeps this model: the full sky and long shadows need a different technique, not a longer reach.
 
 What it can honestly claim:
 
@@ -77,6 +89,7 @@ This game has one still camera and one colour setup. Most 2D games don't.
 |---|---|---|
 | **A moving camera** | The field is a rectangle centred on the world origin, and the bounce light uses the previous frame's copy, so scrolling would slide the light off its objects | The field follows the camera in whole-texel steps. Each copy remembers the area it covers, with a margin, and the overlay samples it by world position, so a late copy still lines up |
 | **Linear colour** | The game is in Gamma; new projects start in Linear | Create the textures for the active colour space, and tune defaults in both |
+| **Same reach in both quality modes** | The step between samples assumes 8 of them, and the low-cost mode takes 5, so it reaches about two thirds as far (0.42 against 0.67 world units at this game's settings) | Set the step from the number of samples taken |
 | **HDR glow** | The copy is 8-bit, so a light brighter than white bounces as white | An optional HDR copy, with coverage still in alpha |
 | **Setup** | Layers, a sorting layer called *Sky*, shader references and a settings asset are all set by hand | One *Add to Camera* action that sets safe defaults and says what is wrong |
 | **Edit mode** | The light shows only in play mode | Preview in the Scene and Game views |
@@ -136,7 +149,7 @@ the manual.
 
 ### Phase 4: samples, manual, numbers
 
-- Three samples with art made for them: a scrolling platformer room, a top-down night scene, and a scene where every
+- Three samples with art made for them, all of which suit a high sun: a scrolling top-down village, a night garden, and a scene where every
   setting can be turned on and off. **No BalloonParty art, fonts or sounds.**
 - An offline manual: setup, every setting, the shader functions, limitations, troubleshooting.
 - Cost measured on the Pixel and the Legion with each part switched off, and published as measured.
