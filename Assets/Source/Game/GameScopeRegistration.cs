@@ -331,7 +331,6 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<PuffCloudViewController>().As<ITransitionOutgoingContent>();
             builder.RegisterEntryPoint<BushClusterRegistry>().AsSelf();
             builder.RegisterEntryPoint<BushViewController>().AsSelf().As<ITransitionOutgoingContent>();
-            builder.Register<SceneLightFieldService>(Lifetime.Singleton);
             builder.RegisterEntryPoint<SceneLightFieldDriver>();
             builder.RegisterEntryPoint<BalloonSwayTicker>().AsSelf();
             builder.RegisterEntryPoint<BalloonMotionTicker>().AsSelf();

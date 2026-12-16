@@ -1,6 +1,4 @@
-using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.SceneLight;
-using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -23,7 +21,7 @@ namespace BalloonParty.Tests.SceneLight
         private static readonly Color Marker = new(0.25f, 0.75f, 0.125f, 0.5f);
 
         private Vector2 _view;
-        private ISceneLightFieldSettings _settings;
+        private Light2DSettings _settings;
         private SceneLightFieldService _field;
 
         [SetUp]
@@ -31,12 +29,12 @@ namespace BalloonParty.Tests.SceneLight
         {
             Assume.That(LightPictures.CanDraw, "needs a graphics device");
             _view = new Vector2(6f, 10f);
-            _settings = Substitute.For<ISceneLightFieldSettings>();
-            _settings.TexelsPerUnit.Returns(8);
-            _settings.ColorDownscale.Returns(2);
-            _settings.MaxLights.Returns(32);
-            _settings.AccumulationCeiling.Returns(3f);
-            _settings.DirectionResponse.Returns(1f);
+            _settings = ScriptableObject.CreateInstance<Light2DSettings>();
+            _settings.TexelsPerUnit = 8;
+            _settings.ColorDownscale = 2;
+            _settings.MaxLights = 32;
+            _settings.AccumulationCeiling = 3f;
+            _settings.DirectionResponse = 1f;
             _field = CreateField();
         }
 
@@ -44,6 +42,7 @@ namespace BalloonParty.Tests.SceneLight
         public void TearDown()
         {
             ((System.IDisposable)_field)?.Dispose();
+            Object.DestroyImmediate(_settings);
         }
 
         [Test]
@@ -216,7 +215,7 @@ namespace BalloonParty.Tests.SceneLight
         [Test]
         public void ARefreshScale_WaitsThatMuchLongerBetweenRenders()
         {
-            _settings.FieldFrameInterval.Returns(6);
+            _settings.FieldFrameInterval = 6;
             _field.RefreshScale = 2f;
             var light = new Light(Vector3.zero);
             _field.RegisterLight(light);
@@ -234,7 +233,7 @@ namespace BalloonParty.Tests.SceneLight
         [Test]
         public void MoreLightsThanFit_DropsTheLast_AndWarnsOnce()
         {
-            _settings.MaxLights.Returns(2);
+            _settings.MaxLights = 2;
             ((System.IDisposable)_field).Dispose();
             _field = CreateField();
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("more than 2 lights"));

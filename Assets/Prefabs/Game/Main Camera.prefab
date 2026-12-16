@@ -285,6 +285,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4594a5fda553492aad593bc86ec5e5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Display.SceneCaptureService
+  _settings: {fileID: 11400000, guid: c49cd13e8d43419abf402ffa3d9809af, type: 2}
   _capturedLayers:
     serializedVersion: 2
     m_Bits: 261760
@@ -302,6 +303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42dfabfd81909428ba9048fd10913fa6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Display.ScreenSpaceLightService
+  _settings: {fileID: 11400000, guid: c49cd13e8d43419abf402ffa3d9809af, type: 2}
   _sortingLayerName: Sky
   _sortingOrder: 32000
 --- !u!114 &8093058153975969621

@@ -1,9 +1,8 @@
-using BalloonParty.Configuration;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Rendering;
+using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
-using VContainer;
 
 namespace BalloonParty.Display
 {
@@ -12,6 +11,8 @@ namespace BalloonParty.Display
     public class SceneCaptureService : MonoBehaviour
     {
         private static readonly int CaptureTexId = Shader.PropertyToID("_SceneCaptureTex");
+
+        [SerializeField] private Light2DSettings _settings;
 
         [Tooltip("Layers the capture renders. Consumers sampling the capture should exclude " +
                  "their own layer to avoid feedback (e.g. the Unbreakable's chrome).")]
@@ -27,8 +28,6 @@ namespace BalloonParty.Display
 
         [Tooltip("Used when \"Match Main Camera Background\" is off.")]
         [SerializeField] private Color _backgroundColor = Color.black;
-
-        [Inject] private IGameDisplayConfiguration _displayConfig;
 
         private Camera _mainCamera;
         private Camera _captureCamera;
@@ -62,6 +61,13 @@ namespace BalloonParty.Display
                                  "consumers will sample nothing.", this);
             }
 
+            if (_settings == null)
+            {
+                Log.Warn("SceneCapture", "no light settings assigned. Disabling.", this);
+                enabled = false;
+                return;
+            }
+
             CreateCaptureCamera();
         }
 
@@ -81,7 +87,7 @@ namespace BalloonParty.Display
 
             _captureAccumulator += Time.unscaledDeltaTime;
 
-            // SceneCaptureFrameInterval was authored as "every N frames at 60 fps"; reinterpreted
+            // CaptureFrameInterval is authored as "every N frames at 60 fps"; reinterpreted
             // here as seconds so capture cadence (and the GI chain it feeds) doesn't scale with
             // display refresh — a 120 Hz panel would otherwise double this chain's GPU cost.
             // Unscaled so cadence keeps refreshing during pause/slow-mo, same as the old frame count did.
@@ -170,12 +176,12 @@ namespace BalloonParty.Display
 
         private float CaptureInterval()
         {
-            return _displayConfig.SceneCaptureFrameInterval / 60f * RefreshScale;
+            return _settings.CaptureFrameInterval / 60f * RefreshScale;
         }
 
         private void EnsureTexture()
         {
-            var downscale = Mathf.Max(2, _displayConfig.SceneCaptureDownscale);
+            var downscale = Mathf.Max(2, _settings.CaptureDownscale);
             var width = Mathf.Max(1, (int)(Screen.width * ResolutionScale) / downscale);
             var height = Mathf.Max(1, (int)(Screen.height * ResolutionScale) / downscale);
 

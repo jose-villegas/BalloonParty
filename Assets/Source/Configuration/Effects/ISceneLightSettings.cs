@@ -29,6 +29,10 @@ namespace BalloonParty.Configuration.Effects
         /// 1 = neutral, authored look.</summary>
         float Intensity { get; }
 
+        /// <summary>How much of the bounce light's shadow is lost where there is no cloud to land on: 1 = all of it,
+        /// 0 = none. No effect when no cloud field is in the scene.</summary>
+        float CloudShadowGate { get; }
+
         /// <summary>Scales the projectile's shield-loss light flash (radius + intensity) by its velocity,
         /// normalized 0 (base/non-cruising speed) → 1 (the cruise ramp's max) — see
         /// <see cref="BalloonParty.Projectile.View.ProjectileView"/>'s shield-loss flash. Author y≈0 at t=0

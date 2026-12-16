@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Diagnostics;
 using UnityEngine;
 
@@ -11,15 +10,14 @@ namespace BalloonParty.Shared.SceneLight
     ///     architecture applied to light, see @ref plan_lighting "Milestone 3"). The field is purely
     ///     LOCAL: it carries only what registered lights stamp (R = local boost, GB = local direction
     ///     weight, A = tag). The ambient (direction/colour/intensity) is owned and pushed by
-    ///     <see cref="TimeOfDayService"/>; consumers combine that local + ambient in-shader. A render runs a
-    ///     three-pass ping-pong pipeline: <b>fill</b> to the empty rest state, <b>accumulate</b> every
-    ///     registered light's cone into R (tagging A), then <b>gradient</b> to write the local direction
-    ///     into GB.
+    ///     <see cref="TimeOfDayService"/>; consumers combine that local + ambient in-shader. A render runs two
+    ///     passes between a pair of textures: <b>accumulate</b> writes every registered light's cone into R
+    ///     (tagging A), then <b>gradient</b> writes the local direction into GB.
     ///
     ///     Lights are STATE, not events: a caller <see cref="RegisterLight"/>s a <see cref="Light"/> to
     ///     turn it on and disposes the registration to turn it off. The service re-renders only when a light
     ///     changed (<see cref="Light.Version" />) AND a frame-interval cadence cap (see
-    ///     <see cref="ISceneLightFieldSettings.FieldFrameInterval"/>) has elapsed — an idle scene costs
+    ///     <see cref="Light2DSettings.FieldFrameInterval"/>) has elapsed — an idle scene costs
     ///     nothing, a moving light can't force the pipeline past its authored cadence regardless of display
     ///     refresh rate, and ambient tweaks never re-render it (consumers read those from the globals live).
     ///     Past the cadence gate, a texel-quantized batch comparison further absorbs any write too small
@@ -30,7 +28,7 @@ namespace BalloonParty.Shared.SceneLight
     {
         // The accumulate shader's MAX_STAMPS: the compile-time size of its stamp arrays, so the batch
         // arrays here match it and the configured MaxLights is clamped to it (raising the runtime cap past
-        // this needs the shader edited too). Density/cap/ceiling are tuned via ISceneLightFieldSettings.
+        // this needs the shader edited too). Density/cap/ceiling are tuned via Light2DSettings.
         private const int ShaderStampCapacity = 32;
 
         private static readonly int BoundsMinId = Shader.PropertyToID("_SceneLightFieldBoundsMin");
@@ -49,7 +47,7 @@ namespace BalloonParty.Shared.SceneLight
         private static readonly int StampColorsId = Shader.PropertyToID("_StampColors");
         private static readonly int StampTagsId = Shader.PropertyToID("_StampTags");
 
-        private readonly ISceneLightFieldSettings _settings;
+        private readonly Light2DSettings _settings;
         private readonly SceneLightFieldResources _resources = new();
         private readonly List<Registration> _lights = new();
         private readonly Vector4[] _batchCenters = new Vector4[ShaderStampCapacity];
@@ -91,7 +89,7 @@ namespace BalloonParty.Shared.SceneLight
         /// can't afford them as often.</summary>
         internal float RefreshScale { get; set; } = 1f;
 
-        internal SceneLightFieldService(ISceneLightFieldSettings settings)
+        internal SceneLightFieldService(Light2DSettings settings)
         {
             _settings = settings;
         }
@@ -400,7 +398,7 @@ namespace BalloonParty.Shared.SceneLight
                 _maxLights = Mathf.Clamp(_settings.MaxLights, 1, ShaderStampCapacity);
                 _resources.Initialize(
                     _area.Width, _area.Height, _settings.ColorDownscale,
-                    _settings.FillShader, _settings.AccumulateShader, _settings.GradientShader);
+                    _settings.AccumulateShader, _settings.GradientShader);
             }
             else
             {

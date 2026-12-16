@@ -84,7 +84,6 @@ namespace BalloonParty.Game
             // camera was always disabled.
             builder.RegisterInstance<ISceneLightSettings>(_sceneLightFieldSettings);
             builder.RegisterInstance<ITimeOfDaySettings>(_sceneLightFieldSettings);
-            builder.RegisterInstance<IScreenSpaceLightSettings>(_sceneLightFieldSettings);
 
             // Registered AsImplementedInterfaces + AsSelf (not a bare entry point) so child-scope consumers
             // resolve it as ISceneLightRuntime and as the concrete type from this parent — matching how the

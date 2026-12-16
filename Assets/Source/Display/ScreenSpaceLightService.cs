@@ -1,4 +1,3 @@
-using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Rendering;
@@ -23,7 +22,6 @@ namespace BalloonParty.Display
         private static readonly int MipSpreadId = Shader.PropertyToID("_MipSpread");
         private static readonly int ShadowMipSpreadId = Shader.PropertyToID("_ShadowMipSpread");
         private static readonly int SecondaryWeightId = Shader.PropertyToID("_SecondaryWeight");
-        private static readonly int CloudGateStrengthId = Shader.PropertyToID("_CloudGateStrength");
         private static readonly int LightTexId = Shader.PropertyToID("_LightTex");
         private static readonly int ShadowTintId = Shader.PropertyToID("_ShadowTint");
         private static readonly int ShadowStrengthId = Shader.PropertyToID("_ShadowStrength");
@@ -31,12 +29,13 @@ namespace BalloonParty.Display
         private static readonly int MagnitudeRefId = Shader.PropertyToID("_MagnitudeRef");
         private static readonly int AmbientColorId = Shader.PropertyToID("_AmbientColor");
 
+        [SerializeField] private Light2DSettings _settings;
+
         [Tooltip("Overlay sorting — above all gameplay, below UI.")]
         [SortingLayerName]
         [SerializeField] private string _sortingLayerName = "Sky";
         [SerializeField] private int _sortingOrder = 32000;
 
-        [Inject] private IScreenSpaceLightSettings _settings;
         [Inject] private ISceneLightRuntime _lightRuntime;
 
         private static int _overlayLayer = -1;
@@ -76,7 +75,7 @@ namespace BalloonParty.Display
 
             // The capture camera renders during the render phase, after LateUpdate, so this
             // reads the previous frame's capture. One frame of staleness is invisible here
-            // (the buffer refreshes every SceneCaptureFrameInterval frames anyway) and buys
+            // (the buffer refreshes with each capture anyway) and buys
             // running outside URP's RenderGraph, which rejects mid-render-loop Graphics.Blit.
             var source = _capture.CaptureTexture;
             if (source == null)
@@ -168,7 +167,7 @@ namespace BalloonParty.Display
             if (smearShader == null || overlayShader == null)
             {
                 Log.Warn("ScreenSpaceLight", "shader references missing — assign " +
-                                 "them on the SceneLightFieldSettings asset; Shader.Find-only " +
+                                 "them on the light settings asset; Shader.Find-only " +
                                  "shaders are stripped from builds. Disabling.", this);
                 return false;
             }
@@ -242,7 +241,6 @@ namespace BalloonParty.Display
             _smearMaterial.SetFloat(MipSpreadId, _settings.MipSpread);
             _smearMaterial.SetFloat(ShadowMipSpreadId, _settings.ShadowMipSpread);
             _smearMaterial.SetFloat(SecondaryWeightId, _settings.SecondaryBounceWeight);
-            _smearMaterial.SetFloat(CloudGateStrengthId, _settings.CloudShadowGate);
 
             _overlayMaterial.SetColor(ShadowTintId, _settings.ShadowTint);
 

@@ -4,6 +4,7 @@ using BalloonParty.Item.Preview;
 using BalloonParty.Item.Snipe;
 using BalloonParty.Projectile.View;
 using BalloonParty.Shared;
+using BalloonParty.Shared.SceneLight;
 using BalloonParty.Thrower;
 using BalloonParty.UI.Score;
 using DG.Tweening;
@@ -46,7 +47,7 @@ namespace BalloonParty.Game
         [SerializeField] private BushSettings _bushSettings;
         [SerializeField] private GroundSettings _groundSettings;
         [SerializeField] private ScenarioGradeSettings _scenarioGradeSettings;
-        [SerializeField] private SceneLightFieldSettings _sceneLightFieldSettings;
+        [SerializeField] private Light2DSettings _lightSettings;
         [FormerlySerializedAs("_paintingFieldSettings")]
         [SerializeField] private SmokeFieldSettings _smokeFieldSettings;
         [SerializeField] private SpeckFieldSettings _speckFieldSettings;
@@ -138,11 +139,10 @@ namespace BalloonParty.Game
             builder.RegisterInstance<IGroundSettings>(_groundSettings);
             builder.RegisterInstance<IScenarioGradeSettings>(_scenarioGradeSettings);
 
-            // Display config, the ambient (scene-light / time-of-day), screen-space light, disturbance, and
-            // background-field settings are owned by AppLifetimeScope now; this scope resolves them from the
-            // parent. Only the LOCAL light field's settings stay here, feeding the Game-scope
-            // SceneLightFieldService.
-            builder.RegisterInstance<ISceneLightFieldSettings>(_sceneLightFieldSettings);
+            // Display config, the ambient (scene-light / time-of-day), disturbance, and background-field settings
+            // are owned by AppLifetimeScope; this scope resolves them from the parent. The light field is this
+            // scope's own, and takes its settings from here.
+            builder.Register(_ => new SceneLightFieldService(_lightSettings), Lifetime.Singleton);
             builder.RegisterInstance<ISmokeFieldSettings>(_smokeFieldSettings);
             builder.RegisterInstance<ISpeckFieldSettings>(_speckFieldSettings);
             builder.RegisterInstance<IShieldFieldSettings>(_shieldFieldSettings);

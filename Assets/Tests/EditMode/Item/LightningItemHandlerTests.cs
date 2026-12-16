@@ -73,7 +73,7 @@ namespace BalloonParty.Tests.Item
 
             // A real service (RegisterLight only lists — no RT before its first Tick), so the
             // per-jump light path exercises without a full render setup.
-            var lightField = new SceneLightFieldService(Substitute.For<ISceneLightFieldSettings>());
+            var lightField = new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>());
 
             _handler = new LightningItemHandler(
                 itemConfig,
@@ -222,7 +222,7 @@ namespace BalloonParty.Tests.Item
             dispatcher.When(d => d.Dispatch(Arg.Any<ActorHitMessage>()))
                 .Do(ci => published.Add(ci.Arg<ActorHitMessage>()));
 
-            var lightField = new SceneLightFieldService(Substitute.For<ISceneLightFieldSettings>());
+            var lightField = new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>());
             var handler = new LightningItemHandler(
                 itemConfig, dispatcher, Substitute.For<IGamePalette>(), _grid, new PoolManager(), lightField);
 

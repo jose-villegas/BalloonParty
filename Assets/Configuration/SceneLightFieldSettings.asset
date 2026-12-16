@@ -137,24 +137,4 @@ MonoBehaviour:
   _launchSpeedMultiplier: 20
   _gameStartAngleDegrees: 135
   _gameStartSweepSeconds: 3
-  _texelsPerUnit: 16
-  _fieldFrameInterval: 1
-  _maxLights: 32
-  _accumulationCeiling: 3
-  _directionResponse: 5
-  _fillShader: {fileID: 4800000, guid: b4bd6b7560284d01a4ab05eb3c2ab404, type: 3}
-  _accumulateShader: {fileID: 4800000, guid: 513b4faad2f24e98a1608740054ff01e, type: 3}
-  _gradientShader: {fileID: 4800000, guid: 84e7249f74d8460b8b7e1a87871a2b98, type: 3}
-  _smearDistance: 0.65
-  _smearDownscale: 2
-  _tapDecay: 0.65
-  _tapStart: 1.215
-  _mipSpread: 1.25
-  _shadowMipSpread: 0.65
-  _shadowStrength: 0.385
-  _shadowTint: {r: 0.1, g: 0.1, b: 0.1, a: 1}
   _cloudShadowGate: 0.66
-  _bounceStrength: 0.25
-  _secondaryBounceWeight: 0.5
-  _smearShader: {fileID: 4800000, guid: 8a14fe89476c045b294beadef2be1e12, type: 3}
-  _overlayShader: {fileID: 4800000, guid: 93bf1f4f895d74648adb05d6b926be02, type: 3}

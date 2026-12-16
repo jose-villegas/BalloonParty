@@ -62,7 +62,7 @@ MonoBehaviour:
   _bushSettings: {fileID: 11400000, guid: 13458cde8e4a74aec9240bbfad8e8f2f, type: 2}
   _groundSettings: {fileID: 11400000, guid: 8b0eeb571e594d63bf1c4432f276b076, type: 2}
   _scenarioGradeSettings: {fileID: 11400000, guid: fdd70358c5e149c4a32b645acc8b919e, type: 2}
-  _sceneLightFieldSettings: {fileID: 11400000, guid: 6f1c8ceaec67e46bba09250d145ce93e, type: 2}
+  _lightSettings: {fileID: 11400000, guid: c49cd13e8d43419abf402ffa3d9809af, type: 2}
   _smokeFieldSettings: {fileID: 11400000, guid: f4ebc4f997264403480e15e52ac20534, type: 2}
   _speckFieldSettings: {fileID: 11400000, guid: 9cafb02834084e8c8db437da292e5a10, type: 2}
   _shieldFieldSettings: {fileID: 11400000, guid: 1eff39af3dde94011a0a826b12242ce2, type: 2}

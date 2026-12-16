@@ -4,7 +4,7 @@ using UnityEngine;
 namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the
-    /// fill/accumulate/gradient materials) and the blit-and-swap, separate from
+    /// accumulate/gradient materials) and the blit-and-swap, separate from
     /// <see cref="SceneLightFieldService"/>'s per-tick logic — mirrors DisturbanceFieldResources.</summary>
     internal class SceneLightFieldResources
     {
@@ -19,7 +19,6 @@ namespace BalloonParty.Shared.SceneLight
         private RenderTexture _fieldB;
         private RenderTexture _color;
         private bool _readFromA = true;
-        private Material _fillMaterial;
         private Material _accumulateMaterial;
         private Material _gradientMaterial;
 
@@ -31,17 +30,16 @@ namespace BalloonParty.Shared.SceneLight
         public Material AccumulateMaterial => _accumulateMaterial;
         public Material GradientMaterial => _gradientMaterial;
         public bool IsReady =>
-            _fieldA != null && _fillMaterial != null && _accumulateMaterial != null && _gradientMaterial != null;
+            _fieldA != null && _accumulateMaterial != null && _gradientMaterial != null;
 
         private RenderTexture FieldWrite => _readFromA ? _fieldB : _fieldA;
 
         public void Initialize(
-            int width, int height, int colorDownscale, Shader fill, Shader accumulate, Shader gradient)
+            int width, int height, int colorDownscale, Shader accumulate, Shader gradient)
         {
             // Prefer the serialized references (from the settings SO) so a device build keeps these Hidden
             // shaders; fall back to Shader.Find in-editor if a slot's unassigned (Find-only would be
             // stripped on device — see the settings' Shaders tooltip).
-            _fillMaterial = LoadMaterial(fill, "Hidden/BalloonParty/SceneLightFieldFill");
             _accumulateMaterial = LoadMaterial(accumulate, "Hidden/BalloonParty/SceneLightAccumulate");
             _gradientMaterial = LoadMaterial(gradient, "Hidden/BalloonParty/SceneLightGradient");
             Resize(width, height, colorDownscale);
@@ -76,15 +74,7 @@ namespace BalloonParty.Shared.SceneLight
             PushGlobalTexture();
         }
 
-        /// <summary>Pass 1 — clears the read buffer to the (constant, purely local) rest state
-        /// (R = 0, GB = 0.5 neutral, A = 0) and swaps it in. The field carries no ambient; consumers read
-        /// the ambient direction/magnitude from the globals. Source is ignored.</summary>
-        public void Fill()
-        {
-            BlitAndSwap(_fillMaterial);
-        }
-
-        /// <summary>Pass 3 — recomputes GB from grad(R). No per-tick uniforms (texel size is fixed at
+        /// <summary>Recomputes GB from grad(R). No per-tick uniforms (texel size is fixed at
         /// init, blend thresholds default in the shader).</summary>
         public void Gradient()
         {
@@ -113,7 +103,6 @@ namespace BalloonParty.Shared.SceneLight
             ReleaseRT(ref _fieldA);
             ReleaseRT(ref _fieldB);
             ReleaseRT(ref _color);
-            DestroyMaterial(ref _fillMaterial);
             DestroyMaterial(ref _accumulateMaterial);
             DestroyMaterial(ref _gradientMaterial);
         }
@@ -138,7 +127,7 @@ namespace BalloonParty.Shared.SceneLight
             if (shader == null)
             {
                 Log.Error("SceneLightField", $"shader '{shaderName}' not found (assign it on the " +
-                               "Scene Light Field Settings asset for device builds) — the light field will not run.");
+                               "light settings asset for device builds) — the light field will not run.");
                 return null;
             }
 
@@ -163,11 +152,10 @@ namespace BalloonParty.Shared.SceneLight
             return rt;
         }
 
-        // R = 1: neutral magnitude. GB = 0.5: a zero (un-biased) direction until the first fill
-        // reads the owner. A = 0: no palette colour anywhere (consumers fall back to _SceneLightColor).
+        // R = 0: no light added. GB = 0.5: no direction. A = 0: no tag.
         private static void ClearToRest(RenderTexture rt)
         {
-            Clear(rt, new Color(1f, 0.5f, 0.5f, 0f));
+            Clear(rt, new Color(0f, 0.5f, 0.5f, 0f));
         }
 
         private static void Clear(RenderTexture rt, Color color)
