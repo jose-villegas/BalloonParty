@@ -1,9 +1,9 @@
 var searchData=
 [
-  ['k_20chosen_20by_20the_20owner_3a_20every_20cap_20a_20lance_20cuts_20banks_20a_20charge_0',['Decision K, chosen by the owner: every cap a lance cuts banks a charge',['../plan_meadow_mushrooms.html#autotoc_md866',1,'']]],
+  ['k_20chosen_20by_20the_20owner_3a_20every_20cap_20a_20lance_20cuts_20banks_20a_20charge_0',['Decision K, chosen by the owner: every cap a lance cuts banks a charge',['../plan_meadow_mushrooms.html#autotoc_md885',1,'']]],
   ['keep_1',['Keep',['../classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html#ab7f8135a069b06965ae80c1bdd492ddf',1,'BalloonParty::Balloon::Formation::SnakeDealer']]],
   ['keep_20drawing_20during_20completing_2',['6.6 ColorProgressBar must keep drawing during Completing',['../plan_level_up_timing.html#autotoc_md848',1,'']]],
-  ['keep_20it_3',['Why keep it',['../plan_web_demo_hosting.html#autotoc_md1093',1,'']]],
+  ['keep_20it_3',['Why keep it',['../plan_web_demo_hosting.html#autotoc_md1112',1,'']]],
   ['keep_20the_20watchdog_20regardless_4',['11. Keep the watchdog regardless',['../plan_level_up_timing.html#autotoc_md854',1,'']]],
   ['keep_20tipping_20identity_20as_20presentation_5',['4. Detect on projected progress; keep tipping identity as presentation',['../plan_level_up_timing.html#autotoc_md840',1,'']]],
   ['keepdisc_6',['KeepDisc',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html#a99da504b864899348ca21a83d59a9035',1,'BalloonParty::Balloon::Formation::TemplateLayout']]],
@@ -16,7 +16,7 @@ var searchData=
   ['keepssave_13',['KeepsSave',['../structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html#ad8aa19a501c10c649c8f7bbc82aadb8f',1,'BalloonParty::Shared::Messages::RunResetMessage']]],
   ['keepthebeatthroughadoomedglide_14',['KeepTheBeatThroughADoomedGlide',['../classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a8916ef62da3a96882ab2ff85f4dbaaea',1,'BalloonParty::Balloon::Controller::BalloonBalancer']]],
   ['kept_15',['Kept',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html#abb0518189bf911d79d6a74eb9d8a37fa',1,'BalloonParty::Balloon::Formation::TemplateLayout']]],
-  ['kept_20strong_16',['Tier 1: UI arrival storm — &lt;strong&gt;RESOLVED 2026-07-23: U1 reverted, U2 kept&lt;/strong&gt;',['../plan_performance_recovery.html#autotoc_md959',1,'']]],
+  ['kept_20strong_16',['Tier 1: UI arrival storm — &lt;strong&gt;RESOLVED 2026-07-23: U1 reverted, U2 kept&lt;/strong&gt;',['../plan_performance_recovery.html#autotoc_md978',1,'']]],
   ['key_17',['Key',['../structBalloonParty_1_1Editor_1_1BalloonIdleSwayBaker_1_1PlayedPoint.html#a565312b5e1e43e3c2b2e25366345f199',1,'BalloonParty.Editor.BalloonIdleSwayBaker.PlayedPoint.Key'],['../structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html#a012a4b58693e966c84f3200f31a952a8',1,'BalloonParty.Editor.SettingsMenuBuilder.Choice.Key'],['../classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html#a19109b3668c80790523876c91443fcf4',1,'BalloonParty.Game.Run.PlayerPrefsRunClockStore.Key'],['../classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave.html#a0acfb3b81be1601553f2cc1071e42f1b',1,'BalloonParty.Game.Run.PlayerPrefsRunSave.Key'],['../classBalloonParty_1_1Haptics_1_1PlayerPrefsVibrationStore.html#a4349867c65adfbd435d9fb6323168b9e',1,'BalloonParty.Haptics.PlayerPrefsVibrationStore.Key'],['../classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerator.html#a9f88741b5f4da7044302d299ea68c10b',1,'BalloonParty.Configuration.Level.LevelGenerator.Key()']]],
   ['key_20contracts_20this_20enforces_18',['Key contracts this enforces',['../arch_shape_formations.html#autotoc_md127',1,'']]],
   ['key_20design_20decisions_19',['Key design decisions',['../arch_bush_system.html#autotoc_md93',1,'Key design decisions'],['../arch_light_field.html#autotoc_md102',1,'Key design decisions']]],
@@ -26,10 +26,10 @@ var searchData=
   ['keys_23',['Keys',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Localization/README.md#autotoc_md321',1,'']]],
   ['keywords_20gpu_20cost_24',['Shader Keywords (GPU cost)',['../plan_future_ideas.html#autotoc_md606',1,'']]],
   ['kick_25',['Kick',['../interfaceBalloonParty_1_1Configuration_1_1GridActors_1_1IMushroomSettings.html#aa1cb0eb4d99d6412396d80eb13d014ec',1,'BalloonParty.Configuration.GridActors.IMushroomSettings.Kick'],['../classBalloonParty_1_1Configuration_1_1GridActors_1_1MushroomSettings.html#a065716b0fefdd7578edbc76ef620f9c5',1,'BalloonParty.Configuration.GridActors.MushroomSettings.Kick']]],
-  ['kick_26',['kick',['../plan_meadow_mushrooms.html#autotoc_md864',1,'Decision I, chosen by the owner: walls with a kick'],['../plan_meadow_mushrooms.html#autotoc_md870',1,'Open for the owner: what was chosen for him in walls with a kick'],['../plan_meadow_mushrooms.html#autotoc_md879',1,'The forgiving kick']]],
-  ['kick_20after_20its_20review_27',['Walls with a kick, after its review',['../plan_meadow_mushrooms.html#autotoc_md899',1,'']]],
-  ['kick_20as_20built_28',['Walls with a kick as built',['../plan_meadow_mushrooms.html#autotoc_md898',1,'']]],
-  ['kick_20looks_20one_20mushroom_20ahead_29',['Decision H, taken for the owner: the kick looks one mushroom ahead',['../plan_meadow_mushrooms.html#autotoc_md863',1,'']]],
+  ['kick_26',['kick',['../plan_meadow_mushrooms.html#autotoc_md883',1,'Decision I, chosen by the owner: walls with a kick'],['../plan_meadow_mushrooms.html#autotoc_md889',1,'Open for the owner: what was chosen for him in walls with a kick'],['../plan_meadow_mushrooms.html#autotoc_md898',1,'The forgiving kick']]],
+  ['kick_20after_20its_20review_27',['Walls with a kick, after its review',['../plan_meadow_mushrooms.html#autotoc_md918',1,'']]],
+  ['kick_20as_20built_28',['Walls with a kick as built',['../plan_meadow_mushrooms.html#autotoc_md917',1,'']]],
+  ['kick_20looks_20one_20mushroom_20ahead_29',['Decision H, taken for the owner: the kick looks one mushroom ahead',['../plan_meadow_mushrooms.html#autotoc_md882',1,'']]],
   ['kickperreach_30',['KickPerReach',['../structBalloonParty_1_1Slots_1_1Actor_1_1MushroomLeanTuning.html#aafcf977d437a540901614d99db4c865f',1,'BalloonParty::Slots::Actor::MushroomLeanTuning']]],
   ['kill_31',['Kill',['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator.html#a1a4f27ab67411bc2df66af5d3c8a1626',1,'BalloonParty.Shared.Animation.TweenOscillator.Kill()'],['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html#afca34d27fdb7dbf8985727e92e2e086d',1,'BalloonParty.Shared.Animation.TweenTracker.Kill()']]],
   ['killandclear_32',['KillAndClear',['../classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper.html#a20e7b6c231a401517758ca9f3a381b5c',1,'BalloonParty.Shared.Extensions.LifecycleHelper.KillAndClear(ref Tween tween)'],['../classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper.html#adb6300801b2ba4af489262c24bfc8f6b',1,'BalloonParty.Shared.Extensions.LifecycleHelper.KillAndClear(ref Tweener tweener)']]],
@@ -46,6 +46,6 @@ var searchData=
   ['knobradius_43',['KnobRadius',['../classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#ad3bc696a4adb80dbc5c19d9404b9e4cc',1,'BalloonParty::Editor::SettingsMenuBuilder']]],
   ['knot_44',['Knot',['../classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html#a0c6d4aeb0d4d6efbeb82c53f15fe67d4',1,'BalloonParty::Balloon::View::BalloonView']]],
   ['knotfromcentre_45',['KnotFromCentre',['../classBalloonParty_1_1Game_1_1LaunchBalloonView.html#abce06f9b47c5e804e19d874ede7e6fed',1,'BalloonParty::Game::LaunchBalloonView']]],
-  ['known_20gap_46',['Known gap',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Shared/Cadence/README.md#autotoc_md1211',1,'']]],
+  ['known_20gap_46',['Known gap',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Shared/Cadence/README.md#autotoc_md1230',1,'']]],
   ['known_20residual_20scoped_20cosmetic_47',['10. Known residual (scoped, cosmetic)',['../plan_level_up_timing.html#autotoc_md853',1,'']]]
 ];
