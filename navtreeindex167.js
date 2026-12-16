@@ -1,5 +1,7 @@
 var NAVTREEINDEX167 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a95a3d97abaef1c90a57f7080314ffa1c":[5,0,0,15,0,16,1],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#a95a3d97abaef1c90a57f7080314ffa1c":[6,0,0,15,0,16,1],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#aa63dc265af0f0e7ce1daf8283046b4c4":[5,0,0,15,0,16,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#aa63dc265af0f0e7ce1daf8283046b4c4":[6,0,0,15,0,16,4],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomCannonClearance.html#aca87c9cf67b406712b2f7561ad74ede2":[5,0,0,15,0,16,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX167 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[5,0,0,15,0,24,5],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#ae7cc8b11cfeff3be088d8895c7f23dfb":[6,0,0,15,0,24,5],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[5,0,0,15,0,25],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[6,0,0,15,0,25],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[5,0,0,15,0,25,4],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html#a11ea3afb7564bb3d8a2560e82b5b4a51":[6,0,0,15,0,25,4]
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeSpecks.html":[6,0,0,15,0,25]
 };

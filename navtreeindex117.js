@@ -1,5 +1,7 @@
 var NAVTREEINDEX117 =
 {
+"classBalloonParty_1_1Slots_1_1Actor_1_1StaticActorSpawner.html#ae9109f45e103bdaa9b98ca8c78c90503":[6,0,0,15,0,38,30],
+"classBalloonParty_1_1Slots_1_1Actor_1_1WallSlotSelectionStrategy.html":[5,0,0,15,0,39],
 "classBalloonParty_1_1Slots_1_1Actor_1_1WallSlotSelectionStrategy.html":[6,0,0,15,0,39],
 "classBalloonParty_1_1Slots_1_1Actor_1_1WallSlotSelectionStrategy.html#a3e84d1611af0a65b150e2f16c18dcb33":[5,0,0,15,0,39,7],
 "classBalloonParty_1_1Slots_1_1Actor_1_1WallSlotSelectionStrategy.html#a3e84d1611af0a65b150e2f16c18dcb33":[6,0,0,15,0,39,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX117 =
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ad1b3f63e40259ab3bb046edd2980f0f8":[6,0,0,15,2,8,25],
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae27cd6edc504bbe887862f9b79539f9e":[5,0,0,15,2,8,26],
 "classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae27cd6edc504bbe887862f9b79539f9e":[6,0,0,15,2,8,26],
-"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae36f0afd2a310d40e5d1bb8a222bbe29":[5,0,0,15,2,8,2],
-"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae36f0afd2a310d40e5d1bb8a222bbe29":[6,0,0,15,2,8,2],
-"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae61fe5148de902339b609acf7b75c809":[5,0,0,15,2,8,5]
+"classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#ae36f0afd2a310d40e5d1bb8a222bbe29":[5,0,0,15,2,8,2]
 };

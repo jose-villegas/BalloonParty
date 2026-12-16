@@ -1,5 +1,7 @@
 var NAVTREEINDEX164 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#ab8a1d76c3cefc53ab588fecbb8b1160e":[5,0,0,14,7,28,7],
+"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#ab8a1d76c3cefc53ab588fecbb8b1160e":[6,0,0,14,7,28,7],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aedc2a75b2b19d854ac4725dfc27b3eea":[5,0,0,14,7,28,3],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aedc2a75b2b19d854ac4725dfc27b3eea":[6,0,0,14,7,28,3],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomCutMessage.html#aef2ff7011409ce02c901f372b21290fa":[5,0,0,14,7,28,1],
@@ -247,7 +249,5 @@ var NAVTREEINDEX164 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html":[5,0,0,14,7,54],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html":[6,0,0,14,7,54],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a0f930d8549ed530d4794e600151b8ac6":[5,0,0,14,7,54,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a0f930d8549ed530d4794e600151b8ac6":[6,0,0,14,7,54,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a4646d70123d4b80e08dadbe99be7ccaf":[5,0,0,14,7,54,6],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a4646d70123d4b80e08dadbe99be7ccaf":[6,0,0,14,7,54,6]
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a0f930d8549ed530d4794e600151b8ac6":[6,0,0,14,7,54,5]
 };

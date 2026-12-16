@@ -1,5 +1,7 @@
 var NAVTREEINDEX165 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a4646d70123d4b80e08dadbe99be7ccaf":[5,0,0,14,7,54,6],
+"structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a4646d70123d4b80e08dadbe99be7ccaf":[6,0,0,14,7,54,6],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a588344602f2e1157ad7db33746fe12dd":[5,0,0,14,7,54,3],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a588344602f2e1157ad7db33746fe12dd":[6,0,0,14,7,54,3],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ScorePointsGroupMessage.html#a7b9fe11cc04eeae157aee0d4ac1f1952":[5,0,0,14,7,54,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX165 =
 "structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a0c04b4596c4483d56377bd23ec5f9526":[5,0,0,14,12,4,1,0],
 "structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a0c04b4596c4483d56377bd23ec5f9526":[6,0,0,14,12,4,1,0],
 "structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a1d5f522805161916a44d56ca50c3b4c0":[5,0,0,14,12,4,1,1],
-"structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a1d5f522805161916a44d56ca50c3b4c0":[6,0,0,14,12,4,1,1],
-"structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a75cae93ab54ce70e545d14f03b5fca84":[5,0,0,14,12,4,1,2],
-"structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a75cae93ab54ce70e545d14f03b5fca84":[6,0,0,14,12,4,1,2]
+"structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html#a1d5f522805161916a44d56ca50c3b4c0":[6,0,0,14,12,4,1,1]
 };

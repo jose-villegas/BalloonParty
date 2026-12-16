@@ -1,5 +1,7 @@
 var NAVTREEINDEX159 =
 {
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ScoreTrailContext.html#a40836b31310d8779e969f2c0d0d03915":[5,0,0,6,10,0,12,13],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ScoreTrailContext.html#a40836b31310d8779e969f2c0d0d03915":[6,0,0,6,10,0,12,13],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ScoreTrailContext.html#a5649c324fe52c8f295a9bf7726139766":[5,0,0,6,10,0,12,3],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ScoreTrailContext.html#a5649c324fe52c8f295a9bf7726139766":[6,0,0,6,10,0,12,3],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ScoreTrailContext.html#a5970181d0fbe90d90b59886e392a4bfc":[5,0,0,6,10,0,12,15],
@@ -247,7 +249,5 @@ var NAVTREEINDEX159 =
 "structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#aa8200dc4bd4905dcc1c814402d74d937":[5,0,0,8,1,5,4],
 "structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#aa8200dc4bd4905dcc1c814402d74d937":[6,0,0,8,1,5,4],
 "structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#ab43895f3a4df1daac43707f2f86155d3":[5,0,0,8,1,5,5],
-"structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#ab43895f3a4df1daac43707f2f86155d3":[6,0,0,8,1,5,5],
-"structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#acede7a21d7a813ca3103f051c21197e4":[5,0,0,8,1,5,8],
-"structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#acede7a21d7a813ca3103f051c21197e4":[6,0,0,8,1,5,8]
+"structBalloonParty_1_1Item_1_1Effects_1_1ItemEffectParams.html#ab43895f3a4df1daac43707f2f86155d3":[6,0,0,8,1,5,5]
 };

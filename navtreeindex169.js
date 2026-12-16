@@ -1,5 +1,7 @@
 var NAVTREEINDEX169 =
 {
+"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a9ddecc5d1f2bfca0cd3e578116db6089":[5,0,0,16,0,4],
+"structBalloonParty_1_1Solver_1_1BalanceProfile.html#a9ddecc5d1f2bfca0cd3e578116db6089":[6,0,0,16,0,4],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#ab99682b1b548d47b97e69a52fb0295b6":[5,0,0,16,0,2],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#ab99682b1b548d47b97e69a52fb0295b6":[6,0,0,16,0,2],
 "structBalloonParty_1_1Solver_1_1BalanceProfile.html#ad712c29342f0eb9f98ca70330dd0986d":[5,0,0,16,0,7],
@@ -247,7 +249,5 @@ var NAVTREEINDEX169 =
 "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a23a5526aa18920dc0a369d12fc6856b2":[5,0,0,16,12,13],
 "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a23a5526aa18920dc0a369d12fc6856b2":[6,0,0,16,12,13],
 "structBalloonParty_1_1Solver_1_1ShotFlightState.html#a25836e56225bbea5ce4e1a88ecbd0954":[5,0,0,16,12,16],
-"structBalloonParty_1_1Solver_1_1ShotFlightState.html#a25836e56225bbea5ce4e1a88ecbd0954":[6,0,0,16,12,16],
-"structBalloonParty_1_1Solver_1_1ShotFlightState.html#a2bdd441a1d3200b8dd0d1460bd9cb2d0":[5,0,0,16,12,26],
-"structBalloonParty_1_1Solver_1_1ShotFlightState.html#a2bdd441a1d3200b8dd0d1460bd9cb2d0":[6,0,0,16,12,26]
+"structBalloonParty_1_1Solver_1_1ShotFlightState.html#a25836e56225bbea5ce4e1a88ecbd0954":[6,0,0,16,12,16]
 };

@@ -1,5 +1,7 @@
 var NAVTREEINDEX157 =
 {
+"structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a828f96f1302fb06d13df68fa2fdadd27":[5,0,0,5,14,1,4],
+"structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a828f96f1302fb06d13df68fa2fdadd27":[6,0,0,5,14,1,4],
 "structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a82f3cbf6a219aeb1b9cf2dc539b90d50":[5,0,0,5,14,1,0],
 "structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Materials.html#a82f3cbf6a219aeb1b9cf2dc539b90d50":[6,0,0,5,14,1,0],
 "structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1PinImages.html":[5,0,0,5,14,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX157 =
 "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html#ad21f74fd27fa909ae7fe142a89ceac00":[5,0,0,6,5,1,1],
 "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html#ad21f74fd27fa909ae7fe142a89ceac00":[6,0,0,6,5,1,1],
 "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html#af82e560dba2fdab3c38c1e2b68704144":[5,0,0,6,5,1,0],
-"structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html#af82e560dba2fdab3c38c1e2b68704144":[6,0,0,6,5,1,0],
-"structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpHandle.html":[5,0,0,6,5,2],
-"structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpHandle.html":[6,0,0,6,5,2]
+"structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpAnchor.html#af82e560dba2fdab3c38c1e2b68704144":[6,0,0,6,5,1,0]
 };

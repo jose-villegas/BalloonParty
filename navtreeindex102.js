@@ -1,5 +1,7 @@
 var NAVTREEINDEX102 =
 {
+"classBalloonParty_1_1Shared_1_1Animation_1_1PathHelper.html#af0280556fa255965ed508f718dcd0294":[6,0,0,14,0,1,5],
+"classBalloonParty_1_1Shared_1_1Animation_1_1PathHelper.html#afb497b1339c370585e6cc21437979bbb":[5,0,0,14,0,1,8],
 "classBalloonParty_1_1Shared_1_1Animation_1_1PathHelper.html#afb497b1339c370585e6cc21437979bbb":[6,0,0,14,0,1,8],
 "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html":[5,0,0,14,0,2],
 "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html":[6,0,0,14,0,2],
@@ -247,7 +249,5 @@ var NAVTREEINDEX102 =
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1FPSCounter.html#ab473badfcbe91eb7ae94464864813a9d":[6,0,0,14,2,1,2],
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1FPSCounter.html#ad92fee598ae63736cf23ca71ee668bee":[5,0,0,14,2,1,5],
 "classBalloonParty_1_1Shared_1_1Diagnostics_1_1FPSCounter.html#ad92fee598ae63736cf23ca71ee668bee":[6,0,0,14,2,1,5],
-"classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRateSettings.html":[5,0,0,14,2,2],
-"classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRateSettings.html":[6,0,0,14,2,2],
-"classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRateSettings.html#a0da9f0d71e7354dd28a4b772ff5b72ed":[5,0,0,14,2,2,2]
+"classBalloonParty_1_1Shared_1_1Diagnostics_1_1FrameRateSettings.html":[5,0,0,14,2,2]
 };

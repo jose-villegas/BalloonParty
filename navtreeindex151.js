@@ -1,5 +1,7 @@
 var NAVTREEINDEX151 =
 {
+"plan_ripe_bubble_cluster.html#autotoc_md1005":[3,11,0,5],
+"plan_ripe_bubble_cluster.html#autotoc_md1006":[3,11,0,6],
 "plan_ripe_bubble_cluster.html#autotoc_md1007":[3,11,0,7],
 "plan_ripe_bubble_cluster.html#autotoc_md1008":[3,11,0,8],
 "plan_ripe_bubble_cluster.html#autotoc_md1009":[3,11,0,9],
@@ -247,7 +249,5 @@ var NAVTREEINDEX151 =
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceMove.html#a5f2c277f41fb18ff29406b17b5366b75":[5,0,0,1,0,1,1],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceMove.html#a5f2c277f41fb18ff29406b17b5366b75":[6,0,0,1,0,1,1],
 "structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceMove.html#ac91efd65201a510ee5eb4d1168155d87":[5,0,0,1,0,1,2],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceMove.html#ac91efd65201a510ee5eb4d1168155d87":[6,0,0,1,0,1,2],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalancePlanner_1_1PassCandidate.html":[5,0,0,1,0,2,0],
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalancePlanner_1_1PassCandidate.html":[6,0,0,1,0,2,0]
+"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceMove.html#ac91efd65201a510ee5eb4d1168155d87":[6,0,0,1,0,1,2]
 };
