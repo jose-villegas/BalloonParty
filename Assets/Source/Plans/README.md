@@ -17,5 +17,5 @@ or a pending evaluation.
 | `PLAN-HDRColorPipeline.md` | Gamma→Linear color space (Wave A); its HDR wave is replaced by `PLAN-HDR.md` | conditional |
 | `PLAN-TerrainBiomes.md` | Seeded biome terrain under the board — hex-bound types, noise-blended, disturbance-reactive, GI-fed; baked-composite architecture with per-task agent assignments | active |
 | `PLAN-GameplayTelemetry.md` | Gameplay metrics subsystem — four nested scopes, enum-keyed metric registry, in-game read model for the level-up/game-over popups, decorator-composed export to external analytics; waved with per-task agent assignments | active |
-| `PLAN-LightPackage.md` | Moving the 2D lighting (light field and screen-space bounce) into its own Unity package and finishing it for the Asset Store — the ties to cut, what other games need (a moving camera, Linear colour), phases with a go/no-go first, and the store rules that shape it | planned |
+| `PLAN-LightPackage.md` | Moving the 2D lighting (light field and screen-space bounce) into its own Unity package and finishing it for the Asset Store — what the game gives it, what other games need (a moving camera, Linear colour), phases with a go/no-go first, and the store rules that shape it | in progress (Phases 0 and 1 done) |
 | `Plans.md` | Doxygen index page linking all plans | — |

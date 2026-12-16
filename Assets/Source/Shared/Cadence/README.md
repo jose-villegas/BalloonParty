@@ -41,15 +41,15 @@ coincidence would cost), not a literal cap on blits per frame.
 
 | Service | `BlitWeight` |
 |---|---|
-| `SceneCaptureService` (`Display/`) | 3 |
-| `SceneLightFieldService` (`Shared/SceneLight/`) | 2 |
+| `SceneCaptureDriver` (`Display/`), for the scene capture | 3 |
+| `SceneLightFieldDriver` (`Display/`), for the light field | 2 |
 | `DisturbanceFieldService` (`Shared/Disturbance/`) | 2 |
 | `BackgroundFieldService` (`Scenario/`) | 1 |
 | `SmokeFieldService` (`Scenario/`) | 1 |
 
 ## Known gap
 
-`ScreenSpaceLightService` (`Display/`) performs 2 blits of its own each time it rebuilds
+`ScreenSpaceLightService` (`Shared/SceneLight/`) performs 2 blits of its own each time it rebuilds
 (see `Diagrams/arch_screen_space_light.md`), but it does not implement `ICadencedEffect`
 — it rebuilds off `SceneCaptureService.ContentVersion` instead of its own cadence timer,
 so the coordinator has no weight for it and can't place it relative to the others. See

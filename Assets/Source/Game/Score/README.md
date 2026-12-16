@@ -38,7 +38,7 @@ The balloon's `ScoreValue` is multiplied by the current streak before publishing
 
 ## Night Multiplier
 
-While it's night (`ITimeOfDayNight.IsNight`, see `Shared/SceneLight/README.md`), every pop is worth
+While it's night (`ITimeOfDayNight.IsNight`, see `Shared/TimeOfDay/README.md`), every pop is worth
 double — a flat ×2 stacked on top of the streak multiplier in `PublishAttributionGroup`, before
 `ClaimProgress` caps the total at the level threshold. A ×3 streak during the night window awards ×6.
 Night is a global time-of-day state, not tied to any one color or balloon, so it applies uniformly
@@ -264,4 +264,4 @@ The level-up cinematic (`LevelUpCinematic` in `Game/Cinematics/`) intercepts thr
 - **`ScoreLevelUpMessage`** — published by `LevelController` on level-up (see `Game/Level/`), consumed by `ColorProgressBar`, `LevelUpPopUp`, `LevelDifficultyResolver`, and `ColorStreakTracker` (auto-reset)
 - **`Cinematics/`** — `LevelUpCinematic` intercepts the tipping trail via `ScoreTrailService.Flights` (see Spawn & Cinematic Interception above) and reads the tipping bar's world position via `ScoreTrailService.GetTarget`
 - **`ColorProgressBar`** — registers itself as its colour's `ITrailEndpoint` via `ScoreTrailService.RegisterTarget` (forwarded to the shared `TrailEndpointRegistry` in `Shared/Pool`); reads progress from `ILevelProgress`; reads streak via `ColorStreakTracker.GetStreak` for streak notice display
-- **`ITimeOfDayNight`** (`Shared/SceneLight/`) — `ScoreController` reads `IsNight` to double every pop's points at night (see Night Multiplier above)
+- **`ITimeOfDayNight`** (`Shared/TimeOfDay/`) — `ScoreController` reads `IsNight` to double every pop's points at night (see Night Multiplier above)

@@ -5,7 +5,7 @@
 Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity
 package of its own, then finish that package to the standard the Unity Asset Store asks for.
 
-**Status: Phase 0's measurements pass; the owner still has to judge the picture. The package is not started.** Working name *Bounce Light 2D*, package id
+**Status: Phases 0 and 1 are done. In the game, the light is an assembly of its own that uses nothing else of the game (`Shared/SceneLight/README.md`). The package itself is not started.** Working name *Bounce Light 2D*, package id
 `com.baiyuandian.bouncelight2d`. The name has not been checked against the store or for trademarks.
 
 Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own
@@ -55,30 +55,28 @@ be advertised until Phase 4 has numbers from a scene that isn't this game.
 
 ## What stands between the code and a package
 
-### Ties to the game
+### What the game needs of it
 
-| Today | In the package |
+The store allows a UPM package to depend only on Unity's packages or others in the same product (5.2.c), so the light
+uses none of the game's libraries (VContainer, UniRx, UniTask). What is the game's own stays in the game:
+
+| The game's | How the light gets it |
 |---|---|
-| VContainer injects the services and settings | Components on the camera, plus a plain C# API; the game's container registers that API |
-| `Light` is made of UniRx reactive properties | Ordinary properties that mark the light changed |
-| `Flash` waits with UniTask | The field ends flashes itself, on scaled time as now |
-| Lights name a palette index; the game's 16 colours are a shader global | Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag |
-| Size comes from `IGameDisplayConfiguration` through the disturbance field's coordinates | Measured from the camera |
-| `IGraphicsQuality` scales resolution and refresh | Two plain multipliers the game sets |
-| The shaders include `Ground.cginc` and `BackgroundField.cginc`; the overlay caps brightness by the balloons' night colours | Hooks, below |
-| One settings asset also holds the day cycle and the shield-flash curve | The package has its own settings; the rest stays in the game |
-| `TimeOfDayService` pushes the ambient light | Stays in the game and calls the package's ambient API |
+| The container | The light is components on the camera and a plain C# class; the game registers them |
+| The palette | Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag |
+| The view's size | A value passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. Measuring a camera is Phase 3's component |
+| The graphics quality | Plain multipliers for resolution and refresh |
+| Clouds, meadow, and the balloons' night colours in the shaders | Hooks, below |
+| The day cycle and the shield-flash curve | They have a settings asset of the game's; the light has its own |
+| `TimeOfDayService` | Calls the light's ambient API |
 
-The store allows a UPM package to depend only on Unity's packages or others in the same product (5.2.c), so none
-of the libraries above can remain.
-
-**Shader hooks.** The gather and the overlay become include files with three optional macros: how much a spot
+**Shader hooks.** The gather and the overlay are include files with three optional macros: how much a spot
 receives shadow, what colour counts as neutral there, and how far the overlay may brighten it. The package's own
-shaders leave them at their defaults. The game keeps two short shader files that define them for clouds, the
-meadow and the balloons, and assigns those in the settings, which already take shader references.
+shaders leave them at their defaults. The game has two short shader files that define them for clouds, the
+meadow and the balloons, and assigns those in the settings.
 
-**The 42 shaders that read the light don't change.** `SceneLight.cginc` stays as a thin wrapper that includes the
-package's library under the old function names, and keeps the game-only helpers (night re-grade, desaturation,
+**The 42 shaders that read the light don't change.** `SceneLight.cginc` is a thin wrapper that includes the
+light's library, and holds the game-only helpers (night re-grade, desaturation,
 highlight ramps).
 
 ### Missing for other games
@@ -141,14 +139,17 @@ What the test leaves open:
 
 ### Phase 1: cut the ties, inside the game
 
-1. Add tests first. The time-of-day code has them, the field and the gather don't: batching, skipping unchanged
-   frames, overflow past 32 lights, resizing, flashes ending.
-2. Save reference pictures with `stage.py maps`: a day and a night sky, a meadow, a laser, and two coloured lights
-   overlapping.
-3. Replace each tie in the table, one commit each.
+The light gets tests of its own (batching, skipping unchanged frames, overflow past 32 lights, resizing, flashes
+ending, where shadow and bounce land), and takes everything of the game as a plain value or a hook, above.
 
-**Done when** the code to be moved references nothing else in the game, and the pictures differ from the references
-no more than two captures of the same build differ from each other.
+**The bar:** the code to be moved references nothing else in the game, and the picture is the same.
+
+- The light is the assembly `BalloonParty.SceneLight`, which references only Unity and URP, so the compiler checks the
+  first half of the bar.
+- The field and its colour map are equal to the old ones to the last bit, over a fixed set of 12 lights and over the
+  reference scenes: a day and a night sky, a meadow by day and night, two coloured lights overlapping, and a laser.
+- The old and the new bounce shaders, run on the same live inputs in those scenes, gave the same pixels, apart from one
+  value in the meadow that differed by 1 of 255.
 
 ### Phase 2: move it out
 

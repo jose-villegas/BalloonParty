@@ -15,7 +15,7 @@ uniforms the shader already has for free — `SceneLight.cginc`'s flat globals (
 `_SceneLightColor`/`_SceneLightIntensity`) and `BackgroundField.cginc`'s shared cloud-density map. The
 service's only job is building and sizing the quad once: a plain-C# DI singleton (`IStartable`/
 `IDisposable`, no `MonoBehaviour`) that builds the quad via the shared `Shared/Rendering/
-QuadRendererBuilder` (also used by `ScreenSpaceLightService`'s GI overlay), assigns the material/sorting
+QuadRendererBuilder`, assigns the material/sorting
 layer/order from `ISkyScatterSettings`, and scales it to `BackdropScale(OverscanMultiplier)`
 (`Configuration/GameDisplayExtensions`), one size that covers the view on any screen. It stays stationary and generously oversized rather
 than tracking the camera, so a shake or cinematic pan never reveals an edge — the same trade

@@ -108,8 +108,7 @@ Shadow and bounce go into one multiplier, so a bright bounce takes some of the s
 
 ## The settings
 
-They are on `SceneLightFieldSettings` (`Assets/Configuration/SceneLightFieldSettings.asset`), read as
-`IScreenSpaceLightSettings`, and tune live in Play mode. Each below is shown at a lower value, the game's,
+They are on `Light2DSettings` (`Assets/Configuration/Light2DSettings.asset`), and tune live in Play mode. Each below is shown at a lower value, the game's,
 and a higher one, on the same board. The ones that move the shadow are taken with the bounce strength at 0, so
 *what the light does* is the shadow alone (their buffer's bounce is still shown). The ones that move only the
 bounce are taken at the game's settings.
@@ -185,10 +184,11 @@ light is flat: the shadow is lost under it.
 
 | Part | File |
 |---|---|
-| The two passes, the march and the soften | `Assets/Shaders/BalloonParty/Display/ScreenSpaceLightSmear.shader` |
-| The quad that lays it on | `Assets/Shaders/BalloonParty/Display/ScreenSpaceLightOverlay.shader` |
-| The service that runs them | `Assets/Source/Display/ScreenSpaceLightService.cs` |
-| The capture it reads | `Assets/Source/Display/SceneCaptureService.cs` |
+| The two passes, the march and the soften | `Assets/Shaders/BalloonParty/Light2D/BounceGather.cginc` |
+| The quad that lays it on | `Assets/Shaders/BalloonParty/Light2D/BounceOverlay.cginc` |
+| This game's part: where shadows land, what counts as neutral, the cap | `ScreenSpaceLightSmear.shader` and `ScreenSpaceLightOverlay.shader` in `Assets/Shaders/BalloonParty/Display/` |
+| The service that runs them | `Assets/Source/Shared/SceneLight/ScreenSpaceLightService.cs` |
+| The capture it reads | `Assets/Source/Shared/SceneLight/SceneCaptureService.cs` |
 | The design, as a diagram | `Assets/Source/Diagrams/arch_screen_space_light.md` |
 
 ## Retaking the pictures

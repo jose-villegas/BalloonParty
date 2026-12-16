@@ -83,4 +83,4 @@ badge's own hierarchy) fade in/out on the same schedule but take no part in the 
 - **IScoreTrailConfig** — `ProgressNoticePrewarmPerColor`
 - **GamePalette** — resolves color name → `Color` for tinting graphics and trail orbs
 - **ScoreUILifetimeScope** — injects all bars via `RegisterBuildCallback`; binds labels in `Start()`
-- **ITimeOfDayNight** (`Shared/SceneLight/`) — `ColorProgressBar` reads `IsNight` each frame to drive the night badge's fade/sweep (see Night Badge above), matching `ScoreController`'s night score multiplier
+- **ITimeOfDayNight** (`Shared/TimeOfDay/`) — `ColorProgressBar` reads `IsNight` each frame to drive the night badge's fade/sweep (see Night Badge above), matching `ScoreController`'s night score multiplier

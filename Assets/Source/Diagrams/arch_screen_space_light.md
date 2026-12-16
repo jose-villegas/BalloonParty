@@ -27,8 +27,8 @@ digraph ScreenSpaceLight {
         style=filled;
         fillcolor="#e0f0e8";
 
-        FieldRT  [label="_SceneLightTex\nR = local boost\nGB = direction weight\nA = palette index", fillcolor="#cfe0f0"];
-        Include  [label="SceneLight.cginc\nSceneLightDirectionAt(worldPos)\nSceneLightMagnitudeAt(worldPos)"];
+        FieldRT  [label="_SceneLightTex\nR = local boost\nGB = direction weight\nA = light's tag", fillcolor="#cfe0f0"];
+        Include  [label="SceneLightField.cginc\nSceneLightDirectionAt(worldPos)\nSceneLightMagnitudeAt(worldPos)"];
         FlatFall [label="Field-OFF fallback\n→ flat _SceneLightDir\n→ _SceneLightIntensity", style=dashed];
 
         FieldRT -> Include;
@@ -36,17 +36,17 @@ digraph ScreenSpaceLight {
     }
 
     subgraph cluster_config {
-        label="Configuration (SceneLightFieldSettings SO)";
+        label="Configuration";
         style=filled;
         fillcolor="#f0e8f5";
 
-        SO [label="IScreenSpaceLightSettings\nISceneLightSettings\nISceneLightFieldSettings\n(single SO, triple interface)"];
-        SO -> Pass0 [label="march params\n(via DI)", style=dotted];
+        SO [label="Light2DSettings\n(asset, assigned on\nthe components)"];
+        SO -> Pass0 [label="march params", style=dotted];
         SO -> Overlay [label="shadow/bounce\nstrength", style=dotted];
     }
 
     subgraph cluster_smear {
-        label="ScreenSpaceLightSmear.shader — blit chain, runs at SmearDownscale";
+        label="BounceGather.cginc — blit chain, runs at SmearDownscale";
         style=filled;
         fillcolor="#f5f5dc";
 
@@ -63,7 +63,7 @@ digraph ScreenSpaceLight {
         style=filled;
         fillcolor="#e8f5dc";
 
-        Overlay  [label="ScreenSpaceLightOverlay.shader\nbounce × abs(magnitude)\nshadow × relative(R / _MagnitudeRef)\ncolor = 0.5·lerp(white, shadowTint, shadow)\n+ (rgb − ambient)·bounce"];
+        Overlay  [label="BounceOverlay.cginc\nbounce × abs(magnitude)\nshadow × relative(R / _MagnitudeRef)\ncolor = 0.5·lerp(white, shadowTint, shadow)\n+ (rgb − ambient)·bounce"];
         Quad     [label="Overlay quad\ncamera-fitted, layer TransparentFX\nSky / 32000, Blend DstColor SrcColor"];
 
         Overlay -> Quad [label="material"];
@@ -79,10 +79,18 @@ digraph ScreenSpaceLight {
     MainCam  -> Overlay  [label="_AmbientColor\n= camera bg", style=dashed];
     Quad     -> Frame    [label="2·src·dst\n(darken + brighten)"];
 
-    Service [label="ScreenSpaceLightService\n(on Main Camera, DI-registered)\nowns blit chain + quad,\nreads IScreenSpaceLightSettings\n+ ISceneLightSettings", fillcolor="#f5dce8"];
+    Service [label="ScreenSpaceLightService\n(on Main Camera)\nowns blit chain + quad", fillcolor="#f5dce8"];
     Service -> Pass0   [label="drives", lhead=cluster_smear, style=dotted];
     Service -> Overlay [label="drives", style=dotted];
     Service -> Capture [label="Acquire/Release", style=dotted];
+
+    Hooks [label="The game's two shaders\ndefine the hooks: where shadows land,\nwhat counts as neutral, how far it may brighten", fillcolor="#f5dce8"];
+    Hooks -> Pass0   [style=dashed];
+    Hooks -> Overlay [style=dashed];
+
+    Driver [label="SceneCaptureDriver\n(graphics quality, night's\nshadow strength, pause)", fillcolor="#f5dce8"];
+    Driver -> Capture [style=dashed];
+    Driver -> Service [style=dashed];
 }
 @enddot
 
@@ -95,19 +103,23 @@ Light gather in 2D. Shadow stays single-direction (toward the light) for correct
 When the field is off, the shader falls back to the flat global direction — bit-identical to the
 original single-direction march.
 
-**Configuration** lives on the `SceneLightFieldSettings` ScriptableObject, injected via VContainer
-as `IScreenSpaceLightSettings` (GI tuning) and `ISceneLightSettings` (ambient direction/colour/
-intensity — the former `SceneLightService` MonoBehaviour, now decommissioned). All knobs are
-live-tunable in play mode.
+**Configuration** is the `Light2DSettings` asset, assigned on the two components on the Main Camera. What changes while
+the game runs (the graphics quality, the deeper shadows at night) `SceneCaptureDriver` (`Display/`) sets on them, and
+the main light comes from `AmbientLight`. The settings are live-tunable in play mode.
 
-**Capture** — `SceneCaptureService` (see @ref disturbance_field's sibling in `Display/`)
+**The game's part** is two short shader files, `Display/ScreenSpaceLightSmear.shader` and
+`Display/ScreenSpaceLightOverlay.shader`. They define hooks and include the shared code (`Shared/SceneLight/README.md`):
+a shadow lands on clouds and on grass, the bounce is measured against the meadow on a ground level, and a balloon is
+never lifted into the bloom.
+
+**Capture** — `SceneCaptureService` (`Shared/SceneLight/`)
 renders the captured layers into a low-res RT (with auto-generated mip chain) on a **time-paced
 cadence**, clearing to a **solid color with alpha 0**. The mip chain enables cone-march sampling:
 near taps read mip 0 (sharp), far taps read higher mips (averaged over wider area). Result:
 `RGB` is the composited scene (sprites over the sky clear), `A` is a sprite-coverage mask. This
 capture is shared — the Unbreakable chrome reflection is another consumer.
 
-**Smear** (`ScreenSpaceLightSmear`, 2 blit passes, run at `SmearDownscale` below capture
+**Gather** (`BounceGather.cginc`, 2 blit passes, run at `SmearDownscale` below capture
 resolution — the buffer is low-frequency, so it tolerates the drop; pass 1's soften doubles
 as the upsample filter and the overlay samples it bilinearly):
 - **Pass 0** — **RSM-style 4-direction VPL gather**. Shadow and bounce are decoupled:
@@ -120,11 +132,9 @@ as the upsample filter and the overlay samples it bilinearly):
     are scaled by `_SecondaryWeight` (0–1). Setting it to 0 collapses to the old
     single-direction march. All 4 directions rotate with the field's local direction, so
     a nearby point light bends the entire gather pattern around it.
-- **Pass 1** is a 3×3 box blur that removes the smear's directional streaks. (A former
-  Pass 2 — temporal EMA against a ping-pong history — was never enabled in the shipped
-  tuning and was removed 2026-07-18.)
+- **Pass 1** is a 3×3 box blur that removes the smear's directional streaks.
 
-**Composite** (`ScreenSpaceLightOverlay`): a camera-fitted quad on `TransparentFX`,
+**Composite** (`BounceOverlay.cginc`): a camera-fitted quad on `TransparentFX`,
 sorting `Sky`/32000 (above gameplay, below UI), drawn with `Blend DstColor SrcColor`
 (= `2·src·dst`, neutral at 0.5, so it can darken *and* brighten). The bounce term scales
 by the **absolute local magnitude** (field-off == global intensity). The shadow term scales
@@ -149,7 +159,7 @@ preserving authored shadow strength.
    scene.
 4. **Shadow is caster-masked.** `(1 − ownCoverage)` keeps the cast shadow on open
    ground.
-5. **Shaders are serialized references on the SO, not `Shader.Find`.** Device builds
+5. **Shaders are serialized references on the settings asset, not `Shader.Find`.** Device builds
    strip name-only shader lookups; `Shader.Find` is an editor-only fallback.
 6. **Per-fragment field direction.** Each fragment reads its own local light direction
    from the field — nearby lights bend the GI around them. Field-off returns the flat
@@ -158,8 +168,8 @@ preserving authored shadow strength.
    color from all quadrants. `_SecondaryWeight = 0` collapses to single-direction.
 8. **Shadow mip penumbra.** `_ShadowMipSpread` (steeper than bounce spread) gives
    distance-dependent penumbra: sharp contact shadows, soft far from the caster.
-9. **All config on SO (DI).** The service holds no tuning fields — everything comes from
-   `IScreenSpaceLightSettings` / `ISceneLightSettings`, injected by VContainer.
+9. **Nothing of the game in it.** The components hold no tuning of their own and inject nothing: the settings are an
+   asset, and the game sets the rest on them as plain values.
 
 ## Deliberately not built
 
@@ -172,10 +182,10 @@ clusters.
 ## In-editor setup
 
 1. `ScreenSpaceLightService` sits on the **Main Camera**, beside `SceneCaptureService`;
-   the smear/overlay shader refs are on the `SceneLightFieldSettings` SO.
+   the smear/overlay shader refs are on the `Light2DSettings` asset.
 2. The capture mask excludes `TransparentFX` and the background, and includes what
    should cast/bounce (Grid, Balloons, …).
-3. All knobs on the SO (`SceneLightFieldSettings`) tune live in play mode; disable the
+3. All knobs on the asset tune live in play mode; disable the
    service component to A/B. Its inspector previews the bounce (RGB) and shadow (A)
    buffers.
 

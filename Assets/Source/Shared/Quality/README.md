@@ -16,8 +16,8 @@ frame-rate cap.
 |---|---|---|
 | `RenderScale` | `GraphicsQualityController`, onto URP's render scale: the cameras draw the scene at this share of the screen's resolution, and URP scales it up | 0.85 / 0.7 |
 | `MaxFrameRate` | `GraphicsQualityController`, through `FrameRateSettings.Cap` (`Shared/Diagnostics/`): the game asks for no more than this, whatever the display or the thermal governor would | 60 / 60 |
-| `ScreenBufferScale` | The buffers sized from the screen, through `ScreenBuffer.Size`: the scene capture (`Display/SceneCaptureService`, and so the GI buffer made from it), the effects maps (`Display/EffectsMapCompositor`) and the clearing mask (`Display/EffectsClearingMaskView`). Never above `RenderScale`, so a map is never larger than the picture it is laid on | 0.75 / 0.5 |
-| `RefreshScale` | How many times longer the scene capture and the light field (`SceneLight/SceneLightFieldService`) wait between refreshes | 1 / 2 |
+| `ScreenBufferScale` | The buffers sized from the screen, most through `ScreenBuffer.Size`: the scene capture (which `Display/SceneCaptureDriver` gives it, and so the GI buffer made from it), the effects maps (`Display/EffectsMapCompositor`) and the clearing mask (`Display/EffectsClearingMaskView`). Never above `RenderScale`, so a map is never larger than the picture it is laid on | 0.75 / 0.5 |
+| `RefreshScale` | How many times longer the scene capture and the light field (through their drivers in `Display/`) wait between refreshes | 1 / 2 |
 | `SpeckShare` | The share of the dust specks (`Slots/Actor/SpeckField`) that may be alive at once. The buffer still holds them all | 0.5 / 0.25 |
 
 All of these follow a change at once: the buffers are resized the next time they are drawn, and the

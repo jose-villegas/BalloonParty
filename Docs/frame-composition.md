@@ -209,7 +209,7 @@ The whole frame as a list. Steps 1 to 12 happen before any camera draws.
 1. The time of day sets the light's direction, colour and strength (`TimeOfDayService`).
 2. The disturbance field takes this frame's stamps and, every 0.05 s, spreads and settles
    (`DisturbanceFieldService`).
-3. The light field is rebuilt if a light moved, appeared or faded: filled, every light added, then the way
+3. The light field is rebuilt if a light moved, appeared or faded: every light added, then the way
    to the light worked out; the colour map with it (`SceneLightFieldService`).
 4. The background field is rebaked every third frame from noise and the disturbance field
    (`BackgroundFieldService`).

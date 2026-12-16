@@ -51,7 +51,7 @@ Each folder has `crop.png` (the frame's square), every render map as `Tools/stag
 
 ## How it changes the settings
 
-The settings are the `SceneLightFieldSettings` asset the running game reads. The tool writes each value into
+The settings are the `Light2DSettings` asset the running game reads. The tool writes each value into
 it in Play mode, has the buffer worked out again, steps three frames and captures. An asset changed in Play
 mode keeps the change after it, so before it leaves Play mode the tool writes every value back as it found it,
 reads them all again, and stops with an error if any reads back different.

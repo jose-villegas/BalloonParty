@@ -764,9 +764,8 @@ items add no GPU cost.
 | **Laser** | Capsule (segment) | 2 (H + V beams) | Effect duration | Source balloon | `ItemSettings.Laser` (`BeamLightHalfWidth`, `BeamLightIntensity`, `BeamLightFalloff`, `BeamLightFallbackSeconds`) |
 | **Lightning** | Capsule (segment) | 1 per chain arc | `PopLightSeconds` | Matched target colour | `ItemSettings.Lightning` (`PopLightRadius` = beam half-width, `PopLightIntensity`, `PopLightSeconds`) |
 
-All lights are tagged with a palette index (the source/matched colour) for local colour casting via
-the field's A channel. Untagged regions fall back to the global `_SceneLightColor`. The field's
-palette-decode include (`SceneLightTintAt`) gives consumers a smooth colour glow driven by the
+Every light takes its colour from the palette (`LightTintOf`, the source's or the matched colour), with the entry's
+index as its tag. Where no coloured light falls, the main light's colour holds. `SceneLightTintAt` gives consumers a smooth colour glow driven by the
 bilinear magnitude — no per-item shader work needed.
 
 **Area lights (Laser, Lightning):** Beam lights use `Light.Segment(start, end, halfWidth, …)` — a
