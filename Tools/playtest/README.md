@@ -157,8 +157,8 @@ windows (2026-11-20: six copies, each at about 0.9 game seconds per wall second,
 
 ```bash
 python3 Tools/playtest/device_copies.py 192.168.0.8:38359 3000 \
-    "com.DefaultCompany.BalloonParty.t1|today|8,222,505,1262|" \
-    "com.DefaultCompany.BalloonParty.n1|newcurve|513,222,1010,1262|" -- average high average high
+    "com.baiyuandian.balloonparty.t1|today|8,222,505,1262|" \
+    "com.baiyuandian.balloonparty.n1|newcurve|513,222,1010,1262|" -- average high average high
 ```
 
 - **A copy is a build with its own app id**, so the copies install next to each other, built to keep playing

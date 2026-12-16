@@ -33,7 +33,7 @@ from playtest_bot import ON_LOSS, REPO_ROOT, SKILLS, build_report, read_tuning, 
 SDK = os.path.join(os.path.expanduser("~"), "AppData", "Local", "Android", "Sdk")
 ADB = os.path.join(SDK, "platform-tools", "adb.exe")
 EMULATOR = os.path.join(SDK, "emulator", "emulator.exe")
-PACKAGE = "com.DefaultCompany.BalloonParty"
+PACKAGE = "com.baiyuandian.balloonparty"
 POLL_SECONDS = 5
 # Past the session's own length: boot of the app, the launch screen, and a slow emulator's last frames.
 GRACE_SECONDS = 180

@@ -29,7 +29,7 @@ import time
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ADB = os.path.join(os.path.expanduser("~"), "AppData", "Local", "Android", "Sdk", "platform-tools", "adb.exe")
-PACKAGE = "com.DefaultCompany.BalloonParty"
+PACKAGE = "com.baiyuandian.balloonparty"
 CLOCK_TICKS = 100  # jiffies per second on Android (sysconf(_SC_CLK_TCK))
 PENDING = 9223372036854775807
 # One shell round trip per sample: the clock, every thread's stat line, the CPU clocks, the thermal status.
