@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using BalloonParty.Game;
 using BalloonParty.Game.Run;
@@ -256,6 +257,10 @@ namespace BalloonParty.Tests.Game
             {
                 Ad = ad;
                 Written = (main, startOver, settings, scoreboard);
+            }
+
+            public void ShowTopScores(IReadOnlyList<string> names)
+            {
             }
         }
 

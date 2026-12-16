@@ -11,10 +11,13 @@ namespace BalloonParty.UI.ClothRibbon
     ///     from behind, once the ribbon has swung round, it reads the right way. Each glyph shows on the face turned to
     ///     the screen where it sits and fades out as that part of the ribbon turns edge on. Both texts are laid out flat
     ///     first (<see cref="Layout" />), centred on this object; the cloth is simulated in their local space. The line
-    ///     can end in an ad mark (<see cref="ClothRibbonMark" />), whose word is written with it.
+    ///     can start with an icon, a TextMeshPro sprite, and end in an ad mark (<see cref="ClothRibbonMark" />), whose
+    ///     word is written with it. The line is written as it is given, never read as tags: it can be a player's name.
     /// </summary>
     public class ClothRibbonWriting : MonoBehaviour
     {
+        private const string Ellipsis = "...";
+
         [SerializeField] private TMP_Text _front;
 
         [Tooltip("The same line as the front, written on the ribbon's back.")]
@@ -35,13 +38,22 @@ namespace BalloonParty.UI.ClothRibbon
 
         [SerializeField] [Range(0.1f, 1f)] private float _markSize = 0.72f;
 
+        [Tooltip("Room between the icon a line starts with and the line, in canvas units.")]
+        [SerializeField] [Min(0f)] private float _iconGap = 1.5f;
+
+        [Tooltip("A line too long for its ribbon is written smaller, down to this share of its size; one still too " +
+                 "long is cut short.")]
+        [SerializeField] [Range(0.1f, 1f)] private float _smallest = 0.1f;
+
         private readonly Face _frontFace = new(false);
         private readonly Face _backFace = new(true);
 
         private float _length;
         private float _height;
         private string _line;
+        private string _shown;
         private string _ad = string.Empty;
+        private string _icon = string.Empty;
         private float _scale = 1f;
 
         /// <summary>The ad mark this ribbon can carry, if any.</summary>
@@ -49,11 +61,14 @@ namespace BalloonParty.UI.ClothRibbon
 
         /// <summary>
         ///     The line written on both faces, ending in the ad mark with <paramref name="ad" /> as its word when one
-        ///     is given; laid out again at the next <see cref="Layout" />.
+        ///     is given, and starting with <paramref name="icon" />, a sprite's whole tag, when one is; laid out again
+        ///     at the next <see cref="Layout" />.
         /// </summary>
-        internal void Write(string line, string ad = null)
+        internal void Write(string line, string ad = null, string icon = null)
         {
             _line = line;
+            _shown = line;
+            _icon = icon ?? string.Empty;
             _ad = _mark != null && ad != null ? ad : string.Empty;
             if (_mark != null)
             {
@@ -66,17 +81,20 @@ namespace BalloonParty.UI.ClothRibbon
         /// <summary>
         ///     Lays both copies of the line out flat on a ribbon <paramref name="height" /> tall and returns the length
         ///     the ribbon needs to carry it. A line that would need more than <paramref name="longest" /> is written
-        ///     smaller, so the ribbon is that long.
+        ///     smaller, so the ribbon is that long, and past <c>_smallest</c> cut short.
         /// </summary>
         internal float Layout(float height, float longest = float.PositiveInfinity)
         {
             _height = height;
             var ends = 2f * _padding + height;
+            _shown = _line;
             Compose(1f);
             var written = MeasureLine();
-            if (written + ends > longest)
+            var room = Mathf.Max(longest - ends, 1f);
+            if (written > room)
             {
-                Compose(Mathf.Max(longest - ends, 1f) / written);
+                written = CutTo(room / _smallest, written);
+                Compose(Mathf.Min(room / written, 1f));
                 written = MeasureLine();
             }
 
@@ -134,10 +152,17 @@ namespace BalloonParty.UI.ClothRibbon
         private void Compose(float scale)
         {
             _line ??= _front.text;
+            _shown ??= _line;
             _scale = scale;
             var text = scale < 1f
-                ? string.Format(CultureInfo.InvariantCulture, "<size={0:0.#}%>{1}", scale * 100f, _line)
-                : _line;
+                ? string.Format(CultureInfo.InvariantCulture, "<size={0:0.#}%>", scale * 100f)
+                : string.Empty;
+            if (_icon.Length > 0)
+            {
+                text += string.Format(CultureInfo.InvariantCulture, "{0}<space={1:0.##}>", _icon, _iconGap * scale);
+            }
+
+            text += AsWritten(_shown);
             if (_ad.Length > 0)
             {
                 text += string.Format(CultureInfo.InvariantCulture, "<space={0:0.##}><size={1:0.#}%><color=#{2}>{3}",
@@ -145,6 +170,34 @@ namespace BalloonParty.UI.ClothRibbon
             }
 
             _front.SetText(text);
+        }
+
+        // A name can hold what would read as a tag: each opening bracket is written as itself.
+        private static string AsWritten(string line)
+        {
+            return line.Replace("<", "<noparse><</noparse>");
+        }
+
+        // Takes letters off the line's end until, at full size, it is at most this long.
+        private float CutTo(float room, float written)
+        {
+            var kept = _line.Length;
+            while (written > room && kept > 0)
+            {
+                kept--;
+
+                // Never half of a letter written as two.
+                if (kept > 0 && char.IsHighSurrogate(_line[kept - 1]))
+                {
+                    kept--;
+                }
+
+                _shown = _line.Substring(0, kept).TrimEnd() + Ellipsis;
+                Compose(1f);
+                written = MeasureLine();
+            }
+
+            return written;
         }
 
         private float MeasureLine()

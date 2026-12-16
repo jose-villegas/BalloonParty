@@ -9,7 +9,7 @@ namespace BalloonParty.UI.ClothRibbon
     ///     <c>RibbonGraphic</c> does (how far each fold turns, the row, and a copy of the strip for the drop shadow,
     ///     which carries in place of the turn how far each point is from the nearer end, in halves of the shadow's
     ///     own height, and in its row whether it is on the middle, for the shader to soften its edges; the copy can
-    ///     reach past the ribbon, <c>_shadowSpread</c>),
+    ///     reach past the ribbon, <c>_shadowSpread</c>), and which side of the ribbon's middle the row is on,
     ///     the turn read from the cloth's normal, or only one of the two (<see cref="ClothRibbonPart" />). The cloth
     ///     is simulated in this graphic's own local space, so a graphic drawing the same cloth's shadow sits where
     ///     this one does.
@@ -208,7 +208,7 @@ namespace BalloonParty.UI.ClothRibbon
                 {
                     var point = shadow ? ShadowPoint(column, row, columns) : _cloth.ClothPoint(column, row);
                     var shading = shadow ? row == 1 ? -2f : -1f : row == 1 ? 1f : 0f;
-                    vh.AddVert(new Vector3(point.x, point.y, 0f), tint, new Vector2(turn, shading));
+                    vh.AddVert(new Vector3(point.x, point.y, 0f), tint, new Vector4(turn, shading, 1f - row, 0f));
                 }
             }
 

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using BalloonParty.UI.ClothRibbon;
 using UnityEngine;
 
@@ -11,6 +12,9 @@ namespace BalloonParty.Game
     internal sealed class BalloonDrift
     {
         private readonly BalloonWander _wander;
+        private readonly List<RibbonCloth> _hung = new();
+
+        private Vector2 _knot;
 
         /// <summary>The body's centre, bob included.</summary>
         internal Vector2 Centre => _wander.Shown;
@@ -26,7 +30,21 @@ namespace BalloonParty.Game
         {
             _wander = new BalloonWander(wander, room, default, start, seed);
             Cloth = cloth;
-            Cloth.Place(Centre + knotFromCentre);
+            _knot = Centre + knotFromCentre;
+            Cloth.Place(_knot);
+        }
+
+        /// <summary>Hangs one more cloth from the knot, its line straight down, to move with the first.</summary>
+        internal void Hang(RibbonCloth cloth)
+        {
+            cloth.Place(_knot);
+            _hung.Add(cloth);
+        }
+
+        /// <summary>Lets go of every cloth hung after the first.</summary>
+        internal void LetGo()
+        {
+            _hung.Clear();
         }
 
         /// <summary>
@@ -36,7 +54,12 @@ namespace BalloonParty.Game
         internal void Step(float deltaTime, Vector2 knotFromCentre)
         {
             _wander.Step(deltaTime);
-            Cloth.Step(Centre + knotFromCentre, deltaTime, null);
+            _knot = Centre + knotFromCentre;
+            Cloth.Step(_knot, deltaTime, null);
+            foreach (var cloth in _hung)
+            {
+                cloth.Step(_knot, deltaTime, null);
+            }
         }
     }
 }

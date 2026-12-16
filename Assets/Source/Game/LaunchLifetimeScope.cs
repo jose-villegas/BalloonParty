@@ -69,6 +69,7 @@ namespace BalloonParty.Game
 
             builder.RegisterComponent(_scoreboardView).As<IScoreboardView>();
             builder.RegisterEntryPoint<LaunchScoreboardController>();
+            builder.RegisterEntryPoint<LaunchTopScoresController>();
             builder.RegisterBuildCallback(resolver => InjectMenuLight(resolver, _scoreboardView));
         }
 

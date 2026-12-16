@@ -56,13 +56,7 @@ namespace BalloonParty.Game
             IReadOnlyList<BalloonReach> stack, IReadOnlyList<bool> drawnOverAbove, int index, Rect area,
             float clearance, float gap)
         {
-            var taken = 2f * clearance + gap * (stack.Count - 1);
-            for (var i = 0; i < stack.Count; i++)
-            {
-                taken += TopOf(stack, drawnOverAbove, i) + stack[i].Down;
-            }
-
-            var spare = area.height - taken;
+            var spare = Spare(stack, drawnOverAbove, area, clearance, gap);
             var travel = Mathf.Max(0f, spare) / stack.Count;
             var top = area.yMax - clearance - Mathf.Min(0f, spare) * 0.5f;
             for (var i = 0; ; i++)
@@ -79,6 +73,22 @@ namespace BalloonParty.Game
 
                 top = yMin - stack[i].Down - gap;
             }
+        }
+
+        /// <summary>
+        ///     The height a <paramref name="stack" /> leaves of the screen once every balloon, the gaps and the edges have
+        ///     theirs; below zero when the screen is too short for it.
+        /// </summary>
+        internal static float Spare(
+            IReadOnlyList<BalloonReach> stack, IReadOnlyList<bool> drawnOverAbove, Rect area, float clearance, float gap)
+        {
+            var taken = 2f * clearance + gap * (stack.Count - 1);
+            for (var i = 0; i < stack.Count; i++)
+            {
+                taken += TopOf(stack, drawnOverAbove, i) + stack[i].Down;
+            }
+
+            return area.height - taken;
         }
 
         /// <summary>The room balloons side by side in one row take up: as far up, down and out as the furthest of them.</summary>

@@ -11,6 +11,7 @@ using BalloonParty.UI.GameOver;
 using NUnit.Framework;
 using Shared.Leaderboards;
 using Shared.Localization;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -612,8 +613,116 @@ namespace BalloonParty.Tests.Game
             var scoreboardRoom = _scoreboard.RoomOn(area);
             Assert.That(scoreboardRoom.yMin, Is.EqualTo(settingsRoom.yMin).Within(0.01f), "the top row's floor");
             Assert.That(scoreboardRoom.yMax, Is.EqualTo(settingsRoom.yMax).Within(0.01f), "and its ceiling");
-            Assert.That(scoreboardRoom.yMin - _scoreboard.Reach.Down - (playRoom.yMax + play.Up),
-                Is.GreaterThanOrEqualTo(LeastRoom + MostDip), "between Scoreboard's ribbon and the big balloon");
+            Assert.That(scoreboardRoom.yMin - _scoreboard.ReachOn(area).Down - (playRoom.yMax + play.Up),
+                Is.GreaterThanOrEqualTo(LeastRoom + MostDip), "between Scoreboard's lowest ribbon and the big balloon");
+        }
+
+        // Under "scores", first place at the top, each in its own cup's metal and part of the Scoreboard balloon.
+        [Test]
+        public void TheTopScores_HangInOrder_EachWithItsCup_AndPressTheScoreboardsBalloon()
+        {
+            Assert.That(_scoreboard.Lower.Count, Is.EqualTo(LaunchTopScoresController.Places));
+            var cups = new[] { "Gold", "Silver", "Bronze" };
+            var above = 0f;
+            for (var i = 0; i < cups.Length; i++)
+            {
+                var ribbon = _scoreboard.Lower[i];
+                var icon = new SerializedObject(ribbon).FindProperty("_icon").stringValue;
+                Assert.That(icon, Does.Contain($"\"{cups[i]}\""), $"place {i + 1}");
+                Assert.That(ribbon.gameObject.activeSelf, Is.False, "ships hidden: it has nobody's name yet");
+                var banner = Reference<ClothRibbonGraphic>(ribbon, "_ribbon");
+                Assert.That(banner.raycastTarget, Is.True, "it takes a tap");
+                Assert.That(banner.GetComponent<TapRelay>().Button, Is.SameAs(ButtonOf(_scoreboard)), "for the balloon");
+                Assert.That(banner.material.IsKeywordEnabled("_COATED_ON"), Is.True, "on glossy paper");
+                Assert.That(ribbon.Hang, Is.GreaterThan(above), "below the one above");
+                above = ribbon.Hang;
+            }
+        }
+
+        // Names as long as a service allows, on every shape of phone: each ribbon still fits beside its balloon, off
+        // the screen's edge and out of Settings' half, and no lower than the room kept for it.
+        [TestCase(9f / 21f)]
+        [TestCase(9f / 20f)]
+        [TestCase(9f / 16f)]
+        public void OnAPhone_TheTopScores_StayInTheirHalf_AndInTheRoomKeptForThem(float aspect)
+        {
+            var area = CanvasOn(aspect);
+            var column = _scoreboard.ColumnOn(area);
+            var reach = _scoreboard.ReachOn(area);
+            try
+            {
+                _scoreboard.WriteLower(new[] { "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW", "VelvetBadger4217", "Al" });
+                var drift = _scoreboard.NewDrift(area, 11);
+                var cloths = _scoreboard.HangLower(drift, area, false);
+                Assert.That(cloths, Has.Count.EqualTo(3));
+                Assert.That(cloths[2].Length, Is.LessThan(cloths[1].Length), "a short name has a short ribbon");
+                for (var f = 0; f < 60 * 4; f++)
+                {
+                    drift.Step(Frame, _scoreboard.KnotFromCentre);
+                    for (var i = 0; i < cloths.Count; i++)
+                    {
+                        Across(cloths[i], out var left, out var right);
+                        Extent(cloths[i], out var bottom, out _);
+                        if (left < column.xMin || right > column.xMax)
+                        {
+                            Assert.Fail($"{f * Frame:0.0} s: place {i + 1} spans {left:0.0} to {right:0.0}, out of " +
+                                $"{column.xMin:0.0} to {column.xMax:0.0}");
+                        }
+
+                        if (drift.Centre.y - bottom > reach.Down + MostDip)
+                        {
+                            Assert.Fail($"{f * Frame:0.0} s: place {i + 1} hangs {drift.Centre.y - bottom:0.0} down, " +
+                                $"past the {reach.Down:0.0} kept");
+                        }
+                    }
+                }
+            }
+            finally
+            {
+                HideTopScores();
+            }
+        }
+
+        // A name is written as it is, whatever is in it, and one too long for its ribbon ends in dots.
+        [Test]
+        public void AName_IsNeverReadAsATag_AndALongOneIsCutShort()
+        {
+            var area = CanvasOn(9f / 20f);
+            try
+            {
+                _scoreboard.WriteLower(new[] { "<b>X", "WWWWWWWWWWWWWWWWWWWWWWWWWWWWWW" });
+                _scoreboard.HangLower(_scoreboard.NewDrift(area, 5), area, false);
+
+                Assert.That(WrittenOn(_scoreboard.Lower[0]), Does.EndWith("<b>X"));
+                Assert.That(WrittenOn(_scoreboard.Lower[1]), Does.EndWith("W..."));
+                Assert.That(_scoreboard.Lower[2].gameObject.activeSelf, Is.False, "no third place, no ribbon");
+            }
+            finally
+            {
+                HideTopScores();
+            }
+        }
+
+        // With a run saved a 3:4 tablet is too short for them: they stay away, and the balloons keep the room they had.
+        [Test]
+        public void OnAScreenTooShortForThem_TheTopScoresStayAway()
+        {
+            var area = CanvasOn(3f / 4f);
+            try
+            {
+                _scoreboard.WriteLower(new[] { "Mango", "Kiwi", "Rosa" });
+                Assert.That(_scoreboard.ReachOn(area).Down, Is.EqualTo(_scoreboard.Reach.Down));
+                Assert.That(_scoreboard.HangLower(_scoreboard.NewDrift(area, 5), area, false), Is.Empty);
+
+                ((ILaunchChoiceView)_choice).Offer(false);
+                Assert.That(_scoreboard.HangLower(_scoreboard.NewDrift(area, 5), area, false), Has.Count.EqualTo(3),
+                    "with no run saved there is room");
+            }
+            finally
+            {
+                ((ILaunchChoiceView)_choice).Offer(true);
+                HideTopScores();
+            }
         }
 
         // Side by side, each top balloon keeps its body and shadow to its half: neither can darken the other's ribbon.
@@ -662,18 +771,18 @@ namespace BalloonParty.Tests.Game
             }
         }
 
-        // On a phone each balloon has height to drift in with all three up: about 18 units on 9:16, more on taller
-        // phones. Tablets have less (12 on 10:16, next to none on 3:4, where the three drift sideways).
-        [TestCase(9f / 21f)]
-        [TestCase(9f / 20f)]
-        [TestCase(9f / 16f)]
-        public void OnAPhone_EveryBalloonDriftsUpAndDown(float aspect)
+        // On a phone each balloon has height to drift in with all three rows up and the top scores hanging: most on
+        // the tallest phones, a little on 9:16. Tablets have next to none, where they drift sideways.
+        [TestCase(9f / 21f, 15f)]
+        [TestCase(9f / 20f, 15f)]
+        [TestCase(9f / 16f, 5f)]
+        public void OnAPhone_EveryBalloonDriftsUpAndDown(float aspect, float least)
         {
             var area = CanvasOn(aspect);
 
             foreach (var view in new[] { _scoreboard, _settings, _main, _startOver })
             {
-                Assert.That(view.RoomOn(area).height, Is.GreaterThan(15f), view.name);
+                Assert.That(view.RoomOn(area).height, Is.GreaterThan(least), view.name);
             }
         }
 
@@ -863,6 +972,21 @@ namespace BalloonParty.Tests.Game
             var width = Mathf.Sqrt(225f * 400f * aspect);
             var height = width / aspect;
             return new Rect(-width / 2f, -height / 2f, width, height);
+        }
+
+        private void HideTopScores()
+        {
+            _scoreboard.WriteLower(new string[0]);
+            foreach (var ribbon in _scoreboard.Lower)
+            {
+                ribbon.Show(false, false);
+            }
+        }
+
+        // What a ribbon's front says, its icon left out.
+        private static string WrittenOn(HangingRibbon ribbon)
+        {
+            return ribbon.transform.Find("Ribbon/Front").GetComponent<TMP_Text>().GetParsedText();
         }
 
         private static ScaleDownButton ButtonOf(LaunchBalloonView view)

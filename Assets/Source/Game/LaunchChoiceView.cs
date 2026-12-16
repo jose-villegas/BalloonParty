@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.UI;
 using Cysharp.Threading.Tasks;
@@ -19,7 +20,8 @@ namespace BalloonParty.Game
     ///     <see cref="Scoreboard" /> to the Scoreboard balloon's; each balloon's banner passes its tap on to its own
     ///     balloon's button, so it presses that balloon. <see cref="LaunchChoiceController" /> decides what Main and
     ///     Start over do, <see cref="LaunchSettingsController" /> what Settings does and
-    ///     <see cref="LaunchScoreboardController" /> what Scoreboard does.
+    ///     <see cref="LaunchScoreboardController" /> what Scoreboard does. <see cref="LaunchTopScoresController" />
+    ///     has the names on the Scoreboard balloon's lower ribbons.
     /// </summary>
     public class LaunchChoiceView : MonoBehaviour, ILaunchChoiceView
     {
@@ -83,6 +85,14 @@ namespace BalloonParty.Game
             if (_scoreboard != null)
             {
                 _scoreboard.Write(scoreboard);
+            }
+        }
+
+        void ILaunchChoiceView.ShowTopScores(IReadOnlyList<string> names)
+        {
+            if (_scoreboard != null)
+            {
+                _scoreboard.WriteLower(names);
             }
         }
 

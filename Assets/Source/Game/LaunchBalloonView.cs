@@ -19,6 +19,13 @@ namespace BalloonParty.Game
     ///     shadow is a graphic of its own, just before the balloon among its siblings, so it falls under the
     ///     balloon as the balloon's own shadow does; it falls as far as the balloon's (<c>_shadowShift</c>) and
     ///     shows while this does.
+    ///     <para>
+    ///         More ribbons can hang from the same knot on longer lines, one below another
+    ///         (<see cref="HangingRibbon" />): the Scoreboard balloon's, with the week's best players. The balloon's
+    ///         room is made for them from the start, whether or not they have anything to say yet, so nothing moves
+    ///         when they come. On a screen too short for the stack with them, they stay away. A balloon
+    ///         carrying them keeps to the left of its column, with room for the longest on its right.
+    ///     </para>
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
     {
@@ -51,6 +58,16 @@ namespace BalloonParty.Game
         [SerializeField] private ClothRibbonGraphic _ribbonShadow;
 
         [SerializeField] private ClothRibbonWriting _writing;
+
+        [Tooltip("More ribbons on the same knot, top first, each on a longer line. Optional.")]
+        [SerializeField] private HangingRibbon[] _lower = { };
+
+        [Tooltip("The longest a lower ribbon can be, in canvas units; less in a column too narrow for it.")]
+        [SerializeField] [Min(1f)] private float _lowerLongest = 60f;
+
+        [Tooltip("The room to drift sideways a balloon with lower ribbons keeps however narrow its column, in " +
+                 "canvas units: a longer ribbon gives way to it.")]
+        [SerializeField] [Min(0f)] private float _lowerTravel = 14f;
 
         [Tooltip("Where the line is tied on, in the balloon's own units from its centre.")]
         [SerializeField] private Vector2 _knot = new(0f, -56f);
@@ -88,6 +105,7 @@ namespace BalloonParty.Game
         [SerializeField] private RibbonClothSettings _cloth = new();
 
         private readonly List<LitMaterial> _lit = new();
+        private readonly List<(HangingRibbon Ribbon, RibbonCloth Cloth)> _lowerHung = new();
 
         private BalloonDrift _drift;
         private Transform _canvas;
@@ -97,9 +115,11 @@ namespace BalloonParty.Game
         private float _shadowScale = -1f;
         private Material _ribbonMaterial;
 
-        /// <summary>The room this balloon takes up around its body's centre, in canvas units.</summary>
-        internal BalloonReach Reach =>
-            new(Radius, Radius + _wander.Bob, Hang + _wander.Bob, ShadowReach + _wander.Bob);
+        /// <summary>
+        ///     The room this balloon takes up around its body's centre, in canvas units, its lower ribbons left out
+        ///     (<see cref="ReachOn" />).
+        /// </summary>
+        internal BalloonReach Reach => ReachWith(false);
 
         /// <summary>From the body's centre to as far as the shadow darkens, shifted any way, in canvas units.</summary>
         internal float ShadowReach => (_shadowRadius + _shadowShift) * Scale;
@@ -109,6 +129,9 @@ namespace BalloonParty.Game
 
         /// <summary>The balloon this view moves, its art and its button.</summary>
         internal RectTransform Balloon => _balloon;
+
+        /// <summary>More ribbons on this balloon's knot, top first.</summary>
+        internal IReadOnlyList<HangingRibbon> Lower => _lower;
 
         /// <summary>The line on this balloon's ribbon.</summary>
         internal ClothRibbonWriting Writing => _writing;
@@ -181,20 +204,73 @@ namespace BalloonParty.Game
         }
 
         /// <summary>
+        ///     Writes the lower ribbons, top first; one without a line hides. A balloon already drifting goes on as it
+        ///     was, and they fade in on its knot.
+        /// </summary>
+        internal void WriteLower(IReadOnlyList<string> lines)
+        {
+            var changed = false;
+            for (var i = 0; i < _lower.Length; i++)
+            {
+                changed |= _lower[i].Write(i < lines.Count ? lines[i] : null);
+            }
+
+            if (changed && _drift != null)
+            {
+                HangLower(_drift, _area, true);
+            }
+        }
+
+        /// <summary>
         ///     This balloon's drift on a screen of <paramref name="area" />, from its own settings and, if other
         ///     balloons show, the part of the screen that leaves it. What <see cref="Begin" /> starts; tests run the
         ///     launch screen's own numbers through it at any screen shape.
         /// </summary>
         internal BalloonDrift NewDrift(Rect area, int seed)
         {
-            var room = Place(area, out var column);
+            var berth = Place(area);
+            var column = berth.Column;
 
             // With the width to itself the balloon drifts through the middle of it, where a ribbon longer than half
             // fits on neither side. Swinging round, it reaches a little past where it hangs.
             var longest = column == area ? area.width * 0.5f - _clearance - RibbonSwing : float.PositiveInfinity;
             var cloth = new RibbonCloth(_cloth, _writing.Layout(_cloth.Height, longest));
             cloth.SetRoom(column.xMin + _clearance, column.xMax - _clearance);
-            return new BalloonDrift(_wander, cloth, room, StartIn(room), KnotFromCentre, seed);
+            return new BalloonDrift(_wander, cloth, berth.Room, StartIn(berth.Room), KnotFromCentre, seed);
+        }
+
+        /// <summary>
+        ///     Hangs the lower ribbons that have a line from the knot of <paramref name="drift" />, on a screen of
+        ///     <paramref name="area" /> with room for them, and hides the others. Returns their cloths, top first.
+        /// </summary>
+        internal IReadOnlyList<RibbonCloth> HangLower(BalloonDrift drift, Rect area, bool fade)
+        {
+            var cloths = new List<RibbonCloth>();
+            _lowerHung.Clear();
+            drift.LetGo();
+            if (_lower.Length == 0)
+            {
+                return cloths;
+            }
+
+            var berth = Place(area);
+            foreach (var ribbon in _lower)
+            {
+                var shown = berth.HasLower && ribbon.Written;
+                ribbon.Show(shown, fade);
+                if (!shown)
+                {
+                    continue;
+                }
+
+                var cloth = ribbon.NewCloth(
+                    berth.LowerLongest, berth.Column.xMin + _clearance, berth.Column.xMax - _clearance);
+                drift.Hang(cloth);
+                cloths.Add(cloth);
+                _lowerHung.Add((ribbon, cloth));
+            }
+
+            return cloths;
         }
 
         private void Begin()
@@ -202,6 +278,7 @@ namespace BalloonParty.Game
             _area = ((RectTransform)transform).rect;
             _sharing = OthersShowing();
             _drift = NewDrift(_area, Random.Range(int.MinValue, int.MaxValue));
+            HangLower(_drift, _area, false);
             PlaceBalloon();
             Draw();
         }
@@ -224,7 +301,16 @@ namespace BalloonParty.Game
         /// </summary>
         internal Rect RoomOn(Rect area)
         {
-            return Place(area, out _);
+            return Place(area).Room;
+        }
+
+        /// <summary>
+        ///     The room this balloon takes up on a screen of <paramref name="area" />: down to its lowest ribbon, when
+        ///     the screen has room for the lower ones.
+        /// </summary>
+        internal BalloonReach ReachOn(Rect area)
+        {
+            return ReachWith(Place(area).HasLower);
         }
 
         /// <summary>
@@ -233,13 +319,27 @@ namespace BalloonParty.Game
         /// </summary>
         internal Rect ColumnOn(Rect area)
         {
-            Place(area, out var column);
-            return column;
+            return Place(area).Column;
+        }
+
+        private BalloonReach ReachWith(bool lower)
+        {
+            var hang = Hang;
+            if (lower)
+            {
+                foreach (var ribbon in _lower)
+                {
+                    hang = Mathf.Max(hang, (_bodyCentre.y - _knot.y) * Scale + ribbon.Hang);
+                }
+            }
+
+            return new BalloonReach(Radius, Radius + _wander.Bob, hang + _wander.Bob, ShadowReach + _wander.Bob);
         }
 
         // The rows of the stack, top first, each the balloons of one rank that show, left to right; where this one
-        // stands in them; and from that its room, and its column's share of the width.
-        private Rect Place(Rect area, out Rect column)
+        // stands in them; and from that its room, and its column's share of the width. Every balloon of the stack
+        // comes to the same answer about the lower ribbons, as each counts them all.
+        private Berth Place(Rect area)
         {
             var stack = new List<LaunchBalloonView> { this };
             foreach (var other in _others)
@@ -250,10 +350,12 @@ namespace BalloonParty.Game
                 }
             }
 
-            column = area;
             if (stack.Count == 1)
             {
-                return Reach.RoomAlone(area, _clearance);
+                var room = ReachWith(true).RoomAlone(area, _clearance);
+                return room.height >= 0f
+                    ? BerthIn(room, area, true)
+                    : BerthIn(Reach.RoomAlone(area, _clearance), area, false);
             }
 
             stack.Sort((a, b) => a._rank != b._rank ? a._rank.CompareTo(b._rank) : a._column.CompareTo(b._column));
@@ -272,18 +374,10 @@ namespace BalloonParty.Game
                 gap = Mathf.Max(gap, view._gap);
             }
 
-            var reaches = new BalloonReach[rows.Count];
             var drawnOverAbove = new bool[rows.Count];
             var mine = 0;
             for (var i = 0; i < rows.Count; i++)
             {
-                var rowReaches = new BalloonReach[rows[i].Count];
-                for (var j = 0; j < rows[i].Count; j++)
-                {
-                    rowReaches[j] = rows[i][j].Reach;
-                }
-
-                reaches[i] = BalloonReach.Widest(rowReaches);
                 drawnOverAbove[i] = i > 0 && AnyDrawnOver(rows[i], rows[i - 1]);
                 if (rows[i].Contains(this))
                 {
@@ -291,15 +385,48 @@ namespace BalloonParty.Game
                 }
             }
 
-            var room = BalloonReach.RoomInStack(reaches, drawnOverAbove, mine, area, clearance, gap);
-            var row = rows[mine];
-            if (row.Count == 1)
+            var reaches = ReachesOf(rows, true);
+            var hasLower = BalloonReach.Spare(reaches, drawnOverAbove, area, clearance, gap) >= 0f;
+            if (!hasLower)
             {
-                return Reach.AcrossColumn(room, area, area, clearance);
+                reaches = ReachesOf(rows, false);
             }
 
-            column = BalloonReach.Column(area, row.IndexOf(this), row.Count);
-            return Reach.AcrossColumn(room, column, area, clearance);
+            var height = BalloonReach.RoomInStack(reaches, drawnOverAbove, mine, area, clearance, gap);
+            var row = rows[mine];
+            var column = row.Count == 1 ? area : BalloonReach.Column(area, row.IndexOf(this), row.Count);
+            return BerthIn(Reach.AcrossColumn(height, column, area, clearance), column, hasLower);
+        }
+
+        // With lower ribbons, the room ends where the longest they can be still fits on the balloon's right.
+        private Berth BerthIn(Rect room, Rect column, bool hasLower)
+        {
+            if (!hasLower || _lower.Length == 0)
+            {
+                return new Berth(room, column, false, 0f);
+            }
+
+            var right = column.xMax - _clearance - RibbonSwing;
+            var longest = Mathf.Clamp(right - room.xMin - _lowerTravel, 1f, _lowerLongest);
+            room.xMax = Mathf.Min(room.xMax, right - longest);
+            return new Berth(room, column, true, longest);
+        }
+
+        private static BalloonReach[] ReachesOf(IReadOnlyList<List<LaunchBalloonView>> rows, bool lower)
+        {
+            var reaches = new BalloonReach[rows.Count];
+            for (var i = 0; i < rows.Count; i++)
+            {
+                var row = new BalloonReach[rows[i].Count];
+                for (var j = 0; j < row.Length; j++)
+                {
+                    row[j] = rows[i][j].ReachWith(lower);
+                }
+
+                reaches[i] = BalloonReach.Widest(row);
+            }
+
+            return reaches;
         }
 
         // Whether any balloon of a row is drawn over any of the row above, whose ribbon its shadow could then darken.
@@ -403,6 +530,10 @@ namespace BalloonParty.Game
             }
 
             _writing.Bend(_drift.Cloth);
+            foreach (var (ribbon, cloth) in _lowerHung)
+            {
+                ribbon.Draw(cloth);
+            }
         }
 
         // The ribbon and its shadow share a copy of their material, whose shadow distance is this balloon's.
@@ -416,6 +547,10 @@ namespace BalloonParty.Game
             _ribbonMaterial = new Material(_ribbonShadow.material) { name = $"{_ribbonShadow.material.name} ({name})" };
             _ribbon.material = _ribbonMaterial;
             _ribbonShadow.material = _ribbonMaterial;
+            foreach (var ribbon in _lower)
+            {
+                ribbon.ShadeWith(_ribbonMaterial);
+            }
         }
 
         // The ribbon's shadow is not under this view when it falls under the big balloon, a sibling of the view: it
@@ -446,6 +581,24 @@ namespace BalloonParty.Game
                 graphic.material = copy;
                 var downLight = shared.HasProperty(OrbitDistanceId) && shared.GetFloat(OrbitDistanceId) > 0f;
                 _lit.Add(new LitMaterial(copy, shared.GetVector(RotationPivotId), downLight));
+            }
+        }
+
+        // Where this balloon stands on a screen: the room its body's centre drifts in, its column of the width, and
+        // whether its lower ribbons have room, and up to how long.
+        private readonly struct Berth
+        {
+            internal readonly Rect Room;
+            internal readonly Rect Column;
+            internal readonly bool HasLower;
+            internal readonly float LowerLongest;
+
+            internal Berth(Rect room, Rect column, bool hasLower, float lowerLongest)
+            {
+                Room = room;
+                Column = column;
+                HasLower = hasLower;
+                LowerLongest = lowerLongest;
             }
         }
 

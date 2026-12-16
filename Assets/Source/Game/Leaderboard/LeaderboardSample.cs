@@ -4,8 +4,8 @@ using Shared.Leaderboards;
 namespace BalloonParty.Game.Leaderboard
 {
     /// <summary>
-    ///     The made-up page the Editor and a build with checks show where there is no leaderboard, the same every
-    ///     time, so the scoreboard can be seen and tried without a device.
+    ///     The made-up page the Editor and a build with checks or cheats show where there is no leaderboard, the same
+    ///     every time, so the scoreboard can be seen and tried before its boards are set up.
     /// </summary>
     internal static class LeaderboardSample
     {

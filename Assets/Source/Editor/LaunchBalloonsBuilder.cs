@@ -47,7 +47,11 @@ namespace BalloonParty.Editor
     ///         Scoreboard is built as Settings is, its ribbon saying "scores", in the UI theme's plum. Its press does
     ///         <see cref="LaunchChoiceView.Scoreboard" />, which opens the scoreboard (<see cref="ScoreboardView" />,
     ///         built by <see cref="ScoreboardBuilder" /> just before the menu, so the menu stays the canvas's last
-    ///         child). It always shows.
+    ///         child). It always shows. Three more ribbons hang from its knot under its own, one below another, for
+    ///         the week's best three players (<see cref="HangingRibbon" />): gold, silver and bronze, on glossy
+    ///         coated paper (<c>LaunchMedalRibbon</c>), each with its cup before the name
+    ///         (<see cref="CupIconSpriteAssetBuilder" />), hidden
+    ///         until there are names.
     ///     </para>
     ///     <para>
     ///         The big balloon's ribbon can end in an ad mark (<see cref="ClothRibbonMark" />), in the plum of the
@@ -70,9 +74,11 @@ namespace BalloonParty.Editor
     {
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
         private const string RibbonMaterialPath = "Assets/Materials/UI/LaunchRibbon.mat";
+        private const string MedalMaterialPath = "Assets/Materials/UI/LaunchMedalRibbon.mat";
         private const string CardRibbonMaterialPath = "Assets/Materials/UI/CardRevealRibbon.mat";
         private const string BalloonShadowName = "BakedShadow";
         private const string CloudFadeKeyword = "_CLOUD_FADE_ON";
+        private const string CoatedKeyword = "_COATED_ON";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
         private const float StartOverScale = 0.36f;
@@ -104,8 +110,19 @@ namespace BalloonParty.Editor
         private const float SettingsRibbonHeight = 12f;
         private const float SettingsLineLength = 10f;
 
+        // The top scores' ribbons, under the Scoreboard balloon's own: thinner, close together, their writing close to
+        // their ends, as a name needs all the length the balloon's half of the screen gives; and fluttering less, so
+        // the tail's folds stay off a name's last letters.
+        private const string TopScoreName = "TopScore";
+        private const float TopScoreHeight = 9f;
+        private const float TopScoreSpacing = 1.5f;
+        private const float TopScorePadding = 3f;
+        private const float TopScoreWave = 300f;
+        private const float TopScoreSmallest = 0.72f;
+
         private static readonly int CloudShadowFadeId = Shader.PropertyToID("_CloudShadowFade");
         private static readonly int CloudShadowFloorId = Shader.PropertyToID("_CloudShadowFloor");
+        private static readonly int CoatedId = Shader.PropertyToID("_Coated");
         private static readonly int SmokeReceiveWeightId = Shader.PropertyToID("_SmokeReceiveWeight");
         private static readonly int ShadowColorId = Shader.PropertyToID("_ShadowColor");
         private static readonly int ShadowSoftnessId = Shader.PropertyToID("_ShadowSoftness");
@@ -117,6 +134,7 @@ namespace BalloonParty.Editor
         private static readonly Ribbon StartOverRibbon = new("start over", 9.5f);
         private static readonly Ribbon SettingsRibbon = new("settings", 9f);
         private static readonly Ribbon ScoreboardRibbon = new("scores", 9f);
+        private static readonly Ribbon TopScoreRibbon = new(string.Empty, 7.5f);
 
         // A little above the middle of the room it drifts in: alone, the ribbon hangs about the middle of the screen.
         private static readonly Vector2 MainStart = new(0.5f, 0.57f);
@@ -131,6 +149,16 @@ namespace BalloonParty.Editor
         private static readonly Color BodyColor = new(0.7f, 0.74f, 0.84f, 1f);
         private static readonly Color RibbonColor = new(0.98f, 0.965f, 0.925f, 1f);
         private static readonly Color InkColor = new(0.2f, 0.2f, 0.2f, 1f);
+
+        // The top scores' cloth and ink, first place first: gold, silver and bronze, deeper than their cups' faces so
+        // the cups stand off them. The ink is dark on the two light metals and cream on bronze, to read by day and by
+        // night, when the cloth darkens and the ink doesn't.
+        private static readonly (Color Cloth, Color Ink)[] Metals =
+        {
+            (new Color(0.93f, 0.67f, 0.15f), new Color(0.14f, 0.06f, 0f)),
+            (new Color(0.71f, 0.76f, 0.83f), new Color(0.07f, 0.09f, 0.14f)),
+            (new Color(0.72f, 0.39f, 0.2f), new Color(1f, 0.96f, 0.9f)),
+        };
 
         [MenuItem("Tools/BalloonParty/Launch/Build Balloons")]
         internal static void Build()
@@ -181,6 +209,81 @@ namespace BalloonParty.Editor
             AddAdMark(main);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
+        }
+
+        /// <summary>Builds the top scores' ribbons alone on the Scoreboard balloon, and leaves the rest as it is.</summary>
+        [MenuItem("Tools/BalloonParty/Launch/Build Top Scores")]
+        internal static void BuildTopScores()
+        {
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            var choice = scene.isLoaded ? Find<LaunchChoiceView>(scene) : null;
+            var view = choice == null
+                ? null
+                : (LaunchBalloonView)new SerializedObject(choice).FindProperty("_scoreboard").objectReferenceValue;
+            if (view == null)
+            {
+                Debug.LogError("[LaunchBalloonsBuilder] Open the Launcher scene with its balloons built first.");
+                return;
+            }
+
+            AddTopScores(view);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        // Each on a line as long as its ribbon's place under the balloon's own asks for. The first is drawn over the
+        // second and that over the third, so the longer lines pass behind the ribbons they hang past.
+        private static void AddTopScores(LaunchBalloonView view)
+        {
+            foreach (var built in view.Lower)
+            {
+                if (built == null)
+                {
+                    continue;
+                }
+
+                var shadow = new SerializedObject(built).FindProperty("_ribbonShadow").objectReferenceValue;
+                if (shadow is Component component)
+                {
+                    Undo.DestroyObjectImmediate(component.gameObject);
+                }
+
+                Undo.DestroyObjectImmediate(built.gameObject);
+            }
+
+            var viewObject = new SerializedObject(view);
+            var lower = viewObject.FindProperty("_lower");
+            lower.arraySize = CupIconSpriteAssetBuilder.IconNames.Length;
+            var button = view.Balloon.GetComponent<ScaleDownButton>();
+            var under = SettingsLineLength + SettingsRibbonHeight * 0.5f;
+            for (var i = 0; i < lower.arraySize; i++)
+            {
+                var root = NewRoot($"{TopScoreName}{i + 1}", view.transform, view.Balloon.GetSiblingIndex() + 1);
+                var parts = AddParts(root, view.Balloon, TopScoreRibbon);
+                Dress(parts.Ribbon, Metals[i].Cloth, Metals[i].Ink);
+                parts.Ribbon.material = MedalMaterial(parts.Ribbon.material);
+                MakeBanner(parts.Ribbon, button);
+
+                var writing = new SerializedObject(parts.Writing);
+                writing.FindProperty("_padding").floatValue = TopScorePadding;
+                writing.FindProperty("_smallest").floatValue = TopScoreSmallest;
+                writing.ApplyModifiedPropertiesWithoutUndo();
+
+                var ribbon = root.AddComponent<HangingRibbon>();
+                var fields = new SerializedObject(ribbon);
+                parts.WireTo(fields);
+                fields.FindProperty("_group").objectReferenceValue = root.AddComponent<CanvasGroup>();
+                fields.FindProperty("_icon").stringValue = CupIconSpriteAssetBuilder.TagOf(i);
+                fields.FindProperty("_cloth._height").floatValue = TopScoreHeight;
+                fields.FindProperty("_cloth._waveForce").floatValue = TopScoreWave;
+                fields.FindProperty("_cloth._lineLength").floatValue =
+                    under + (i + 1) * (TopScoreSpacing + TopScoreHeight) - TopScoreHeight * 0.5f;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                lower.GetArrayElementAtIndex(i).objectReferenceValue = ribbon;
+                root.SetActive(false);
+            }
+
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // Under the ribbon's two texts, so the mark's word is written over its pill.
@@ -256,6 +359,7 @@ namespace BalloonParty.Editor
             choiceObject.FindProperty("_scoreboard").objectReferenceValue = scoreboardView;
             choiceObject.ApplyModifiedPropertiesWithoutUndo();
             AddAdMark(mainView);
+            AddTopScores(scoreboardView);
 
             var scopeObject = new SerializedObject(scope);
             scopeObject.FindProperty("_choiceView").objectReferenceValue = choice;
@@ -283,7 +387,7 @@ namespace BalloonParty.Editor
             viewObject.FindProperty("_cloth._lineLength").floatValue = MainLineLength;
             viewObject.ApplyModifiedPropertiesWithoutUndo();
 
-            MakeBanner(view, button);
+            MakeBanner(RibbonOf(view), button);
             choice = root.AddComponent<LaunchChoiceView>();
 
             // The button hides itself on a press; its line and ribbon are not its children, so they are hidden too.
@@ -300,9 +404,8 @@ namespace BalloonParty.Editor
 
         // A balloon's ribbon takes a tap wherever it hangs and presses the balloon. The raycaster tests a graphic's
         // rect before its shape, so the ribbon's rect is stretched over the screen and its shape decides.
-        private static void MakeBanner(LaunchBalloonView view, ScaleDownButton button)
+        private static void MakeBanner(ClothRibbonGraphic ribbon, ScaleDownButton button)
         {
-            var ribbon = (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
             ribbon.raycastTarget = true;
             var rect = ribbon.rectTransform;
             rect.anchorMin = Vector2.zero;
@@ -323,7 +426,7 @@ namespace BalloonParty.Editor
             var view = AddView(root, (RectTransform)balloon.transform, StartOverRibbon);
             var button = balloon.GetComponent<ScaleDownButton>();
             RewirePress(button, choice, root, source.GetComponent<SceneTransition>());
-            MakeBanner(view, button);
+            MakeBanner(RibbonOf(view), button);
 
             root.SetActive(false);
             return view;
@@ -341,7 +444,7 @@ namespace BalloonParty.Editor
             var balloon = CopyBalloon(source, root, SettingsScale);
             var view = AddView(root, (RectTransform)balloon.transform, ribbon);
             Paint(balloon, palette.Face, UiTheme.Cream);
-            Dress(view, palette.Face, Color.white);
+            Dress(RibbonOf(view), palette.Face, Color.white);
             var viewObject = new SerializedObject(view);
             viewObject.FindProperty("_cloth._height").floatValue = SettingsRibbonHeight;
             viewObject.FindProperty("_cloth._lineLength").floatValue = SettingsLineLength;
@@ -372,7 +475,7 @@ namespace BalloonParty.Editor
             var buttonObject = new SerializedObject(button);
             buttonObject.FindProperty("_springBack").boolValue = true;
             buttonObject.ApplyModifiedPropertiesWithoutUndo();
-            MakeBanner(view, button);
+            MakeBanner(RibbonOf(view), button);
             return view;
         }
 
@@ -433,8 +536,35 @@ namespace BalloonParty.Editor
             return material;
         }
 
-        // The view with its line, ribbon and the writing on both of the ribbon's faces, on a root already made.
+        // The medal ribbons' material: the launch ribbons', glossy as coated paper. Made once, tuned on the asset.
+        private static Material MedalMaterial(Material ribbon)
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(MedalMaterialPath);
+            if (material == null)
+            {
+                material = new Material(ribbon);
+                material.SetFloat(CoatedId, 1f);
+                material.EnableKeyword(CoatedKeyword);
+                AssetDatabase.CreateAsset(material, MedalMaterialPath);
+            }
+
+            return material;
+        }
+
+        // The view with its line and ribbon, on a root already made.
         private static LaunchBalloonView AddView(GameObject root, RectTransform balloon, Ribbon label)
+        {
+            var parts = AddParts(root, balloon, label);
+            var view = root.AddComponent<LaunchBalloonView>();
+            var viewObject = new SerializedObject(view);
+            viewObject.FindProperty("_balloon").objectReferenceValue = balloon;
+            parts.WireTo(viewObject);
+            viewObject.ApplyModifiedPropertiesWithoutUndo();
+            return view;
+        }
+
+        // A line, its ribbon and the writing on both of the ribbon's faces, on a root already made.
+        private static Parts AddParts(GameObject root, RectTransform balloon, Ribbon label)
         {
             var line = NewChild("Line", root.transform).AddComponent<SpringLineGraphic>();
             line.color = White;
@@ -465,16 +595,12 @@ namespace BalloonParty.Editor
             writingObject.FindProperty("_front").objectReferenceValue = NewText("Front", ribbon.transform, font, label);
             writingObject.FindProperty("_back").objectReferenceValue = NewText("Back", ribbon.transform, font, label);
             writingObject.ApplyModifiedPropertiesWithoutUndo();
+            return new Parts(line, ribbon, shadow, writing);
+        }
 
-            var view = root.AddComponent<LaunchBalloonView>();
-            var viewObject = new SerializedObject(view);
-            viewObject.FindProperty("_balloon").objectReferenceValue = balloon;
-            viewObject.FindProperty("_line").objectReferenceValue = line;
-            viewObject.FindProperty("_ribbon").objectReferenceValue = ribbon;
-            viewObject.FindProperty("_ribbonShadow").objectReferenceValue = shadow;
-            viewObject.FindProperty("_writing").objectReferenceValue = writing;
-            viewObject.ApplyModifiedPropertiesWithoutUndo();
-            return view;
+        private static ClothRibbonGraphic RibbonOf(LaunchBalloonView view)
+        {
+            return (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
         }
 
         private static void SetPart(ClothRibbonGraphic graphic, ClothRibbonPart part)
@@ -662,9 +788,8 @@ namespace BalloonParty.Editor
         }
 
         // The ribbon's cloth and the writing on both its faces.
-        private static void Dress(LaunchBalloonView view, Color cloth, Color ink)
+        private static void Dress(ClothRibbonGraphic ribbon, Color cloth, Color ink)
         {
-            var ribbon = (ClothRibbonGraphic)new SerializedObject(view).FindProperty("_ribbon").objectReferenceValue;
             ribbon.color = cloth;
             foreach (var text in ribbon.GetComponentsInChildren<TMP_Text>(true))
             {
@@ -759,6 +884,34 @@ namespace BalloonParty.Editor
             }
 
             return null;
+        }
+
+        // What hangs on one line from a knot; a balloon's view and a ribbon under its own hold them in fields of the
+        // same names.
+        private readonly struct Parts
+        {
+            internal readonly ClothRibbonGraphic Ribbon;
+            internal readonly ClothRibbonWriting Writing;
+
+            private readonly SpringLineGraphic _line;
+            private readonly ClothRibbonGraphic _shadow;
+
+            internal Parts(
+                SpringLineGraphic line, ClothRibbonGraphic ribbon, ClothRibbonGraphic shadow, ClothRibbonWriting writing)
+            {
+                _line = line;
+                Ribbon = ribbon;
+                _shadow = shadow;
+                Writing = writing;
+            }
+
+            internal void WireTo(SerializedObject holder)
+            {
+                holder.FindProperty("_line").objectReferenceValue = _line;
+                holder.FindProperty("_ribbon").objectReferenceValue = Ribbon;
+                holder.FindProperty("_ribbonShadow").objectReferenceValue = _shadow;
+                holder.FindProperty("_writing").objectReferenceValue = Writing;
+            }
         }
 
         private readonly struct Ribbon

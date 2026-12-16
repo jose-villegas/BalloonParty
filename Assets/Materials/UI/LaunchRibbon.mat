@@ -36,6 +36,12 @@ Material:
     - _BandSoftness: 0.04
     - _CloudShadowFade: 1
     - _CloudShadowFloor: 0.05
+    - _Coated: 0
+    - _CoatedBow: 0.35
+    - _CoatedFold: 0.75
+    - _CoatedGloss: 0.75
+    - _CoatedMetal: 0.25
+    - _CoatedTightness: 42
     - _LitEdge: -0.1
     - _ShadowReach: 3
     - _ShadowSoftness: 1

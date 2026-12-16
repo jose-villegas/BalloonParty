@@ -293,6 +293,10 @@ namespace BalloonParty.Tests.Game
             public void Write(string main, string ad, string startOver, string settings, string scoreboard)
             {
             }
+
+            public void ShowTopScores(IReadOnlyList<string> names)
+            {
+            }
         }
 
         private sealed class FakeAscent : ILaunchAscent

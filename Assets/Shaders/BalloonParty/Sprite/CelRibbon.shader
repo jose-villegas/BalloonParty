@@ -12,7 +12,10 @@ Shader "BalloonParty/Sprite/CelRibbon"
     // lights, which add their colour and turn the lit side toward them (target 3.5, for the vertex reads). With Fade
     // By Cloud Field on, the drop shadow fades by the shared cloud field as the balloons' shadows do
     // (Sprite/SpriteLightDriven's shadow archetype): it lies on the clouds and the smoke and dissolves to its floor
-    // between them. For a canvas: the batch's object space is the canvas's, so the shadow's distance is in canvas
+    // between them. With Coated on, the ribbon is glossy coated paper instead of cel-shaded cloth: shaded smoothly,
+    // as a sheet bowed a little across its width, with a bright glint where its surface turns the light to the
+    // screen, so the glint slides along as the folds do. It needs the mesh's side of the middle in its first UV's z
+    // (1 top edge, -1 bottom; UI/ClothRibbon). For a canvas: the batch's object space is the canvas's, so the shadow's distance is in canvas
     // units. Not mask-safe: it has no UI clip rect or stencil, so under a RectMask2D or Mask it draws unclipped
     // (PencilText's block is the one to copy).
     Properties
@@ -28,6 +31,16 @@ Shader "BalloonParty/Sprite/CelRibbon"
         // The sheen along the lit folds' middle: how much of the ribbon's width it covers and how bright.
         _SheenWidth ("Sheen Width", Range(0, 1)) = 0.22
         _Sheen ("Sheen", Range(0, 1)) = 0.35
+
+        [Header(Coated Paper)]
+        [Toggle(_COATED_ON)] _Coated ("Coated", Float) = 0
+        // How far the surface leans at a full fold, and at the ribbon's edges from its bow across.
+        _CoatedFold ("Fold Lean", Range(0, 1)) = 0.75
+        _CoatedBow ("Bow Lean", Range(0, 1)) = 0.35
+        _CoatedGloss ("Glint Strength", Range(0, 1)) = 0.75
+        _CoatedTightness ("Glint Tightness", Range(4, 200)) = 42
+        // How much of its own colour the glint keeps: metal keeps some, plain varnish none.
+        _CoatedMetal ("Glint Tint", Range(0, 1)) = 0.25
 
         [Header(Drop Shadow)]
         _ShadowColor ("Color", Color) = (0.12, 0.1, 0.14, 0.28)
@@ -73,6 +86,7 @@ Shader "BalloonParty/Sprite/CelRibbon"
             #pragma fragment frag
             #pragma target 3.5
             #pragma shader_feature_local _CLOUD_FADE_ON
+            #pragma shader_feature_local _COATED_ON
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
             #include "../Include/BackgroundField.cginc"
@@ -83,7 +97,7 @@ Shader "BalloonParty/Sprite/CelRibbon"
             {
                 float4 vertex   : POSITION;
                 float4 color    : COLOR;
-                float2 texcoord : TEXCOORD0;
+                float4 texcoord : TEXCOORD0;
             };
 
             struct v2f
@@ -98,6 +112,9 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 #ifdef _CLOUD_FADE_ON
                 float2 cloudWorld : TEXCOORD5;
                 #endif
+                #ifdef _COATED_ON
+                float3 coated : TEXCOORD6; // the light's direction, and the side of the ribbon's middle
+                #endif
             };
 
             half4 _Color;
@@ -106,6 +123,11 @@ Shader "BalloonParty/Sprite/CelRibbon"
             float _BandSoftness;
             float _SheenWidth;
             float _Sheen;
+            float _CoatedFold;
+            float _CoatedBow;
+            float _CoatedGloss;
+            float _CoatedTightness;
+            float _CoatedMetal;
             fixed4 _ShadowColor;
             float _ShadowReach;
             float _ShadowSoftness;
@@ -124,7 +146,11 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 OUT.lightTint = SceneLightTintAtLOD(world) + SceneLightAmbientRegrade(_AmbientHue, _AmbientDimming);
                 OUT.shadowFade = ShadowLightFadeAtLOD(world);
                 // A fold turns only left or right (the ribbon twisting along its length), so only the light's side lights it.
-                OUT.lightSide = SceneLightDirectionAtLOD(world).x;
+                float2 light = SceneLightDirectionAtLOD(world);
+                OUT.lightSide = light.x;
+                #ifdef _COATED_ON
+                OUT.coated = float3(light, IN.texcoord.z);
+                #endif
 
                 // The shadow's copy of the strip moves whole, along the time-of-day light.
                 OUT.isShadow = IN.texcoord.y < -0.5 ? 1.0 : 0.0;
@@ -136,7 +162,7 @@ Shader "BalloonParty/Sprite/CelRibbon"
                 #endif
                 OUT.color = IN.color * _Color;
                 OUT.color.rgb = SceneLightDesaturate(OUT.color.rgb, _AmbientDesaturation);
-                OUT.shading = IN.texcoord;
+                OUT.shading = IN.texcoord.xy;
                 return OUT;
             }
 
@@ -163,6 +189,25 @@ Shader "BalloonParty/Sprite/CelRibbon"
                     #endif
                     return half4(_ShadowColor.rgb * shadow, shadow);
                 }
+
+                #ifdef _COATED_ON
+                float2 lean = float2(IN.shading.x * _CoatedFold, IN.coated.z * _CoatedBow);
+                float3 normal = normalize(float3(lean, 1.0));
+                float3 toLight = normalize(float3(IN.coated.xy, 0.7));
+                float lit = lerp(_ShadowTone, 1.0, smoothstep(0.0, 0.9, dot(normal, toLight)));
+
+                // For the glint the light stands nearer the viewer, so it falls on the gentle folds, and the bow only
+                // tips it: a streak across the ribbon from edge to edge, a little aslant.
+                float3 toGlint = normalize(float3(IN.coated.x, 0.0, 1.2));
+                float3 streak = normalize(float3(lean.x + lean.y * 0.15, 0.0, 1.0));
+                float glint = pow(saturate(dot(streak, normalize(toGlint + float3(0.0, 0.0, 1.0)))), _CoatedTightness);
+
+                // A soft bloom with a crisp core: what tells coated paper from satin.
+                glint = (glint * 0.6 + smoothstep(0.6, 0.95, glint) * 0.4) * _CoatedGloss;
+                float3 shine = lerp(float3(1.0, 1.0, 1.0), IN.color.rgb, _CoatedMetal);
+                float3 coated = lerp(IN.color.rgb * lit, shine, glint) * IN.lightTint;
+                return half4(SceneLightCapToWhite(coated) * alpha, alpha);
+                #endif
 
                 float facing = IN.shading.x * IN.lightSide;
                 float lightness = smoothstep(_LitEdge - _BandSoftness, _LitEdge + _BandSoftness, facing);

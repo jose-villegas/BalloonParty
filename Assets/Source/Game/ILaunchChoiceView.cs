@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UniRx;
 
@@ -36,5 +37,11 @@ namespace BalloonParty.Game
         ///     one's line ends in the ad mark, with <paramref name="ad" /> as its word, unless that is null.
         /// </summary>
         void Write(string main, string ad, string startOver, string settings, string scoreboard);
+
+        /// <summary>
+        ///     Writes the week's best players on the Scoreboard balloon's lower ribbons, first place first; a place with
+        ///     no name has no ribbon.
+        /// </summary>
+        void ShowTopScores(IReadOnlyList<string> names);
     }
 }

@@ -46,10 +46,10 @@ namespace BalloonParty.Game.Leaderboard
 #endif
         }
 
-        // The Editor and a build with checks show a made-up page; a release build has no board to show.
+        // The Editor and a build with checks or cheats show a made-up page; a players' build has no board to show.
         private static ILeaderboardService StandIn()
         {
-#if UNITY_EDITOR || UNITY_ENABLE_CHECKS
+#if UNITY_EDITOR || UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
             return new NoLeaderboardService(LeaderboardSample.Page);
 #else
             return new NoLeaderboardService();
