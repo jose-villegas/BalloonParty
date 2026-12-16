@@ -6,8 +6,8 @@ using VContainer.Unity;
 namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>
-    ///     Owns the LIVE ambient scene light and is the single writer of its shader globals
-    ///     (<c>_SceneLightDir</c>/<c>_SceneLightColor</c>/<c>_SceneLightIntensity</c>). A passive holder:
+    ///     Owns the LIVE ambient scene light and is the only one to set it
+    ///     (<see cref="AmbientLight" />). A passive holder:
     ///     it publishes whichever toward-light direction it's given — the authored rest value, or the
     ///     swept target that the Game-layer <c>TimeOfDayCycle</c> pushes via <see cref="SetDirection"/>
     ///     while night mode is on — deriving the colour/intensity and exposing
@@ -27,10 +27,6 @@ namespace BalloonParty.Shared.SceneLight
         // vertex colour can hold. Either one passed and the readers see the new light.
         internal const float ReaderStepDegrees = 0.25f;
         internal const float ReaderColorStep = 0.5f / 255f;
-
-        private static readonly int SceneLightDirId = Shader.PropertyToID("_SceneLightDir");
-        private static readonly int SceneLightColorId = Shader.PropertyToID("_SceneLightColor");
-        private static readonly int SceneLightIntensityId = Shader.PropertyToID("_SceneLightIntensity");
 
         private readonly ISceneLightSettings _settings;
         private readonly ITimeOfDaySettings _timeOfDay;
@@ -91,15 +87,9 @@ namespace BalloonParty.Shared.SceneLight
 
         private void PushGlobals()
         {
-            Shader.SetGlobalVector(SceneLightDirId, _currentDirection);
-
-            // Alpha = 1 is the "owner has pushed" validity flag: shaders fall back to a neutral tint
-            // when it's 0 (edit time without this service running).
             var color = _settings.EvaluateColor(_currentDirection);
+            AmbientLight.Set(_currentDirection, color, _settings.Intensity);
             StepReaders(color);
-            color.a = 1f;
-            Shader.SetGlobalColor(SceneLightColorId, color);
-            Shader.SetGlobalFloat(SceneLightIntensityId, _settings.Intensity);
         }
 
         private void StepReaders(Color color)
