@@ -1,7 +1,5 @@
 using BalloonParty.Configuration;
-using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -11,7 +9,7 @@ namespace BalloonParty.Display
 {
     /// <summary>Shared low-res scene capture, bound globally as <c>_SceneCaptureTex</c>.</summary>
     [RequireComponent(typeof(Camera))]
-    public class SceneCaptureService : MonoBehaviour, ICadencedEffect
+    public class SceneCaptureService : MonoBehaviour
     {
         private static readonly int CaptureTexId = Shader.PropertyToID("_SceneCaptureTex");
 
@@ -31,7 +29,6 @@ namespace BalloonParty.Display
         [SerializeField] private Color _backgroundColor = Color.black;
 
         [Inject] private IGameDisplayConfiguration _displayConfig;
-        [Inject] private IGraphicsQuality _quality;
 
         private Camera _mainCamera;
         private Camera _captureCamera;
@@ -45,6 +42,15 @@ namespace BalloonParty.Display
         // Bumped once per unique capture; consumers gate rebuild work on this instead of
         // re-deriving from their own cadence.
         internal int ContentVersion { get; private set; }
+
+        /// <summary>The share of the screen's resolution the capture starts from, before its downscale.</summary>
+        internal float ResolutionScale { get; set; } = 1f;
+
+        /// <summary>How many times longer than its settings say it waits between captures.</summary>
+        internal float RefreshScale { get; set; } = 1f;
+
+        /// <summary>Stops capturing; the last capture stays.</summary>
+        internal bool Paused { get; set; }
 
         private void Awake()
         {
@@ -80,10 +86,7 @@ namespace BalloonParty.Display
             // display refresh — a 120 Hz panel would otherwise double this chain's GPU cost.
             // Unscaled so cadence keeps refreshing during pause/slow-mo, same as the old frame count did.
             var captureInterval = CaptureInterval();
-            var shouldRender = _consumers > 0 && _captureAccumulator >= captureInterval;
-#if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
-            shouldRender &= (BalloonParty.Cheats.CheatState.PerfOff & BalloonParty.Cheats.PerfOff.Capture) == 0;
-#endif
+            var shouldRender = !Paused && _consumers > 0 && _captureAccumulator >= captureInterval;
 
             if (shouldRender)
             {
@@ -112,11 +115,11 @@ namespace BalloonParty.Display
             }
         }
 
-        int ICadencedEffect.BlitWeight => 3;
-
-        void ICadencedEffect.ApplyPhaseOffset(float offset01)
+        /// <summary>Puts the capture <paramref name="share" /> (0 to 1) of the way to its next render, so effects that
+        /// render on a timer can be spread over different frames.</summary>
+        internal void SetRenderPhase(float share)
         {
-            _captureAccumulator = offset01 * CaptureInterval();
+            _captureAccumulator = share * CaptureInterval();
         }
 
         internal void Acquire()
@@ -165,17 +168,16 @@ namespace BalloonParty.Display
             _captureCamera.backgroundColor = background;
         }
 
-        // A lower graphics quality waits longer between captures, and so between the GI's refreshes.
         private float CaptureInterval()
         {
-            return _displayConfig.SceneCaptureFrameInterval / 60f * (_quality?.Tier.RefreshScale ?? 1f);
+            return _displayConfig.SceneCaptureFrameInterval / 60f * RefreshScale;
         }
 
         private void EnsureTexture()
         {
-            var size = ScreenBuffer.Size(Mathf.Max(2, _displayConfig.SceneCaptureDownscale), _quality);
-            var width = size.x;
-            var height = size.y;
+            var downscale = Mathf.Max(2, _displayConfig.SceneCaptureDownscale);
+            var width = Mathf.Max(1, (int)(Screen.width * ResolutionScale) / downscale);
+            var height = Mathf.Max(1, (int)(Screen.height * ResolutionScale) / downscale);
 
             if (_texture != null && _texture.width == width && _texture.height == height)
             {

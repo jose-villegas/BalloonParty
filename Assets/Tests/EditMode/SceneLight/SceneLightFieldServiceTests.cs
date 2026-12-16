@@ -1,11 +1,9 @@
-using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.SceneLight;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using VContainer.Unity;
 using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Tests.SceneLight
@@ -24,7 +22,7 @@ namespace BalloonParty.Tests.SceneLight
         // A colour no render writes: while it is there, the field hasn't been drawn again.
         private static readonly Color Marker = new(0.25f, 0.75f, 0.125f, 0.5f);
 
-        private IGameDisplayConfiguration _display;
+        private Vector2 _view;
         private ISceneLightFieldSettings _settings;
         private SceneLightFieldService _field;
 
@@ -32,8 +30,7 @@ namespace BalloonParty.Tests.SceneLight
         public void SetUp()
         {
             Assume.That(LightPictures.CanDraw, "needs a graphics device");
-            _display = Substitute.For<IGameDisplayConfiguration>();
-            _display.GetOrthogonalSize().Returns(5f);
+            _view = new Vector2(6f, 10f);
             _settings = Substitute.For<ISceneLightFieldSettings>();
             _settings.TexelsPerUnit.Returns(8);
             _settings.ColorDownscale.Returns(2);
@@ -217,6 +214,24 @@ namespace BalloonParty.Tests.SceneLight
         }
 
         [Test]
+        public void ARefreshScale_WaitsThatMuchLongerBetweenRenders()
+        {
+            _settings.FieldFrameInterval.Returns(6);
+            _field.RefreshScale = 2f;
+            var light = new Light(Vector3.zero);
+            _field.RegisterLight(light);
+            Tick();
+            Mark();
+
+            light.Intensity = 1f;
+            Tick(0.15f, 0.15f);
+            Assert.That(IsMarked(), Is.True, "0.15 seconds, of the 0.1 at 60 frames a second times 2");
+
+            Tick(0.06f, 0.06f);
+            Assert.That(IsMarked(), Is.False, "0.21 seconds");
+        }
+
+        [Test]
         public void MoreLightsThanFit_DropsTheLast_AndWarnsOnce()
         {
             _settings.MaxLights.Returns(2);
@@ -243,7 +258,7 @@ namespace BalloonParty.Tests.SceneLight
             Tick();
             var before = FieldTexture().height;
 
-            _display.GetOrthogonalSize().Returns(10f);
+            _view *= 2f;
             Tick();
 
             Assert.That(FieldTexture().height, Is.EqualTo(before * 2));
@@ -269,14 +284,14 @@ namespace BalloonParty.Tests.SceneLight
         {
             _field.Flash(Vector3.zero, 1.5f, 2f, 0.1f);
 
-            _field.Tick(0.06f, 0.06f);
-            _field.Tick(0.06f, 0.06f);
+            Tick(0.06f, 0.06f);
+            Tick(0.06f, 0.06f);
             Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "0.06 seconds in");
 
-            _field.Tick(0f, 5f);
+            Tick(0f, 5f);
             Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "paused: real time passes, game time doesn't");
 
-            _field.Tick(0.06f, 0.06f);
+            Tick(0.06f, 0.06f);
             Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f), "0.12 seconds in");
         }
 
@@ -285,10 +300,10 @@ namespace BalloonParty.Tests.SceneLight
         {
             _field.Flash(Vector3.zero, 1.5f, 2f, 0.1f);
 
-            _field.Tick(3f, 3f);
+            Tick(3f, 3f);
             Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f));
 
-            _field.Tick(3f, 3f);
+            Tick(3f, 3f);
             Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
         }
 
@@ -300,7 +315,7 @@ namespace BalloonParty.Tests.SceneLight
             _field.Flash(new Vector3(2f, 0f), 1f, 2f, 0.3f);
             Tick();
 
-            _field.Tick(0.2f, 0.2f);
+            Tick(0.2f, 0.2f);
 
             Assert.That(Field(new Vector2(-2f, 0f)).r, Is.EqualTo(0f).Within(1e-3f), "the short one");
             Assert.That(Field(new Vector2(2f, 0f)).r, Is.GreaterThan(1f), "the long one");
@@ -324,9 +339,7 @@ namespace BalloonParty.Tests.SceneLight
 
         private SceneLightFieldService CreateField()
         {
-            var field = new SceneLightFieldService(_display, _settings, null);
-            ((IStartable)field).Start();
-            return field;
+            return new SceneLightFieldService(_settings);
         }
 
         private void AssertDraws(System.Action change, string what)
@@ -340,7 +353,12 @@ namespace BalloonParty.Tests.SceneLight
 
         private void Tick()
         {
-            ((ITickable)_field).Tick();
+            Tick(1f, 1f);
+        }
+
+        private void Tick(float deltaTime, float unscaledDeltaTime)
+        {
+            _field.Tick(_view, deltaTime, unscaledDeltaTime);
         }
 
         private void Mark()
@@ -365,8 +383,7 @@ namespace BalloonParty.Tests.SceneLight
 
         private Color At(RenderTexture texture, Vector2 world)
         {
-            var view = _display.ViewSize();
-            return LightPictures.Read(texture, world.x / view.x + 0.5f, world.y / view.y + 0.5f);
+            return LightPictures.Read(texture, world.x / _view.x + 0.5f, world.y / _view.y + 0.5f);
         }
     }
 }

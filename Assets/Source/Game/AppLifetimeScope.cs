@@ -98,8 +98,9 @@ namespace BalloonParty.Game
             // resolve here (found in the prefab hierarchy) and persist because this scope does. Scene scopes
             // resolve them from this parent instead of each owning a camera.
             builder.RegisterComponentInHierarchy<OrthogonalSizeCameraController>();
-            builder.RegisterComponentInHierarchy<SceneCaptureService>().AsSelf().As<ICadencedEffect>();
+            builder.RegisterComponentInHierarchy<SceneCaptureService>();
             builder.RegisterComponentInHierarchy<ScreenSpaceLightService>();
+            builder.RegisterEntryPoint<SceneCaptureDriver>();
             builder.RegisterComponentInHierarchy<CameraBackgroundTint>();
             builder.RegisterComponentInHierarchy<CinematicCameraView>();
             builder.RegisterComponentInHierarchy<CameraShakeView>();

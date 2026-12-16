@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Disturbance;
-using BalloonParty.Shared.Quality;
 using UnityEngine;
-using VContainer.Unity;
 
 namespace BalloonParty.Shared.SceneLight
 {
@@ -31,7 +26,7 @@ namespace BalloonParty.Shared.SceneLight
     ///     for the RT to resolve (sub-texel drift, a converged fade tail) — so "changed" means changed by
     ///     more than the field's own resolution, not merely written.
     /// </summary>
-    internal class SceneLightFieldService : IStartable, ITickable, IDisposable, ICadencedEffect
+    internal class SceneLightFieldService : IDisposable
     {
         // The accumulate shader's MAX_STAMPS: the compile-time size of its stamp arrays, so the batch
         // arrays here match it and the configured MaxLights is clamped to it (raising the runtime cap past
@@ -54,9 +49,7 @@ namespace BalloonParty.Shared.SceneLight
         private static readonly int StampColorsId = Shader.PropertyToID("_StampColors");
         private static readonly int StampTagsId = Shader.PropertyToID("_StampTags");
 
-        private readonly IGameDisplayConfiguration _displayConfig;
         private readonly ISceneLightFieldSettings _settings;
-        private readonly IGraphicsQuality _quality;
         private readonly SceneLightFieldResources _resources = new();
         private readonly List<Registration> _lights = new();
         private readonly Vector4[] _batchCenters = new Vector4[ShaderStampCapacity];
@@ -77,7 +70,7 @@ namespace BalloonParty.Shared.SceneLight
         private readonly Vector4[] _renderedColors = new Vector4[ShaderStampCapacity];
         private readonly float[] _renderedTags = new float[ShaderStampCapacity];
 
-        private DisturbanceFieldCoordinates _coords;
+        private LightFieldArea _area;
         private int _maxLights;
         private float _stampAspect = 1f;
         private float _epsilonX;
@@ -94,26 +87,13 @@ namespace BalloonParty.Shared.SceneLight
 
         internal RenderTexture FieldTexture => _resources.FieldTexture;
 
-        internal SceneLightFieldService(
-            IGameDisplayConfiguration displayConfig, ISceneLightFieldSettings settings, IGraphicsQuality quality)
+        /// <summary>How many times longer than its settings say the field waits between renders, for a device that
+        /// can't afford them as often.</summary>
+        internal float RefreshScale { get; set; } = 1f;
+
+        internal SceneLightFieldService(ISceneLightFieldSettings settings)
         {
-            _displayConfig = displayConfig;
             _settings = settings;
-            _quality = quality;
-        }
-
-        void IStartable.Start()
-        {
-            _maxLights = Mathf.Clamp(_settings.MaxLights, 1, ShaderStampCapacity);
-            Measure();
-            _resources.Initialize(
-                _coords.Width, _coords.Height, _settings.ColorDownscale,
-                _settings.FillShader, _settings.AccumulateShader, _settings.GradientShader);
-        }
-
-        void ITickable.Tick()
-        {
-            Tick(Time.deltaTime, Time.unscaledDeltaTime);
         }
 
         void IDisposable.Dispose()
@@ -124,13 +104,16 @@ namespace BalloonParty.Shared.SceneLight
             _resources.Dispose();
         }
 
-        int ICadencedEffect.BlitWeight => 2;
-
-        void ICadencedEffect.ApplyPhaseOffset(float offset01)
+        /// <summary>Puts the field <paramref name="share" /> (0 to 1) of the way to its next render, so effects that
+        /// render on a timer can be spread over different frames.</summary>
+        internal void SetRenderPhase(float share)
         {
-            _renderAccumulator = offset01 * RenderInterval();
+            _renderAccumulator = share * RenderInterval();
         }
 
+        /// <summary>Call once a frame: ends the flashes that are over and draws the field if a light has changed.</summary>
+        /// <param name="viewSize">The world size the field covers, centred on the origin; another one than last time
+        /// builds it again.</param>
         // Re-renders the field's pipeline only when a registered light changed AND the cadence cap (see
         // FieldFrameInterval) allows it — a fast-moving light would otherwise dirty the field every frame,
         // running the pipeline at the display's full refresh rate for identical visuals. An idle scene
@@ -138,18 +121,13 @@ namespace BalloonParty.Shared.SceneLight
         // freshly built batch is also compared against the one last sent to the GPU (BatchUnchanged) — a
         // write the RT's texel resolution can't distinguish (sub-texel drift, a converged fade tail) is
         // absorbed rather than paying for a visually identical re-render.
-        internal void Tick(float deltaTime, float unscaledDeltaTime)
+        internal void Tick(Vector2 viewSize, float deltaTime, float unscaledDeltaTime)
         {
             EndFlashes(deltaTime);
 
-            if (_coords != null && _coords.ViewSize != _displayConfig.ViewSize())
+            if (_area == null || _area.Size != viewSize)
             {
-                Measure();
-                _resources.Resize(_coords.Width, _coords.Height, _settings.ColorDownscale);
-
-                // Nothing rendered yet at this size, so this tick renders whatever its gates say.
-                _fieldOn = false;
-                _renderedCount = -1;
+                Cover(viewSize);
             }
 
             // FieldFrameInterval is authored as "every N frames at 60 fps"; reinterpreted here as seconds
@@ -267,10 +245,9 @@ namespace BalloonParty.Shared.SceneLight
             }
         }
 
-        // A lower graphics quality waits longer between the field's renders.
         private float RenderInterval()
         {
-            return _settings.FieldFrameInterval / 60f * (_quality?.Tier.RefreshScale ?? 1f);
+            return _settings.FieldFrameInterval / 60f * RefreshScale;
         }
 
         // A light turned on or off, or one that has changed since the last render.
@@ -315,11 +292,11 @@ namespace BalloonParty.Shared.SceneLight
 
                 var light = registration.Light;
                 // A stamp is a capsule: xy = start UV, zw = end UV. Point light ⇒ end == start.
-                var startUV = _coords.WorldToUV(light.Position);
-                var endUV = _coords.WorldToUV(light.EndPosition);
+                var startUV = _area.WorldToUV(light.Position);
+                var endUV = _area.WorldToUV(light.EndPosition);
                 _batchCenters[count] = new Vector4(startUV.x, startUV.y, endUV.x, endUV.y);
-                _batchRadii[count] = _coords.WorldRadiusToUV(light.Radius);
-                _batchEndRadii[count] = _coords.WorldRadiusToUV(light.EndRadius);
+                _batchRadii[count] = _area.LengthToUV(light.Radius);
+                _batchEndRadii[count] = _area.LengthToUV(light.EndRadius);
                 _batchMagnitudes[count] = light.Intensity;
                 _batchFalloffs[count] = light.FalloffPower;
                 _batchColors[count] = light.Tint.Color;
@@ -414,34 +391,43 @@ namespace BalloonParty.Shared.SceneLight
             _warnedOverflow = true;
         }
 
-        // The field covers the camera's view on the screen as it is now.
-        private void Measure()
+        private void Cover(Vector2 viewSize)
         {
-            _coords = new DisturbanceFieldCoordinates(_displayConfig, _settings.TexelsPerUnit);
+            var isFirst = _area == null;
+            _area = new LightFieldArea(viewSize, _settings.TexelsPerUnit);
+            if (isFirst)
+            {
+                _maxLights = Mathf.Clamp(_settings.MaxLights, 1, ShaderStampCapacity);
+                _resources.Initialize(
+                    _area.Width, _area.Height, _settings.ColorDownscale,
+                    _settings.FillShader, _settings.AccumulateShader, _settings.GradientShader);
+            }
+            else
+            {
+                _resources.Resize(_area.Width, _area.Height, _settings.ColorDownscale);
+            }
 
             // UV space is normalised per-axis over a non-square field, so the accumulate shader corrects
             // the vertical delta by this ratio to keep a radius circular in world space.
-            _stampAspect = _coords.Bounds.height / _coords.Bounds.width;
+            _stampAspect = _area.Size.y / _area.Size.x;
 
             // Half a texel per axis: a stamp delta below this can't move the rendered RT, so
             // BatchUnchanged treats it as unchanged rather than paying for an invisible re-render.
-            _epsilonX = 0.5f / _coords.Width;
-            _epsilonY = 0.5f / _coords.Height;
+            _epsilonX = 0.5f / _area.Width;
+            _epsilonY = 0.5f / _area.Height;
 
             // Radii are scalar UV (not per-axis), so use the conservative (finer) axis.
             _epsilonRadius = Mathf.Min(_epsilonX, _epsilonY);
-            PushGlobalBounds();
+            Shader.SetGlobalVector(BoundsMinId, _area.Min);
+            Shader.SetGlobalVector(BoundsSizeId, _area.Size);
 
-            // Texel size lets the include point-sample A (the palette index) at a texel centre — the
-            // channel is bilinear like R/GB, so an interpolated index would decode to a wrong colour.
-            Shader.SetGlobalVector(TexelSizeId, new Vector4(1f / _coords.Width, 1f / _coords.Height, 0f, 0f));
-        }
+            // Texel size lets the include point-sample A (the tag) at a texel centre — the
+            // channel is bilinear like R/GB, so an interpolated tag would decode to a wrong one.
+            Shader.SetGlobalVector(TexelSizeId, new Vector4(1f / _area.Width, 1f / _area.Height, 0f, 0f));
 
-        private void PushGlobalBounds()
-        {
-            var bounds = _coords.Bounds;
-            Shader.SetGlobalVector(BoundsMinId, new Vector4(bounds.xMin, bounds.yMin, 0f, 0f));
-            Shader.SetGlobalVector(BoundsSizeId, new Vector4(bounds.width, bounds.height, 0f, 0f));
+            // Nothing rendered yet at this size, so this tick renders whatever its gates say.
+            _fieldOn = false;
+            _renderedCount = -1;
         }
 
         private sealed class Registration

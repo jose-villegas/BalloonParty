@@ -71,11 +71,9 @@ namespace BalloonParty.Tests.Item
             var palette = Substitute.For<IGamePalette>();
             palette.IsRainbow(GamePalette.RainbowColorId).Returns(true);
 
-            // A real service (RegisterLight only lists + subscribes — no RT before Start), so the
+            // A real service (RegisterLight only lists — no RT before its first Tick), so the
             // per-jump light path exercises without a full render setup.
-            var lightField = new SceneLightFieldService(
-                Substitute.For<IGameDisplayConfiguration>(),
-                Substitute.For<ISceneLightFieldSettings>(), null);
+            var lightField = new SceneLightFieldService(Substitute.For<ISceneLightFieldSettings>());
 
             _handler = new LightningItemHandler(
                 itemConfig,
@@ -224,9 +222,7 @@ namespace BalloonParty.Tests.Item
             dispatcher.When(d => d.Dispatch(Arg.Any<ActorHitMessage>()))
                 .Do(ci => published.Add(ci.Arg<ActorHitMessage>()));
 
-            var lightField = new SceneLightFieldService(
-                Substitute.For<IGameDisplayConfiguration>(),
-                Substitute.For<ISceneLightFieldSettings>(), null);
+            var lightField = new SceneLightFieldService(Substitute.For<ISceneLightFieldSettings>());
             var handler = new LightningItemHandler(
                 itemConfig, dispatcher, Substitute.For<IGamePalette>(), _grid, new PoolManager(), lightField);
 

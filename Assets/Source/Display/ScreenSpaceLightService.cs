@@ -53,6 +53,9 @@ namespace BalloonParty.Display
 
         internal RenderTexture LightTexture => _workTarget;
 
+        /// <summary>Multiplies the settings' shadow strength: the time of day's deeper shadows at night.</summary>
+        internal float ShadowStrengthScale { get; set; } = 1f;
+
         private void Awake()
         {
             _camera = GetComponent<Camera>();
@@ -243,10 +246,9 @@ namespace BalloonParty.Display
 
             _overlayMaterial.SetColor(ShadowTintId, _settings.ShadowTint);
 
-            // Night mode deepens/lightens the shadow with the time-of-day angle (scale is 1 when off, so
-            // this is the authored strength unchanged). Clamped so a >1 multiplier can't push past full.
+            // Clamped so a >1 scale can't push past full.
             _overlayMaterial.SetFloat(ShadowStrengthId,
-                Mathf.Clamp01(_settings.ShadowStrength * _lightRuntime.ShadowStrengthScale));
+                Mathf.Clamp01(_settings.ShadowStrength * ShadowStrengthScale));
 
             // Intensity coupling now lives per-fragment in the overlay via the field magnitude,
             // not here: bounce scales by the absolute local magnitude (field-off that equals
