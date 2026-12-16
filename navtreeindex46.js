@@ -1,5 +1,6 @@
 var NAVTREEINDEX46 =
 {
+"classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#adbea8c1eb12cf7454e7075ecbfbebbe3":[6,0,0,3,9,26,16],
 "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ade93678d434e8698681361eeea195248":[5,0,0,3,9,26,24],
 "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ade93678d434e8698681361eeea195248":[6,0,0,3,9,26,24],
 "classBalloonParty_1_1Configuration_1_1Level_1_1RangedLevelParameters.html#ae6b2f97066105dfba6ca65ce8838ab5f":[5,0,0,3,9,26,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX46 =
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#a9f046605f2b27e75d0011ed08ac9bee0":[6,0,0,3,32,13],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#aa548d53b279e7aa76cce5deaa8b54037":[5,0,0,3,32,11],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#aa548d53b279e7aa76cce5deaa8b54037":[6,0,0,3,32,11],
-"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[5,0,0,3,32,2],
-"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[6,0,0,3,32,2]
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[5,0,0,3,32,2]
 };

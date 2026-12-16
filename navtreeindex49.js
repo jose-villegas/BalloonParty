@@ -1,5 +1,6 @@
 var NAVTREEINDEX49 =
 {
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a42bfd9ab54ab54fff98f427c0549fc29":[6,0,0,3,43,11],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a47c27fb7212dde51b6c8ecede9b7ffd5":[5,0,0,3,43,14],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a47c27fb7212dde51b6c8ecede9b7ffd5":[6,0,0,3,43,14],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a7d5d8bbad33b2733ab94348d56f3a711":[5,0,0,3,43,8],
@@ -248,6 +249,5 @@ var NAVTREEINDEX49 =
 "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af82012d8392a6150c20da7366903d8c1":[6,0,0,4,6,19],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamper.html":[5,0,0,4,7],
 "classBalloonParty_1_1Display_1_1EffectsClearingStamper.html":[6,0,0,4,7],
-"classBalloonParty_1_1Display_1_1EffectsClearingStamper.html#a13e398d4024563fd9fa27312f3b77d7a":[5,0,0,4,7,9],
-"classBalloonParty_1_1Display_1_1EffectsClearingStamper.html#a13e398d4024563fd9fa27312f3b77d7a":[6,0,0,4,7,9]
+"classBalloonParty_1_1Display_1_1EffectsClearingStamper.html#a13e398d4024563fd9fa27312f3b77d7a":[5,0,0,4,7,9]
 };

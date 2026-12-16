@@ -160,8 +160,9 @@ var NAVTREEINDEX0 =
 "CameraVolumes_8cs.html":[7,0,16,11,0],
 "CannonHeadsUpRouter_8cs.html":[7,0,7,5,0,1],
 "CanvasCameraBinder_8cs.html":[7,0,20,14],
+"CanvasLeastHeight_8cs.html":[7,0,20,15],
 "CapCut_8cs.html":[7,0,14,1,3],
-"CardFit_8cs.html":[7,0,20,15],
+"CardFit_8cs.html":[7,0,20,16],
 "CardIconSpriteAssetBuilder_8cs.html":[7,0,6,15],
 "CardRevealBoardHold_8cs.html":[7,0,7,1,0],
 "CardRevealBuilder_8cs.html":[7,0,6,16],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoSoundRouter_8cs.html":[7,0,0,2,2],
 "DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10],
 "DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
-"DiscoWaveSettings_8cs.html":[7,0,3,0,7],
-"DiscoWaveView_8cs.html":[7,0,1,6,3]
+"DiscoWaveSettings_8cs.html":[7,0,3,0,7]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX84 =
 {
+"classBalloonParty_1_1Item_1_1ItemActivator.html#a5ee12c0ebec490b0610a2d80290ac199":[6,0,0,8,15,8],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a68bb69f1259d6e0b13a3c32a5da52872":[5,0,0,8,15,3],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a68bb69f1259d6e0b13a3c32a5da52872":[6,0,0,8,15,3],
 "classBalloonParty_1_1Item_1_1ItemActivator.html#a6c8ff2ad0965891ce8f32f608de2b2d4":[5,0,0,8,15,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX84 =
 "classBalloonParty_1_1Item_1_1LaserItemRotation.html":[6,0,0,8,24],
 "classBalloonParty_1_1Item_1_1LaserItemRotation.html#a0f53f58f57b776e5c08b2f8e0133faef":[5,0,0,8,24,21],
 "classBalloonParty_1_1Item_1_1LaserItemRotation.html#a0f53f58f57b776e5c08b2f8e0133faef":[6,0,0,8,24,21],
-"classBalloonParty_1_1Item_1_1LaserItemRotation.html#a116310b2388f6ed592fdad0ef0c91946":[5,0,0,8,24,31],
-"classBalloonParty_1_1Item_1_1LaserItemRotation.html#a116310b2388f6ed592fdad0ef0c91946":[6,0,0,8,24,31]
+"classBalloonParty_1_1Item_1_1LaserItemRotation.html#a116310b2388f6ed592fdad0ef0c91946":[5,0,0,8,24,31]
 };

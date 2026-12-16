@@ -1,10 +1,11 @@
 var NAVTREEINDEX5 =
 {
+"StubThermalSource_8cs.html":[7,0,16,13,2],
 "StudioIntroBuilder_8cs.html":[7,0,6,59],
 "StudioIntroView_8cs.html":[7,0,7,42],
 "TailGrowthConfig_8cs.html":[7,0,3,9,35],
 "TailGrowthMode_8cs.html":[7,0,3,9,36],
-"TapRelay_8cs.html":[7,0,20,25],
+"TapRelay_8cs.html":[7,0,20,26],
 "TelemetryEnvelopeSerializer_8cs.html":[7,0,7,11,28],
 "TelemetryEnvelope_8cs.html":[7,0,7,11,27],
 "TelemetryLogMenu_8cs.html":[7,0,6,60],
@@ -30,14 +31,14 @@ var NAVTREEINDEX5 =
 "TimeOfDayCheat_8cs.html":[7,0,2,25],
 "TimeOfDayClock_8cs.html":[7,0,16,12,6],
 "TimeOfDayCycle_8cs.html":[7,0,7,8,11],
-"TimeOfDayOrbit_8cs.html":[7,0,20,26],
+"TimeOfDayOrbit_8cs.html":[7,0,20,27],
 "TimeOfDayService_8cs.html":[7,0,16,12,7],
 "TimeOfDaySource_8cs.html":[7,0,3,5,36],
-"TimeOfDaySpecular_8cs.html":[7,0,20,27],
-"TimeOfDaySwap_8cs.html":[7,0,20,28],
-"TimeOfDayTint_8cs.html":[7,0,20,29],
-"TimeOfDayTurn_8cs.html":[7,0,20,30],
-"TimeOfDayVisibility_8cs.html":[7,0,20,31],
+"TimeOfDaySpecular_8cs.html":[7,0,20,28],
+"TimeOfDaySwap_8cs.html":[7,0,20,29],
+"TimeOfDayTint_8cs.html":[7,0,20,30],
+"TimeOfDayTurn_8cs.html":[7,0,20,31],
+"TimeOfDayVisibility_8cs.html":[7,0,20,32],
 "TimeScaleService_8cs.html":[7,0,16,8,5],
 "TimeScaleSource_8cs.html":[7,0,16,8,6],
 "TimerCatalog_8cs.html":[7,0,7,11,31],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumeController.html#aea1d94032df63fb00490cd544ef333ae":[6,0,0,0,7,5],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[5,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[6,0,0,0,8],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[5,0,0,0,8,6],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[6,0,0,0,8,6]
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[5,0,0,0,8,6]
 };

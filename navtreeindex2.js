@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IGraphicsQualityTier_8cs.html":[7,0,3,21],
 "IGraphicsQualityWatchSettings_8cs.html":[7,0,3,22],
 "IGraphicsQuality_8cs.html":[7,0,16,10,7],
 "IGridActorConfiguration_8cs.html":[7,0,3,6,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "LevelGenerator_8cs.html":[7,0,3,9,19],
 "LevelLabel_8cs.html":[7,0,20,8,3],
 "LevelMetricsSnapshot_8cs.html":[7,0,7,11,15],
-"LevelPacingConfiguration_8cs.html":[7,0,3,9,20],
-"LevelPacingCurvePanel_8cs.html":[7,0,6,32]
+"LevelPacingConfiguration_8cs.html":[7,0,3,9,20]
 };

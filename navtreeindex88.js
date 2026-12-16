@@ -1,5 +1,6 @@
 var NAVTREEINDEX88 =
 {
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a98c5af7bfbcfaadb91a0e28f785c3d4e":[6,0,0,8,5,10,99],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9a3ea765387439d22034faa2bb5abaf6":[5,0,0,8,5,10,27],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9a3ea765387439d22034faa2bb5abaf6":[6,0,0,8,5,10,27],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a9b8741cd8b26f7324b4cb888ed65dc62":[5,0,0,8,5,10,87],
@@ -248,6 +249,5 @@ var NAVTREEINDEX88 =
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#ad712392eaf75125b8e23e0e6243ea428":[6,0,0,8,5,12,44],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#adbe653097facb4a7609d528a46b07fcc":[5,0,0,8,5,12,1],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#adbe653097facb4a7609d528a46b07fcc":[6,0,0,8,5,12,1],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#adbe653097facb4a7609d528a46b07fcca0a86dddc699c7e6fe7f1e43153a5cbee":[5,0,0,8,5,12,1,1],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#adbe653097facb4a7609d528a46b07fcca0a86dddc699c7e6fe7f1e43153a5cbee":[6,0,0,8,5,12,1,1]
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemRangePreviewController.html#adbe653097facb4a7609d528a46b07fcca0a86dddc699c7e6fe7f1e43153a5cbee":[5,0,0,8,5,12,1,1]
 };

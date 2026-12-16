@@ -1,5 +1,6 @@
 var NAVTREEINDEX87 =
 {
+"classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#a78ce16ec6ad880c9ded677d6fcee4ad2":[6,0,0,8,25,7],
 "classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#a7b09f0cd0c25a1495cada69a8b271942":[5,0,0,8,25,14],
 "classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#a7b09f0cd0c25a1495cada69a8b271942":[6,0,0,8,25,14],
 "classBalloonParty_1_1Item_1_1PredictionSightSpiral.html#a9b2ab27497172b99135f15a5db74435d":[5,0,0,8,25,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX87 =
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a95aa3a223154afa044649c8f82fe894a":[6,0,0,8,5,10,85],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a963ab6cb61726207464f57c14fd55ddb":[5,0,0,8,5,10,97],
 "classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a963ab6cb61726207464f57c14fd55ddb":[6,0,0,8,5,10,97],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a98c5af7bfbcfaadb91a0e28f785c3d4e":[5,0,0,8,5,10,99],
-"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a98c5af7bfbcfaadb91a0e28f785c3d4e":[6,0,0,8,5,10,99]
+"classBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker.html#a98c5af7bfbcfaadb91a0e28f785c3d4e":[5,0,0,8,5,10,99]
 };

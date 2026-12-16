@@ -1,5 +1,6 @@
 var NAVTREEINDEX59 =
 {
+"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a50508760bf4f28fad36a0657976b22b1":[6,0,0,5,3,0,6],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a536f152c16a0d4644e80ad8007eb7235":[5,0,0,5,3,0,16],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a536f152c16a0d4644e80ad8007eb7235":[6,0,0,5,3,0,16],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a57fe45805bdb82357dbbf77a1c69b17d":[5,0,0,5,3,0,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX59 =
 "classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a69a100e97dda7fef2d188340531d7353":[6,0,0,5,39,12],
 "classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a6a391996893d3c08bc4a7721a8486af7":[5,0,0,5,39,19],
 "classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a6a391996893d3c08bc4a7721a8486af7":[6,0,0,5,39,19],
-"classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a6cf8a136428d257626b0bae3bb865362":[5,0,0,5,39,6],
-"classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a6cf8a136428d257626b0bae3bb865362":[6,0,0,5,39,6]
+"classBalloonParty_1_1Editor_1_1MushroomWallBaker.html#a6cf8a136428d257626b0bae3bb865362":[5,0,0,5,39,6]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"LevelPacingCurvePanel_8cs.html":[7,0,6,32],
 "LevelPacingMigrationTool_8cs.html":[7,0,6,33],
 "LevelPacingValidator_8cs.html":[7,0,3,9,21],
 "LevelPacingWindow_8cs.html":[7,0,6,34],
@@ -166,7 +167,7 @@ var NAVTREEINDEX3 =
 "PierceWallReachedMessage_8cs.html":[7,0,16,7,38],
 "PityRoll_8cs.html":[7,0,7,0,5],
 "PitySettings_8cs.html":[7,0,3,29],
-"PlainCounterDisplay_8cs.html":[7,0,20,18],
+"PlainCounterDisplay_8cs.html":[7,0,20,19],
 "PlatedBalloonModel_8cs.html":[7,0,1,2,18],
 "PlatedRewardSchedule_8cs.html":[7,0,1,3,11],
 "PlatedRewardTuning_8cs.html":[7,0,1,3,12],
@@ -184,8 +185,8 @@ var NAVTREEINDEX3 =
 "PoolableParticle_8cs.html":[7,0,16,9,8],
 "PopPulse_8cs.html":[7,0,3,0,29],
 "PopSheetLoader_8cs.html":[7,0,20,1,1],
-"PopupFloatTuning_8cs.html":[7,0,20,20],
-"PopupFloat_8cs.html":[7,0,20,19],
+"PopupFloatTuning_8cs.html":[7,0,20,21],
+"PopupFloat_8cs.html":[7,0,20,20],
 "PredictionSightProbe_8cs.html":[7,0,13,0],
 "PredictionSightSpiral_8cs.html":[7,0,9,28],
 "PredictionTraceCalculator_8cs.html":[7,0,13,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "RangedFloat_8cs.html":[7,0,3,11,1],
 "RangedInt_8cs.html":[7,0,3,11,2],
 "RangedLevelParameters_8cs.html":[7,0,3,9,27],
-"ReactiveBinderRegistration_8cs.html":[7,0,20,0,2],
-"ReactiveCounterLabel_8cs.html":[7,0,20,21]
+"ReactiveBinderRegistration_8cs.html":[7,0,20,0,2]
 };

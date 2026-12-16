@@ -1,5 +1,6 @@
 var NAVTREEINDEX16 =
 {
+"classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a18289ad7e87813895b406183b2eb13fe":[6,0,0,1,1,21,15],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a18c808ec297606031bdd2b5c6e54fd26":[5,0,0,1,1,21,22],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a18c808ec297606031bdd2b5c6e54fd26":[6,0,0,1,1,21,22],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a1cdff304197f1dda7798759cc5cdbf3c":[5,0,0,1,1,21,24],
@@ -248,6 +249,5 @@ var NAVTREEINDEX16 =
 "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a0bc74e77665003fd9f1c9f270d25c8fa":[6,0,0,1,1,28,16],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a11f4c0aee35d032feb96210d5fb3d599":[5,0,0,1,1,28,21],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a11f4c0aee35d032feb96210d5fb3d599":[6,0,0,1,1,28,21],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a14f4297db15e63a844973e7a14f755d9":[5,0,0,1,1,28,20],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a14f4297db15e63a844973e7a14f755d9":[6,0,0,1,1,28,20]
+"classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html#a14f4297db15e63a844973e7a14f755d9":[5,0,0,1,1,28,20]
 };

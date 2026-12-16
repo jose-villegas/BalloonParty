@@ -1,5 +1,6 @@
 var NAVTREEINDEX58 =
 {
+"classBalloonParty_1_1Editor_1_1LevelPacingMigrationTool.html#ad8eba2fa0d85dbb9710095c85cd9e8c1":[6,0,0,5,31,1],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html":[5,0,0,5,32],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html":[6,0,0,5,32],
 "classBalloonParty_1_1Editor_1_1LevelPacingWindow.html#a0193dd6048483693185395a1e12ba25e":[5,0,0,5,32,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX58 =
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a487ff91e052120a8f19226f0b622cf1f":[6,0,0,5,3,0,17],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a4e438e04bb4c6ff0920ff6c8e38d668c":[5,0,0,5,3,0,18],
 "classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a4e438e04bb4c6ff0920ff6c8e38d668c":[6,0,0,5,3,0,18],
-"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a50508760bf4f28fad36a0657976b22b1":[5,0,0,5,3,0,6],
-"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a50508760bf4f28fad36a0657976b22b1":[6,0,0,5,3,0,6]
+"classBalloonParty_1_1Editor_1_1Maps_1_1GameRenderMapsWindow.html#a50508760bf4f28fad36a0657976b22b1":[5,0,0,5,3,0,6]
 };

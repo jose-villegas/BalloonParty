@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DiscoWaveView_8cs.html":[7,0,1,6,3],
 "DiscoWave_8cs.html":[7,0,1,3,1],
 "DisturbanceFieldCoordinates_8cs.html":[7,0,16,3,0],
 "DisturbanceFieldResources_8cs.html":[7,0,16,3,1],
@@ -27,7 +28,7 @@ var NAVTREEINDEX1 =
 "EnumIndexedDrawer_8cs.html":[7,0,6,23],
 "ExtraColorLevelSettings_8cs.html":[7,0,3,9,6],
 "FPSCounter_8cs.html":[7,0,16,2,1],
-"FadeImage_8cs.html":[7,0,20,16],
+"FadeImage_8cs.html":[7,0,20,17],
 "FailureOffers_8cs.html":[7,0,7,9,3],
 "FireBestShotCheat_8cs.html":[7,0,2,11],
 "FlightMetricsSnapshot_8cs.html":[7,0,7,11,6],
@@ -62,7 +63,7 @@ var NAVTREEINDEX1 =
 "FormationTemplate_8cs.html":[7,0,3,0,11],
 "FormationTube_8cs.html":[7,0,1,1,9],
 "FormationTurner_8cs.html":[7,0,1,1,10],
-"FormattedLabel_8cs.html":[7,0,20,17],
+"FormattedLabel_8cs.html":[7,0,20,18],
 "FrameBreakdown_8cs.html":[7,0,6,9,0],
 "FrameDebuggerDumper_8cs.html":[7,0,6,2,0],
 "FrameDebuggerEventReader_8cs.html":[7,0,6,2,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX1 =
 "IGraphicsQualityDetectionSettings_8cs.html":[7,0,3,19],
 "IGraphicsQualitySelection_8cs.html":[7,0,16,10,8],
 "IGraphicsQualitySettings_8cs.html":[7,0,3,20],
-"IGraphicsQualityStore_8cs.html":[7,0,16,10,9],
-"IGraphicsQualityTier_8cs.html":[7,0,3,21]
+"IGraphicsQualityStore_8cs.html":[7,0,16,10,9]
 };

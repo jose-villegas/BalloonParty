@@ -1,5 +1,6 @@
 var NAVTREEINDEX72 =
 {
+"classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#a4458b1f00970dfd0c02e4f931565f8ad":[6,0,0,6,34,3],
 "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#a5867b5fb4fca2511d51f2f61e1adcd47":[5,0,0,6,34,1],
 "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#a5867b5fb4fca2511d51f2f61e1adcd47":[6,0,0,6,34,1],
 "classBalloonParty_1_1Game_1_1LaunchPlayTrigger.html#a5d58c54e70982ace2ac4781b6e014274":[5,0,0,6,34,4],
@@ -248,6 +249,5 @@ var NAVTREEINDEX72 =
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#ae56c66649f89c03be9e7051ed45b0351":[6,0,0,6,7,8,10],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#aebd30a5fc8934a4b7952b13ec0528413":[5,0,0,6,7,8,12],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1ScoreboardView.html#aebd30a5fc8934a4b7952b13ec0528413":[6,0,0,6,7,8,12],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html":[5,0,0,6,8,0],
-"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html":[6,0,0,6,8,0]
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html":[5,0,0,6,8,0]
 };

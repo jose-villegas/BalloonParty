@@ -1,5 +1,6 @@
 var NAVTREEINDEX81 =
 {
+"classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a7f3190aafd05bab5c45477bc9b521a59":[6,0,0,6,11,13,5],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a97309bf697b759104e5cd015c3241c86":[5,0,0,6,11,13,11],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a97309bf697b759104e5cd015c3241c86":[6,0,0,6,11,13,11],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#a9802a5192ebb9ee6c1b0ddf1cde62ae9":[5,0,0,6,11,13,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX81 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a6de5990f8663f490ea1fc3e5b1a10f64":[6,0,0,6,11,22,0],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a776e9b1782d4f08576db78343d4f45c2":[5,0,0,6,11,22,5],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a776e9b1782d4f08576db78343d4f45c2":[6,0,0,6,11,22,5],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a83b54a86420db91f4d13234f0e49f2c5":[5,0,0,6,11,22,17],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a83b54a86420db91f4d13234f0e49f2c5":[6,0,0,6,11,22,17]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1TelemetryEnvelopeSerializer.html#a83b54a86420db91f4d13234f0e49f2c5":[5,0,0,6,11,22,17]
 };

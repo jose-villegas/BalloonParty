@@ -1,5 +1,6 @@
 var NAVTREEINDEX73 =
 {
+"classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html":[6,0,0,6,8,0],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#a011c6d8b977beb71a1956c75e3c114e5":[5,0,0,6,8,0,7],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#a011c6d8b977beb71a1956c75e3c114e5":[6,0,0,6,8,0,7],
 "classBalloonParty_1_1Game_1_1Level_1_1BonusLevelCue.html#a03f98aeebae8c29bdf7c19b254a8a3e1":[5,0,0,6,8,0,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX73 =
 "classBalloonParty_1_1Game_1_1Level_1_1LevelDifficultyResolver.html#afe881b18f90cd3831e49e626a97c2123":[6,0,0,6,8,7,26],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html":[5,0,0,6,8,8],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html":[6,0,0,6,8,8],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a03617a92b186445d2b01aa1df0448a6e":[5,0,0,6,8,8,5],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a03617a92b186445d2b01aa1df0448a6e":[6,0,0,6,8,8,5]
+"classBalloonParty_1_1Game_1_1Level_1_1LevelTransitionController.html#a03617a92b186445d2b01aa1df0448a6e":[5,0,0,6,8,8,5]
 };

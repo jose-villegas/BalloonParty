@@ -1,5 +1,6 @@
 var NAVTREEINDEX47 =
 {
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[6,0,0,3,32,2],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#abb412053f4af3ab8662a06b28912d784":[5,0,0,3,32,10],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#abb412053f4af3ab8662a06b28912d784":[6,0,0,3,32,10],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#abfdf456568b064ff5a8417957b0ca29a":[5,0,0,3,32,17],
@@ -248,6 +249,5 @@ var NAVTREEINDEX47 =
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa12f42883b247ee14cc0aaf555b1a834":[6,0,0,3,35,38],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[5,0,0,3,35,50],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[6,0,0,3,35,50],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa52728e1d153c357e9b8611c675d7909":[5,0,0,3,35,46],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa52728e1d153c357e9b8611c675d7909":[6,0,0,3,35,46]
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa52728e1d153c357e9b8611c675d7909":[5,0,0,3,35,46]
 };

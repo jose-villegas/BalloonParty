@@ -1,10 +1,11 @@
 var NAVTREEINDEX4 =
 {
+"ReactiveCounterLabel_8cs.html":[7,0,20,22],
 "ReactivePropertyBinder_8cs.html":[7,0,20,0,3],
 "ReadmeShotCapture_8cs.html":[7,0,6,47],
 "RecordField_8cs.html":[7,0,20,10,7],
 "RecordKind_8cs.html":[7,0,7,11,24],
-"RectAnchorMath_8cs.html":[7,0,20,22],
+"RectAnchorMath_8cs.html":[7,0,20,23],
 "RejectedBalloonEffect_8cs.html":[7,0,1,4,10],
 "ReleasePublisher_8cs.html":[7,0,6,4,0],
 "ReleaseUploadWindow_8cs.html":[7,0,6,4,1],
@@ -34,7 +35,7 @@ var NAVTREEINDEX4 =
 "RipeBubbleSettings_8cs.html":[7,0,3,0,31],
 "RipeFuseBeatMessage_8cs.html":[7,0,16,7,50],
 "RipeRoom_8cs.html":[7,0,1,0,18],
-"RollingCounterDisplay_8cs.html":[7,0,20,23],
+"RollingCounterDisplay_8cs.html":[7,0,20,24],
 "RollingTextAnimator_8cs.html":[7,0,16,0,1],
 "RunClock_8cs.html":[7,0,7,9,25],
 "RunConfig_8cs.html":[7,0,3,32],
@@ -50,7 +51,7 @@ var NAVTREEINDEX4 =
 "RunSeed_8cs.html":[7,0,7,9,32],
 "RunSnapshot_8cs.html":[7,0,7,9,33],
 "RunUpgrades_8cs.html":[7,0,7,12,5],
-"ScaleDownButton_8cs.html":[7,0,20,24],
+"ScaleDownButton_8cs.html":[7,0,20,25],
 "ScenarioContentRoot_8cs.html":[7,0,17,0,30],
 "ScenarioController_8cs.html":[7,0,7,8,10],
 "ScenarioGradeCheat_8cs.html":[7,0,2,20],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "StreakGrewMessage_8cs.html":[7,0,16,7,63],
 "StreakShieldRule_8cs.html":[7,0,16,50],
 "StrikethroughArrivedMessage_8cs.html":[7,0,16,7,64],
-"StringFormatExtensions_8cs.html":[7,0,16,4,19],
-"StubThermalSource_8cs.html":[7,0,16,13,2]
+"StringFormatExtensions_8cs.html":[7,0,16,4,19]
 };
