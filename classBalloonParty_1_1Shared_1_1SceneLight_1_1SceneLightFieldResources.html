@@ -119,7 +119,7 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLigh
 </div><!--header-->
 <div class="contents">
 
-<p>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the fill/accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a>'s per-tick logic — mirrors DisturbanceFieldResources.  
+<p>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>'s per-tick logic.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
@@ -131,14 +131,11 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:ac76763c62c231d0687c237a9ce615f9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad14fc521e82bbc9d755671e064b7640a" id="r_ad14fc521e82bbc9d755671e064b7640a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad14fc521e82bbc9d755671e064b7640a">Dispose</a> ()</td></tr>
 <tr class="separator:ad14fc521e82bbc9d755671e064b7640a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a59da51a5596da2a06a2a8abcdce4e7e7" id="r_a59da51a5596da2a06a2a8abcdce4e7e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59da51a5596da2a06a2a8abcdce4e7e7">Fill</a> ()</td></tr>
-<tr class="memdesc:a59da51a5596da2a06a2a8abcdce4e7e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pass 1 — clears the read buffer to the (constant, purely local) rest state (R = 0, GB = 0.5 neutral, A = 0) and swaps it in.  <br /></td></tr>
-<tr class="separator:a59da51a5596da2a06a2a8abcdce4e7e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a425f0cf127e09ae4ae1551ae9dd06bd5" id="r_a425f0cf127e09ae4ae1551ae9dd06bd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a425f0cf127e09ae4ae1551ae9dd06bd5">Gradient</a> ()</td></tr>
-<tr class="memdesc:a425f0cf127e09ae4ae1551ae9dd06bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pass 3 — recomputes GB from grad(R).  <br /></td></tr>
+<tr class="memdesc:a425f0cf127e09ae4ae1551ae9dd06bd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recomputes GB from grad(R).  <br /></td></tr>
 <tr class="separator:a425f0cf127e09ae4ae1551ae9dd06bd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80ebaa4b47e2e2dabf7d716c8bdd16ec" id="r_a80ebaa4b47e2e2dabf7d716c8bdd16ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80ebaa4b47e2e2dabf7d716c8bdd16ec">Initialize</a> (int width, int height, int colorDownscale, Shader fill, Shader accumulate, Shader gradient)</td></tr>
-<tr class="separator:a80ebaa4b47e2e2dabf7d716c8bdd16ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3863b07b7dbdccf0b002fa5271e58914" id="r_a3863b07b7dbdccf0b002fa5271e58914"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3863b07b7dbdccf0b002fa5271e58914">Initialize</a> (int width, int height, int colorDownscale, Shader accumulate, Shader gradient)</td></tr>
+<tr class="separator:a3863b07b7dbdccf0b002fa5271e58914"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a632ce8764dbdf6dce8b5f7f45276df9c" id="r_a632ce8764dbdf6dce8b5f7f45276df9c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a632ce8764dbdf6dce8b5f7f45276df9c">Resize</a> (int width, int height, int colorDownscale)</td></tr>
 <tr class="memdesc:a632ce8764dbdf6dce8b5f7f45276df9c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts the field over at another size, at rest until the next render fills it.  <br /></td></tr>
 <tr class="separator:a632ce8764dbdf6dce8b5f7f45276df9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -148,7 +145,7 @@ Properties</h2></td></tr>
 <tr class="memitem:a8842ab11e5c2e1d555f86bdbf976ebb3" id="r_a8842ab11e5c2e1d555f86bdbf976ebb3"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8842ab11e5c2e1d555f86bdbf976ebb3">AccumulateMaterial</a><code> [get]</code></td></tr>
 <tr class="separator:a8842ab11e5c2e1d555f86bdbf976ebb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2b651b14631c2fa809d2ea5251f1b591" id="r_a2b651b14631c2fa809d2ea5251f1b591"><td class="memItemLeft" align="right" valign="top">RenderTexture&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b651b14631c2fa809d2ea5251f1b591">ColorTexture</a><code> [get]</code></td></tr>
-<tr class="memdesc:a2b651b14631c2fa809d2ea5251f1b591"><td class="mdescLeft">&#160;</td><td class="mdescRight">What colour the local light is at each point: the tagged lights' blended palette colour times alpha, alpha the share of the local light that is tagged.  <br /></td></tr>
+<tr class="memdesc:a2b651b14631c2fa809d2ea5251f1b591"><td class="mdescLeft">&#160;</td><td class="mdescRight">What colour the local light is at each point: the coloured lights' blended colour times alpha, alpha the share of the local light that has a colour of its own.  <br /></td></tr>
 <tr class="separator:a2b651b14631c2fa809d2ea5251f1b591"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8cffe701886e49e80269f3760ff2446e" id="r_a8cffe701886e49e80269f3760ff2446e"><td class="memItemLeft" align="right" valign="top">static RenderTextureFormat&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8cffe701886e49e80269f3760ff2446e">FieldFormat</a><code> [get]</code></td></tr>
 <tr class="separator:a8cffe701886e49e80269f3760ff2446e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -178,6 +175,8 @@ Static Private Member Functions</h2></td></tr>
 <tr class="separator:af54b2f257a2096c7c76af8a091bd4e5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae7fc48e806045f5c28dd50e56c92bb92" id="r_ae7fc48e806045f5c28dd50e56c92bb92"><td class="memItemLeft" align="right" valign="top">static Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7fc48e806045f5c28dd50e56c92bb92">LoadMaterial</a> (Shader serialized, string shaderName)</td></tr>
 <tr class="separator:ae7fc48e806045f5c28dd50e56c92bb92"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a446adb9ce18c13c2a079147bc72465c3" id="r_a446adb9ce18c13c2a079147bc72465c3"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a446adb9ce18c13c2a079147bc72465c3">Release</a> (<a class="el" href="CardRevealBuilder_8cs.html#aef19bab18b9814edeef255c43e4f6bbc">Object</a> resource)</td></tr>
+<tr class="separator:a446adb9ce18c13c2a079147bc72465c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac2106f857edb34f3e7d7fe4b75df6987" id="r_ac2106f857edb34f3e7d7fe4b75df6987"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2106f857edb34f3e7d7fe4b75df6987">ReleaseRT</a> (ref RenderTexture rt)</td></tr>
 <tr class="separator:ac2106f857edb34f3e7d7fe4b75df6987"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -191,8 +190,6 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a4bcb0d1cab3687d5a7c2f5dd45d566b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa5fef14724d2ec48925661c160b704c3" id="r_aa5fef14724d2ec48925661c160b704c3"><td class="memItemLeft" align="right" valign="top">RenderTexture&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa5fef14724d2ec48925661c160b704c3">_fieldB</a></td></tr>
 <tr class="separator:aa5fef14724d2ec48925661c160b704c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:accf518b060c3e54334284e53139719d1" id="r_accf518b060c3e54334284e53139719d1"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#accf518b060c3e54334284e53139719d1">_fillMaterial</a></td></tr>
-<tr class="separator:accf518b060c3e54334284e53139719d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa2343b1e7f6d5210c725fbe057098bf6" id="r_aa2343b1e7f6d5210c725fbe057098bf6"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2343b1e7f6d5210c725fbe057098bf6">_gradientMaterial</a></td></tr>
 <tr class="separator:aa2343b1e7f6d5210c725fbe057098bf6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0169baa26820f696be2e569ce6b4e68" id="r_ab0169baa26820f696be2e569ce6b4e68"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab0169baa26820f696be2e569ce6b4e68">_readFromA</a> = true</td></tr>
@@ -212,7 +209,7 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a3188b8af3166f8253c205159ec94c492"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the fill/accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a>'s per-tick logic — mirrors DisturbanceFieldResources. </p>
+<div class="textblock"><p>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>'s per-tick logic. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a77a97f748c1f06476abbe4d1d731d8c3" name="a77a97f748c1f06476abbe4d1d731d8c3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a77a97f748c1f06476abbe4d1d731d8c3">&#9670;&#160;</a></span>BlitAndSwap()</h2>
@@ -380,26 +377,6 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a59da51a5596da2a06a2a8abcdce4e7e7" name="a59da51a5596da2a06a2a8abcdce4e7e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a59da51a5596da2a06a2a8abcdce4e7e7">&#9670;&#160;</a></span>Fill()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Shared.SceneLight.SceneLightFieldResources.Fill </td>
-          <td>(</td>
-          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Pass 1 — clears the read buffer to the (constant, purely local) rest state (R = 0, GB = 0.5 neutral, A = 0) and swaps it in. </p>
-<p>The field carries no ambient; consumers read the ambient direction/magnitude from the globals. Source is ignored. </p>
-
-</div>
-</div>
 <a id="a425f0cf127e09ae4ae1551ae9dd06bd5" name="a425f0cf127e09ae4ae1551ae9dd06bd5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a425f0cf127e09ae4ae1551ae9dd06bd5">&#9670;&#160;</a></span>Gradient()</h2>
 
@@ -415,13 +392,13 @@ Static Private Attributes</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Pass 3 — recomputes GB from grad(R). </p>
+<p>Recomputes GB from grad(R). </p>
 <p>No per-tick uniforms (texel size is fixed at init, blend thresholds default in the shader). </p>
 
 </div>
 </div>
-<a id="a80ebaa4b47e2e2dabf7d716c8bdd16ec" name="a80ebaa4b47e2e2dabf7d716c8bdd16ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80ebaa4b47e2e2dabf7d716c8bdd16ec">&#9670;&#160;</a></span>Initialize()</h2>
+<a id="a3863b07b7dbdccf0b002fa5271e58914" name="a3863b07b7dbdccf0b002fa5271e58914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3863b07b7dbdccf0b002fa5271e58914">&#9670;&#160;</a></span>Initialize()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -440,11 +417,6 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>colorDownscale</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">Shader</td>          <td class="paramname"><span class="paramname"><em>fill</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -509,6 +481,31 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a446adb9ce18c13c2a079147bc72465c3" name="a446adb9ce18c13c2a079147bc72465c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a446adb9ce18c13c2a079147bc72465c3">&#9670;&#160;</a></span>Release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void BalloonParty.Shared.SceneLight.SceneLightFieldResources.Release </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="CardRevealBuilder_8cs.html#aef19bab18b9814edeef255c43e4f6bbc">Object</a></td>          <td class="paramname"><span class="paramname"><em>resource</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -646,28 +643,6 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">RenderTexture BalloonParty.Shared.SceneLight.SceneLightFieldResources._fieldB</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="accf518b060c3e54334284e53139719d1" name="accf518b060c3e54334284e53139719d1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#accf518b060c3e54334284e53139719d1">&#9670;&#160;</a></span>_fillMaterial</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">Material BalloonParty.Shared.SceneLight.SceneLightFieldResources._fillMaterial</td>
         </tr>
       </table>
   </td>
@@ -876,7 +851,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>What colour the local light is at each point: the tagged lights' blended palette colour times alpha, alpha the share of the local light that is tagged. </p>
+<p>What colour the local light is at each point: the coloured lights' blended colour times alpha, alpha the share of the local light that has a colour of its own. </p>
 <p>Bound globally as <code>_SceneLightColorTex</code>. </p>
 
 </div>

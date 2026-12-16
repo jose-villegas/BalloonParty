@@ -1,0 +1,5 @@
+<map id="BalloonParty.Shared.TimeOfDay.ISceneLightRuntime" name="BalloonParty.Shared.TimeOfDay.ISceneLightRuntime">
+<area shape="rect" id="Node000001" title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time..." alt="" coords="5,5,200,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the only one to set it (AmbientLight)." alt="" coords="9,98,196,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,64,105,99,100,97,101,68"/>
+</map>

@@ -133,6 +133,9 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
+<tr class="memitem:a479421810d1e663d67a2a52547ad1f24" id="r_a479421810d1e663d67a2a52547ad1f24"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a479421810d1e663d67a2a52547ad1f24">CloudShadowGate</a><code> [get]</code></td></tr>
+<tr class="memdesc:a479421810d1e663d67a2a52547ad1f24"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much of the bounce light's shadow is lost where there is no cloud to land on: 1 = all of it, 0 = none.  <br /></td></tr>
+<tr class="separator:a479421810d1e663d67a2a52547ad1f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae7794a45f3fd46d68fdba330f625a2a" id="r_aae7794a45f3fd46d68fdba330f625a2a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae7794a45f3fd46d68fdba330f625a2a">Intensity</a><code> [get]</code></td></tr>
 <tr class="memdesc:aae7794a45f3fd46d68fdba330f625a2a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scales the light's contribution (diffuse contrast, specular brightness).  <br /></td></tr>
 <tr class="separator:aae7794a45f3fd46d68fdba330f625a2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -148,7 +151,7 @@ Properties</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Read-only ambient/main scene-light configuration — direction, colour, intensity. </p>
-<p>Replaces the former per-scene <code>SceneLightService</code> MonoBehaviour (see plan_lighting). The globals are pushed by <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the single writer of its shader globals (_SceneLightDir/_Sce...">BalloonParty.Shared.SceneLight.TimeOfDayService</a>, which also exposes the live values via <a class="el" href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html" title="Read surface for the LIVE ambient scene light — the current time-of-day state the runtime owner (Time...">BalloonParty.Shared.SceneLight.ISceneLightRuntime</a>. </p>
+<p>Replaces the former per-scene <code>SceneLightService</code> MonoBehaviour (see plan_lighting). The globals are pushed by <a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the only one to set it (AmbientLight).">BalloonParty.Shared.TimeOfDay.TimeOfDayService</a>, which also exposes the live values via <a class="el" href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html" title="Read surface for the LIVE ambient scene light — the current time-of-day state the runtime owner (Time...">BalloonParty.Shared.TimeOfDay.ISceneLightRuntime</a>. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a9c31b5060cef0316337700ebf13b1f28" name="a9c31b5060cef0316337700ebf13b1f28"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a9c31b5060cef0316337700ebf13b1f28">&#9670;&#160;</a></span>EvaluateColor()</h2>
@@ -173,6 +176,33 @@ Properties</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Property Documentation</h2>
+<a id="a479421810d1e663d67a2a52547ad1f24" name="a479421810d1e663d67a2a52547ad1f24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a479421810d1e663d67a2a52547ad1f24">&#9670;&#160;</a></span>CloudShadowGate</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Effects.ISceneLightSettings.CloudShadowGate</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much of the bounce light's shadow is lost where there is no cloud to land on: 1 = all of it, 0 = none. </p>
+<p>No effect when no cloud field is in the scene. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html#a5a1bbecf163313781d4a07f57404e117">BalloonParty.Configuration.Effects.SceneLightFieldSettings</a>.</p>
+
+</div>
+</div>
 <a id="aae7794a45f3fd46d68fdba330f625a2a" name="aae7794a45f3fd46d68fdba330f625a2a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aae7794a45f3fd46d68fdba330f625a2a">&#9670;&#160;</a></span>Intensity</h2>
 

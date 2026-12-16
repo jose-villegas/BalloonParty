@@ -86,10 +86,10 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html" target="_top" xlink:title="Owns the LIVE ambient scene light and is the single writer of its shader globals (_SceneLightDir/_Sce...">
-<polygon fill="white" stroke="#666666" points="397.62,-137.5 252.62,-137.5 252.62,-104 397.62,-104 397.62,-137.5"/>
-<text xml:space="preserve" text-anchor="start" x="260.62" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="325.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.TimeOfDayService</text>
+<g id="a_Node000009"><a xlink:href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html" target="_top" xlink:title="Owns the LIVE ambient scene light and is the only one to set it (AmbientLight).">
+<polygon fill="white" stroke="#666666" points="395.38,-137.5 254.88,-137.5 254.88,-104 395.38,-104 395.38,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="262.88" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="325.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.TimeOfDayService</text>
 </a>
 </g>
 </g>
@@ -124,7 +124,7 @@ var sectionId = 'dynsection-1';
 <g id="edge10_Node000009_Node000003" class="edge">
 <title>Node3&#45;&gt;Node9</title>
 <g id="a_edge10_Node000009_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M116.28,-158.46C152.94,-151.81 208.01,-141.82 252.25,-133.79"/>
+<path fill="none" stroke="#63b8ff" d="M115.99,-158.52C153.3,-151.75 209.86,-141.48 254.6,-133.37"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="115.76,-155 106.55,-160.23 117.01,-161.89 115.76,-155"/>
 </a>
 </g>
@@ -250,8 +250,8 @@ var sectionId = 'dynsection-1';
 <g id="edge8_Node000001_Node000009" class="edge">
 <title>Node9&#45;&gt;Node1</title>
 <g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M409.12,-123.53C436.8,-126.08 467.51,-130.71 494.75,-139 516.35,-145.57 538.87,-157.53 555.62,-167.57"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="409.63,-120.06 399.38,-122.71 409.05,-127.03 409.63,-120.06"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M407.24,-123.36C435.4,-125.87 466.9,-130.52 494.75,-139 516.35,-145.57 538.87,-157.53 555.62,-167.57"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="407.56,-119.87 397.31,-122.56 407,-126.85 407.56,-119.87"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="457.62" y="-142.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _service</text>
@@ -259,10 +259,10 @@ var sectionId = 'dynsection-1';
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
-<polygon fill="white" stroke="#666666" points="147.62,-85.5 2.62,-85.5 2.62,-52 147.62,-52 147.62,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="10.62" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="75.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.ISceneLightRuntime</text>
+<g id="a_Node000010"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
+<polygon fill="white" stroke="#666666" points="148,-85.5 2.25,-85.5 2.25,-52 148,-52 148,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="10.25" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.ISceneLightRuntime</text>
 </a>
 </g>
 </g>
@@ -270,18 +270,18 @@ var sectionId = 'dynsection-1';
 <g id="edge11_Node000009_Node000010" class="edge">
 <title>Node10&#45;&gt;Node9</title>
 <g id="a_edge11_Node000009_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M158.8,-86.09C189.01,-92.42 222.92,-99.53 252.13,-105.65"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="159.84,-82.73 149.34,-84.1 158.41,-89.58 159.84,-82.73"/>
+<path fill="none" stroke="#63b8ff" d="M159.38,-86.21C190.25,-92.68 224.91,-99.95 254.44,-106.14"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="160.18,-82.8 149.67,-84.17 158.74,-89.65 160.18,-82.8"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" target="_top" xlink:title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it.">
-<polygon fill="white" stroke="#666666" points="147.62,-137.5 2.62,-137.5 2.62,-104 147.62,-104 147.62,-137.5"/>
-<text xml:space="preserve" text-anchor="start" x="10.62" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="75.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.ITimeOfDayNight</text>
+<g id="a_Node000011"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" target="_top" xlink:title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it.">
+<polygon fill="white" stroke="#666666" points="145.38,-137.5 4.88,-137.5 4.88,-104 145.38,-104 145.38,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="12.88" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="75.12" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.ITimeOfDayNight</text>
 </a>
 </g>
 </g>
@@ -289,8 +289,8 @@ var sectionId = 'dynsection-1';
 <g id="edge12_Node000009_Node000011" class="edge">
 <title>Node11&#45;&gt;Node9</title>
 <g id="a_edge12_Node000009_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M159.2,-120.75C189.31,-120.75 223.05,-120.75 252.13,-120.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="159.37,-117.25 149.37,-120.75 159.37,-124.25 159.37,-117.25"/>
+<path fill="none" stroke="#63b8ff" d="M157.23,-120.75C188.65,-120.75 224.25,-120.75 254.48,-120.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="157.38,-117.25 147.38,-120.75 157.38,-124.25 157.38,-117.25"/>
 </a>
 </g>
 </g>

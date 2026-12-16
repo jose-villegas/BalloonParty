@@ -2,11 +2,11 @@
 <area shape="rect" id="Node000001" title="Night&#45;mode time&#45;of&#45;day driver: walks the ambient light direction around the circle as the player clim..." alt="" coords="689,147,876,192"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="63,11,148,39"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,16,238,8,333,4,438,4,542,15,607,27,634,37,666,55,696,76,723,99,766,147,760,146,719,103,693,80,664,60,632,42,606,32,542,20,438,10,333,9,239,14,164,20"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the single writer of its shader globals (_SceneLightDir/_Sce..." alt="" coords="342,232,536,277"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the only one to set it (AmbientLight)." alt="" coords="345,232,532,277"/>
 <area shape="poly" id="edge9_Node000009_Node000002" title=" " alt="" coords="145,45,207,80,261,110,313,145,337,167,412,232,407,232,334,171,310,149,259,115,204,85,146,50"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="66,181,145,208"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,190,689,170,688,175,161,195"/>
-<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="160,202,344,235,340,239,160,207"/>
+<area shape="poly" id="edge10_Node000009_Node000003" title=" " alt="" coords="160,202,347,236,343,240,160,207"/>
 <area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="336,62,542,106"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="551,108,666,136,698,146,692,147,664,141,551,113"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="390,130,488,158"/>
@@ -19,9 +19,9 @@
 <area shape="poly" id="edge13_Node000009_Node000007" title=" " alt="" coords="186,363,205,356,260,341,283,333,310,318,322,303,334,287,353,279,358,276,337,291,326,306,313,322,286,338,262,346,206,361,188,368"/>
 <area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html" title="Read surface of the player&#39;s progression through levels." alt="" coords="345,302,532,346"/>
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="547,307,607,292,664,269,692,252,718,231,760,193,764,191,722,235,695,256,666,274,608,297,549,313"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="550,248,608,241,664,228,707,211,744,193,749,191,709,215,666,233,609,246,551,254"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html" title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time..." alt="" coords="9,302,202,346"/>
-<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="216,298,344,274,339,276,218,303"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="9,232,202,277"/>
-<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="217,252,344,253,339,256,218,257"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="548,249,606,241,664,228,707,211,744,193,749,191,709,215,666,233,607,246,549,254"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html" title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time..." alt="" coords="8,302,203,346"/>
+<area shape="poly" id="edge11_Node000009_Node000010" title=" " alt="" coords="217,298,347,273,342,275,219,303"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="12,232,199,277"/>
+<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="215,252,347,253,342,256,215,257"/>
 </map>

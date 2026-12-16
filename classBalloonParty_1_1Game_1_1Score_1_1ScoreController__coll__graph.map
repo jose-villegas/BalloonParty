@@ -23,6 +23,6 @@
 <area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="198,180,348,150,344,154,201,185"/>
 <area shape="rect" id="Node000012" href="$classBalloonParty_1_1Game_1_1Score_1_1ColorStreak.html" title="One ball&#39;s same&#45;colour pop streak." alt="" coords="5,250,194,295"/>
 <area shape="poly" id="edge12_Node000009_Node000012" title=" " alt="" coords="207,246,259,226,307,198,314,190,318,182,323,174,331,165,355,154,351,157,334,169,327,177,323,185,319,193,310,202,262,231,210,251"/>
-<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="344,526,538,571"/>
-<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="552,530,623,508,657,491,688,470,729,428,760,379,783,331,798,295,802,292,788,333,765,382,733,431,692,474,660,496,625,513,553,535"/>
+<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="347,526,534,571"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="549,531,621,508,656,491,688,470,729,428,760,379,783,331,798,295,802,292,788,333,765,382,733,431,692,474,659,496,623,513,550,536"/>
 </map>

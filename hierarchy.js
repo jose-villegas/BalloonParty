@@ -7,6 +7,7 @@ var hierarchy =
     [ "BalloonParty.Thrower.AimDirectionHistory", "classBalloonParty_1_1Thrower_1_1AimDirectionHistory.html", null ],
     [ "BalloonParty.Configuration.Editor.AimFanSceneOverlay", "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html", null ],
     [ "BalloonParty.Editor.GradientTextureDrawer.GradientStorage.AlphaKeyEntry", "classBalloonParty_1_1Editor_1_1GradientTextureDrawer_1_1GradientStorage_1_1AlphaKeyEntry.html", null ],
+    [ "BalloonParty.Shared.SceneLight.AmbientLight", "classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight.html", null ],
     [ "BalloonParty.Shared.Extensions.AnimationCurveExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1AnimationCurveExtensions.html", null ],
     [ "BalloonParty.Item.Preview.ItemPreviewTicker.ApproachPen", "structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker_1_1ApproachPen.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher.AssetResponse", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher_1_1AssetResponse.html", null ],
@@ -158,11 +159,11 @@ var hierarchy =
       [ "BalloonParty.Editor.ColorableBalloonVariantEditor", "classBalloonParty_1_1Editor_1_1ColorableBalloonVariantEditor.html", null ],
       [ "BalloonParty.Editor.PaintDripOverlayEditor", "classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html", null ],
       [ "BalloonParty.Editor.RainbowBalloonVariantEditor", "classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor.html", null ],
-      [ "BalloonParty.Editor.SceneCaptureServiceEditor", "classBalloonParty_1_1Editor_1_1SceneCaptureServiceEditor.html", null ],
-      [ "BalloonParty.Editor.ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", null ],
       [ "BalloonParty.Editor.ShadowBake.ImageShadowBakerEditor", "classBalloonParty_1_1Editor_1_1ShadowBake_1_1ImageShadowBakerEditor.html", null ],
       [ "BalloonParty.Editor.ShadowBake.SpriteShadowBakerEditor", "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html", null ],
-      [ "BalloonParty.Editor.SpriteCombine.SpriteLayerCombinerEditor", "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html", null ]
+      [ "BalloonParty.Editor.SpriteCombine.SpriteLayerCombinerEditor", "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html", null ],
+      [ "BalloonParty.Shared.SceneLight.Editor.SceneCaptureServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor.html", null ],
+      [ "BalloonParty.Shared.SceneLight.Editor.ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", null ]
     ] ],
     [ "BalloonParty.Editor.EffectPreview.EditorGridHelper", "classBalloonParty_1_1Editor_1_1EffectPreview_1_1EditorGridHelper.html", null ],
     [ "EditorWindow", null, [
@@ -406,11 +407,11 @@ var hierarchy =
       [ "BalloonParty.Slots.Grid.MushroomBoard", "classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html", null ]
     ] ],
     [ "BalloonParty.Shared.Cadence.ICadencedEffect", "interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html", [
-      [ "BalloonParty.Display.SceneCaptureService", "classBalloonParty_1_1Display_1_1SceneCaptureService.html", null ],
+      [ "BalloonParty.Display.SceneCaptureDriver", "classBalloonParty_1_1Display_1_1SceneCaptureDriver.html", null ],
+      [ "BalloonParty.Display.SceneLightFieldDriver", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver.html", null ],
       [ "BalloonParty.Scenario.BackgroundFieldService", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html", null ],
       [ "BalloonParty.Scenario.SmokeFieldService", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html", null ],
-      [ "BalloonParty.Shared.Disturbance.DisturbanceFieldService", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", null ]
+      [ "BalloonParty.Shared.Disturbance.DisturbanceFieldService", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html", null ]
     ] ],
     [ "ICallbacks", null, [
       [ "BalloonParty.Editor.TestRunner.EditModeTestRunner.ResultWriter", "classBalloonParty_1_1Editor_1_1TestRunner_1_1EditModeTestRunner_1_1ResultWriter.html", null ]
@@ -627,8 +628,8 @@ var hierarchy =
       [ "BalloonParty.Shared.Quality.GraphicsQualityController", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html", null ],
       [ "BalloonParty.Shared.Quality.GraphicsQualityModel", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityModel.html", null ],
       [ "BalloonParty.Shared.SceneLight.SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.SceneLightFieldService.LightRegistrationHandle", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html", null ],
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", null ],
+      [ "BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html", null ],
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayClock.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.MushroomSporeRouter", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html", null ],
       [ "BalloonParty.Slots.Actor.Cluster.ClusterViewController< TModel, TView, TSettings >", "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterViewController-3-g.html", [
         [ "BalloonParty.Slots.Actor.Archetype.BushViewController", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushViewController.html", null ],
@@ -680,7 +681,8 @@ var hierarchy =
       [ "BalloonParty.Game.HeadsUp.HeadsUpHandle", "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpHandle.html", null ],
       [ "BalloonParty.Game.HeadsUp.HeadsUpMergeKey", "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpMergeKey.html", null ],
       [ "BalloonParty.Game.Score.TrailId", "structBalloonParty_1_1Game_1_1Score_1_1TrailId.html", null ],
-      [ "BalloonParty.Scenario.ScenarioShift", "structBalloonParty_1_1Scenario_1_1ScenarioShift.html", null ]
+      [ "BalloonParty.Scenario.ScenarioShift", "structBalloonParty_1_1Scenario_1_1ScenarioShift.html", null ],
+      [ "BalloonParty.Shared.SceneLight.LightTint", "structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html", null ]
     ] ],
     [ "BalloonParty.Game.Run.IFailureOffers", "interfaceBalloonParty_1_1Game_1_1Run_1_1IFailureOffers.html", [
       [ "BalloonParty.Game.Run.FailureOffers", "classBalloonParty_1_1Game_1_1Run_1_1FailureOffers.html", null ]
@@ -865,6 +867,7 @@ var hierarchy =
       [ "BalloonParty.Audio.Routing.ItemSightSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ItemSightSoundRouter.html", null ],
       [ "BalloonParty.Balloon.Controller.BalloonMotionTicker", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonMotionTicker.html", null ],
       [ "BalloonParty.Balloon.Controller.BalloonSwayTicker", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonSwayTicker.html", null ],
+      [ "BalloonParty.Display.SceneCaptureDriver", "classBalloonParty_1_1Display_1_1SceneCaptureDriver.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicDirector", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicDirector.html", null ],
       [ "BalloonParty.Game.Danger.SpaceDanger", "classBalloonParty_1_1Game_1_1Danger_1_1SpaceDanger.html", null ],
       [ "BalloonParty.Game.Score.Behaviours.ShapeFormationTicker", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker.html", null ],
@@ -1186,11 +1189,8 @@ var hierarchy =
     [ "BalloonParty.Configuration.Effects.IScenarioGradeSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScenarioGradeSettings.html", [
       [ "BalloonParty.Configuration.Effects.ScenarioGradeSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html", null ]
     ] ],
-    [ "BalloonParty.Configuration.Effects.ISceneLightFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html", [
-      [ "BalloonParty.Configuration.Effects.SceneLightFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html", null ]
-    ] ],
-    [ "BalloonParty.Shared.SceneLight.ISceneLightRuntime", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html", [
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", null ]
+    [ "BalloonParty.Shared.TimeOfDay.ISceneLightRuntime", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html", [
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayService", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html", null ]
     ] ],
     [ "BalloonParty.Configuration.Effects.ISceneLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html", [
       [ "BalloonParty.Configuration.Effects.SceneLightFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html", null ]
@@ -1213,9 +1213,6 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Game.Score.Behaviours.IScoreTrailReporter", "interfaceBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1IScoreTrailReporter.html", [
       [ "BalloonParty.Game.Score.ScoreTrailService.ScoreTrailReporter", "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html", null ]
-    ] ],
-    [ "BalloonParty.Configuration.Effects.IScreenSpaceLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html", [
-      [ "BalloonParty.Configuration.Effects.SceneLightFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html", null ]
     ] ],
     [ "ISelectable", null, [
       [ "BalloonParty.Editor.TextureAuditWindow.Entry", "classBalloonParty_1_1Editor_1_1TextureAuditWindow_1_1Entry.html", null ]
@@ -1434,10 +1431,9 @@ var hierarchy =
       [ "BalloonParty.Shared.Pause.TimeScaleService", "classBalloonParty_1_1Shared_1_1Pause_1_1TimeScaleService.html", null ],
       [ "BalloonParty.Shared.Quality.GraphicsQualityController", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityController.html", null ],
       [ "BalloonParty.Shared.Rendering.ShaderTimeService", "classBalloonParty_1_1Shared_1_1Rendering_1_1ShaderTimeService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", null ],
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", null ],
       [ "BalloonParty.Shared.Thermal.ThermalFrameRateGovernor", "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html", null ],
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayClock.html", null ],
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayService", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.MushroomSporeRouter", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html", null ],
       [ "BalloonParty.Slots.Actor.Cluster.ClusterViewController< TModel, TView, TSettings >", "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterViewController-3-g.html", null ],
       [ "BalloonParty.Slots.Actor.Cluster.SlotClusterRegistry< TModel >", "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterRegistry-1-g.html", null ],
@@ -1484,6 +1480,7 @@ var hierarchy =
       [ "BalloonParty.Balloon.Reward.NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html", null ],
       [ "BalloonParty.Balloon.Spawner.RejectedBalloonEffect", "classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html", null ],
       [ "BalloonParty.Balloon.Spawner.SpawnClock", "classBalloonParty_1_1Balloon_1_1Spawner_1_1SpawnClock.html", null ],
+      [ "BalloonParty.Display.SceneLightFieldDriver", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver.html", null ],
       [ "BalloonParty.Game.CardReveal.CardRevealBoardHold", "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicDirector", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicDirector.html", null ],
       [ "BalloonParty.Game.GameSettingsController", "classBalloonParty_1_1Game_1_1GameSettingsController.html", null ],
@@ -1502,16 +1499,15 @@ var hierarchy =
       [ "BalloonParty.Shared.Disturbance.DisturbanceFieldService", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html", null ],
       [ "BalloonParty.Shared.Quality.GraphicsQualityWatcher", "classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityWatcher.html", null ],
       [ "BalloonParty.Shared.Rendering.ShaderTimeService", "classBalloonParty_1_1Shared_1_1Rendering_1_1ShaderTimeService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", null ],
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", null ],
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", null ],
       [ "BalloonParty.Shared.Thermal.ThermalFrameRateGovernor", "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html", null ],
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayClock", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayClock.html", null ],
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayService", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html", null ],
       [ "BalloonParty.Shared.UnscaledClockTweens", "classBalloonParty_1_1Shared_1_1UnscaledClockTweens.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.MushroomSporeRouter", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html", null ],
       [ "BalloonParty.Thrower.ThrowerController", "classBalloonParty_1_1Thrower_1_1ThrowerController.html", null ]
     ] ],
-    [ "BalloonParty.Shared.SceneLight.ITimeOfDayNight", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html", [
-      [ "BalloonParty.Shared.SceneLight.TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", null ]
+    [ "BalloonParty.Shared.TimeOfDay.ITimeOfDayNight", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html", [
+      [ "BalloonParty.Shared.TimeOfDay.TimeOfDayService", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html", null ]
     ] ],
     [ "BalloonParty.Configuration.Effects.ITimeOfDaySettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html", [
       [ "BalloonParty.Configuration.Effects.SceneLightFieldSettings", "classBalloonParty_1_1Configuration_1_1Effects_1_1SceneLightFieldSettings.html", null ]
@@ -1630,6 +1626,7 @@ var hierarchy =
       [ "BalloonParty.UI.Shields.ShieldUILifetimeScope", "classBalloonParty_1_1UI_1_1Shields_1_1ShieldUILifetimeScope.html", null ]
     ] ],
     [ "BalloonParty.Shared.SceneLight.Light", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html", null ],
+    [ "BalloonParty.Shared.SceneLight.LightFieldArea", "classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html", null ],
     [ "BalloonParty.Item.Lightning.LightningChain", "classBalloonParty_1_1Item_1_1Lightning_1_1LightningChain.html", null ],
     [ "BalloonParty.Item.Effects.LightningEffectParams", "structBalloonParty_1_1Item_1_1Effects_1_1LightningEffectParams.html", null ],
     [ "BalloonParty.Configuration.Items.LightningSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html", null ],
@@ -1695,8 +1692,6 @@ var hierarchy =
       [ "BalloonParty.Display.HudCamera", "classBalloonParty_1_1Display_1_1HudCamera.html", null ],
       [ "BalloonParty.Display.NavigationCameraReveal", "classBalloonParty_1_1Display_1_1NavigationCameraReveal.html", null ],
       [ "BalloonParty.Display.OrthogonalSizeCameraController", "classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController.html", null ],
-      [ "BalloonParty.Display.SceneCaptureService", "classBalloonParty_1_1Display_1_1SceneCaptureService.html", null ],
-      [ "BalloonParty.Display.ScreenSpaceLightService", "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html", null ],
       [ "BalloonParty.Game.Cinematics.CinematicCameraView", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraView.html", null ],
       [ "BalloonParty.Game.LanguageOptionView", "classBalloonParty_1_1Game_1_1LanguageOptionView.html", null ],
       [ "BalloonParty.Game.LaunchBalloonView", "classBalloonParty_1_1Game_1_1LaunchBalloonView.html", null ],
@@ -1750,6 +1745,8 @@ var hierarchy =
       [ "BalloonParty.Shared.Rendering.LayerPresenceTag", "classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresenceTag.html", null ],
       [ "BalloonParty.Shared.Rendering.SpriteLayerCombiner", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteLayerCombiner.html", null ],
       [ "BalloonParty.Shared.Rendering.SpriteShadowBaker", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html", null ],
+      [ "BalloonParty.Shared.SceneLight.SceneCaptureService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html", null ],
+      [ "BalloonParty.Shared.SceneLight.ScreenSpaceLightService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.GridActorView", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GridActorView.html", null ],
       [ "BalloonParty.Slots.Actor.Cluster.ClusterView", "classBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1ClusterView.html", [
         [ "BalloonParty.Slots.Actor.Archetype.BushView", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushView.html", null ],
@@ -1874,6 +1871,7 @@ var hierarchy =
     [ "BalloonParty.Configuration.Palette.PaletteChannelEncoding", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteChannelEncoding.html", null ],
     [ "BalloonParty.Configuration.Palette.PaletteColorMaskedExtensions", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteColorMaskedExtensions.html", null ],
     [ "BalloonParty.Configuration.Palette.PaletteEntry", "classBalloonParty_1_1Configuration_1_1Palette_1_1PaletteEntry.html", null ],
+    [ "BalloonParty.Shared.Extensions.PaletteLightExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1PaletteLightExtensions.html", null ],
     [ "BalloonParty.Balloon.Formation.PartPlan", "classBalloonParty_1_1Balloon_1_1Formation_1_1PartPlan.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder.Parts", "structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Parts.html", null ],
     [ "BalloonParty.Balloon.Controller.BalancePlanner.PassCandidate", "structBalloonParty_1_1Balloon_1_1Controller_1_1BalancePlanner_1_1PassCandidate.html", null ],
@@ -1962,7 +1960,6 @@ var hierarchy =
     [ "BalloonParty.Configuration.Ranges.RangedInt", "structBalloonParty_1_1Configuration_1_1Ranges_1_1RangedInt.html", null ],
     [ "BalloonParty.UI.Binding.ReactiveBinderRegistration", "classBalloonParty_1_1UI_1_1Binding_1_1ReactiveBinderRegistration.html", null ],
     [ "BalloonParty.UI.RectAnchorMath", "classBalloonParty_1_1UI_1_1RectAnchorMath.html", null ],
-    [ "BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration", "structBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher.ReleasePayload", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher_1_1ReleasePayload.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher.html", null ],
     [ "BalloonParty.Editor.Release.ReleaseRequest", "structBalloonParty_1_1Editor_1_1Release_1_1ReleaseRequest.html", null ],
@@ -2050,6 +2047,7 @@ var hierarchy =
       [ "BalloonParty.Configuration.SlotGridConfig", "classBalloonParty_1_1Configuration_1_1SlotGridConfig.html", null ],
       [ "BalloonParty.Configuration.ThermalGovernorSettings", "classBalloonParty_1_1Configuration_1_1ThermalGovernorSettings.html", null ],
       [ "BalloonParty.Haptics.HapticsSettings", "classBalloonParty_1_1Haptics_1_1HapticsSettings.html", null ],
+      [ "BalloonParty.Shared.SceneLight.Light2DSettings", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html", null ],
       [ "BalloonParty.UI.PopupFloatTuning", "classBalloonParty_1_1UI_1_1PopupFloatTuning.html", null ]
     ] ],
     [ "ScriptableSingleton", null, [

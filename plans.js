@@ -785,7 +785,7 @@ var plans =
       [ "2D Light Package", "plan_light_package.html#autotoc_md855", [
         [ "What the product is", "plan_light_package.html#autotoc_md857", null ],
         [ "What stands between the code and a package", "plan_light_package.html#autotoc_md859", [
-          [ "Ties to the game", "plan_light_package.html#autotoc_md860", null ],
+          [ "What the game needs of it", "plan_light_package.html#autotoc_md860", null ],
           [ "Missing for other games", "plan_light_package.html#autotoc_md861", null ]
         ] ],
         [ "Phases", "plan_light_package.html#autotoc_md863", [

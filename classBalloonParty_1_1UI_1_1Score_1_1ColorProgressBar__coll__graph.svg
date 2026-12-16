@@ -698,10 +698,10 @@ var sectionId = 'dynsection-1';
 <!-- Node29 -->
 <g id="Node000029" class="node">
 <title>Node29</title>
-<g id="a_Node000029"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" target="_top" xlink:title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it.">
-<polygon fill="white" stroke="#666666" points="988,-85.5 843,-85.5 843,-52 988,-52 988,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="851" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="915.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.ITimeOfDayNight</text>
+<g id="a_Node000029"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" target="_top" xlink:title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it.">
+<polygon fill="white" stroke="#666666" points="985.75,-85.5 845.25,-85.5 845.25,-52 985.75,-52 985.75,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="853.25" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="915.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.ITimeOfDayNight</text>
 </a>
 </g>
 </g>
@@ -709,8 +709,8 @@ var sectionId = 'dynsection-1';
 <g id="edge35_Node000001_Node000029" class="edge">
 <title>Node29&#45;&gt;Node1</title>
 <g id="a_edge35_Node000001_Node000029"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M999.65,-72.92C1036.2,-78.69 1077.35,-91.07 1106.5,-117 1174.36,-177.36 1191.91,-294.02 1196.2,-337.69"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="1000.37,-69.49 989.97,-71.55 999.38,-76.42 1000.37,-69.49"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M997.49,-72.58C1034.57,-78.2 1076.77,-90.56 1106.5,-117 1174.36,-177.36 1191.91,-294.02 1196.2,-337.69"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="998.05,-69.13 987.67,-71.25 997.11,-76.06 998.05,-69.13"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1061.12" y="-120.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _timeOfDayNight</text>

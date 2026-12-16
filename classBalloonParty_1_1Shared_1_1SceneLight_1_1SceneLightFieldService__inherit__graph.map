@@ -1,11 +1,5 @@
 <map id="BalloonParty.Shared.SceneLight.SceneLightFieldService" name="BalloonParty.Shared.SceneLight.SceneLightFieldService">
-<area shape="rect" id="Node000001" title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie..." alt="" coords="118,98,326,143"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,90,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,46,182,96,178,99,86,52"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="113,14,192,42"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,51,208,98,203,97,171,56"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="216,14,367,42"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="275,53,240,100,237,95,270,55"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer." alt="" coords="391,5,605,50"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="421,55,289,100,287,95,415,56"/>
+<area shape="rect" id="Node000001" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="5,81,213,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,184,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,111,81,107,79,107,51"/>
 </map>

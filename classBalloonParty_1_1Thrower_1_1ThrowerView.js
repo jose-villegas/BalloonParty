@@ -5,7 +5,7 @@ var classBalloonParty_1_1Thrower_1_1ThrowerView =
     [ "ClearTrace", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#ab1c9bf4855c4b5e7eb1a334146f0f97c", null ],
     [ "Construct", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#ad1b0c64b2978e7e14f76dff7ce361f44", null ],
     [ "PlayRecoil", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a2ce4bfdb0c09160e4ed29fe41287c3e5", null ],
-    [ "PlaySnipeWhirlwind", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a9ee8378db9c500d25a132e7295a83f30", null ],
+    [ "PlaySnipeWhirlwind", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a9df0ba0caed14ac720e3195c36b3f806", null ],
     [ "PressOnControl", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a763de4b10f730a795254e50a41b042c6", null ],
     [ "RotateTo", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a4074e0974fdb1ecf40217144fed4296e", null ],
     [ "SetTrace", "classBalloonParty_1_1Thrower_1_1ThrowerView.html#a61ce5833aa6eb8a2fef0e005e89e7768", null ],

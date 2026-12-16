@@ -21,10 +21,10 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Display_1_1SceneCaptureService.html" target="_top" xlink:title="Shared low&#45;res scene capture, bound globally as _SceneCaptureTex.">
+<g id="a_Node000002"><a xlink:href="classBalloonParty_1_1Display_1_1SceneCaptureDriver.html" target="_top" xlink:title="Sets what the scene capture and the bounce light take from the game: the graphics quality&#39;s resolutio...">
 <polygon fill="white" stroke="#666666" points="360.88,-241.5 214.38,-241.5 214.38,-208 360.88,-208 360.88,-241.5"/>
 <text xml:space="preserve" text-anchor="start" x="222.38" y="-228" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Display.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="287.62" y="-215.25" font-family="Helvetica,sans-Serif" font-size="10.00">CaptureService</text>
+<text xml:space="preserve" text-anchor="middle" x="287.62" y="-215.25" font-family="Helvetica,sans-Serif" font-size="10.00">CaptureDriver</text>
 </a>
 </g>
 </g>
@@ -40,10 +40,10 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html" target="_top" xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map, the camera&#39;s view and a margin pa...">
-<polygon fill="white" stroke="#666666" points="378.5,-189.5 196.75,-189.5 196.75,-156 378.5,-156 378.5,-189.5"/>
-<text xml:space="preserve" text-anchor="start" x="204.75" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Background</text>
-<text xml:space="preserve" text-anchor="middle" x="287.62" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>
+<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Display_1_1SceneLightFieldDriver.html" target="_top" xlink:title="Runs the light field for the game.">
+<polygon fill="white" stroke="#666666" points="360.88,-189.5 214.38,-189.5 214.38,-156 360.88,-156 360.88,-189.5"/>
+<text xml:space="preserve" text-anchor="start" x="222.38" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Display.Scene</text>
+<text xml:space="preserve" text-anchor="middle" x="287.62" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">LightFieldDriver</text>
 </a>
 </g>
 </g>
@@ -59,9 +59,9 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldService.html" target="_top" xlink:title="Owns the smoke field: a persistent screen&#45;space RT that accumulates palette&#45;colored stamps and decays...">
-<polygon fill="white" stroke="#666666" points="366.12,-137.5 209.12,-137.5 209.12,-104 366.12,-104 366.12,-137.5"/>
-<text xml:space="preserve" text-anchor="start" x="217.12" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Smoke</text>
+<g id="a_Node000004"><a xlink:href="classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html" target="_top" xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map, the camera&#39;s view and a margin pa...">
+<polygon fill="white" stroke="#666666" points="378.5,-137.5 196.75,-137.5 196.75,-104 378.5,-104 378.5,-137.5"/>
+<text xml:space="preserve" text-anchor="start" x="204.75" y="-124" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Background</text>
 <text xml:space="preserve" text-anchor="middle" x="287.62" y="-111.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>
 </a>
 </g>
@@ -70,7 +70,7 @@
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node1&#45;&gt;Node4</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M172.51,-120.75C184.59,-120.75 196.88,-120.75 208.71,-120.75"/>
+<path fill="none" stroke="#63b8ff" d="M172.28,-120.75C180.31,-120.75 188.43,-120.75 196.45,-120.75"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="172.54,-117.25 162.54,-120.75 172.54,-124.25 172.54,-117.25"/>
 </a>
 </g>
@@ -78,10 +78,10 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" target="_top" xlink:title="Screen&#45;space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou...">
-<polygon fill="white" stroke="#666666" points="376.25,-85.5 199,-85.5 199,-52 376.25,-52 376.25,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="207" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Disturbance.</text>
-<text xml:space="preserve" text-anchor="middle" x="287.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">DisturbanceFieldService</text>
+<g id="a_Node000005"><a xlink:href="classBalloonParty_1_1Scenario_1_1SmokeFieldService.html" target="_top" xlink:title="Owns the smoke field: a persistent screen&#45;space RT that accumulates palette&#45;colored stamps and decays...">
+<polygon fill="white" stroke="#666666" points="366.12,-85.5 209.12,-85.5 209.12,-52 366.12,-52 366.12,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="217.12" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Smoke</text>
+<text xml:space="preserve" text-anchor="middle" x="287.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>
 </a>
 </g>
 </g>
@@ -97,10 +97,10 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" target="_top" xlink:title="Owns the scene&#45;light FIELD — a small screen/world&#45;space RT (the disturbance&#45;field architecture applie...">
-<polygon fill="white" stroke="#666666" points="365.38,-33.5 209.88,-33.5 209.88,0 365.38,0 365.38,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="217.88" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="287.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.SceneLightFieldService</text>
+<g id="a_Node000006"><a xlink:href="classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" target="_top" xlink:title="Screen&#45;space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou...">
+<polygon fill="white" stroke="#666666" points="376.25,-33.5 199,-33.5 199,0 376.25,0 376.25,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="207" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Disturbance.</text>
+<text xml:space="preserve" text-anchor="middle" x="287.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">DisturbanceFieldService</text>
 </a>
 </g>
 </g>

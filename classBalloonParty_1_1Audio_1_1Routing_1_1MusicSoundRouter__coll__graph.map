@@ -12,8 +12,8 @@
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="472,250,627,251,622,254,473,255"/>
 <area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Game_1_1Danger_1_1IDangerLevel.html" title="Read&#45;only 0→1 &quot;how close are we to dying&quot; signal, consumed by the danger gradient HUD." alt="" coords="261,300,459,344"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="474,298,627,270,622,273,475,303"/>
-<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="264,369,457,414"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="469,362,534,342,599,318,645,296,684,277,689,274,647,301,601,323,536,347,471,367"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="266,369,454,414"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="468,362,534,342,599,318,645,296,684,277,689,274,647,301,601,323,535,347,470,367"/>
 <area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Game_1_1Flight_1_1IFlightScope.html" title="The shot boundary, owned in one place instead of re&#45;derived by every consumer." alt="" coords="266,438,455,483"/>
 <area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="469,435,535,413,599,381,632,356,661,327,705,277,710,274,665,331,635,360,602,385,537,418,470,440"/>
 <area shape="rect" id="Node000010" href="$structBalloonParty_1_1Audio_1_1SoundHandle.html" title="Identifies one play of a voice slot — the only way to ISoundPlayer.Stop a loop." alt="" coords="267,548,453,592"/>

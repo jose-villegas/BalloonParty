@@ -1,0 +1,16 @@
+<map id="BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration" name="BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration">
+<area shape="rect" id="Node000001" title=" " alt="" coords="845,32,1135,76"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="221,5,371,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="386,21,846,44,843,49,387,26"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="531,68,739,112"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="381,34,534,67,529,69,381,39"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="754,75,847,68,842,69,754,80"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="200,57,393,102"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="408,84,433,86,533,90,528,91,433,91,409,90"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="5,65,134,93"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="148,77,201,78,197,80,150,82"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="183,126,409,171"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="424,124,507,110,534,107,528,109,508,115,425,129"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html" title="The rectangle of the world the light field covers, centred on the world&#39;s origin, and its size in tex..." alt="" coords="200,196,393,240"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="387,188,408,181,506,144,582,114,587,112,508,149,410,186,388,193"/>
+</map>

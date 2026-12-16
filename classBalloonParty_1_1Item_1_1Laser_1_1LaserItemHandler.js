@@ -6,7 +6,7 @@ var classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler =
     [ "CastDirection", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a3b41d2784419dd4df5b737c6f2a7afd6", null ],
     [ "ConvertBorderingNeighbors", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a16b07f66c3f056133c59f648406d700e", null ],
     [ "Dispose", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#af9b8e311682aaa9f7e69fb170813bee8", null ],
-    [ "LightCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a9c8147dbdecb8817ac0980ca5b514087", null ],
+    [ "LightCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#aff8dd364668015636d1d07466f8023b8", null ],
     [ "StampArm", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#aec2a02651e083e3c5235a35e278f6090", null ],
     [ "StampCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a528301d504b19e93ff4ae6f919fc485a", null ],
     [ "Start", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#ad918d940411f01b43bd1c9ea69eff8ed", null ],

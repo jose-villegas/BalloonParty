@@ -10,6 +10,6 @@ var searchData=
   ['flightsstarted_7',['FlightsStarted',['../namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7ebabc1993067f0854edbb08f9bb57b81883',1,'BalloonParty::Game::Telemetry']]],
   ['foam_8',['Foam',['../namespaceBalloonParty_1_1Shared_1_1Messages.html#ac45f89e1e12dc060a80c4997f10bb76aa69a87c4b379ae01b6eeacc5eb274609b',1,'BalloonParty::Shared::Messages']]],
   ['fresh_9',['Fresh',['../classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html#a3e2609c703417153c657e4da5bb74d3fafe8965a9748c1bc48af1711be837124e',1,'BalloonParty::Game::Run::RunSaveRecorder']]],
-  ['full_10',['Full',['../namespaceBalloonParty_1_1Shared_1_1SceneLight.html#aba1f92fb89a50c3bfb7903105772e9b9abbd47109890259c0127154db1af26c75',1,'BalloonParty::Shared::SceneLight']]],
+  ['full_10',['Full',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388aabbd47109890259c0127154db1af26c75',1,'BalloonParty::Configuration::Effects']]],
   ['fusesrunout_11',['FusesRunOut',['../namespaceBalloonParty_1_1Game_1_1Telemetry.html#a6b59775576a0381e26672b9cce7bc7ebaea45586b88a6597bf4d1563c9b9c9800',1,'BalloonParty::Game::Telemetry']]]
 ];

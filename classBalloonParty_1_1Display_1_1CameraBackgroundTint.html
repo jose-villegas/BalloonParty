@@ -155,12 +155,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:acabb46987997ef9a8876bc3fc2a0e26c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a415957323b093afd0691e8d4e377414c" id="r_a415957323b093afd0691e8d4e377414c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a415957323b093afd0691e8d4e377414c">_lightInfluence</a> = 1f</td></tr>
 <tr class="separator:a415957323b093afd0691e8d4e377414c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa95922c68a978734f9bf1a1196b8e93e" id="r_aa95922c68a978734f9bf1a1196b8e93e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html">ISceneLightRuntime</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa95922c68a978734f9bf1a1196b8e93e">_lightRuntime</a></td></tr>
+<tr class="memitem:aa95922c68a978734f9bf1a1196b8e93e" id="r_aa95922c68a978734f9bf1a1196b8e93e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html">ISceneLightRuntime</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa95922c68a978734f9bf1a1196b8e93e">_lightRuntime</a></td></tr>
 <tr class="separator:aa95922c68a978734f9bf1a1196b8e93e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The scene light's diffuse term for the camera's solid clear colour — the same albedo × light response Sprite/Diffuse gives sprites, applied to the background. </p>
-<p>Owns the AUTHORED base colour (the camera's backgroundColor becomes derived state, so the multiply can never compound on itself). Re-applies every frame but only writes the camera when the derived colour actually changes, so it tracks the night-mode time-of-day sweep (<a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html#aef07778bc28a357f2b3aa72b47d07d4a" title="The current main-light colour — the solid tint, or the gradient sampled at CurrentDirection when the ...">TimeOfDayService.CurrentColor</a> shifts at runtime as the level-up transition sweeps the light) yet costs a colour compare — no camera write — while the light is static. The same per-frame pass previews inspector tweaks live in edit mode. </p>
+<p>Owns the AUTHORED base colour (the camera's backgroundColor becomes derived state, so the multiply can never compound on itself). Re-applies every frame but only writes the camera when the derived colour actually changes, so it tracks the night-mode time-of-day sweep (<a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html#a897f968f72d12a5a6195a8683d1f9e58" title="The current main-light colour — the solid tint, or the gradient sampled at CurrentDirection when the ...">TimeOfDayService.CurrentColor</a> shifts at runtime as the level-up transition sweeps the light) yet costs a colour compare — no camera write — while the light is static. The same per-frame pass previews inspector tweaks live in edit mode. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a0e4c62ad4275084d44b1eb8f8c60655b" name="a0e4c62ad4275084d44b1eb8f8c60655b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0e4c62ad4275084d44b1eb8f8c60655b">&#9670;&#160;</a></span>Apply()</h2>
@@ -383,7 +383,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html">ISceneLightRuntime</a> BalloonParty.Display.CameraBackgroundTint._lightRuntime</td>
+          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html">ISceneLightRuntime</a> BalloonParty.Display.CameraBackgroundTint._lightRuntime</td>
         </tr>
       </table>
   </td>

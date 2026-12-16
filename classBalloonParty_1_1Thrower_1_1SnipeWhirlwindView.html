@@ -140,9 +140,9 @@ Package Functions</h2></td></tr>
 <tr class="memitem:a0edd22116871362b08939bbe149a02f9" id="r_a0edd22116871362b08939bbe149a02f9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0edd22116871362b08939bbe149a02f9">Bind</a> (<a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html">SceneLightFieldService</a> lightField, <a class="el" href="classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html">DisturbanceFieldService</a> disturbanceField, <a class="el" href="classBalloonParty_1_1Scenario_1_1SmokeFieldService.html">SmokeFieldService</a> smokeField)</td></tr>
 <tr class="memdesc:a0edd22116871362b08939bbe149a02f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The fields the sky light draws into.  <br /></td></tr>
 <tr class="separator:a0edd22116871362b08939bbe149a02f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6446143f827729fdbcfa96a3bc7b0c87" id="r_a6446143f827729fdbcfa96a3bc7b0c87"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6446143f827729fdbcfa96a3bc7b0c87">Play</a> (Color color, int skyLightPaletteIndex, float reloadSeconds)</td></tr>
-<tr class="memdesc:a6446143f827729fdbcfa96a3bc7b0c87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops the sky light in palette slot <em>skyLightPaletteIndex</em>  onto the cannon, then plays the whirlwind in <em>color</em> , timed to end as a reload of <em>reloadSeconds</em>  does.  <br /></td></tr>
-<tr class="separator:a6446143f827729fdbcfa96a3bc7b0c87"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6f2b5932a455f9f8dda951eada1fe5b7" id="r_a6f2b5932a455f9f8dda951eada1fe5b7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f2b5932a455f9f8dda951eada1fe5b7">Play</a> (Color color, <a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a> skyLightTint, float reloadSeconds)</td></tr>
+<tr class="memdesc:a6f2b5932a455f9f8dda951eada1fe5b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drops the sky light in <em>skyLightTint</em>  onto the cannon, then plays the whirlwind in <em>color</em> , timed to end as a reload of <em>reloadSeconds</em>  does.  <br /></td></tr>
+<tr class="separator:a6f2b5932a455f9f8dda951eada1fe5b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
@@ -423,8 +423,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a6446143f827729fdbcfa96a3bc7b0c87" name="a6446143f827729fdbcfa96a3bc7b0c87"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6446143f827729fdbcfa96a3bc7b0c87">&#9670;&#160;</a></span>Play()</h2>
+<a id="a6f2b5932a455f9f8dda951eada1fe5b7" name="a6f2b5932a455f9f8dda951eada1fe5b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6f2b5932a455f9f8dda951eada1fe5b7">&#9670;&#160;</a></span>Play()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -440,7 +440,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>skyLightPaletteIndex</em></span>, </td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a></td>          <td class="paramname"><span class="paramname"><em>skyLightTint</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -455,7 +455,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Drops the sky light in palette slot <em>skyLightPaletteIndex</em>  onto the cannon, then plays the whirlwind in <em>color</em> , timed to end as a reload of <em>reloadSeconds</em>  does. </p>
+<p>Drops the sky light in <em>skyLightTint</em>  onto the cannon, then plays the whirlwind in <em>color</em> , timed to end as a reload of <em>reloadSeconds</em>  does. </p>
 <p>Restarts a play already running, from the sky. </p>
 
 </div>

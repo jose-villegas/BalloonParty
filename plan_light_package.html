@@ -113,7 +113,7 @@ $(function(){initNavTree('plan_light_package.html',''); initResizable(true); });
 <div class="textblock"><h1><a class="anchor" id="autotoc_md855"></a>
 2D Light Package</h1>
 <p>Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity package of its own, then finish that package to the standard the Unity Asset Store asks for.</p>
-<p><b>Status: Phase 0's measurements pass; the owner still has to judge the picture. The package is not started.</b> Working name <em>Bounce <a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> 2D</em>, package id <code>com.baiyuandian.bouncelight2d</code>. The name has not been checked against the store or for trademarks.</p>
+<p><b>Status: Phases 0 and 1 are done. In the game, the light is an assembly of its own that uses nothing else of the game (<code><a class="el" href="Shared_2SceneLight_2README_8md.html">Shared/SceneLight/README.md</a></code>). The package itself is not started.</b> Working name <em>Bounce <a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> 2D</em>, package id <code>com.baiyuandian.bouncelight2d</code>. The name has not been checked against the store or for trademarks.</p>
 <p>Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own tests, and can be used in Lunar Deploy. Phases 3 to 5 exist only for other people's games.</p>
 <hr  />
 <h2><a class="anchor" id="autotoc_md857"></a>
@@ -147,32 +147,28 @@ What the product is</h2>
 <h2><a class="anchor" id="autotoc_md859"></a>
 What stands between the code and a package</h2>
 <h3><a class="anchor" id="autotoc_md860"></a>
-Ties to the game</h3>
+What the game needs of it</h3>
+<p>The store allows a UPM package to depend only on Unity's packages or others in the same product (5.2.c), so the light uses none of the game's libraries (VContainer, UniRx, UniTask). What is the game's own stays in the game:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Today   </th><th class="markdownTableHeadNone">In the package    </th></tr>
+<th class="markdownTableHeadNone">The game's   </th><th class="markdownTableHeadNone">How the light gets it    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">VContainer injects the services and settings   </td><td class="markdownTableBodyNone">Components on the camera, plus a plain C# API; the game's container registers that API    </td></tr>
+<td class="markdownTableBodyNone">The container   </td><td class="markdownTableBodyNone">The light is components on the camera and a plain C# class; the game registers them    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a></code> is made of UniRx reactive properties   </td><td class="markdownTableBodyNone">Ordinary properties that mark the light changed    </td></tr>
+<td class="markdownTableBodyNone">The palette   </td><td class="markdownTableBodyNone">Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>Flash</code> waits with UniTask   </td><td class="markdownTableBodyNone">The field ends flashes itself, on scaled time as now    </td></tr>
+<td class="markdownTableBodyNone">The view's size   </td><td class="markdownTableBodyNone">A value passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. Measuring a camera is Phase 3's component    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Lights name a palette index; the game's 16 colours are a shader global   </td><td class="markdownTableBodyNone">Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag    </td></tr>
+<td class="markdownTableBodyNone">The graphics quality   </td><td class="markdownTableBodyNone">Plain multipliers for resolution and refresh    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Size comes from <code>IGameDisplayConfiguration</code> through the disturbance field's coordinates   </td><td class="markdownTableBodyNone">Measured from the camera    </td></tr>
+<td class="markdownTableBodyNone">Clouds, meadow, and the balloons' night colours in the shaders   </td><td class="markdownTableBodyNone">Hooks, below    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>IGraphicsQuality</code> scales resolution and refresh   </td><td class="markdownTableBodyNone">Two plain multipliers the game sets    </td></tr>
+<td class="markdownTableBodyNone">The day cycle and the shield-flash curve   </td><td class="markdownTableBodyNone">They have a settings asset of the game's; the light has its own    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">The shaders include <code>Ground.cginc</code> and <code>BackgroundField.cginc</code>; the overlay caps brightness by the balloons' night colours   </td><td class="markdownTableBodyNone">Hooks, below    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">One settings asset also holds the day cycle and the shield-flash curve   </td><td class="markdownTableBodyNone">The package has its own settings; the rest stays in the game    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>TimeOfDayService</code> pushes the ambient light   </td><td class="markdownTableBodyNone">Stays in the game and calls the package's ambient API   </td></tr>
+<td class="markdownTableBodyNone"><code>TimeOfDayService</code>   </td><td class="markdownTableBodyNone">Calls the light's ambient API   </td></tr>
 </table>
-<p>The store allows a UPM package to depend only on Unity's packages or others in the same product (5.2.c), so none of the libraries above can remain.</p>
-<p><b>Shader hooks.</b> The gather and the overlay become include files with three optional macros: how much a spot receives shadow, what colour counts as neutral there, and how far the overlay may brighten it. The package's own shaders leave them at their defaults. The game keeps two short shader files that define them for clouds, the meadow and the balloons, and assigns those in the settings, which already take shader references.</p>
-<p><b>The 42 shaders that read the light don't change.</b> <code>SceneLight.cginc</code> stays as a thin wrapper that includes the package's library under the old function names, and keeps the game-only helpers (night re-grade, desaturation, highlight ramps).</p>
+<p><b>Shader hooks.</b> The gather and the overlay are include files with three optional macros: how much a spot receives shadow, what colour counts as neutral there, and how far the overlay may brighten it. The package's own shaders leave them at their defaults. The game has two short shader files that define them for clouds, the meadow and the balloons, and assigns those in the settings.</p>
+<p><b>The 42 shaders that read the light don't change.</b> <code>SceneLight.cginc</code> is a thin wrapper that includes the light's library, and holds the game-only helpers (night re-grade, desaturation, highlight ramps).</p>
 <h3><a class="anchor" id="autotoc_md861"></a>
 Missing for other games</h3>
 <p>This game has one still camera and one colour setup. Most 2D games don't.</p>
@@ -182,18 +178,20 @@ Missing for other games</h3>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>A moving camera</b>   </td><td class="markdownTableBodyNone">The field is a rectangle centred on the world origin, and the bounce light uses the previous frame's copy, so scrolling would slide the light off its objects   </td><td class="markdownTableBodyNone">The field follows the camera in whole-texel steps. Each copy remembers the area it covers, with a margin, and the overlay samples it by world position, so a late copy still lines up    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>Linear colour</b>   </td><td class="markdownTableBodyNone">The game is in Gamma; new projects start in Linear   </td><td class="markdownTableBodyNone">Create the textures for the active colour space, and tune defaults in both    </td></tr>
+<td class="markdownTableBodyNone"><b>More lights than the 32 drawn</b>   </td><td class="markdownTableBodyNone">They are taken in the order they were turned on, so far lamps can use up the places of the near ones   </td><td class="markdownTableBodyNone">Skip a light that doesn't reach the field's area before counting    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Linear colour</b>   </td><td class="markdownTableBodyNone">The game is in Gamma; new projects start in Linear   </td><td class="markdownTableBodyNone">Create the textures for the active colour space, send the lights' colours converted as the main light's is, and tune defaults in both    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Same reach in both quality modes</b>   </td><td class="markdownTableBodyNone">The step between samples assumes 8 of them, and the low-cost mode takes 5, so it reaches about two thirds as far (0.42 against 0.67 world units at this game's settings)   </td><td class="markdownTableBodyNone">Set the step from the number of samples taken    </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>HDR glow</b>   </td><td class="markdownTableBodyNone">The copy is 8-bit, so a light brighter than white bounces as white   </td><td class="markdownTableBodyNone">An optional HDR copy, with coverage still in alpha    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Setup</b>   </td><td class="markdownTableBodyNone">Layers, a sorting layer called <em>Sky</em>, shader references and a settings asset are all set by hand   </td><td class="markdownTableBodyNone">One <em>Add to Camera</em> action that sets safe defaults and says what is wrong    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Setup</b>   </td><td class="markdownTableBodyNone">Layers, a sorting layer called <em>Sky</em>, shader references and a settings asset are all set by hand, and a component added from code turns itself off for want of its settings   </td><td class="markdownTableBodyNone">Settings that can be set from code, and one <em>Add to Camera</em> action that sets safe defaults and says what is wrong    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Edit mode</b>   </td><td class="markdownTableBodyNone">The light shows only in play mode   </td><td class="markdownTableBodyNone">Preview in the Scene and Game views    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Buyers' own shaders</b>   </td><td class="markdownTableBodyNone">There is only the include file   </td><td class="markdownTableBodyNone">Ready sprite and particle materials, and Shader Graph nodes    </td></tr>
 <tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><b>Buyers' own shaders</b>   </td><td class="markdownTableBodyNone">There is only the include file   </td><td class="markdownTableBodyNone">Ready sprite and particle materials, and Shader Graph nodes    </td></tr>
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Several cameras</b>   </td><td class="markdownTableBodyNone">Everything is one set of globals   </td><td class="markdownTableBodyNone">One lit camera at a time in version 1, stated in the description   </td></tr>
 </table>
 <p>Version 1 supports URP and orthographic cameras only. Perspective cameras, the built-in pipeline and HDRP are out.</p>
@@ -230,17 +228,18 @@ Phase 0: prove it works with a moving camera</h3>
 </ul>
 <h3><a class="anchor" id="autotoc_md865"></a>
 Phase 1: cut the ties, inside the game</h3>
-<ol type="1">
-<li>Add tests first. The time-of-day code has them, the field and the gather don't: batching, skipping unchanged frames, overflow past 32 lights, resizing, flashes ending.</li>
-<li>Save reference pictures with <code>stage.py maps</code>: a day and a night sky, a meadow, a laser, and two coloured lights overlapping.</li>
-<li>Replace each tie in the table, one commit each.</li>
-</ol>
-<p><b>Done when</b> the code to be moved references nothing else in the game, and the pictures differ from the references no more than two captures of the same build differ from each other.</p>
+<p>The light gets tests of its own (batching, skipping unchanged frames, overflow past 32 lights, resizing, flashes ending, where shadow and bounce land), and takes everything of the game as a plain value or a hook, above.</p>
+<p><b>The bar:</b> the code to be moved references nothing else in the game, and the picture is the same.</p>
+<ul>
+<li>The light is the assembly <code>BalloonParty.SceneLight</code>, which references only Unity and URP, so the compiler checks the first half of the bar.</li>
+<li>The field and its colour map are equal to the old ones to the last bit, over a fixed set of 12 lights and over the reference scenes: a day and a night sky, a meadow by day and night, two coloured lights overlapping, and a laser.</li>
+<li>The old and the new bounce shaders, run on the same live inputs in those scenes, gave the same pixels, apart from one value in the meadow that differed by 1 of 255.</li>
+</ul>
 <h3><a class="anchor" id="autotoc_md866"></a>
 Phase 2: move it out</h3>
 <ol type="1">
 <li>Create the package repository with the usual layout: <code>Runtime</code>, <code>Editor</code>, <code>ShaderLibrary</code>, <code>Shaders</code>, <code>Tests</code>, <code>Samples~</code>, <code>Documentation~</code>.</li>
-<li>Rename to the package's namespace and <code>_BL2D_</code> shader globals; the wrapper maps the old names.</li>
+<li>Rename to the package's namespace and <code>_BL2D_</code> shader globals; the wrapper maps the old names. The scene capture's texture gets a place in the library too: <code>DiscoBall.shader</code> and <code>UnbreakableBalloon.shader</code> declare it themselves, and would read an empty one after the rename with no error. Names held as strings change with it, in <code><a class="el" href="FrameBreakdown_8cs.html">Editor/Staging/FrameBreakdown.cs</a></code>, <code><a class="el" href="GameRenderMapsWindow_8cs.html">Editor/Maps/GameRenderMapsWindow.cs</a></code>, <code>Tools/art/shatter</code>, <code>Tools/gi</code> and the tests. <code><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a></code> and <code>Light2DSettings</code> get names that don't read as Unity's own <code><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a></code> and <code>Light2D</code>.</li>
 <li>The game takes the package by version tag, as it does the <code>com.sharedkit</code> ones.</li>
 </ol>
 <p><b>Done when</b> the game's tests pass, the pictures still match, and a tablet run costs the same as before.</p>

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['scenariokind_0',['ScenarioKind',['../namespaceBalloonParty_1_1Configuration_1_1Level.html#a01e4593a9e3e5db9a1d18043a7098c08',1,'BalloonParty::Configuration::Level']]],
-  ['scenelightmode_1',['SceneLightMode',['../namespaceBalloonParty_1_1Shared_1_1SceneLight.html#aba1f92fb89a50c3bfb7903105772e9b9',1,'BalloonParty::Shared::SceneLight']]],
+  ['scenelightmode_1',['SceneLightMode',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388a',1,'BalloonParty::Configuration::Effects']]],
   ['scoretrailbehaviourid_2',['ScoreTrailBehaviourId',['../namespaceBalloonParty_1_1Game_1_1Score_1_1Behaviours.html#aff94943b476f68c5fc1ec89ef01ac5a7',1,'BalloonParty::Game::Score::Behaviours']]],
   ['segmentmode_3',['SegmentMode',['../namespaceBalloonParty_1_1Configuration_1_1Level.html#a6f10485b2af91bced864457369fdcd4b',1,'BalloonParty::Configuration::Level']]],
   ['sfxchannel_4',['SfxChannel',['../namespaceBalloonParty_1_1Audio_1_1Configuration.html#ac5b2f541d895bda884bd17d9aaa85d4b',1,'BalloonParty::Audio::Configuration']]],

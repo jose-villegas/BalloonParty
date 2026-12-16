@@ -155,9 +155,9 @@ Current implementors</h1>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Service   </th><th class="markdownTableHeadNone"><code>BlitWeight</code>    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>SceneCaptureService</code> (<code>Display/</code>)   </td><td class="markdownTableBodyNone">3    </td></tr>
+<td class="markdownTableBodyNone"><code>SceneCaptureDriver</code> (<code>Display/</code>), for the scene capture   </td><td class="markdownTableBodyNone">3    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>SceneLightFieldService</code> (<code>Shared/SceneLight/</code>)   </td><td class="markdownTableBodyNone">2    </td></tr>
+<td class="markdownTableBodyNone"><code>SceneLightFieldDriver</code> (<code>Display/</code>), for the light field   </td><td class="markdownTableBodyNone">2    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>DisturbanceFieldService</code> (<code>Shared/Disturbance/</code>)   </td><td class="markdownTableBodyNone">2    </td></tr>
 <tr class="markdownTableRowEven">
@@ -167,7 +167,7 @@ Current implementors</h1>
 </table>
 <h1><a class="anchor" id="autotoc_md1232"></a>
 Known gap</h1>
-<p><code>ScreenSpaceLightService</code> (<code>Display/</code>) performs 2 blits of its own each time it rebuilds (see <code><a class="el" href="arch__screen__space__light_8md.html">Diagrams/arch_screen_space_light.md</a></code>), but it does not implement <code>ICadencedEffect</code> — it rebuilds off <code>SceneCaptureService.ContentVersion</code> instead of its own cadence timer, so the coordinator has no weight for it and can't place it relative to the others. See <code><a class="el" href="PLAN-PerformanceRecovery_8md.html">PLAN-PerformanceRecovery.md</a></code> item G1 for the proposed fix (register it, then evolve the coordinator from one-time phase assignment into an active per-frame blit budget). </p>
+<p><code>ScreenSpaceLightService</code> (<code>Shared/SceneLight/</code>) performs 2 blits of its own each time it rebuilds (see <code><a class="el" href="arch__screen__space__light_8md.html">Diagrams/arch_screen_space_light.md</a></code>), but it does not implement <code>ICadencedEffect</code> — it rebuilds off <code>SceneCaptureService.ContentVersion</code> instead of its own cadence timer, so the coordinator has no weight for it and can't place it relative to the others. See <code><a class="el" href="PLAN-PerformanceRecovery_8md.html">PLAN-PerformanceRecovery.md</a></code> item G1 for the proposed fix (register it, then evolve the coordinator from one-time phase assignment into an active per-frame blit budget). </p>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

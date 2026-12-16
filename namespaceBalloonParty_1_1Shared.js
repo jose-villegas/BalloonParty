@@ -14,6 +14,7 @@ var namespaceBalloonParty_1_1Shared =
     [ "Rendering", "namespaceBalloonParty_1_1Shared_1_1Rendering.html", "namespaceBalloonParty_1_1Shared_1_1Rendering" ],
     [ "SceneLight", "namespaceBalloonParty_1_1Shared_1_1SceneLight.html", "namespaceBalloonParty_1_1Shared_1_1SceneLight" ],
     [ "Thermal", "namespaceBalloonParty_1_1Shared_1_1Thermal.html", "namespaceBalloonParty_1_1Shared_1_1Thermal" ],
+    [ "TimeOfDay", "namespaceBalloonParty_1_1Shared_1_1TimeOfDay.html", "namespaceBalloonParty_1_1Shared_1_1TimeOfDay" ],
     [ "AimAngleGrid", "classBalloonParty_1_1Shared_1_1AimAngleGrid.html", "classBalloonParty_1_1Shared_1_1AimAngleGrid" ],
     [ "BumperCircle", "structBalloonParty_1_1Shared_1_1BumperCircle.html", "structBalloonParty_1_1Shared_1_1BumperCircle" ],
     [ "BumperContact", "structBalloonParty_1_1Shared_1_1BumperContact.html", "structBalloonParty_1_1Shared_1_1BumperContact" ],

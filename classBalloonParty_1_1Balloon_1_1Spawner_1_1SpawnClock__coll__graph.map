@@ -35,6 +35,6 @@
 <area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="481,981,545,959,575,943,601,922,637,881,665,834,687,783,704,732,724,636,732,570,735,565,729,637,709,733,692,785,670,836,641,884,605,926,578,948,547,964,482,986"/>
 <area shape="rect" id="Node000018" href="$interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealth.html" title="Read&#45;only view of the player&#39;s hit&#45;point pool." alt="" coords="273,1042,468,1087"/>
 <area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="483,1053,546,1033,576,1018,601,997,643,946,674,888,697,826,714,764,724,703,730,648,734,569,737,565,735,648,729,704,719,765,703,828,679,891,647,949,605,1001,579,1022,548,1038,484,1058"/>
-<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="274,1112,467,1156"/>
-<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="482,1125,514,1118,546,1107,576,1091,601,1070,627,1032,650,974,671,903,688,826,715,674,731,569,734,565,720,675,694,827,676,904,655,976,632,1034,605,1074,579,1096,548,1112,516,1123,483,1131"/>
+<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html" title="Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it." alt="" coords="277,1112,464,1156"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="479,1126,512,1119,545,1107,575,1092,601,1070,627,1032,650,974,671,903,688,826,715,674,731,569,734,565,720,675,694,827,676,904,655,976,632,1034,605,1074,578,1096,547,1112,513,1124,480,1131"/>
 </map>

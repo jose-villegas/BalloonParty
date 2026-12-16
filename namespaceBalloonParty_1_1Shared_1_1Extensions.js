@@ -14,6 +14,7 @@ var namespaceBalloonParty_1_1Shared_1_1Extensions =
     [ "LifecycleHelper", "classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper" ],
     [ "ListExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1ListExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1ListExtensions" ],
     [ "MusicalPitchExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1MusicalPitchExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1MusicalPitchExtensions" ],
+    [ "PaletteLightExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1PaletteLightExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1PaletteLightExtensions" ],
     [ "PoolManagerExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1PoolManagerExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1PoolManagerExtensions" ],
     [ "RendererExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1RendererExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1RendererExtensions" ],
     [ "SceneExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1SceneExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1SceneExtensions" ],

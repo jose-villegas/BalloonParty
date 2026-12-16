@@ -39,10 +39,10 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
-<polygon fill="white" stroke="#666666" points="263.5,-115.75 118.5,-115.75 118.5,-82.25 263.5,-82.25 263.5,-115.75"/>
-<text xml:space="preserve" text-anchor="start" x="126.5" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="191" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">Light.ISceneLightRuntime</text>
+<g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
+<polygon fill="white" stroke="#666666" points="263.88,-115.75 118.12,-115.75 118.12,-82.25 263.88,-82.25 263.88,-115.75"/>
+<text xml:space="preserve" text-anchor="start" x="126.12" y="-102.25" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="191" y="-89.5" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.ISceneLightRuntime</text>
 </a>
 </g>
 </g>

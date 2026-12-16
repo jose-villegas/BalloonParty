@@ -151,7 +151,7 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:afc342fcdd070c96a9527a73a3a4d1c82" id="r_afc342fcdd070c96a9527a73a3a4d1c82"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc342fcdd070c96a9527a73a3a4d1c82">TimeOfDayCycle</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html">ITimeOfDaySettings</a> settings, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html">ISceneLightSettings</a> lightSettings, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html">ILevelProgress</a> levelProgress, <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html">TimeOfDayService</a> service)</td></tr>
+<tr class="memitem:afc342fcdd070c96a9527a73a3a4d1c82" id="r_afc342fcdd070c96a9527a73a3a4d1c82"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc342fcdd070c96a9527a73a3a4d1c82">TimeOfDayCycle</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html">ITimeOfDaySettings</a> settings, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html">ISceneLightSettings</a> lightSettings, <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html">ILevelProgress</a> levelProgress, <a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html">TimeOfDayService</a> service)</td></tr>
 <tr class="separator:afc342fcdd070c96a9527a73a3a4d1c82"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
@@ -186,7 +186,7 @@ Private Attributes</h2></td></tr>
 <tr class="separator:afec7593458d612b549edb1355f4dfc1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a66c0a6fa27fa4d615166248a5b987699" id="r_a66c0a6fa27fa4d615166248a5b987699"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html">ISceneLightSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66c0a6fa27fa4d615166248a5b987699">_lightSettings</a></td></tr>
 <tr class="separator:a66c0a6fa27fa4d615166248a5b987699"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a25a6075dc590a6f5421a8e7827dfb18c" id="r_a25a6075dc590a6f5421a8e7827dfb18c"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html">TimeOfDayService</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25a6075dc590a6f5421a8e7827dfb18c">_service</a></td></tr>
+<tr class="memitem:a25a6075dc590a6f5421a8e7827dfb18c" id="r_a25a6075dc590a6f5421a8e7827dfb18c"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html">TimeOfDayService</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a25a6075dc590a6f5421a8e7827dfb18c">_service</a></td></tr>
 <tr class="separator:a25a6075dc590a6f5421a8e7827dfb18c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acd5da26f40a7b0ee3d481c1ed61108bb" id="r_acd5da26f40a7b0ee3d481c1ed61108bb"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html">ITimeOfDaySettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd5da26f40a7b0ee3d481c1ed61108bb">_settings</a></td></tr>
 <tr class="separator:acd5da26f40a7b0ee3d481c1ed61108bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -203,7 +203,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Night-mode time-of-day driver: walks the ambient light direction around the circle as the player climbs. </p>
-<p><a class="el" href="namespaceBalloonParty_1_1Game_1_1Level.html">Level</a> 1 sits at the authored rest direction; each further level advances by <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#a98441edf7af505aee1b04753f88a9c75" title="Degrees the toward-light direction advances per level, counter-clockwise (the gradient&#39;s t = angle / ...">ITimeOfDaySettings.DegreesPerLevel</a>, and the level-up transition sweeps between them — always-forward (the angle is continuous, never wrapped, so it never reverses across the midnight→dawn seam) and on unscaled time so it plays through the transition pause. Does nothing unless <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#ab1b4792cc3606e6f9f800519a1511f5a" title="Master toggle.">ITimeOfDaySettings.NightModeEnabled</a>, leaving the light at its authored direction. Owns only the cycle policy; the ambient state/push lives on <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the single writer of its shader globals (_SceneLightDir/_Sce...">TimeOfDayService</a>. </p>
+<p><a class="el" href="namespaceBalloonParty_1_1Game_1_1Level.html">Level</a> 1 sits at the authored rest direction; each further level advances by <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#a98441edf7af505aee1b04753f88a9c75" title="Degrees the toward-light direction advances per level, counter-clockwise (the gradient&#39;s t = angle / ...">ITimeOfDaySettings.DegreesPerLevel</a>, and the level-up transition sweeps between them — always-forward (the angle is continuous, never wrapped, so it never reverses across the midnight→dawn seam) and on unscaled time so it plays through the transition pause. Does nothing unless <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#ab1b4792cc3606e6f9f800519a1511f5a" title="Master toggle.">ITimeOfDaySettings.NightModeEnabled</a>, leaving the light at its authored direction. Owns only the cycle policy; the ambient state/push lives on <a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the only one to set it (AmbientLight).">TimeOfDayService</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="afc342fcdd070c96a9527a73a3a4d1c82" name="afc342fcdd070c96a9527a73a3a4d1c82"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#afc342fcdd070c96a9527a73a3a4d1c82">&#9670;&#160;</a></span>TimeOfDayCycle()</h2>
@@ -232,7 +232,7 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html">TimeOfDayService</a></td>          <td class="paramname"><span class="paramname"><em>service</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html">TimeOfDayService</a></td>          <td class="paramname"><span class="paramname"><em>service</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -541,7 +541,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html">TimeOfDayService</a> BalloonParty.Game.Level.TimeOfDayCycle._service</td>
+          <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html">TimeOfDayService</a> BalloonParty.Game.Level.TimeOfDayCycle._service</td>
         </tr>
       </table>
   </td>

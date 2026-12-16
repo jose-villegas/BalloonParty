@@ -108,79 +108,47 @@ $(function(){initNavTree('namespaceBalloonParty_1_1Shared_1_1SceneLight.html',''
 
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
-<a href="#enum-members">Enumerations</a>  </div>
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#nested-classes">Classes</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Shared.SceneLight Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html">ISceneLightRuntime</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read surface for the LIVE ambient scene light — the current time-of-day state the runtime owner (<a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html" title="Owns the LIVE ambient scene light and is the single writer of its shader globals (_SceneLightDir/_Sce...">TimeOfDayService</a>) drives and publishes as shader globals.  <a href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">interface &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html">ITimeOfDayNight</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the current time of day counts as night (5 PM–4 AM), for gameplay rules that key off it.  <a href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html">Light</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One light a caller owns and toggles on/off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a> (see Milestone 3).  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html">SceneLightFieldResources</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the fill/accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a>'s per-tick logic — mirrors DisturbanceFieldResources.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html">SceneLightFieldService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applied to light, see Milestone 3).  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html">TimeOfDayClock</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Night-mode TimeOfDaySource.Realtime driver: rotates the ambient light direction continuously on a wall-clock, one full circle per <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#a83c3a96820980e064928b037249082f5" title="TimeOfDaySource.Realtime only: seconds for one full circle (a whole day).">ITimeOfDaySettings.SecondsPerCycle</a> (unscaled time, so it runs through pause and the level-up freeze).  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html">TimeOfDayService</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Owns the LIVE ambient scene light and is the single writer of its shader globals (<code>_SceneLightDir</code>/<code>_SceneLightColor</code>/<code>_SceneLightIntensity</code>).  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html#details">More...</a><br /></td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceBalloonParty_1_1Shared_1_1SceneLight_1_1Editor.html">Editor</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
-Enumerations</h2></td></tr>
-<tr class="memitem:aba1f92fb89a50c3bfb7903105772e9b9" id="r_aba1f92fb89a50c3bfb7903105772e9b9"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba1f92fb89a50c3bfb7903105772e9b9">SceneLightMode</a> { <a class="el" href="#aba1f92fb89a50c3bfb7903105772e9b9abbd47109890259c0127154db1af26c75">Full</a> = 0
-, <a class="el" href="#aba1f92fb89a50c3bfb7903105772e9b9aed8e37bad13d76c6dbeb58152440b41e">Ambient</a> = 1
-, <a class="el" href="#aba1f92fb89a50c3bfb7903105772e9b9a509820290d57f333403f490dde7316f4">Local</a> = 2
- }</td></tr>
-<tr class="memdesc:aba1f92fb89a50c3bfb7903105772e9b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">How a consumer reads the scene light.  <a href="#aba1f92fb89a50c3bfb7903105772e9b9">More...</a><br /></td></tr>
-<tr class="separator:aba1f92fb89a50c3bfb7903105772e9b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight.html">AmbientLight</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The main light: the one that falls everywhere, under the lights that are turned on.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html">Light</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One light a caller owns and turns on and off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html">Light2DSettings</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">How the light field, the scene capture and the bounce light are drawn.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html">LightFieldArea</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The rectangle of the world the light field covers, centred on the world's origin, and its size in texels.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A light's colour, and the tag a shader can tell it by to leave it out (a lamp that shouldn't light itself).  <a href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html">SceneCaptureService</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="namespaceBalloonParty_1_1Shared.html">Shared</a> low-res scene capture, bound globally as <code>_SceneCaptureTex</code>.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html">SceneLightFieldResources</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the accumulate/gradient materials) and the blit-and-swap, separate from <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>'s per-tick logic.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html">SceneLightFieldService</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the light FIELD: a small texture over the part of the world in view that holds what the lights turned on add to the main one (R = how much light, GB = which way it comes from, A = the strongest tagged light's tag), with a smaller one for their colours.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html">ScreenSpaceLightService</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">The bounce light: what the sprites in view shade and tint round them, worked out from the <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html" title="Shared low-res scene capture, bound globally as _SceneCaptureTex.">SceneCaptureService</a>'s small copy of the scene and laid over the frame.  <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="aba1f92fb89a50c3bfb7903105772e9b9" name="aba1f92fb89a50c3bfb7903105772e9b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aba1f92fb89a50c3bfb7903105772e9b9">&#9670;&#160;</a></span>SceneLightMode</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">enum <a class="el" href="#aba1f92fb89a50c3bfb7903105772e9b9">BalloonParty.Shared.SceneLight.SceneLightMode</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>How a consumer reads the scene light. </p>
-<p>Values match the shader convention the light helpers branch on (Full = 0, Ambient = 1, Local = 2). </p>
-<table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="aba1f92fb89a50c3bfb7903105772e9b9abbd47109890259c0127154db1af26c75" name="aba1f92fb89a50c3bfb7903105772e9b9abbd47109890259c0127154db1af26c75"></a>Full&#160;</td><td class="fielddoc"><p>The field: global ambient + any local point/area lights. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="aba1f92fb89a50c3bfb7903105772e9b9aed8e37bad13d76c6dbeb58152440b41e" name="aba1f92fb89a50c3bfb7903105772e9b9aed8e37bad13d76c6dbeb58152440b41e"></a>Ambient&#160;</td><td class="fielddoc"><p>The global scene light only (colour × intensity); ignores the field. </p>
-</td></tr>
-<tr><td class="fieldname"><a id="aba1f92fb89a50c3bfb7903105772e9b9a509820290d57f333403f490dde7316f4" name="aba1f92fb89a50c3bfb7903105772e9b9a509820290d57f333403f490dde7316f4"></a>Local&#160;</td><td class="fielddoc"><p>Only local field lights above the ambient — neutral until a light is near. </p>
-</td></tr>
-</table>
-
-</div>
-</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

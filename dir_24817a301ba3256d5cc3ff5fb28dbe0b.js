@@ -14,6 +14,6 @@ var dir_24817a301ba3256d5cc3ff5fb28dbe0b =
     [ "IEffectsClearingSource.cs", "IEffectsClearingSource_8cs.html", "IEffectsClearingSource_8cs" ],
     [ "NavigationCameraReveal.cs", "NavigationCameraReveal_8cs.html", "NavigationCameraReveal_8cs" ],
     [ "OrthogonalSizeCameraController.cs", "OrthogonalSizeCameraController_8cs.html", "OrthogonalSizeCameraController_8cs" ],
-    [ "SceneCaptureService.cs", "SceneCaptureService_8cs.html", "SceneCaptureService_8cs" ],
-    [ "ScreenSpaceLightService.cs", "ScreenSpaceLightService_8cs.html", "ScreenSpaceLightService_8cs" ]
+    [ "SceneCaptureDriver.cs", "SceneCaptureDriver_8cs.html", "SceneCaptureDriver_8cs" ],
+    [ "SceneLightFieldDriver.cs", "SceneLightFieldDriver_8cs.html", "SceneLightFieldDriver_8cs" ]
 ];

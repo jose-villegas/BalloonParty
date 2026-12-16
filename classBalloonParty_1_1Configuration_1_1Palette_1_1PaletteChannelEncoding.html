@@ -115,7 +115,7 @@ $(function(){initNavTree('classBalloonParty_1_1Configuration_1_1Palette_1_1Palet
 </div><!--header-->
 <div class="contents">
 
-<p>How a palette index is packed into a single texture channel for the stamp/field systems: <code>(index + 1) / <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a></code>, so 0 always reads "untagged" and indices quantize into <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a> slots.  
+<p>How a palette index is packed into a single channel of the disturbance field's texture: <code>(index + 1) / <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a></code>, so 0 always reads "untagged" and indices quantize into <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a> slots.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
@@ -127,12 +127,12 @@ Static Package Functions</h2></td></tr>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
 Static Package Attributes</h2></td></tr>
 <tr class="memitem:af990fd3c49934d353e69b5a21c6636a1" id="r_af990fd3c49934d353e69b5a21c6636a1"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af990fd3c49934d353e69b5a21c6636a1">Slots</a> = 16</td></tr>
-<tr class="memdesc:af990fd3c49934d353e69b5a21c6636a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Channel slots — also the size of the palette array the shaders declare.  <br /></td></tr>
+<tr class="memdesc:af990fd3c49934d353e69b5a21c6636a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many values the channel tells apart.  <br /></td></tr>
 <tr class="separator:af990fd3c49934d353e69b5a21c6636a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>How a palette index is packed into a single texture channel for the stamp/field systems: <code>(index + 1) / <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a></code>, so 0 always reads "untagged" and indices quantize into <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a> slots. </p>
-<p><a class="el" href="namespaceBalloonParty_1_1Shared.html">Shared</a> by the disturbance field and the scene-light field (their shaders mirror this in HLSL, and decode with <code>round(a * Slots) - 1</code>). </p>
+<div class="textblock"><p>How a palette index is packed into a single channel of the disturbance field's texture: <code>(index + 1) / <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a></code>, so 0 always reads "untagged" and indices quantize into <a class="el" href="namespaceBalloonParty_1_1Slots.html">Slots</a> slots. </p>
+<p>Its shaders mirror this in HLSL, and decode with <code>round(a * Slots) - 1</code>. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a11a88d675b45dda25f39f93600bfada0" name="a11a88d675b45dda25f39f93600bfada0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a11a88d675b45dda25f39f93600bfada0">&#9670;&#160;</a></span>Encode()</h2>
@@ -182,7 +182,7 @@ Static Package Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Channel slots — also the size of the palette array the shaders declare. </p>
+<p>How many values the channel tells apart. </p>
 
 </div>
 </div>

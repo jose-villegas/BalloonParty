@@ -1,16 +1,14 @@
 <map id="BalloonParty.Balloon.Type.DiscoBallLook" name="BalloonParty.Balloon.Type.DiscoBallLook">
-<area shape="rect" id="Node000001" title="The disco ball&#39;s body (BalloonParty/Balloon/DiscoBall): gives each ball its own turn of the mirror gr..." alt="" coords="710,62,902,107"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="51,5,174,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="190,19,413,31,550,43,686,59,712,65,707,66,686,64,549,48,413,36,190,24"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Display_1_1SceneCaptureService.html" title="Shared low&#45;res scene capture, bound globally as _SceneCaptureTex." alt="" coords="367,62,562,107"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="189,31,368,65,364,68,190,36"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the..." alt="" coords="368,132,561,176"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="576,129,707,104,712,103,577,134"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="577,82,712,84,707,85,578,87"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer." alt="" coords="5,60,220,104"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="235,80,369,82,364,85,235,85"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="12,129,213,174"/>
-<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="227,127,368,102,364,104,229,132"/>
-<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="11,198,214,243"/>
-<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="228,195,286,175,341,146,353,132,365,117,384,109,389,106,368,121,357,135,344,150,289,180,230,200"/>
+<area shape="rect" id="Node000001" title="The disco ball&#39;s body (BalloonParty/Balloon/DiscoBall): gives each ball its own turn of the mirror gr..." alt="" coords="831,52,1023,96"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="218,5,341,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="357,17,561,25,684,34,807,49,833,55,828,55,806,54,683,40,560,30,357,23"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html" title="Shared low&#45;res scene capture, bound globally as _SceneCaptureTex." alt="" coords="487,52,683,96"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="357,30,490,56,485,57,356,35"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the..." alt="" coords="488,121,682,166"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="697,118,828,94,833,93,698,123"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="698,71,833,74,828,74,698,76"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="183,62,376,107"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="392,82,463,80,490,81,485,82,463,85,392,87"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="5,71,134,98"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="149,82,185,84,180,85,150,87"/>
 </map>

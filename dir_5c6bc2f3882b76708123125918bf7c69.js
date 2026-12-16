@@ -14,6 +14,7 @@ var dir_5c6bc2f3882b76708123125918bf7c69 =
     [ "LifecycleHelper.cs", "LifecycleHelper_8cs.html", "LifecycleHelper_8cs" ],
     [ "ListExtensions.cs", "ListExtensions_8cs.html", "ListExtensions_8cs" ],
     [ "MusicalPitchExtensions.cs", "MusicalPitchExtensions_8cs.html", "MusicalPitchExtensions_8cs" ],
+    [ "PaletteLightExtensions.cs", "PaletteLightExtensions_8cs.html", "PaletteLightExtensions_8cs" ],
     [ "PoolManagerExtensions.cs", "PoolManagerExtensions_8cs.html", "PoolManagerExtensions_8cs" ],
     [ "RendererExtensions.cs", "RendererExtensions_8cs.html", "RendererExtensions_8cs" ],
     [ "SceneExtensions.cs", "SceneExtensions_8cs.html", "SceneExtensions_8cs" ],

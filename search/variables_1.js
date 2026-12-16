@@ -41,7 +41,7 @@ var searchData=
   ['allowedoverlap_38',['AllowedOverlap',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpPacking.html#a58597fbf5f270ffa4b9224450bd17faa',1,'BalloonParty::UI::HeadsUp::HeadsUpPacking']]],
   ['alltime_39',['AllTime',['../classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Scoreboard.html#a3a74322222b574708390faae738ad63a',1,'BalloonParty::Localization::LocalizationKeys::Scoreboard']]],
   ['alphakeys_40',['alphaKeys',['../classBalloonParty_1_1Editor_1_1GradientTextureDrawer_1_1GradientStorage.html#aaaaae3fc8056df6a9bceeed957b9a753',1,'BalloonParty::Editor::GradientTextureDrawer::GradientStorage']]],
-  ['ambientcolorid_41',['AmbientColorId',['../classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html#ae04bc28a57e2af6746cece48af95c801',1,'BalloonParty::Display::ScreenSpaceLightService']]],
+  ['ambientcolorid_41',['AmbientColorId',['../classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html#ad589821b2320f4b9ec29a1f4842d3c7e',1,'BalloonParty::Shared::SceneLight::ScreenSpaceLightService']]],
   ['ambientdesaturationid_42',['AmbientDesaturationId',['../classBalloonParty_1_1Editor_1_1CardRevealShredsBuilder.html#a5615a130723a3b9567e54051b4876c4d',1,'BalloonParty::Editor::CardRevealShredsBuilder']]],
   ['ambientdimmingid_43',['AmbientDimmingId',['../classBalloonParty_1_1Editor_1_1CardRevealShredsBuilder.html#a41f21a90c3689d1212555519597a3a08',1,'BalloonParty::Editor::CardRevealShredsBuilder']]],
   ['ambienthueid_44',['AmbientHueId',['../classBalloonParty_1_1Editor_1_1CardRevealShredsBuilder.html#a730d82acd9a748d81d2d2458c5e7b4ee',1,'BalloonParty::Editor::CardRevealShredsBuilder']]],

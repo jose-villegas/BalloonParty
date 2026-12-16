@@ -12,9 +12,9 @@
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Drives the early&#45;warning effect from the danger level (0→1): tints sprites, grows the top/bottom grad...">
-<polygon fill="#999999" stroke="#666666" points="417.5,-85.5 252.25,-85.5 252.25,-52 417.5,-52 417.5,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="260.25" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.Danger.Danger</text>
-<text xml:space="preserve" text-anchor="middle" x="334.88" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">GradientView</text>
+<polygon fill="#999999" stroke="#666666" points="418.25,-85.5 253,-85.5 253,-52 418.25,-52 418.25,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="261" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.Danger.Danger</text>
+<text xml:space="preserve" text-anchor="middle" x="335.62" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">GradientView</text>
 </a>
 </g>
 </g>
@@ -22,8 +22,8 @@
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="118.75,-124.12 26.25,-124.12 26.25,-103.38 118.75,-103.38 118.75,-124.12"/>
-<text xml:space="preserve" text-anchor="middle" x="72.5" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">MonoBehaviour</text>
+<polygon fill="white" stroke="#666666" points="119.12,-124.12 26.62,-124.12 26.62,-103.38 119.12,-103.38 119.12,-124.12"/>
+<text xml:space="preserve" text-anchor="middle" x="72.88" y="-110.62" font-family="Helvetica,sans-Serif" font-size="10.00">MonoBehaviour</text>
 </a>
 </g>
 </g>
@@ -31,8 +31,8 @@
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node2&#45;&gt;Node1</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M130.3,-103.93C165.9,-97.78 212.36,-89.75 251.91,-82.92"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="129.9,-100.45 120.64,-105.6 131.09,-107.35 129.9,-100.45"/>
+<path fill="none" stroke="#63b8ff" d="M130.76,-103.93C166.41,-97.78 212.93,-89.75 252.54,-82.92"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="130.34,-100.45 121.08,-105.6 131.53,-107.35 130.34,-100.45"/>
 </a>
 </g>
 </g>
@@ -40,9 +40,9 @@
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:href="interfaceBalloonParty_1_1UI_1_1Binding_1_1IReactiveBindable-1-g.html" target="_top" xlink:title="A view that binds itself to a reactive source of T .">
-<polygon fill="white" stroke="#666666" points="139,-85.5 6,-85.5 6,-52 139,-52 139,-85.5"/>
-<text xml:space="preserve" text-anchor="start" x="14" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.Binding.</text>
-<text xml:space="preserve" text-anchor="middle" x="72.5" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IReactiveBindable&lt; T &gt;</text>
+<polygon fill="white" stroke="#666666" points="139.38,-85.5 6.38,-85.5 6.38,-52 139.38,-52 139.38,-85.5"/>
+<text xml:space="preserve" text-anchor="start" x="14.38" y="-72" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.UI.Binding.</text>
+<text xml:space="preserve" text-anchor="middle" x="72.88" y="-59.25" font-family="Helvetica,sans-Serif" font-size="10.00">IReactiveBindable&lt; T &gt;</text>
 </a>
 </g>
 </g>
@@ -50,18 +50,18 @@
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node3&#45;&gt;Node1</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M150.69,-68.75C182.55,-68.75 219.51,-68.75 251.86,-68.75"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="150.72,-65.25 140.72,-68.75 150.72,-72.25 150.72,-65.25"/>
+<path fill="none" stroke="#63b8ff" d="M150.81,-68.75C182.95,-68.75 220.34,-68.75 252.97,-68.75"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="151.19,-65.25 141.19,-68.75 151.19,-72.25 151.19,-65.25"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
-<polygon fill="white" stroke="#666666" points="145,-33.5 0,-33.5 0,0 145,0 145,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Scene</text>
-<text xml:space="preserve" text-anchor="middle" x="72.5" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Light.ISceneLightRuntime</text>
+<g id="a_Node000004"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html" target="_top" xlink:title="Read surface for the LIVE ambient scene light — the current time&#45;of&#45;day state the runtime owner (Time...">
+<polygon fill="white" stroke="#666666" points="145.75,-33.5 0,-33.5 0,0 145.75,0 145.75,-33.5"/>
+<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Time</text>
+<text xml:space="preserve" text-anchor="middle" x="72.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">OfDay.ISceneLightRuntime</text>
 </a>
 </g>
 </g>
@@ -69,11 +69,11 @@
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node4&#45;&gt;Node1</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M156.42,-33.31C187.02,-39.42 221.67,-46.34 252.17,-52.43"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="157.31,-29.92 146.82,-31.39 155.94,-36.78 157.31,-29.92"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M157.2,-33.37C187.69,-39.45 222.15,-46.32 252.54,-52.38"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="158.14,-29.99 147.65,-31.46 156.77,-36.85 158.14,-29.99"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="198.62" y="-50.66" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _lightRuntime</text>
+<text xml:space="preserve" text-anchor="middle" x="199.38" y="-50.66" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _lightRuntime</text>
 </g>
 </g>
 </svg>

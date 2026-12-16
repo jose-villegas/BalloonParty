@@ -14,9 +14,7 @@ var namespaceBalloonParty_1_1Configuration_1_1Effects =
     [ "IProjectileVisualConfig", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig" ],
     [ "IPuffCloudSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IPuffCloudSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IPuffCloudSettings" ],
     [ "IScenarioGradeSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScenarioGradeSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScenarioGradeSettings" ],
-    [ "ISceneLightFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings" ],
     [ "ISceneLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings" ],
-    [ "IScreenSpaceLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings" ],
     [ "IShieldFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings" ],
     [ "ISkyScatterSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings" ],
     [ "ISmokeFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings" ],
@@ -60,6 +58,11 @@ var namespaceBalloonParty_1_1Configuration_1_1Effects =
       [ "PaintSplash", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#ac4f273f40bd759431308899fdb1194bda3892e1810e69b0e5f0065fbddd5ba998", null ],
       [ "BalloonPop", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#ac4f273f40bd759431308899fdb1194bda8e42741ff46f887bb0109738fbae034d", null ],
       [ "MushroomSpores", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#ac4f273f40bd759431308899fdb1194bda8622ce3a50a8c376fb7fe6a6e55892c8", null ]
+    ] ],
+    [ "SceneLightMode", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388a", [
+      [ "Full", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388aabbd47109890259c0127154db1af26c75", null ],
+      [ "Ambient", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388aaed8e37bad13d76c6dbeb58152440b41e", null ],
+      [ "Local", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#a6b94b6436e29b217eb5ee499fb82388aa509820290d57f333403f490dde7316f4", null ]
     ] ],
     [ "StampSource", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0e", [
       [ "Projectile", "namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0eaae7968d26b598ce434958b0825b7a4ac", null ],

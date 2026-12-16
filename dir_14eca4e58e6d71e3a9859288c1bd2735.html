@@ -212,13 +212,9 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ReadmeShotCapture_8cs.html">ReadmeShotCapture.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SceneCaptureServiceEditor_8cs.html">SceneCaptureServiceEditor.cs</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SceneDrawingHelper_8cs.html">SceneDrawingHelper.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ScoreboardBuilder_8cs.html">ScoreboardBuilder.cs</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ScreenSpaceLightServiceEditor_8cs.html">ScreenSpaceLightServiceEditor.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ScriptReferenceRemap_8cs.html">ScriptReferenceRemap.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -290,10 +286,6 @@ Contents</h1>
 <td class="markdownTableBodyNone"><code>UnusedAssetsWindow</code>   </td><td class="markdownTableBodyNone">Menu tool (<b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Unused Assets</b>) — lists assets no root reaches (candidates, not verdicts), sorted by size, click-to-ping + copy-paths. Roots: every scene, <code>Resources/</code>, <code>Assets/Settings/</code> (ProjectSettings references aren't walkable), preloaded assets. Scripts/docs/editor/plugins excluded — their usage isn't asset-reference shaped. Anything code-loaded by name (<code>Shader.Find</code> fallbacks etc.) can be a false positive; review before deleting    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>LevelPacingWindow</code>   </td><td class="markdownTableBodyNone">Menu tool (<b>Tools &gt; <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> &gt; Level Pacing</b>) — view of <code>LevelPacingConfiguration</code>: a "Level Generation" foldout (the generation settings), a "Generated Levels" preview table (per level: threat/aid budget, board lines, colours, balloons, items, actors, new pieces starred, a play button) drawn by <code>LevelGenerationPreview</code>, and a spreadsheet-style debug-preset table (one preset per row, one parameter per column; "+ Add Preset" picks the next free negative ID)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>SceneCaptureServiceEditor</code>   </td><td class="markdownTableBodyNone">Custom inspector for <code>SceneCaptureService</code> — live play-mode preview of the shared scene-capture RT, for judging the downscale by eye    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>ScreenSpaceLightServiceEditor</code>   </td><td class="markdownTableBodyNone">Custom inspector for <code>ScreenSpaceLightService</code> — live play-mode preview of the light buffer in two views (RGB = bounce color, A = shadow amount)    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ColorableBalloonVariantEditor</code>   </td><td class="markdownTableBodyNone">Custom inspector for <code>ColorableBalloonVariant</code> — adds a palette color picker (via <code>EditorUI/PaletteColorPicker</code>) to preview the variant in any palette color without entering Play mode    </td></tr>
 <tr class="markdownTableRowEven">
@@ -427,11 +419,7 @@ Custom editors</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ProjectileFlightConfigEditor</code>   </td><td class="markdownTableBodyNone"><code>ProjectileFlightConfig</code>   </td><td class="markdownTableBodyNone">Adds "Show Limits In Scene" and "Show Aim Fan In Scene" toggles below the default inspector, controlling <code>MapLimitsSceneOverlay</code> and <code>AimFanSceneOverlay</code> respectively    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>GameDisplayConfigurationEditor</code>   </td><td class="markdownTableBodyNone"><code>GameDisplayConfiguration</code>   </td><td class="markdownTableBodyNone">(in <code><a class="el" href="GameDisplayConfigurationDrawer_8cs.html">Configuration/Editor/GameDisplayConfigurationDrawer.cs</a></code>) Draws reference world dimensions, the Scene Capture fields, per-aspect-ratio ortho-size previews, and a Scene-view overlay of the reference box + device frames    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>SceneCaptureServiceEditor</code>   </td><td class="markdownTableBodyNone"><code>SceneCaptureService</code>   </td><td class="markdownTableBodyNone">Live play-mode preview of the shared scene-capture RT    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>ScreenSpaceLightServiceEditor</code>   </td><td class="markdownTableBodyNone"><code>ScreenSpaceLightService</code>   </td><td class="markdownTableBodyNone">Live play-mode preview of the light buffer (RGB = bounce, A = shadow)    </td></tr>
+<td class="markdownTableBodyNone"><code>GameDisplayConfigurationEditor</code>   </td><td class="markdownTableBodyNone"><code>GameDisplayConfiguration</code>   </td><td class="markdownTableBodyNone">(in <code><a class="el" href="GameDisplayConfigurationDrawer_8cs.html">Configuration/Editor/GameDisplayConfigurationDrawer.cs</a></code>) Draws reference world dimensions, per-aspect-ratio ortho-size previews, and a Scene-view overlay of the reference box + device frames    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>ColorableBalloonVariantEditor</code>   </td><td class="markdownTableBodyNone"><code>ColorableBalloonVariant</code>   </td><td class="markdownTableBodyNone">Palette color picker to preview variant coloring outside Play mode    </td></tr>
 <tr class="markdownTableRowEven">

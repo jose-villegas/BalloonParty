@@ -314,9 +314,7 @@ var annotated_dup =
           [ "IProjectileVisualConfig", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig" ],
           [ "IPuffCloudSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IPuffCloudSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IPuffCloudSettings" ],
           [ "IScenarioGradeSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScenarioGradeSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScenarioGradeSettings" ],
-          [ "ISceneLightFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightFieldSettings" ],
           [ "ISceneLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISceneLightSettings" ],
-          [ "IScreenSpaceLightSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IScreenSpaceLightSettings" ],
           [ "IShieldFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IShieldFieldSettings" ],
           [ "ISkyScatterSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISkyScatterSettings" ],
           [ "ISmokeFieldSettings", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISmokeFieldSettings" ],
@@ -473,8 +471,8 @@ var annotated_dup =
         [ "IEffectsClearingSource", "interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource.html", "interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource" ],
         [ "NavigationCameraReveal", "classBalloonParty_1_1Display_1_1NavigationCameraReveal.html", "classBalloonParty_1_1Display_1_1NavigationCameraReveal" ],
         [ "OrthogonalSizeCameraController", "classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController.html", "classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController" ],
-        [ "SceneCaptureService", "classBalloonParty_1_1Display_1_1SceneCaptureService.html", "classBalloonParty_1_1Display_1_1SceneCaptureService" ],
-        [ "ScreenSpaceLightService", "classBalloonParty_1_1Display_1_1ScreenSpaceLightService.html", "classBalloonParty_1_1Display_1_1ScreenSpaceLightService" ]
+        [ "SceneCaptureDriver", "classBalloonParty_1_1Display_1_1SceneCaptureDriver.html", "classBalloonParty_1_1Display_1_1SceneCaptureDriver" ],
+        [ "SceneLightFieldDriver", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver.html", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver" ]
       ] ],
       [ "Editor", "namespaceBalloonParty_1_1Editor.html", [
         [ "Bush", "namespaceBalloonParty_1_1Editor_1_1Bush.html", [
@@ -569,10 +567,8 @@ var annotated_dup =
         [ "PrefabRebuild", "classBalloonParty_1_1Editor_1_1PrefabRebuild.html", "classBalloonParty_1_1Editor_1_1PrefabRebuild" ],
         [ "PropertyDrawerHelper", "classBalloonParty_1_1Editor_1_1PropertyDrawerHelper.html", "classBalloonParty_1_1Editor_1_1PropertyDrawerHelper" ],
         [ "RainbowBalloonVariantEditor", "classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor.html", "classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor" ],
-        [ "SceneCaptureServiceEditor", "classBalloonParty_1_1Editor_1_1SceneCaptureServiceEditor.html", "classBalloonParty_1_1Editor_1_1SceneCaptureServiceEditor" ],
         [ "SceneDrawingHelper", "classBalloonParty_1_1Editor_1_1SceneDrawingHelper.html", "classBalloonParty_1_1Editor_1_1SceneDrawingHelper" ],
         [ "ScoreboardBuilder", "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html", "classBalloonParty_1_1Editor_1_1ScoreboardBuilder" ],
-        [ "ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", "classBalloonParty_1_1Editor_1_1ScreenSpaceLightServiceEditor" ],
         [ "ScriptReferenceRemap", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap.html", "classBalloonParty_1_1Editor_1_1ScriptReferenceRemap" ],
         [ "ScriptSearchPopup", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup.html", "classBalloonParty_1_1Editor_1_1ScriptSearchPopup" ],
         [ "SetMobileTextureSize", "classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html", "classBalloonParty_1_1Editor_1_1SetMobileTextureSize" ],
@@ -1100,6 +1096,7 @@ var annotated_dup =
           [ "LifecycleHelper", "classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1LifecycleHelper" ],
           [ "ListExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1ListExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1ListExtensions" ],
           [ "MusicalPitchExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1MusicalPitchExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1MusicalPitchExtensions" ],
+          [ "PaletteLightExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1PaletteLightExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1PaletteLightExtensions" ],
           [ "PoolManagerExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1PoolManagerExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1PoolManagerExtensions" ],
           [ "RendererExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1RendererExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1RendererExtensions" ],
           [ "SceneExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1SceneExtensions.html", "classBalloonParty_1_1Shared_1_1Extensions_1_1SceneExtensions" ],
@@ -1265,18 +1262,30 @@ var annotated_dup =
           [ "SpriteShadowBaker", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker" ]
         ] ],
         [ "SceneLight", "namespaceBalloonParty_1_1Shared_1_1SceneLight.html", [
-          [ "ISceneLightRuntime", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime.html", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ISceneLightRuntime" ],
-          [ "ITimeOfDayNight", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight.html", "interfaceBalloonParty_1_1Shared_1_1SceneLight_1_1ITimeOfDayNight" ],
+          [ "Editor", "namespaceBalloonParty_1_1Shared_1_1SceneLight_1_1Editor.html", [
+            [ "SceneCaptureServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor" ],
+            [ "ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor" ]
+          ] ],
+          [ "AmbientLight", "classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight" ],
           [ "Light", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light" ],
+          [ "Light2DSettings", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings" ],
+          [ "LightFieldArea", "classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea" ],
+          [ "LightTint", "structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html", "structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint" ],
+          [ "SceneCaptureService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService" ],
           [ "SceneLightFieldResources", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources" ],
           [ "SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService" ],
-          [ "TimeOfDayClock", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock" ],
-          [ "TimeOfDayService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayService" ]
+          [ "ScreenSpaceLightService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService" ]
         ] ],
         [ "Thermal", "namespaceBalloonParty_1_1Shared_1_1Thermal.html", [
           [ "IThermalSource", "interfaceBalloonParty_1_1Shared_1_1Thermal_1_1IThermalSource.html", "interfaceBalloonParty_1_1Shared_1_1Thermal_1_1IThermalSource" ],
           [ "StubThermalSource", "classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html", "classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource" ],
           [ "ThermalFrameRateGovernor", "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor.html", "classBalloonParty_1_1Shared_1_1Thermal_1_1ThermalFrameRateGovernor" ]
+        ] ],
+        [ "TimeOfDay", "namespaceBalloonParty_1_1Shared_1_1TimeOfDay.html", [
+          [ "ISceneLightRuntime", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime.html", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ISceneLightRuntime" ],
+          [ "ITimeOfDayNight", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight.html", "interfaceBalloonParty_1_1Shared_1_1TimeOfDay_1_1ITimeOfDayNight" ],
+          [ "TimeOfDayClock", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayClock.html", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayClock" ],
+          [ "TimeOfDayService", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService.html", "classBalloonParty_1_1Shared_1_1TimeOfDay_1_1TimeOfDayService" ]
         ] ],
         [ "AimAngleGrid", "classBalloonParty_1_1Shared_1_1AimAngleGrid.html", "classBalloonParty_1_1Shared_1_1AimAngleGrid" ],
         [ "BumperCircle", "structBalloonParty_1_1Shared_1_1BumperCircle.html", "structBalloonParty_1_1Shared_1_1BumperCircle" ],

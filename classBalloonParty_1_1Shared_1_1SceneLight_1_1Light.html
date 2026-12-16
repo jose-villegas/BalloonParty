@@ -108,67 +108,105 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.htm
 
 <div class="header">
   <div class="summary">
-<a href="#pac-methods">Package Functions</a> &#124;
-<a href="#pac-static-methods">Static Package Functions</a> &#124;
-<a href="#pac-attribs">Package Attributes</a> &#124;
-<a href="#pac-static-attribs">Static Package Attributes</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="#properties">Properties</a> &#124;
+<a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Shared.SceneLight.Light Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>One light a caller owns and toggles on/off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a> (see Milestone 3).  
+<p>One light a caller owns and turns on and off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>.  
  <a href="#details">More...</a></p>
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
+  <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Shared.SceneLight.Light:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light__coll__graph.svg" width="204" height="243"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
-Package Functions</h2></td></tr>
-<tr class="memitem:a7f4315c5d32edbf33fc32924b9ae823b" id="r_a7f4315c5d32edbf33fc32924b9ae823b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7f4315c5d32edbf33fc32924b9ae823b">Light</a> (Vector3 position, float radius=<a class="el" href="#a054a8984d2b92beab1f237092724344a">DefaultRadius</a>, float intensity=<a class="el" href="#a57fff1f488730eda188b7949faffb472">DefaultIntensity</a>, int paletteIndex=-1, float falloffPower=<a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a>)</td></tr>
-<tr class="separator:a7f4315c5d32edbf33fc32924b9ae823b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ab9252eddc6ea85ba9b2d5b6b10ab8c83" id="r_ab9252eddc6ea85ba9b2d5b6b10ab8c83"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab9252eddc6ea85ba9b2d5b6b10ab8c83">Light</a> (Vector3 position, float radius=<a class="el" href="#a054a8984d2b92beab1f237092724344a">DefaultRadius</a>, float intensity=<a class="el" href="#a57fff1f488730eda188b7949faffb472">DefaultIntensity</a>, <a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a> tint=default, float falloffPower=<a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a>)</td></tr>
+<tr class="separator:ab9252eddc6ea85ba9b2d5b6b10ab8c83"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
-Static Package Functions</h2></td></tr>
-<tr class="memitem:ab3105c6174f432b2e0fc5e8aa42135ed" id="r_ab3105c6174f432b2e0fc5e8aa42135ed"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html">Light</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab3105c6174f432b2e0fc5e8aa42135ed">Segment</a> (Vector3 start, Vector3 end, float radius=<a class="el" href="#a054a8984d2b92beab1f237092724344a">DefaultRadius</a>, float intensity=<a class="el" href="#a57fff1f488730eda188b7949faffb472">DefaultIntensity</a>, int paletteIndex=-1, float falloffPower=<a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a>, float? endRadius=null)</td></tr>
-<tr class="memdesc:ab3105c6174f432b2e0fc5e8aa42135ed"><td class="mdescLeft">&#160;</td><td class="mdescRight">A capsule (segment) light between two world points — a beam with <em>radius</em>  half-width, the intensity decaying from the axis out to the sides.  <br /></td></tr>
-<tr class="separator:ab3105c6174f432b2e0fc5e8aa42135ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:ae9f65fb9422f3ca76356dba2539ad0cf" id="r_ae9f65fb9422f3ca76356dba2539ad0cf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html">Light</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9f65fb9422f3ca76356dba2539ad0cf">Segment</a> (Vector3 start, Vector3 end, float radius=<a class="el" href="#a054a8984d2b92beab1f237092724344a">DefaultRadius</a>, float intensity=<a class="el" href="#a57fff1f488730eda188b7949faffb472">DefaultIntensity</a>, <a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a> tint=default, float falloffPower=<a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a>, float? endRadius=null)</td></tr>
+<tr class="memdesc:ae9f65fb9422f3ca76356dba2539ad0cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">A beam between two world points, <em>radius</em>  its half-width, bright along its axis and fading to the sides.  <br /></td></tr>
+<tr class="separator:ae9f65fb9422f3ca76356dba2539ad0cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-attribs" name="pac-attribs"></a>
-Package Attributes</h2></td></tr>
-<tr class="memitem:a6f6e855313333bade117d0a5d0847f29" id="r_a6f6e855313333bade117d0a5d0847f29"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; Vector3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6f6e855313333bade117d0a5d0847f29">EndPosition</a></td></tr>
-<tr class="separator:a6f6e855313333bade117d0a5d0847f29"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae72a2a8e9e906ba2810224f56a1a964b" id="r_ae72a2a8e9e906ba2810224f56a1a964b"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae72a2a8e9e906ba2810224f56a1a964b">EndRadius</a></td></tr>
-<tr class="separator:ae72a2a8e9e906ba2810224f56a1a964b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae23574e422b9278cf614d5665d53d69f" id="r_ae23574e422b9278cf614d5665d53d69f"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae23574e422b9278cf614d5665d53d69f">FalloffPower</a></td></tr>
-<tr class="separator:ae23574e422b9278cf614d5665d53d69f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f8fa2d57624723745a521b1673989ca" id="r_a2f8fa2d57624723745a521b1673989ca"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2f8fa2d57624723745a521b1673989ca">Intensity</a></td></tr>
-<tr class="separator:a2f8fa2d57624723745a521b1673989ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a53ed19487dacbf869a4c8a51be2de841" id="r_a53ed19487dacbf869a4c8a51be2de841"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53ed19487dacbf869a4c8a51be2de841">PaletteIndex</a></td></tr>
-<tr class="separator:a53ed19487dacbf869a4c8a51be2de841"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aedcc5eb71b1e4042d0ab512d63648537" id="r_aedcc5eb71b1e4042d0ab512d63648537"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; Vector3 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aedcc5eb71b1e4042d0ab512d63648537">Position</a></td></tr>
-<tr class="separator:aedcc5eb71b1e4042d0ab512d63648537"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a18f96c559138d4d8a2ef225329e819d3" id="r_a18f96c559138d4d8a2ef225329e819d3"><td class="memItemLeft" align="right" valign="top">readonly ReactiveProperty&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a18f96c559138d4d8a2ef225329e819d3">Radius</a></td></tr>
-<tr class="separator:a18f96c559138d4d8a2ef225329e819d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
-Static Package Attributes</h2></td></tr>
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
 <tr class="memitem:ab6ca3823c30ffe42c3f23bde3c0d32d3" id="r_ab6ca3823c30ffe42c3f23bde3c0d32d3"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a> = 2f</td></tr>
 <tr class="separator:ab6ca3823c30ffe42c3f23bde3c0d32d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a57fff1f488730eda188b7949faffb472" id="r_a57fff1f488730eda188b7949faffb472"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a57fff1f488730eda188b7949faffb472">DefaultIntensity</a> = 2f</td></tr>
 <tr class="separator:a57fff1f488730eda188b7949faffb472"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a054a8984d2b92beab1f237092724344a" id="r_a054a8984d2b92beab1f237092724344a"><td class="memItemLeft" align="right" valign="top">const float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a054a8984d2b92beab1f237092724344a">DefaultRadius</a> = 1.5f</td></tr>
 <tr class="separator:a054a8984d2b92beab1f237092724344a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
+Properties</h2></td></tr>
+<tr class="memitem:a1b90718055dd6d71acd7e0c8854a6741" id="r_a1b90718055dd6d71acd7e0c8854a6741"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b90718055dd6d71acd7e0c8854a6741">EndPosition</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a1b90718055dd6d71acd7e0c8854a6741"><td class="mdescLeft">&#160;</td><td class="mdescRight">A beam's other end; the same as <a class="el" href="#a1cb273b7fa3d15ea855973cb9191b139" title="Where the light is in the world: the centre of a point light, one end of a beam.">Position</a> for a point light.  <br /></td></tr>
+<tr class="separator:a1b90718055dd6d71acd7e0c8854a6741"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad5abd8c3793fbe406d6330cd175b47a2" id="r_ad5abd8c3793fbe406d6330cd175b47a2"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad5abd8c3793fbe406d6330cd175b47a2">EndRadius</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:ad5abd8c3793fbe406d6330cd175b47a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">A beam's half-width at <a class="el" href="#a1b90718055dd6d71acd7e0c8854a6741" title="A beam&#39;s other end; the same as Position for a point light.">EndPosition</a>: apart from <a class="el" href="#a4a4f0efd8ac7f4f234db1ed5a6412c46" title="How far the light reaches: a point light&#39;s radius, or a beam&#39;s half-width at Position.">Radius</a> it tapers the beam, the width running evenly from one to the other.  <br /></td></tr>
+<tr class="separator:ad5abd8c3793fbe406d6330cd175b47a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a0dd472ef3b076b228c3fcce66066cf" id="r_a1a0dd472ef3b076b228c3fcce66066cf"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a0dd472ef3b076b228c3fcce66066cf">FalloffPower</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a1a0dd472ef3b076b228c3fcce66066cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The falloff's exponent, (1 - distance / radius) ^ power: 1 is a straight line, higher is tighter with a longer tail.  <br /></td></tr>
+<tr class="separator:a1a0dd472ef3b076b228c3fcce66066cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6e2cd932e8b96bc3a83a31aa8553a50" id="r_af6e2cd932e8b96bc3a83a31aa8553a50"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6e2cd932e8b96bc3a83a31aa8553a50">Intensity</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:af6e2cd932e8b96bc3a83a31aa8553a50"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much light it adds at its centre or along its axis.  <br /></td></tr>
+<tr class="separator:af6e2cd932e8b96bc3a83a31aa8553a50"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1cb273b7fa3d15ea855973cb9191b139" id="r_a1cb273b7fa3d15ea855973cb9191b139"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cb273b7fa3d15ea855973cb9191b139">Position</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a1cb273b7fa3d15ea855973cb9191b139"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the light is in the world: the centre of a point light, one end of a beam.  <br /></td></tr>
+<tr class="separator:a1cb273b7fa3d15ea855973cb9191b139"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a4f0efd8ac7f4f234db1ed5a6412c46" id="r_a4a4f0efd8ac7f4f234db1ed5a6412c46"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4a4f0efd8ac7f4f234db1ed5a6412c46">Radius</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a4a4f0efd8ac7f4f234db1ed5a6412c46"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far the light reaches: a point light's radius, or a beam's half-width at <a class="el" href="#a1cb273b7fa3d15ea855973cb9191b139" title="Where the light is in the world: the centre of a point light, one end of a beam.">Position</a>.  <br /></td></tr>
+<tr class="separator:a4a4f0efd8ac7f4f234db1ed5a6412c46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6b1e8880bc35fa67c236073cd392b47b" id="r_a6b1e8880bc35fa67c236073cd392b47b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6b1e8880bc35fa67c236073cd392b47b">Tint</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a6b1e8880bc35fa67c236073cd392b47b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The light's colour and tag; the default is the main light's colour.  <br /></td></tr>
+<tr class="separator:a6b1e8880bc35fa67c236073cd392b47b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0bf34cb59b8313f06084960c4b804397" id="r_a0bf34cb59b8313f06084960c4b804397"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bf34cb59b8313f06084960c4b804397">Version</a><code> [get, private set]</code></td></tr>
+<tr class="memdesc:a0bf34cb59b8313f06084960c4b804397"><td class="mdescLeft">&#160;</td><td class="mdescRight">Goes up with every change, so the field can tell it has something to draw.  <br /></td></tr>
+<tr class="separator:a0bf34cb59b8313f06084960c4b804397"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
+Private Member Functions</h2></td></tr>
+<tr class="memitem:a98603dc20e3e584168804f49617adfcf" id="r_a98603dc20e3e584168804f49617adfcf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a98603dc20e3e584168804f49617adfcf">Set</a> (ref float field, float value)</td></tr>
+<tr class="separator:a98603dc20e3e584168804f49617adfcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a0bb7e157e9b57fd8554a5022319d76a9" id="r_a0bb7e157e9b57fd8554a5022319d76a9"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0bb7e157e9b57fd8554a5022319d76a9">_endPosition</a></td></tr>
+<tr class="separator:a0bb7e157e9b57fd8554a5022319d76a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae9ba0a8b4120a899674562a9407dc2bc" id="r_ae9ba0a8b4120a899674562a9407dc2bc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9ba0a8b4120a899674562a9407dc2bc">_endRadius</a></td></tr>
+<tr class="separator:ae9ba0a8b4120a899674562a9407dc2bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac846d9934e992c4f538cfb6950e168a3" id="r_ac846d9934e992c4f538cfb6950e168a3"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac846d9934e992c4f538cfb6950e168a3">_falloffPower</a></td></tr>
+<tr class="separator:ac846d9934e992c4f538cfb6950e168a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3c1e4069cb7fb85ccd701d4504baf17c" id="r_a3c1e4069cb7fb85ccd701d4504baf17c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c1e4069cb7fb85ccd701d4504baf17c">_intensity</a></td></tr>
+<tr class="separator:a3c1e4069cb7fb85ccd701d4504baf17c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1b978a95061c57a966641083a180ade" id="r_aa1b978a95061c57a966641083a180ade"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1b978a95061c57a966641083a180ade">_position</a></td></tr>
+<tr class="separator:aa1b978a95061c57a966641083a180ade"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a67c53efa338a8e9a17ba8571a796b5fc" id="r_a67c53efa338a8e9a17ba8571a796b5fc"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67c53efa338a8e9a17ba8571a796b5fc">_radius</a></td></tr>
+<tr class="separator:a67c53efa338a8e9a17ba8571a796b5fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d716d81614d7f870f18825be0fdbcbb" id="r_a5d716d81614d7f870f18825be0fdbcbb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d716d81614d7f870f18825be0fdbcbb">_tint</a></td></tr>
+<tr class="separator:a5d716d81614d7f870f18825be0fdbcbb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>One light a caller owns and toggles on/off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field architecture applie...">SceneLightFieldService</a> (see Milestone 3). </p>
-<p>Lights are STATE, not events: register it to turn it on, dispose the registration to turn it off, and mutate these reactive properties live — the field watches them and only re-renders when one changes. There is no decay of its own; a fade is just the caller animating <a class="el" href="#a2f8fa2d57624723745a521b1673989ca">Intensity</a> (the field's R magnitude). </p>
+<div class="textblock"><p>One light a caller owns and turns on and off in <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ...">SceneLightFieldService</a>. </p>
+<p>Lights are state, not events: register it to turn it on, dispose the registration to turn it off, and set these properties while it is on: the field draws itself again when one has changed. It has no decay of its own; a fade is the caller animating <a class="el" href="#af6e2cd932e8b96bc3a83a31aa8553a50" title="How much light it adds at its centre or along its axis.">Intensity</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a7f4315c5d32edbf33fc32924b9ae823b" name="a7f4315c5d32edbf33fc32924b9ae823b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f4315c5d32edbf33fc32924b9ae823b">&#9670;&#160;</a></span>Light()</h2>
+<a id="ab9252eddc6ea85ba9b2d5b6b10ab8c83" name="ab9252eddc6ea85ba9b2d5b6b10ab8c83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9252eddc6ea85ba9b2d5b6b10ab8c83">&#9670;&#160;</a></span>Light()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">BalloonParty.Shared.SceneLight.Light.Light </td>
@@ -188,7 +226,7 @@ Static Package Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>paletteIndex</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>, </td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a></td>          <td class="paramname"><span class="paramname"><em>tint</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -196,18 +234,13 @@ Static Package Attributes</h2></td></tr>
           <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>falloffPower</em></span><span class="paramdefsep"> = </span><span class="paramdefval"><a class="el" href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">DefaultFalloffPower</a></span>&#160;)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="ab3105c6174f432b2e0fc5e8aa42135ed" name="ab3105c6174f432b2e0fc5e8aa42135ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3105c6174f432b2e0fc5e8aa42135ed">&#9670;&#160;</a></span>Segment()</h2>
+<a id="ae9f65fb9422f3ca76356dba2539ad0cf" name="ae9f65fb9422f3ca76356dba2539ad0cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9f65fb9422f3ca76356dba2539ad0cf">&#9670;&#160;</a></span>Segment()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -238,7 +271,7 @@ Static Package Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>paletteIndex</em></span><span class="paramdefsep"> = </span><span class="paramdefval">-1</span>, </td>
+          <td class="paramtype"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a></td>          <td class="paramname"><span class="paramname"><em>tint</em></span><span class="paramdefsep"> = </span><span class="paramdefval">default</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -253,17 +286,200 @@ Static Package Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
-<p>A capsule (segment) light between two world points — a beam with <em>radius</em>  half-width, the intensity decaying from the axis out to the sides. </p>
-<p>Pass <em>endRadius</em>  to taper the beam from <em>radius</em>  at the start to it at the end. </p>
+<p>A beam between two world points, <em>radius</em>  its half-width, bright along its axis and fading to the sides. </p>
+<p><em>endRadius</em>  tapers it. </p>
+
+</div>
+</div>
+<a id="a98603dc20e3e584168804f49617adfcf" name="a98603dc20e3e584168804f49617adfcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a98603dc20e3e584168804f49617adfcf">&#9670;&#160;</a></span>Set()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Shared.SceneLight.Light.Set </td>
+          <td>(</td>
+          <td class="paramtype">ref float</td>          <td class="paramname"><span class="paramname"><em>field</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>value</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a0bb7e157e9b57fd8554a5022319d76a9" name="a0bb7e157e9b57fd8554a5022319d76a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bb7e157e9b57fd8554a5022319d76a9">&#9670;&#160;</a></span>_endPosition</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3 BalloonParty.Shared.SceneLight.Light._endPosition</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae9ba0a8b4120a899674562a9407dc2bc" name="ae9ba0a8b4120a899674562a9407dc2bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae9ba0a8b4120a899674562a9407dc2bc">&#9670;&#160;</a></span>_endRadius</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light._endRadius</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac846d9934e992c4f538cfb6950e168a3" name="ac846d9934e992c4f538cfb6950e168a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac846d9934e992c4f538cfb6950e168a3">&#9670;&#160;</a></span>_falloffPower</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light._falloffPower</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3c1e4069cb7fb85ccd701d4504baf17c" name="a3c1e4069cb7fb85ccd701d4504baf17c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c1e4069cb7fb85ccd701d4504baf17c">&#9670;&#160;</a></span>_intensity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light._intensity</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa1b978a95061c57a966641083a180ade" name="aa1b978a95061c57a966641083a180ade"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1b978a95061c57a966641083a180ade">&#9670;&#160;</a></span>_position</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector3 BalloonParty.Shared.SceneLight.Light._position</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a67c53efa338a8e9a17ba8571a796b5fc" name="a67c53efa338a8e9a17ba8571a796b5fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67c53efa338a8e9a17ba8571a796b5fc">&#9670;&#160;</a></span>_radius</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light._radius</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5d716d81614d7f870f18825be0fdbcbb" name="a5d716d81614d7f870f18825be0fdbcbb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d716d81614d7f870f18825be0fdbcbb">&#9670;&#160;</a></span>_tint</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a> BalloonParty.Shared.SceneLight.Light._tint</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ab6ca3823c30ffe42c3f23bde3c0d32d3" name="ab6ca3823c30ffe42c3f23bde3c0d32d3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab6ca3823c30ffe42c3f23bde3c0d32d3">&#9670;&#160;</a></span>DefaultFalloffPower</h2>
 
@@ -279,7 +495,7 @@ Static Package Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -301,7 +517,7 @@ Static Package Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -323,15 +539,16 @@ Static Package Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a6f6e855313333bade117d0a5d0847f29" name="a6f6e855313333bade117d0a5d0847f29"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f6e855313333bade117d0a5d0847f29">&#9670;&#160;</a></span>EndPosition</h2>
+<h2 class="groupheader">Property Documentation</h2>
+<a id="a1b90718055dd6d71acd7e0c8854a6741" name="a1b90718055dd6d71acd7e0c8854a6741"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1b90718055dd6d71acd7e0c8854a6741">&#9670;&#160;</a></span>EndPosition</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -340,20 +557,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;Vector3&gt; BalloonParty.Shared.SceneLight.Light.EndPosition</td>
+          <td class="memname">Vector3 BalloonParty.Shared.SceneLight.Light.EndPosition</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>A beam's other end; the same as <a class="el" href="#a1cb273b7fa3d15ea855973cb9191b139" title="Where the light is in the world: the centre of a point light, one end of a beam.">Position</a> for a point light. </p>
+
 </div>
 </div>
-<a id="ae72a2a8e9e906ba2810224f56a1a964b" name="ae72a2a8e9e906ba2810224f56a1a964b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae72a2a8e9e906ba2810224f56a1a964b">&#9670;&#160;</a></span>EndRadius</h2>
+<a id="ad5abd8c3793fbe406d6330cd175b47a2" name="ad5abd8c3793fbe406d6330cd175b47a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5abd8c3793fbe406d6330cd175b47a2">&#9670;&#160;</a></span>EndRadius</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -362,20 +581,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;float&gt; BalloonParty.Shared.SceneLight.Light.EndRadius</td>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light.EndRadius</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>A beam's half-width at <a class="el" href="#a1b90718055dd6d71acd7e0c8854a6741" title="A beam&#39;s other end; the same as Position for a point light.">EndPosition</a>: apart from <a class="el" href="#a4a4f0efd8ac7f4f234db1ed5a6412c46" title="How far the light reaches: a point light&#39;s radius, or a beam&#39;s half-width at Position.">Radius</a> it tapers the beam, the width running evenly from one to the other. </p>
+
 </div>
 </div>
-<a id="ae23574e422b9278cf614d5665d53d69f" name="ae23574e422b9278cf614d5665d53d69f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae23574e422b9278cf614d5665d53d69f">&#9670;&#160;</a></span>FalloffPower</h2>
+<a id="a1a0dd472ef3b076b228c3fcce66066cf" name="a1a0dd472ef3b076b228c3fcce66066cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a0dd472ef3b076b228c3fcce66066cf">&#9670;&#160;</a></span>FalloffPower</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -384,20 +605,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;float&gt; BalloonParty.Shared.SceneLight.Light.FalloffPower</td>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light.FalloffPower</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>The falloff's exponent, (1 - distance / radius) ^ power: 1 is a straight line, higher is tighter with a longer tail. </p>
+
 </div>
 </div>
-<a id="a2f8fa2d57624723745a521b1673989ca" name="a2f8fa2d57624723745a521b1673989ca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2f8fa2d57624723745a521b1673989ca">&#9670;&#160;</a></span>Intensity</h2>
+<a id="af6e2cd932e8b96bc3a83a31aa8553a50" name="af6e2cd932e8b96bc3a83a31aa8553a50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6e2cd932e8b96bc3a83a31aa8553a50">&#9670;&#160;</a></span>Intensity</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -406,20 +629,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;float&gt; BalloonParty.Shared.SceneLight.Light.Intensity</td>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light.Intensity</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>How much light it adds at its centre or along its axis. </p>
+
 </div>
 </div>
-<a id="a53ed19487dacbf869a4c8a51be2de841" name="a53ed19487dacbf869a4c8a51be2de841"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a53ed19487dacbf869a4c8a51be2de841">&#9670;&#160;</a></span>PaletteIndex</h2>
+<a id="a1cb273b7fa3d15ea855973cb9191b139" name="a1cb273b7fa3d15ea855973cb9191b139"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cb273b7fa3d15ea855973cb9191b139">&#9670;&#160;</a></span>Position</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -428,20 +653,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;int&gt; BalloonParty.Shared.SceneLight.Light.PaletteIndex</td>
+          <td class="memname">Vector3 BalloonParty.Shared.SceneLight.Light.Position</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>Where the light is in the world: the centre of a point light, one end of a beam. </p>
+
 </div>
 </div>
-<a id="aedcc5eb71b1e4042d0ab512d63648537" name="aedcc5eb71b1e4042d0ab512d63648537"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aedcc5eb71b1e4042d0ab512d63648537">&#9670;&#160;</a></span>Position</h2>
+<a id="a4a4f0efd8ac7f4f234db1ed5a6412c46" name="a4a4f0efd8ac7f4f234db1ed5a6412c46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a4f0efd8ac7f4f234db1ed5a6412c46">&#9670;&#160;</a></span>Radius</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -450,20 +677,22 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;Vector3&gt; BalloonParty.Shared.SceneLight.Light.Position</td>
+          <td class="memname">float BalloonParty.Shared.SceneLight.Light.Radius</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
 
+<p>How far the light reaches: a point light's radius, or a beam's half-width at <a class="el" href="#a1cb273b7fa3d15ea855973cb9191b139" title="Where the light is in the world: the centre of a point light, one end of a beam.">Position</a>. </p>
+
 </div>
 </div>
-<a id="a18f96c559138d4d8a2ef225329e819d3" name="a18f96c559138d4d8a2ef225329e819d3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a18f96c559138d4d8a2ef225329e819d3">&#9670;&#160;</a></span>Radius</h2>
+<a id="a6b1e8880bc35fa67c236073cd392b47b" name="a6b1e8880bc35fa67c236073cd392b47b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b1e8880bc35fa67c236073cd392b47b">&#9670;&#160;</a></span>Tint</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -472,15 +701,41 @@ Static Package Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly ReactiveProperty&lt;float&gt; BalloonParty.Shared.SceneLight.Light.Radius</td>
+          <td class="memname"><a class="el" href="structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html">LightTint</a> BalloonParty.Shared.SceneLight.Light.Tint</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>The light's colour and tag; the default is the main light's colour. </p>
+
+</div>
+</div>
+<a id="a0bf34cb59b8313f06084960c4b804397" name="a0bf34cb59b8313f06084960c4b804397"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0bf34cb59b8313f06084960c4b804397">&#9670;&#160;</a></span>Version</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Shared.SceneLight.Light.Version</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Goes up with every change, so the field can tell it has something to draw. </p>
 
 </div>
 </div>
