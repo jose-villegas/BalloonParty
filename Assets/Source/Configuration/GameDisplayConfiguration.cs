@@ -22,7 +22,7 @@ namespace BalloonParty.Configuration
 
         public float GetOrthogonalSize()
         {
-            var aspect = (float)Screen.width / Screen.height;
+            var aspect = (float)Mathf.Max(1, Screen.width) / Mathf.Max(1, Screen.height);
             var sizeToFitWidth = _referenceWorldWidth / (2f * aspect);
             var sizeToFitHeight = _referenceWorldHeight / 2f;
             return Mathf.Max(sizeToFitWidth, sizeToFitHeight);

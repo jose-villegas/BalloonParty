@@ -121,13 +121,10 @@ namespace BalloonParty.Scenario
                 return;
             }
 
-            _coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit);
-            _bounds = _coords.Bounds;
+            Measure();
             _resources.Initialize(_settings, _coords.Width, _coords.Height);
             _inkResources.Initialize(_settings, _coords.Width, _coords.Height);
             ConfigureInkStamp();
-
-            PushBoundsGlobals();
             Shader.SetGlobalFloat(ActiveId, 1f);
             _lastDecayTime = Time.time;
             _levelUpDismissedSubscription = _levelUpDismissedSubscriber.Subscribe(_ => ClearSmoke());
@@ -140,6 +137,12 @@ namespace BalloonParty.Scenario
             if (!_resources.IsReady)
             {
                 return;
+            }
+
+            // Before the pause below: the screen can change shape while the game is paused.
+            if (_coords.ViewSize != _display.ViewSize())
+            {
+                FollowView();
             }
 
             float dt = Time.deltaTime;
@@ -332,6 +335,26 @@ namespace BalloonParty.Scenario
         // The level clears the page as it always clears the smoke (the level-up dismissal, a game over, a restart),
         // so the ink is normally gone by the beat that brings a change. Leaving paper clears it anyway, so a later
         // page starts blank.
+        // The field covers the camera's view on the screen as it is now.
+        private void Measure()
+        {
+            _coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit);
+            _bounds = _coords.Bounds;
+            PushBoundsGlobals();
+        }
+
+        private void FollowView()
+        {
+            // Their places are in the old field's UV, so they go down first and are carried over with the rest.
+            FlushPendingStamps(_pendingStamps, _resources);
+            FlushPendingStamps(_pendingInkStamps, _inkResources);
+
+            Measure();
+            _resources.Resize(_coords.Width, _coords.Height);
+            _inkResources.Resize(_coords.Width, _coords.Height);
+            ConfigureInkStamp();
+        }
+
         private void SetPaper(bool paper)
         {
             if (_settings == null)

@@ -35,15 +35,21 @@ namespace BalloonParty.Shared.Disturbance
 
         public void Initialize(int width, int height)
         {
+            _diffusionMaterial = CreateMaterial(_settings.DiffusionShader, "DiffusionShader");
+            _batchedStampMaterial = CreateMaterial(_settings.StampBatchedShader, "StampBatchedShader");
+            Resize(width, height);
+        }
+
+        /// <summary>Starts the field over at another size, at rest: what it held fades within seconds anyway.</summary>
+        public void Resize(int width, int height)
+        {
+            ReleaseRT(ref _fieldA);
+            ReleaseRT(ref _fieldB);
             _fieldA = CreateRT(width, height, FieldFormat);
             _fieldB = CreateRT(width, height, FieldFormat);
             ClearToEquilibrium(_fieldA);
             ClearToEquilibrium(_fieldB);
             _readFromA = true;
-
-            _diffusionMaterial = CreateMaterial(_settings.DiffusionShader, "DiffusionShader");
-            _batchedStampMaterial = CreateMaterial(_settings.StampBatchedShader, "StampBatchedShader");
-
             PushGlobalTexture();
         }
 

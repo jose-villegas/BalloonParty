@@ -260,7 +260,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Display.OrthogonalSizeCameraController
   _camera: {fileID: 9161632677401763229}
-  _continuous: 0
 --- !u!114 &6166827907043377765
 MonoBehaviour:
   m_ObjectHideFlags: 0

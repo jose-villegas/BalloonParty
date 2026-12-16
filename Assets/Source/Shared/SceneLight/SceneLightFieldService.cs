@@ -112,27 +112,10 @@ namespace BalloonParty.Shared.SceneLight
         void IStartable.Start()
         {
             _maxLights = Mathf.Clamp(_settings.MaxLights, 1, ShaderStampCapacity);
-            _coords = new DisturbanceFieldCoordinates(_displayConfig, _settings.TexelsPerUnit);
-
-            // UV space is normalised per-axis over a non-square field, so the accumulate shader corrects
-            // the vertical delta by this ratio to keep a radius circular in world space.
-            _stampAspect = _coords.Bounds.height / _coords.Bounds.width;
-
-            // Half a texel per axis: a stamp delta below this can't move the rendered RT, so
-            // BatchUnchanged treats it as unchanged rather than paying for an invisible re-render.
-            _epsilonX = 0.5f / _coords.Width;
-            _epsilonY = 0.5f / _coords.Height;
-
-            // Radii are scalar UV (not per-axis), so use the conservative (finer) axis.
-            _epsilonRadius = Mathf.Min(_epsilonX, _epsilonY);
+            Measure();
             _resources.Initialize(
                 _coords.Width, _coords.Height, _settings.ColorDownscale,
                 _settings.FillShader, _settings.AccumulateShader, _settings.GradientShader);
-            PushGlobalBounds();
-
-            // Texel size lets the include point-sample A (the palette index) at a texel centre — the
-            // channel is bilinear like R/GB, so an interpolated index would decode to a wrong colour.
-            Shader.SetGlobalVector(TexelSizeId, new Vector4(1f / _coords.Width, 1f / _coords.Height, 0f, 0f));
 
             // The palette is static config, so push it once as a global the include decodes A against.
             PushGlobalPalette();
@@ -147,6 +130,16 @@ namespace BalloonParty.Shared.SceneLight
         // absorbed rather than paying for a visually identical re-render.
         void ITickable.Tick()
         {
+            if (_coords != null && _coords.ViewSize != _displayConfig.ViewSize())
+            {
+                Measure();
+                _resources.Resize(_coords.Width, _coords.Height, _settings.ColorDownscale);
+
+                // Nothing rendered yet at this size, so this tick renders whatever its gates say.
+                _fieldOn = false;
+                _renderedCount = -1;
+            }
+
             // FieldFrameInterval is authored as "every N frames at 60 fps"; reinterpreted here as seconds
             // so the field's re-render cost doesn't scale with display refresh — a 120 Hz panel would
             // otherwise double it. Unscaled time on purpose: the dirty gate already makes a frozen scene
@@ -420,6 +413,29 @@ namespace BalloonParty.Shared.SceneLight
                              "are dropped this render. Raise MaxLights in the settings (up to the shader's " +
                              $"{ShaderStampCapacity}) if this is real.");
             _warnedOverflow = true;
+        }
+
+        // The field covers the camera's view on the screen as it is now.
+        private void Measure()
+        {
+            _coords = new DisturbanceFieldCoordinates(_displayConfig, _settings.TexelsPerUnit);
+
+            // UV space is normalised per-axis over a non-square field, so the accumulate shader corrects
+            // the vertical delta by this ratio to keep a radius circular in world space.
+            _stampAspect = _coords.Bounds.height / _coords.Bounds.width;
+
+            // Half a texel per axis: a stamp delta below this can't move the rendered RT, so
+            // BatchUnchanged treats it as unchanged rather than paying for an invisible re-render.
+            _epsilonX = 0.5f / _coords.Width;
+            _epsilonY = 0.5f / _coords.Height;
+
+            // Radii are scalar UV (not per-axis), so use the conservative (finer) axis.
+            _epsilonRadius = Mathf.Min(_epsilonX, _epsilonY);
+            PushGlobalBounds();
+
+            // Texel size lets the include point-sample A (the palette index) at a texel centre — the
+            // channel is bilinear like R/GB, so an interpolated index would decode to a wrong colour.
+            Shader.SetGlobalVector(TexelSizeId, new Vector4(1f / _coords.Width, 1f / _coords.Height, 0f, 0f));
         }
 
         private void PushGlobalBounds()

@@ -6,6 +6,8 @@ namespace BalloonParty.Shared.Disturbance
     /// <summary>Converts world positions/radii to the normalised UV space the stamp shaders expect.</summary>
     internal class DisturbanceFieldCoordinates
     {
+        /// <summary>The camera's view these were measured on: another one means measuring again.</summary>
+        public Vector2 ViewSize { get; }
         public Rect Bounds { get; }
         public int Width { get; }
         public int Height { get; }
@@ -14,10 +16,9 @@ namespace BalloonParty.Shared.Disturbance
         public DisturbanceFieldCoordinates(
             IGameDisplayConfiguration displayConfig, float texelsPerUnit, float margin = 0f)
         {
-            var orthoSize = displayConfig.GetOrthogonalSize();
-            var aspect = (float)Screen.width / Screen.height;
-            var worldHeight = orthoSize * 2f + margin * 2f;
-            var worldWidth = orthoSize * 2f * aspect + margin * 2f;
+            ViewSize = displayConfig.ViewSize();
+            var worldWidth = ViewSize.x + margin * 2f;
+            var worldHeight = ViewSize.y + margin * 2f;
 
             Bounds = new Rect(-worldWidth * 0.5f, -worldHeight * 0.5f, worldWidth, worldHeight);
             Width = Mathf.Max(4, Mathf.RoundToInt(worldWidth * texelsPerUnit));

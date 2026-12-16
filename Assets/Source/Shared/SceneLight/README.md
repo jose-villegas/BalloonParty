@@ -109,7 +109,7 @@ wrong tool for an on/off light).
 - `_SceneLightColorTex` — the light-colour map (bilinear); the source of every consumer's palette colour.
 - `_SceneLightFieldBoundsMin` / `_SceneLightFieldBoundsSize` (float4, xy) — world-space rectangle for
   the world→field-UV mapping. Distinct from the disturbance field's `_FieldBoundsMin/Size`.
-- `_SceneLightTexelSize` (float4, xy) — one texel in UV space, pushed once at startup so the include can
+- `_SceneLightTexelSize` (float4, xy) — one texel in UV space, pushed whenever the field is sized (at startup, and when the screen changes shape) so the include can
   point-sample the A channel at a texel centre (it's bilinear like R/GB, so an interpolated palette index
   would decode to a foreign colour). Only the palette-mask test still reads A.
 - `_SceneLightPalette` (float4[16]) — the game palette's RGB entries, pushed once at startup; the accumulate shader's colour pass

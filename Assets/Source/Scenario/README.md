@@ -16,8 +16,8 @@ uniforms the shader already has for free — `SceneLight.cginc`'s flat globals (
 service's only job is building and sizing the quad once: a plain-C# DI singleton (`IStartable`/
 `IDisposable`, no `MonoBehaviour`) that builds the quad via the shared `Shared/Rendering/
 QuadRendererBuilder` (also used by `ScreenSpaceLightService`'s GI overlay), assigns the material/sorting
-layer/order from `ISkyScatterSettings`, and scales it to `IGameDisplayConfiguration.
-ReferenceWorldWidth/Height × OverscanMultiplier`. It stays stationary and generously oversized rather
+layer/order from `ISkyScatterSettings`, and scales it to `BackdropScale(OverscanMultiplier)`
+(`Configuration/GameDisplayExtensions`), one size that covers the view on any screen. It stays stationary and generously oversized rather
 than tracking the camera, so a shake or cinematic pan never reveals an edge — the same trade
 `BackgroundCloud` makes. Registered in `AppLifetimeScope` (the persistent app root, not
 `GameLifetimeScope`) so the sky reads correctly from the Launch begin-screen's first frame. Tuning lives
@@ -110,7 +110,7 @@ Plan: `Plans/PLAN-TerrainBiomes.md`.
   two drifting taps of the shared cloud noise, and it is never thinner than the sky showing through the
   ground's soft edge, so no seam shows. At its thickest it is still see-through (`MistOpacity`, 0.6), so the
   sky shows faintly behind it. Lit by the scene light, so it dims at night.
-- `View/GrassBladeMesh.cs`: builds the blade mesh once, from a `GrassBladeLayout` (tile size, spacing,
+- `View/GrassBladeMesh.cs`: builds the blade mesh, at the start and when the screen changes shape, from a `GrassBladeLayout` (tile size, spacing,
   seed). A jittered grid over the camera's view plus a margin (`BladeTileMargin`); each blade is a tapered
   five-vertex strip whose vertices all sit on its root, with per-blade randoms for lean, length, shade and sway
   phase. A jittered grid repeats without a seam, so the shader can wrap the roots across the tile as the
@@ -407,7 +407,8 @@ the ONE cloud generator in the project; consumers only sample, never roll their 
 (`ScreenSpaceLightSmear`), and the wall net below. The map reaches `EdgeMargin` past the view on every side: a
 cloud's drop shadow is read from where the cloud is, `_ShadowDistance` toward the light (on `CloudsBG.mat`), which
 near an edge is off the screen. With a margin shorter than that distance, the shadows stretch along the edges.
-`BackgroundFieldSettingsTests` holds the two together.
+`BackgroundFieldSettingsTests` holds the two together. When the screen changes shape the map is rebuilt for the new
+view (see `Display/README.md`).
 
 It is a **plain-C# DI singleton** — `IStartable/ITickable/IDisposable`, no `MonoBehaviour` and no scene
 GameObject — exactly like its siblings `DisturbanceFieldService` / `SceneLightFieldService`. Its bounds
@@ -483,8 +484,7 @@ separated from the service so resource lifecycle is testable independently.
 ### SmokeFieldView
 
 `View/SmokeFieldView.cs` — a `MonoBehaviour` that renders the smoke field RT as visible smoke
-behind the cloud backdrop. Builds a quad at startup the size of the larger of the reference and the real view
-(the field covers the real one, so a wider screen doesn't see the smoke cut short of its edges), assigns the `SmokeTrailDisplay`
+behind the cloud backdrop. Builds a quad at startup that covers the view on any screen (`BackdropScale`), assigns the `SmokeTrailDisplay`
 material, and sits on the Default sorting layer at order −1 (behind the clouds at 0). Registered via
 `RegisterComponentInHierarchy<SmokeFieldView>()`.
 

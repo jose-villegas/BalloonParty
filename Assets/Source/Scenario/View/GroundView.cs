@@ -2,7 +2,6 @@ using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Configuration.Level;
 using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Slots.Actor;
@@ -105,6 +104,7 @@ namespace BalloonParty.Scenario.View
         private ScenarioKind _revealTarget;
         private float _revealElapsed;
         private float _revealSeconds;
+        private Vector2 _viewSize;
         private float _closedRadius;
         private float _openRadius;
         // The meadow's scale this frame: 1 at rest, below 1 while a reveal shows it deeper than the sky.
@@ -112,6 +112,8 @@ namespace BalloonParty.Scenario.View
         // The transition's hold on the outgoing content (ITransitionOutgoingContent): the root lifts by this on
         // the beat's first frame while the old bushes keep their place, so an outgoing meadow subtracts it too.
         private float _outgoingDrop;
+
+        private float MistReach => Mathf.Max(0.01f, _settings.MistReach);
 
         private void Start()
         {
@@ -134,8 +136,7 @@ namespace BalloonParty.Scenario.View
             _quad.transform.SetParent(transform, worldPositionStays: false);
             _quadRenderer = _quad.GetComponent<Renderer>();
 
-            var overscan = Mathf.Max(1f, _settings.OverscanMultiplier);
-            _quad.transform.localScale = OverscanScale(overscan);
+            _quad.transform.localScale = _display.BackdropScale(_settings.OverscanMultiplier);
             _quad.SetActive(false);
 
             // Floor and blades read the same patch noise, so the patch and dirt settings are globals: the drier tips sit
@@ -145,8 +146,9 @@ namespace BalloonParty.Scenario.View
                 Mathf.Max(0.01f, _settings.DirtPatchSize), _settings.DirtThreshold, _settings.DirtSoftness, 0f));
             BuildBlades();
             BuildWater();
-            BuildPaper(overscan);
-            BuildMist(overscan);
+            BuildPaper();
+            BuildMist();
+            CoverView();
 
             _scenario.Current
                 .CombineLatest(Navigation.Current, (shift, navigation) => (shift, navigation))
@@ -158,6 +160,11 @@ namespace BalloonParty.Scenario.View
         // and the disturbance field has taken this frame's stamps before the wake reads them.
         private void LateUpdate()
         {
+            if (_viewSize != _display.ViewSize())
+            {
+                CoverView();
+            }
+
             if (_revealing)
             {
                 StepReveal();
@@ -267,12 +274,54 @@ namespace BalloonParty.Scenario.View
             _outgoingDrop = 0f;
         }
 
+        // What is sized by the camera's view on the screen as it is now: the blades, and how far a reveal opens.
+        private void CoverView()
+        {
+            _viewSize = _display.ViewSize();
+            SpreadBlades();
+
+            // Closed shows no ground even where the edge wanders inward. Open puts the edge, its soft band and the
+            // mist reaching inside it (its full fray included, the shader's 1.5 x reach) past every corner of the
+            // overscanned view, measured on the larger of the real view and the reference, so a wide screen or a
+            // camera pan sees no mist left when the reveal cuts.
+            var view = Vector2.Max(
+                _viewSize, new Vector2(_display.ReferenceWorldWidth, _display.ReferenceWorldHeight));
+            var wander = Mathf.Max(0f, _settings.RevealEdgeWander);
+            var softness = Mathf.Max(0.01f, _settings.RevealEdgeSoftness);
+            _closedRadius = -(wander + softness);
+            _openRadius = 0.5f * Mathf.Max(1f, _settings.OverscanMultiplier) * view.magnitude + wander + softness
+                + MistReach * 1.5f;
+        }
+
         // One mesh of every blade over the camera's view plus a margin; the shader wraps the roots across the tile as
-        // the meadow scrolls, so the mesh is built once and never touched again. Sized from the real view (the same
-        // rect the disturbance field covers), not the reference size: a wide screen shows more than the reference,
-        // and every blade off screen still runs the vertex stage. The shader
+        // the meadow scrolls, so the mesh is touched again only when the view changes. Sized from the real view (the
+        // same rect the disturbance field covers), not the reference size: a wide screen shows more than the
+        // reference, and every blade off screen still runs the vertex stage. The shader
         // places blades in world space around the origin, which holds while this view sits at the origin (it is
         // parented under the Game scope, whose transform is identity).
+        private void SpreadBlades()
+        {
+            if (_blades == null)
+            {
+                return;
+            }
+
+            var tile = _viewSize + Vector2.one * (2f * Mathf.Max(0f, _settings.BladeTileMargin));
+            if (_bladeMesh != null)
+            {
+                Destroy(_bladeMesh);
+            }
+
+            _bladeMesh = GrassBladeMesh.Build(
+                new GrassBladeLayout(tile, _settings.BladeSpacing, _settings.BladeSeed));
+            _blades.GetComponent<MeshFilter>().sharedMesh = _bladeMesh;
+
+            // Per renderer, not on the shared material, so play mode never dirties the material asset.
+            var block = new MaterialPropertyBlock();
+            block.SetVector(BladeTileId, new Vector4(-tile.x * 0.5f, -tile.y * 0.5f, tile.x, tile.y));
+            _blades.GetComponent<Renderer>().SetPropertyBlock(block);
+        }
+
         private void BuildBlades()
         {
             if (_settings.BladeMaterial == null)
@@ -281,21 +330,11 @@ namespace BalloonParty.Scenario.View
                 return;
             }
 
-            var view = new DisturbanceFieldCoordinates(_display, 1f).Bounds.size;
-            var tile = view + Vector2.one * (2f * Mathf.Max(0f, _settings.BladeTileMargin));
-            _bladeMesh = GrassBladeMesh.Build(
-                new GrassBladeLayout(tile, _settings.BladeSpacing, _settings.BladeSeed));
-
             var renderer = MeshRendererBuilder.Build(
-                "GrassBlades", _bladeMesh, _settings.BladeMaterial, GroundLayer, _settings.SortingLayerName,
+                "GrassBlades", null, _settings.BladeMaterial, GroundLayer, _settings.SortingLayerName,
                 _settings.BladeSortingOrder);
             _blades = renderer.gameObject;
             _blades.transform.SetParent(transform, worldPositionStays: false);
-
-            // Per renderer, not on the shared material, so play mode never dirties the material asset.
-            var block = new MaterialPropertyBlock();
-            block.SetVector(BladeTileId, new Vector4(-tile.x * 0.5f, -tile.y * 0.5f, tile.x, tile.y));
-            renderer.SetPropertyBlock(block);
             _blades.SetActive(false);
 
             _wake = new GrassWakeBuffer(_settings.WakeMaterial);
@@ -303,7 +342,7 @@ namespace BalloonParty.Scenario.View
 
         // Default layer, which SceneCaptureService leaves out: the GI measures the sky and the ground under the mist,
         // not a white sheet that would read as a bright bounce. Drawn only while a reveal runs.
-        private void BuildMist(float overscan)
+        private void BuildMist()
         {
             if (_settings.MistMaterial == null)
             {
@@ -314,26 +353,13 @@ namespace BalloonParty.Scenario.View
             _mist = QuadRendererBuilder.Build(
                 "GroundMist", _settings.MistMaterial, 0, _settings.SortingLayerName, _settings.MistSortingOrder);
             _mist.transform.SetParent(transform, worldPositionStays: false);
-            _mist.transform.localScale = OverscanScale(overscan);
+            _mist.transform.localScale = _display.BackdropScale(_settings.OverscanMultiplier);
 
-            var reach = Mathf.Max(0.01f, _settings.MistReach);
             var block = new MaterialPropertyBlock();
-            block.SetFloat(MistReachId, reach);
+            block.SetFloat(MistReachId, MistReach);
             block.SetFloat(MistOpacityId, Mathf.Clamp01(_settings.MistOpacity));
             _mist.GetComponent<Renderer>().SetPropertyBlock(block);
             _mist.SetActive(false);
-
-            // Closed shows no ground even where the edge wanders inward. Open puts the edge, its soft band and the
-            // mist reaching inside it (its full fray included, the shader's 1.5 x reach) past every corner of the
-            // overscanned view, measured on the larger of the real view and the reference, so a wide screen or a
-            // camera pan sees no mist left when the reveal cuts.
-            var real = new DisturbanceFieldCoordinates(_display, 1f).Bounds.size;
-            var view = new Vector2(
-                Mathf.Max(real.x, _display.ReferenceWorldWidth), Mathf.Max(real.y, _display.ReferenceWorldHeight));
-            var wander = Mathf.Max(0f, _settings.RevealEdgeWander);
-            var softness = Mathf.Max(0.01f, _settings.RevealEdgeSoftness);
-            _closedRadius = -(wander + softness);
-            _openRadius = 0.5f * overscan * view.magnitude + wander + softness + reach * 1.5f;
         }
 
         // The water's own material instance (a reveal switches its blend like the meadow's) and the caustic net under
@@ -354,7 +380,7 @@ namespace BalloonParty.Scenario.View
         // Paper draws on a quad of its own over the floor and the blades, so it can open straight over either surface.
         // Its own instance, like the floor's: a reveal switches its blend state. Without a paper material bonus levels
         // show the sky (see OnScenario).
-        private void BuildPaper(float overscan)
+        private void BuildPaper()
         {
             if (_settings.PaperMaterial == null)
             {
@@ -369,7 +395,7 @@ namespace BalloonParty.Scenario.View
             _paperQuad = QuadRendererBuilder.Build(
                 "Paper", _paperMaterial, GroundLayer, _settings.SortingLayerName, _settings.PaperSortingOrder);
             _paperQuad.transform.SetParent(transform, worldPositionStays: false);
-            _paperQuad.transform.localScale = OverscanScale(overscan);
+            _paperQuad.transform.localScale = _display.BackdropScale(_settings.OverscanMultiplier);
             _paperQuad.SetActive(false);
         }
 
@@ -626,12 +652,6 @@ namespace BalloonParty.Scenario.View
             SetBlend(_floorMaterial, dstBlend);
             SetBlend(_waterMaterial, dstBlend);
             SetBlend(_paperMaterial, dstBlend);
-        }
-
-        // Every backdrop quad is overscanned the same way, so a camera shake or cinematic pan never reveals an edge.
-        private Vector3 OverscanScale(float overscan)
-        {
-            return new Vector3(_display.ReferenceWorldWidth * overscan, _display.ReferenceWorldHeight * overscan, 1f);
         }
 
         private static void SetBlend(Material material, float dstBlend)

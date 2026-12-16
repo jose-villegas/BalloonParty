@@ -748,6 +748,17 @@ The view's side of a lance cutting caps (`Plans/PLAN-MeadowMushrooms.md`, *The l
 | The pieces part and turn, then the view switches itself off on a bare stem, still cut, with the pieces' work off; a hit on a cut mushroom does nothing; a cut mid lean starts the pieces where the cap stood and leaves the stem straight; a cut as the cap pops back hands the shader the size it had, and the next mushroom's pieces are full size again | 4 | An `Update` left running on every bare stem for eight seconds; a stem that wobbles with no cap; pieces that jump at the cut |
 | A regrow of another slot is ignored, and of its own pops the cap back past its size and ends whole and asleep; a regrow of a whole mushroom leaves it asleep; back in the pool mid fall the cap is whole, and the next spawn is whole and listens for a cut again | 3 | A pooled stem dealt as the next level's mushroom |
 
+### Screen shapes (`GameDisplayExtensionsTests`, `CinematicCameraRigTests`, `BackgroundFieldSettingsTests`) — 8 cases
+
+The screen can change shape while the game runs (`Assets/Source/Display/README.md`). The fields' own rebuilding needs
+Play mode and a GPU, so it is checked there; what can be held here is.
+
+| Area | Cases | What could break |
+|---|---|---|
+| A backdrop covers the view from a foldable's cover screen to an ultrawide monitor, and the cloud backdrop in `Scenario.prefab` is as large | 6 | The sky or the ground ending inside a wide screen |
+| After the screen changed shape, the cinematic camera returns to the size that fits the new one | 1 | Every level-up zooming back to the old screen's size |
+| The shipped cloud map reaches past the view as far as a cloud's shadow is read | 1 | Shadows stretching along the screen's edges |
+
 ### Launch balloons (`LaunchBalloonsTests`) — 45 cases
 
 The launch screen's balloons (Scoreboard and Settings side by side at the top, the big balloon, and the small

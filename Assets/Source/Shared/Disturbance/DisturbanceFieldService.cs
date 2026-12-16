@@ -75,20 +75,23 @@ namespace BalloonParty.Shared.Disturbance
 
         void IStartable.Start()
         {
-            _coords = new DisturbanceFieldCoordinates(_displayConfig, _settings.TexelsPerUnit);
-
-            // UV space is normalised per-axis over a non-square field, so the stamp shaders correct
-            // the vertical delta by this ratio to keep a radius circular in world space.
-            _stampAspect = _coords.Bounds.height / _coords.Bounds.width;
+            Measure();
             _emitInstantStamp = (pos, radius, strength, dir, palette, report) =>
                 Stamp(pos, radius, strength, dir, paletteIndex: palette, reportImpact: report);
 
             _resources.Initialize(_coords.Width, _coords.Height);
-            PushGlobalBounds();
         }
 
         void ITickable.Tick()
         {
+            if (_coords != null && _coords.ViewSize != _displayConfig.ViewSize())
+            {
+                // Their places are in the old field's UV.
+                _pendingStamps.Clear();
+                Measure();
+                _resources.Resize(_coords.Width, _coords.Height);
+            }
+
             var dt = Time.deltaTime;
             _diffusionTimer += dt;
 
@@ -265,6 +268,17 @@ namespace BalloonParty.Shared.Disturbance
             var radius = curve.ScaleByVelocity(profile.Radius, velocityT);
             var strength = curve.ScaleByVelocity(profile.Strength, velocityT);
             Stamp(worldPosition, radius, strength, Vector2.zero, profile.Duration, paletteIndex, blast: blast);
+        }
+
+        // The field covers the camera's view on the screen as it is now.
+        private void Measure()
+        {
+            _coords = new DisturbanceFieldCoordinates(_displayConfig, _settings.TexelsPerUnit);
+
+            // UV space is normalised per-axis over a non-square field, so the stamp shaders correct
+            // the vertical delta by this ratio to keep a radius circular in world space.
+            _stampAspect = _coords.Bounds.height / _coords.Bounds.width;
+            PushGlobalBounds();
         }
 
         private void FlushPendingStamps()

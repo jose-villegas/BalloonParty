@@ -1,7 +1,6 @@
 using BalloonParty.Configuration;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Disturbance;
 using UnityEngine;
 using VContainer;
 
@@ -66,11 +65,9 @@ namespace BalloonParty.Scenario.View
 
         private void BuildQuad()
         {
-            // The larger of the reference and the real view: the field covers the real one, so a screen wider than
-            // the reference would otherwise see the smoke cut off short of its edges.
-            var real = new DisturbanceFieldCoordinates(_display, 1f).Bounds.size;
-            float halfW = Mathf.Max(real.x, _display.ReferenceWorldWidth) * 0.5f;
-            float halfH = Mathf.Max(real.y, _display.ReferenceWorldHeight) * 0.5f;
+            var size = _display.BackdropScale(1f);
+            float halfW = size.x * 0.5f;
+            float halfH = size.y * 0.5f;
 
             _quad = new Mesh
             {

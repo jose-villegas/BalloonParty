@@ -19,12 +19,15 @@ namespace BalloonParty.Game.Cinematics
         private readonly Camera _camera;
         private readonly OrthogonalSizeCameraController _orthoController;
 
-        private float _baseOrthoSize;
+        private float _capturedOrthoSize;
         private Vector3 _basePosition;
         private bool _hasBaseState;
         private Tween _tween;
 
         public bool HasCamera => _camera != null;
+
+        // The size that fits the screen as it is now, not as it was when a cinematic began: a foldable can open since.
+        private float BaseOrthoSize => _orthoController != null ? _orthoController.FitSize : _capturedOrthoSize;
 
         public CinematicCameraRig(CinematicCameraView view, OrthogonalSizeCameraController orthoController)
         {
@@ -55,7 +58,7 @@ namespace BalloonParty.Game.Cinematics
                 _tween = DOTween.To(
                         () => _camera.orthographicSize,
                         x => _camera.orthographicSize = x,
-                        _baseOrthoSize - segment.ZoomAmount,
+                        BaseOrthoSize - segment.ZoomAmount,
                         segment.TimeScaleCurve.Duration())
                     .SetEase(Ease.OutQuad)
                     .OnUnscaledClock();
@@ -76,7 +79,7 @@ namespace BalloonParty.Game.Cinematics
             var sizeTween = DOTween.To(
                     () => _camera.orthographicSize,
                     x => _camera.orthographicSize = x,
-                    _baseOrthoSize,
+                    BaseOrthoSize,
                     duration)
                 .SetEase(Ease.InOutQuad)
                 .OnUnscaledClock();
@@ -164,7 +167,7 @@ namespace BalloonParty.Game.Cinematics
                         var dt = UnscaledClock.DeltaTime;
                         var t = zoomCurve.Evaluate(x);
 
-                        _camera.orthographicSize = Mathf.LerpUnclamped(startSize, _baseOrthoSize, t);
+                        _camera.orthographicSize = Mathf.LerpUnclamped(startSize, BaseOrthoSize, t);
 
                         // Desired position: follow target clamped to outer bounds, blended toward base.
                         var target = followTarget();
@@ -223,7 +226,7 @@ namespace BalloonParty.Game.Cinematics
             if (_camera != null)
             {
                 _camera.transform.position = _basePosition;
-                _camera.orthographicSize = _baseOrthoSize;
+                _camera.orthographicSize = BaseOrthoSize;
             }
 
             EnableOrtho(true);
@@ -246,7 +249,7 @@ namespace BalloonParty.Game.Cinematics
         {
             if (_camera != null)
             {
-                _baseOrthoSize = _camera.orthographicSize;
+                _capturedOrthoSize = _camera.orthographicSize;
                 _basePosition = _camera.transform.position;
                 _hasBaseState = true;
             }

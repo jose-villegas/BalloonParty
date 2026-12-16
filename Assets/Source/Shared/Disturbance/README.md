@@ -175,7 +175,7 @@ Two `RenderTexture` instances (`_fieldA`, `_fieldB`) ping-pong as read/write tar
 - **B** = displacement Y (0.5 = zero, biased ±0.5 range)
 - **A** = palette-colour tag — encodes which registered colour last stamped this texel (`PaletteChannelEncoding.Encode(paletteIndex)`, uploaded as `_StampColorIndices`), decayed each diffusion tick by `_ColorDecay` (`DisturbanceFieldSettings.ColorTagDecay`). A `strength == 0` stamp ("colour-only") writes just this channel — a colour tag with no force
 
-Resolution is derived from `GameDisplayConfiguration.GetOrthogonalSize()` × `DisturbanceFieldSettings.TexelsPerUnit`.
+Resolution is derived from the camera's view (`IGameDisplayConfiguration.ViewSize()`) × `DisturbanceFieldSettings.TexelsPerUnit`.
 
 ### Stamp API
 
@@ -220,7 +220,7 @@ On frames where stamps arrive but diffusion is not due, all instant stamps are f
 
 ### World → UV conversion
 
-`DisturbanceFieldCoordinates.WorldToUV` maps world-space positions to UV coordinates using the field bounds rect computed at `Start()` from `GameDisplayConfiguration.GetOrthogonalSize()`. The field covers the full screen-space orthographic viewport. `WorldRadiusToUV` normalises radius against the average of bounds width and height so a world-unit radius is consistent regardless of aspect ratio.
+`DisturbanceFieldCoordinates.WorldToUV` maps world-space positions to UV coordinates using the field bounds rect computed from the camera's view (`IGameDisplayConfiguration.ViewSize()`), at `Start()` and again whenever the screen changes shape, which starts the field over at rest. The field covers the full screen-space orthographic viewport. `WorldRadiusToUV` normalises radius against the average of bounds width and height so a world-unit radius is consistent regardless of aspect ratio.
 
 ## Consumers
 

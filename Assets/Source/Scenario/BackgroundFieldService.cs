@@ -63,19 +63,8 @@ namespace BalloonParty.Scenario
                 return;
             }
 
-            // Origin-centered ortho viewport, same as the disturbance / scene-light fields — reuse their
-            // coordinate helper so the cloud field aligns with them and needs no camera. It reaches past the view,
-            // as a cloud's shadow is read from where the cloud is, which may be off the screen.
-            var margin = Mathf.Max(0f, _settings.EdgeMargin);
-            var coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit, margin);
-            _bounds = coords.Bounds;
-            _viewSize = _bounds.size - 2f * margin * Vector2.one;
-            CreateRenderTexture(coords.Width, coords.Height);
-
-            PushBoundsGlobals();
-            Shader.SetGlobalTexture(DensityTexId, _densityRT);
+            CoverView();
             Shader.SetGlobalFloat(ActiveId, 1f);
-            Bake();
         }
 
         void ITickable.Tick()
@@ -87,6 +76,11 @@ namespace BalloonParty.Scenario
 
             UpdateAscend();
             PushTransitionOffset();
+
+            if (_viewSize != _display.ViewSize())
+            {
+                CoverView();
+            }
 
             // BakeFrameInterval is authored as "every N frames at 60 fps"; reinterpreted as seconds so
             // the blit cost doesn't scale with display refresh — a 120 Hz panel would otherwise double it.
@@ -110,13 +104,7 @@ namespace BalloonParty.Scenario
         void IDisposable.Dispose()
         {
             Shader.SetGlobalFloat(ActiveId, 0f);
-
-            if (_densityRT != null)
-            {
-                _densityRT.Release();
-                UnityEngine.Object.Destroy(_densityRT);
-                _densityRT = null;
-            }
+            ReleaseRenderTexture();
         }
 
         int ICadencedEffect.BlitWeight => 1;
@@ -125,6 +113,23 @@ namespace BalloonParty.Scenario
         {
             var interval = Mathf.Max(_settings.BakeFrameInterval, 1f) / 60f;
             _bakeAccumulator = offset01 * interval;
+        }
+
+        // Origin-centered ortho viewport, same as the disturbance / scene-light fields — reuse their
+        // coordinate helper so the cloud field aligns with them and needs no camera. It reaches past the view,
+        // as a cloud's shadow is read from where the cloud is, which may be off the screen.
+        private void CoverView()
+        {
+            var margin = Mathf.Max(0f, _settings.EdgeMargin);
+            var coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit, margin);
+            _bounds = coords.Bounds;
+            _viewSize = coords.ViewSize;
+            ReleaseRenderTexture();
+            CreateRenderTexture(coords.Width, coords.Height);
+
+            PushBoundsGlobals();
+            Shader.SetGlobalTexture(DensityTexId, _densityRT);
+            Bake();
         }
 
         // Renders the scrolling cloud density into the RT. The source texture is unused — the blit material
@@ -187,6 +192,16 @@ namespace BalloonParty.Scenario
                 wrapMode = TextureWrapMode.Clamp
             };
             _densityRT.Create();
+        }
+
+        private void ReleaseRenderTexture()
+        {
+            if (_densityRT != null)
+            {
+                _densityRT.Release();
+                UnityEngine.Object.Destroy(_densityRT);
+                _densityRT = null;
+            }
         }
     }
 }

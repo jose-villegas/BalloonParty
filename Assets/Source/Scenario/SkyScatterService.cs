@@ -66,11 +66,7 @@ namespace BalloonParty.Scenario
                 UnityEngine.Object.DontDestroyOnLoad(_quad);
             }
 
-            var overscan = Mathf.Max(1f, _settings.OverscanMultiplier);
-            _quad.transform.localScale = new Vector3(
-                _display.ReferenceWorldWidth * overscan,
-                _display.ReferenceWorldHeight * overscan,
-                1f);
+            _quad.transform.localScale = _display.BackdropScale(_settings.OverscanMultiplier);
         }
 
         void IDisposable.Dispose()

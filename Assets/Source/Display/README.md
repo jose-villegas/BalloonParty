@@ -6,7 +6,7 @@ Camera and screen-adaptation logic.
 
 | File | What it provides |
 |---|---|
-| `OrthogonalSizeCameraController` | MonoBehaviour — sets the camera's orthographic size based on the device's aspect ratio. Reads `GameDisplayConfiguration` (injected) which maps aspect ratios to optimal orthographic sizes. Has a serialized `Camera` reference to avoid `Camera.main` lookup issues during additive scene loading. When `_continuous` is enabled, updates every `LateUpdate` to react to resolution or orientation changes; otherwise applies once on `Start` |
+| `OrthogonalSizeCameraController` | MonoBehaviour — sets the camera's orthographic size based on the device's aspect ratio. Reads `GameDisplayConfiguration` (injected) which maps aspect ratios to optimal orthographic sizes. Has a serialized `Camera` reference to avoid `Camera.main` lookup issues during additive scene loading. Fits again every `LateUpdate`, so the camera follows a screen that changes shape while the game runs; `CinematicCameraRig` disables it while a cinematic zooms, and returns to its `FitSize`, the size for the screen as it is then |
 | `HudCamera` | MonoBehaviour on the `HUD Camera` child of the persistent camera: an **overlay camera** in the main camera's URP stack, post-processing off, culling only the UI, Launch (the launcher's canvas) and Trail layers. URP post-processes per camera in a stack, so the main camera tonemaps the scene (see `Plans/PLAN-HDR.md`) and the HUD camera then draws the canvases, the heads-ups and the score and heart trails over the finished frame in their authored colours. The main camera and `NavigationCameraReveal`'s masks leave those three layers out, so nothing draws twice. Mirrors the main camera's projection on `Canvas.preWillRenderCanvases`, so the Screen Space - Camera canvases (bound to it by `UI/CanvasCameraBinder`) fit the same view and keep the world positions the trails fly to, through a cinematic zoom too. The stack costs one extra full-screen copy (post can no longer write straight to the screen). While a ball's clearing is open, `EffectsMapCompositor` on the same object takes the Trail layer off it and draws it through the effects map instead. The chaos a ball flies through isn't here: it's on the main camera's `Effects` layer, so bloom and the tonemapper still see it |
 | `NavigationCameraReveal` | MonoBehaviour on the persistent camera — there is only ONE camera for the whole session, so revealing gameplay is a culling-mask widen, not a camera swap. Subscribes to the static `Navigation` state: while `Launch`, only the backdrop + launch-UI layers render, and the `Effects` layer (the dust specks, the one thing alive on it at launch; the launch screen showed them through the `Field` layer before they moved); on leaving `Launch`, the full gameplay mask applies. Sets it as the base of the camera's `CameraCullingMask`, so the layers an effects map has claimed stay out. Needs no DI |
 | `CameraCullingMask` | MonoBehaviour, added on demand (`CameraCullingMask.Of`): the one writer of a camera's culling mask. The camera draws a base mask (navigation's on the main camera, its own on the HUD camera) less the layers claimed away by an effects map. A new base keeps the claims, and a released claim never brings back a layer the base has dropped |
@@ -23,6 +23,17 @@ Camera and screen-adaptation logic.
 ## How it works
 
 `GameDisplayConfiguration` (in `Configuration/`) holds a reference world width and height. `GetOrthogonalSize()` computes the orthographic size that fits both against the current screen aspect (`max` of fit-width and fit-height), so the play field is fully visible on every device without letterboxing or clipping. Its custom editor previews the resulting size for common device ratios, in the inspector and as a Scene-view overlay.
+
+The screen can change shape while the game runs (a foldable opens, a split screen is dragged, the Editor's Game view is
+resized). What is sized from it follows in one of two ways (`Configuration/GameDisplayExtensions`):
+
+- **Stationary backdrop quads** (sky, ground, paper, mist, smoke) take `BackdropScale`, one size that covers the view on
+  any screen, so nothing follows anything. The cloud backdrop is as large in `Scenario.prefab`.
+- **What depends on the view itself** keeps the `ViewSize` it was measured on and compares it every frame: the world-space
+  fields (disturbance, scene light, smoke and ink, clouds) and the meadow's blades. A changed view rebuilds them; the
+  smoke and the ink are carried over in place, the others start over at rest.
+
+Buffers the size of the screen (`ScreenBuffer`) check their own size as they are used.
 
 There is a single persistent camera for the whole session (the `Main Camera` nested in the app-root
 prefab, `DontDestroyOnLoad`, with its `HUD Camera` overlay as a child) — Launch and Game never had, and now never get, their own camera. The

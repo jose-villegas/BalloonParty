@@ -1,6 +1,7 @@
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Diagnostics;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace BalloonParty.Scenario
 {
@@ -31,15 +32,36 @@ namespace BalloonParty.Scenario
 
         public void Initialize(ISmokeFieldSettings settings, int width, int height)
         {
+            _stampMaterial = CreateMaterial(settings.StampShader, "StampShader");
+            _decayMaterial = CreateMaterial(settings.DecayShader, "DecayShader");
+            Resize(width, height);
+        }
+
+        /// <summary>Takes the field to another size, what is painted staying where it is in the world: ink lasts the
+        /// whole level. Both sizes are centred on the origin at the same texels to a unit, so it is copied across
+        /// middle to middle.</summary>
+        public void Resize(int width, int height)
+        {
+            var painted = ReadTexture;
+            var unpainted = WriteTexture;
             _fieldA = CreateRT(width, height);
             _fieldB = CreateRT(width, height);
             ClearToEmpty(_fieldA);
             ClearToEmpty(_fieldB);
             _readFromA = true;
 
-            _stampMaterial = CreateMaterial(settings.StampShader, "StampShader");
-            _decayMaterial = CreateMaterial(settings.DecayShader, "DecayShader");
+            if (painted != null && SystemInfo.copyTextureSupport != CopyTextureSupport.None)
+            {
+                var sharedWidth = Mathf.Min(width, painted.width);
+                var sharedHeight = Mathf.Min(height, painted.height);
+                Graphics.CopyTexture(
+                    painted, 0, 0, (painted.width - sharedWidth) / 2, (painted.height - sharedHeight) / 2,
+                    sharedWidth, sharedHeight,
+                    _fieldA, 0, 0, (width - sharedWidth) / 2, (height - sharedHeight) / 2);
+            }
 
+            ReleaseRT(ref painted);
+            ReleaseRT(ref unpainted);
             PushGlobalTexture();
         }
 

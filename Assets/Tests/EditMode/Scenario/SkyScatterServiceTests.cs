@@ -65,7 +65,7 @@ namespace BalloonParty.Tests.Scenario
         }
 
         [Test]
-        public void Start_OverscanBelowOne_ClampsScaleToReferenceSize()
+        public void Start_OverscanBelowOne_KeepsTheQuadCoveringTheView()
         {
             _material = new Material(Shader.Find("Sprites/Default"));
             _settings.Material.Returns(_material);
@@ -76,9 +76,8 @@ namespace BalloonParty.Tests.Scenario
 
             ((IStartable)_service).Start();
 
-            // A misconfigured overscan below 1 must not shrink the quad below the reference viewport.
-            var scale = GetQuad().transform.localScale;
-            Assert.AreEqual(new Vector3(10f, 6f, 1f), scale);
+            // A misconfigured overscan below 1 must not shrink the quad below what covers the view.
+            Assert.AreEqual(_display.BackdropScale(1f), GetQuad().transform.localScale);
         }
 
         [Test]
@@ -93,8 +92,7 @@ namespace BalloonParty.Tests.Scenario
 
             ((IStartable)_service).Start();
 
-            var scale = GetQuad().transform.localScale;
-            Assert.AreEqual(new Vector3(20f, 12f, 1f), scale);
+            Assert.AreEqual(_display.BackdropScale(2f), GetQuad().transform.localScale);
         }
 
         private GameObject GetQuad()

@@ -38,6 +38,21 @@ namespace BalloonParty.Shared.SceneLight
         public void Initialize(
             int width, int height, int colorDownscale, Shader fill, Shader accumulate, Shader gradient)
         {
+            // Prefer the serialized references (from the settings SO) so a device build keeps these Hidden
+            // shaders; fall back to Shader.Find in-editor if a slot's unassigned (Find-only would be
+            // stripped on device — see the settings' Shaders tooltip).
+            _fillMaterial = LoadMaterial(fill, "Hidden/BalloonParty/SceneLightFieldFill");
+            _accumulateMaterial = LoadMaterial(accumulate, "Hidden/BalloonParty/SceneLightAccumulate");
+            _gradientMaterial = LoadMaterial(gradient, "Hidden/BalloonParty/SceneLightGradient");
+            Resize(width, height, colorDownscale);
+        }
+
+        /// <summary>Starts the field over at another size, at rest until the next render fills it.</summary>
+        public void Resize(int width, int height, int colorDownscale)
+        {
+            ReleaseRT(ref _fieldA);
+            ReleaseRT(ref _fieldB);
+            ReleaseRT(ref _color);
             _fieldA = CreateRT(width, height, FieldFormat);
             _fieldB = CreateRT(width, height, FieldFormat);
             ClearToRest(_fieldA);
@@ -51,14 +66,7 @@ namespace BalloonParty.Shared.SceneLight
                 Mathf.Max(1, width / downscale), Mathf.Max(1, height / downscale), RenderTextureFormat.ARGB32);
             Clear(_color, Color.clear);
 
-            // Prefer the serialized references (from the settings SO) so a device build keeps these Hidden
-            // shaders; fall back to Shader.Find in-editor if a slot's unassigned (Find-only would be
-            // stripped on device — see the settings' Shaders tooltip).
-            _fillMaterial = LoadMaterial(fill, "Hidden/BalloonParty/SceneLightFieldFill");
-            _accumulateMaterial = LoadMaterial(accumulate, "Hidden/BalloonParty/SceneLightAccumulate");
-            _gradientMaterial = LoadMaterial(gradient, "Hidden/BalloonParty/SceneLightGradient");
-
-            // Texel size is fixed by the RT dimensions, so push it once — the gradient pass samples
+            // Texel size is fixed by the RT dimensions, so push it once per size — the gradient pass samples
             // neighbours a texel away to build grad(R).
             if (_gradientMaterial != null)
             {
