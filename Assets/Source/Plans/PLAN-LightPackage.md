@@ -5,7 +5,7 @@
 Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity
 package of its own, then finish that package to the standard the Unity Asset Store asks for.
 
-**Status: planned, nothing built.** Working name *Bounce Light 2D*, package id
+**Status: Phase 0's measurements pass; the owner still has to judge the picture. The package is not started.** Working name *Bounce Light 2D*, package id
 `com.baiyuandian.bouncelight2d`. The name has not been checked against the store or for trademarks.
 
 Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own
@@ -37,7 +37,7 @@ tilted slightly to one side:
 That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit
 a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description
 to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1
-keeps this model: the full sky and long shadows need a different technique, not a longer reach.
+keeps this model: the full sky and long shadows need a different technique, not a longer reach (*Later: a real sky*).
 
 What it can honestly claim:
 
@@ -106,12 +106,38 @@ Each phase ends with the per-phase review, and the owner signs off last.
 
 ### Phase 0: prove it works with a moving camera
 
-The moving camera is the one problem that could sink the product, so it goes first, as a throwaway test project:
-a scrolling tilemap, 20 sprites and 8 lights, in Linear colour.
+The moving camera is the one problem that could sink the product, so it goes first, in a throwaway Unity project
+outside this repository: a 52 by 32 unit pixel-art village with 240 sprites and 26 lights, in Linear colour.
 
-- **Go** if light stays fixed to its objects while scrolling at 10 units a second and zooming, with no swimming or
-  flicker at the edges, and the still picture is good enough to put on a store page.
-- **No-go** for the store otherwise. Phases 1 and 2 remain worthwhile.
+**The bar:** light stays fixed to its objects while scrolling at 10 units a second and zooming, with no swimming or
+flicker at the edges, and the still picture is good enough to put on a store page.
+
+**The design that passes.** The copy, the gather and the field all cover the same rectangle of the world: the camera's
+view plus 1.5 units on each side, placed and sized in steps of 16 texels. The rectangle is stored with the copy, and
+the overlay samples by world position, so a copy from the previous frame still lines up.
+
+How far the light is from where it belongs, comparing each moving picture with the same view standing still. Levels
+are steps of an 8-bit channel, 0 to 255:
+
+| Case | The game's lighting: picture off by more than 3 levels | Worst pixel | Following the camera: picture off by more than 3 levels | Worst pixel |
+|---|---|---|---|---|
+| Scroll, night, 60 fps | 17.7% | 148 | 0% | 2 |
+| Scroll, night, 30 fps | 24.7% | 167 | 0% | 2 |
+| Scroll, day, 60 fps | 27.8% | 69 | 0% | 2 |
+| Zoom in and out, night | 6.2% | 120 | 0% | 2 |
+| Scroll and zoom together, night | 16.5% | 174 | 0% | 2 |
+
+The game's lighting is built for a camera that never moves, so its numbers say nothing about BalloonParty. Without the
+whole steps, a scroll across a simpler scene put the worst pixel of the light 36 levels off instead of 2.
+
+What the test leaves open:
+
+- **Cost.** With the margin, the copy has 1.6 times the pixels at this view. It ran on a desktop GPU only; phones are
+  measured in Phase 4.
+- **Moving objects** take their light with them one frame late: 9 levels at worst on a walking figure, the same as in
+  the game.
+- **A lamp must not cast.** The light sits inside its own sprite, which would shadow it on every side. The package
+  needs an obvious way to leave an object out of the copy.
 
 ### Phase 1: cut the ties, inside the game
 
@@ -149,8 +175,10 @@ the manual.
 
 ### Phase 4: samples, manual, numbers
 
-- Three samples with art made for them, all of which suit a high sun: a scrolling top-down village, a night garden, and a scene where every
-  setting can be turned on and off. **No BalloonParty art, fonts or sounds.**
+- Three samples that suit a high sun: a scrolling top-down village, a night garden, and a scene where every setting can
+  be turned on and off. **No BalloonParty art, fonts or sounds.** Public-domain (CC0) sprites are an option; the Phase 0
+  village is made of [Ninja Adventure](https://pixel-boy.itch.io/ninja-adventure-asset-pack). Check the store's rules on
+  third-party art first, and list it in the notices file.
 - An offline manual: setup, every setting, the shader functions, limitations, troubleshooting.
 - Cost measured on the Pixel and the Legion with each part switched off, and published as measured.
 - Run on Windows, Android and WebGL. iOS and consoles are listed as untested unless someone runs them.
@@ -164,6 +192,28 @@ Submit. Everything else is prepared for them: package, description, pictures, vi
 **Submit as a normal asset package first.** The newer UPM route also needs an enrolment with identity checks and a
 verified web domain. The source is laid out for both, so UPM can follow. Whether the uploader accepts a package kept
 under `Packages/` has not been confirmed; if not, the release script copies it under one `Assets/` folder.
+
+---
+
+## Later: a real sky
+
+Not part of version 1. The idea is a sun that can stand anywhere on a dome over the plane, and a sky that lights the
+scene from every side:
+
+- **A low sun casts long shadows**, so the time of day changes their length as well as their direction.
+- **Each spot gets as much sky light as the sky it can see**, so a gap between two houses is darker than open ground.
+
+Both need something the scene doesn't have: **a height for each sprite.** The copy holds colour and coverage, and
+coverage alone can't say whether a shadow should be one unit long or ten. The first step is a height written into a
+second channel or texture, set on each object.
+
+Two questions to answer with a test before planning it:
+
+- **How far to search.** A shadow's length is the object's height divided by the tangent of the sun's angle, so at 10
+  degrees a 2-unit house casts 11 units. Eight samples can't cover that. It needs a search that steps through coarser
+  and coarser copies, and a margin around the view as wide as the longest shadow.
+- **What height means for a sprite drawn from the front.** In a top-down village a house shows its front wall, so its
+  picture is not its footprint on the ground. The shadow should start at the foot.
 
 ---
 
