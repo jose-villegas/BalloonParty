@@ -113,7 +113,9 @@ $(function(){initNavTree('classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonW
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
 <a href="#pri-methods">Private Member Functions</a> &#124;
+<a href="#pri-static-methods">Static Private Member Functions</a> &#124;
 <a href="#pri-attribs">Private Attributes</a> &#124;
+<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.UI.ClothRibbon.ClothRibbonWriting Class Reference</div></div>
 </div><!--header-->
@@ -149,9 +151,9 @@ Package Functions</h2></td></tr>
 <tr class="memitem:a6e5766692d08dca22a34739ed54194b9" id="r_a6e5766692d08dca22a34739ed54194b9"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6e5766692d08dca22a34739ed54194b9">Layout</a> (float height, float longest=float.PositiveInfinity)</td></tr>
 <tr class="memdesc:a6e5766692d08dca22a34739ed54194b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lays both copies of the line out flat on a ribbon <em>height</em>  tall and returns the length the ribbon needs to carry it.  <br /></td></tr>
 <tr class="separator:a6e5766692d08dca22a34739ed54194b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0e52e0f0654be58eb835b941cc5c73ef" id="r_a0e52e0f0654be58eb835b941cc5c73ef"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e52e0f0654be58eb835b941cc5c73ef">Write</a> (string line, string ad=null)</td></tr>
-<tr class="memdesc:a0e52e0f0654be58eb835b941cc5c73ef"><td class="mdescLeft">&#160;</td><td class="mdescRight">The line written on both faces, ending in the ad mark with <em>ad</em>  as its word when one is given; laid out again at the next <a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>.  <br /></td></tr>
-<tr class="separator:a0e52e0f0654be58eb835b941cc5c73ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f88b71062d418b4589e91dbe9078324" id="r_a4f88b71062d418b4589e91dbe9078324"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f88b71062d418b4589e91dbe9078324">Write</a> (string line, string ad=null, string icon=null)</td></tr>
+<tr class="memdesc:a4f88b71062d418b4589e91dbe9078324"><td class="mdescLeft">&#160;</td><td class="mdescRight">The line written on both faces, ending in the ad mark with <em>ad</em>  as its word when one is given, and starting with <em>icon</em> , a sprite's whole tag, when one is; laid out again at the next <a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>.  <br /></td></tr>
+<tr class="separator:a4f88b71062d418b4589e91dbe9078324"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
@@ -172,10 +174,17 @@ Properties</h2></td></tr>
 Private Member Functions</h2></td></tr>
 <tr class="memitem:a264537b0195f16b2cadba6268bdd4cc8" id="r_a264537b0195f16b2cadba6268bdd4cc8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a264537b0195f16b2cadba6268bdd4cc8">Compose</a> (float scale)</td></tr>
 <tr class="separator:a264537b0195f16b2cadba6268bdd4cc8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5968b711f9c5e6e474363c2a2295f768" id="r_a5968b711f9c5e6e474363c2a2295f768"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5968b711f9c5e6e474363c2a2295f768">CutTo</a> (float room, float written)</td></tr>
+<tr class="separator:a5968b711f9c5e6e474363c2a2295f768"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8ba6cbc9a489bb040eca0388b658ac00" id="r_a8ba6cbc9a489bb040eca0388b658ac00"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8ba6cbc9a489bb040eca0388b658ac00">LayMark</a> (float shift)</td></tr>
 <tr class="separator:a8ba6cbc9a489bb040eca0388b658ac00"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aed25679398917b23a3e0d38caf7ffe1a" id="r_aed25679398917b23a3e0d38caf7ffe1a"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aed25679398917b23a3e0d38caf7ffe1a">MeasureLine</a> ()</td></tr>
 <tr class="separator:aed25679398917b23a3e0d38caf7ffe1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
+Static Private Member Functions</h2></td></tr>
+<tr class="memitem:a1a8d94ae70415051c16af735721a7ce2" id="r_a1a8d94ae70415051c16af735721a7ce2"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a8d94ae70415051c16af735721a7ce2">AsWritten</a> (string line)</td></tr>
+<tr class="separator:a1a8d94ae70415051c16af735721a7ce2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -193,6 +202,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ae978f829fab5ecd38a644d15e19db7aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af13764bafc3810740dcc712e6128bf0c" id="r_af13764bafc3810740dcc712e6128bf0c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af13764bafc3810740dcc712e6128bf0c">_height</a></td></tr>
 <tr class="separator:af13764bafc3810740dcc712e6128bf0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7a891f6b5fbb5fa04c2e009a13a2be25" id="r_a7a891f6b5fbb5fa04c2e009a13a2be25"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7a891f6b5fbb5fa04c2e009a13a2be25">_icon</a> = string.Empty</td></tr>
+<tr class="separator:a7a891f6b5fbb5fa04c2e009a13a2be25"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4fba8bc448ec36f9bf72c35b981f339d" id="r_a4fba8bc448ec36f9bf72c35b981f339d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4fba8bc448ec36f9bf72c35b981f339d">_iconGap</a> = 1.5f</td></tr>
+<tr class="separator:a4fba8bc448ec36f9bf72c35b981f339d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a89635fb53528b19e7c8c1d6c44ec425b" id="r_a89635fb53528b19e7c8c1d6c44ec425b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a89635fb53528b19e7c8c1d6c44ec425b">_length</a></td></tr>
 <tr class="separator:a89635fb53528b19e7c8c1d6c44ec425b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abf87f693e3e493993d44ac84a2d68d1a" id="r_abf87f693e3e493993d44ac84a2d68d1a"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abf87f693e3e493993d44ac84a2d68d1a">_line</a></td></tr>
@@ -207,10 +220,19 @@ Private Attributes</h2></td></tr>
 <tr class="separator:af48dab3746e0770bb4e50a30cbe5c52a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7b59f28ca0525123a194211d6f75220" id="r_af7b59f28ca0525123a194211d6f75220"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7b59f28ca0525123a194211d6f75220">_scale</a> = 1f</td></tr>
 <tr class="separator:af7b59f28ca0525123a194211d6f75220"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a78786835df9c2d2870a8fa3d70ee8425" id="r_a78786835df9c2d2870a8fa3d70ee8425"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a78786835df9c2d2870a8fa3d70ee8425">_shown</a></td></tr>
+<tr class="separator:a78786835df9c2d2870a8fa3d70ee8425"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa23eb2085a7e1871eb5fa471df1cf35" id="r_aaa23eb2085a7e1871eb5fa471df1cf35"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa23eb2085a7e1871eb5fa471df1cf35">_smallest</a> = 0.1f</td></tr>
+<tr class="separator:aaa23eb2085a7e1871eb5fa471df1cf35"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
+Static Private Attributes</h2></td></tr>
+<tr class="memitem:a6fe1ffc7f3c803cc596b1f403373a907" id="r_a6fe1ffc7f3c803cc596b1f403373a907"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6fe1ffc7f3c803cc596b1f403373a907">Ellipsis</a> = &quot;...&quot;</td></tr>
+<tr class="separator:a6fe1ffc7f3c803cc596b1f403373a907"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Writes a line on both faces of a <a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s...">RibbonCloth</a>'s ribbon, each glyph corner carried on the cloth where it sits, so the writing rides the folds. </p>
-<p>The back face's copy is laid along the ribbon mirrored: seen from behind, once the ribbon has swung round, it reads the right way. Each glyph shows on the face turned to the screen where it sits and fades out as that part of the ribbon turns edge on. Both texts are laid out flat first (<a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>), centred on this object; the cloth is simulated in their local space. The line can end in an ad mark (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,...">ClothRibbonMark</a>), whose word is written with it. </p>
+<p>The back face's copy is laid along the ribbon mirrored: seen from behind, once the ribbon has swung round, it reads the right way. Each glyph shows on the face turned to the screen where it sits and fades out as that part of the ribbon turns edge on. Both texts are laid out flat first (<a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>), centred on this object; the cloth is simulated in their local space. The line can start with an icon, a TextMeshPro sprite, and end in an ad mark (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,...">ClothRibbonMark</a>), whose word is written with it. The line is written as it is given, never read as tags: it can be a player's name. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a8343ccce475e54b304b19f0f944df253" name="a8343ccce475e54b304b19f0f944df253"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8343ccce475e54b304b19f0f944df253">&#9670;&#160;</a></span>AlongFor()</h2>
@@ -245,6 +267,31 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Where a point <em>x</em>  from the middle of the flat writing lands along a ribbon <em>length</em>  long, 0 head to 1 tail; the back's copy runs the other way. </p>
+
+</div>
+</div>
+<a id="a1a8d94ae70415051c16af735721a7ce2" name="a1a8d94ae70415051c16af735721a7ce2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a8d94ae70415051c16af735721a7ce2">&#9670;&#160;</a></span>AsWritten()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static string BalloonParty.UI.ClothRibbon.ClothRibbonWriting.AsWritten </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>line</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -289,6 +336,35 @@ Private Attributes</h2></td></tr>
           <td>(</td>
           <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>scale</em></span></td><td>)</td>
           <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5968b711f9c5e6e474363c2a2295f768" name="a5968b711f9c5e6e474363c2a2295f768"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5968b711f9c5e6e474363c2a2295f768">&#9670;&#160;</a></span>CutTo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonWriting.CutTo </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>room</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>written</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -353,7 +429,7 @@ Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Lays both copies of the line out flat on a ribbon <em>height</em>  tall and returns the length the ribbon needs to carry it. </p>
-<p>A line that would need more than <em>longest</em>  is written smaller, so the ribbon is that long. </p>
+<p>A line that would need more than <em>longest</em>  is written smaller, so the ribbon is that long, and past <code>_smallest</code> cut short. </p>
 
 </div>
 </div>
@@ -418,8 +494,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0e52e0f0654be58eb835b941cc5c73ef" name="a0e52e0f0654be58eb835b941cc5c73ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0e52e0f0654be58eb835b941cc5c73ef">&#9670;&#160;</a></span>Write()</h2>
+<a id="a4f88b71062d418b4589e91dbe9078324" name="a4f88b71062d418b4589e91dbe9078324"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f88b71062d418b4589e91dbe9078324">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -435,7 +511,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>ad</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>ad</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>icon</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -445,7 +526,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The line written on both faces, ending in the ad mark with <em>ad</em>  as its word when one is given; laid out again at the next <a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>. </p>
+<p>The line written on both faces, ending in the ad mark with <em>ad</em>  as its word when one is given, and starting with <em>icon</em> , a sprite's whole tag, when one is; laid out again at the next <a class="el" href="#a6e5766692d08dca22a34739ed54194b9" title="Lays both copies of the line out flat on a ribbon height  tall and returns the length the ribbon need...">Layout</a>. </p>
 
 </div>
 </div>
@@ -593,6 +674,50 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonWriting._height</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7a891f6b5fbb5fa04c2e009a13a2be25" name="a7a891f6b5fbb5fa04c2e009a13a2be25"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a891f6b5fbb5fa04c2e009a13a2be25">&#9670;&#160;</a></span>_icon</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string BalloonParty.UI.ClothRibbon.ClothRibbonWriting._icon = string.Empty</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a4fba8bc448ec36f9bf72c35b981f339d" name="a4fba8bc448ec36f9bf72c35b981f339d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4fba8bc448ec36f9bf72c35b981f339d">&#9670;&#160;</a></span>_iconGap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonWriting._iconGap = 1.5f</td>
         </tr>
       </table>
   </td>
@@ -752,6 +877,72 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a78786835df9c2d2870a8fa3d70ee8425" name="a78786835df9c2d2870a8fa3d70ee8425"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78786835df9c2d2870a8fa3d70ee8425">&#9670;&#160;</a></span>_shown</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">string BalloonParty.UI.ClothRibbon.ClothRibbonWriting._shown</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa23eb2085a7e1871eb5fa471df1cf35" name="aaa23eb2085a7e1871eb5fa471df1cf35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa23eb2085a7e1871eb5fa471df1cf35">&#9670;&#160;</a></span>_smallest</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.UI.ClothRibbon.ClothRibbonWriting._smallest = 0.1f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6fe1ffc7f3c803cc596b1f403373a907" name="a6fe1ffc7f3c803cc596b1f403373a907"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fe1ffc7f3c803cc596b1f403373a907">&#9670;&#160;</a></span>Ellipsis</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const string BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Ellipsis = &quot;...&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

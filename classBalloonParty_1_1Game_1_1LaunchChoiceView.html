@@ -170,6 +170,9 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a92b6f9aacc93c2858c656fec754eb26d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a41aa9d4d17699e350946a3f31736e15d" id="r_a41aa9d4d17699e350946a3f31736e15d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a41aa9d4d17699e350946a3f31736e15d">OnDestroy</a> ()</td></tr>
 <tr class="separator:a41aa9d4d17699e350946a3f31736e15d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5591743f03759b2baad6d49015068763" id="r_a5591743f03759b2baad6d49015068763"><td class="memItemLeft" align="right" valign="top">void ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5591743f03759b2baad6d49015068763">ShowTopScores</a> (IReadOnlyList&lt; string &gt; names)</td></tr>
+<tr class="memdesc:a5591743f03759b2baad6d49015068763"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes the week's best players on the Scoreboard balloon's lower ribbons, first place first; a place with no name has no ribbon.  <br /></td></tr>
+<tr class="separator:a5591743f03759b2baad6d49015068763"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac31d6b1eacf0cc050c2546e99a97d3b8" id="r_ac31d6b1eacf0cc050c2546e99a97d3b8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac31d6b1eacf0cc050c2546e99a97d3b8">TradeColours</a> ()</td></tr>
 <tr class="separator:ac31d6b1eacf0cc050c2546e99a97d3b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42be6b693727ff115a9a8d8d3a127ec5" id="r_a42be6b693727ff115a9a8d8d3a127ec5"><td class="memItemLeft" align="right" valign="top">void ILaunchChoiceView.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42be6b693727ff115a9a8d8d3a127ec5">Write</a> (string main, string ad, string startOver, string settings, string scoreboard)</td></tr>
@@ -199,7 +202,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The launch screen's balloons and what their ribbons say. </p>
-<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The colours go with the roles: the big balloon is built in Play's (the <code>GameStarter</code> balloon's) and the small one in Continue's, and while a run is saved the two trade them, Continue being the big balloon and a new run the small one. The Scoreboard and Settings balloons above them, side by side, always show. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code><a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but...">ScaleDownButton</a></code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's, <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's and <a class="el" href="#aeab8116f4839c7ac56f552a20accd7ba">Scoreboard</a> to the Scoreboard balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does and <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a> what Scoreboard does. </p>
+<p>The big balloon always shows: it says Play, or Continue while a run is saved. The small one below it shows only while a run is saved and says Start over. The colours go with the roles: the big balloon is built in Play's (the <code>GameStarter</code> balloon's) and the small one in Continue's, and while a run is saved the two trade them, Continue being the big balloon and a new run the small one. The Scoreboard and Settings balloons above them, side by side, always show. Wire <a class="el" href="#ae6fa7ab266f05de133bca2c1443d71a2">Main</a> to the big balloon's <code><a class="el" href="classBalloonParty_1_1UI_1_1ScaleDownButton.html" title="On click, tweens a target&#39;s scale toward _targetScale and only then fires _onScaleComplete — so a but...">ScaleDownButton</a></code> On Scale Complete, <a class="el" href="#a1a17c780f8ec73b190003b72dfb7245d">StartOver</a> to the small one's, <a class="el" href="#a2d2b84dbf1faea7f5f07499c33f11842">Settings</a> to the Settings balloon's and <a class="el" href="#aeab8116f4839c7ac56f552a20accd7ba">Scoreboard</a> to the Scoreboard balloon's; each balloon's banner passes its tap on to its own balloon's button, so it presses that balloon. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchChoiceController.html" title="What the launch screen&#39;s balloons do.">LaunchChoiceController</a> decides what Main and Start over do, <a class="el" href="classBalloonParty_1_1Game_1_1LaunchSettingsController.html" title="The launch screen&#39;s settings menu.">LaunchSettingsController</a> what Settings does and <a class="el" href="classBalloonParty_1_1Game_1_1LaunchScoreboardController.html" title="The launch screen&#39;s scoreboard.">LaunchScoreboardController</a> what Scoreboard does. <a class="el" href="classBalloonParty_1_1Game_1_1LaunchTopScoresController.html" title="The names on the Scoreboard balloon&#39;s three lower ribbons: the world&#39;s board&#39;s top three this week,...">LaunchTopScoresController</a> has the names on the Scoreboard balloon's lower ribbons. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a34294bd6618f7f92faefd0604ee1520e" name="a34294bd6618f7f92faefd0604ee1520e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a34294bd6618f7f92faefd0604ee1520e">&#9670;&#160;</a></span>AskForAd()</h2>
@@ -332,6 +335,35 @@ Private Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5591743f03759b2baad6d49015068763" name="a5591743f03759b2baad6d49015068763"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5591743f03759b2baad6d49015068763">&#9670;&#160;</a></span>ShowTopScores()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void ILaunchChoiceView. BalloonParty.Game.LaunchChoiceView.ShowTopScores </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyList&lt; string &gt;</td>          <td class="paramname"><span class="paramname"><em>names</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Writes the week's best players on the Scoreboard balloon's lower ribbons, first place first; a place with no name has no ribbon. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html#a5068aaabfee41812f3bd0435570838b7">BalloonParty.Game.ILaunchChoiceView</a>.</p>
 
 </div>
 </div>

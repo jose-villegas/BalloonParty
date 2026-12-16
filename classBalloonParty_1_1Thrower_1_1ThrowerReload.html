@@ -131,8 +131,15 @@ $(function(){initNavTree('classBalloonParty_1_1Thrower_1_1ThrowerReload.html',''
 Package Functions</h2></td></tr>
 <tr class="memitem:aaf022d23210cd40b89babfb6ec6ec123" id="r_aaf022d23210cd40b89babfb6ec6ec123"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf022d23210cd40b89babfb6ec6ec123">ThrowerReload</a> (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IWeaponStats.html">IWeaponStats</a> weapon)</td></tr>
 <tr class="separator:aaf022d23210cd40b89babfb6ec6ec123"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1654ae76a6197c6290e6c988f071cd1" id="r_ac1654ae76a6197c6290e6c988f071cd1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac1654ae76a6197c6290e6c988f071cd1">Advance</a> (float deltaTime, int inFlight)</td></tr>
-<tr class="separator:ac1654ae76a6197c6290e6c988f071cd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82056f7463088dd05245f9ef1e10977a" id="r_a82056f7463088dd05245f9ef1e10977a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82056f7463088dd05245f9ef1e10977a">Advance</a> (float deltaTime, int inFlight, float lightSeconds=0f)</td></tr>
+<tr class="memdesc:a82056f7463088dd05245f9ef1e10977a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lightSeconds</td><td>How long the sky light announcing this ball still has to fall; 0 for none. </td></tr>
+  </table>
+  </dd>
+</dl>
+ <br /></td></tr>
+<tr class="separator:a82056f7463088dd05245f9ef1e10977a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf5d803fb16606b1acf9100859cbe295" id="r_adf5d803fb16606b1acf9100859cbe295"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adf5d803fb16606b1acf9100859cbe295">CanLaunch</a> (int inFlight, <a class="el" href="namespaceBalloonParty_1_1Game_1_1Level.html#a57ec4a7422d3ec908dda0a536e08a712">LevelUpPhase</a> phase)</td></tr>
 <tr class="memdesc:adf5d803fb16606b1acf9100859cbe295"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a ball may leave the thrower at all, reload aside: tools that skip the slide still respect the cap and the level phase.  <br /></td></tr>
 <tr class="separator:adf5d803fb16606b1acf9100859cbe295"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -177,7 +184,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The thrower's reload rules: how far the held ball has slid from the pivot to the muzzle, and whether a release fires it. </p>
-<p>The slide advances only while a slot under the ball cap is free, so a ball held short of the muzzle is the player's "not yet" cue, and one at the muzzle fires. Its speed depends on what's in the air: near-instant with no ball flying, slow while one is, so firing again before a shot lands costs time. A ball that dies mid-slide speeds up the rest of it. The cap is read live; the two reload times are the run's, cards included, taken at each <a class="el" href="#a41d5260b03f2978310fa53f3a17742f9">Restart</a> so a pick applies from the next shot. </p>
+<p>The slide advances only while a slot under the ball cap is free, so a ball held short of the muzzle is the player's "not yet" cue, and one at the muzzle fires. Its speed depends on what's in the air: near-instant with no ball flying, slow while one is, so firing again before a shot lands costs time. A ball that dies mid-slide speeds up the rest of it, and one announced by the sky light (a ball given as a Snipe lance) slides out no faster than the light falls. The cap is read live; the two reload times are the run's, cards included, taken at each <a class="el" href="#a41d5260b03f2978310fa53f3a17742f9">Restart</a> so a pick applies from the next shot. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="aaf022d23210cd40b89babfb6ec6ec123" name="aaf022d23210cd40b89babfb6ec6ec123"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf022d23210cd40b89babfb6ec6ec123">&#9670;&#160;</a></span>ThrowerReload()</h2>
@@ -205,8 +212,8 @@ Static Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
-<a id="ac1654ae76a6197c6290e6c988f071cd1" name="ac1654ae76a6197c6290e6c988f071cd1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1654ae76a6197c6290e6c988f071cd1">&#9670;&#160;</a></span>Advance()</h2>
+<a id="a82056f7463088dd05245f9ef1e10977a" name="a82056f7463088dd05245f9ef1e10977a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82056f7463088dd05245f9ef1e10977a">&#9670;&#160;</a></span>Advance()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -222,7 +229,12 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>inFlight</em></span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>inFlight</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>lightSeconds</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -231,6 +243,15 @@ Static Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">lightSeconds</td><td>How long the sky light announcing this ball still has to fall; 0 for none. </td></tr>
+  </table>
+  </dd>
+</dl>
+</p>
+<p>The slide can't end before it lands, so the lance isn't gone before the player has seen it given.</p>
 
 </div>
 </div>

@@ -1,5 +1,5 @@
 <map id="BalloonParty.Editor.LaunchBalloonsBuilder" name="BalloonParty.Editor.LaunchBalloonsBuilder">
-<area shape="rect" id="Node000001" title="Builds the launch screen&#39;s four drifting balloons, the scoreboard and the settings menu in the Launch..." alt="" coords="5,166,198,211"/>
+<area shape="rect" id="Node000001" title="Builds the launch screen&#39;s four drifting balloons, the scoreboard and the settings menu in the Launch..." alt="" coords="5,183,198,228"/>
 <area shape="rect" id="Node000002" href="$structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html" title=" " alt="" coords="5,5,198,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,64,104,166,99,165,99,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="104,64,104,183,99,182,99,67"/>
 </map>

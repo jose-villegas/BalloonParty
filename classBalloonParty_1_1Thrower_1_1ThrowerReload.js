@@ -1,7 +1,7 @@
 var classBalloonParty_1_1Thrower_1_1ThrowerReload =
 [
     [ "ThrowerReload", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#aaf022d23210cd40b89babfb6ec6ec123", null ],
-    [ "Advance", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#ac1654ae76a6197c6290e6c988f071cd1", null ],
+    [ "Advance", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#a82056f7463088dd05245f9ef1e10977a", null ],
     [ "CanLaunch", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#adf5d803fb16606b1acf9100859cbe295", null ],
     [ "HasFreeSlot", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#ab8e95257a8b05c5fb14936cbd8e0bb46", null ],
     [ "IsReady", "classBalloonParty_1_1Thrower_1_1ThrowerReload.html#ac4c25e5dc69360d64ecf24512c3b1489", null ],

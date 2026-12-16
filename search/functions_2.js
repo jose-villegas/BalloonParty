@@ -376,5 +376,6 @@ var searchData=
   ['cutcaps_373',['CutCaps',['../classBalloonParty_1_1Projectile_1_1Controller_1_1ProjectileMotionResolver.html#a1428debd631b69c145ef0009eca492da',1,'BalloonParty::Projectile::Controller::ProjectileMotionResolver']]],
   ['cutcircleat_374',['CutCircleAt',['../interfaceBalloonParty_1_1Shared_1_1IMushroomRegrowth.html#a7a3bd03565589e3e3bd470f15918b301',1,'BalloonParty.Shared.IMushroomRegrowth.CutCircleAt()'],['../classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#acfbe55495a16fae155d04ee6aed12efd',1,'BalloonParty.Slots.Grid.MushroomBoard.CutCircleAt()']]],
   ['cutslotat_375',['CutSlotAt',['../interfaceBalloonParty_1_1Shared_1_1IMushroomRegrowth.html#a054ec6a83d91830d6a13fa37898f57c8',1,'BalloonParty.Shared.IMushroomRegrowth.CutSlotAt()'],['../classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html#aa4024055a0e42783a50475e57d8c0d4a',1,'BalloonParty.Slots.Grid.MushroomBoard.CutSlotAt()']]],
-  ['cyclic_376',['Cyclic',['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeCatalog.html#a56ef58f60255e1b854ec4cbcb9b0d5c9',1,'BalloonParty::Game::Score::Behaviours::ShapeCatalog']]]
+  ['cutto_376',['CutTo',['../classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html#a5968b711f9c5e6e474363c2a2295f768',1,'BalloonParty::UI::ClothRibbon::ClothRibbonWriting']]],
+  ['cyclic_377',['Cyclic',['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeCatalog.html#a56ef58f60255e1b854ec4cbcb9b0d5c9',1,'BalloonParty::Game::Score::Behaviours::ShapeCatalog']]]
 ];

@@ -131,6 +131,12 @@ Package Functions</h2></td></tr>
 <tr class="memitem:af3cf47118f79713cc8df02b584bcc1df" id="r_af3cf47118f79713cc8df02b584bcc1df"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3cf47118f79713cc8df02b584bcc1df">BalloonDrift</a> (<a class="el" href="classBalloonParty_1_1Game_1_1BalloonWanderSettings.html">BalloonWanderSettings</a> wander, <a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> cloth, Rect room, Vector2 start, Vector2 knotFromCentre, int seed)</td></tr>
 <tr class="memdesc:af3cf47118f79713cc8df02b584bcc1df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Starts at <em>start</em>  in <em>room</em> , the line hanging straight down from the knot, <em>knotFromCentre</em>  from the body's centre, and the ribbon laid out flat.  <br /></td></tr>
 <tr class="separator:af3cf47118f79713cc8df02b584bcc1df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a229fa0218d59abd22236bae3f5256381" id="r_a229fa0218d59abd22236bae3f5256381"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a229fa0218d59abd22236bae3f5256381">Hang</a> (<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> cloth)</td></tr>
+<tr class="memdesc:a229fa0218d59abd22236bae3f5256381"><td class="mdescLeft">&#160;</td><td class="mdescRight">Hangs one more cloth from the knot, its line straight down, to move with the first.  <br /></td></tr>
+<tr class="separator:a229fa0218d59abd22236bae3f5256381"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae241f0f4f58ac11ffd34509285f4b4df" id="r_ae241f0f4f58ac11ffd34509285f4b4df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae241f0f4f58ac11ffd34509285f4b4df">LetGo</a> ()</td></tr>
+<tr class="memdesc:ae241f0f4f58ac11ffd34509285f4b4df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lets go of every cloth hung after the first.  <br /></td></tr>
+<tr class="separator:ae241f0f4f58ac11ffd34509285f4b4df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3916881a8c20162c3d5502ab80a7db79" id="r_a3916881a8c20162c3d5502ab80a7db79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3916881a8c20162c3d5502ab80a7db79">Step</a> (float deltaTime, Vector2 knotFromCentre)</td></tr>
 <tr class="memdesc:a3916881a8c20162c3d5502ab80a7db79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the balloon on and lets what hangs from it follow.  <br /></td></tr>
 <tr class="separator:a3916881a8c20162c3d5502ab80a7db79"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -145,6 +151,10 @@ Properties</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:afc9fc3f4a666c1727cec8ecfbb7ea32d" id="r_afc9fc3f4a666c1727cec8ecfbb7ea32d"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afc9fc3f4a666c1727cec8ecfbb7ea32d">_hung</a> = new()</td></tr>
+<tr class="separator:afc9fc3f4a666c1727cec8ecfbb7ea32d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a010edcbc81421f69668913681c699216" id="r_a010edcbc81421f69668913681c699216"><td class="memItemLeft" align="right" valign="top">Vector2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a010edcbc81421f69668913681c699216">_knot</a></td></tr>
+<tr class="separator:a010edcbc81421f69668913681c699216"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a569d524b8f709999162833086a94ecb9" id="r_a569d524b8f709999162833086a94ecb9"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Game_1_1BalloonWander.html">BalloonWander</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a569d524b8f709999162833086a94ecb9">_wander</a></td></tr>
 <tr class="separator:a569d524b8f709999162833086a94ecb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -204,6 +214,60 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Function Documentation</h2>
+<a id="a229fa0218d59abd22236bae3f5256381" name="a229fa0218d59abd22236bae3f5256381"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a229fa0218d59abd22236bae3f5256381">&#9670;&#160;</a></span>Hang()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.BalloonDrift.Hang </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a></td>          <td class="paramname"><span class="paramname"><em>cloth</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Hangs one more cloth from the knot, its line straight down, to move with the first. </p>
+
+</div>
+</div>
+<a id="ae241f0f4f58ac11ffd34509285f4b4df" name="ae241f0f4f58ac11ffd34509285f4b4df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae241f0f4f58ac11ffd34509285f4b4df">&#9670;&#160;</a></span>LetGo()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.BalloonDrift.LetGo </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lets go of every cloth hung after the first. </p>
+
+</div>
+</div>
 <a id="a3916881a8c20162c3d5502ab80a7db79" name="a3916881a8c20162c3d5502ab80a7db79"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3916881a8c20162c3d5502ab80a7db79">&#9670;&#160;</a></span>Step()</h2>
 
@@ -237,6 +301,50 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="afc9fc3f4a666c1727cec8ecfbb7ea32d" name="afc9fc3f4a666c1727cec8ecfbb7ea32d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc9fc3f4a666c1727cec8ecfbb7ea32d">&#9670;&#160;</a></span>_hung</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly List&lt;<a class="el" href="classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html">RibbonCloth</a>&gt; BalloonParty.Game.BalloonDrift._hung = new()</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a010edcbc81421f69668913681c699216" name="a010edcbc81421f69668913681c699216"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a010edcbc81421f69668913681c699216">&#9670;&#160;</a></span>_knot</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector2 BalloonParty.Game.BalloonDrift._knot</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a569d524b8f709999162833086a94ecb9" name="a569d524b8f709999162833086a94ecb9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a569d524b8f709999162833086a94ecb9">&#9670;&#160;</a></span>_wander</h2>
 

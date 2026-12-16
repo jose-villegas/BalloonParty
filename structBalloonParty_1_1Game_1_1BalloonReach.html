@@ -139,6 +139,9 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:add347c1df13577bb543d227391ad99ac" id="r_add347c1df13577bb543d227391ad99ac"><td class="memItemLeft" align="right" valign="top">static Rect&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#add347c1df13577bb543d227391ad99ac">RoomInStack</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; stack, IReadOnlyList&lt; bool &gt; drawnOverAbove, int index, Rect area, float clearance, float gap)</td></tr>
 <tr class="memdesc:add347c1df13577bb543d227391ad99ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the centre of the balloon at <em>index</em>  may be, in a <em>stack</em>  listed top to bottom.  <br /></td></tr>
 <tr class="separator:add347c1df13577bb543d227391ad99ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4f5b8823f4e99c6fcd9d39cebabc26e3" id="r_a4f5b8823f4e99c6fcd9d39cebabc26e3"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4f5b8823f4e99c6fcd9d39cebabc26e3">Spare</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; stack, IReadOnlyList&lt; bool &gt; drawnOverAbove, Rect area, float clearance, float gap)</td></tr>
+<tr class="memdesc:a4f5b8823f4e99c6fcd9d39cebabc26e3"><td class="mdescLeft">&#160;</td><td class="mdescRight">The height a <em>stack</em>  leaves of the screen once every balloon, the gaps and the edges have theirs; below zero when the screen is too short for it.  <br /></td></tr>
+<tr class="separator:a4f5b8823f4e99c6fcd9d39cebabc26e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab79053f2ca9ced87c1c7399ff18a3ed8" id="r_ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab79053f2ca9ced87c1c7399ff18a3ed8">Widest</a> (IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt; row)</td></tr>
 <tr class="memdesc:ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">The room balloons side by side in one row take up: as far up, down and out as the furthest of them.  <br /></td></tr>
 <tr class="separator:ab79053f2ca9ced87c1c7399ff18a3ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -364,6 +367,52 @@ Static Private Member Functions</h2></td></tr>
 
 <p>Where the centre of the balloon at <em>index</em>  may be, in a <em>stack</em>  listed top to bottom. </p>
 <p><em>drawnOverAbove</em>  says for each whether it is drawn over the one above it, whose ribbon its shadow would then darken: that shadow counts as part of it toward the gap. The height left once every balloon, the gaps and the edges have theirs is split evenly as each one's travel up and down; on a screen too short for the stack none is left, and the stack overflows the edges evenly. </p>
+
+</div>
+</div>
+<a id="a4f5b8823f4e99c6fcd9d39cebabc26e3" name="a4f5b8823f4e99c6fcd9d39cebabc26e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f5b8823f4e99c6fcd9d39cebabc26e3">&#9670;&#160;</a></span>Spare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static float BalloonParty.Game.BalloonReach.Spare </td>
+          <td>(</td>
+          <td class="paramtype">IReadOnlyList&lt; <a class="el" href="structBalloonParty_1_1Game_1_1BalloonReach.html">BalloonReach</a> &gt;</td>          <td class="paramname"><span class="paramname"><em>stack</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">IReadOnlyList&lt; bool &gt;</td>          <td class="paramname"><span class="paramname"><em>drawnOverAbove</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Rect</td>          <td class="paramname"><span class="paramname"><em>area</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>clearance</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>gap</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The height a <em>stack</em>  leaves of the screen once every balloon, the gaps and the edges have theirs; below zero when the screen is too short for it. </p>
 
 </div>
 </div>

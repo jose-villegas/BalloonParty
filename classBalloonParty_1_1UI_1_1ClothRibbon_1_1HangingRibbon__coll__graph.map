@@ -1,0 +1,26 @@
+<map id="BalloonParty.UI.ClothRibbon.HangingRibbon" name="BalloonParty.UI.ClothRibbon.HangingRibbon">
+<area shape="rect" id="Node000001" title="One more ribbon on a knot that already carries one: a line of its own with a ribbon and its writing,..." alt="" coords="1391,141,1597,186"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="662,150,785,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="800,161,1393,163,1388,165,801,166"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting.html" title="Writes a line on both faces of a RibbonCloth&#39;s ribbon, each glyph corner carried on the cloth where i..." alt="" coords="1081,207,1287,251"/>
+<area shape="poly" id="edge9_Node000008_Node000002" title=" " alt="" coords="801,172,1083,214,1078,215,800,177"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html" title="Draws a RibbonCloth&#39;s line as a thin strip through its points." alt="" coords="850,5,1057,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1072,24,1141,28,1217,38,1294,55,1368,81,1420,109,1465,141,1460,140,1417,114,1366,86,1293,60,1216,44,1141,34,1073,29"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="359,90,492,118"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="507,86,620,66,852,38,847,40,620,72,509,91"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html" title="Draws a RibbonCloth&#39;s ribbon: its three rows of points as a strip, notched at both ends,..." alt="" coords="620,81,826,126"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="507,101,622,103,617,104,508,106"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,..." alt="" coords="620,203,826,247"/>
+<area shape="poly" id="edge11_Node000009_Node000004" title=" " alt="" coords="508,115,554,130,598,154,606,162,610,171,614,179,622,187,644,202,639,202,618,191,610,182,606,173,602,165,594,158,552,135,508,120"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="842,106,1084,119,1367,142,1393,148,1388,148,1367,148,1084,124,842,111"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html" title="A line hanging from an anchor with a ribbon of cloth tied to its end, simulated as points joined by s..." alt="" coords="323,203,529,247"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="487,193,619,136,649,127,654,126,621,141,489,198"/>
+<area shape="poly" id="edge12_Node000009_Node000006" title=" " alt="" coords="544,222,622,225,617,225,545,228"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html" title="The spring line and cloth ribbon&#39;s shape and physics, in canvas units and seconds." alt="" coords="5,317,212,362"/>
+<area shape="poly" id="edge14_Node000001_Node000007" title=" " alt="" coords="227,349,324,355,425,358,1185,358,1232,353,1277,339,1320,317,1360,291,1427,234,1472,187,1477,185,1431,237,1363,295,1323,322,1279,343,1233,358,1185,364,424,364,323,361,227,354"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="186,309,359,247,364,249,188,314"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="1302,209,1366,197,1415,187,1420,186,1368,202,1303,215"/>
+<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="842,228,850,229,1083,231,1078,232,850,234,842,234"/>
+<area shape="rect" id="Node000010" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html" title=" " alt="" coords="620,275,826,319"/>
+<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="842,293,947,286,1056,270,1124,252,1129,251,1057,275,947,291,842,298"/>
+</map>

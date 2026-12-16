@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html" target="_top" xlink:title="The game&#45;over screen (UI/GameOver).">
+<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Item_1_1TransformSnapshot.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="153.25,-33.5 0,-33.5 0,0 153.25,0 153.25,-33.5"/>
-<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Localization.</text>
-<text xml:space="preserve" text-anchor="middle" x="76.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">LocalizationKeys.GameOver</text>
+<text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Item.Transform</text>
+<text xml:space="preserve" text-anchor="middle" x="76.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Snapshot</text>
 </a>
 </g>
 </g>

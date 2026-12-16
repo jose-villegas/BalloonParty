@@ -1,0 +1,9 @@
+<map id="BalloonParty.Game.LaunchTopScoresController" name="BalloonParty.Game.LaunchTopScoresController">
+<area shape="rect" id="Node000001" title="The names on the Scoreboard balloon&#39;s three lower ribbons: the world&#39;s board&#39;s top three this week,..." alt="" coords="65,115,259,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,90,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,50,142,114,137,116,71,55"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="114,14,211,42"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,55,165,116,160,114,160,59"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1ILaunchChoiceView.html" title="The launch screen&#39;s balloons as LaunchChoiceController sees them." alt="" coords="235,5,433,50"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="289,58,198,117,196,112,284,59"/>
+</map>

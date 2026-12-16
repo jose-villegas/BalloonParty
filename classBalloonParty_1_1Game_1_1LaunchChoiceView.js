@@ -6,6 +6,7 @@ var classBalloonParty_1_1Game_1_1LaunchChoiceView =
     [ "OnDestroy", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a41aa9d4d17699e350946a3f31736e15d", null ],
     [ "Scoreboard", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#aeab8116f4839c7ac56f552a20accd7ba", null ],
     [ "Settings", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a2d2b84dbf1faea7f5f07499c33f11842", null ],
+    [ "ShowTopScores", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a5591743f03759b2baad6d49015068763", null ],
     [ "StartOver", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a1a17c780f8ec73b190003b72dfb7245d", null ],
     [ "TradeColours", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#ac31d6b1eacf0cc050c2546e99a97d3b8", null ],
     [ "Write", "classBalloonParty_1_1Game_1_1LaunchChoiceView.html#a42be6b693727ff115a9a8d8d3a127ec5", null ],

@@ -43,5 +43,6 @@ var classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView =
     [ "_smokeField", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#aa5ca068ea7275cd5f6c538799e0ef6b3", null ],
     [ "_smokeSpacing", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a7ee55c217bebc84468609785f9f80c8d", null ],
     [ "_startScale", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#af43c9ac1c416428eb37b9bb82938c23a", null ],
-    [ "_tween", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a12b81f12de46e74a63933c906a079fce", null ]
+    [ "_tween", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a12b81f12de46e74a63933c906a079fce", null ],
+    [ "SkyLightSecondsLeft", "classBalloonParty_1_1Thrower_1_1SnipeWhirlwindView.html#a9005b94765031e6fadcd6a7c3558e299", null ]
 ];

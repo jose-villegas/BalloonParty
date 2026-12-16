@@ -38,6 +38,7 @@ var namespaceBalloonParty_1_1Game =
     [ "LaunchReturnView", "classBalloonParty_1_1Game_1_1LaunchReturnView.html", "classBalloonParty_1_1Game_1_1LaunchReturnView" ],
     [ "LaunchScoreboardController", "classBalloonParty_1_1Game_1_1LaunchScoreboardController.html", "classBalloonParty_1_1Game_1_1LaunchScoreboardController" ],
     [ "LaunchSettingsController", "classBalloonParty_1_1Game_1_1LaunchSettingsController.html", "classBalloonParty_1_1Game_1_1LaunchSettingsController" ],
+    [ "LaunchTopScoresController", "classBalloonParty_1_1Game_1_1LaunchTopScoresController.html", "classBalloonParty_1_1Game_1_1LaunchTopScoresController" ],
     [ "SettingsButtonView", "classBalloonParty_1_1Game_1_1SettingsButtonView.html", "classBalloonParty_1_1Game_1_1SettingsButtonView" ],
     [ "SettingsMenu", "classBalloonParty_1_1Game_1_1SettingsMenu.html", "classBalloonParty_1_1Game_1_1SettingsMenu" ],
     [ "SettingsMenuView", "classBalloonParty_1_1Game_1_1SettingsMenuView.html", "classBalloonParty_1_1Game_1_1SettingsMenuView" ],

@@ -227,6 +227,7 @@ var NAVTREEINDEX0 =
 "ContinueGate_8cs.html":[7,0,7,9,2],
 "CoverHolds_8cs.html":[7,0,1,1,0],
 "CoveredBombNeed_8cs.html":[7,0,7,0,1],
+"CupIconSpriteAssetBuilder_8cs.html":[7,0,6,22],
 "DamageContext_8cs.html":[7,0,17,1,0],
 "DamageFlags_8cs.html":[7,0,17,1,1],
 "DampedSpring1D_8cs.html":[7,0,16,6,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10],
 "DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
 "DiscoWaveSettings_8cs.html":[7,0,3,0,7],
-"DiscoWaveView_8cs.html":[7,0,1,6,3],
-"DiscoWave_8cs.html":[7,0,1,3,1]
+"DiscoWaveView_8cs.html":[7,0,1,6,3]
 };

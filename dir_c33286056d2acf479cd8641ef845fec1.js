@@ -38,6 +38,7 @@ var dir_c33286056d2acf479cd8641ef845fec1 =
     [ "LaunchReturnView.cs", "LaunchReturnView_8cs.html", "LaunchReturnView_8cs" ],
     [ "LaunchScoreboardController.cs", "LaunchScoreboardController_8cs.html", "LaunchScoreboardController_8cs" ],
     [ "LaunchSettingsController.cs", "LaunchSettingsController_8cs.html", "LaunchSettingsController_8cs" ],
+    [ "LaunchTopScoresController.cs", "LaunchTopScoresController_8cs.html", "LaunchTopScoresController_8cs" ],
     [ "SettingsButtonView.cs", "SettingsButtonView_8cs.html", "SettingsButtonView_8cs" ],
     [ "SettingsMenu.cs", "SettingsMenu_8cs.html", "SettingsMenu_8cs" ],
     [ "SettingsMenuView.cs", "SettingsMenuView_8cs.html", "SettingsMenuView_8cs" ],

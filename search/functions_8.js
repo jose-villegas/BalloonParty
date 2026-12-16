@@ -8,7 +8,7 @@ var searchData=
   ['importasdata_5',['ImportAsData',['../classBalloonParty_1_1Editor_1_1CardRevealBuilder.html#aea1342af7c27765a97cdf3d4db37ef85',1,'BalloonParty::Editor::CardRevealBuilder']]],
   ['importassprite_6',['ImportAsSprite',['../classBalloonParty_1_1Editor_1_1ShadowBake_1_1ShadowBakeUtility.html#a604faff653dd6629cdcc871ce1c6f56b',1,'BalloonParty.Editor.ShadowBake.ShadowBakeUtility.ImportAsSprite()'],['../classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#ac5fbfa0bf68cacbb7a3dc05f79ae418d',1,'BalloonParty.Editor.SpriteCombine.SpriteLayerCombinerEditor.ImportAsSprite()']]],
   ['importasync_7',['ImportAsync',['../classBalloonParty_1_1Audio_1_1Editor_1_1SfxClipImporter.html#a99d59979ef09c3fab89394b8680f6feb',1,'BalloonParty::Audio::Editor::SfxClipImporter']]],
-  ['importatlas_8',['ImportAtlas',['../classBalloonParty_1_1Editor_1_1CardIconSpriteAssetBuilder.html#ae81c0400869038dc20af766a8a5c8bc0',1,'BalloonParty::Editor::CardIconSpriteAssetBuilder']]],
+  ['importatlas_8',['ImportAtlas',['../classBalloonParty_1_1Editor_1_1SpriteAssetAtlas.html#af0991a2c822387274a038b89d826bc87',1,'BalloonParty::Editor::SpriteAssetAtlas']]],
   ['importedasdata_9',['ImportedAsData',['../classBalloonParty_1_1Editor_1_1CardRevealBuilder.html#a87da91c22fbfa619b262ea5b15199187',1,'BalloonParty::Editor::CardRevealBuilder']]],
   ['importsheets_10',['ImportSheets',['../classBalloonParty_1_1Editor_1_1CardRevealBuilder.html#a7ed8976bb8aba54fb1583804c284bcc4',1,'BalloonParty::Editor::CardRevealBuilder']]],
   ['importtexture_11',['ImportTexture',['../classBalloonParty_1_1Editor_1_1CardRevealShredsBuilder.html#a77eca7031342e7fe3b4c58adf9244b3e',1,'BalloonParty::Editor::CardRevealShredsBuilder']]],

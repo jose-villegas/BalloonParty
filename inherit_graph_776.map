@@ -1,15 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,187,139,215"/>
-<area shape="rect" id="Node000001" href="$classBalloonParty_1_1UI_1_1CardReveal_1_1RibbonGraphic.html" title="A strip of ribbon filling its rect: swallowtail&#45;notched at both ends, with a wave running along it th..." alt="" coords="189,5,391,50"/>
-<area shape="poly" id="edge925_Node000000_Node000001" title=" " alt="" coords="87,172,127,116,154,86,185,60,209,49,206,52,188,65,158,90,131,119,91,175"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1UI_1_1CardReveal_1_1RibbonStrike.html" title="A pen stroke through a ribbon&#39;s line, bent by the same wave as the ribbon and its writing,..." alt="" coords="189,75,391,119"/>
-<area shape="poly" id="edge926_Node000000_Node000002" title=" " alt="" coords="105,176,185,129,217,118,213,122,188,134,108,180"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonGraphic.html" title="Draws a RibbonCloth&#39;s ribbon: its three rows of points as a strip, notched at both ends,..." alt="" coords="187,144,393,189"/>
-<area shape="poly" id="edge927_Node000000_Node000003" title=" " alt="" coords="153,186,189,181,184,184,155,190"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html" title="The ad mark&#39;s pill and play triangle at the end of a ribbon&#39;s line, on both faces of the cloth,..." alt="" coords="187,213,393,258"/>
-<area shape="poly" id="edge928_Node000000_Node000004" title=" " alt="" coords="153,211,189,218,184,220,155,217"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1UI_1_1ClothRibbon_1_1SpringLineGraphic.html" title="Draws a RibbonCloth&#39;s line as a thin strip through its points." alt="" coords="187,283,393,327"/>
-<area shape="poly" id="edge929_Node000000_Node000005" title=" " alt="" coords="107,221,188,268,217,282,212,283,185,273,106,227"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1UI_1_1TimeOfDaySpecular.html" title="A rounded UI shape&#39;s specular, lit like the balloons: a soft stroke that runs along the inside of the..." alt="" coords="191,352,388,397"/>
-<area shape="poly" id="edge930_Node000000_Node000006" title=" " alt="" coords="90,226,131,283,158,312,188,337,210,352,205,351,185,342,154,316,127,286,88,231"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,113,42"/>
+<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Scenario_1_1WaterImpactCollector.html" title="Holds this frame&#39;s impacts (every outward disturbance stamp: a ball&#39;s steps, pops,..." alt="" coords="161,5,364,50"/>
+<area shape="poly" id="edge915_Node000000_Node000001" title=" " alt="" coords="128,25,163,27,157,28,128,30"/>
 </map>

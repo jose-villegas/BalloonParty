@@ -1,5 +1,9 @@
 var NAVTREEINDEX34 =
 {
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a4016a98079eb6f9795a5668695dc0157":[6,0,0,3,0,31,21],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a45a30a69a3b090147499bd478e7fe88b":[5,0,0,3,0,31,37],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a45a30a69a3b090147499bd478e7fe88b":[6,0,0,3,0,31,37],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a51d3346a1320044b63b6b1966caedf34":[5,0,0,3,0,31,5],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a51d3346a1320044b63b6b1966caedf34":[6,0,0,3,0,31,5],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a5228dd67e290aafcf5d361bd5e28d714":[5,0,0,3,0,31,79],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1RipeBubbleSettings.html#a5228dd67e290aafcf5d361bd5e28d714":[6,0,0,3,0,31,79],
@@ -245,9 +249,5 @@ var NAVTREEINDEX34 =
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a93acf9f2d01c02dcf4cf2628752908f3":[6,0,0,3,0,33,4],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a95e1c1f792b7403976313e50a1e782ff":[5,0,0,3,0,33,27],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a95e1c1f792b7403976313e50a1e782ff":[6,0,0,3,0,33,27],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a9a2de710fe31a75df7845e6384a1a15d":[5,0,0,3,0,33,5],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a9a2de710fe31a75df7845e6384a1a15d":[6,0,0,3,0,33,5],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#aa4b744d90086acebd3bda329f788aee0":[5,0,0,3,0,33,6],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#aa4b744d90086acebd3bda329f788aee0":[6,0,0,3,0,33,6],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#aa58d346e1907852198a8bf1464ac80a6":[5,0,0,3,0,33,12]
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1UnbreakableFormationSettings.html#a9a2de710fe31a75df7845e6384a1a15d":[5,0,0,3,0,33,5]
 };
