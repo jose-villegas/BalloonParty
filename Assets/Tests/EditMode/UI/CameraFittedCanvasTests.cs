@@ -47,5 +47,28 @@ namespace BalloonParty.Tests.UI
             Assert.AreEqual(1080f / factor, size.x, Tolerance);
             Assert.AreEqual(2400f / factor, size.y, Tolerance);
         }
+
+        [TestCase(9f / 21f)]
+        [TestCase(9f / 16f)]
+        [TestCase(3f / 4f)]
+        public void LeastHeight_OnAScreenTallEnough_LeavesTheAuthoredMatch(float aspect)
+        {
+            var screen = new Vector2(1920f * aspect, 1920f);
+
+            Assert.AreEqual(0.5f, CanvasLeastHeight.MatchFor(screen, Reference, 0.5f, 346f));
+        }
+
+        [TestCase(0.97f)]
+        [TestCase(1f)]
+        [TestCase(16f / 10f)]
+        [TestCase(21f / 9f)]
+        public void LeastHeight_OnASquarerScreen_KeepsTheCanvasThatTall(float aspect)
+        {
+            var screen = new Vector2(1920f * aspect, 1920f);
+
+            var match = CanvasLeastHeight.MatchFor(screen, Reference, 0.5f, 346f);
+
+            Assert.AreEqual(346f, CameraFittedCanvas.CanvasSize(screen, Reference, match).y, 0.1f);
+        }
     }
 }

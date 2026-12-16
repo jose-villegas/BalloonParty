@@ -57,6 +57,8 @@ namespace BalloonParty.Tests.Game
         private Scene _scene;
         private LaunchLifetimeScope _scope;
         private LaunchChoiceView _choice;
+        private CanvasScaler _scaler;
+        private CanvasLeastHeight _leastHeight;
         private SettingsMenuView _menu;
         private ScoreboardView _board;
         private LaunchBalloonView _main;
@@ -89,6 +91,10 @@ namespace BalloonParty.Tests.Game
             }
 
             Assert.That(_choice, Is.Not.Null, "the Launcher scene has the LaunchChoiceView");
+            _scaler = _choice.GetComponentInParent<CanvasScaler>(true);
+            _leastHeight = _choice.GetComponentInParent<CanvasLeastHeight>(true);
+            Assert.That(_scaler, Is.Not.Null, "it stands on a scaled canvas");
+            Assert.That(_leastHeight, Is.Not.Null, "which keeps its height on a squarer screen");
             foreach (var root in _scene.GetRootGameObjects())
             {
                 foreach (var view in root.GetComponentsInChildren<LaunchBalloonView>(true))
@@ -574,6 +580,8 @@ namespace BalloonParty.Tests.Game
         [TestCase(9f / 16f)]
         [TestCase(10f / 16f)]
         [TestCase(3f / 4f)]
+        [TestCase(1f)]
+        [TestCase(16f / 10f)]
         public void OnEveryScreen_EachBalloonsRoomKeepsAllOfItAboveAllOfTheOneBelow(float aspect)
         {
             var area = CanvasOn(aspect);
@@ -747,6 +755,8 @@ namespace BalloonParty.Tests.Game
         [TestCase(10f / 16f)]
         [TestCase(2f / 3f)]
         [TestCase(3f / 4f)]
+        [TestCase(1f)]
+        [TestCase(16f / 10f)]
         public void OnATablet_WithARunSaved_TheTopScoresHangBesideTheBigBalloon(float aspect)
         {
             var area = CanvasOn(aspect);
@@ -789,6 +799,8 @@ namespace BalloonParty.Tests.Game
         [TestCase(9f / 21f)]
         [TestCase(9f / 16f)]
         [TestCase(3f / 4f)]
+        [TestCase(1f)]
+        [TestCase(16f / 10f)]
         public void OnEveryScreen_TheTopBalloonsEachKeepToTheirHalf(float aspect)
         {
             var area = CanvasOn(aspect);
@@ -1037,12 +1049,14 @@ namespace BalloonParty.Tests.Game
         }
 
         // The launch canvas scales its 225 x 400 reference by width and height alike, so its area is the same on
-        // every screen and only its shape follows the screen's.
-        private static Rect CanvasOn(float aspect)
+        // every screen and only its shape follows the screen's, down to the least height it keeps on a squarer one.
+        private Rect CanvasOn(float aspect)
         {
-            var width = Mathf.Sqrt(225f * 400f * aspect);
-            var height = width / aspect;
-            return new Rect(-width / 2f, -height / 2f, width, height);
+            var screen = new Vector2(1920f * aspect, 1920f);
+            var match = CanvasLeastHeight.MatchFor(
+                screen, _scaler.referenceResolution, _scaler.matchWidthOrHeight, _leastHeight.LeastHeight);
+            var size = CameraFittedCanvas.CanvasSize(screen, _scaler.referenceResolution, match);
+            return new Rect(-size / 2f, size);
         }
 
         private void HideTopScores()

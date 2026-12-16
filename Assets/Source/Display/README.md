@@ -25,7 +25,9 @@ Camera and screen-adaptation logic.
 `GameDisplayConfiguration` (in `Configuration/`) holds a reference world width and height. `GetOrthogonalSize()` computes the orthographic size that fits both against the current screen aspect (`max` of fit-width and fit-height), so the play field is fully visible on every device without letterboxing or clipping. Its custom editor previews the resulting size for common device ratios, in the inspector and as a Scene-view overlay.
 
 The screen can change shape while the game runs (a foldable opens, a split screen is dragged, the Editor's Game view is
-resized). What is sized from it follows in one of two ways (`Configuration/GameDisplayExtensions`):
+resized). On Android it reaches the running game because the activity is resizable (Player Settings, Resizable Activity);
+the game stays portrait, so a large screen held sideways is turned upright, or shows the game upright in its middle.
+What is sized from it follows in one of two ways (`Configuration/GameDisplayExtensions`):
 
 - **Stationary backdrop quads** (sky, ground, paper, mist, smoke) take `BackdropScale`, one size that covers the view on
   any screen, so nothing follows anything. The cloud backdrop is as large in `Scenario.prefab`.
