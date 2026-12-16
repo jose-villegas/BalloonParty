@@ -10,6 +10,7 @@ var classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources =
     [ "Initialize", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#af4d09fb5d720ae200380fa429c3a01d2", null ],
     [ "PushGlobalTexture", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#a53f3dfc4508cdf1d95ab9f554645fbfd", null ],
     [ "ReleaseRT", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#a486cad4490b2e5f71e96013b2436a93d", null ],
+    [ "Resize", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#a050627a869f8ff81acf9de16a5b5eca4", null ],
     [ "SetStampsEnabled", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#a0027db8c20fbe9fd58d870813af6af39", null ],
     [ "_batchedStampMaterial", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#a132f90f5f86107cf606eb3d368115c0d", null ],
     [ "_diffusionMaterial", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html#ac4f29f45a1dec9ef1cbf9697591f2f84", null ],

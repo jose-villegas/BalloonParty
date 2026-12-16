@@ -230,6 +230,7 @@ var hierarchy =
     [ "BalloonParty.Audio.Editor.FreesoundQueryBuilder", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundQueryBuilder.html", null ],
     [ "BalloonParty.Audio.Editor.FreesoundResponseParser", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser.html", null ],
     [ "BalloonParty.Audio.Editor.FreesoundTokenSource", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundTokenSource.html", null ],
+    [ "BalloonParty.Configuration.GameDisplayExtensions", "classBalloonParty_1_1Configuration_1_1GameDisplayExtensions.html", null ],
     [ "BalloonParty.Localization.LocalizationKeys.GameOver", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1GameOver.html", null ],
     [ "BalloonParty.Shared.Messages.GameOverDismissedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1GameOverDismissedMessage.html", null ],
     [ "BalloonParty.Editor.GameOverLayoutBuilder", "classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html", null ],

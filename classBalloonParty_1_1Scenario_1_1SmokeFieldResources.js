@@ -11,6 +11,7 @@ var classBalloonParty_1_1Scenario_1_1SmokeFieldResources =
     [ "Initialize", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#ad6b423acef47a99a7c7899216de4136a", null ],
     [ "PushGlobalTexture", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a28cdee7fda4950a8090f36d78e10d8e9", null ],
     [ "ReleaseRT", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#ac6db9f7a1769557486a5b3ad4b62c084", null ],
+    [ "Resize", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#acd5464372790f20511ed7348e8e93476", null ],
     [ "_decayMaterial", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a8f5b60380e289dfe5a229c8cb0d3c411", null ],
     [ "_fieldA", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a0f85782ce0408934ccb4352fbd402f61", null ],
     [ "_fieldB", "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#aea941b1f37b9c8946fdb71db5bbd8468", null ],

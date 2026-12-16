@@ -1,5 +1,6 @@
 var NAVTREEINDEX4 =
 {
+"ReactivePropertyBinder_8cs.html":[7,0,20,0,3],
 "ReadmeShotCapture_8cs.html":[7,0,6,47],
 "RecordField_8cs.html":[7,0,20,10,7],
 "RecordKind_8cs.html":[7,0,7,11,24],
@@ -36,7 +37,7 @@ var NAVTREEINDEX4 =
 "RollingCounterDisplay_8cs.html":[7,0,20,23],
 "RollingTextAnimator_8cs.html":[7,0,16,0,1],
 "RunClock_8cs.html":[7,0,7,9,25],
-"RunConfig_8cs.html":[7,0,3,31],
+"RunConfig_8cs.html":[7,0,3,32],
 "RunController_8cs.html":[7,0,7,9,26],
 "RunMeta_8cs.html":[7,0,7,9,27],
 "RunMetricsSnapshot_8cs.html":[7,0,7,11,25],
@@ -79,7 +80,7 @@ var NAVTREEINDEX4 =
 "ScoreLevelUpMessage_8cs.html":[7,0,16,7,53],
 "ScorePointsGroupMessage_8cs.html":[7,0,16,7,54],
 "ScoreTrailArrivedMessage_8cs.html":[7,0,16,7,55],
-"ScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,32],
+"ScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,33],
 "ScoreTrailBehaviourId_8cs.html":[7,0,7,10,0,7],
 "ScoreTrailBehaviourResolver_8cs.html":[7,0,7,10,0,8],
 "ScoreTrailContext_8cs.html":[7,0,7,10,0,9],
@@ -121,11 +122,11 @@ var NAVTREEINDEX4 =
 "ShapeInkMeshBuilder_8cs.html":[7,0,7,10,0,12],
 "ShapeInkPool_8cs.html":[7,0,7,10,0,13],
 "ShapeInkRamp_8cs.html":[7,0,7,10,0,14],
-"ShapeInkSettings_8cs.html":[7,0,3,33],
+"ShapeInkSettings_8cs.html":[7,0,3,34],
 "ShapeInkView_8cs.html":[7,0,20,8,9],
 "SharpshooterSnipeGift_8cs.html":[7,0,9,7,8],
 "ShieldChainPlanner_8cs.html":[7,0,9,6,0],
-"ShieldChainSettings_8cs.html":[7,0,3,34],
+"ShieldChainSettings_8cs.html":[7,0,3,35],
 "ShieldChainWindow_8cs.html":[7,0,6,6,0],
 "ShieldCounterAnimation_8cs.html":[7,0,20,9,0],
 "ShieldCounterLabel_8cs.html":[7,0,20,9,1],
@@ -174,7 +175,7 @@ var NAVTREEINDEX4 =
 "SlotClusterRegistry_8cs.html":[7,0,17,0,1,7],
 "SlotCluster_8cs.html":[7,0,17,0,1,5],
 "SlotGridChangedEvent_8cs.html":[7,0,17,2,9],
-"SlotGridConfig_8cs.html":[7,0,3,35],
+"SlotGridConfig_8cs.html":[7,0,3,36],
 "SlotGridDeflectorField_8cs.html":[7,0,17,2,10],
 "SlotGridPierceItemField_8cs.html":[7,0,17,2,11],
 "SlotGridView_8cs.html":[7,0,17,2,12],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "StreakShieldRule_8cs.html":[7,0,16,50],
 "StrikethroughArrivedMessage_8cs.html":[7,0,16,7,64],
 "StringFormatExtensions_8cs.html":[7,0,16,4,19],
-"StubThermalSource_8cs.html":[7,0,16,13,2],
-"StudioIntroBuilder_8cs.html":[7,0,6,59]
+"StubThermalSource_8cs.html":[7,0,16,13,2]
 };

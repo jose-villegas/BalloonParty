@@ -15,6 +15,7 @@ var namespaceBalloonParty_1_1Configuration =
     [ "AssistSettings", "classBalloonParty_1_1Configuration_1_1AssistSettings.html", "classBalloonParty_1_1Configuration_1_1AssistSettings" ],
     [ "BigScoreFormationSettings", "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html", "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings" ],
     [ "GameDisplayConfiguration", "classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration.html", "classBalloonParty_1_1Configuration_1_1GameDisplayConfiguration" ],
+    [ "GameDisplayExtensions", "classBalloonParty_1_1Configuration_1_1GameDisplayExtensions.html", "classBalloonParty_1_1Configuration_1_1GameDisplayExtensions" ],
     [ "GpuQualityRule", "classBalloonParty_1_1Configuration_1_1GpuQualityRule.html", "classBalloonParty_1_1Configuration_1_1GpuQualityRule" ],
     [ "GraphicsQualitySettings", "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html", "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings" ],
     [ "GraphicsQualityTierSettings", "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html", "classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings" ],

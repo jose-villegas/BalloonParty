@@ -10,6 +10,8 @@ var classBalloonParty_1_1Scenario_1_1SmokeFieldService =
     [ "ConfigureInkStamp", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a08a36cf1fa7543db386407c8f83cf36e", null ],
     [ "Dispose", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a03231d8b04d8d533e7a38b3f987f1d14", null ],
     [ "FlushPendingStamps", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a407e5247da1b6ef17145ea09227efde5", null ],
+    [ "FollowView", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#ae0993b875abbec1eb3fd0e584e9c403f", null ],
+    [ "Measure", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a19b72dcb7c393a24c8054e39f0319881", null ],
     [ "Paint", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#ae5a6ccb1778723605c5f79a31fe866a2", null ],
     [ "Paint", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#ae0b60df0f3f1923583914cd09db14f45", null ],
     [ "Paint", "classBalloonParty_1_1Scenario_1_1SmokeFieldService.html#a3e19eda368c5febd2324e2fc4b6ede09", null ],

@@ -1,5 +1,6 @@
 var NAVTREEINDEX3 =
 {
+"LevelPacingMigrationTool_8cs.html":[7,0,6,33],
 "LevelPacingValidator_8cs.html":[7,0,3,9,21],
 "LevelPacingWindow_8cs.html":[7,0,6,34],
 "LevelParameters_8cs.html":[7,0,3,9,22],
@@ -125,7 +126,7 @@ var NAVTREEINDEX3 =
 "NullAudioMixerRouter_8cs.html":[7,0,0,15],
 "OrthogonalSizeCameraController_8cs.html":[7,0,5,13],
 "OverflowHeartRequestedMessage_8cs.html":[7,0,16,7,36],
-"OverflowSettings_8cs.html":[7,0,3,27],
+"OverflowSettings_8cs.html":[7,0,3,28],
 "PaintBlobRenderer_8cs.html":[7,0,9,4,1],
 "PaintDripOverlayEditor_8cs.html":[7,0,6,40],
 "PaintDripOverlay_8cs.html":[7,0,1,6,23],
@@ -164,7 +165,7 @@ var NAVTREEINDEX3 =
 "PierceWake_8cs.html":[7,0,14,1,7],
 "PierceWallReachedMessage_8cs.html":[7,0,16,7,38],
 "PityRoll_8cs.html":[7,0,7,0,5],
-"PitySettings_8cs.html":[7,0,3,28],
+"PitySettings_8cs.html":[7,0,3,29],
 "PlainCounterDisplay_8cs.html":[7,0,20,18],
 "PlatedBalloonModel_8cs.html":[7,0,1,2,18],
 "PlatedRewardSchedule_8cs.html":[7,0,1,3,11],
@@ -188,7 +189,7 @@ var NAVTREEINDEX3 =
 "PredictionSightProbe_8cs.html":[7,0,13,0],
 "PredictionSightSpiral_8cs.html":[7,0,9,28],
 "PredictionTraceCalculator_8cs.html":[7,0,13,1],
-"PredictionTraceConfig_8cs.html":[7,0,3,29],
+"PredictionTraceConfig_8cs.html":[7,0,3,30],
 "PredictionTraceEnd_8cs.html":[7,0,13,2],
 "PredictionTraceLights_8cs.html":[7,0,13,3],
 "PredictionTraceProvider_8cs.html":[7,0,13,4],
@@ -214,7 +215,7 @@ var NAVTREEINDEX3 =
 "ProjectileFacingSource_8cs.html":[7,0,14,7],
 "ProjectileFiredMessage_8cs.html":[7,0,16,7,46],
 "ProjectileFlightConfigEditor_8cs.html":[7,0,3,4,9],
-"ProjectileFlightConfig_8cs.html":[7,0,3,30],
+"ProjectileFlightConfig_8cs.html":[7,0,3,31],
 "ProjectileFlightState_8cs.html":[7,0,14,2,7],
 "ProjectileHitResolver_8cs.html":[7,0,14,1,9],
 "ProjectileHitVisual_8cs.html":[7,0,14,1,10],
@@ -248,6 +249,5 @@ var NAVTREEINDEX3 =
 "RangedInt_8cs.html":[7,0,3,11,2],
 "RangedLevelParameters_8cs.html":[7,0,3,9,27],
 "ReactiveBinderRegistration_8cs.html":[7,0,20,0,2],
-"ReactiveCounterLabel_8cs.html":[7,0,20,21],
-"ReactivePropertyBinder_8cs.html":[7,0,20,0,3]
+"ReactiveCounterLabel_8cs.html":[7,0,20,21]
 };

@@ -14,6 +14,7 @@ var dir_64387ea9bbe6fc952e4d6bb8dd3c13de =
     [ "Ranges", "dir_0d1e8c025b25afa30d23dcc99320afa6.html", "dir_0d1e8c025b25afa30d23dcc99320afa6" ],
     [ "AssistSettings.cs", "AssistSettings_8cs.html", "AssistSettings_8cs" ],
     [ "GameDisplayConfiguration.cs", "GameDisplayConfiguration_8cs.html", "GameDisplayConfiguration_8cs" ],
+    [ "GameDisplayExtensions.cs", "GameDisplayExtensions_8cs.html", "GameDisplayExtensions_8cs" ],
     [ "GpuQualityRule.cs", "GpuQualityRule_8cs.html", "GpuQualityRule_8cs" ],
     [ "GraphicsQualitySettings.cs", "GraphicsQualitySettings_8cs.html", "GraphicsQualitySettings_8cs" ],
     [ "GraphicsQualityTierSettings.cs", "GraphicsQualityTierSettings_8cs.html", "GraphicsQualityTierSettings_8cs" ],

@@ -14,7 +14,8 @@ var searchData=
   ['viewat_11',['ViewAt',['../classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html#a076fe38496de37cd9c047710149a1e36',1,'BalloonParty::Slots::Grid::SlotGrid']]],
   ['viewof_12',['ViewOf',['../classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html#a38dfd0840937c9d903f2aff3a6a2dcf3',1,'BalloonParty::Balloon::View::ToughSnakeSpringView']]],
   ['viewrect_13',['ViewRect',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpPacking.html#aca077434b1d702637407aa139995bffc',1,'BalloonParty::UI::HeadsUp::HeadsUpPacking']]],
-  ['voicelimiter_14',['VoiceLimiter',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#af5af0ef1951b7d299b431f75d9a9589f',1,'BalloonParty::Audio::VoiceLimiter']]],
-  ['voiceplayback_15',['VoicePlayback',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#ae6db35d64462ca2faaa20b87913099ad',1,'BalloonParty::Audio::VoicePlayback']]],
-  ['volumeparamfor_16',['VolumeParamFor',['../classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4',1,'BalloonParty.Audio.Configuration.AudioMixerSettings.VolumeParamFor()'],['../interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21',1,'BalloonParty.Audio.Configuration.IAudioMixerSettings.VolumeParamFor()']]]
+  ['viewsize_14',['ViewSize',['../classBalloonParty_1_1Configuration_1_1GameDisplayExtensions.html#a59fe6c4306f726b7f432bbb219187ccb',1,'BalloonParty::Configuration::GameDisplayExtensions']]],
+  ['voicelimiter_15',['VoiceLimiter',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#af5af0ef1951b7d299b431f75d9a9589f',1,'BalloonParty::Audio::VoiceLimiter']]],
+  ['voiceplayback_16',['VoicePlayback',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#ae6db35d64462ca2faaa20b87913099ad',1,'BalloonParty::Audio::VoicePlayback']]],
+  ['volumeparamfor_17',['VolumeParamFor',['../classBalloonParty_1_1Audio_1_1Configuration_1_1AudioMixerSettings.html#a7f822cab191a556fd53e89485d0ae3f4',1,'BalloonParty.Audio.Configuration.AudioMixerSettings.VolumeParamFor()'],['../interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21',1,'BalloonParty.Audio.Configuration.IAudioMixerSettings.VolumeParamFor()']]]
 ];

@@ -11,6 +11,7 @@ var classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService =
     [ "ExpireAsync", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#aa14b395f7803f4615a03e264f836c3eb", null ],
     [ "Flash", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#aad83c2efff732f6abb65a9f52a0aee92", null ],
     [ "Flash", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#a059bb4853338dba658f84c423677fdac", null ],
+    [ "Measure", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#aa87eb7a20ddd16b69b69ccd3a8598438", null ],
     [ "PushGlobalBounds", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#ae42c58505628402398e99a30d336d784", null ],
     [ "PushGlobalPalette", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#acf733eca046086a5b4edc70a9a8d030c", null ],
     [ "PushGradientParams", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html#a376c196bffeb3b19a17d524b0e8258b2", null ],

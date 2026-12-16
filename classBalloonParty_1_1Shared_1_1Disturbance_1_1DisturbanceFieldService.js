@@ -7,6 +7,7 @@ var classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService =
     [ "FillBatchArrays", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a6d47a8b9b1adf70a5c0345f064b121a4", null ],
     [ "FlushPendingStamps", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#aed734057b6835ebaddd2a7ea8db83fbb", null ],
     [ "GetProfile", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a124f14683a35d103f0099e384def4786", null ],
+    [ "Measure", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a1097c860da3cf8208ed9d5419c1eb248", null ],
     [ "PushGlobalBounds", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#a8c8771ef8b26c5f16fb19a6fbc3dc86d", null ],
     [ "ReportBlast", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#ae9f537f1df8e106596377fdfcdbf4904", null ],
     [ "SetDiffusionUniforms", "classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html#af990351860256596b1e88ff1a83f97ab", null ],

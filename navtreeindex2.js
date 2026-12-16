@@ -1,5 +1,6 @@
 var NAVTREEINDEX2 =
 {
+"IGraphicsQualityWatchSettings_8cs.html":[7,0,3,22],
 "IGraphicsQuality_8cs.html":[7,0,16,10,7],
 "IGridActorConfiguration_8cs.html":[7,0,3,6,3],
 "IGridActorModel_8cs.html":[7,0,17,0,0,15],
@@ -24,7 +25,7 @@ var NAVTREEINDEX2 =
 "IHitable_8cs.html":[7,0,17,1,12],
 "IHostsSpinningItem_8cs.html":[7,0,9,14],
 "IItemConfiguration_8cs.html":[7,0,3,8,0],
-"IItemPreviewConfig_8cs.html":[7,0,3,22],
+"IItemPreviewConfig_8cs.html":[7,0,3,23],
 "IItemRangePreview_8cs.html":[7,0,9,5,2],
 "IItemView_8cs.html":[7,0,9,16],
 "IItem_8cs.html":[7,0,9,15],
@@ -53,7 +54,7 @@ var NAVTREEINDEX2 =
 "INukeFuseSettings_8cs.html":[7,0,3,0,20],
 "INukeOddsSettings_8cs.html":[7,0,3,0,21],
 "INukeOdds_8cs.html":[7,0,1,3,3],
-"IOverflowSettings_8cs.html":[7,0,3,23],
+"IOverflowSettings_8cs.html":[7,0,3,24],
 "IPaintReactive_8cs.html":[7,0,17,0,10],
 "IPaintable_8cs.html":[7,0,17,1,13],
 "IPaletteColorMasked_8cs.html":[7,0,3,10,3],
@@ -104,7 +105,7 @@ var NAVTREEINDEX2 =
 "ISceneLightRuntime_8cs.html":[7,0,16,12,0],
 "ISceneLightSettings_8cs.html":[7,0,3,5,15],
 "IScoreShapeCover_8cs.html":[7,0,7,10,0,4],
-"IScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,24],
+"IScoreTrailBehaviourConfiguration_8cs.html":[7,0,3,25],
 "IScoreTrailBehaviour_8cs.html":[7,0,7,10,0,5],
 "IScoreTrailConfig_8cs.html":[7,0,16,37],
 "IScoreTrailReporter_8cs.html":[7,0,7,10,0,6],
@@ -138,7 +139,7 @@ var NAVTREEINDEX2 =
 "ISpinningItemVisual_8cs.html":[7,0,9,17],
 "ISplashEffect_8cs.html":[7,0,9,4,0],
 "ITelemetrySink_8cs.html":[7,0,7,11,12],
-"IThermalGovernorSettings_8cs.html":[7,0,3,26],
+"IThermalGovernorSettings_8cs.html":[7,0,3,27],
 "IThermalSource_8cs.html":[7,0,16,13,1],
 "ITimeOfDayNight_8cs.html":[7,0,16,12,1],
 "ITimeOfDaySettings_8cs.html":[7,0,3,5,21],
@@ -185,7 +186,7 @@ var NAVTREEINDEX2 =
 "ItemEffectParams_8cs.html":[7,0,9,1,2],
 "ItemEffectPlayer_8cs.html":[7,0,9,22],
 "ItemPreviewConfigEditor_8cs.html":[7,0,3,4,3],
-"ItemPreviewConfig_8cs.html":[7,0,3,25],
+"ItemPreviewConfig_8cs.html":[7,0,3,26],
 "ItemPreviewContext_8cs.html":[7,0,9,5,3],
 "ItemPreviewEntry_8cs.html":[7,0,9,5,4],
 "ItemPreviewPoolBootstrap_8cs.html":[7,0,9,5,5],
@@ -248,6 +249,5 @@ var NAVTREEINDEX2 =
 "LevelLabel_8cs.html":[7,0,20,8,3],
 "LevelMetricsSnapshot_8cs.html":[7,0,7,11,15],
 "LevelPacingConfiguration_8cs.html":[7,0,3,9,20],
-"LevelPacingCurvePanel_8cs.html":[7,0,6,32],
-"LevelPacingMigrationTool_8cs.html":[7,0,6,33]
+"LevelPacingCurvePanel_8cs.html":[7,0,6,32]
 };

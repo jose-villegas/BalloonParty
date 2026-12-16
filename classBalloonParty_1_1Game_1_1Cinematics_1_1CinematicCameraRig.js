@@ -12,12 +12,13 @@ var classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig =
     [ "Restore", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a4b1e1e5b83f43774f71200a16d4f23fd", null ],
     [ "RestoreCurveDriven", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a333683db467dfb907cbd8f3be221b879", null ],
     [ "RestoreTweened", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a049df02a8b51f1c519fd1e6b0f2e1321", null ],
-    [ "_baseOrthoSize", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#ae0d8859df459e4d694b48acfa16fc9b4", null ],
     [ "_basePosition", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a4709ab74761d4afd2bdefe7658f9bb8e", null ],
     [ "_camera", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a53bed562d3a0dca0b7a391c94796d837", null ],
+    [ "_capturedOrthoSize", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a363e10913a55efd3807ee214a57b4e36", null ],
     [ "_hasBaseState", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#af439dbb4540e39db307cabba56998fa2", null ],
     [ "_orthoController", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a216ee6c77c1c8decc5561ee881a0f8f6", null ],
     [ "_tween", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a88fdd735f9303fc1580d431f272b3d39", null ],
     [ "FrustumPadding", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a9bae027003046be7fdc761a02ab37772", null ],
+    [ "BaseOrthoSize", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#ad6688b7d03ecd4310f6be6a468f6076a", null ],
     [ "HasCamera", "classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicCameraRig.html#a28ba2710f0fb74c5be49d8fb31d35ba3", null ]
 ];

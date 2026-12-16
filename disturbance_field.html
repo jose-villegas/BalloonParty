@@ -142,7 +142,7 @@ RT layout</h3>
 <li><b>B</b> = displacement Y (0.5 = zero, biased ±0.5 range)</li>
 <li><b>A</b> = palette-colour tag — encodes which registered colour last stamped this texel (<code>PaletteChannelEncoding.Encode(paletteIndex)</code>, uploaded as <code>_StampColorIndices</code>), decayed each diffusion tick by <code>_ColorDecay</code> (<code>DisturbanceFieldSettings.ColorTagDecay</code>). A <code>strength == 0</code> stamp ("colour-only") writes just this channel — a colour tag with no force</li>
 </ul>
-<p>Resolution is derived from <code>GameDisplayConfiguration.GetOrthogonalSize()</code> × <code>DisturbanceFieldSettings.TexelsPerUnit</code>.</p>
+<p>Resolution is derived from the camera's view (<code>IGameDisplayConfiguration.ViewSize()</code>) × <code>DisturbanceFieldSettings.TexelsPerUnit</code>.</p>
 <h3><a class="anchor" id="autotoc_md1223"></a>
 Stamp API</h3>
 <ul>
@@ -186,7 +186,7 @@ Batched flush (stamp-only path)</h3>
 <p>On frames where stamps arrive but diffusion is not due, all instant stamps are flushed via the standalone <code>DisturbanceStampBatched</code> shader in batches of up to 32. Pre-allocated <code>Vector4[]</code> and <code>float[]</code> arrays (<code>_batchCenters</code>, <code>_batchRadii</code>, <code>_batchStrengths</code>, <code>_batchDirections</code>) avoid per-frame allocation. The shader receives the batch count via <code>_StampCount</code> and loops internally.</p>
 <h3><a class="anchor" id="autotoc_md1228"></a>
 World → UV conversion</h3>
-<p><code>DisturbanceFieldCoordinates.WorldToUV</code> maps world-space positions to UV coordinates using the field bounds rect computed at <code>Start()</code> from <code>GameDisplayConfiguration.GetOrthogonalSize()</code>. The field covers the full screen-space orthographic viewport. <code>WorldRadiusToUV</code> normalises radius against the average of bounds width and height so a world-unit radius is consistent regardless of aspect ratio.</p>
+<p><code>DisturbanceFieldCoordinates.WorldToUV</code> maps world-space positions to UV coordinates using the field bounds rect computed from the camera's view (<code>IGameDisplayConfiguration.ViewSize()</code>), at <code>Start()</code> and again whenever the screen changes shape, which starts the field over at rest. The field covers the full screen-space orthographic viewport. <code>WorldRadiusToUV</code> normalises radius against the average of bounds width and height so a world-unit radius is consistent regardless of aspect ratio.</p>
 <h2><a class="anchor" id="autotoc_md1229"></a>
 Consumers</h2>
 <table class="markdownTable">

@@ -13,6 +13,7 @@ var classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources =
     [ "LoadMaterial", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#ae7fc48e806045f5c28dd50e56c92bb92", null ],
     [ "PushGlobalTexture", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a615006c99a56e904b07dbae0d5f87e6e", null ],
     [ "ReleaseRT", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#ac2106f857edb34f3e7d7fe4b75df6987", null ],
+    [ "Resize", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a632ce8764dbdf6dce8b5f7f45276df9c", null ],
     [ "_accumulateMaterial", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a0aebd8cf8ec0ad56bae34bb26ec47ee5", null ],
     [ "_color", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#af3aa53af8325d9b64fea3c4f792fe2e0", null ],
     [ "_fieldA", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html#a4bcb0d1cab3687d5a7c2f5dd45d566b9", null ],

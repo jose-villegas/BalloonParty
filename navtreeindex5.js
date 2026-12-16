@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"StudioIntroBuilder_8cs.html":[7,0,6,59],
 "StudioIntroView_8cs.html":[7,0,7,42],
 "TailGrowthConfig_8cs.html":[7,0,3,9,35],
 "TailGrowthMode_8cs.html":[7,0,3,9,36],
@@ -17,7 +18,7 @@ var NAVTREEINDEX5 =
 "TextureAuditWindow_8cs.html":[7,0,6,61],
 "TexturePreviewBox_8cs.html":[7,0,6,62],
 "ThermalFrameRateGovernor_8cs.html":[7,0,16,13,3],
-"ThermalGovernorSettings_8cs.html":[7,0,3,36],
+"ThermalGovernorSettings_8cs.html":[7,0,3,37],
 "ThreatEase_8cs.html":[7,0,7,0,7],
 "ThrowerController_8cs.html":[7,0,19,2],
 "ThrowerLifetimeScope_8cs.html":[7,0,19,3],
@@ -87,7 +88,7 @@ var NAVTREEINDEX5 =
 "UpgradeCardSlotBuilder_8cs.html":[7,0,6,66],
 "UpgradeCardText_8cs.html":[7,0,16,55],
 "UpgradeCardView_8cs.html":[7,0,20,7,2],
-"UpgradeSettings_8cs.html":[7,0,3,37],
+"UpgradeSettings_8cs.html":[7,0,3,38],
 "VariationPicker_8cs.html":[7,0,0,23],
 "VectorExtensions_8cs.html":[7,0,16,4,22],
 "VectorMathExtensions_8cs.html":[7,0,16,4,23],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[5,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[6,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[5,0,0,0,8,6],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[6,0,0,0,8,6],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2324ca77d5cf62504206fa1dbe46ac2f":[5,0,0,0,8,5]
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[6,0,0,0,8,6]
 };

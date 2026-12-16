@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1Choice.html" target="_top" xlink:title=" ">
+<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html" target="_top" xlink:title="Builds a settings menu (SettingsMenuView) in the UI theme, from the same pieces as the game&#45;over scre...">
 <polygon fill="white" stroke="#666666" points="149.5,-33.5 0,-33.5 0,0 149.5,0 149.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Editor.Settings</text>
-<text xml:space="preserve" text-anchor="middle" x="74.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MenuBuilder.Choice</text>
+<text xml:space="preserve" text-anchor="middle" x="74.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">MenuBuilder</text>
 </a>
 </g>
 </g>

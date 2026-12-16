@@ -215,7 +215,7 @@ Globals published</h1>
 <li><code>_SceneLightTex</code> — the field RT.</li>
 <li><code>_SceneLightColorTex</code> — the light-colour map (bilinear); the source of every consumer's palette colour.</li>
 <li><code>_SceneLightFieldBoundsMin</code> / <code>_SceneLightFieldBoundsSize</code> (float4, xy) — world-space rectangle for the world→field-UV mapping. Distinct from the disturbance field's <code>_FieldBoundsMin/Size</code>.</li>
-<li><code>_SceneLightTexelSize</code> (float4, xy) — one texel in UV space, pushed once at startup so the include can point-sample the A channel at a texel centre (it's bilinear like R/GB, so an interpolated palette index would decode to a foreign colour). Only the palette-mask test still reads A.</li>
+<li><code>_SceneLightTexelSize</code> (float4, xy) — one texel in UV space, pushed whenever the field is sized (at startup, and when the screen changes shape) so the include can point-sample the A channel at a texel centre (it's bilinear like R/GB, so an interpolated palette index would decode to a foreign colour). Only the palette-mask test still reads A.</li>
 <li><code>_SceneLightPalette</code> (float4[16]) — the game palette's RGB entries, pushed once at startup; the accumulate shader's colour pass looks light colours up in this array when it builds the colour map.</li>
 <li><code>_SceneLightFieldOn</code> (float) — the <b>fallback switch</b>: 1 while the service is alive and has filled at least once, 0 in <code>Dispose</code> and any time the service never ran (edit mode, or no owner in scene).</li>
 </ul>
