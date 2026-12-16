@@ -83,13 +83,14 @@ namespace BalloonParty.Shared.SceneLight
                 ContentVersion++;
             }
 
-            _captureAccumulator += Time.unscaledDeltaTime;
-
             // CaptureFrameInterval is authored as "every N frames at 60 fps"; reinterpreted
             // here as seconds so capture cadence (and the GI chain it feeds) doesn't scale with
             // display refresh — a 120 Hz panel would otherwise double this chain's GPU cost.
             // Unscaled so cadence keeps refreshing during pause/slow-mo, same as the old frame count did.
+            // No more than two intervals are kept, so a pause or a long frame isn't followed by a run of
+            // captures on every frame.
             var captureInterval = CaptureInterval();
+            _captureAccumulator = Mathf.Min(_captureAccumulator + Time.unscaledDeltaTime, captureInterval * 2f);
             var shouldRender = !Paused && _consumers > 0 && _captureAccumulator >= captureInterval;
 
             if (shouldRender)

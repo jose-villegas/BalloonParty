@@ -90,6 +90,21 @@ namespace BalloonParty.Tests.SceneLight
         }
 
         [Test]
+        public void ALongPause_IsNotFollowedByARunOfCaptures()
+        {
+            _capture.SetRenderPhase(50f);
+
+            var captures = 0;
+            for (var i = 0; i < 10; i++)
+            {
+                Call("LateUpdate");
+                captures = _capture.ContentVersion;
+            }
+
+            Assert.That(captures, Is.LessThanOrEqualTo(2));
+        }
+
+        [Test]
         public void WithNothingReadingIt_TheCaptureIsNotDrawn()
         {
             _capture.Release();
