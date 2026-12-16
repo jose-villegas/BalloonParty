@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Scenario_1_1BackgroundFieldServic
 </div><!--header-->
 <div class="contents">
 
-<p>Owns the shared cloud field: bakes one scrolling cloud-density map into a camera-sized RT on a cadence timer (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer.">ICadencedEffect</a>, bypassed during camera transitions) and publishes it — plus its world bounds — as global shader properties, so every consumer reads the SAME map with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the wall net).  
+<p>Owns the shared cloud field: bakes one scrolling cloud-density map, the camera's view and a margin past it (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html#a925df34ea1b620773573aca20f2ccece" title="How far past the view the field reaches on every side, in world units: at least as far as the clouds&#39;...">IBackgroundFieldSettings.EdgeMargin</a>), into an RT on a cadence timer (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer.">ICadencedEffect</a>, bypassed during camera transitions) and publishes it — plus its world bounds — as global shader properties, so every consumer reads the SAME map with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the wall net).  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Scenario.BackgroundFieldService:</div>
@@ -186,6 +186,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:ac6395065333b05df877070230a1a4569"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa1f9e23f537668be9b0c540576a2c0c0" id="r_aa1f9e23f537668be9b0c540576a2c0c0"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html">IBackgroundFieldSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1f9e23f537668be9b0c540576a2c0c0">_settings</a></td></tr>
 <tr class="separator:aa1f9e23f537668be9b0c540576a2c0c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a36ec0286da2e4bb5e01c5908ae61b69d" id="r_a36ec0286da2e4bb5e01c5908ae61b69d"><td class="memItemLeft" align="right" valign="top">Vector2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a36ec0286da2e4bb5e01c5908ae61b69d">_viewSize</a></td></tr>
+<tr class="separator:a36ec0286da2e4bb5e01c5908ae61b69d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
@@ -197,11 +199,13 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a77eb61093cebb642885947dde7867918"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adbf7973797e8c4ca94e902eed20b6b68" id="r_adbf7973797e8c4ca94e902eed20b6b68"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbf7973797e8c4ca94e902eed20b6b68">DensityTexId</a> = Shader.PropertyToID(&quot;_BackgroundDensityTex&quot;)</td></tr>
 <tr class="separator:adbf7973797e8c4ca94e902eed20b6b68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20d3e14956a9a17b50a64fbed493433e" id="r_a20d3e14956a9a17b50a64fbed493433e"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20d3e14956a9a17b50a64fbed493433e">ViewSizeId</a> = Shader.PropertyToID(&quot;_BackgroundFieldViewSize&quot;)</td></tr>
+<tr class="separator:a20d3e14956a9a17b50a64fbed493433e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a62b7dbe6e81e9a6f5d280a1ee164f72b" id="r_a62b7dbe6e81e9a6f5d280a1ee164f72b"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a62b7dbe6e81e9a6f5d280a1ee164f72b">WorldOffsetId</a> = Shader.PropertyToID(&quot;_BackgroundWorldOffset&quot;)</td></tr>
 <tr class="separator:a62b7dbe6e81e9a6f5d280a1ee164f72b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Owns the shared cloud field: bakes one scrolling cloud-density map into a camera-sized RT on a cadence timer (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer.">ICadencedEffect</a>, bypassed during camera transitions) and publishes it — plus its world bounds — as global shader properties, so every consumer reads the SAME map with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the wall net). </p>
+<div class="textblock"><p>Owns the shared cloud field: bakes one scrolling cloud-density map, the camera's view and a margin past it (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html#a925df34ea1b620773573aca20f2ccece" title="How far past the view the field reaches on every side, in world units: at least as far as the clouds&#39;...">IBackgroundFieldSettings.EdgeMargin</a>), into an RT on a cadence timer (<a class="el" href="interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer.">ICadencedEffect</a>, bypassed during camera transitions) and publishes it — plus its world bounds — as global shader properties, so every consumer reads the SAME map with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the wall net). </p>
 <p>A plain-C# DI singleton exactly like its siblings <code><a class="el" href="classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" title="Screen-space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou...">DisturbanceFieldService</a></code> / <code>SceneLightFieldService</code>: bounds come from <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a> (entry-point-independent — no camera, so the Launcher's additive-load dual-camera boot can't confuse it), the cloud roll is tuned on the blit material (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html#ac5b2fbefae0785264878a5cb393fa35f" title="Blit material (BalloonParty/Display/BackgroundFieldDensity) — the cloud roll&#39;s tuning surface: noise ...">IBackgroundFieldSettings.DensityMaterial</a>), and there is no scene GameObject to place or duplicate. GPU side: <code>Shaders/BalloonParty/Include/BackgroundField.cginc</code> (consumers) + <code>BackgroundFieldGen.cginc</code> and the <code>BackgroundFieldDensity</code> blit (generation). </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a822eaea9b6541735a051a407ccece0c5" name="a822eaea9b6541735a051a407ccece0c5"></a>
@@ -642,6 +646,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a36ec0286da2e4bb5e01c5908ae61b69d" name="a36ec0286da2e4bb5e01c5908ae61b69d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36ec0286da2e4bb5e01c5908ae61b69d">&#9670;&#160;</a></span>_viewSize</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Vector2 BalloonParty.Scenario.BackgroundFieldService._viewSize</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad69e9d30038384af0d8bc0e695c24ecf" name="ad69e9d30038384af0d8bc0e695c24ecf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad69e9d30038384af0d8bc0e695c24ecf">&#9670;&#160;</a></span>ActiveId</h2>
 
@@ -719,6 +745,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly int BalloonParty.Scenario.BackgroundFieldService.DensityTexId = Shader.PropertyToID(&quot;_BackgroundDensityTex&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a20d3e14956a9a17b50a64fbed493433e" name="a20d3e14956a9a17b50a64fbed493433e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a20d3e14956a9a17b50a64fbed493433e">&#9670;&#160;</a></span>ViewSizeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Scenario.BackgroundFieldService.ViewSizeId = Shader.PropertyToID(&quot;_BackgroundFieldViewSize&quot;)</td>
         </tr>
       </table>
   </td>

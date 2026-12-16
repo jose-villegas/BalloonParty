@@ -18,10 +18,12 @@ var classBalloonParty_1_1Scenario_1_1BackgroundFieldService =
     [ "_lastRootPosition", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#aaf1fa60326d7a10e3058255b0a8ee3e3", null ],
     [ "_scenarioRoot", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#ac6395065333b05df877070230a1a4569", null ],
     [ "_settings", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#aa1f9e23f537668be9b0c540576a2c0c0", null ],
+    [ "_viewSize", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a36ec0286da2e4bb5e01c5908ae61b69d", null ],
     [ "ActiveId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#ad69e9d30038384af0d8bc0e695c24ecf", null ],
     [ "BoundsMinId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a31ef5f4615b02b72df48a398285a02b0", null ],
     [ "BoundsSizeId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a77eb61093cebb642885947dde7867918", null ],
     [ "DensityTexId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#adbf7973797e8c4ca94e902eed20b6b68", null ],
+    [ "ViewSizeId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a20d3e14956a9a17b50a64fbed493433e", null ],
     [ "WorldOffsetId", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a62b7dbe6e81e9a6f5d280a1ee164f72b", null ],
     [ "BlitWeight", "classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a1b578d39d4e7ae72f768dab41519716f", null ]
 ];

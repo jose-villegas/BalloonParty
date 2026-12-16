@@ -120,8 +120,15 @@ $(function(){initNavTree('classBalloonParty_1_1Shared_1_1Disturbance_1_1Disturba
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a6239a829016801d419dc6c3478ff828b" id="r_a6239a829016801d419dc6c3478ff828b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6239a829016801d419dc6c3478ff828b">DisturbanceFieldCoordinates</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a> displayConfig, float texelsPerUnit)</td></tr>
-<tr class="separator:a6239a829016801d419dc6c3478ff828b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a027c9d257648769e22b6663aca0baccb" id="r_a027c9d257648769e22b6663aca0baccb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a027c9d257648769e22b6663aca0baccb">DisturbanceFieldCoordinates</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a> displayConfig, float texelsPerUnit, float margin=0f)</td></tr>
+<tr class="memdesc:a027c9d257648769e22b6663aca0baccb"><td class="mdescLeft">&#160;</td><td class="mdescRight"><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">margin</td><td>How far past the view the field reaches on every side, in world units.</td></tr>
+  </table>
+  </dd>
+</dl>
+ <br /></td></tr>
+<tr class="separator:a027c9d257648769e22b6663aca0baccb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad60abbc94f4071895cc031d616e61d1f" id="r_ad60abbc94f4071895cc031d616e61d1f"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad60abbc94f4071895cc031d616e61d1f">WorldRadiusToUV</a> (float worldRadius)</td></tr>
 <tr class="separator:ad60abbc94f4071895cc031d616e61d1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3ce210ca1574d5cebd5e9eaebd67b96d" id="r_a3ce210ca1574d5cebd5e9eaebd67b96d"><td class="memItemLeft" align="right" valign="top">Vector2&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ce210ca1574d5cebd5e9eaebd67b96d">WorldToUV</a> (Vector3 worldPos)</td></tr>
@@ -139,8 +146,8 @@ Properties</h2></td></tr>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Converts world positions/radii to the normalised UV space the stamp shaders expect. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a6239a829016801d419dc6c3478ff828b" name="a6239a829016801d419dc6c3478ff828b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6239a829016801d419dc6c3478ff828b">&#9670;&#160;</a></span>DisturbanceFieldCoordinates()</h2>
+<a id="a027c9d257648769e22b6663aca0baccb" name="a027c9d257648769e22b6663aca0baccb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a027c9d257648769e22b6663aca0baccb">&#9670;&#160;</a></span>DisturbanceFieldCoordinates()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -153,10 +160,23 @@ Properties</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>texelsPerUnit</em></span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>texelsPerUnit</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>margin</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">margin</td><td>How far past the view the field reaches on every side, in world units.</td></tr>
+  </table>
+  </dd>
+</dl>
+</p>
 
 </div>
 </div>

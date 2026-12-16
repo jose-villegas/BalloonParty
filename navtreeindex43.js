@@ -1,5 +1,9 @@
 var NAVTREEINDEX43 =
 {
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae3a179c2ba742441442258a245af235a":[6,0,0,3,7,4,28],
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae5b1b0c72cc4f030b2a662a858b85783":[5,0,0,3,7,4,0],
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae5b1b0c72cc4f030b2a662a858b85783":[6,0,0,3,7,4,0],
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#af507073170c8ec66c7ebb684ba2fe165":[5,0,0,3,7,4,33],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#af507073170c8ec66c7ebb684ba2fe165":[6,0,0,3,7,4,33],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#af6214479991d9db5f0bd0e00fe3faf14":[5,0,0,3,7,4,25],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#af6214479991d9db5f0bd0e00fe3faf14":[6,0,0,3,7,4,25],
@@ -245,9 +249,5 @@ var NAVTREEINDEX43 =
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html":[6,0,0,3,8,6],
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a08769f2e7eef9ebef685ee9435f615f1":[5,0,0,3,8,6,13],
 "classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a08769f2e7eef9ebef685ee9435f615f1":[6,0,0,3,8,6,13],
-"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a1402915168216d350391a8ac994c1314":[5,0,0,3,8,6,16],
-"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a1402915168216d350391a8ac994c1314":[6,0,0,3,8,6,16],
-"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a14500720303ec439fb239e1a6aaff97f":[5,0,0,3,8,6,1],
-"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a14500720303ec439fb239e1a6aaff97f":[6,0,0,3,8,6,1],
-"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a3708541a3d24fc7c1634be3abedff311":[5,0,0,3,8,6,4]
+"classBalloonParty_1_1Configuration_1_1Items_1_1LightningSettings.html#a1402915168216d350391a8ac994c1314":[5,0,0,3,8,6,16]
 };

@@ -1,5 +1,9 @@
 var NAVTREEINDEX63 =
 {
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#accfc088dc01ee17fa77a6b78118e818a":[6,0,0,5,7,0,34],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad43193f95ea1397af3ca178405ec32b0":[5,0,0,5,7,0,19],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad43193f95ea1397af3ca178405ec32b0":[6,0,0,5,7,0,19],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad86dc94c1e216b96554d05a4026235df":[5,0,0,5,7,0,49],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad86dc94c1e216b96554d05a4026235df":[6,0,0,5,7,0,49],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad94a626c96461ff6866c14a3407b4b13":[5,0,0,5,7,0,15],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#ad94a626c96461ff6866c14a3407b4b13":[6,0,0,5,7,0,15],
@@ -245,9 +249,5 @@ var NAVTREEINDEX63 =
 "classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a610f67752a648418d67f277fe068b857":[6,0,0,5,63,6],
 "classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41":[5,0,0,5,63,0],
 "classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41":[6,0,0,5,63,0],
-"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41a25a81701fbfa4a1efdf660a950c1d006":[5,0,0,5,63,0,2],
-"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41a25a81701fbfa4a1efdf660a950c1d006":[6,0,0,5,63,0,2],
-"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41a6f73d5f4d7f5221408b384c63ac8b886":[5,0,0,5,63,0,0],
-"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41a6f73d5f4d7f5221408b384c63ac8b886":[6,0,0,5,63,0,0],
-"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41ae90dfb84e30edf611e326eeb04d680de":[5,0,0,5,63,0,1]
+"classBalloonParty_1_1Editor_1_1TexturePreviewBox.html#a662dd72e21599cd7f7c2fa03b554be41a25a81701fbfa4a1efdf660a950c1d006":[5,0,0,5,63,0,2]
 };

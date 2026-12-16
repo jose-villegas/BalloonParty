@@ -1,5 +1,13 @@
 var NAVTREEINDEX132 =
 {
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ab4bd19386b6e12f26addacaa8f191bb2":[6,0,0,18,29,1],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ac158c17494e228d306ef9961e4d2ac83":[5,0,0,18,29,0],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ac158c17494e228d306ef9961e4d2ac83":[6,0,0,18,29,0],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ac7fc4676bf04edf62007ce0465c51318":[5,0,0,18,29,7],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ac7fc4676bf04edf62007ce0465c51318":[6,0,0,18,29,7],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#acc5759cabd050a2d1e6e215dc00e2f7b":[5,0,0,18,29,3],
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#acc5759cabd050a2d1e6e215dc00e2f7b":[6,0,0,18,29,3],
+"classBalloonParty_1_1UI_1_1TimeOfDayTurn.html":[5,0,0,18,30],
 "classBalloonParty_1_1UI_1_1TimeOfDayTurn.html":[6,0,0,18,30],
 "classBalloonParty_1_1UI_1_1TimeOfDayTurn.html#a58528d7912b6a1ec0966e96b9053c79c":[5,0,0,18,30,0],
 "classBalloonParty_1_1UI_1_1TimeOfDayTurn.html#a58528d7912b6a1ec0966e96b9053c79c":[6,0,0,18,30,0],
@@ -241,13 +249,5 @@ var NAVTREEINDEX132 =
 "functions_func_s.html":[6,3,1,18],
 "functions_func_t.html":[6,3,1,19],
 "functions_func_u.html":[6,3,1,20],
-"functions_func_v.html":[6,3,1,21],
-"functions_func_w.html":[6,3,1,22],
-"functions_func_x.html":[6,3,1,23],
-"functions_g.html":[6,3,0,7],
-"functions_h.html":[6,3,0,8],
-"functions_i.html":[6,3,0,9],
-"functions_j.html":[6,3,0,10],
-"functions_k.html":[6,3,0,11],
-"functions_l.html":[6,3,0,12]
+"functions_func_v.html":[6,3,1,21]
 };

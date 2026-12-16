@@ -1,5 +1,9 @@
 var NAVTREEINDEX79 =
 {
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a4943457398ca5071e75e380179efd503":[6,0,0,6,10,5,0,0],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a613fdc36f2469c7ca2ebc30c7775945d":[5,0,0,6,10,5,0,1],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a613fdc36f2469c7ca2ebc30c7775945d":[6,0,0,6,10,5,0,1],
+"classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a6c8eef7fdb071245172ee00c716fb258":[5,0,0,6,10,5,0,2],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#a6c8eef7fdb071245172ee00c716fb258":[6,0,0,6,10,5,0,2],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#ad22a8db4eeb8e86f290831b00a6dedec":[5,0,0,6,10,5,0,4],
 "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService_1_1ScoreTrailReporter.html#ad22a8db4eeb8e86f290831b00a6dedec":[6,0,0,6,10,5,0,4],
@@ -245,9 +249,5 @@ var NAVTREEINDEX79 =
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a1ebca54ebf1cf9228c0d12acbf7efebc":[6,0,0,6,11,7,94],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a1fa52afd2998def99072b4047f58d3f1":[5,0,0,6,11,7,65],
 "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a1fa52afd2998def99072b4047f58d3f1":[6,0,0,6,11,7,65],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a20c439f295c3f7acd8d68c1dc24a0b30":[5,0,0,6,11,7,105],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a20c439f295c3f7acd8d68c1dc24a0b30":[6,0,0,6,11,7,105],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a219ad00936b149f073d7149ab64fe228":[5,0,0,6,11,7,47],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a219ad00936b149f073d7149ab64fe228":[6,0,0,6,11,7,47],
-"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a2530cd5d52e8d0cffd4097d3f281a58a":[5,0,0,6,11,7,28]
+"classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html#a20c439f295c3f7acd8d68c1dc24a0b30":[5,0,0,6,11,7,105]
 };

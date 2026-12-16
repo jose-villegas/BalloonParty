@@ -51,7 +51,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html" target="_top" xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map into a camera&#45;sized RT on a cadenc...">
+<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html" target="_top" xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map, the camera&#39;s view and a margin pa...">
 <polygon fill="white" stroke="#666666" points="378.5,-189.5 196.75,-189.5 196.75,-156 378.5,-156 378.5,-189.5"/>
 <text xml:space="preserve" text-anchor="start" x="204.75" y="-176" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Background</text>
 <text xml:space="preserve" text-anchor="middle" x="287.62" y="-163.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>

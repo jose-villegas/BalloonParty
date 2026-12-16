@@ -1,5 +1,5 @@
 <map id="BalloonParty.Scenario.BackgroundFieldService" name="BalloonParty.Scenario.BackgroundFieldService">
-<area shape="rect" id="Node000001" title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map into a camera&#45;sized RT on a cadenc..." alt="" coords="583,160,826,204"/>
+<area shape="rect" id="Node000001" title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map, the camera&#39;s view and a margin pa..." alt="" coords="583,160,826,204"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="280,5,364,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="379,23,467,40,515,53,560,71,595,91,628,113,682,159,677,159,625,117,593,95,558,76,513,58,466,45,380,28"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="282,57,362,85"/>

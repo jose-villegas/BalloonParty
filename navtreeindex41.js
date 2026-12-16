@@ -1,5 +1,9 @@
 var NAVTREEINDEX41 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a6928c76191b9804a64fc3f832706cdcb":[6,0,0,3,5,34,14],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a95ef2eb8e617f85ca24e56ae4b801f14":[5,0,0,3,5,34,13],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a95ef2eb8e617f85ca24e56ae4b801f14":[6,0,0,3,5,34,13],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aa47de31b7d472ed2181b35a2dd579a48":[5,0,0,3,5,34,23],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aa47de31b7d472ed2181b35a2dd579a48":[6,0,0,3,5,34,23],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aa522eb5872b71b45913ef41bbde8cbe8":[5,0,0,3,5,34,20],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aa522eb5872b71b45913ef41bbde8cbe8":[6,0,0,3,5,34,20],
@@ -245,9 +249,5 @@ var NAVTREEINDEX41 =
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a4d8f366c219e4a9bc01cbad61017f5c7":[6,0,0,3,16,21],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a66369fe16aef175043efa11ca5242ca4":[5,0,0,3,16,1],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a66369fe16aef175043efa11ca5242ca4":[6,0,0,3,16,1],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6aa6d31040662d65227ff16123610d5c":[5,0,0,3,16,27],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6aa6d31040662d65227ff16123610d5c":[6,0,0,3,16,27],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6dad538f103edb309de96d7fd1a8d83d":[5,0,0,3,16,11],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6dad538f103edb309de96d7fd1a8d83d":[6,0,0,3,16,11],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6fbe532925c082516970d720d499a8a3":[5,0,0,3,16,3]
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6aa6d31040662d65227ff16123610d5c":[5,0,0,3,16,27]
 };

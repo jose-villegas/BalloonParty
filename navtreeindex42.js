@@ -1,5 +1,9 @@
 var NAVTREEINDEX42 =
 {
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6aa6d31040662d65227ff16123610d5c":[6,0,0,3,16,27],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6dad538f103edb309de96d7fd1a8d83d":[5,0,0,3,16,11],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6dad538f103edb309de96d7fd1a8d83d":[6,0,0,3,16,11],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6fbe532925c082516970d720d499a8a3":[5,0,0,3,16,3],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a6fbe532925c082516970d720d499a8a3":[6,0,0,3,16,3],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a77596f6f964c666de386f96144089b3c":[5,0,0,3,16,16],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a77596f6f964c666de386f96144089b3c":[6,0,0,3,16,16],
@@ -245,9 +249,5 @@ var NAVTREEINDEX42 =
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ade25a44b1675603786ceeb66060fbd47":[6,0,0,3,7,4,13],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae0ce42087c622a8d204d76520bc74b39":[5,0,0,3,7,4,19],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae0ce42087c622a8d204d76520bc74b39":[6,0,0,3,7,4,19],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae3a179c2ba742441442258a245af235a":[5,0,0,3,7,4,28],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae3a179c2ba742441442258a245af235a":[6,0,0,3,7,4,28],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae5b1b0c72cc4f030b2a662a858b85783":[5,0,0,3,7,4,0],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae5b1b0c72cc4f030b2a662a858b85783":[6,0,0,3,7,4,0],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#af507073170c8ec66c7ebb684ba2fe165":[5,0,0,3,7,4,33]
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ae3a179c2ba742441442258a245af235a":[5,0,0,3,7,4,28]
 };

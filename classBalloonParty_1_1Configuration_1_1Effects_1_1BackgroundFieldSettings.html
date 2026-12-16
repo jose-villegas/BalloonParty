@@ -143,6 +143,9 @@ Properties</h2></td></tr>
 <tr class="memitem:a73071f1f8976c21f65ec7e0f50817a6a" id="r_a73071f1f8976c21f65ec7e0f50817a6a"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73071f1f8976c21f65ec7e0f50817a6a">DensityMaterial</a><code> [get]</code></td></tr>
 <tr class="memdesc:a73071f1f8976c21f65ec7e0f50817a6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blit material (BalloonParty/Display/BackgroundFieldDensity) — the cloud roll's tuning surface: noise texture, scale, scroll, thresholds all live on it.  <br /></td></tr>
 <tr class="separator:a73071f1f8976c21f65ec7e0f50817a6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2bd462a19bf15d01ffbe967cb5370002" id="r_a2bd462a19bf15d01ffbe967cb5370002"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2bd462a19bf15d01ffbe967cb5370002">EdgeMargin</a><code> [get]</code></td></tr>
+<tr class="memdesc:a2bd462a19bf15d01ffbe967cb5370002"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far past the view the field reaches on every side, in world units: at least as far as the clouds' drop shadow is read from (the display material's <code>_ShadowDistance</code>), or the shadows stretch at the screen's edges.  <br /></td></tr>
+<tr class="separator:a2bd462a19bf15d01ffbe967cb5370002"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a401516071780ac723de4ef3f788a7ce5" id="r_a401516071780ac723de4ef3f788a7ce5"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a401516071780ac723de4ef3f788a7ce5">TexelsPerUnit</a><code> [get]</code></td></tr>
 <tr class="memdesc:a401516071780ac723de4ef3f788a7ce5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Density-RT resolution per world unit.  <br /></td></tr>
 <tr class="separator:a401516071780ac723de4ef3f788a7ce5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -158,6 +161,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a69c89398f06407297a34eee605e46cc5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a13327410710967b20aa18dd4428a7f1d" id="r_a13327410710967b20aa18dd4428a7f1d"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a13327410710967b20aa18dd4428a7f1d">_densityMaterial</a></td></tr>
 <tr class="separator:a13327410710967b20aa18dd4428a7f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0f13e78335e4a1893cbd039ce7947cfa" id="r_a0f13e78335e4a1893cbd039ce7947cfa"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0f13e78335e4a1893cbd039ce7947cfa">_edgeMargin</a> = 1.75f</td></tr>
+<tr class="separator:a0f13e78335e4a1893cbd039ce7947cfa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a30277dc7896a767bef3917edc17ea4af" id="r_a30277dc7896a767bef3917edc17ea4af"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a30277dc7896a767bef3917edc17ea4af">_texelsPerUnit</a> = 12f</td></tr>
 <tr class="separator:a30277dc7896a767bef3917edc17ea4af"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab2b44b90afd13340ffa6c7d6df226230" id="r_ab2b44b90afd13340ffa6c7d6df226230"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2b44b90afd13340ffa6c7d6df226230">_transitionParallax</a> = 0.5f</td></tr>
@@ -221,6 +226,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">Material BalloonParty.Configuration.Effects.BackgroundFieldSettings._densityMaterial</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0f13e78335e4a1893cbd039ce7947cfa" name="a0f13e78335e4a1893cbd039ce7947cfa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0f13e78335e4a1893cbd039ce7947cfa">&#9670;&#160;</a></span>_edgeMargin</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Effects.BackgroundFieldSettings._edgeMargin = 1.75f</td>
         </tr>
       </table>
   </td>
@@ -353,6 +380,32 @@ Private Attributes</h2></td></tr>
 <p>Blit material (BalloonParty/Display/BackgroundFieldDensity) — the cloud roll's tuning surface: noise texture, scale, scroll, thresholds all live on it. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html#ac5b2fbefae0785264878a5cb393fa35f">BalloonParty.Configuration.Effects.IBackgroundFieldSettings</a>.</p>
+
+</div>
+</div>
+<a id="a2bd462a19bf15d01ffbe967cb5370002" name="a2bd462a19bf15d01ffbe967cb5370002"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2bd462a19bf15d01ffbe967cb5370002">&#9670;&#160;</a></span>EdgeMargin</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Effects.BackgroundFieldSettings.EdgeMargin</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How far past the view the field reaches on every side, in world units: at least as far as the clouds' drop shadow is read from (the display material's <code>_ShadowDistance</code>), or the shadows stretch at the screen's edges. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IBackgroundFieldSettings.html#a925df34ea1b620773573aca20f2ccece">BalloonParty.Configuration.Effects.IBackgroundFieldSettings</a>.</p>
 
 </div>
 </div>

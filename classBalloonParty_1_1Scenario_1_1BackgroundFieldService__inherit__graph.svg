@@ -22,7 +22,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map into a camera&#45;sized RT on a cadenc...">
+<g id="a_Node000001"><a xlink:title="Owns the shared cloud field: bakes one scrolling cloud&#45;density map, the camera&#39;s view and a margin pa...">
 <polygon fill="#999999" stroke="#666666" points="253.5,-33.5 71.75,-33.5 71.75,0 253.5,0 253.5,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="79.75" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Scenario.Background</text>
 <text xml:space="preserve" text-anchor="middle" x="162.62" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">FieldService</text>

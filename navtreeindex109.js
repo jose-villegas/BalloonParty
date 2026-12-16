@@ -1,5 +1,13 @@
 var NAVTREEINDEX109 =
 {
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#a9eb24f99126de5e60ee173f2c877fef6":[6,0,0,14,11,17,3],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ab17bdd9b77cbe642ec93ce8303a2b76d":[5,0,0,14,11,17,1],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ab17bdd9b77cbe642ec93ce8303a2b76d":[6,0,0,14,11,17,1],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[5,0,0,14,11,17,12],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#abdaccbcbec56e906f9e24e7f99c29b4d":[6,0,0,14,11,17,12],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[5,0,0,14,11,17,6],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ac982318150cf8364b8f8c9d54ffa970a":[6,0,0,14,11,17,6],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#acb60187b163db1006bf9724479f3c578":[5,0,0,14,11,17,11],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#acb60187b163db1006bf9724479f3c578":[6,0,0,14,11,17,11],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ae2d9d4436dee33a029feeb788dc3c9c2":[5,0,0,14,11,17,15],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html#ae2d9d4436dee33a029feeb788dc3c9c2":[6,0,0,14,11,17,15],
@@ -241,13 +249,5 @@ var NAVTREEINDEX109 =
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html":[6,0,0,14,12,4,0],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a09b1bcaa583e594596a87e5ea1768fe3":[5,0,0,14,12,4,0,2],
 "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a09b1bcaa583e594596a87e5ea1768fe3":[6,0,0,14,12,4,0,2],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a0ff59efea581344e898f02ebb470a473":[5,0,0,14,12,4,0,1],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a0ff59efea581344e898f02ebb470a473":[6,0,0,14,12,4,0,1],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#aa4b24d816b312e8d1e42f28e82fb8e2a":[5,0,0,14,12,4,0,0],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#aa4b24d816b312e8d1e42f28e82fb8e2a":[6,0,0,14,12,4,0,0],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#af947c9ac523e3ba6f8f10915b709eed4":[5,0,0,14,12,4,0,3],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#af947c9ac523e3ba6f8f10915b709eed4":[6,0,0,14,12,4,0,3],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[5,0,0,14,12,5],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html":[6,0,0,14,12,5],
-"classBalloonParty_1_1Shared_1_1SceneLight_1_1TimeOfDayClock.html#a0335ede3e26e61884f213bb83fbcfc45":[5,0,0,14,12,5,6]
+"classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1LightRegistrationHandle.html#a0ff59efea581344e898f02ebb470a473":[5,0,0,14,12,4,0,1]
 };
