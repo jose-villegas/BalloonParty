@@ -29,7 +29,7 @@ namespace BalloonParty.Shared.SceneLight
         [SerializeField] private Light2DSettings _settings;
 
         [Tooltip("Overlay sorting — above all gameplay, below UI.")]
-        [SerializeField] private string _sortingLayerName = "Sky";
+        [SerializeField] private string _sortingLayerName = "Default";
         [SerializeField] private int _sortingOrder = 32000;
 
         private static int _overlayLayer = -1;
@@ -249,11 +249,9 @@ namespace BalloonParty.Shared.SceneLight
         // so SO knobs stay live-tunable in play mode.
         private void PushParameters()
         {
-            // The smear now derives its march direction PER-FRAGMENT from the light field, so
-            // the service pushes only the scalars that turn a unit direction into a UV step:
-            // the world→UV scale (tap distance over view height) and the aspect that corrects
-            // X. Camera-only — no owner read here now that direction comes from the field; the
-            // shader's field-off fallback reads the flat global direction the owner publishes.
+            // The gather takes its march direction at each pixel from the light field, so only the
+            // scalars that turn a unit direction into a UV step go up: the world→UV scale (tap
+            // distance over view height) and the aspect that corrects X.
             var worldHeight = _camera.orthographicSize * 2f;
             var stepWorld = _settings.SmearDistance / TapCount;
             _smearMaterial.SetFloat(TapStepScaleId, stepWorld / worldHeight);
@@ -271,12 +269,10 @@ namespace BalloonParty.Shared.SceneLight
             _overlayMaterial.SetFloat(ShadowStrengthId,
                 Mathf.Clamp01(_settings.ShadowStrength * ShadowStrengthScale));
 
-            // Intensity coupling now lives per-fragment in the overlay via the field magnitude,
-            // not here: bounce scales by the absolute local magnitude (field-off that equals
-            // the global intensity, reproducing the old "_bounceStrength * intensity"), so we
-            // push _bounceStrength RAW to avoid double-applying intensity. The reference feeds
-            // the overlay's relative shadow coupling — field-off (magnitude == reference) it
-            // resolves to 1, leaving the authored shadow strength bit-identical to today.
+            // The overlay scales the bounce by how much light falls at each pixel, the main light's
+            // included, so the strength goes up without it. The shadow is scaled by that light over
+            // the main light's, the reference: 1 where no local light falls, which leaves the
+            // shadow at its own strength.
             _overlayMaterial.SetFloat(BounceStrengthId, _settings.BounceStrength);
             _overlayMaterial.SetFloat(MagnitudeRefId, Mathf.Max(AmbientLight.Intensity, 1e-4f));
 

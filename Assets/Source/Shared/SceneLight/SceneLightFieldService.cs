@@ -91,7 +91,7 @@ namespace BalloonParty.Shared.SceneLight
             _settings = settings;
         }
 
-        void IDisposable.Dispose()
+        public void Dispose()
         {
             Shader.SetGlobalFloat(FieldOnId, 0f);
             _fieldOn = false;
@@ -183,8 +183,9 @@ namespace BalloonParty.Shared.SceneLight
         /// again — the caller owns the light's whole on/off/animate lifecycle.</summary>
         public IDisposable RegisterLight(Light light)
         {
-            _lights.Add(new Registration(light));
-            return new LightRegistrationHandle(this, light);
+            var registration = new Registration(this, light);
+            _lights.Add(registration);
+            return registration;
         }
 
         /// <summary>Fire-and-forget one-shot flash of a point light — see <see cref="Flash(Light,float)"/>.
@@ -201,7 +202,7 @@ namespace BalloonParty.Shared.SceneLight
         {
             if (seconds > 0f)
             {
-                _lights.Add(new Registration(light, seconds));
+                _lights.Add(new Registration(this, light, seconds));
             }
         }
 
@@ -212,18 +213,11 @@ namespace BalloonParty.Shared.SceneLight
             _dirty = true;
         }
 
-        private void Unregister(Light light)
+        private void Unregister(Registration registration)
         {
-            for (var i = _lights.Count - 1; i >= 0; i--)
+            if (_lights.Remove(registration))
             {
-                if (_lights[i].Light != light)
-                {
-                    continue;
-                }
-
-                _lights.RemoveAt(i);
                 _dirty = true;
-                return;
             }
         }
 
@@ -232,7 +226,7 @@ namespace BalloonParty.Shared.SceneLight
         {
             for (var i = _lights.Count - 1; i >= 0; i--)
             {
-                if (_lights[i].HasEnded(deltaTime))
+                if (_lights[i].HasEnded(deltaTime, _resources.IsReady))
                 {
                     _lights.RemoveAt(i);
                     _dirty = true;
@@ -304,7 +298,7 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         // Compares the freshly built batch against the one last sent to the GPU, tolerant of deltas the
-        // field's own texel resolution can't resolve — see the field-level epsilons computed in Start.
+        // field's own texel resolution can't resolve — see the field-level epsilons computed in Cover.
         // Plain loop, no LINQ/allocation: this runs every tick the cadence gate passes.
         private bool BatchUnchanged(int count)
         {
@@ -425,33 +419,40 @@ namespace BalloonParty.Shared.SceneLight
             _renderedCount = -1;
         }
 
-        private sealed class Registration
+        // One light turned on: for as long as its caller keeps it, or for a flash's seconds.
+        private sealed class Registration : IDisposable
         {
+            private readonly SceneLightFieldService _service;
             private readonly bool _isFlash;
 
             private float _secondsLeft;
             private bool _started;
-
-            // Another version than the light's: never drawn.
+            private bool _drawn;
             private int _drawnVersion;
 
             public Light Light { get; }
-            public bool HasChanged => _drawnVersion != Light.Version;
+            public bool HasChanged => !_drawn || _drawnVersion != Light.Version;
 
-            public Registration(Light light)
+            public Registration(SceneLightFieldService service, Light light)
             {
+                _service = service;
                 Light = light;
-                _drawnVersion = light.Version - 1;
             }
 
-            public Registration(Light light, float seconds) : this(light)
+            public Registration(SceneLightFieldService service, Light light, float seconds) : this(service, light)
             {
                 _isFlash = true;
                 _secondsLeft = seconds;
             }
 
-            // A flash's time starts after the first frame it can be drawn in, so a long frame can't end it unseen.
-            public bool HasEnded(float deltaTime)
+            public void Dispose()
+            {
+                _service.Unregister(this);
+            }
+
+            // A flash's time starts after the first frame it can be drawn in, and it stays until it has been drawn, so
+            // neither a long frame nor the wait between renders can end it unseen.
+            public bool HasEnded(float deltaTime, bool canBeDrawn)
             {
                 if (!_isFlash)
                 {
@@ -465,33 +466,13 @@ namespace BalloonParty.Shared.SceneLight
                 }
 
                 _secondsLeft -= deltaTime;
-                return _secondsLeft <= 0f;
+                return _secondsLeft <= 0f && (_drawn || !canBeDrawn);
             }
 
             public void MarkDrawn()
             {
+                _drawn = true;
                 _drawnVersion = Light.Version;
-            }
-        }
-
-        /// <summary>Lightweight disposable that calls Unregister directly — avoids the closure +
-        /// AnonymousDisposable allocation from <c>Disposable.Create</c>.</summary>
-        private sealed class LightRegistrationHandle : IDisposable
-        {
-            private SceneLightFieldService _service;
-            private Light _light;
-
-            public LightRegistrationHandle(SceneLightFieldService service, Light light)
-            {
-                _service = service;
-                _light = light;
-            }
-
-            public void Dispose()
-            {
-                _service?.Unregister(_light);
-                _service = null;
-                _light = null;
             }
         }
     }

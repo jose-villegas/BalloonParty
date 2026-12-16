@@ -134,7 +134,7 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         // Directions live in G/B as signed 2D vectors (0.5-biased), so the field wants half-float
-        // precision where supported — the same reasoning as the disturbance field's displacement channels.
+        // precision where supported.
         private static RenderTextureFormat FieldFormat =>
             SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.ARGBHalf)
                 ? RenderTextureFormat.ARGBHalf

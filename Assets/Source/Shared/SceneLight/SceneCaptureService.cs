@@ -110,11 +110,7 @@ namespace BalloonParty.Shared.SceneLight
 
         private void OnDestroy()
         {
-            if (_texture != null)
-            {
-                _texture.Release();
-                Destroy(_texture);
-            }
+            ReleaseTexture();
         }
 
         /// <summary>Puts the capture <paramref name="share" /> (0 to 1) of the way to its next render, so effects that
@@ -197,11 +193,7 @@ namespace BalloonParty.Shared.SceneLight
                 return;
             }
 
-            if (_texture != null)
-            {
-                _texture.Release();
-                Destroy(_texture);
-            }
+            ReleaseTexture();
 
             // URP's RenderGraph rejects depthless camera output textures; 2D content never
             // samples the depth, but the attachment still has to exist.
@@ -223,6 +215,23 @@ namespace BalloonParty.Shared.SceneLight
 
             _captureCamera.targetTexture = _texture;
             Shader.SetGlobalTexture(CaptureTexId, _texture);
+        }
+
+        // The camera lets go of it first: Unity logs an error for releasing a camera's target.
+        private void ReleaseTexture()
+        {
+            if (_texture == null)
+            {
+                return;
+            }
+
+            if (_captureCamera != null)
+            {
+                _captureCamera.targetTexture = null;
+            }
+
+            _texture.Release();
+            CoreUtils.Destroy(_texture);
         }
     }
 }

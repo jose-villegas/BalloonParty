@@ -57,7 +57,7 @@ float ShadowLightFade()
     return _SceneLightColor.a > 0.5 ? saturate(_SceneLightIntensity) : 1.0;
 }
 
-// World XY → field UV, clamped so anything outside the play-area rectangle reads the edge texel
+// World XY → field UV, clamped so anything outside the rectangle it covers reads the edge texel
 // rather than wrapping. Guards a zero-size field (before bounds are pushed) to a safe centre.
 float2 SceneLightFieldUV(float2 worldPos)
 {
@@ -66,7 +66,7 @@ float2 SceneLightFieldUV(float2 worldPos)
 }
 
 // Raw field taps. The LOD variant is for vertex-stage consumers (orbit accessories, per-object
-// spec anchors) that can't use gradient-based tex2D — target 3.5, the SpeckField VTF precedent.
+// spec anchors) that can't use gradient-based tex2D (target 3.5).
 float4 SceneLightFieldSample(float2 worldPos)
 {
     return tex2D(_SceneLightTex, SceneLightFieldUV(worldPos));
@@ -136,7 +136,7 @@ float2 SceneLightLocalDirectionAtLOD(float2 worldPos, out float weightOut)
 // sample point, which normalize() turns into an instant flip instead of a smooth swing. The functions
 // below never normalize: they return a FLOW whose magnitude IS the confidence in its direction (0 = no
 // defined direction, reads as "at rest" — not a coin-flip), so a consumer that scales its response by
-// that magnitude (see SpriteLightDriven) fades smoothly THROUGH the cancellation instead of
+// that magnitude fades smoothly THROUGH the cancellation instead of
 // teleporting across it.
 
 // Shared tap set behind SceneLightFlowAtLOD / SceneLightLocalFlowAtLOD: the field's raw GB decode

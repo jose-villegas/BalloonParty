@@ -13,7 +13,7 @@ Shader "Hidden/BalloonParty/SceneLightAccumulate"
     // two coloured lights, and a colour that fades with the light's own falloff. The tag in the field's A
     // can't do that: a tag can't be filtered, so its regions end on texel edges.
     //
-    // Mirrors Grid/DisturbanceStampBatched: up to 32 lights per blit, aspect-corrected radial falloff,
+    // Up to 32 lights per blit, aspect-corrected radial falloff,
     // (tag+1)/16 encoding. With _StampCount = 0 both loops are skipped: the field is the pure
     // rest state and the colour map is empty.
     Properties

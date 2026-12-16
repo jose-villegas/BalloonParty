@@ -41,7 +41,7 @@ namespace BalloonParty.Tests.SceneLight
         [TearDown]
         public void TearDown()
         {
-            ((System.IDisposable)_field)?.Dispose();
+            _field?.Dispose();
             Object.DestroyImmediate(_settings);
         }
 
@@ -234,7 +234,7 @@ namespace BalloonParty.Tests.SceneLight
         public void MoreLightsThanFit_DropsTheLast_AndWarnsOnce()
         {
             _settings.MaxLights = 2;
-            ((System.IDisposable)_field).Dispose();
+            _field.Dispose();
             _field = CreateField();
             LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("more than 2 lights"));
 
@@ -304,6 +304,44 @@ namespace BalloonParty.Tests.SceneLight
 
             Tick(3f, 3f);
             Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        [Test]
+        public void AFlash_IsDrawn_WhenItEndsBeforeTheFieldsNextRender()
+        {
+            _settings.FieldFrameInterval = 60;
+            Tick(1f, 1f);
+            _field.Flash(Vector3.zero, 1.5f, 2f, 0.1f);
+
+            Tick(0.3f, 0.3f);
+            Tick(0.3f, 0.3f);
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f), "still waiting for the render");
+
+            Tick(0.4f, 0.4f);
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "drawn, though its time is over");
+
+            Tick(1f, 1f);
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        [Test]
+        public void ARegistration_TurnsItselfOff_NotAnotherOfTheSameLight()
+        {
+            var light = new Light(Vector3.zero, 1.5f, 2f);
+            var registration = _field.RegisterLight(light);
+            _field.Flash(light, 0.1f);
+            Tick(1f, 1f);
+
+            registration.Dispose();
+            Tick(1f, 1f);
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f), "both are over");
+
+            var old = _field.RegisterLight(light);
+            _field.ClearLights();
+            _field.RegisterLight(light);
+            old.Dispose();
+            Tick(1f, 1f);
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "the one registered after the clear is on");
         }
 
         [Test]

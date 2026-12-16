@@ -10,8 +10,9 @@ namespace BalloonParty.Shared.SceneLight
         private static readonly int ColorId = Shader.PropertyToID("_SceneLightColor");
         private static readonly int IntensityId = Shader.PropertyToID("_SceneLightIntensity");
 
-        /// <summary>How bright it is: 1 leaves the picture as it was drawn.</summary>
-        public static float Intensity => Shader.GetGlobalFloat(IntensityId);
+        /// <summary>How bright it is: 1, which it is until it is first set, leaves the picture as it was drawn.</summary>
+        public static float Intensity =>
+            Shader.GetGlobalColor(ColorId).a > 0.5f ? Shader.GetGlobalFloat(IntensityId) : 1f;
 
         /// <param name="direction">Toward the light: shadows fall the other way.</param>
         /// <param name="color">Its colour; the alpha is ignored.</param>

@@ -10,7 +10,7 @@
 //   LIGHT2D_NEUTRAL_COLOR(worldPos, background)  the colour the bounce is measured against there: scenery that
 //     looks like it gets no tint. Without it, the camera's background colour.
 //   LIGHT2D_MAX_LIFT(magnitude)  the most the overlay may multiply the frame by, where that much light falls.
-//     Without it, no limit.
+//     Without it, no limit but the target's own.
 
 #include "UnityCG.cginc"
 #include "SceneLightField.cginc"

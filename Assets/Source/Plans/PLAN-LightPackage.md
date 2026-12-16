@@ -86,10 +86,11 @@ This game has one still camera and one colour setup. Most 2D games don't.
 | Gap | Why | Fix |
 |---|---|---|
 | **A moving camera** | The field is a rectangle centred on the world origin, and the bounce light uses the previous frame's copy, so scrolling would slide the light off its objects | The field follows the camera in whole-texel steps. Each copy remembers the area it covers, with a margin, and the overlay samples it by world position, so a late copy still lines up |
-| **Linear colour** | The game is in Gamma; new projects start in Linear | Create the textures for the active colour space, and tune defaults in both |
+| **More lights than the 32 drawn** | They are taken in the order they were turned on, so far lamps can use up the places of the near ones | Skip a light that doesn't reach the field's area before counting |
+| **Linear colour** | The game is in Gamma; new projects start in Linear | Create the textures for the active colour space, send the lights' colours converted as the main light's is, and tune defaults in both |
 | **Same reach in both quality modes** | The step between samples assumes 8 of them, and the low-cost mode takes 5, so it reaches about two thirds as far (0.42 against 0.67 world units at this game's settings) | Set the step from the number of samples taken |
 | **HDR glow** | The copy is 8-bit, so a light brighter than white bounces as white | An optional HDR copy, with coverage still in alpha |
-| **Setup** | Layers, a sorting layer called *Sky*, shader references and a settings asset are all set by hand | One *Add to Camera* action that sets safe defaults and says what is wrong |
+| **Setup** | Layers, a sorting layer called *Sky*, shader references and a settings asset are all set by hand, and a component added from code turns itself off for want of its settings | Settings that can be set from code, and one *Add to Camera* action that sets safe defaults and says what is wrong |
 | **Edit mode** | The light shows only in play mode | Preview in the Scene and Game views |
 | **Buyers' own shaders** | There is only the include file | Ready sprite and particle materials, and Shader Graph nodes |
 | **Several cameras** | Everything is one set of globals | One lit camera at a time in version 1, stated in the description |
@@ -155,7 +156,12 @@ ending, where shadow and bounce land), and takes everything of the game as a pla
 
 1. Create the package repository with the usual layout: `Runtime`, `Editor`, `ShaderLibrary`, `Shaders`, `Tests`,
    `Samples~`, `Documentation~`.
-2. Rename to the package's namespace and `_BL2D_` shader globals; the wrapper maps the old names.
+2. Rename to the package's namespace and `_BL2D_` shader globals; the wrapper maps the old names. The scene capture's
+   texture gets a place in the library too: `DiscoBall.shader` and `UnbreakableBalloon.shader` declare it themselves,
+   and would read an empty one after the rename with no error. Names held as strings change with it, in
+   `Editor/Staging/FrameBreakdown.cs`, `Editor/Maps/GameRenderMapsWindow.cs`, `Tools/art/shatter`, `Tools/gi` and the
+   tests.
+   `Light` and `Light2DSettings` get names that don't read as Unity's own `Light` and `Light2D`.
 3. The game takes the package by version tag, as it does the `com.sharedkit` ones.
 
 **Done when** the game's tests pass, the pictures still match, and a tablet run costs the same as before.

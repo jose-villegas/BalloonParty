@@ -1,6 +1,6 @@
 Shader "Hidden/BalloonParty/SceneLightGradient"
 {
-    // Pass 3 of the light-field chain (see @ref plan_lighting "Milestone 3"): recomputes the GB
+    // The light field's second pass: recomputes the GB
     // direction from the R magnitude field. The gradient of R points toward INCREASING brightness =
     // toward the source, which is exactly the toward-light convention the rest of the system uses;
     // this is what makes area lights (paint brightness only) get plausible directions for free.
