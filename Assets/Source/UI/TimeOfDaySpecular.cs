@@ -1,5 +1,5 @@
+using BalloonParty.Shared.TimeOfDay;
 using System.Collections.Generic;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;

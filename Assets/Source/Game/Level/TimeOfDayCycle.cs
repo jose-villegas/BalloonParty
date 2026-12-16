@@ -2,7 +2,7 @@ using System;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Game.Run;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using UniRx;
 using UnityEngine;
 using VContainer.Unity;

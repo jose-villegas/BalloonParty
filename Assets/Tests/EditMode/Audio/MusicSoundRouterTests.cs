@@ -5,7 +5,7 @@ using BalloonParty.Game.Danger;
 using BalloonParty.Game.Flight;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using MessagePipe;
 using NSubstitute;
 using NUnit.Framework;

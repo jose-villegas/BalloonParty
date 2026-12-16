@@ -9,7 +9,6 @@ using BalloonParty.Game.Score;
 using BalloonParty.Projectile;
 using BalloonParty.Projectile.Model;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Actor;
 using MessagePipe;
@@ -17,6 +16,7 @@ using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;
 using BalloonParty.Configuration.Palette;
+using BalloonParty.Shared.TimeOfDay;
 
 namespace BalloonParty.Tests.Game
 {

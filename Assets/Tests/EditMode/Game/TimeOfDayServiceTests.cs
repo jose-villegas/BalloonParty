@@ -1,5 +1,5 @@
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;

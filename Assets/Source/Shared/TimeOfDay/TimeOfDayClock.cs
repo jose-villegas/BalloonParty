@@ -6,7 +6,7 @@ using UniRx;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Shared.TimeOfDay
 {
     /// <summary>
     ///     Night-mode <see cref="TimeOfDaySource.Realtime"/> driver: rotates the ambient light direction

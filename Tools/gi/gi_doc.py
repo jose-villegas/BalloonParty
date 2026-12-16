@@ -69,7 +69,7 @@ PASSES = {
 
 REFLECT = r'''
 var bf = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var svcType = System.Type.GetType("BalloonParty.Display.ScreenSpaceLightService, BalloonParty.Runtime");
+var svcType = System.Type.GetType("BalloonParty.Shared.SceneLight.ScreenSpaceLightService, BalloonParty.SceneLight");
 var svc = UnityEngine.Object.FindFirstObjectByType(svcType);
 var light = svcType.GetField("_settings", bf).GetValue(svc);
 '''

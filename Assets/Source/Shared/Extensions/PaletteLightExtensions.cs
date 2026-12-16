@@ -1,7 +1,7 @@
 using BalloonParty.Configuration.Palette;
-using BalloonParty.Shared.Extensions;
+using BalloonParty.Shared.SceneLight;
 
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Shared.Extensions
 {
     internal static class PaletteLightExtensions
     {

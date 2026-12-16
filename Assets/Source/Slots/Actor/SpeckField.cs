@@ -9,7 +9,6 @@ using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using MessagePipe;
 using UnityEngine;

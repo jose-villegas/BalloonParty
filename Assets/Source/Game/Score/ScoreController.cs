@@ -5,7 +5,7 @@ using BalloonParty.Game.Level;
 using BalloonParty.Game.Run;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using BalloonParty.Slots.Capabilities;
 using MessagePipe;
 using UniRx;

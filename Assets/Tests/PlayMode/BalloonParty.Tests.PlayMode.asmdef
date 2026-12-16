@@ -5,6 +5,7 @@
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "BalloonParty.Runtime",
+        "BalloonParty.SceneLight",
         "VContainer",
         "UniRx",
         "UniTask",

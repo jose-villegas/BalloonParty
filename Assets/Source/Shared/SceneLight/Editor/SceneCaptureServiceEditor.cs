@@ -1,8 +1,7 @@
-using BalloonParty.Display;
 using UnityEditor;
 using UnityEngine;
 
-namespace BalloonParty.Editor
+namespace BalloonParty.Shared.SceneLight.Editor
 {
     /// <summary>
     ///     Live play-mode preview of the shared scene-capture RT on the
@@ -30,7 +29,7 @@ namespace BalloonParty.Editor
             {
                 EditorGUILayout.HelpBox(
                     Application.isPlaying
-                        ? "No capture yet — it renders once a consumer acquires it (e.g. spawn an Unbreakable)."
+                        ? "No capture yet — it renders once something acquires it."
                         : "Capture preview is available in play mode.",
                     MessageType.Info);
                 return;

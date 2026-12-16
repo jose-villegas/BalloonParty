@@ -1,4 +1,4 @@
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using UnityEngine;
 using UnityEngine.UI;
 using VContainer;

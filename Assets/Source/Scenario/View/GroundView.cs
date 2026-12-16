@@ -4,6 +4,7 @@ using BalloonParty.Configuration.Level;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Rendering;
+using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
 using UniRx;
 using UnityEngine;

@@ -1,11 +1,10 @@
-using BalloonParty.Shared.Diagnostics;
 using UnityEngine;
 
 namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>Holds the scene-light field's GPU resources (two ping-pong RTs, the smaller colour map, and the
     /// accumulate/gradient materials) and the blit-and-swap, separate from
-    /// <see cref="SceneLightFieldService"/>'s per-tick logic — mirrors DisturbanceFieldResources.</summary>
+    /// <see cref="SceneLightFieldService"/>'s per-tick logic.</summary>
     internal class SceneLightFieldResources
     {
         private const int FieldPass = 0;
@@ -24,8 +23,8 @@ namespace BalloonParty.Shared.SceneLight
 
         public RenderTexture FieldTexture => _readFromA ? _fieldA : _fieldB;
 
-        /// <summary>What colour the local light is at each point: the tagged lights' blended palette colour times
-        /// alpha, alpha the share of the local light that is tagged. Bound globally as <c>_SceneLightColorTex</c>.</summary>
+        /// <summary>What colour the local light is at each point: the coloured lights' blended colour times alpha,
+        /// alpha the share of the local light that has a colour of its own. Bound globally as <c>_SceneLightColorTex</c>.</summary>
         public RenderTexture ColorTexture => _color;
         public Material AccumulateMaterial => _accumulateMaterial;
         public Material GradientMaterial => _gradientMaterial;
@@ -126,7 +125,7 @@ namespace BalloonParty.Shared.SceneLight
             var shader = serialized != null ? serialized : Shader.Find(shaderName);
             if (shader == null)
             {
-                Log.Error("SceneLightField", $"shader '{shaderName}' not found (assign it on the " +
+                Debug.LogError($"[SceneLightField] shader '{shaderName}' not found (assign it on the " +
                                "light settings asset for device builds) — the light field will not run.");
                 return null;
             }

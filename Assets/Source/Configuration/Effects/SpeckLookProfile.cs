@@ -1,6 +1,5 @@
 using System;
 using BalloonParty.Configuration.Palette;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using UnityEngine.Serialization;
 

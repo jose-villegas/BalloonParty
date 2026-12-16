@@ -8,11 +8,11 @@ namespace BalloonParty.Shared.SceneLight
     ///     is on: the field draws itself again when one has changed. It has no decay of its own; a fade is the caller
     ///     animating <see cref="Intensity" />.
     /// </summary>
-    internal sealed class Light
+    public sealed class Light
     {
-        internal const float DefaultRadius = 1.5f;
-        internal const float DefaultIntensity = 2f;
-        internal const float DefaultFalloffPower = 2f;
+        public const float DefaultRadius = 1.5f;
+        public const float DefaultIntensity = 2f;
+        public const float DefaultFalloffPower = 2f;
 
         private Vector3 _position;
         private Vector3 _endPosition;
@@ -23,7 +23,7 @@ namespace BalloonParty.Shared.SceneLight
         private LightTint _tint;
 
         /// <summary>Where the light is in the world: the centre of a point light, one end of a beam.</summary>
-        internal Vector3 Position
+        public Vector3 Position
         {
             get => _position;
             set
@@ -37,7 +37,7 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         /// <summary>A beam's other end; the same as <see cref="Position" /> for a point light.</summary>
-        internal Vector3 EndPosition
+        public Vector3 EndPosition
         {
             get => _endPosition;
             set
@@ -52,7 +52,7 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>How far the light reaches: a point light's radius, or a beam's half-width at
         /// <see cref="Position" />.</summary>
-        internal float Radius
+        public float Radius
         {
             get => _radius;
             set => Set(ref _radius, value);
@@ -60,14 +60,14 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>A beam's half-width at <see cref="EndPosition" />: apart from <see cref="Radius" /> it tapers the
         /// beam, the width running evenly from one to the other.</summary>
-        internal float EndRadius
+        public float EndRadius
         {
             get => _endRadius;
             set => Set(ref _endRadius, value);
         }
 
         /// <summary>How much light it adds at its centre or along its axis.</summary>
-        internal float Intensity
+        public float Intensity
         {
             get => _intensity;
             set => Set(ref _intensity, value);
@@ -75,14 +75,14 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>The falloff's exponent, (1 - distance / radius) ^ power: 1 is a straight line, higher is tighter
         /// with a longer tail.</summary>
-        internal float FalloffPower
+        public float FalloffPower
         {
             get => _falloffPower;
             set => Set(ref _falloffPower, value);
         }
 
         /// <summary>The light's colour and tag; the default is the main light's colour.</summary>
-        internal LightTint Tint
+        public LightTint Tint
         {
             get => _tint;
             set
@@ -98,7 +98,7 @@ namespace BalloonParty.Shared.SceneLight
         /// <summary>Goes up with every change, so the field can tell it has something to draw.</summary>
         internal int Version { get; private set; }
 
-        internal Light(Vector3 position, float radius = DefaultRadius, float intensity = DefaultIntensity,
+        public Light(Vector3 position, float radius = DefaultRadius, float intensity = DefaultIntensity,
             LightTint tint = default, float falloffPower = DefaultFalloffPower)
         {
             _position = position;
@@ -112,7 +112,7 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>A beam between two world points, <paramref name="radius" /> its half-width, bright along its axis and
         /// fading to the sides. <paramref name="endRadius" /> tapers it.</summary>
-        internal static Light Segment(Vector3 start, Vector3 end, float radius = DefaultRadius,
+        public static Light Segment(Vector3 start, Vector3 end, float radius = DefaultRadius,
             float intensity = DefaultIntensity, LightTint tint = default, float falloffPower = DefaultFalloffPower,
             float? endRadius = null)
         {

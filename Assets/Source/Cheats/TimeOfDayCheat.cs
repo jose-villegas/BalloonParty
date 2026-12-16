@@ -2,7 +2,7 @@
 
 using System.Collections.Generic;
 using BalloonParty.Configuration.Effects;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using UnityEngine;
 
 namespace BalloonParty.Cheats

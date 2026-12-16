@@ -1,4 +1,4 @@
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using NUnit.Framework;
 
 namespace BalloonParty.Tests.Game

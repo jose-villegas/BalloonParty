@@ -1,7 +1,7 @@
 using System.Reflection;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Game.Level;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using NSubstitute;
 using NUnit.Framework;
 using UniRx;

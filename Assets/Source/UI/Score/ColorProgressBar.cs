@@ -14,7 +14,7 @@ using UnityEngine.UI;
 using VContainer;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Configuration.Cinematics;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 
 namespace BalloonParty.UI.Score
 {

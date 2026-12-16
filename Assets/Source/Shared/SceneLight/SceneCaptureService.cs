@@ -1,10 +1,8 @@
-using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-namespace BalloonParty.Display
+namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>Shared low-res scene capture, bound globally as <c>_SceneCaptureTex</c>.</summary>
     [RequireComponent(typeof(Camera))]
@@ -15,7 +13,7 @@ namespace BalloonParty.Display
         [SerializeField] private Light2DSettings _settings;
 
         [Tooltip("Layers the capture renders. Consumers sampling the capture should exclude " +
-                 "their own layer to avoid feedback (e.g. the Unbreakable's chrome).")]
+                 "their own layer to avoid feedback.")]
         [SerializeField] private LayerMask _capturedLayers;
 
         [Header("Background")]
@@ -36,20 +34,20 @@ namespace BalloonParty.Display
         private float _captureAccumulator;
         private bool _volumesFrozen;
 
-        internal RenderTexture CaptureTexture => _texture;
+        public RenderTexture CaptureTexture => _texture;
 
         // Bumped once per unique capture; consumers gate rebuild work on this instead of
         // re-deriving from their own cadence.
-        internal int ContentVersion { get; private set; }
+        public int ContentVersion { get; private set; }
 
         /// <summary>The share of the screen's resolution the capture starts from, before its downscale.</summary>
-        internal float ResolutionScale { get; set; } = 1f;
+        public float ResolutionScale { get; set; } = 1f;
 
         /// <summary>How many times longer than its settings say it waits between captures.</summary>
-        internal float RefreshScale { get; set; } = 1f;
+        public float RefreshScale { get; set; } = 1f;
 
         /// <summary>Stops capturing; the last capture stays.</summary>
-        internal bool Paused { get; set; }
+        public bool Paused { get; set; }
 
         private void Awake()
         {
@@ -57,13 +55,13 @@ namespace BalloonParty.Display
 
             if (_capturedLayers.value == 0)
             {
-                Log.Warn("SceneCapture", "captured layers mask is empty — " +
+                Debug.LogWarning("[SceneCapture] captured layers mask is empty — " +
                                  "consumers will sample nothing.", this);
             }
 
             if (_settings == null)
             {
-                Log.Warn("SceneCapture", "no light settings assigned. Disabling.", this);
+                Debug.LogWarning("[SceneCapture] no light settings assigned. Disabling.", this);
                 enabled = false;
                 return;
             }
@@ -99,14 +97,12 @@ namespace BalloonParty.Display
                 EnsureTexture();
                 _captureCamera.orthographicSize = _mainCamera.orthographicSize;
 
-                // Re-matched per capture, not just at setup: the main camera's background is now
-                // live-tinted by the scene light (CameraBackgroundTint), and the GI measures its
-                // ambient against this clear colour — a stale value would break its neutrality.
+                // Matched for every capture, as the main camera's background may change: the bounce light
+                // measures against this clear colour, and an old one would tint an empty scene.
                 ApplyBackgroundColor();
                 _captureAccumulator -= captureInterval;
 
-                // The scenario's grade animates the main camera's volumes; this one post-processes nothing.
-                _volumesFrozen = _volumesFrozen || CameraVolumes.TryFreeze(_captureCamera);
+                FreezeVolumes();
             }
 
             _captureCamera.enabled = shouldRender;
@@ -123,17 +119,17 @@ namespace BalloonParty.Display
 
         /// <summary>Puts the capture <paramref name="share" /> (0 to 1) of the way to its next render, so effects that
         /// render on a timer can be spread over different frames.</summary>
-        internal void SetRenderPhase(float share)
+        public void SetRenderPhase(float share)
         {
             _captureAccumulator = share * CaptureInterval();
         }
 
-        internal void Acquire()
+        public void Acquire()
         {
             _consumers++;
         }
 
-        internal void Release()
+        public void Release()
         {
             _consumers = Mathf.Max(0, _consumers - 1);
         }
@@ -163,6 +159,17 @@ namespace BalloonParty.Display
             // Runtime-created cameras carry no serialized URP data; GetUniversalAdditionalCameraData adds it.
             var cameraData = _captureCamera.GetUniversalAdditionalCameraData();
             cameraData.renderPostProcessing = false;
+        }
+
+        // Stops URP rebuilding the volume stack of a camera that post-processes nothing. The switch builds the stack
+        // once, so it needs the volume manager, which isn't up yet in Awake: tried before each render until it is done.
+        private void FreezeVolumes()
+        {
+            if (!_volumesFrozen && VolumeManager.instance.isInitialized)
+            {
+                _captureCamera.SetVolumeFrameworkUpdateMode(VolumeFrameworkUpdateMode.ViaScripting);
+                _volumesFrozen = true;
+            }
         }
 
         private void ApplyBackgroundColor()

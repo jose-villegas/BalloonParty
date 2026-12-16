@@ -1,6 +1,7 @@
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Display;
+using BalloonParty.Shared.SceneLight;
 using UniRx;
 using UnityEngine;
 using VContainer;

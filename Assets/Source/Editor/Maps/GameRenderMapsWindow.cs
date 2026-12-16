@@ -4,6 +4,7 @@ using System.Linq;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Display;
 using BalloonParty.EditorUI.Utilities;
+using BalloonParty.Shared.SceneLight;
 using UnityEditor;
 using UnityEngine;
 

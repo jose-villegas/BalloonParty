@@ -1,3 +1,4 @@
+using BalloonParty.Shared.TimeOfDay;
 namespace BalloonParty.Configuration.Level
 {
     internal interface ISpawnClockSettings

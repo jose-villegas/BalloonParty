@@ -4,7 +4,7 @@ using BalloonParty.Game.Flight;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using MessagePipe;
 using UniRx;
 using UnityEngine;

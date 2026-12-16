@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Shared.TimeOfDay
 {
     /// <summary>Read surface for the LIVE ambient scene light — the current time-of-day state the
     /// runtime owner (<see cref="TimeOfDayService"/>) drives and publishes as shader globals.

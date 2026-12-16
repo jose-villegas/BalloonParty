@@ -58,7 +58,6 @@ using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Thermal;
 using BalloonParty.Slots.Actor;

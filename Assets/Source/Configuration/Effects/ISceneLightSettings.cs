@@ -1,11 +1,12 @@
+using BalloonParty.Shared.TimeOfDay;
 using UnityEngine;
 
 namespace BalloonParty.Configuration.Effects
 {
     /// <summary>Read-only ambient/main scene-light configuration — direction, colour, intensity.
     /// Replaces the former per-scene <c>SceneLightService</c> MonoBehaviour (see @ref plan_lighting).
-    /// The globals are pushed by <see cref="BalloonParty.Shared.SceneLight.TimeOfDayService"/>, which
-    /// also exposes the live values via <see cref="BalloonParty.Shared.SceneLight.ISceneLightRuntime"/>.</summary>
+    /// The globals are pushed by <see cref="BalloonParty.Shared.TimeOfDay.TimeOfDayService"/>, which
+    /// also exposes the live values via <see cref="BalloonParty.Shared.TimeOfDay.ISceneLightRuntime"/>.</summary>
     internal interface ISceneLightSettings
     {
         /// <summary>Normalized toward-the-light vector (screen/world XY, +y up). Shadows extend the

@@ -657,6 +657,19 @@ namespace BalloonParty.Foo
 }
 """, [5], internal=["DiscoWave"])
 
+_PUBLIC_CLASS = """\
+namespace BalloonParty.Foo
+{
+    public sealed class Thing
+    {
+    }
+}
+"""
+expect_lines("public-visibility: a public class of the game is flagged", "public-visibility", _PUBLIC_CLASS, [3],
+             internal=["Other"], editor_names=[], mono=[])
+expect_lines("public-visibility: one in an assembly of its own is not", "public-visibility", _PUBLIC_CLASS, [],
+             path="Shared/SceneLight/Thing.cs", internal=["Other"], editor_names=[], mono=[])
+
 
 def main():
     print("style_audit tests\n")

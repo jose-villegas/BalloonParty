@@ -1,4 +1,4 @@
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Configuration.Effects
 {
     /// <summary>How a consumer reads the scene light. Values match the shader convention the light
     /// helpers branch on (Full = 0, Ambient = 1, Local = 2).</summary>

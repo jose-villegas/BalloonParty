@@ -1,6 +1,6 @@
 using System;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
+using BalloonParty.Shared.TimeOfDay;
 using BalloonParty.UI.Binding;
 using UniRx;
 using UnityEngine;

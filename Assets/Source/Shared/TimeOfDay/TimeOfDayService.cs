@@ -1,9 +1,10 @@
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Extensions;
+using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Shared.TimeOfDay
 {
     /// <summary>
     ///     Owns the LIVE ambient scene light and is the only one to set it

@@ -3,6 +3,7 @@
     "rootNamespace": "BalloonParty.Editor",
     "references": [
         "BalloonParty.Runtime",
+        "BalloonParty.SceneLight",
         "NaughtyAttributes.Core",
         "NaughtyAttributes.Editor",
         "Unity.2D.Sprite.Editor",

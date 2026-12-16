@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using BalloonParty.Configuration.CardReveal;
 using BalloonParty.Game;
+using BalloonParty.Shared.SceneLight;
 using BalloonParty.UI;
 using BalloonParty.UI.CardReveal;
 using BalloonParty.UI.HeadsUp;

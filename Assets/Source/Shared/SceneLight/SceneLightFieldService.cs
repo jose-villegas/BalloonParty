@@ -1,18 +1,15 @@
 using System;
 using System.Collections.Generic;
-using BalloonParty.Shared.Diagnostics;
 using UnityEngine;
 
 namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>
-    ///     Owns the scene-light FIELD — a small screen/world-space RT (the disturbance-field
-    ///     architecture applied to light, see @ref plan_lighting "Milestone 3"). The field is purely
-    ///     LOCAL: it carries only what registered lights stamp (R = local boost, GB = local direction
-    ///     weight, A = tag). The ambient (direction/colour/intensity) is owned and pushed by
-    ///     <see cref="TimeOfDayService"/>; consumers combine that local + ambient in-shader. A render runs two
-    ///     passes between a pair of textures: <b>accumulate</b> writes every registered light's cone into R
-    ///     (tagging A), then <b>gradient</b> writes the local direction into GB.
+    ///     Draws the light FIELD: a small texture over the part of the world in view that holds what the lights turned
+    ///     on add to the main one (R = how much light, GB = which way it comes from, A = the strongest tagged light's
+    ///     tag), with a smaller one for their colours. The main light isn't in it (see <see cref="AmbientLight" />);
+    ///     the shaders put the two together. A render is two passes: <b>accumulate</b> writes every light's cone into
+    ///     R and A, then <b>gradient</b> works the direction out of R into GB.
     ///
     ///     Lights are STATE, not events: a caller <see cref="RegisterLight"/>s a <see cref="Light"/> to
     ///     turn it on and disposes the registration to turn it off. The service re-renders only when a light
@@ -24,7 +21,7 @@ namespace BalloonParty.Shared.SceneLight
     ///     for the RT to resolve (sub-texel drift, a converged fade tail) — so "changed" means changed by
     ///     more than the field's own resolution, not merely written.
     /// </summary>
-    internal class SceneLightFieldService : IDisposable
+    public class SceneLightFieldService : IDisposable
     {
         // The accumulate shader's MAX_STAMPS: the compile-time size of its stamp arrays, so the batch
         // arrays here match it and the configured MaxLights is clamped to it (raising the runtime cap past
@@ -83,13 +80,13 @@ namespace BalloonParty.Shared.SceneLight
         // ever populated the _rendered* arrays.
         private int _renderedCount = -1;
 
-        internal RenderTexture FieldTexture => _resources.FieldTexture;
+        public RenderTexture FieldTexture => _resources.FieldTexture;
 
         /// <summary>How many times longer than its settings say the field waits between renders, for a device that
         /// can't afford them as often.</summary>
-        internal float RefreshScale { get; set; } = 1f;
+        public float RefreshScale { get; set; } = 1f;
 
-        internal SceneLightFieldService(Light2DSettings settings)
+        public SceneLightFieldService(Light2DSettings settings)
         {
             _settings = settings;
         }
@@ -104,7 +101,7 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>Puts the field <paramref name="share" /> (0 to 1) of the way to its next render, so effects that
         /// render on a timer can be spread over different frames.</summary>
-        internal void SetRenderPhase(float share)
+        public void SetRenderPhase(float share)
         {
             _renderAccumulator = share * RenderInterval();
         }
@@ -119,7 +116,7 @@ namespace BalloonParty.Shared.SceneLight
         // freshly built batch is also compared against the one last sent to the GPU (BatchUnchanged) — a
         // write the RT's texel resolution can't distinguish (sub-texel drift, a converged fade tail) is
         // absorbed rather than paying for a visually identical re-render.
-        internal void Tick(Vector2 viewSize, float deltaTime, float unscaledDeltaTime)
+        public void Tick(Vector2 viewSize, float deltaTime, float unscaledDeltaTime)
         {
             EndFlashes(deltaTime);
 
@@ -184,7 +181,7 @@ namespace BalloonParty.Shared.SceneLight
         /// <summary>Turns <paramref name="light"/> on: the field composites it every render until the returned
         /// registration is disposed. Setting the light's properties (position, intensity, …) draws the field
         /// again — the caller owns the light's whole on/off/animate lifecycle.</summary>
-        internal IDisposable RegisterLight(Light light)
+        public IDisposable RegisterLight(Light light)
         {
             _lights.Add(new Registration(light));
             return new LightRegistrationHandle(this, light);
@@ -192,7 +189,7 @@ namespace BalloonParty.Shared.SceneLight
 
         /// <summary>Fire-and-forget one-shot flash of a point light — see <see cref="Flash(Light,float)"/>.
         /// Without a tint it flashes in the main light's colour.</summary>
-        internal void Flash(Vector3 position, float radius, float intensity, float seconds, LightTint tint = default)
+        public void Flash(Vector3 position, float radius, float intensity, float seconds, LightTint tint = default)
         {
             Flash(new Light(position, radius, intensity, tint), seconds);
         }
@@ -200,7 +197,7 @@ namespace BalloonParty.Shared.SceneLight
         /// <summary>Turns <paramref name="light"/> (a point or a beam) on for <paramref name="seconds"/> of game time,
         /// with nothing to keep or dispose: for an emitter (a pooled balloon, an item whose effect outlives it) that is
         /// gone before the flash ends. Zero seconds or fewer does nothing.</summary>
-        internal void Flash(Light light, float seconds)
+        public void Flash(Light light, float seconds)
         {
             if (seconds > 0f)
             {
@@ -209,7 +206,7 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         /// <summary>Turns every registered light off at once (each registration's own dispose still works).</summary>
-        internal void ClearLights()
+        public void ClearLights()
         {
             _lights.Clear();
             _dirty = true;
@@ -383,7 +380,7 @@ namespace BalloonParty.Shared.SceneLight
                 return;
             }
 
-            Log.Warn("SceneLightField", $"more than {_maxLights} lights registered — the extras " +
+            Debug.LogWarning($"[SceneLightField] more than {_maxLights} lights registered — the extras " +
                              "are dropped this render. Raise MaxLights in the settings (up to the shader's " +
                              $"{ShaderStampCapacity}) if this is real.");
             _warnedOverflow = true;

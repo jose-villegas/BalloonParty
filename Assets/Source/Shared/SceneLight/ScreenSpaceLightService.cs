@@ -1,12 +1,10 @@
-using BalloonParty.Shared;
-using BalloonParty.Shared.Diagnostics;
-using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
+using UnityEngine.Rendering;
 
-namespace BalloonParty.Display
+namespace BalloonParty.Shared.SceneLight
 {
-    /// <summary>Screen-space light approximation ("2D GI" — see @ref arch_screen_space_light).</summary>
+    /// <summary>The bounce light: what the sprites in view shade and tint round them, worked out from the
+    /// <see cref="SceneCaptureService" />'s small copy of the scene and laid over the frame.</summary>
     [RequireComponent(typeof(Camera))]
     [RequireComponent(typeof(SceneCaptureService))]
     public class ScreenSpaceLightService : MonoBehaviour
@@ -31,7 +29,6 @@ namespace BalloonParty.Display
         [SerializeField] private Light2DSettings _settings;
 
         [Tooltip("Overlay sorting — above all gameplay, below UI.")]
-        [SortingLayerName]
         [SerializeField] private string _sortingLayerName = "Sky";
         [SerializeField] private int _sortingOrder = 32000;
 
@@ -43,14 +40,15 @@ namespace BalloonParty.Display
         private Material _overlayMaterial;
         private RenderTexture _smearTarget;
         private RenderTexture _workTarget;
+        private Mesh _overlayMesh;
         private MeshRenderer _overlayRenderer;
         private Transform _overlayTransform;
         private int _lastContentVersion = -1;
 
-        internal RenderTexture LightTexture => _workTarget;
+        public RenderTexture LightTexture => _workTarget;
 
         /// <summary>Multiplies the settings' shadow strength: the time of day's deeper shadows at night.</summary>
-        internal float ShadowStrengthScale { get; set; } = 1f;
+        public float ShadowStrengthScale { get; set; } = 1f;
 
         private void Awake()
         {
@@ -138,6 +136,11 @@ namespace BalloonParty.Display
             {
                 Destroy(_overlayMaterial);
             }
+
+            if (_overlayMesh != null)
+            {
+                Destroy(_overlayMesh);
+            }
         }
 
         private bool EnsureResources()
@@ -153,17 +156,17 @@ namespace BalloonParty.Display
             // Editor-only fallback — device builds strip shaders only referenced by name.
             if (smearShader == null)
             {
-                smearShader = Shader.Find("Hidden/BalloonParty/Display/ScreenSpaceLightSmear");
+                smearShader = Shader.Find("Hidden/BalloonParty/Light2D/BounceGather");
             }
 
             if (overlayShader == null)
             {
-                overlayShader = Shader.Find("BalloonParty/Display/ScreenSpaceLightOverlay");
+                overlayShader = Shader.Find("Hidden/BalloonParty/Light2D/BounceOverlay");
             }
 
             if (smearShader == null || overlayShader == null)
             {
-                Log.Warn("ScreenSpaceLight", "shader references missing — assign " +
+                Debug.LogWarning("[ScreenSpaceLight] shader references missing — assign " +
                                  "them on the light settings asset; Shader.Find-only " +
                                  "shaders are stripped from builds. Disabling.", this);
                 return false;
@@ -184,15 +187,38 @@ namespace BalloonParty.Display
                 _overlayLayer = LayerMask.NameToLayer("TransparentFX");
             }
 
-            var overlay = QuadRendererBuilder.Build(
-                "ScreenSpaceLightOverlay", _overlayMaterial, _overlayLayer,
-                _sortingLayerName, _sortingOrder);
-            _overlayTransform = overlay.transform;
-            _overlayTransform.SetParent(transform, false);
-            _overlayTransform.localPosition = new Vector3(0f, 0f, OverlayDistance);
-            _overlayRenderer = overlay.GetComponent<MeshRenderer>();
-
+            _overlayRenderer = CreateOverlay();
+            _overlayTransform = _overlayRenderer.transform;
             return true;
+        }
+
+        // A quad one unit across that the camera carries, scaled to the view each frame.
+        private MeshRenderer CreateOverlay()
+        {
+            var overlay = new GameObject("ScreenSpaceLightOverlay") { layer = _overlayLayer };
+            overlay.transform.SetParent(transform, false);
+            overlay.transform.localPosition = new Vector3(0f, 0f, OverlayDistance);
+
+            _overlayMesh = new Mesh
+            {
+                name = "ScreenSpaceLightOverlay",
+                vertices = new[]
+                {
+                    new Vector3(-0.5f, -0.5f), new Vector3(0.5f, -0.5f), new Vector3(0.5f, 0.5f), new Vector3(-0.5f, 0.5f)
+                },
+                uv = new[] { new Vector2(0f, 0f), new Vector2(1f, 0f), new Vector2(1f, 1f), new Vector2(0f, 1f) },
+                triangles = new[] { 0, 1, 2, 0, 2, 3 }
+            };
+            _overlayMesh.UploadMeshData(true);
+            overlay.AddComponent<MeshFilter>().sharedMesh = _overlayMesh;
+
+            var overlayRenderer = overlay.AddComponent<MeshRenderer>();
+            overlayRenderer.sharedMaterial = _overlayMaterial;
+            overlayRenderer.shadowCastingMode = ShadowCastingMode.Off;
+            overlayRenderer.receiveShadows = false;
+            overlayRenderer.sortingLayerName = _sortingLayerName;
+            overlayRenderer.sortingOrder = _sortingOrder;
+            return overlayRenderer;
         }
 
         private bool EnsureTargets(RenderTexture source)
@@ -258,7 +284,6 @@ namespace BalloonParty.Display
             // the editor this (and MagnitudeRefId above) now update in lockstep with capture
             // refreshes rather than every display frame — which is when the capture itself last
             // re-matched its clear colour, so it's more correct as well as cheaper.
-            // On a ground level the overlay measures against the meadow instead (_GroundBounceReference).
             _overlayMaterial.SetColor(AmbientColorId, _camera.backgroundColor);
         }
 

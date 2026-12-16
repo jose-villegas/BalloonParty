@@ -1,10 +1,11 @@
 using BalloonParty.Configuration;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Quality;
+using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer.Unity;
 
-namespace BalloonParty.Shared.SceneLight
+namespace BalloonParty.Display
 {
     /// <summary>
     ///     Runs the light field for the game. It covers the camera's view at rest rather than its live size, which the
