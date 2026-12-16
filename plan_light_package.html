@@ -127,7 +127,14 @@ What the product is</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Bounce light</b>   </td><td class="markdownTableBodyNone">A small copy of the scene is blurred along the light's direction. Nearby objects tint each other and cast soft shadows, and the result is laid over the frame with one blended quad.   </td></tr>
 </table>
-<p><b>Call it bounce light and soft shadows, not full global illumination.</b> It gathers colour once, over a short distance, from what is on screen. It does not carry light around corners or through several bounces, which is what the radiance-cascade products on the store are built to do. The store requires the description to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund.</p>
+<p><b>Call it bounce light and soft shadows, not full global illumination.</b> The model is a sun high above a flat scene, tilted slightly to one side:</p>
+<ul>
+<li>The tilt is fixed, so every shadow has the same short reach: one distance in the settings (0.65 world units in this game). Turning the sun turns the shadows but never lengthens them, so there is no low sun and no long evening shadow.</li>
+<li>An object only blocks or tints what lies within that reach. Nothing farther away counts, and nothing off screen.</li>
+<li><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> arrives from one direction plus the point and beam lights, not from the whole sky, so a corner doesn't darken because its view of the sky is blocked.</li>
+<li>Colour is gathered once. It does not travel around corners or through several bounces, which is what the radiance-cascade products on the store are built to do.</li>
+</ul>
+<p>That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1 keeps this model: the full sky and long shadows need a different technique, not a longer reach.</p>
 <p>What it can honestly claim:</p>
 <ul>
 <li>no compute shaders, so no platform is ruled out by lacking them</li>
@@ -177,14 +184,16 @@ Missing for other games</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Linear colour</b>   </td><td class="markdownTableBodyNone">The game is in Gamma; new projects start in Linear   </td><td class="markdownTableBodyNone">Create the textures for the active colour space, and tune defaults in both    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Same reach in both quality modes</b>   </td><td class="markdownTableBodyNone">The step between samples assumes 8 of them, and the low-cost mode takes 5, so it reaches about two thirds as far (0.42 against 0.67 world units at this game's settings)   </td><td class="markdownTableBodyNone">Set the step from the number of samples taken    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>HDR glow</b>   </td><td class="markdownTableBodyNone">The copy is 8-bit, so a light brighter than white bounces as white   </td><td class="markdownTableBodyNone">An optional HDR copy, with coverage still in alpha    </td></tr>
-<tr class="markdownTableRowEven">
+<tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Setup</b>   </td><td class="markdownTableBodyNone">Layers, a sorting layer called <em>Sky</em>, shader references and a settings asset are all set by hand   </td><td class="markdownTableBodyNone">One <em>Add to Camera</em> action that sets safe defaults and says what is wrong    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>Edit mode</b>   </td><td class="markdownTableBodyNone">The light shows only in play mode   </td><td class="markdownTableBodyNone">Preview in the Scene and Game views    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>Buyers' own shaders</b>   </td><td class="markdownTableBodyNone">There is only the include file   </td><td class="markdownTableBodyNone">Ready sprite and particle materials, and Shader Graph nodes    </td></tr>
+<td class="markdownTableBodyNone"><b>Edit mode</b>   </td><td class="markdownTableBodyNone">The light shows only in play mode   </td><td class="markdownTableBodyNone">Preview in the Scene and Game views    </td></tr>
 <tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><b>Buyers' own shaders</b>   </td><td class="markdownTableBodyNone">There is only the include file   </td><td class="markdownTableBodyNone">Ready sprite and particle materials, and Shader Graph nodes    </td></tr>
+<tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Several cameras</b>   </td><td class="markdownTableBodyNone">Everything is one set of globals   </td><td class="markdownTableBodyNone">One lit camera at a time in version 1, stated in the description   </td></tr>
 </table>
 <p>Version 1 supports URP and orthographic cameras only. Perspective cameras, the built-in pipeline and HDRP are out.</p>
@@ -234,7 +243,7 @@ Phase 3: make it work for other games</h3>
 <h3><a class="anchor" id="autotoc_md868"></a>
 Phase 4: samples, manual, numbers</h3>
 <ul>
-<li>Three samples with art made for them: a scrolling platformer room, a top-down night scene, and a scene where every setting can be turned on and off. <b>No <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> art, fonts or sounds.</b></li>
+<li>Three samples with art made for them, all of which suit a high sun: a scrolling top-down village, a night garden, and a scene where every setting can be turned on and off. <b>No <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> art, fonts or sounds.</b></li>
 <li>An offline manual: setup, every setting, the shader functions, limitations, troubleshooting.</li>
 <li>Cost measured on the Pixel and the Legion with each part switched off, and published as measured.</li>
 <li>Run on Windows, Android and WebGL. iOS and consoles are listed as untested unless someone runs them.</li>
