@@ -1,0 +1,321 @@
+using System.Collections.Generic;
+using System.Reflection;
+using BalloonParty.Configuration;
+using BalloonParty.Configuration.Effects;
+using BalloonParty.Configuration.Palette;
+using BalloonParty.Shared.SceneLight;
+using NSubstitute;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+using VContainer.Unity;
+using Light = BalloonParty.Shared.SceneLight.Light;
+
+namespace BalloonParty.Tests.SceneLight
+{
+    // What the light field holds once it has drawn its lights, and when it draws them again.
+    [TestFixture]
+    public class SceneLightFieldServiceTests
+    {
+        private const int RedIndex = 0;
+        private const int BlueIndex = 1;
+
+        private static readonly int FieldTexId = Shader.PropertyToID("_SceneLightTex");
+        private static readonly int ColorTexId = Shader.PropertyToID("_SceneLightColorTex");
+        private static readonly int FieldOnId = Shader.PropertyToID("_SceneLightFieldOn");
+
+        // A colour no render writes: while it is there, the field hasn't been drawn again.
+        private static readonly Color Marker = new(0.25f, 0.75f, 0.125f, 0.5f);
+
+        private IGameDisplayConfiguration _display;
+        private ISceneLightFieldSettings _settings;
+        private SceneLightFieldService _field;
+
+        [SetUp]
+        public void SetUp()
+        {
+            Assume.That(LightPictures.CanDraw, "needs a graphics device");
+            _display = Substitute.For<IGameDisplayConfiguration>();
+            _display.GetOrthogonalSize().Returns(5f);
+            _settings = Substitute.For<ISceneLightFieldSettings>();
+            _settings.TexelsPerUnit.Returns(8);
+            _settings.ColorDownscale.Returns(2);
+            _settings.MaxLights.Returns(32);
+            _settings.AccumulationCeiling.Returns(3f);
+            _settings.DirectionResponse.Returns(1f);
+            _field = CreateField();
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            ((System.IDisposable)_field)?.Dispose();
+        }
+
+        [Test]
+        public void NoLights_TheFieldIsAtRest()
+        {
+            Tick();
+
+            var rest = Field(Vector2.zero);
+
+            Assert.That(rest.r, Is.EqualTo(0f).Within(1e-3f), "no light added");
+            Assert.That(rest.g, Is.EqualTo(0.5f).Within(1e-3f), "no direction across");
+            Assert.That(rest.b, Is.EqualTo(0.5f).Within(1e-3f), "no direction up");
+            Assert.That(rest.a, Is.EqualTo(0f).Within(1e-3f), "no tag");
+            Assert.That(Shader.GetGlobalFloat(FieldOnId), Is.EqualTo(1f), "the shaders read the field from now on");
+        }
+
+        [Test]
+        public void ALight_BrightensItsSurroundings_AndNothingPastItsRadius()
+        {
+            _field.RegisterLight(new Light(new Vector3(1f, -1f), 1.5f, 1f));
+            Tick();
+
+            Assert.That(Field(new Vector2(1f, -1f)).r, Is.GreaterThan(0.7f), "its centre");
+            Assert.That(Field(new Vector2(1f, 0f)).r, Is.InRange(0.02f, 0.3f), "near its edge");
+            Assert.That(Field(new Vector2(1f, 1f)).r, Is.EqualTo(0f).Within(1e-3f), "past its radius");
+        }
+
+        [Test]
+        public void ALight_PullsTheDirectionTowardItself()
+        {
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 2f));
+            Tick();
+
+            Assert.That(Field(new Vector2(-0.7f, 0f)).g, Is.GreaterThan(0.6f), "left of it, the light is to the right");
+            Assert.That(Field(new Vector2(0.7f, 0f)).g, Is.LessThan(0.4f), "right of it, to the left");
+            Assert.That(Field(new Vector2(0f, -0.7f)).b, Is.GreaterThan(0.6f), "below it, up");
+        }
+
+        [Test]
+        public void ABeam_LightsItsWholeLength()
+        {
+            _field.RegisterLight(Light.Segment(new Vector3(-2f, 1f), new Vector3(2f, 1f), 0.75f, 1f));
+            Tick();
+
+            Assert.That(Field(new Vector2(-1.9f, 1f)).r, Is.GreaterThan(0.5f), "one end");
+            Assert.That(Field(new Vector2(0f, 1f)).r, Is.GreaterThan(0.5f), "the middle");
+            Assert.That(Field(new Vector2(0f, -0.2f)).r, Is.EqualTo(0f).Within(1e-3f), "beside it");
+        }
+
+        [Test]
+        public void OverlappingLights_StayUnderTheCeiling()
+        {
+            for (var i = 0; i < 8; i++)
+            {
+                _field.RegisterLight(new Light(Vector3.zero, 2f, 2f));
+            }
+
+            Tick();
+
+            Assert.That(Field(Vector2.zero).r, Is.InRange(2.5f, 3f));
+        }
+
+        [Test]
+        public void APaletteLight_CarriesItsColourAndItsTag()
+        {
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, BlueIndex));
+            Tick();
+
+            var colour = Colour(Vector2.zero);
+
+            Assert.That(colour.b, Is.EqualTo(1f).Within(0.01f));
+            Assert.That(colour.r, Is.EqualTo(0f).Within(0.01f));
+            Assert.That(colour.a, Is.EqualTo(1f).Within(0.01f), "all of the light here is coloured");
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo((BlueIndex + 1) / 16f).Within(1e-3f), "its tag");
+        }
+
+        [Test]
+        public void TwoColouredLights_BlendByHowMuchEachAdds()
+        {
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 3f, RedIndex));
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f, BlueIndex));
+            Tick();
+
+            var colour = Colour(Vector2.zero);
+
+            Assert.That(colour.r, Is.EqualTo(0.75f).Within(0.01f));
+            Assert.That(colour.b, Is.EqualTo(0.25f).Within(0.01f));
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo((RedIndex + 1) / 16f).Within(1e-3f), "the stronger one's tag");
+        }
+
+        [Test]
+        public void APlainLight_LeavesTheColourToTheMainLight()
+        {
+            _field.RegisterLight(new Light(Vector3.zero, 2f, 1f));
+            Tick();
+
+            Assert.That(Colour(Vector2.zero).a, Is.EqualTo(0f).Within(0.01f));
+            Assert.That(Field(Vector2.zero).a, Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        [Test]
+        public void AnUnchangedField_IsNotDrawnAgain()
+        {
+            _field.RegisterLight(new Light(Vector3.zero));
+            Tick();
+            Mark();
+
+            Tick();
+
+            Assert.That(IsMarked(), Is.True);
+        }
+
+        [Test]
+        public void AMoveSmallerThanHalfATexel_IsNotDrawn()
+        {
+            var light = new Light(Vector3.zero);
+            _field.RegisterLight(light);
+            Tick();
+            Mark();
+
+            light.Position.Value = new Vector3(0.05f, 0f);
+            Tick();
+            Assert.That(IsMarked(), Is.True, "0.05 units is under half a texel of 0.125");
+
+            light.Position.Value = new Vector3(0.5f, 0f);
+            Tick();
+            Assert.That(IsMarked(), Is.False, "0.5 units is four texels");
+        }
+
+        [Test]
+        public void EveryPropertyOfALight_DrawsTheFieldAgain()
+        {
+            var light = new Light(Vector3.zero);
+            _field.RegisterLight(light);
+
+            AssertDraws(() => light.Position.Value = Vector3.one, "position");
+            AssertDraws(() => light.EndPosition.Value = Vector3.one * 2f, "end position");
+            AssertDraws(() => light.Radius.Value = 3f, "radius");
+            AssertDraws(() => light.EndRadius.Value = 3f, "end radius");
+            AssertDraws(() => light.Intensity.Value = 0.3f, "intensity");
+            AssertDraws(() => light.FalloffPower.Value = 1f, "falloff");
+            AssertDraws(() => light.PaletteIndex.Value = RedIndex, "palette colour");
+        }
+
+        [Test]
+        public void DisposingARegistration_TurnsOnlyThatLightOff()
+        {
+            var off = _field.RegisterLight(new Light(new Vector3(-2f, 0f)));
+            _field.RegisterLight(new Light(new Vector3(2f, 0f)));
+            Tick();
+
+            off.Dispose();
+            Tick();
+
+            Assert.That(Field(new Vector2(-2f, 0f)).r, Is.EqualTo(0f).Within(1e-3f));
+            Assert.That(Field(new Vector2(2f, 0f)).r, Is.GreaterThan(1f));
+        }
+
+        [Test]
+        public void MoreLightsThanFit_DropsTheLast_AndWarnsOnce()
+        {
+            _settings.MaxLights.Returns(2);
+            ((System.IDisposable)_field).Dispose();
+            _field = CreateField();
+            LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("more than 2 lights"));
+
+            _field.RegisterLight(new Light(new Vector3(-2f, 0f)));
+            _field.RegisterLight(new Light(Vector3.zero));
+            var last = new Light(new Vector3(2f, 0f), 0.5f);
+            _field.RegisterLight(last);
+            Tick();
+            last.Intensity.Value = 1f;
+            Tick();
+
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f));
+            Assert.That(Field(new Vector2(2f, 0f)).r, Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        [Test]
+        public void AnotherViewSize_ResizesTheField_AndKeepsTheLights()
+        {
+            _field.RegisterLight(new Light(new Vector3(1f, 1f)));
+            Tick();
+            var before = FieldTexture().height;
+
+            _display.GetOrthogonalSize().Returns(10f);
+            Tick();
+
+            Assert.That(FieldTexture().height, Is.EqualTo(before * 2));
+            Assert.That(Field(new Vector2(1f, 1f)).r, Is.GreaterThan(1f), "the light where it was in the world");
+            Assert.That(Field(new Vector2(2f, 2f)).r, Is.LessThan(0.2f));
+        }
+
+        [Test]
+        public void ClearLights_TurnsEveryLightOff()
+        {
+            var registration = _field.RegisterLight(new Light(Vector3.zero));
+            Tick();
+
+            _field.ClearLights();
+            Tick();
+
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
+            Assert.DoesNotThrow(registration.Dispose);
+        }
+
+        private static PaletteEntry Entry(Color color)
+        {
+            var entry = new PaletteEntry();
+            typeof(PaletteEntry).GetField("_color", BindingFlags.NonPublic | BindingFlags.Instance)?.SetValue(entry, color);
+            return entry;
+        }
+
+        private static RenderTexture FieldTexture()
+        {
+            return (RenderTexture)Shader.GetGlobalTexture(FieldTexId);
+        }
+
+        private SceneLightFieldService CreateField()
+        {
+            var palette = Substitute.For<IGamePalette>();
+            var colors = new List<PaletteEntry> { Entry(Color.red), Entry(Color.blue) };
+            palette.Colors.Returns(colors);
+            var field = new SceneLightFieldService(_display, palette, _settings, null);
+            ((IStartable)field).Start();
+            return field;
+        }
+
+        private void AssertDraws(System.Action change, string what)
+        {
+            Tick();
+            Mark();
+            change();
+            Tick();
+            Assert.That(IsMarked(), Is.False, what);
+        }
+
+        private void Tick()
+        {
+            ((ITickable)_field).Tick();
+        }
+
+        private void Mark()
+        {
+            LightPictures.Fill(FieldTexture(), Marker);
+        }
+
+        private bool IsMarked()
+        {
+            return Mathf.Abs(LightPictures.Read(FieldTexture(), 0f, 0f).g - Marker.g) < 0.01f;
+        }
+
+        private Color Field(Vector2 world)
+        {
+            return At(FieldTexture(), world);
+        }
+
+        private Color Colour(Vector2 world)
+        {
+            return At((RenderTexture)Shader.GetGlobalTexture(ColorTexId), world);
+        }
+
+        private Color At(RenderTexture texture, Vector2 world)
+        {
+            var view = _display.ViewSize();
+            return LightPictures.Read(texture, world.x / view.x + 0.5f, world.y / view.y + 0.5f);
+        }
+    }
+}

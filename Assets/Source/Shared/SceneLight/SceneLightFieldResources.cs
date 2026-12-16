@@ -183,8 +183,21 @@ namespace BalloonParty.Shared.SceneLight
             if (rt != null)
             {
                 rt.Release();
-                Object.Destroy(rt);
+                Release(rt);
                 rt = null;
+            }
+        }
+
+        // Outside play mode (the tests), Destroy is refused.
+        private static void Release(Object resource)
+        {
+            if (Application.isPlaying)
+            {
+                Object.Destroy(resource);
+            }
+            else
+            {
+                Object.DestroyImmediate(resource);
             }
         }
 
@@ -192,7 +205,7 @@ namespace BalloonParty.Shared.SceneLight
         {
             if (mat != null)
             {
-                Object.Destroy(mat);
+                Release(mat);
                 mat = null;
             }
         }
