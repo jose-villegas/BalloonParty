@@ -81,7 +81,7 @@ namespace BalloonParty.Editor
         private const string CoatedKeyword = "_COATED_ON";
         private const string FontPath = "Assets/Fonts/PatrickHand-Regular SDF.asset";
         private const string UndoName = "Build Launch Balloons";
-        private const float StartOverScale = 0.36f;
+        private const float StartOverScale = 0.306f;
 
         // A ribbon's shadow reaches past it by half its height, soft all the way in, as the balloon's blurred one
         // fades past the balloon.
@@ -104,18 +104,21 @@ namespace BalloonParty.Editor
         private const float MainSpeed = 10f;
         private const float MainAcceleration = 8f;
 
-        // Settings and Scoreboard are a little smaller than Start over, on a shorter line with a narrower ribbon: with
-        // a run saved three rows share the screen, and a 3:4 tablet has little height to spare.
+        // Settings and Scoreboard hang on a shorter line with a narrower ribbon than Start over: with a run saved three
+        // rows share the screen, and a 3:4 tablet has little height to spare. Scoreboard is the largest of the small
+        // balloons, carrying the top scores' ribbons too.
         private const float SettingsScale = 0.34f;
+        private const float ScoreboardScale = 0.425f;
         private const float SettingsRibbonHeight = 12f;
         private const float SettingsLineLength = 10f;
 
-        // The top scores' ribbons, under the Scoreboard balloon's own: thinner, close together, their writing close to
+        // The top scores' ribbons, under the Scoreboard balloon's own: thinner, their writing close to
         // their ends, as a name needs all the length the balloon's half of the screen gives; and fluttering less, so
-        // the tail's folds stay off a name's last letters.
+        // the tail's folds stay off a name's last letters. Their lines lean as the ribbons stream, which takes up
+        // part of the spacing: the gaps seen are narrower than it.
         private const string TopScoreName = "TopScore";
         private const float TopScoreHeight = 9f;
-        private const float TopScoreSpacing = 1.5f;
+        private const float TopScoreSpacing = 4f;
         private const float TopScorePadding = 3f;
         private const float TopScoreWave = 300f;
         private const float TopScoreSmallest = 0.72f;
@@ -340,8 +343,10 @@ namespace BalloonParty.Editor
             var source = mainButton.gameObject;
             var mainView = BuildMain(mainButton, out var choice);
             var startOverView = BuildStartOver(source, choice);
-            var settingsView = BuildTop(source, "Settings", 3, SettingsRibbon, UiTheme.Vermilion, choice.Settings);
-            var scoreboardView = BuildTop(source, "Scoreboard", 4, ScoreboardRibbon, UiTheme.Plum, choice.Scoreboard);
+            var settingsView = BuildTop(source, "Settings", 3, SettingsScale, SettingsRibbon, UiTheme.Vermilion,
+                choice.Settings);
+            var scoreboardView = BuildTop(source, "Scoreboard", 4, ScoreboardScale, ScoreboardRibbon, UiTheme.Plum,
+                choice.Scoreboard);
             Stack(scoreboardView, TopRank, ScoreboardColumn, settingsView, mainView, startOverView);
             Stack(settingsView, TopRank, SettingsColumn, scoreboardView, mainView, startOverView);
             Stack(mainView, MainRank, 0, scoreboardView, settingsView, startOverView);
@@ -437,11 +442,11 @@ namespace BalloonParty.Editor
         // stays, and the balloon springs back to drift on. It is in a colour of the UI theme, with the cream glows a
         // coloured balloon has (Play's on its blue); the ribbon is a sash of that colour, written in white. Settings'
         // is the theme's vermilion, the colour of the menu's own title plaque.
-        private static LaunchBalloonView BuildTop(GameObject source, string name, int afterMain, Ribbon ribbon,
-            UiTheme.Palette palette, UnityAction pressed)
+        private static LaunchBalloonView BuildTop(GameObject source, string name, int afterMain, float scale,
+            Ribbon ribbon, UiTheme.Palette palette, UnityAction pressed)
         {
             var root = NewRoot(name, source.transform.parent, source.transform.GetSiblingIndex() + afterMain);
-            var balloon = CopyBalloon(source, root, SettingsScale);
+            var balloon = CopyBalloon(source, root, scale);
             var view = AddView(root, (RectTransform)balloon.transform, ribbon);
             Paint(balloon, palette.Face, UiTheme.Cream);
             Dress(RibbonOf(view), palette.Face, Color.white);

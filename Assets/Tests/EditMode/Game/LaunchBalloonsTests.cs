@@ -683,6 +683,42 @@ namespace BalloonParty.Tests.Game
             }
         }
 
+        // The lines lean as the ribbons stream, which brings them closer than they hang at rest: still apart.
+        [Test]
+        public void Drifting_TheTopScores_KeepAGapBetweenTheirRibbons()
+        {
+            var area = CanvasOn(9f / 20f);
+            try
+            {
+                _scoreboard.WriteLower(new[] { "VelvetBadger4217", "NoorPlays", "Al" });
+                var drift = _scoreboard.NewDrift(area, 11);
+                var cloths = _scoreboard.HangLower(drift, area, false);
+                var gaps = new float[cloths.Count];
+                const int frames = 60 * 6;
+                for (var f = 0; f < frames; f++)
+                {
+                    drift.Step(Frame, _scoreboard.KnotFromCentre);
+                    Extent(drift.Cloth, out var above, out _);
+                    for (var i = 0; i < cloths.Count; i++)
+                    {
+                        Extent(cloths[i], out var bottom, out _);
+                        var height = new SerializedObject(_scoreboard.Lower[i]).FindProperty("_cloth._height");
+                        gaps[i] += (above - bottom - height.floatValue) / frames;
+                        above = bottom;
+                    }
+                }
+
+                for (var i = 0; i < gaps.Length; i++)
+                {
+                    Assert.That(gaps[i], Is.GreaterThan(1.5f), $"over place {i + 1}, on average");
+                }
+            }
+            finally
+            {
+                HideTopScores();
+            }
+        }
+
         // A name is written as it is, whatever is in it, and one too long for its ribbon ends in dots.
         [Test]
         public void AName_IsNeverReadAsATag_AndALongOneIsCutShort()
