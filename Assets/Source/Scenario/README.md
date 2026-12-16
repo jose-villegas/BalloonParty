@@ -404,7 +404,10 @@ transition. It publishes the RT plus its world bounds as global shader propertie
 every consumer reads the SAME clouds with a single tap rather than each running its own noise. It is
 the ONE cloud generator in the project; consumers only sample, never roll their own — currently the
 `BackgroundCloud` backdrop, sprite drop-shadows (`SpriteLightDriven`), the GI light smear
-(`ScreenSpaceLightSmear`), and the wall net below.
+(`ScreenSpaceLightSmear`), and the wall net below. The map reaches `EdgeMargin` past the view on every side: a
+cloud's drop shadow is read from where the cloud is, `_ShadowDistance` toward the light (on `CloudsBG.mat`), which
+near an edge is off the screen. With a margin shorter than that distance, the shadows stretch along the edges.
+`BackgroundFieldSettingsTests` holds the two together.
 
 It is a **plain-C# DI singleton** — `IStartable/ITickable/IDisposable`, no `MonoBehaviour` and no scene
 GameObject — exactly like its siblings `DisturbanceFieldService` / `SceneLightFieldService`. Its bounds

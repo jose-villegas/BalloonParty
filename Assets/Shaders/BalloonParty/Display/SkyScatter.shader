@@ -114,12 +114,12 @@ Shader "BalloonParty/Display/SkyScatter"
             {
                 float2 wp = IN.worldPos;
 
-                // Reuses the cloud field's own world-space bounds (already pushed globally by
+                // Reuses the view's size as the cloud field has it (already pushed globally by
                 // BackgroundFieldService, the same box DisturbanceFieldCoordinates builds) as "the
                 // play-area rectangle" instead of a second authored size — zero when the field hasn't
                 // run yet (edit time), which degrades to every ring sharing the origin: still a valid,
                 // harmless concentric fallback.
-                float2 halfFrame = _BackgroundFieldBoundsSize.xy * 0.5;
+                float2 halfFrame = _BackgroundFieldViewSize.xy * 0.5;
                 float2 toLight = SceneLightDirection();
                 float2 spreadDir = -toLight;
 

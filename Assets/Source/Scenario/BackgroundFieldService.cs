@@ -12,8 +12,9 @@ using VContainer.Unity;
 namespace BalloonParty.Scenario
 {
     /// <summary>
-    ///     Owns the shared cloud field: bakes one scrolling cloud-density map into a camera-sized RT on a
-    ///     cadence timer (<see cref="ICadencedEffect" />, bypassed during camera transitions) and publishes
+    ///     Owns the shared cloud field: bakes one scrolling cloud-density map, the camera's view and a margin
+    ///     past it (<see cref="IBackgroundFieldSettings.EdgeMargin" />), into an RT on a cadence timer
+    ///     (<see cref="ICadencedEffect" />, bypassed during camera transitions) and publishes
     ///     it — plus its world bounds — as global shader properties, so every consumer reads the SAME map
     ///     with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the
     ///     wall net). A plain-C# DI singleton exactly like its siblings
@@ -29,6 +30,7 @@ namespace BalloonParty.Scenario
         private static readonly int DensityTexId = Shader.PropertyToID("_BackgroundDensityTex");
         private static readonly int BoundsMinId = Shader.PropertyToID("_BackgroundFieldBoundsMin");
         private static readonly int BoundsSizeId = Shader.PropertyToID("_BackgroundFieldBoundsSize");
+        private static readonly int ViewSizeId = Shader.PropertyToID("_BackgroundFieldViewSize");
         private static readonly int ActiveId = Shader.PropertyToID("_BackgroundFieldActive");
         private static readonly int WorldOffsetId = Shader.PropertyToID("_BackgroundWorldOffset");
 
@@ -38,6 +40,7 @@ namespace BalloonParty.Scenario
 
         private RenderTexture _densityRT;
         private Rect _bounds;
+        private Vector2 _viewSize;
         private Vector2 _ascendOffset;
         private float _bakeAccumulator;
         private Vector3 _lastRootPosition;
@@ -61,9 +64,12 @@ namespace BalloonParty.Scenario
             }
 
             // Origin-centered ortho viewport, same as the disturbance / scene-light fields — reuse their
-            // coordinate helper so the cloud field aligns with them and needs no camera.
-            var coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit);
+            // coordinate helper so the cloud field aligns with them and needs no camera. It reaches past the view,
+            // as a cloud's shadow is read from where the cloud is, which may be off the screen.
+            var margin = Mathf.Max(0f, _settings.EdgeMargin);
+            var coords = new DisturbanceFieldCoordinates(_display, _settings.TexelsPerUnit, margin);
             _bounds = coords.Bounds;
+            _viewSize = _bounds.size - 2f * margin * Vector2.one;
             CreateRenderTexture(coords.Width, coords.Height);
 
             PushBoundsGlobals();
@@ -162,6 +168,7 @@ namespace BalloonParty.Scenario
         {
             Shader.SetGlobalVector(BoundsMinId, new Vector4(_bounds.xMin, _bounds.yMin, 0f, 0f));
             Shader.SetGlobalVector(BoundsSizeId, new Vector4(_bounds.width, _bounds.height, 0f, 0f));
+            Shader.SetGlobalVector(ViewSizeId, _viewSize);
         }
 
         private void CreateRenderTexture(int width, int height)

@@ -2,7 +2,7 @@
 #define BALLOONPARTY_BACKGROUNDFIELD_INCLUDED
 
 // CONSUMER side of the shared cloud field. BackgroundFieldService bakes one scrolling cloud-density map into a
-// global screen-space RT (_BackgroundDensityTex); everything that wants to live in the same clouds — the
+// global world-space RT (_BackgroundDensityTex); everything that wants to live in the same clouds — the
 // BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear — samples it here with a single tap
 // at its own world position. Consumers do NOT know the noise-roll parameters (those live on the blit
 // material, see BackgroundFieldGen.cginc); they only need the baked map + its world bounds. Mirrors the
@@ -11,6 +11,8 @@
 sampler2D _BackgroundDensityTex;
 float2 _BackgroundFieldBoundsMin;
 float2 _BackgroundFieldBoundsSize;
+// The camera's view in world units, centred on the origin: the field reaches a margin past it on every side.
+float2 _BackgroundFieldViewSize;
 // 1 while BackgroundFieldService is publishing the RT, 0 otherwise (default). Lets consumers gate an effect
 // by the cloud safely: with no field in the scene the gate resolves to a no-op instead of reading an
 // unbound (black) RT and killing the effect everywhere.

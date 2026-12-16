@@ -16,6 +16,11 @@ namespace BalloonParty.Configuration.Effects
         [Tooltip("Density-RT resolution per world unit.")]
         [SerializeField] private float _texelsPerUnit = 12f;
 
+        [Tooltip("How far past the view the field reaches on every side, in world units. At least the display " +
+            "material's Shadow Distance: a shadow is read that far from where it falls, and past the field it " +
+            "stretches.")]
+        [SerializeField] [Min(0f)] private float _edgeMargin = 1.75f;
+
         [Tooltip("How much the scenario's Ascent/descent scrolls the clouds. 0 = ignore the transition; " +
             "sign flips the direction.")]
         [SerializeField] private float _transitionParallax = 0.5f;
@@ -27,6 +32,7 @@ namespace BalloonParty.Configuration.Effects
         public Material DensityMaterial => _densityMaterial;
         public Material CloudDisplayMaterial => _cloudDisplayMaterial;
         public float TexelsPerUnit => _texelsPerUnit;
+        public float EdgeMargin => _edgeMargin;
         public float TransitionParallax => _transitionParallax;
         public float BakeFrameInterval => _bakeFrameInterval;
     }

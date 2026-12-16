@@ -15,6 +15,11 @@ namespace BalloonParty.Configuration.Effects
         /// <summary>Density-RT resolution per world unit.</summary>
         float TexelsPerUnit { get; }
 
+        /// <summary>How far past the view the field reaches on every side, in world units: at least as far as the
+        /// clouds' drop shadow is read from (the display material's <c>_ShadowDistance</c>), or the shadows
+        /// stretch at the screen's edges.</summary>
+        float EdgeMargin { get; }
+
         /// <summary>How much the scenario's Ascent/descent scrolls the clouds; sign flips the direction.</summary>
         float TransitionParallax { get; }
 

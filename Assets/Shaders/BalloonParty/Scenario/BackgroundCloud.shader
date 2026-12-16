@@ -166,7 +166,7 @@ Shader "BalloonParty/Scenario/BackgroundCloud"
 
                 // The cloud's own position: the world one, unless a mist reveal is carrying the camera through the
                 // clouds, which then grow (or settle) about the camera. That scale is never below 1, so the taps stay
-                // inside the field, which covers only the view. Their shadows keep their distance in it, so they
+                // inside the field, which covers the view and a margin past it for the shadows' taps. Their shadows keep their distance in it, so they
                 // scale with the cloud. Light and coverage stay on the world position.
                 float2 cloudPos = wp / GroundRevealSkyScale();
 

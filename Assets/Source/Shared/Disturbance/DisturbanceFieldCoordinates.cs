@@ -10,12 +10,14 @@ namespace BalloonParty.Shared.Disturbance
         public int Width { get; }
         public int Height { get; }
 
-        public DisturbanceFieldCoordinates(IGameDisplayConfiguration displayConfig, float texelsPerUnit)
+        /// <param name="margin">How far past the view the field reaches on every side, in world units.</param>
+        public DisturbanceFieldCoordinates(
+            IGameDisplayConfiguration displayConfig, float texelsPerUnit, float margin = 0f)
         {
             var orthoSize = displayConfig.GetOrthogonalSize();
             var aspect = (float)Screen.width / Screen.height;
-            var worldHeight = orthoSize * 2f;
-            var worldWidth = worldHeight * aspect;
+            var worldHeight = orthoSize * 2f + margin * 2f;
+            var worldWidth = orthoSize * 2f * aspect + margin * 2f;
 
             Bounds = new Rect(-worldWidth * 0.5f, -worldHeight * 0.5f, worldWidth, worldHeight);
             Width = Mathf.Max(4, Mathf.RoundToInt(worldWidth * texelsPerUnit));
