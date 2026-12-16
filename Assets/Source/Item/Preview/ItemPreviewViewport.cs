@@ -1,5 +1,4 @@
 using BalloonParty.Configuration;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 
 namespace BalloonParty.Item.Preview

@@ -117,7 +117,7 @@ namespace BalloonParty.Item.Laser
 
             var paletteIndex = _palette.PaletteIndexOf(balloon.GetColorId());
             StampCross(worldPosition, settings, laserRotation, paletteIndex);
-            LightCross(worldPosition, settings, laserRotation, _palette.LightTintOf(balloon.GetColorId()), effect);
+            LightCross(worldPosition, settings, laserRotation, _palette.LightTintAt(paletteIndex), effect);
 
             return UniTask.CompletedTask;
         }

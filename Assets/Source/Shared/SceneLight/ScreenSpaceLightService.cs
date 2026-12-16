@@ -153,7 +153,7 @@ namespace BalloonParty.Shared.SceneLight
             var smearShader = _settings.SmearShader;
             var overlayShader = _settings.OverlayShader;
 
-            // Editor-only fallback — device builds strip shaders only referenced by name.
+            // Editor-only fallback, without any hooks — device builds strip shaders only referenced by name.
             if (smearShader == null)
             {
                 smearShader = Shader.Find("Hidden/BalloonParty/Light2D/BounceGather");

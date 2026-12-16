@@ -4,7 +4,7 @@ namespace BalloonParty.Shared.TimeOfDay
 {
     /// <summary>Read surface for the LIVE ambient scene light — the current time-of-day state the
     /// runtime owner (<see cref="TimeOfDayService"/>) drives and publishes as shader globals.
-    /// Consumers that need the value CPU-side (the sky tint, the GI magnitude reference) read here
+    /// Consumers that need the value CPU-side (the sky tint) read here
     /// rather than the static <c>ISceneLightSettings</c>, so a runtime sweep reaches them. The
     /// static/edit-time fallback still lives on the settings asset.</summary>
     internal interface ISceneLightRuntime
