@@ -39,3 +39,4 @@ Working design plans and roadmaps for upcoming features.
 - @subpage plan_language_packs
 - @subpage plan_leaderboards
 - @subpage plan_formation_catalog
+- @subpage plan_light_package
