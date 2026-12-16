@@ -12,8 +12,8 @@ var searchData=
   ['6_205_20the_20holds_20—_20predicate_20is_20tt_20phase_20playing_20tt_20never_20tt_20completing_20tt_9',['6.5 The holds — predicate is &lt;tt&gt;Phase != Playing&lt;/tt&gt;, NEVER &lt;tt&gt;== Completing&lt;/tt&gt;',['../plan_level_up_timing.html#autotoc_md847',1,'']]],
   ['6_206_20colorprogressbar_20must_20keep_20drawing_20during_20completing_10',['6.6 ColorProgressBar must keep drawing during Completing',['../plan_level_up_timing.html#autotoc_md848',1,'']]],
   ['6_207_20the_20pan_20in_20stops_20pausing_20the_20camera_20follows_20the_20shot_11',['6.7 The pan-in stops pausing; the camera follows the shot',['../plan_level_up_timing.html#autotoc_md849',1,'']]],
-  ['6_20after_20its_20review_12',['Phase 6, after its review',['../plan_meadow_mushrooms.html#autotoc_md914',1,'']]],
-  ['6_20as_20built_13',['Phase 6 as built',['../plan_meadow_mushrooms.html#autotoc_md913',1,'']]],
+  ['6_20after_20its_20review_12',['Phase 6, after its review',['../plan_meadow_mushrooms.html#autotoc_md916',1,'']]],
+  ['6_20as_20built_13',['Phase 6 as built',['../plan_meadow_mushrooms.html#autotoc_md915',1,'']]],
   ['6_20assets_14',['6. Assets',['../plan_card_reveal.html#autotoc_md419',1,'']]],
   ['6_20colorprogressbar_20must_20keep_20drawing_20during_20completing_15',['6.6 ColorProgressBar must keep drawing during Completing',['../plan_level_up_timing.html#autotoc_md848',1,'']]],
   ['6_20country_20boards_16',['6. Country boards',['../plan_leaderboards.html#autotoc_md831',1,'']]],
@@ -25,7 +25,7 @@ var searchData=
   ['6_20spider_20web_20obstacle_20em_20from_20plan_20spiderweb_20em_22',['5.6 Spider Web Obstacle &lt;em&gt;(from PLAN-SpiderWeb)&lt;/em&gt;',['../plan_future_ideas.html#autotoc_md583',1,'']]],
   ['6_20tests_23',['6. Tests',['../plan_language_packs.html#autotoc_md820',1,'']]],
   ['6_20the_20edits_24',['6. The edits',['../plan_level_up_timing.html#autotoc_md842',1,'']]],
-  ['6_20the_20top_20view_25',['Phase 6, the top view',['../plan_meadow_mushrooms.html#autotoc_md915',1,'']]],
-  ['6_20verification_20workflow_26',['6. Verification workflow',['../plan_shot_solver_accuracy.html#autotoc_md1044',1,'']]],
+  ['6_20the_20top_20view_25',['Phase 6, the top view',['../plan_meadow_mushrooms.html#autotoc_md917',1,'']]],
+  ['6_20verification_20workflow_26',['6. Verification workflow',['../plan_shot_solver_accuracy.html#autotoc_md1046',1,'']]],
   ['6_20what_20gets_20a_20heads_20up_27',['6. What gets a heads-up',['../plan_headsup.html#autotoc_md796',1,'']]]
 ];

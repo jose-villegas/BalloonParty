@@ -1,5 +1,6 @@
 var NAVTREEINDEX152 =
 {
+"structBalloonParty_1_1Audio_1_1SoundHandle.html#a4c79f3172aab051d81f67bc4ac8bafb7":[5,0,0,0,20,6],
 "structBalloonParty_1_1Audio_1_1SoundHandle.html#a4c79f3172aab051d81f67bc4ac8bafb7":[6,0,0,0,20,6],
 "structBalloonParty_1_1Audio_1_1SoundHandle.html#a5074cda5e218640ae6b8fc5e988d1229":[5,0,0,0,20,9],
 "structBalloonParty_1_1Audio_1_1SoundHandle.html#a5074cda5e218640ae6b8fc5e988d1229":[6,0,0,0,20,9],
@@ -248,6 +249,5 @@ var NAVTREEINDEX152 =
 "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html#affe22447e9899e1940158fcc5c3deca6":[5,0,0,1,1,15,3],
 "structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html#affe22447e9899e1940158fcc5c3deca6":[6,0,0,1,1,15,3],
 "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html":[5,0,0,1,1,24],
-"structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html":[6,0,0,1,1,24],
-"structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html#a17ec13147d2b63d180eb05fa7145ca9b":[5,0,0,1,1,24,0]
+"structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html":[6,0,0,1,1,24]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX166 =
 {
+"structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a08bfeffb5584dde9e197826de2a2159e":[5,0,0,14,49,1],
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a08bfeffb5584dde9e197826de2a2159e":[6,0,0,14,49,1],
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a0ec06fc17930d9546c96051f2e82a3af":[5,0,0,14,49,0],
 "structBalloonParty_1_1Shared_1_1MushroomChainRules.html#a0ec06fc17930d9546c96051f2e82a3af":[6,0,0,14,49,0],
@@ -248,6 +249,5 @@ var NAVTREEINDEX166 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#ad7ecfabfcecf0c241adb88f7d8feefa0":[5,0,0,15,0,0,19,25],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#ad7ecfabfcecf0c241adb88f7d8feefa0":[6,0,0,15,0,0,19,25],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#ad9590ce85fbd5ac1a3da7f0e4f045030":[5,0,0,15,0,0,19,17],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#ad9590ce85fbd5ac1a3da7f0e4f045030":[6,0,0,15,0,0,19,17],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#aec5d621ea5601ef23158c2acceaa0239":[5,0,0,15,0,0,19,0]
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomCutTimeline.html#ad9590ce85fbd5ac1a3da7f0e4f045030":[6,0,0,15,0,0,19,17]
 };

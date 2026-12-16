@@ -1,5 +1,6 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1BumperContact.html#ace735f8b19bbb5389024f53386a96746":[5,0,0,14,16,1],
 "structBalloonParty_1_1Shared_1_1BumperContact.html#ace735f8b19bbb5389024f53386a96746":[6,0,0,14,16,1],
 "structBalloonParty_1_1Shared_1_1BumperContact.html#adfda7d74ddd1d5cc17fd803254d0d965":[5,0,0,14,16,3],
 "structBalloonParty_1_1Shared_1_1BumperContact.html#adfda7d74ddd1d5cc17fd803254d0d965":[6,0,0,14,16,3],
@@ -248,6 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a30d4c9e352229caac4eff1aef4fce305":[5,0,0,14,7,11,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a30d4c9e352229caac4eff1aef4fce305":[6,0,0,14,7,11,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a412a7fbc13cc1aafe73efba71578ff6f":[5,0,0,14,7,11,2],
-"structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a412a7fbc13cc1aafe73efba71578ff6f":[6,0,0,14,7,11,2],
-"structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a9515c972b85f65b95d6538609ddd86d4":[5,0,0,14,7,11,1]
+"structBalloonParty_1_1Shared_1_1Messages_1_1DiscoWaveReachedMessage.html#a412a7fbc13cc1aafe73efba71578ff6f":[6,0,0,14,7,11,2]
 };

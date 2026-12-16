@@ -113,7 +113,7 @@ $(function(){initNavTree('plan_light_package.html',''); initResizable(true); });
 <div class="textblock"><h1><a class="anchor" id="autotoc_md855"></a>
 2D Light Package</h1>
 <p>Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity package of its own, then finish that package to the standard the Unity Asset Store asks for.</p>
-<p><b>Status: planned, nothing built.</b> Working name <em>Bounce <a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> 2D</em>, package id <code>com.baiyuandian.bouncelight2d</code>. The name has not been checked against the store or for trademarks.</p>
+<p><b>Status: Phase 0's measurements pass; the owner still has to judge the picture. The package is not started.</b> Working name <em>Bounce <a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> 2D</em>, package id <code>com.baiyuandian.bouncelight2d</code>. The name has not been checked against the store or for trademarks.</p>
 <p>Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own tests, and can be used in Lunar Deploy. Phases 3 to 5 exist only for other people's games.</p>
 <hr  />
 <h2><a class="anchor" id="autotoc_md857"></a>
@@ -134,7 +134,7 @@ What the product is</h2>
 <li><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> arrives from one direction plus the point and beam lights, not from the whole sky, so a corner doesn't darken because its view of the sky is blocked.</li>
 <li>Colour is gathered once. It does not travel around corners or through several bounces, which is what the radiance-cascade products on the store are built to do.</li>
 </ul>
-<p>That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1 keeps this model: the full sky and long shadows need a different technique, not a longer reach.</p>
+<p>That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1 keeps this model: the full sky and long shadows need a different technique, not a longer reach (<em>Later: a real sky</em>).</p>
 <p>What it can honestly claim:</p>
 <ul>
 <li>no compute shaders, so no platform is ruled out by lacking them</li>
@@ -203,10 +203,30 @@ Phases</h2>
 <p>Each phase ends with the per-phase review, and the owner signs off last.</p>
 <h3><a class="anchor" id="autotoc_md864"></a>
 Phase 0: prove it works with a moving camera</h3>
-<p>The moving camera is the one problem that could sink the product, so it goes first, as a throwaway test project: a scrolling tilemap, 20 sprites and 8 lights, in Linear colour.</p>
+<p>The moving camera is the one problem that could sink the product, so it goes first, in a throwaway Unity project outside this repository: a 52 by 32 unit pixel-art village with 240 sprites and 26 lights, in Linear colour.</p>
+<p><b>The bar:</b> light stays fixed to its objects while scrolling at 10 units a second and zooming, with no swimming or flicker at the edges, and the still picture is good enough to put on a store page.</p>
+<p><b>The design that passes.</b> The copy, the gather and the field all cover the same rectangle of the world: the camera's view plus 1.5 units on each side, placed and sized in steps of 16 texels. The rectangle is stored with the copy, and the overlay samples by world position, so a copy from the previous frame still lines up.</p>
+<p>How far the light is from where it belongs, comparing each moving picture with the same view standing still. Levels are steps of an 8-bit channel, 0 to 255:</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Case   </th><th class="markdownTableHeadNone">The game's lighting: picture off by more than 3 levels   </th><th class="markdownTableHeadNone">Worst pixel   </th><th class="markdownTableHeadNone">Following the camera: picture off by more than 3 levels   </th><th class="markdownTableHeadNone">Worst pixel    </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Scroll, night, 60 fps   </td><td class="markdownTableBodyNone">17.7%   </td><td class="markdownTableBodyNone">148   </td><td class="markdownTableBodyNone">0%   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Scroll, night, 30 fps   </td><td class="markdownTableBodyNone">24.7%   </td><td class="markdownTableBodyNone">167   </td><td class="markdownTableBodyNone">0%   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Scroll, day, 60 fps   </td><td class="markdownTableBodyNone">27.8%   </td><td class="markdownTableBodyNone">69   </td><td class="markdownTableBodyNone">0%   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Zoom in and out, night   </td><td class="markdownTableBodyNone">6.2%   </td><td class="markdownTableBodyNone">120   </td><td class="markdownTableBodyNone">0%   </td><td class="markdownTableBodyNone">2    </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Scroll and zoom together, night   </td><td class="markdownTableBodyNone">16.5%   </td><td class="markdownTableBodyNone">174   </td><td class="markdownTableBodyNone">0%   </td><td class="markdownTableBodyNone">2   </td></tr>
+</table>
+<p>The game's lighting is built for a camera that never moves, so its numbers say nothing about <a class="el" href="namespaceBalloonParty.html">BalloonParty</a>. Without the whole steps, a scroll across a simpler scene put the worst pixel of the light 36 levels off instead of 2.</p>
+<p>What the test leaves open:</p>
 <ul>
-<li><b>Go</b> if light stays fixed to its objects while scrolling at 10 units a second and zooming, with no swimming or flicker at the edges, and the still picture is good enough to put on a store page.</li>
-<li><b>No-go</b> for the store otherwise. Phases 1 and 2 remain worthwhile.</li>
+<li><b>Cost.</b> With the margin, the copy has 1.6 times the pixels at this view. It ran on a desktop GPU only; phones are measured in Phase 4.</li>
+<li><b>Moving objects</b> take their light with them one frame late: 9 levels at worst on a walking figure, the same as in the game.</li>
+<li><b>A lamp must not cast.</b> The light sits inside its own sprite, which would shadow it on every side. The package needs an obvious way to leave an object out of the copy.</li>
 </ul>
 <h3><a class="anchor" id="autotoc_md865"></a>
 Phase 1: cut the ties, inside the game</h3>
@@ -243,7 +263,7 @@ Phase 3: make it work for other games</h3>
 <h3><a class="anchor" id="autotoc_md868"></a>
 Phase 4: samples, manual, numbers</h3>
 <ul>
-<li>Three samples with art made for them, all of which suit a high sun: a scrolling top-down village, a night garden, and a scene where every setting can be turned on and off. <b>No <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> art, fonts or sounds.</b></li>
+<li>Three samples that suit a high sun: a scrolling top-down village, a night garden, and a scene where every setting can be turned on and off. <b>No <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> art, fonts or sounds.</b> Public-domain (CC0) sprites are an option; the Phase 0 village is made of <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack">Ninja Adventure</a>. Check the store's rules on third-party art first, and list it in the notices file.</li>
 <li>An offline manual: setup, every setting, the shader functions, limitations, troubleshooting.</li>
 <li>Cost measured on the Pixel and the Legion with each part switched off, and published as measured.</li>
 <li>Run on Windows, Android and WebGL. iOS and consoles are listed as untested unless someone runs them.</li>
@@ -255,6 +275,20 @@ Phase 5: the store</h3>
 <p><b>Submit as a normal asset package first.</b> The newer UPM route also needs an enrolment with identity checks and a verified web domain. The source is laid out for both, so UPM can follow. Whether the uploader accepts a package kept under <code>Packages/</code> has not been confirmed; if not, the release script copies it under one <code>Assets/</code> folder.</p>
 <hr  />
 <h2><a class="anchor" id="autotoc_md871"></a>
+Later: a real sky</h2>
+<p>Not part of version 1. The idea is a sun that can stand anywhere on a dome over the plane, and a sky that lights the scene from every side:</p>
+<ul>
+<li><b>A low sun casts long shadows</b>, so the time of day changes their length as well as their direction.</li>
+<li><b>Each spot gets as much sky light as the sky it can see</b>, so a gap between two houses is darker than open ground.</li>
+</ul>
+<p>Both need something the scene doesn't have: <b>a height for each sprite.</b> The copy holds colour and coverage, and coverage alone can't say whether a shadow should be one unit long or ten. The first step is a height written into a second channel or texture, set on each object.</p>
+<p>Two questions to answer with a test before planning it:</p>
+<ul>
+<li><b>How far to search.</b> A shadow's length is the object's height divided by the tangent of the sun's angle, so at 10 degrees a 2-unit house casts 11 units. Eight samples can't cover that. It needs a search that steps through coarser and coarser copies, and a margin around the view as wide as the longest shadow.</li>
+<li><b>What height means for a sprite drawn from the front.</b> In a top-down village a house shows its front wall, so its picture is not its footprint on the ground. The shadow should start at the foot.</li>
+</ul>
+<hr  />
+<h2><a class="anchor" id="autotoc_md873"></a>
 Store requirements that shape the work</h2>
 <p>From the <a href="https://assetstore.unity.com/publishing/submission-guidelines">submission guidelines</a>, as updated 23 October 2026:</p>
 <table class="markdownTable">
@@ -283,7 +317,7 @@ Store requirements that shape the work</h2>
 </table>
 <p>Review takes at least five business days. After release, support and updates for new Unity versions are the publisher's job under the <a href="https://unity.com/legal/as-provider">provider agreement</a>.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md873"></a>
+<h2><a class="anchor" id="autotoc_md875"></a>
 Open decisions</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
