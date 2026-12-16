@@ -9,7 +9,6 @@ using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Quality;
 using Cysharp.Threading.Tasks;
-using UniRx;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -26,8 +25,8 @@ namespace BalloonParty.Shared.SceneLight
     ///     into GB.
     ///
     ///     Lights are STATE, not events: a caller <see cref="RegisterLight"/>s a <see cref="Light"/> to
-    ///     turn it on and disposes the registration to turn it off. The service watches each light's
-    ///     reactive properties and re-renders only when one changed AND a frame-interval cadence cap (see
+    ///     turn it on and disposes the registration to turn it off. The service re-renders only when a light
+    ///     changed (<see cref="Light.Version" />) AND a frame-interval cadence cap (see
     ///     <see cref="ISceneLightFieldSettings.FieldFrameInterval"/>) has elapsed — an idle scene costs
     ///     nothing, a moving light can't force the pipeline past its authored cadence regardless of display
     ///     refresh rate, and ambient tweaks never re-render it (consumers read those from the globals live).
@@ -148,7 +147,7 @@ namespace BalloonParty.Shared.SceneLight
             var interval = RenderInterval();
             _renderAccumulator = Mathf.Min(_renderAccumulator + Time.unscaledDeltaTime, interval);
 
-            if (!_resources.IsReady || (_fieldOn && (!_dirty || _renderAccumulator < interval)))
+            if (!_resources.IsReady || (_fieldOn && (_renderAccumulator < interval || !HasChanged())))
             {
                 return;
             }
@@ -156,21 +155,19 @@ namespace BalloonParty.Shared.SceneLight
             var count = BuildBatch();
 
             // The batch changed by less than the field can resolve (sub-texel drift, a converged fade
-            // tail, an equal-within-a-texel rewrite) — skip the pipeline. Safe to clear _dirty: any further
-            // write re-fires the light's ReactiveProperty subscription and dirties it again. Don't touch
+            // tail, an equal-within-a-texel rewrite) — skip the pipeline until something changes again. Don't touch
             // the accumulator here — an absorbed write isn't a render, so a real change arriving next tick
             // should still be judged against the same cadence boundary, not one this skip already spent.
             if (count == _renderedCount && BatchUnchanged(count))
             {
-                _dirty = false;
+                MarkDrawn();
                 return;
             }
 
             RunAccumulate(count);
             PushGradientParams();
             _resources.Gradient();
-
-            _dirty = false;
+            MarkDrawn();
 
             // Subtract, don't reset: a render can fire below the interval (the ungated bootstrap render),
             // and a plain reset would delay the next one.
@@ -212,23 +209,11 @@ namespace BalloonParty.Shared.SceneLight
         }
 
         /// <summary>Turns <paramref name="light"/> on: the field composites it every render until the returned
-        /// registration is disposed. Mutating the light's reactive properties (position, intensity, …) marks
-        /// the field dirty so it re-renders — the caller owns the light's whole on/off/animate lifecycle.</summary>
+        /// registration is disposed. Setting the light's properties (position, intensity, …) draws the field
+        /// again — the caller owns the light's whole on/off/animate lifecycle.</summary>
         internal IDisposable RegisterLight(Light light)
         {
-            var subscription = new CompositeDisposable();
-            // Any change to a live light dirties the field. ReactiveProperty fires its current value on
-            // subscribe, so registering also dirties (the first render picks the light up).
-            light.Position.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.EndPosition.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.Radius.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.EndRadius.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.Intensity.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.FalloffPower.Subscribe(_ => _dirty = true).AddTo(subscription);
-            light.PaletteIndex.Subscribe(_ => _dirty = true).AddTo(subscription);
-
-            _lights.Add(new Registration(light, subscription));
-
+            _lights.Add(new Registration(light));
             return new LightRegistrationHandle(this, light);
         }
 
@@ -257,11 +242,6 @@ namespace BalloonParty.Shared.SceneLight
         /// <summary>Turns every registered light off at once (each registration's own dispose still works).</summary>
         internal void ClearLights()
         {
-            foreach (var registration in _lights)
-            {
-                registration.Subscription.Dispose();
-            }
-
             _lights.Clear();
             _dirty = true;
         }
@@ -275,7 +255,6 @@ namespace BalloonParty.Shared.SceneLight
                     continue;
                 }
 
-                _lights[i].Subscription.Dispose();
                 _lights.RemoveAt(i);
                 _dirty = true;
                 return;
@@ -304,6 +283,34 @@ namespace BalloonParty.Shared.SceneLight
             return _settings.FieldFrameInterval / 60f * (_quality?.Tier.RefreshScale ?? 1f);
         }
 
+        // A light turned on or off, or one that has changed since the last render.
+        private bool HasChanged()
+        {
+            if (_dirty)
+            {
+                return true;
+            }
+
+            foreach (var registration in _lights)
+            {
+                if (registration.HasChanged)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private void MarkDrawn()
+        {
+            _dirty = false;
+            foreach (var registration in _lights)
+            {
+                registration.MarkDrawn();
+            }
+        }
+
         private int BuildBatch()
         {
             var count = 0;
@@ -318,14 +325,14 @@ namespace BalloonParty.Shared.SceneLight
 
                 var light = registration.Light;
                 // A stamp is a capsule: xy = start UV, zw = end UV. Point light ⇒ end == start.
-                var startUV = _coords.WorldToUV(light.Position.Value);
-                var endUV = _coords.WorldToUV(light.EndPosition.Value);
+                var startUV = _coords.WorldToUV(light.Position);
+                var endUV = _coords.WorldToUV(light.EndPosition);
                 _batchCenters[count] = new Vector4(startUV.x, startUV.y, endUV.x, endUV.y);
-                _batchRadii[count] = _coords.WorldRadiusToUV(light.Radius.Value);
-                _batchEndRadii[count] = _coords.WorldRadiusToUV(light.EndRadius.Value);
-                _batchMagnitudes[count] = light.Intensity.Value;
-                _batchFalloffs[count] = light.FalloffPower.Value;
-                _batchColorIndices[count] = PaletteChannelEncoding.Encode(light.PaletteIndex.Value);
+                _batchRadii[count] = _coords.WorldRadiusToUV(light.Radius);
+                _batchEndRadii[count] = _coords.WorldRadiusToUV(light.EndRadius);
+                _batchMagnitudes[count] = light.Intensity;
+                _batchFalloffs[count] = light.FalloffPower;
+                _batchColorIndices[count] = PaletteChannelEncoding.Encode(light.PaletteIndex);
                 count++;
             }
 
@@ -457,15 +464,23 @@ namespace BalloonParty.Shared.SceneLight
             Shader.SetGlobalVectorArray(PaletteId, _paletteBuffer);
         }
 
-        private readonly struct Registration
+        private sealed class Registration
         {
-            public readonly Light Light;
-            public readonly CompositeDisposable Subscription;
+            // Another version than the light's: never drawn.
+            private int _drawnVersion;
 
-            public Registration(Light light, CompositeDisposable subscription)
+            public Light Light { get; }
+            public bool HasChanged => _drawnVersion != Light.Version;
+
+            public Registration(Light light)
             {
                 Light = light;
-                Subscription = subscription;
+                _drawnVersion = light.Version - 1;
+            }
+
+            public void MarkDrawn()
+            {
+                _drawnVersion = Light.Version;
             }
         }
 

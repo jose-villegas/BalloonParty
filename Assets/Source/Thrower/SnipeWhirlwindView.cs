@@ -140,7 +140,7 @@ namespace BalloonParty.Thrower
             }
 
             _skyLight ??= new Light(transform.position);
-            _skyLight.PaletteIndex.Value = skyLightPaletteIndex;
+            _skyLight.PaletteIndex = skyLightPaletteIndex;
             _lastStampPosition = SkyLightPosition(transform.position, _skyLightHeight, 0f);
             _lastSmokePosition = _lastStampPosition;
             ApplySkyLight(0f);
@@ -199,13 +199,13 @@ namespace BalloonParty.Thrower
         // fall is already eased, so the light dims and tightens with the distance it has come down.
         private void ApplySkyLight(float fall)
         {
-            _skyLight.Position.Value = SkyLightPosition(transform.position, _skyLightHeight, fall);
-            _skyLight.EndPosition.Value = _skyLight.Position.Value;
+            _skyLight.Position = SkyLightPosition(transform.position, _skyLightHeight, fall);
+            _skyLight.EndPosition = _skyLight.Position;
             var radius = Mathf.Lerp(_skyLightStartRadius, _skyLightEndRadius, fall);
-            _skyLight.Radius.Value = radius;
-            _skyLight.EndRadius.Value = radius;
-            _skyLight.Intensity.Value = Mathf.Lerp(_skyLightStartIntensity, _skyLightEndIntensity, fall);
-            TrailSkyLight(_skyLight.Position.Value);
+            _skyLight.Radius = radius;
+            _skyLight.EndRadius = radius;
+            _skyLight.Intensity = Mathf.Lerp(_skyLightStartIntensity, _skyLightEndIntensity, fall);
+            TrailSkyLight(_skyLight.Position);
         }
 
         // Distance-gated, like a balloon's path wake, so the trail doesn't thicken with the frame rate.

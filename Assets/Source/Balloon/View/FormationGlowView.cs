@@ -161,9 +161,9 @@ namespace BalloonParty.Balloon.View
                 var beam = _beams[i];
                 var light = _lights[i] ??= new Light(
                     beam.Start, _settings.LightRadius, 0f, _lightColorIndex, _settings.LightFalloffPower);
-                light.Position.Value = beam.Start;
-                light.EndPosition.Value = beam.End;
-                light.Intensity.Value = _settings.LightIntensity * beam.Level;
+                light.Position = beam.Start;
+                light.EndPosition = beam.End;
+                light.Intensity = _settings.LightIntensity * beam.Level;
                 _lit[i] ??= _lightField.RegisterLight(light);
             }
         }

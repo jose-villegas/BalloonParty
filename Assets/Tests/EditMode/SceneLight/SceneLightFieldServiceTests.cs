@@ -170,11 +170,11 @@ namespace BalloonParty.Tests.SceneLight
             Tick();
             Mark();
 
-            light.Position.Value = new Vector3(0.05f, 0f);
+            light.Position = new Vector3(0.05f, 0f);
             Tick();
             Assert.That(IsMarked(), Is.True, "0.05 units is under half a texel of 0.125");
 
-            light.Position.Value = new Vector3(0.5f, 0f);
+            light.Position = new Vector3(0.5f, 0f);
             Tick();
             Assert.That(IsMarked(), Is.False, "0.5 units is four texels");
         }
@@ -185,13 +185,13 @@ namespace BalloonParty.Tests.SceneLight
             var light = new Light(Vector3.zero);
             _field.RegisterLight(light);
 
-            AssertDraws(() => light.Position.Value = Vector3.one, "position");
-            AssertDraws(() => light.EndPosition.Value = Vector3.one * 2f, "end position");
-            AssertDraws(() => light.Radius.Value = 3f, "radius");
-            AssertDraws(() => light.EndRadius.Value = 3f, "end radius");
-            AssertDraws(() => light.Intensity.Value = 0.3f, "intensity");
-            AssertDraws(() => light.FalloffPower.Value = 1f, "falloff");
-            AssertDraws(() => light.PaletteIndex.Value = RedIndex, "palette colour");
+            AssertDraws(() => light.Position = Vector3.one, "position");
+            AssertDraws(() => light.EndPosition = Vector3.one * 2f, "end position");
+            AssertDraws(() => light.Radius = 3f, "radius");
+            AssertDraws(() => light.EndRadius = 3f, "end radius");
+            AssertDraws(() => light.Intensity = 0.3f, "intensity");
+            AssertDraws(() => light.FalloffPower = 1f, "falloff");
+            AssertDraws(() => light.PaletteIndex = RedIndex, "palette colour");
         }
 
         [Test]
@@ -221,7 +221,7 @@ namespace BalloonParty.Tests.SceneLight
             var last = new Light(new Vector3(2f, 0f), 0.5f);
             _field.RegisterLight(last);
             Tick();
-            last.Intensity.Value = 1f;
+            last.Intensity = 1f;
             Tick();
 
             Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f));

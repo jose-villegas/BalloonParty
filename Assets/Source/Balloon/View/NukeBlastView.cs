@@ -66,9 +66,9 @@ namespace BalloonParty.Balloon.View
                 return;
             }
 
-            _light.Radius.Value = radius + _settings.LightReach;
+            _light.Radius = radius + _settings.LightReach;
             // Blinding while it spreads, easing to LightAtEdge as it slows at the far edge; Hide fades the rest.
-            _light.Intensity.Value =
+            _light.Intensity =
                 _settings.LightIntensity * Mathf.Lerp(1f, _settings.LightAtEdge, progress * progress);
         }
 
@@ -88,7 +88,7 @@ namespace BalloonParty.Balloon.View
 
             var light = _light;
             _lightFade?.Kill();
-            _lightFade = DOTween.To(() => light.Intensity.Value, value => light.Intensity.Value = value, 0f,
+            _lightFade = DOTween.To(() => light.Intensity, value => light.Intensity = value, 0f,
                     _settings.LightLinger)
                 .SetEase(Ease.OutQuad)
                 .OnComplete(ReleaseLight);

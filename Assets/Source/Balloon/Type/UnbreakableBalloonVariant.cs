@@ -238,8 +238,8 @@ namespace BalloonParty.Balloon.Type
                 // Still let a fade-out in progress tick to completion before this engages.
                 if (moving || _moveLightValue > 0f)
                 {
-                    _moveLight.Position.Value = pos;
-                    _moveLight.EndPosition.Value = pos;
+                    _moveLight.Position = pos;
+                    _moveLight.EndPosition = pos;
 
                     // Lit while moving, faded out when settled. The gradual fade also bridges the gaps
                     // between 50 Hz balance-move writes so a 120 Hz frame with no delta doesn't flicker it.
@@ -247,7 +247,7 @@ namespace BalloonParty.Balloon.Type
                     // balloon's own lights. Set only while moving, so a fade-out keeps the colour it moved in.
                     if (moving)
                     {
-                        _moveLight.PaletteIndex.Value = _model != null && UnbreakableFormationLook.ShowsFormation(_model)
+                        _moveLight.PaletteIndex = _model != null && UnbreakableFormationLook.ShowsFormation(_model)
                             ? _formationColorIndex
                             : _unbreakableColorIndex;
                     }
@@ -255,14 +255,14 @@ namespace BalloonParty.Balloon.Type
                     var target = moving ? _moveLightIntensity : 0f;
                     var maxDelta = _moveLightIntensity / _moveLightFadeDuration * Time.deltaTime;
                     _moveLightValue = Mathf.MoveTowards(_moveLightValue, target, maxDelta);
-                    _moveLight.Intensity.Value = _moveLightValue;
+                    _moveLight.Intensity = _moveLightValue;
                 }
             }
 
             if (_flashRegistration != null)
             {
-                _flashLight.Position.Value = transform.position;
-                _flashLight.EndPosition.Value = transform.position;
+                _flashLight.Position = transform.position;
+                _flashLight.EndPosition = transform.position;
                 if (Time.time >= _flashOffTime)
                 {
                     EndFlash();
@@ -280,11 +280,11 @@ namespace BalloonParty.Balloon.Type
 
             _flashLight ??= new Light(
                 transform.position, _deflectFlashRadius, _deflectFlashIntensity, _sparksColorIndex);
-            _flashLight.Radius.Value = _deflectFlashRadius;
-            _flashLight.EndRadius.Value = _deflectFlashRadius;
-            _flashLight.Intensity.Value = _deflectFlashIntensity;
-            _flashLight.Position.Value = transform.position;
-            _flashLight.EndPosition.Value = transform.position;
+            _flashLight.Radius = _deflectFlashRadius;
+            _flashLight.EndRadius = _deflectFlashRadius;
+            _flashLight.Intensity = _deflectFlashIntensity;
+            _flashLight.Position = transform.position;
+            _flashLight.EndPosition = transform.position;
             _flashRegistration ??= _lightField.RegisterLight(_flashLight);
             _flashOffTime = Time.time + _deflectFlashDuration;
         }

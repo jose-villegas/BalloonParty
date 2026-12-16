@@ -62,17 +62,17 @@ namespace BalloonParty.Balloon.Type
 
             var raysTransform = _rays.transform;
             var position = raysTransform.position;
-            if ((position - _light.Position.Value).sqrMagnitude > MoveStep * MoveStep)
+            if ((position - _light.Position).sqrMagnitude > MoveStep * MoveStep)
             {
-                _light.Position.Value = position;
-                _light.EndPosition.Value = position;
+                _light.Position = position;
+                _light.EndPosition = position;
             }
 
             var radius = Mathf.Max(MinLightRadius, _rayReach * raysTransform.lossyScale.x * _lightReachShare);
-            if (Mathf.Abs(radius - _light.Radius.Value) > MoveStep)
+            if (Mathf.Abs(radius - _light.Radius) > MoveStep)
             {
-                _light.Radius.Value = radius;
-                _light.EndRadius.Value = radius;
+                _light.Radius = radius;
+                _light.EndRadius = radius;
             }
         }
 
@@ -114,8 +114,8 @@ namespace BalloonParty.Balloon.Type
             // The light field tags a light with one of its palette slots; an entry past them lights in the key
             // light's colour.
             var index = _palette.PaletteIndexOf(colorId);
-            _light.PaletteIndex.Value = index < PaletteChannelEncoding.Slots ? index : -1;
-            _light.Intensity.Value = _lightIntensity * color.a;
+            _light.PaletteIndex = index < PaletteChannelEncoding.Slots ? index : -1;
+            _light.Intensity = _lightIntensity * color.a;
         }
     }
 }

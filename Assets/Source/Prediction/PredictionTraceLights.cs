@@ -73,19 +73,19 @@ namespace BalloonParty.Prediction
             for (var i = 0; i < legCount; i++)
             {
                 var light = _lights[i];
-                light.Position.Value = points[i];
-                light.EndPosition.Value = points[i + 1];
+                light.Position = points[i];
+                light.EndPosition = points[i + 1];
 
                 // Sample the fade at the leg's arc-length midpoint so uneven legs (a long first
                 // throw, short post-bounce legs) sit where they actually are along the line.
                 var midFraction = (_cumulativeLengths[i] + _cumulativeLengths[i + 1]) * 0.5f / totalLength;
-                light.Intensity.Value = baseIntensity * fadeCurve.Evaluate(midFraction);
+                light.Intensity = baseIntensity * fadeCurve.Evaluate(midFraction);
 
                 // Width samples at the leg's endpoints; the stamp lerps between them along its axis,
                 // so adjacent legs share their boundary value and the taper is continuous across
                 // bounces — a piecewise-linear read of the curve.
-                light.Radius.Value = halfWidth * widthCurve.Evaluate(_cumulativeLengths[i] / totalLength);
-                light.EndRadius.Value = halfWidth * widthCurve.Evaluate(_cumulativeLengths[i + 1] / totalLength);
+                light.Radius = halfWidth * widthCurve.Evaluate(_cumulativeLengths[i] / totalLength);
+                light.EndRadius = halfWidth * widthCurve.Evaluate(_cumulativeLengths[i + 1] / totalLength);
             }
         }
 

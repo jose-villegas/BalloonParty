@@ -187,16 +187,16 @@ namespace BalloonParty.Projectile.View
             // from the muzzle (the fixed EndPosition) to the current position.
             if (_light != null)
             {
-                _light.Position.Value = transform.position;
+                _light.Position = transform.position;
                 if (toughAhead)
                 {
                     // Telegraph: stretch the shot's light into an area line along the whole doomed path —
                     // out to the next WALL hit, punching THROUGH the tough it's about to plow — so the
                     // full trajectory reads a beat before impact.
-                    _light.EndPosition.Value = wallCrossing;
-                    _light.Radius.Value = _visual.PierceTelegraphHalfWidth;
-                    _light.EndRadius.Value = _visual.PierceTelegraphHalfWidth;
-                    _light.Intensity.Value = _visual.PierceTelegraphIntensity;
+                    _light.EndPosition = wallCrossing;
+                    _light.Radius = _visual.PierceTelegraphHalfWidth;
+                    _light.EndRadius = _visual.PierceTelegraphHalfWidth;
+                    _light.Intensity = _visual.PierceTelegraphIntensity;
                 }
                 else
                 {
@@ -206,7 +206,7 @@ namespace BalloonParty.Projectile.View
                     // constant radius instead of shrinking the light. A piercing shot drives the same ramp
                     // by the pierce spiral's own alpha (one frame stale — updated in TickPierceSpiral below),
                     // so the light grows to full radius in lockstep with the pierce visual fading in.
-                    _light.EndPosition.Value = transform.position;
+                    _light.EndPosition = transform.position;
                     var maxRadius = Mathf.Max(_visual.MaxShieldsLightRadius, _visual.LightRadius);
                     var shieldT = _model.IsPiercing.Value
                         ? _pierceAlpha
@@ -214,9 +214,9 @@ namespace BalloonParty.Projectile.View
                             ? Mathf.Clamp01(_model.ShieldsRemaining.Value / (float)_shieldSettings.MaxVisualLayers)
                             : 0f;
                     var radius = Mathf.Lerp(_visual.LightRadius, maxRadius, shieldT);
-                    _light.Radius.Value = radius;
-                    _light.EndRadius.Value = radius;
-                    _light.Intensity.Value = _visual.LightIntensity;
+                    _light.Radius = radius;
+                    _light.EndRadius = radius;
+                    _light.Intensity = _visual.LightIntensity;
                 }
             }
 
@@ -1033,12 +1033,12 @@ namespace BalloonParty.Projectile.View
             var intensity = curve.ScaleByVelocity(_visual.ShieldFlashIntensity, velocityT);
 
             _shieldFlashLight ??= new Light(position, radius, intensity, _sparksColorIndex);
-            _shieldFlashLight.Position.Value = position;
-            _shieldFlashLight.EndPosition.Value = position;
-            _shieldFlashLight.Radius.Value = radius;
-            _shieldFlashLight.EndRadius.Value = radius;
-            _shieldFlashLight.Intensity.Value = intensity;
-            _shieldFlashLight.PaletteIndex.Value = _sparksColorIndex;
+            _shieldFlashLight.Position = position;
+            _shieldFlashLight.EndPosition = position;
+            _shieldFlashLight.Radius = radius;
+            _shieldFlashLight.EndRadius = radius;
+            _shieldFlashLight.Intensity = intensity;
+            _shieldFlashLight.PaletteIndex = _sparksColorIndex;
             _shieldFlashRegistration ??= _lightField.RegisterLight(_shieldFlashLight);
             _shieldFlashOffTime = Time.time + _visual.ShieldFlashDuration;
         }
@@ -1058,12 +1058,12 @@ namespace BalloonParty.Projectile.View
             }
 
             _sparkFlashLight ??= new Light(position, _visual.PierceSparkRadius, _visual.PierceSparkIntensity, _sparksColorIndex);
-            _sparkFlashLight.Position.Value = position;
-            _sparkFlashLight.EndPosition.Value = position;
-            _sparkFlashLight.Radius.Value = _visual.PierceSparkRadius;
-            _sparkFlashLight.EndRadius.Value = _visual.PierceSparkRadius;
-            _sparkFlashLight.Intensity.Value = _visual.PierceSparkIntensity;
-            _sparkFlashLight.PaletteIndex.Value = _sparksColorIndex;
+            _sparkFlashLight.Position = position;
+            _sparkFlashLight.EndPosition = position;
+            _sparkFlashLight.Radius = _visual.PierceSparkRadius;
+            _sparkFlashLight.EndRadius = _visual.PierceSparkRadius;
+            _sparkFlashLight.Intensity = _visual.PierceSparkIntensity;
+            _sparkFlashLight.PaletteIndex = _sparksColorIndex;
             _sparkFlashRegistration ??= _lightField.RegisterLight(_sparkFlashLight);
             _sparkFlashOffTime = Time.time + _visual.PierceSparkDuration;
         }
@@ -1280,7 +1280,7 @@ namespace BalloonParty.Projectile.View
             // The scene light follows the shot's colour too (colourless → Sparks).
             if (_light != null)
             {
-                _light.PaletteIndex.Value = LightColorIndex();
+                _light.PaletteIndex = LightColorIndex();
             }
 
             // Colourless shots fall back to the Sparks palette tint so the glow stays visible.

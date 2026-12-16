@@ -1,14 +1,12 @@
-using UniRx;
 using UnityEngine;
 
 namespace BalloonParty.Shared.SceneLight
 {
     /// <summary>
-    ///     One light a caller owns and toggles on/off in <see cref="SceneLightFieldService"/> (see @ref
-    ///     plan_lighting "Milestone 3"). Lights are STATE, not events: register it to turn it on, dispose
-    ///     the registration to turn it off, and mutate these reactive properties live — the field watches
-    ///     them and only re-renders when one changes. There is no decay of its own; a fade is just the
-    ///     caller animating <see cref="Intensity"/> (the field's R magnitude).
+    ///     One light a caller owns and turns on and off in <see cref="SceneLightFieldService" />. Lights are state, not
+    ///     events: register it to turn it on, dispose the registration to turn it off, and set these properties while it
+    ///     is on: the field draws itself again when one has changed. It has no decay of its own; a fade is the caller
+    ///     animating <see cref="Intensity" />.
     /// </summary>
     internal sealed class Light
     {
@@ -16,49 +14,122 @@ namespace BalloonParty.Shared.SceneLight
         internal const float DefaultIntensity = 2f;
         internal const float DefaultFalloffPower = 2f;
 
-        // World-space start of the lit region. For a point light this is the centre; for a segment/area
-        // light (e.g. a laser beam) it's one end — see <see cref="EndPosition"/>.
-        internal readonly ReactiveProperty<Vector3> Position;
-        // World-space far end of the lit region. Equal to <see cref="Position"/> for a point light; set it
-        // apart to make a capsule (segment) light — a long rectangle with the falloff decaying from the
-        // axis out to <see cref="Radius"/> on each side.
-        internal readonly ReactiveProperty<Vector3> EndPosition;
-        // Perpendicular reach: the disc radius for a point light, the beam half-width for a segment.
-        // For a segment this is the half-width at <see cref="Position"/>; see <see cref="EndRadius"/>.
-        internal readonly ReactiveProperty<float> Radius;
-        // Half-width at <see cref="EndPosition"/> — set it apart from <see cref="Radius"/> to taper the
-        // beam (wide→thin or any combo); the width lerps along the axis. Equal = uniform capsule.
-        internal readonly ReactiveProperty<float> EndRadius;
-        // Peak magnitude added into the field's R along the axis, before the accumulate cap.
-        internal readonly ReactiveProperty<float> Intensity;
-        // Radial falloff exponent (1 - dist/radius)^power: 1 = linear cone, higher = tighter, longer tail.
-        internal readonly ReactiveProperty<float> FalloffPower;
-        // Palette colour index tagged into the field's A channel; -1 = no colour (use the key light).
-        internal readonly ReactiveProperty<int> PaletteIndex;
+        private Vector3 _position;
+        private Vector3 _endPosition;
+        private float _radius;
+        private float _endRadius;
+        private float _intensity;
+        private float _falloffPower;
+        private int _paletteIndex;
+
+        /// <summary>Where the light is in the world: the centre of a point light, one end of a beam.</summary>
+        internal Vector3 Position
+        {
+            get => _position;
+            set
+            {
+                if (_position != value)
+                {
+                    _position = value;
+                    Version++;
+                }
+            }
+        }
+
+        /// <summary>A beam's other end; the same as <see cref="Position" /> for a point light.</summary>
+        internal Vector3 EndPosition
+        {
+            get => _endPosition;
+            set
+            {
+                if (_endPosition != value)
+                {
+                    _endPosition = value;
+                    Version++;
+                }
+            }
+        }
+
+        /// <summary>How far the light reaches: a point light's radius, or a beam's half-width at
+        /// <see cref="Position" />.</summary>
+        internal float Radius
+        {
+            get => _radius;
+            set => Set(ref _radius, value);
+        }
+
+        /// <summary>A beam's half-width at <see cref="EndPosition" />: apart from <see cref="Radius" /> it tapers the
+        /// beam, the width running evenly from one to the other.</summary>
+        internal float EndRadius
+        {
+            get => _endRadius;
+            set => Set(ref _endRadius, value);
+        }
+
+        /// <summary>How much light it adds at its centre or along its axis.</summary>
+        internal float Intensity
+        {
+            get => _intensity;
+            set => Set(ref _intensity, value);
+        }
+
+        /// <summary>The falloff's exponent, (1 - distance / radius) ^ power: 1 is a straight line, higher is tighter
+        /// with a longer tail.</summary>
+        internal float FalloffPower
+        {
+            get => _falloffPower;
+            set => Set(ref _falloffPower, value);
+        }
+
+        /// <summary>The palette colour the light has; -1 for the main light's colour.</summary>
+        internal int PaletteIndex
+        {
+            get => _paletteIndex;
+            set
+            {
+                if (_paletteIndex != value)
+                {
+                    _paletteIndex = value;
+                    Version++;
+                }
+            }
+        }
+
+        /// <summary>Goes up with every change, so the field can tell it has something to draw.</summary>
+        internal int Version { get; private set; }
 
         internal Light(Vector3 position, float radius = DefaultRadius, float intensity = DefaultIntensity,
             int paletteIndex = -1, float falloffPower = DefaultFalloffPower)
         {
-            Position = new ReactiveProperty<Vector3>(position);
-            EndPosition = new ReactiveProperty<Vector3>(position);
-            Radius = new ReactiveProperty<float>(radius);
-            EndRadius = new ReactiveProperty<float>(radius);
-            Intensity = new ReactiveProperty<float>(intensity);
-            FalloffPower = new ReactiveProperty<float>(falloffPower);
-            PaletteIndex = new ReactiveProperty<int>(paletteIndex);
+            _position = position;
+            _endPosition = position;
+            _radius = radius;
+            _endRadius = radius;
+            _intensity = intensity;
+            _falloffPower = falloffPower;
+            _paletteIndex = paletteIndex;
         }
 
-        /// <summary>A capsule (segment) light between two world points — a beam with <paramref name="radius"/>
-        /// half-width, the intensity decaying from the axis out to the sides. Pass <paramref name="endRadius"/>
-        /// to taper the beam from <paramref name="radius"/> at the start to it at the end.</summary>
+        /// <summary>A beam between two world points, <paramref name="radius" /> its half-width, bright along its axis and
+        /// fading to the sides. <paramref name="endRadius" /> tapers it.</summary>
         internal static Light Segment(Vector3 start, Vector3 end, float radius = DefaultRadius,
             float intensity = DefaultIntensity, int paletteIndex = -1, float falloffPower = DefaultFalloffPower,
             float? endRadius = null)
         {
-            var light = new Light(start, radius, intensity, paletteIndex, falloffPower);
-            light.EndPosition.Value = end;
-            light.EndRadius.Value = endRadius ?? radius;
-            return light;
+            return new Light(start, radius, intensity, paletteIndex, falloffPower)
+            {
+                EndPosition = end,
+                EndRadius = endRadius ?? radius
+            };
+        }
+
+        private void Set(ref float field, float value)
+        {
+            if (!field.Equals(value))
+            {
+                field = value;
+                Version++;
+            }
         }
     }
 }

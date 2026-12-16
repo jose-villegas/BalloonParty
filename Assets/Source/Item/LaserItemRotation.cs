@@ -143,10 +143,10 @@ namespace BalloonParty.Item
             else if (isRegistered)
             {
                 // Push live edits so the artist sees changes without re-entering play mode.
-                _horizontal.Intensity.Value = _laserSettings.TelegraphIntensity;
-                _horizontal.Radius.Value = _laserSettings.TelegraphHalfWidth;
-                _vertical.Intensity.Value = _laserSettings.TelegraphIntensity;
-                _vertical.Radius.Value = _laserSettings.TelegraphHalfWidth;
+                _horizontal.Intensity = _laserSettings.TelegraphIntensity;
+                _horizontal.Radius = _laserSettings.TelegraphHalfWidth;
+                _vertical.Intensity = _laserSettings.TelegraphIntensity;
+                _vertical.Radius = _laserSettings.TelegraphHalfWidth;
             }
         }
 
@@ -180,10 +180,10 @@ namespace BalloonParty.Item
             var right = (Vector3)(Vector2)transform.right * halfLen;
             var up = (Vector3)(Vector2)transform.up * halfLen;
 
-            _horizontal.Position.Value = center - right;
-            _horizontal.EndPosition.Value = center + right;
-            _vertical.Position.Value = center - up;
-            _vertical.EndPosition.Value = center + up;
+            _horizontal.Position = center - right;
+            _horizontal.EndPosition = center + right;
+            _vertical.Position = center - up;
+            _vertical.EndPosition = center + up;
         }
 
         private void DisposeTelegraph()
