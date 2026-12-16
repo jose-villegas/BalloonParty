@@ -11,7 +11,8 @@ namespace BalloonParty.Thrower
     ///     so a ball held short of the muzzle is the player's "not yet" cue, and one at the muzzle fires.
     ///     Its speed depends on what's in the air: near-instant with no ball flying, slow while one is,
     ///     so firing again before a shot lands costs time. A ball that dies mid-slide speeds up the rest
-    ///     of it. The cap is read live; the two reload times are the run's, cards included, taken at each
+    ///     of it, and one announced by the sky light (a ball given as a Snipe lance) slides out no faster than the
+    ///     light falls. The cap is read live; the two reload times are the run's, cards included, taken at each
     ///     <see cref="Restart" /> so a pick applies from the next shot.
     /// </summary>
     internal sealed class ThrowerReload
@@ -52,7 +53,9 @@ namespace BalloonParty.Thrower
             _idleDuration = _weapon.IdleReloadSeconds;
         }
 
-        internal void Advance(float deltaTime, int inFlight)
+        /// <param name="lightSeconds">How long the sky light announcing this ball still has to fall; 0 for none.
+        /// The slide can't end before it lands, so the lance isn't gone before the player has seen it given.</param>
+        internal void Advance(float deltaTime, int inFlight, float lightSeconds = 0f)
         {
             if (!HasFreeSlot(inFlight))
             {
@@ -66,7 +69,14 @@ namespace BalloonParty.Thrower
             }
 
             var duration = inFlight == 0 ? _idleDuration : _busyDuration;
-            _progress = duration > 0f ? Mathf.Min(1f, _progress + deltaTime / duration) : 1f;
+            var step = duration > 0f ? deltaTime / duration : 1f;
+            if (lightSeconds > 0f)
+            {
+                // Evenly over what is left of the fall, always leaving the last step for the tick after it lands.
+                step = Mathf.Min(step, (1f - _progress) * deltaTime / (lightSeconds + deltaTime));
+            }
+
+            _progress = Mathf.Min(1f, _progress + step);
         }
 
         /// <summary>Reads <see cref="WaitedAtCap" /> for a ready being announced, and starts the next wait clear:

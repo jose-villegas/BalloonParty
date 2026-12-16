@@ -42,12 +42,13 @@ Up to `IWeaponStats.MaxBallsInFlight` balls fly at the same time: `IProjectileFl
 
 A freshly loaded ball does not fire straight away. It slides from the thrower's pivot out to the muzzle, in scaled time (so a freeze or slow-mo stretches it too), and how fast depends on what's in the air:
 
-- **No ball flying:** the slide takes `IWeaponStats.IdleReloadSeconds` (`ProjectileLoadDuration`, 0.12 s in the shipped asset), so a player with nothing in the air never waits.
+- **No ball flying:** the slide takes `IWeaponStats.IdleReloadSeconds` (`ProjectileLoadDuration`, 0.12 s in the shipped asset), so a player with nothing in the air never waits (but for a lance's sky light, below).
 - **A ball flying:** it takes `IWeaponStats.ReloadSeconds`, which is `max(ProjectileLoadDuration, ReloadCooldownSeconds)` shortened by reload cards (2 s in the shipped asset, a little under the median flight of about 2.3 s). Firing again before a shot lands is possible but costs time; reload cards are what make it quick.
 - A ball that dies mid-slide hands the rest of the slide to the idle pace: the slide keeps its progress, and only its speed changes.
 
 `ThrowerReload` owns that slide:
 
+- A ball given as a Snipe lance slides out no faster than the sky light announcing it falls (`Advance`'s `lightSeconds`, read each tick from `SnipeWhirlwindView.SkyLightSecondsLeft`), so it can't be fired before the light lands. This is what holds it at the start of a level, where nothing is in the air and the reload alone would be over in 0.12 s.
 - It advances only while a slot under the cap is free. With the cap full the ball waits short of the muzzle, which is the player's "not yet" cue.
 - Both reload times are taken at each `Restart` (one per loaded ball), so a card picked mid-slide applies from the next ball.
 - The ease is `OutCubic`, which never overshoots: the ball cannot reach the muzzle before the reload has ended, so "ball at the muzzle" reliably means "a release fires".
@@ -85,9 +86,9 @@ specks aside. Where it lands it goes out, a burst displaces the field around the
 trails are distance-gated, so they don't thicken with the frame rate. A max of 0 skips the light and its
 trails. The view gets all three fields through `ThrowerView`'s `[Inject]`.
 
-The ball is armed from the load, not when the light lands, so a ball fired early is still a lance and the
-light and whirlwind finish on their own. They play while the armed ball slides out to the muzzle, so they
-announce the roll before the ball can fire, on top of the ball's own Snipe look. The whirlwind reuses the Snipe's pieces: a `Funnel` quad on
+The ball is armed from the load, but it can't be fired until the light lands: its slide to the muzzle is held
+to the fall (see Rapid fire above), so the light always announces a lance the player still has. The whirlwind
+may play on past a ball fired as the light lands. The whirlwind reuses the Snipe's pieces: a `Funnel` quad on
 `SnipeWhirlwind.mat` (the Snipe pickup's `PierceConeSpiral` shader, wider, with more turns, its apex at the
 muzzle) and a `Glitter` disc on `SnipeWhirlwindGlitter.mat` (the `GlitterSwirl` halo of the blue formation
 unbreakables), which the view turns around the cannon. Both fade in, hold and fade out (`Envelope`) while

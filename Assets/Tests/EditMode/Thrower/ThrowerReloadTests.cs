@@ -53,6 +53,35 @@ namespace BalloonParty.Tests.Thrower
             Assert.IsTrue(_reload.IsReady(Busy, LevelUpPhase.Playing));
         }
 
+        // A level starts with nothing in the air, where the reload alone would be over almost at once.
+        [Test]
+        public void Advance_WhileTheSkyLightFalls_IsNotReadyUntilItLands()
+        {
+            const float fall = 1.4f;
+            const float tick = 0.02f;
+            for (var left = fall; left > 0f; left -= tick)
+            {
+                _reload.Advance(tick, 0, left);
+                Assert.IsFalse(_reload.IsReady(0, LevelUpPhase.Playing), $"{left:0.00} s of the fall left");
+            }
+
+            _reload.Advance(tick, 0);
+
+            Assert.IsTrue(_reload.IsReady(0, LevelUpPhase.Playing), "ready as it lands, with no wait after");
+        }
+
+        [Test]
+        public void Advance_WithTheSkyLightLandingSoonerThanTheReload_TakesTheReload()
+        {
+            var lit = new ThrowerReload(WeaponOf(_config));
+            lit.Restart();
+
+            lit.Advance(Cooldown * 0.25f, Busy, Cooldown * 0.5f);
+            _reload.Advance(Cooldown * 0.25f, Busy);
+
+            Assert.AreEqual(_reload.Progress, lit.Progress, 1e-4f);
+        }
+
         [Test]
         public void HasFreeSlot_AfterABallCapPick_OpensTheExtraSlotLive()
         {

@@ -448,7 +448,7 @@ namespace BalloonParty.Thrower
 
             // Rolled as the reload starts, so the sky light falls and the whirlwind spins up while the ball is
             // still sliding out to the muzzle, timed by the reload a shot in flight gets (the one just fired is):
-            // the ball is armed from here, even if fired before they finish. Before the loaded message, so every reader of it (the
+            // the ball is armed from here, though it can't be fired until the light lands. Before the loaded message, so every reader of it (the
             // auto-fire cheat's solve among them) sees the lance. A carried lance arms quietly, without the roll or
             // the cue: it was given in the last level, and falling from the sky again would read as a second one.
             if (lanceCarried)
@@ -767,7 +767,9 @@ namespace BalloonParty.Thrower
                 return;
             }
 
-            _reload.Advance(Time.deltaTime, _inFlight.Count);
+            // Only a lance waits for the light: an ordinary ball loaded while one still falls isn't the one it announces.
+            var lightSeconds = _loadedProjectile.IsPiercing.Value ? _view.SnipeLightSecondsLeft : 0f;
+            _reload.Advance(Time.deltaTime, _inFlight.Count, lightSeconds);
             _loadedView.transform.position =
                 Vector3.Lerp(_view.Position, _view.SpawnPointPosition, _reload.SlidePosition);
             _loadedView.transform.rotation = _view.Rotation;

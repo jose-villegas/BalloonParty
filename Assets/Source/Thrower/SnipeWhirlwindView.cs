@@ -90,6 +90,10 @@ namespace BalloonParty.Thrower
         private Vector3 _glitterScale;
         private Color _color;
 
+        /// <summary>Seconds the sky light still has to fall, in scaled time; 0 once it has landed, or with none.</summary>
+        internal float SkyLightSecondsLeft =>
+            _skyLightRegistration != null && _tween.IsActive() ? _tween.Duration() - _tween.Elapsed() : 0f;
+
         private void Awake()
         {
             _funnelScale = _funnel != null ? _funnel.transform.localScale : Vector3.one;
