@@ -23,8 +23,9 @@ namespace BalloonParty.Game
     ///         More ribbons can hang from the same knot on longer lines, one below another
     ///         (<see cref="HangingRibbon" />): the Scoreboard balloon's, with the week's best players. The balloon's
     ///         room is made for them from the start, whether or not they have anything to say yet, so nothing moves
-    ///         when they come. On a screen too short for the stack with them, they stay away. A balloon
-    ///         carrying them keeps to the left of its column, with room for the longest on its right.
+    ///         when they come. A balloon carrying them keeps to the left of its column, with room for the longest on
+    ///         its right. On a screen too short to stack what is below under them (a tablet with a run saved), they hang
+    ///         beside it instead: they keep as far left as on a phone, and the balloon below keeps to their right.
     ///     </para>
     /// </summary>
     public class LaunchBalloonView : MonoBehaviour
@@ -264,7 +265,7 @@ namespace BalloonParty.Game
                 }
 
                 var cloth = ribbon.NewCloth(
-                    berth.LowerLongest, berth.Column.xMin + _clearance, berth.Column.xMax - _clearance);
+                    berth.LowerLongest, berth.Column.xMin + _clearance, berth.LowerRight);
                 drift.Hang(cloth);
                 cloths.Add(cloth);
                 _lowerHung.Add((ribbon, cloth));
@@ -338,7 +339,8 @@ namespace BalloonParty.Game
 
         // The rows of the stack, top first, each the balloons of one rank that show, left to right; where this one
         // stands in them; and from that its room, and its column's share of the width. Every balloon of the stack
-        // comes to the same answer about the lower ribbons, as each counts them all.
+        // comes to the same answer about the lower ribbons, as each counts them all: the rows stand clear of them
+        // where the screen is tall enough, and otherwise as if they weren't there, the balloon below going beside them.
         private Berth Place(Rect area)
         {
             var stack = new List<LaunchBalloonView> { this };
@@ -386,30 +388,58 @@ namespace BalloonParty.Game
             }
 
             var reaches = ReachesOf(rows, true);
-            var hasLower = BalloonReach.Spare(reaches, drawnOverAbove, area, clearance, gap) >= 0f;
-            if (!hasLower)
+            var beside = BalloonReach.Spare(reaches, drawnOverAbove, area, clearance, gap) < 0f;
+            if (beside)
             {
                 reaches = ReachesOf(rows, false);
             }
 
             var height = BalloonReach.RoomInStack(reaches, drawnOverAbove, mine, area, clearance, gap);
-            var row = rows[mine];
-            var column = row.Count == 1 ? area : BalloonReach.Column(area, row.IndexOf(this), row.Count);
-            return BerthIn(Reach.AcrossColumn(height, column, area, clearance), column, hasLower);
+            var berth = BerthInRow(rows[mine], height, area, clearance, beside);
+            if (!beside || mine == 0)
+            {
+                return berth;
+            }
+
+            var kept = berth.Room;
+            var apart = reaches[mine - 1].Down + gap + reaches[mine].Up;
+            foreach (var above in rows[mine - 1])
+            {
+                var hung = above.BerthInRow(rows[mine - 1], height, area, clearance, true);
+                if (hung.HasLower)
+                {
+                    var aside = Reach.Aside(apart - above.ReachWith(true).Down, clearance);
+                    kept.xMin = Mathf.Clamp(hung.LowerRight + aside, kept.xMin, kept.xMax);
+                }
+            }
+
+            return new Berth(kept, berth.Column, berth.HasLower, berth.LowerLongest, berth.LowerRight);
         }
 
-        // With lower ribbons, the room ends where the longest they can be still fits on the balloon's right.
-        private Berth BerthIn(Rect room, Rect column, bool hasLower)
+        private Berth BerthInRow(List<LaunchBalloonView> row, Rect height, Rect area, float clearance, bool narrow)
+        {
+            var column = row.Count == 1 ? area : BalloonReach.Column(area, row.IndexOf(this), row.Count);
+            return BerthIn(Reach.AcrossColumn(height, column, area, clearance), column, true, narrow);
+        }
+
+        // With lower ribbons, the room ends where the longest they can be still fits on the balloon's right. Narrow, the
+        // balloon and they take no more of the column than that needs.
+        private Berth BerthIn(Rect room, Rect column, bool hasLower, bool narrow = false)
         {
             if (!hasLower || _lower.Length == 0)
             {
-                return new Berth(room, column, false, 0f);
+                return new Berth(room, column, false, 0f, 0f);
             }
 
             var right = column.xMax - _clearance - RibbonSwing;
+            if (narrow)
+            {
+                right = Mathf.Min(right, room.xMin + _lowerTravel + _lowerLongest);
+            }
+
             var longest = Mathf.Clamp(right - room.xMin - _lowerTravel, 1f, _lowerLongest);
             room.xMax = Mathf.Min(room.xMax, right - longest);
-            return new Berth(room, column, true, longest);
+            return new Berth(room, column, true, longest, right + RibbonSwing);
         }
 
         private static BalloonReach[] ReachesOf(IReadOnlyList<List<LaunchBalloonView>> rows, bool lower)
@@ -585,20 +615,22 @@ namespace BalloonParty.Game
         }
 
         // Where this balloon stands on a screen: the room its body's centre drifts in, its column of the width, and
-        // whether its lower ribbons have room, and up to how long.
+        // whether its lower ribbons have room, up to how long and as far as where on the right.
         private readonly struct Berth
         {
             internal readonly Rect Room;
             internal readonly Rect Column;
             internal readonly bool HasLower;
             internal readonly float LowerLongest;
+            internal readonly float LowerRight;
 
-            internal Berth(Rect room, Rect column, bool hasLower, float lowerLongest)
+            internal Berth(Rect room, Rect column, bool hasLower, float lowerLongest, float lowerRight)
             {
                 Room = room;
                 Column = column;
                 HasLower = hasLower;
                 LowerLongest = lowerLongest;
+                LowerRight = lowerRight;
             }
         }
 

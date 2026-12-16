@@ -128,6 +128,18 @@ namespace BalloonParty.Game
             return room;
         }
 
+        /// <summary>
+        ///     How far to the side of something hanging above it the body's centre must keep for the body to stay
+        ///     <paramref name="clearance" /> clear of it, its lowest point <paramref name="above" /> over the centre:
+        ///     less the higher it ends, as the body is round.
+        /// </summary>
+        internal float Aside(float above, float clearance)
+        {
+            var kept = Radius + clearance;
+            var height = Mathf.Clamp(above, 0f, kept);
+            return Mathf.Sqrt(kept * kept - height * height);
+        }
+
         // How far a balloon in the stack reaches above its centre: up to the top of its body, or as far as its shadow
         // if it is drawn over the balloon above. The top balloon has nothing above it to darken.
         private static float TopOf(IReadOnlyList<BalloonReach> stack, IReadOnlyList<bool> drawnOverAbove, int index)

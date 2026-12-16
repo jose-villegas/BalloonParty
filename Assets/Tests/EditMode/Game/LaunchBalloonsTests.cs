@@ -613,7 +613,10 @@ namespace BalloonParty.Tests.Game
             var scoreboardRoom = _scoreboard.RoomOn(area);
             Assert.That(scoreboardRoom.yMin, Is.EqualTo(settingsRoom.yMin).Within(0.01f), "the top row's floor");
             Assert.That(scoreboardRoom.yMax, Is.EqualTo(settingsRoom.yMax).Within(0.01f), "and its ceiling");
-            Assert.That(scoreboardRoom.yMin - _scoreboard.ReachOn(area).Down - (playRoom.yMax + play.Up),
+
+            // On a tablet the top scores hang beside the big balloon, not over it: the ribbon saying "scores" does.
+            var lowest = aspect < 0.6f ? _scoreboard.ReachOn(area) : _scoreboard.Reach;
+            Assert.That(scoreboardRoom.yMin - lowest.Down - (playRoom.yMax + play.Up),
                 Is.GreaterThanOrEqualTo(LeastRoom + MostDip), "between Scoreboard's lowest ribbon and the big balloon");
         }
 
@@ -739,24 +742,45 @@ namespace BalloonParty.Tests.Game
             }
         }
 
-        // With a run saved a 3:4 tablet is too short for them: they stay away, and the balloons keep the room they had.
-        [Test]
-        public void OnAScreenTooShortForThem_TheTopScoresStayAway()
+        // With a run saved a tablet is too short to stack the big balloon under them: they show all the same, and it
+        // drifts beside them, wherever each has gone.
+        [TestCase(10f / 16f)]
+        [TestCase(2f / 3f)]
+        [TestCase(3f / 4f)]
+        public void OnATablet_WithARunSaved_TheTopScoresHangBesideTheBigBalloon(float aspect)
         {
-            var area = CanvasOn(3f / 4f);
+            var area = CanvasOn(aspect);
+            Assert.That(_main.RoomOn(area).width, Is.GreaterThan(20f), "the big balloon still drifts sideways");
             try
             {
-                _scoreboard.WriteLower(new[] { "Mango", "Kiwi", "Rosa" });
-                Assert.That(_scoreboard.ReachOn(area).Down, Is.EqualTo(_scoreboard.Reach.Down));
-                Assert.That(_scoreboard.HangLower(_scoreboard.NewDrift(area, 5), area, false), Is.Empty);
-
-                ((ILaunchChoiceView)_choice).Offer(false);
-                Assert.That(_scoreboard.HangLower(_scoreboard.NewDrift(area, 5), area, false), Has.Count.EqualTo(3),
-                    "with no run saved there is room");
+                var longest = new string('W', 30);
+                _scoreboard.WriteLower(new[] { longest, longest, longest });
+                for (var seed = 1; seed <= 4; seed++)
+                {
+                    var drift = _scoreboard.NewDrift(area, seed);
+                    var big = _main.NewDrift(area, seed + 50);
+                    var cloths = _scoreboard.HangLower(drift, area, false);
+                    Assert.That(cloths, Has.Count.EqualTo(LaunchTopScoresController.Places));
+                    for (var f = 0; f < 60 * 8; f++)
+                    {
+                        drift.Step(Frame, _scoreboard.KnotFromCentre);
+                        big.Step(Frame, _main.KnotFromCentre);
+                        Extent(big.Cloth, out _, out var bigRibbonTop);
+                        for (var i = 0; i < cloths.Count; i++)
+                        {
+                            var apart = Nearest(cloths[i], big.Centre) - _main.Reach.Radius;
+                            Extent(cloths[i], out var bottom, out _);
+                            if (apart < 2f || bottom < bigRibbonTop)
+                            {
+                                Assert.Fail($"seed {seed}, {f * Frame:0.0} s: place {i + 1} is {apart:0.0} from the big " +
+                                    $"balloon, {bottom - bigRibbonTop:0.0} over its line");
+                            }
+                        }
+                    }
+                }
             }
             finally
             {
-                ((ILaunchChoiceView)_choice).Offer(true);
                 HideTopScores();
             }
         }
@@ -944,6 +968,17 @@ namespace BalloonParty.Tests.Game
             Assert.That(belowUnder.height, Is.GreaterThan(below.height), "drawn under, its shadow takes no room");
         }
 
+        // A round body comes nearer to what ends higher beside it.
+        [Test]
+        public void BesideSomethingHanging_ABodyKeepsClearOfIt_ComingNearerTheHigherItEnds()
+        {
+            var body = new BalloonReach(46f, 47f, 90f, 60f);
+            Assert.That(body.Aside(-5f, 4f), Is.EqualTo(50f), "it hangs past the centre");
+            Assert.That(body.Aside(0f, 4f), Is.EqualTo(50f));
+            Assert.That(body.Aside(30f, 4f), Is.EqualTo(40f).Within(0.001f));
+            Assert.That(body.Aside(80f, 4f), Is.EqualTo(0f), "it ends above the body");
+        }
+
         [Test]
         public void AloneOnTheScreen_ABalloonHasItsWholeHeight()
         {
@@ -1103,6 +1138,20 @@ namespace BalloonParty.Tests.Game
                     right = Mathf.Max(right, x);
                 }
             }
+        }
+
+        private static float Nearest(RibbonCloth cloth, Vector2 point)
+        {
+            var nearest = float.PositiveInfinity;
+            for (var column = 0; column < cloth.Columns; column++)
+            {
+                for (var row = 0; row < 3; row++)
+                {
+                    nearest = Mathf.Min(nearest, Vector2.Distance(cloth.ClothPoint(column, row), point));
+                }
+            }
+
+            return nearest;
         }
 
         private static void Extent(RibbonCloth cloth, out float bottom, out float top)

@@ -122,7 +122,8 @@ streaming within that half.
 
 Under it hang **three more ribbons on the same knot**, gold, silver and bronze, each with its cup and the name of
 the world's first, second and third this week (`LaunchTopScoresController`). They show once the board has been
-read, and not at all while it can't be.
+read, and not at all while it can't be. On a tablet with a run saved the big balloon drifts beside them, as there
+is no height to stack it under them.
 
 Its press opens **the scoreboard screen** over the launch screen, built in the game-over screen's theme
 (`Editor/UiTheme`) like the settings menu:
