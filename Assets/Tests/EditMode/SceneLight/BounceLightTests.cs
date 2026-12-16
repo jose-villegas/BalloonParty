@@ -50,8 +50,8 @@ namespace BalloonParty.Tests.SceneLight
             Shader.SetGlobalVector(BoundsSizeId, new Vector4(4f, 4f));
             LightFrom(Vector2.up);
 
-            _gather = new Material(Shader.Find("Hidden/BalloonParty/Display/ScreenSpaceLightSmear"));
-            _overlay = new Material(Shader.Find("BalloonParty/Display/ScreenSpaceLightOverlay"));
+            _gather = new Material(Shader.Find("Hidden/BalloonParty/Light2D/BounceGather"));
+            _overlay = new Material(Shader.Find("Hidden/BalloonParty/Light2D/BounceOverlay"));
             _raw = Target();
             _light = Target();
             _frame = Target();
@@ -178,7 +178,6 @@ namespace BalloonParty.Tests.SceneLight
             _gather.SetFloat("_MipSpread", 0.3f);
             _gather.SetFloat("_ShadowMipSpread", 0.3f);
             _gather.SetFloat("_SecondaryWeight", 0.5f);
-            _gather.SetFloat("_CloudGateStrength", 0f);
             Graphics.Blit(_scene, _raw, _gather, 0);
             Graphics.Blit(_raw, _light, _gather, 1);
         }
