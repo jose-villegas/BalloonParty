@@ -256,6 +256,59 @@ namespace BalloonParty.Tests.SceneLight
             Assert.DoesNotThrow(registration.Dispose);
         }
 
+        [Test]
+        public void AFlash_EndsAfterItsSeconds_OfGameTime()
+        {
+            _field.Flash(Vector3.zero, 1.5f, 2f, 0.1f);
+
+            _field.Tick(0.06f, 0.06f);
+            _field.Tick(0.06f, 0.06f);
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "0.06 seconds in");
+
+            _field.Tick(0f, 5f);
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f), "paused: real time passes, game time doesn't");
+
+            _field.Tick(0.06f, 0.06f);
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f), "0.12 seconds in");
+        }
+
+        [Test]
+        public void AFlash_IsDrawnOnce_HoweverLongTheFrame()
+        {
+            _field.Flash(Vector3.zero, 1.5f, 2f, 0.1f);
+
+            _field.Tick(3f, 3f);
+            Assert.That(Field(Vector2.zero).r, Is.GreaterThan(1f));
+
+            _field.Tick(3f, 3f);
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
+        }
+
+        [Test]
+        public void TwoFlashes_EndEachOnItsOwn()
+        {
+            _field.RegisterLight(new Light(new Vector3(0f, 2f)));
+            _field.Flash(new Vector3(-2f, 0f), 1f, 2f, 0.1f);
+            _field.Flash(new Vector3(2f, 0f), 1f, 2f, 0.3f);
+            Tick();
+
+            _field.Tick(0.2f, 0.2f);
+
+            Assert.That(Field(new Vector2(-2f, 0f)).r, Is.EqualTo(0f).Within(1e-3f), "the short one");
+            Assert.That(Field(new Vector2(2f, 0f)).r, Is.GreaterThan(1f), "the long one");
+            Assert.That(Field(new Vector2(0f, 2f)).r, Is.GreaterThan(1f), "a light that is no flash");
+        }
+
+        [TestCase(0f)]
+        [TestCase(-1f)]
+        public void AFlashOfNoTime_DoesNothing(float seconds)
+        {
+            _field.Flash(Vector3.zero, 1.5f, 2f, seconds);
+            Tick();
+
+            Assert.That(Field(Vector2.zero).r, Is.EqualTo(0f).Within(1e-3f));
+        }
+
         private static PaletteEntry Entry(Color color)
         {
             var entry = new PaletteEntry();

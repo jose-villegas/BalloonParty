@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Threading;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Configuration.Palette;
@@ -8,7 +7,6 @@ using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Quality;
-using Cysharp.Threading.Tasks;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -62,7 +60,6 @@ namespace BalloonParty.Shared.SceneLight
         private readonly ISceneLightFieldSettings _settings;
         private readonly IGraphicsQuality _quality;
         private readonly SceneLightFieldResources _resources = new();
-        private readonly CancellationTokenSource _lifetime = new();
         private readonly Vector4[] _paletteBuffer = new Vector4[PaletteChannelEncoding.Slots];
         private readonly List<Registration> _lights = new();
         private readonly Vector4[] _batchCenters = new Vector4[ShaderStampCapacity];
@@ -120,6 +117,26 @@ namespace BalloonParty.Shared.SceneLight
             PushGlobalPalette();
         }
 
+        void ITickable.Tick()
+        {
+            Tick(Time.deltaTime, Time.unscaledDeltaTime);
+        }
+
+        void IDisposable.Dispose()
+        {
+            Shader.SetGlobalFloat(FieldOnId, 0f);
+            _fieldOn = false;
+            ClearLights();
+            _resources.Dispose();
+        }
+
+        int ICadencedEffect.BlitWeight => 2;
+
+        void ICadencedEffect.ApplyPhaseOffset(float offset01)
+        {
+            _renderAccumulator = offset01 * RenderInterval();
+        }
+
         // Re-renders the field's pipeline only when a registered light changed AND the cadence cap (see
         // FieldFrameInterval) allows it — a fast-moving light would otherwise dirty the field every frame,
         // running the pipeline at the display's full refresh rate for identical visuals. An idle scene
@@ -127,8 +144,10 @@ namespace BalloonParty.Shared.SceneLight
         // freshly built batch is also compared against the one last sent to the GPU (BatchUnchanged) — a
         // write the RT's texel resolution can't distinguish (sub-texel drift, a converged fade tail) is
         // absorbed rather than paying for a visually identical re-render.
-        void ITickable.Tick()
+        internal void Tick(float deltaTime, float unscaledDeltaTime)
         {
+            EndFlashes(deltaTime);
+
             if (_coords != null && _coords.ViewSize != _displayConfig.ViewSize())
             {
                 Measure();
@@ -145,7 +164,7 @@ namespace BalloonParty.Shared.SceneLight
             // free, and lights animating during the level-up freeze keep working. Clamped to at most one
             // interval so idle time can't bank multiple instant re-renders.
             var interval = RenderInterval();
-            _renderAccumulator = Mathf.Min(_renderAccumulator + Time.unscaledDeltaTime, interval);
+            _renderAccumulator = Mathf.Min(_renderAccumulator + unscaledDeltaTime, interval);
 
             if (!_resources.IsReady || (_fieldOn && (_renderAccumulator < interval || !HasChanged())))
             {
@@ -191,23 +210,6 @@ namespace BalloonParty.Shared.SceneLight
             }
         }
 
-        void IDisposable.Dispose()
-        {
-            _lifetime.Cancel();
-            _lifetime.Dispose();
-            Shader.SetGlobalFloat(FieldOnId, 0f);
-            _fieldOn = false;
-            ClearLights();
-            _resources.Dispose();
-        }
-
-        int ICadencedEffect.BlitWeight => 2;
-
-        void ICadencedEffect.ApplyPhaseOffset(float offset01)
-        {
-            _renderAccumulator = offset01 * RenderInterval();
-        }
-
         /// <summary>Turns <paramref name="light"/> on: the field composites it every render until the returned
         /// registration is disposed. Setting the light's properties (position, intensity, …) draws the field
         /// again — the caller owns the light's whole on/off/animate lifecycle.</summary>
@@ -224,19 +226,15 @@ namespace BalloonParty.Shared.SceneLight
             Flash(new Light(position, radius, intensity, paletteIndex), seconds);
         }
 
-        /// <summary>Fire-and-forget one-shot flash: registers <paramref name="light"/> (point or segment) held for
-        /// <paramref name="seconds"/> then removes it. Owns its own timing on the service lifetime, so the caller
-        /// needn't keep the registration — useful when the emitter (a pooled balloon, an item whose effect
-        /// outlives it) is gone before the flash ends. A non-positive <paramref name="seconds"/> is a no-op.</summary>
+        /// <summary>Turns <paramref name="light"/> (a point or a beam) on for <paramref name="seconds"/> of game time,
+        /// with nothing to keep or dispose: for an emitter (a pooled balloon, an item whose effect outlives it) that is
+        /// gone before the flash ends. Zero seconds or fewer does nothing.</summary>
         internal void Flash(Light light, float seconds)
         {
-            if (seconds <= 0f)
+            if (seconds > 0f)
             {
-                return;
+                _lights.Add(new Registration(light, seconds));
             }
-
-            var registration = RegisterLight(light);
-            ExpireAsync(registration, seconds).Forget();
         }
 
         /// <summary>Turns every registered light off at once (each registration's own dispose still works).</summary>
@@ -261,19 +259,16 @@ namespace BalloonParty.Shared.SceneLight
             }
         }
 
-        private async UniTaskVoid ExpireAsync(IDisposable registration, float seconds)
+        // Last to first, so removing one leaves the rest to come where they are.
+        private void EndFlashes(float deltaTime)
         {
-            try
+            for (var i = _lights.Count - 1; i >= 0; i--)
             {
-                await UniTask.Delay(TimeSpan.FromSeconds(seconds), cancellationToken: _lifetime.Token);
-            }
-            catch (OperationCanceledException)
-            {
-                // Service disposed mid-flash — ClearLights already released it; the dispose below is a no-op.
-            }
-            finally
-            {
-                registration.Dispose();
+                if (_lights[i].HasEnded(deltaTime))
+                {
+                    _lights.RemoveAt(i);
+                    _dirty = true;
+                }
             }
         }
 
@@ -466,6 +461,11 @@ namespace BalloonParty.Shared.SceneLight
 
         private sealed class Registration
         {
+            private readonly bool _isFlash;
+
+            private float _secondsLeft;
+            private bool _started;
+
             // Another version than the light's: never drawn.
             private int _drawnVersion;
 
@@ -476,6 +476,30 @@ namespace BalloonParty.Shared.SceneLight
             {
                 Light = light;
                 _drawnVersion = light.Version - 1;
+            }
+
+            public Registration(Light light, float seconds) : this(light)
+            {
+                _isFlash = true;
+                _secondsLeft = seconds;
+            }
+
+            // A flash's time starts after the first frame it can be drawn in, so a long frame can't end it unseen.
+            public bool HasEnded(float deltaTime)
+            {
+                if (!_isFlash)
+                {
+                    return false;
+                }
+
+                if (!_started)
+                {
+                    _started = true;
+                    return false;
+                }
+
+                _secondsLeft -= deltaTime;
+                return _secondsLeft <= 0f;
             }
 
             public void MarkDrawn()
