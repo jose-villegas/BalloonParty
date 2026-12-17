@@ -22,7 +22,7 @@ Camera and screen-adaptation logic.
 
 ## What the game gives the light
 
-The light is a package, [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), and knows nothing of the game. Its README covers the lights, the
+The light is a package, [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), and knows nothing of the game. Its [documentation](https://github.com/jose-villegas/bounce-light-2d/blob/main/Documentation~/index.md) covers the lights, the
 shader functions and the hooks. The game hands it plain values:
 
 | Value | Set by |

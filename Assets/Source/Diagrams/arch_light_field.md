@@ -235,5 +235,5 @@ shadow scales by R relative to the owner's `Intensity` reference. See the update
 ## See also
 
 - @ref arch_screen_space_light — the GI composite that consumes this field
-- [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d) — the package's README: the lights, the shader functions, the textures
+- [Bounce Light 2D's documentation](https://github.com/jose-villegas/bounce-light-2d/blob/main/Documentation~/index.md) — the lights, the shader functions, the textures
 - `Display/README.md` — what the game gives it
