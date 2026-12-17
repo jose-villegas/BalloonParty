@@ -1,45 +1,33 @@
 <map id="BalloonParty.Item.Lightning.LightningItemHandler" name="BalloonParty.Item.Lightning.LightningItemHandler">
-<area shape="rect" id="Node000001" title="Handles the Lightning item: chains through same&#45;color balloons nearest&#45;first and destroys them." alt="" coords="1086,230,1289,275"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1IBalloonItem.html" title=" " alt="" coords="677,5,899,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="914,29,991,49,1029,65,1063,85,1102,118,1134,158,1178,231,1173,229,1130,161,1098,122,1060,89,1026,70,990,54,915,34"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Item_1_1IItem.html" title=" " alt="" coords="288,5,461,33"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="475,17,679,18,674,21,477,22"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher.html" title="Publish ActorHitMessage only through this — publishing to the broker directly skips scoring and the o..." alt="" coords="676,57,900,102"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="915,101,990,123,1063,153,1120,189,1165,230,1160,229,1116,194,1060,158,988,128,915,106"/>
-<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="690,126,886,171"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="901,167,1062,206,1128,229,1123,230,1061,211,901,172"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="690,196,886,240"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="901,225,1088,243,1083,244,902,230"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" title=" " alt="" coords="695,265,881,310"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="896,276,1061,262,1088,261,1083,263,1062,267,897,281"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="702,334,874,379"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="889,336,973,317,1061,295,1130,274,1125,276,1062,300,975,323,890,341"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="288,156,460,200"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="475,179,520,186,565,199,608,219,646,247,658,266,659,285,660,303,670,320,685,332,704,342,699,343,682,336,666,324,655,304,654,285,653,267,642,250,606,223,563,204,519,191,477,184"/>
-<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="5,156,212,200"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="226,176,290,176,286,179,228,180"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="282,225,466,270"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="480,261,563,280,645,306,669,319,704,334,699,334,667,324,643,311,561,285,481,267"/>
-<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="285,294,463,339"/>
-<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="479,324,704,347,699,349,479,329"/>
-<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="19,294,198,339"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="212,314,287,315,283,318,215,319"/>
-<area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="285,364,463,408"/>
-<area shape="poly" id="edge13_Node000008_Node000014" title=" " alt="" coords="478,380,644,371,704,367,699,369,645,376,480,385"/>
-<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="684,484,892,528"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="847,474,948,418,1060,349,1113,310,1157,277,1162,274,1116,314,1063,353,950,423,849,478"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="299,432,449,460"/>
-<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="465,455,645,481,686,489,681,490,644,486,465,460"/>
-<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="278,484,471,528"/>
-<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="486,503,686,505,681,507,487,508"/>
-<area shape="rect" id="Node000018" title=" " alt="" coords="44,492,173,520"/>
-<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="187,503,279,504,275,507,189,508"/>
-<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="261,553,487,598"/>
-<area shape="poly" id="edge18_Node000015_Node000019" title=" " alt="" coords="502,551,686,522,681,524,503,556"/>
-<area shape="rect" id="Node000020" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html" title="The rectangle of the world the light field covers, centred on the world&#39;s origin, and its size in tex..." alt="" coords="278,622,471,667"/>
-<area shape="poly" id="edge19_Node000015_Node000020" title=" " alt="" coords="485,618,564,597,643,571,741,530,746,528,645,576,565,602,486,623"/>
-<area shape="rect" id="Node000021" href="$classBalloonParty_1_1Item_1_1Lightning_1_1LightningItemHandler_1_1ByDistanceComparer.html" title=" " alt="" coords="668,618,908,679"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="856,607,957,538,1010,495,1060,448,1097,403,1129,355,1173,277,1177,273,1133,357,1101,406,1064,451,1014,499,960,542,858,612"/>
-<area shape="rect" id="Node000022" title=" " alt="" coords="273,692,475,736"/>
-<area shape="poly" id="edge21_Node000021_Node000022" title=" " alt="" coords="491,695,644,671,665,670,671,670,645,676,491,700"/>
+<area shape="rect" id="Node000001" title="Handles the Lightning item: chains through same&#45;color balloons nearest&#45;first and destroys them." alt="" coords="1062,196,1265,240"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Item_1_1IBalloonItem.html" title=" " alt="" coords="653,5,875,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="890,33,967,53,1004,68,1039,86,1073,111,1103,140,1149,196,1144,194,1099,143,1070,115,1036,91,1002,73,965,58,891,38"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Item_1_1IItem.html" title=" " alt="" coords="276,5,449,33"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,17,655,18,650,21,465,22"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Shared_1_1Messages_1_1IHitDispatcher.html" title="Publish ActorHitMessage only through this — publishing to the broker directly skips scoring and the o..." alt="" coords="652,57,876,102"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="890,103,964,123,1039,149,1085,170,1128,195,1122,195,1083,175,1037,154,963,128,890,108"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="666,126,862,171"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="877,165,1038,193,1064,199,1059,200,1037,198,877,170"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="666,196,862,240"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="877,215,1064,217,1059,218,878,220"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" title=" " alt="" coords="671,265,857,310"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="871,266,1037,238,1064,235,1059,237,1038,243,873,272"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="678,334,850,379"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="865,333,949,311,1037,282,1082,261,1122,242,1127,240,1085,266,1039,287,951,316,866,338"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="276,196,448,240"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="463,226,544,246,585,263,622,285,631,294,635,303,639,312,646,320,680,339,675,339,643,324,634,315,630,306,626,297,619,289,582,268,543,251,463,231"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="5,196,212,240"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="226,215,278,217,273,219,228,220"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="270,265,454,310"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="469,303,680,341,675,342,469,308"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="273,334,451,379"/>
+<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="467,354,680,356,675,357,467,359"/>
+<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="19,334,198,379"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="213,354,275,355,270,358,214,359"/>
+<area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="273,404,451,448"/>
+<area shape="poly" id="edge13_Node000008_Node000014" title=" " alt="" coords="466,405,680,371,675,372,467,411"/>
+<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Item_1_1Lightning_1_1LightningItemHandler_1_1ByDistanceComparer.html" title=" " alt="" coords="644,434,884,495"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="876,425,957,390,1036,345,1068,319,1097,291,1143,242,1147,239,1101,295,1072,323,1039,349,959,395,878,430"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="261,473,463,518"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="479,484,641,474,647,473,479,489"/>
 </map>

@@ -1261,21 +1261,6 @@ var annotated_dup =
           [ "SpriteLayerCombiner", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteLayerCombiner.html", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteLayerCombiner" ],
           [ "SpriteShadowBaker", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker.html", "classBalloonParty_1_1Shared_1_1Rendering_1_1SpriteShadowBaker" ]
         ] ],
-        [ "SceneLight", "namespaceBalloonParty_1_1Shared_1_1SceneLight.html", [
-          [ "Editor", "namespaceBalloonParty_1_1Shared_1_1SceneLight_1_1Editor.html", [
-            [ "SceneCaptureServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor" ],
-            [ "ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor" ]
-          ] ],
-          [ "AmbientLight", "classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1AmbientLight" ],
-          [ "Light", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light" ],
-          [ "Light2DSettings", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings" ],
-          [ "LightFieldArea", "classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea" ],
-          [ "LightTint", "structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html", "structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint" ],
-          [ "SceneCaptureService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService" ],
-          [ "SceneLightFieldResources", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources" ],
-          [ "SceneLightFieldService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService" ],
-          [ "ScreenSpaceLightService", "classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService" ]
-        ] ],
         [ "Thermal", "namespaceBalloonParty_1_1Shared_1_1Thermal.html", [
           [ "IThermalSource", "interfaceBalloonParty_1_1Shared_1_1Thermal_1_1IThermalSource.html", "interfaceBalloonParty_1_1Shared_1_1Thermal_1_1IThermalSource" ],
           [ "StubThermalSource", "classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource.html", "classBalloonParty_1_1Shared_1_1Thermal_1_1StubThermalSource" ],

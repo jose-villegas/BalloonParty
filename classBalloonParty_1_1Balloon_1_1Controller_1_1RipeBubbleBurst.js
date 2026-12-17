@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst =
 [
-    [ "RipeBubbleBurst", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a5ab82d54063fb2217ad0b95d08bb9a4d", null ],
+    [ "RipeBubbleBurst", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a4f97a1c6be8bd8c91ce29e918b82aefa", null ],
     [ "CollectBlast", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#aa14f1d3cf919fb2a89423470eba05fb3", null ],
     [ "CollectNeighbors", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a9fc7f9c08638c9ae0b47460194cf930c", null ],
     [ "GiveBubble", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#aeb9c5fcf7291ee211c694ea33df4e227", null ],
@@ -16,7 +16,7 @@ var classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst =
     [ "_disturbanceField", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#ad7f2063293f3439b782a3a62a54f944b", null ],
     [ "_grid", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a229abc5139c72f496c240315bd53c45e", null ],
     [ "_hitDispatcher", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a4bf9d6d4711b1a8b9e6a467318c44fe1", null ],
-    [ "_lightField", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#adf241870d65c4ee0ca7001ad95b8db05", null ],
+    [ "_lightField", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a58e6551e40a10b1dba4b3bc345545766", null ],
     [ "_neighbors", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a86f7d4ffe35ac575987e2ac1aa1cd7c7", null ],
     [ "_neighborSlots", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a7f150661c0f3233a6eccd6d6bbd47913", null ],
     [ "_nudgePublisher", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a0c254dc5be354b23931fdf48976e8d07", null ],

@@ -1,17 +1,5 @@
 var NAVTREEINDEX106 =
 {
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a215eeda6230e7f35327b68e8572f0cc5":[5,0,0,14,9,6,15],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a215eeda6230e7f35327b68e8572f0cc5":[6,0,0,14,9,6,15],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a276c04cf99e198a466da216b454dccfe":[5,0,0,14,9,6,12],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a276c04cf99e198a466da216b454dccfe":[6,0,0,14,9,6,12],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a2af1c6dcedae322b2eed9f2d440e8282":[5,0,0,14,9,6,11],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a2af1c6dcedae322b2eed9f2d440e8282":[6,0,0,14,9,6,11],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a629c42eb58810e417024be4983fcb229":[5,0,0,14,9,6,13],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a629c42eb58810e417024be4983fcb229":[6,0,0,14,9,6,13],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a64c529ce5c264113c950967e8dfa8e5e":[5,0,0,14,9,6,16],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a64c529ce5c264113c950967e8dfa8e5e":[6,0,0,14,9,6,16],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a6a4793ebc87e9d5b8ee755d6298eac6f":[5,0,0,14,9,6,14],
-"classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a6a4793ebc87e9d5b8ee755d6298eac6f":[6,0,0,14,9,6,14],
 "classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a6bd1dda8038f7ea31e7a69019ba6c1e0":[5,0,0,14,9,6,5],
 "classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a6bd1dda8038f7ea31e7a69019ba6c1e0":[6,0,0,14,9,6,5],
 "classBalloonParty_1_1Shared_1_1Pool_1_1ParticleEffectView.html#a6eb6ac0663bea78705b65a3c95e40f6a":[5,0,0,14,9,6,10],
@@ -249,5 +237,17 @@ var NAVTREEINDEX106 =
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ad2b48b9af93f9aec9aebfafd4249b53c":[5,0,0,14,9,15,7],
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ad2b48b9af93f9aec9aebfafd4249b53c":[6,0,0,14,9,15,7],
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ada0a1400baa0a95fc1d9bddc97afc966":[5,0,0,14,9,15,6],
-"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ada0a1400baa0a95fc1d9bddc97afc966":[6,0,0,14,9,15,6]
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ada0a1400baa0a95fc1d9bddc97afc966":[6,0,0,14,9,15,6],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ae14b481305da93af51878542f99aa19e":[5,0,0,14,9,15,3],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#ae14b481305da93af51878542f99aa19e":[6,0,0,14,9,15,3],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#afba09ec9d60137d96035c0ad310beb01":[5,0,0,14,9,15,1],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#afba09ec9d60137d96035c0ad310beb01":[6,0,0,14,9,15,1],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html":[5,0,0,14,9,16],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html":[6,0,0,14,9,16],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a24b0200da91c1d19885d68e8355a1f80":[5,0,0,14,9,16,7],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a24b0200da91c1d19885d68e8355a1f80":[6,0,0,14,9,16,7],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a2e47640fb3b6a1fb9b61766e9fe53c55":[5,0,0,14,9,16,9],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a2e47640fb3b6a1fb9b61766e9fe53c55":[6,0,0,14,9,16,9],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a3008dbe0b9628e43cc0a3c83d6dcc210":[5,0,0,14,9,16,11],
+"classBalloonParty_1_1Shared_1_1Pool_1_1TrailSpawner.html#a3008dbe0b9628e43cc0a3c83d6dcc210":[6,0,0,14,9,16,11]
 };

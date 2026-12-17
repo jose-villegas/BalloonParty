@@ -1,17 +1,5 @@
 var NAVTREEINDEX61 =
 {
-"classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html#aecaed3a3effc2f077f39fcab522fa3df":[5,0,0,5,53,8],
-"classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html#aecaed3a3effc2f077f39fcab522fa3df":[6,0,0,5,53,8],
-"classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html#af6f0890def2b3ed1697611554848cbbe":[5,0,0,5,53,7],
-"classBalloonParty_1_1Editor_1_1SetMobileTextureSize.html#af6f0890def2b3ed1697611554848cbbe":[6,0,0,5,53,7],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html":[5,0,0,5,54],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html":[6,0,0,5,54],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a00a57a0a78a86a6083b246ec471306d5":[5,0,0,5,54,6],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a00a57a0a78a86a6083b246ec471306d5":[6,0,0,5,54,6],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a01a98bc7d6e2b6ba510f4c6f9ad6b7be":[5,0,0,5,54,35],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a01a98bc7d6e2b6ba510f4c6f9ad6b7be":[6,0,0,5,54,35],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a065b8002a309d0ddcb40cb93821ece38":[5,0,0,5,54,23],
-"classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a065b8002a309d0ddcb40cb93821ece38":[6,0,0,5,54,23],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a0b041485b6cd8314e204f3fa0e874e46":[5,0,0,5,54,34],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a0b041485b6cd8314e204f3fa0e874e46":[6,0,0,5,54,34],
 "classBalloonParty_1_1Editor_1_1SettingsMenuBuilder.html#a1768b3d1ae371ada08dae36cc175c37f":[5,0,0,5,54,5],
@@ -249,5 +237,17 @@ var NAVTREEINDEX61 =
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a3aca897fbd66fc1ef828c26e9fa8cd34":[5,0,0,5,7,0,27],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a3aca897fbd66fc1ef828c26e9fa8cd34":[6,0,0,5,7,0,27],
 "classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a3eaf3f702e3bbf9cb865f458af53359b":[5,0,0,5,7,0,53],
-"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a3eaf3f702e3bbf9cb865f458af53359b":[6,0,0,5,7,0,53]
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a3eaf3f702e3bbf9cb865f458af53359b":[6,0,0,5,7,0,53],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a41bdd7ff6cc2b0dfd70a8083d95e32c8":[5,0,0,5,7,0,23],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a41bdd7ff6cc2b0dfd70a8083d95e32c8":[6,0,0,5,7,0,23],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a48f98d67dc40a5101b1268945d26cea6":[5,0,0,5,7,0,47],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a48f98d67dc40a5101b1268945d26cea6":[6,0,0,5,7,0,47],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a4a1769d12b3f207307feff8ffc5cc201":[5,0,0,5,7,0,50],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a4a1769d12b3f207307feff8ffc5cc201":[6,0,0,5,7,0,50],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a5053ea51d3e62ed1bf9065c7ccdb7fcd":[5,0,0,5,7,0,28],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a5053ea51d3e62ed1bf9065c7ccdb7fcd":[6,0,0,5,7,0,28],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a506bc75a37ff5d5b0dfe1115c3675350":[5,0,0,5,7,0,22],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a506bc75a37ff5d5b0dfe1115c3675350":[6,0,0,5,7,0,22],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a56f32af55f94148830d73bd6a32ff679":[5,0,0,5,7,0,35],
+"classBalloonParty_1_1Editor_1_1ShotSolver_1_1ShotSolverWindow.html#a56f32af55f94148830d73bd6a32ff679":[6,0,0,5,7,0,35]
 };

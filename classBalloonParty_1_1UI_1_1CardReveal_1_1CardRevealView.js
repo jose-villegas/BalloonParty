@@ -67,7 +67,7 @@ var classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView =
     [ "_front", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#aea66a50a74c4e4148b1b9d8c03f7bad9", null ],
     [ "_group", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a7edcd7963c36d554b752ab622c716440", null ],
     [ "_levelParams", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#aff108b30377487873e575b301f4af718", null ],
-    [ "_lightField", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a7de9350a0330a7f447f038c1c1b0281c", null ],
+    [ "_lightField", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a54ef797367ce79d925948b126b6e57ef", null ],
     [ "_localizer", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a41422179a0f242a904fe0b45da652502", null ],
     [ "_palette", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a21847aae3e5080e23e4f6fe5ee02a291", null ],
     [ "_pin", "classBalloonParty_1_1UI_1_1CardReveal_1_1CardRevealView.html#a1719168163dd58182959f23d4ea56d1d", null ],

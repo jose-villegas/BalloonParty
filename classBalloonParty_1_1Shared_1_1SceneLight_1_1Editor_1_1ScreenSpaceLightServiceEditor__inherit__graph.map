@@ -1,5 +1,0 @@
-<map id="BalloonParty.Shared.SceneLight.Editor.ScreenSpaceLightServiceEditor" name="BalloonParty.Shared.SceneLight.Editor.ScreenSpaceLightServiceEditor">
-<area shape="rect" id="Node000001" title="Live play&#45;mode preview of the screen&#45;space light buffer: RGB is bounce color, A is shadow amount." alt="" coords="5,81,267,143"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="68,5,204,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,47,138,82,134,79,134,51"/>
-</map>

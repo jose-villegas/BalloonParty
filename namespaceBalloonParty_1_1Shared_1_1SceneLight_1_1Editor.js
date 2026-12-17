@@ -1,5 +1,0 @@
-var namespaceBalloonParty_1_1Shared_1_1SceneLight_1_1Editor =
-[
-    [ "SceneCaptureServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1SceneCaptureServiceEditor" ],
-    [ "ScreenSpaceLightServiceEditor", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor.html", "classBalloonParty_1_1Shared_1_1SceneLight_1_1Editor_1_1ScreenSpaceLightServiceEditor" ]
-];

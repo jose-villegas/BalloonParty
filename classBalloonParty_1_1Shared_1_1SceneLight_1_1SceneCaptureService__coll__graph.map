@@ -1,9 +1,0 @@
-<map id="BalloonParty.Shared.SceneLight.SceneCaptureService" name="BalloonParty.Shared.SceneLight.SceneCaptureService">
-<area shape="rect" id="Node000001" title="Shared low&#45;res scene capture, bound globally as _SceneCaptureTex." alt="" coords="5,192,201,237"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="20,91,143,118"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,132,101,192,96,191,85,136"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="168,82,361,127"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,135,137,194,134,189,217,136"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="200,5,328,33"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="266,46,267,83,262,81,263,51"/>
-</map>

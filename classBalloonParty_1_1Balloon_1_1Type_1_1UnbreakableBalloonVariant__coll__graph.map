@@ -1,68 +1,46 @@
 <map id="BalloonParty.Balloon.Type.UnbreakableBalloonVariant" name="BalloonParty.Balloon.Type.UnbreakableBalloonVariant">
-<area shape="rect" id="Node000001" title="Pushes sphere center/radius and clock phase to every quadrant renderer so the shader computes effects..." alt="" coords="1138,513,1337,558"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="408,5,532,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="546,12,629,17,672,24,713,37,785,67,843,96,893,127,936,160,1018,240,1116,347,1151,389,1183,435,1227,513,1222,512,1178,438,1147,393,1112,350,1014,244,933,164,890,131,841,101,782,71,711,42,670,29,628,22,549,17"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html" title="Shared low&#45;res scene capture, bound globally as _SceneCaptureTex." alt="" coords="756,409,952,454"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="546,24,646,41,687,55,714,72,727,100,732,139,727,235,722,330,727,368,738,395,759,413,753,414,734,398,721,369,717,330,722,235,726,140,722,102,710,76,685,59,644,46,548,29"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Balloon_1_1Type_1_1IBalloonVariant.html" title=" " alt="" coords="758,270,950,315"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="957,317,1039,350,1079,371,1116,396,1148,424,1178,455,1223,513,1218,512,1174,458,1145,428,1113,400,1076,375,1036,354,958,323"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the..." alt="" coords="758,340,951,384"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="965,382,1041,405,1116,437,1171,473,1216,513,1210,512,1167,477,1113,442,1039,410,966,388"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="966,451,1115,489,1180,512,1175,513,1114,494,967,457"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="373,437,566,482"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="581,449,759,437,754,440,583,454"/>
-<area shape="rect" id="Node000021" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="750,701,958,746"/>
-<area shape="poly" id="edge24_Node000021_Node000006" title=" " alt="" coords="581,470,617,480,652,493,685,511,714,535,726,552,729,568,731,585,738,603,781,657,827,701,822,700,777,660,734,606,726,586,724,569,721,554,710,538,682,516,649,498,615,485,582,475"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="59,445,187,473"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="201,457,375,457,371,461,204,462"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" title="Screen&#45;space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou..." alt="" coords="736,478,972,523"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="987,510,1140,525,1135,527,988,515"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="428,264,512,292"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="527,286,589,302,626,310,658,316,686,326,714,351,724,366,728,381,726,410,725,437,729,451,738,464,753,478,747,478,734,468,724,453,720,438,721,410,722,382,719,368,710,354,683,331,656,321,625,316,587,307,528,291"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="430,316,510,344"/>
-<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="524,339,588,353,625,357,655,357,684,362,714,381,722,392,726,403,727,424,727,445,731,454,738,464,754,478,748,478,734,468,726,457,722,446,722,424,721,404,718,394,710,385,682,367,655,362,625,362,588,358,526,344"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="395,709,545,737"/>
-<area shape="poly" id="edge11_Node000008_Node000011" title=" " alt="" coords="559,708,650,687,687,674,710,659,720,644,724,629,721,598,719,566,723,550,734,533,748,525,752,521,738,537,728,552,724,567,727,598,729,629,725,646,714,662,689,679,652,693,561,713"/>
-<area shape="poly" id="edge23_Node000021_Node000011" title=" " alt="" coords="560,721,752,722,748,724,561,726"/>
-<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer." alt="" coords="363,368,577,412"/>
-<area shape="poly" id="edge12_Node000008_Node000012" title=" " alt="" coords="591,380,655,390,686,401,714,417,724,429,727,441,730,453,738,464,756,477,751,478,734,468,725,455,722,443,719,431,710,421,683,406,654,395,593,385"/>
-<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IDisturbanceFieldSettings.html" title=" " alt="" coords="5,537,241,582"/>
-<area shape="poly" id="edge13_Node000008_Node000013" title=" " alt="" coords="255,546,737,508,734,512,257,551"/>
-<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html" title="Holds the disturbance field&#39;s GPU resources and blit&#45;and&#45;swap, separate from DisturbanceFieldService&#39;..." alt="" coords="352,641,588,686"/>
-<area shape="poly" id="edge18_Node000017_Node000013" title=" " alt="" coords="213,584,352,626,394,639,389,641,351,631,214,589"/>
-<area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="370,572,570,616"/>
-<area shape="poly" id="edge14_Node000008_Node000014" title=" " alt="" coords="584,590,649,578,711,557,722,545,734,533,762,522,758,525,738,537,726,549,713,561,650,584,586,594"/>
-<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Shared_1_1ImpactEventBus.html" title="Frame&#45;scoped impact events, written via Report and cleared each end&#45;of&#45;frame." alt="" coords="370,57,570,102"/>
-<area shape="poly" id="edge15_Node000008_Node000015" title=" " alt="" coords="584,93,663,113,694,125,714,140,727,169,732,208,727,304,722,399,726,437,738,464,751,478,746,478,734,467,721,439,717,399,722,303,726,208,722,170,710,144,691,130,661,118,586,98"/>
-<area shape="rect" id="Node000016" title=" " alt="" coords="69,65,177,93"/>
-<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="191,77,372,77,368,81,193,81"/>
-<area shape="poly" id="edge17_Node000008_Node000017" title=" " alt="" coords="602,656,660,639,687,625,710,608,721,591,722,572,723,553,734,533,753,522,749,525,738,537,728,554,727,573,726,592,714,611,689,630,662,644,604,661"/>
-<area shape="rect" id="Node000018" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldCoordinates.html" title="Converts world positions/radii to the normalised UV space the stamp shaders expect." alt="" coords="352,126,588,171"/>
-<area shape="poly" id="edge19_Node000008_Node000018" title=" " alt="" coords="602,158,634,168,664,181,691,199,714,222,732,253,737,285,734,315,726,345,719,375,715,404,720,434,738,464,752,478,746,478,734,467,715,436,710,405,713,374,721,344,729,315,732,285,727,255,710,225,688,203,662,186,633,173,604,163"/>
-<area shape="rect" id="Node000019" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1LerpStampScheduler.html" title="Spreads a stamp&#39;s strength over its duration as sub&#45;stamps; evicts the oldest ramp when maxStamps is ..." alt="" coords="352,196,588,240"/>
-<area shape="poly" id="edge20_Node000008_Node000019" title=" " alt="" coords="602,238,635,251,664,266,691,286,714,311,725,332,729,352,725,391,722,428,726,446,738,464,752,478,747,478,734,468,721,448,716,428,720,390,724,353,720,334,710,314,688,290,662,271,632,255,603,243"/>
-<area shape="rect" id="Node000020" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="756,548,952,592"/>
-<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="967,557,1114,544,1140,544,1135,545,1115,549,968,563"/>
-<area shape="poly" id="edge22_Node000001_Node000021" title=" " alt="" coords="914,691,1192,557,1187,559,917,696"/>
-<area shape="rect" id="Node000022" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="357,761,583,806"/>
-<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="597,761,712,743,753,739,748,740,712,748,599,766"/>
-<area shape="rect" id="Node000023" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html" title="The rectangle of the world the light field covers, centred on the world&#39;s origin, and its size in tex..." alt="" coords="373,830,566,875"/>
-<area shape="poly" id="edge26_Node000021_Node000023" title=" " alt="" coords="573,823,711,780,806,745,801,747,713,785,575,828"/>
-<area shape="rect" id="Node000024" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html" title=" " alt="" coords="753,925,955,970"/>
-<area shape="poly" id="edge27_Node000001_Node000024" title=" " alt="" coords="886,911,1112,672,1214,559,1219,556,1116,675,890,916"/>
-<area shape="rect" id="Node000025" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor.html" title=" " alt="" coords="381,1038,559,1083"/>
-<area shape="poly" id="edge28_Node000024_Node000025" title=" " alt="" coords="562,1031,587,1023,773,971,778,969,589,1028,563,1036"/>
-<area shape="rect" id="Node000026" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="34,1038,212,1083"/>
-<area shape="poly" id="edge29_Node000025_Node000026" title=" " alt="" coords="227,1058,383,1059,378,1062,228,1063"/>
-<area shape="rect" id="Node000027" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html" title=" " alt="" coords="359,900,581,944"/>
-<area shape="poly" id="edge30_Node000024_Node000027" title=" " alt="" coords="596,927,755,940,750,941,597,933"/>
-<area shape="rect" id="Node000028" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html" title=" " alt="" coords="359,969,581,1014"/>
-<area shape="poly" id="edge31_Node000024_Node000028" title=" " alt="" coords="596,974,755,958,750,959,597,979"/>
-<area shape="rect" id="Node000029" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html" title="One light a caller owns and turns on and off in SceneLightFieldService." alt="" coords="758,998,951,1043"/>
-<area shape="poly" id="edge32_Node000001_Node000029" title=" " alt="" coords="954,989,971,980,1018,947,1052,917,1080,881,1112,833,1154,758,1187,679,1228,560,1232,556,1192,681,1159,760,1117,836,1084,884,1056,920,1022,951,974,984,955,994"/>
-<area shape="rect" id="Node000030" href="$structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html" title="A light&#39;s colour, and the tag a shader can tell it by to leave it out (a lamp that shouldn&#39;t light it..." alt="" coords="373,1108,566,1152"/>
-<area shape="poly" id="edge35_Node000001_Node000030" title=" " alt="" coords="582,1143,670,1149,769,1148,873,1134,923,1121,971,1104,1011,1083,1046,1057,1077,1026,1105,992,1129,954,1150,914,1183,831,1206,747,1221,669,1234,560,1237,556,1226,670,1211,748,1188,832,1155,917,1133,957,1109,995,1081,1030,1049,1061,1013,1088,973,1109,925,1126,874,1139,770,1153,670,1155,582,1149"/>
-<area shape="poly" id="edge33_Node000029_Node000030" title=" " alt="" coords="569,1100,711,1060,775,1044,780,1043,713,1065,570,1105"/>
-<area shape="rect" id="Node000031" title=" " alt="" coords="78,1116,168,1144"/>
-<area shape="poly" id="edge34_Node000030_Node000031" title=" " alt="" coords="184,1127,374,1128,371,1132,184,1132"/>
+<area shape="rect" id="Node000001" title="Pushes sphere center/radius and clock phase to every quadrant renderer so the shader computes effects..." alt="" coords="1138,245,1337,290"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="792,105,916,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="931,131,973,142,1036,165,1096,192,1198,244,1192,244,1094,196,1034,170,972,147,931,136"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Balloon_1_1Type_1_1IBalloonVariant.html" title=" " alt="" coords="758,157,950,202"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="965,202,1141,244,1135,245,966,207"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IBalloonViewBinding.html" title="Implemented by prefab MonoBehaviours that react to model binding; BalloonView discovers and calls the..." alt="" coords="758,226,951,271"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="966,251,1140,262,1135,263,967,257"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" title="Screen&#45;space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou..." alt="" coords="736,296,972,340"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="987,298,1140,279,1135,281,989,303"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="428,5,512,33"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="527,19,575,26,626,40,675,65,696,81,714,102,727,126,731,150,725,195,721,217,720,238,724,259,738,281,752,295,746,295,734,285,719,261,714,239,715,216,720,194,726,150,722,128,710,105,692,85,672,69,624,45,574,31,529,24"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="430,57,510,85"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="524,71,572,77,624,91,673,115,695,131,714,151,724,169,728,186,726,219,723,250,728,266,738,281,752,295,747,295,734,285,723,268,718,251,720,219,723,186,719,171,710,154,692,135,670,119,622,96,571,82,526,76"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="395,109,545,137"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="558,138,589,146,626,153,657,156,685,165,714,188,723,200,727,213,726,237,726,260,730,270,738,281,753,295,748,295,734,285,725,273,721,260,721,237,721,214,718,203,710,192,683,170,656,162,625,158,587,151,559,144"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Shared_1_1Cadence_1_1ICadencedEffect.html" title="Implemented by field services that perform periodic RT blits on a cadence timer." alt="" coords="363,161,577,206"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="592,181,656,196,686,209,714,227,724,240,727,255,729,269,738,281,755,295,750,295,734,285,724,271,722,256,719,243,710,230,684,213,654,201,593,186"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IDisturbanceFieldSettings.html" title=" " alt="" coords="5,260,241,304"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="255,272,265,271,391,269,489,270,587,278,712,293,738,298,733,299,712,298,587,283,489,276,391,274,265,276,258,276"/>
+<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldResources.html" title="Holds the disturbance field&#39;s GPU resources and blit&#45;and&#45;swap, separate from DisturbanceFieldService&#39;..." alt="" coords="352,296,588,340"/>
+<area shape="poly" id="edge14_Node000014_Node000010" title=" " alt="" coords="256,293,353,304,349,307,257,298"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html" title=" " alt="" coords="370,365,570,410"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="585,364,738,338,733,340,586,369"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1ImpactEventBus.html" title="Frame&#45;scoped impact events, written via Report and cleared each end&#45;of&#45;frame." alt="" coords="370,434,570,479"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="563,427,587,419,652,406,679,398,710,381,722,366,734,350,760,339,755,342,738,355,726,369,714,385,681,403,654,411,589,424,565,432"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="69,443,177,470"/>
+<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="191,454,372,455,368,458,193,459"/>
+<area shape="poly" id="edge13_Node000005_Node000014" title=" " alt="" coords="603,315,738,317,734,319,604,320"/>
+<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldCoordinates.html" title="Converts world positions/radii to the normalised UV space the stamp shaders expect." alt="" coords="352,504,588,548"/>
+<area shape="poly" id="edge15_Node000005_Node000015" title=" " alt="" coords="601,501,661,475,687,457,710,436,720,415,721,394,722,373,734,351,749,342,753,339,738,354,727,374,726,394,725,416,714,439,690,462,663,480,604,506"/>
+<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1LerpStampScheduler.html" title="Spreads a stamp&#39;s strength over its duration as sub&#45;stamps; evicts the oldest ramp when maxStamps is ..." alt="" coords="352,573,588,618"/>
+<area shape="poly" id="edge16_Node000005_Node000016" title=" " alt="" coords="602,580,632,571,661,558,688,541,710,520,723,499,727,479,721,437,716,395,720,373,734,351,747,342,751,339,738,354,725,375,721,395,726,436,732,479,728,501,714,523,691,545,664,563,634,576,604,585"/>
+<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="756,365,952,410"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="966,361,1040,342,1113,319,1193,289,1188,291,1115,324,1041,347,968,366"/>
+<area shape="rect" id="Node000018" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html" title=" " alt="" coords="753,685,955,730"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="883,672,1214,291,1219,289,886,676"/>
+<area shape="rect" id="Node000019" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor.html" title=" " alt="" coords="381,642,559,687"/>
+<area shape="poly" id="edge19_Node000018_Node000019" title=" " alt="" coords="574,673,755,696,750,696,574,679"/>
+<area shape="rect" id="Node000020" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="34,642,212,687"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="227,662,383,663,378,666,228,667"/>
+<area shape="rect" id="Node000021" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html" title=" " alt="" coords="359,712,581,756"/>
+<area shape="poly" id="edge21_Node000018_Node000021" title=" " alt="" coords="596,722,755,714,750,715,597,728"/>
+<area shape="rect" id="Node000022" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html" title=" " alt="" coords="359,781,581,826"/>
+<area shape="poly" id="edge22_Node000018_Node000022" title=" " alt="" coords="577,774,759,730,764,730,578,779"/>
 </map>

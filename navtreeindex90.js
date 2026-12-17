@@ -1,17 +1,5 @@
 var NAVTREEINDEX90 =
 {
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a019424e42cb25befa280983707371c63":[5,0,0,8,33,8],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a019424e42cb25befa280983707371c63":[6,0,0,8,33,8],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a0cfb9b1eb46bcd728a946f0fc2be8f76":[5,0,0,8,33,10],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a0cfb9b1eb46bcd728a946f0fc2be8f76":[6,0,0,8,33,10],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a1656a62ab5437dfde1ddcf843971964b":[5,0,0,8,33,14],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a1656a62ab5437dfde1ddcf843971964b":[6,0,0,8,33,14],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[5,0,0,8,33,5],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a1ece65e64d1f823c9a4afeec2181175f":[6,0,0,8,33,5],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a211a94f38393e31af3135f3c591718a0":[5,0,0,8,33,21],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a211a94f38393e31af3135f3c591718a0":[6,0,0,8,33,21],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a2598e5dc0d2b4635f69e76d1f0f58282":[5,0,0,8,33,18],
-"classBalloonParty_1_1Item_1_1SightSpinReaction.html#a2598e5dc0d2b4635f69e76d1f0f58282":[6,0,0,8,33,18],
 "classBalloonParty_1_1Item_1_1SightSpinReaction.html#a2e0f7030c8efbb4eae7b734ed5385e63":[5,0,0,8,33,17],
 "classBalloonParty_1_1Item_1_1SightSpinReaction.html#a2e0f7030c8efbb4eae7b734ed5385e63":[6,0,0,8,33,17],
 "classBalloonParty_1_1Item_1_1SightSpinReaction.html#a3d01cd39c3c7ed0320bd4f634dcba658":[5,0,0,8,33,19],
@@ -249,5 +237,17 @@ var NAVTREEINDEX90 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#adc2c72e0e6ef1d12b12230ac1fe7ff97":[5,0,0,8,7,11,12],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#adc2c72e0e6ef1d12b12230ac1fe7ff97":[6,0,0,8,7,11,12],
 "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#ae2b073936df3274ee467f9c67ed913d7":[5,0,0,8,7,11,8],
-"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#ae2b073936df3274ee467f9c67ed913d7":[6,0,0,8,7,11,8]
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#ae2b073936df3274ee467f9c67ed913d7":[6,0,0,8,7,11,8],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#ae59a399b4a9c0db2c2fe05b2dad5597c":[5,0,0,8,7,11,2],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeChanceRoll.html#ae59a399b4a9c0db2c2fe05b2dad5597c":[6,0,0,8,7,11,2],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html":[5,0,0,8,7,12],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html":[6,0,0,8,7,12],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#a552ed4a40c2599f902c5e54edb45f34e":[5,0,0,8,7,12,0],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#a552ed4a40c2599f902c5e54edb45f34e":[6,0,0,8,7,12,0],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#aae696c1d261efe308052f8179abd218c":[5,0,0,8,7,12,6],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#aae696c1d261efe308052f8179abd218c":[6,0,0,8,7,12,6],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#ab204af63145c5aa8be154335eec96b95":[5,0,0,8,7,12,4],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#ab204af63145c5aa8be154335eec96b95":[6,0,0,8,7,12,4],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#abcfb2918c45dfc4deb5041c114c681be":[5,0,0,8,7,12,1],
+"classBalloonParty_1_1Item_1_1Snipe_1_1SnipeDischargeBloom.html#abcfb2918c45dfc4deb5041c114c681be":[6,0,0,8,7,12,1]
 };

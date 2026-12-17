@@ -46,11 +46,10 @@ var searchData=
   ['outputlog_43',['outputLog',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleaseUploadWindow.html#a83c583a39e9cbc6522c5b484fe611959',1,'BalloonParty::Editor::Release::ReleaseUploadWindow']]],
   ['outputpath_44',['OutputPath',['../classBalloonParty_1_1Editor_1_1CloudNoiseTextureGenerator.html#a250e966103589feb40872128fe7ae5d1',1,'BalloonParty::Editor::CloudNoiseTextureGenerator']]],
   ['outputroot_45',['OutputRoot',['../classBalloonParty_1_1Editor_1_1ShadowBake_1_1ShadowBakeUtility.html#a9d0cce17b6ed8085474eb5daca56b5a3',1,'BalloonParty.Editor.ShadowBake.ShadowBakeUtility.OutputRoot'],['../classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aab7e54a09896590d40ceff0aa0d31a8c',1,'BalloonParty.Editor.SpriteCombine.SpriteLayerCombinerEditor.OutputRoot']]],
-  ['overlaydistance_46',['OverlayDistance',['../classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html#ade53a84b0c78161285cb8b3b04fa3652',1,'BalloonParty::Shared::SceneLight::ScreenSpaceLightService']]],
-  ['overlaysortinglayer_47',['OverlaySortingLayer',['../classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#af6ddb3261b536419d5b74f4b36b75434',1,'BalloonParty::UI::Score::FlyingTrail']]],
-  ['overlaysortingorder_48',['OverlaySortingOrder',['../classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#acf06cb25e6b65e1eda7d211a94807042',1,'BalloonParty::UI::Score::FlyingTrail']]],
-  ['overridecolor_49',['OverrideColor',['../structBalloonParty_1_1UI_1_1Score_1_1FlyingTrail_1_1MotionStyle.html#a13c29502d5e76e0954588d7a1b1101c4',1,'BalloonParty::UI::Score::FlyingTrail::MotionStyle']]],
-  ['overrides_50',['Overrides',['../structBalloonParty_1_1Nudge_1_1NudgeMessage.html#af796120c125f1dba250b16fd1e93d8a1',1,'BalloonParty::Nudge::NudgeMessage']]],
-  ['owner_51',['Owner',['../structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpMergeKey.html#ad163dd85e18087af96b12c71af0e86f5',1,'BalloonParty::Game::HeadsUp::HeadsUpMergeKey']]],
-  ['ownpaint_52',['OwnPaint',['../structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a1f69a8ccd3973163322749a5402a6469',1,'BalloonParty::Solver::ShotBalloonState']]]
+  ['overlaysortinglayer_46',['OverlaySortingLayer',['../classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#af6ddb3261b536419d5b74f4b36b75434',1,'BalloonParty::UI::Score::FlyingTrail']]],
+  ['overlaysortingorder_47',['OverlaySortingOrder',['../classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#acf06cb25e6b65e1eda7d211a94807042',1,'BalloonParty::UI::Score::FlyingTrail']]],
+  ['overridecolor_48',['OverrideColor',['../structBalloonParty_1_1UI_1_1Score_1_1FlyingTrail_1_1MotionStyle.html#a13c29502d5e76e0954588d7a1b1101c4',1,'BalloonParty::UI::Score::FlyingTrail::MotionStyle']]],
+  ['overrides_49',['Overrides',['../structBalloonParty_1_1Nudge_1_1NudgeMessage.html#af796120c125f1dba250b16fd1e93d8a1',1,'BalloonParty::Nudge::NudgeMessage']]],
+  ['owner_50',['Owner',['../structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpMergeKey.html#ad163dd85e18087af96b12c71af0e86f5',1,'BalloonParty::Game::HeadsUp::HeadsUpMergeKey']]],
+  ['ownpaint_51',['OwnPaint',['../structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a1f69a8ccd3973163322749a5402a6469',1,'BalloonParty::Solver::ShotBalloonState']]]
 ];

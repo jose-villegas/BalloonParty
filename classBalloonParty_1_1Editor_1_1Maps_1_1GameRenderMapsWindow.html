@@ -252,18 +252,18 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a1756501c9b26af457e5f8d4e4ef5eae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4641aca826ff32400ba16c016bfd9860" id="r_a4641aca826ff32400ba16c016bfd9860"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4641aca826ff32400ba16c016bfd9860">PaletteColorsId</a> = Shader.PropertyToID(&quot;_PaletteColors&quot;)</td></tr>
 <tr class="separator:a4641aca826ff32400ba16c016bfd9860"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ad27b6c21c7642e30b3424f48cf2136" id="r_a9ad27b6c21c7642e30b3424f48cf2136"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ad27b6c21c7642e30b3424f48cf2136">SceneCaptureTexId</a> = Shader.PropertyToID(&quot;_SceneCaptureTex&quot;)</td></tr>
+<tr class="memitem:a9ad27b6c21c7642e30b3424f48cf2136" id="r_a9ad27b6c21c7642e30b3424f48cf2136"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9ad27b6c21c7642e30b3424f48cf2136">SceneCaptureTexId</a> = Shader.PropertyToID(&quot;_BL2D_SceneTex&quot;)</td></tr>
 <tr class="separator:a9ad27b6c21c7642e30b3424f48cf2136"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa2899cc2b1e86bbc7d5b47579d4cb7df" id="r_aa2899cc2b1e86bbc7d5b47579d4cb7df"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2899cc2b1e86bbc7d5b47579d4cb7df">SceneLightColorTexId</a> = Shader.PropertyToID(&quot;_SceneLightColorTex&quot;)</td></tr>
+<tr class="memitem:aa2899cc2b1e86bbc7d5b47579d4cb7df" id="r_aa2899cc2b1e86bbc7d5b47579d4cb7df"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa2899cc2b1e86bbc7d5b47579d4cb7df">SceneLightColorTexId</a> = Shader.PropertyToID(&quot;_BL2D_FieldColorTex&quot;)</td></tr>
 <tr class="separator:aa2899cc2b1e86bbc7d5b47579d4cb7df"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab817c795fb48718ac341fdb47847fbb3" id="r_ab817c795fb48718ac341fdb47847fbb3"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab817c795fb48718ac341fdb47847fbb3">SceneLightTexId</a> = Shader.PropertyToID(&quot;_SceneLightTex&quot;)</td></tr>
+<tr class="memitem:ab817c795fb48718ac341fdb47847fbb3" id="r_ab817c795fb48718ac341fdb47847fbb3"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab817c795fb48718ac341fdb47847fbb3">SceneLightTexId</a> = Shader.PropertyToID(&quot;_BL2D_FieldTex&quot;)</td></tr>
 <tr class="separator:ab817c795fb48718ac341fdb47847fbb3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a11f01902de14a6252ca2a4b5cc37bcba" id="r_a11f01902de14a6252ca2a4b5cc37bcba"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a11f01902de14a6252ca2a4b5cc37bcba">SmokeTexId</a> = Shader.PropertyToID(&quot;_SmokeTex&quot;)</td></tr>
 <tr class="separator:a11f01902de14a6252ca2a4b5cc37bcba"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Unified play-mode preview for the project's shared render-target "maps" — scene capture, disturbance field, and the screen-space GI light buffer — with per-channel RGBA isolation. </p>
-<p>Supersedes <code>DisturbanceFieldPreviewWindow</code>; the per-inspector previews on <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneCaptureService.html" title="Shared low-res scene capture, bound globally as _SceneCaptureTex.">SceneCaptureService</a> and <a class="el" href="classBalloonParty_1_1Shared_1_1SceneLight_1_1ScreenSpaceLightService.html" title="The bounce light: what the sprites in view shade and tint round them, worked out from the SceneCaptur...">ScreenSpaceLightService</a> stay as-is (useful with that component selected) but this is the one-stop window. </p>
+<p>Supersedes <code>DisturbanceFieldPreviewWindow</code>; the per-inspector previews on SceneCapture and BounceLight2D stay as-is (useful with that component selected) but this is the one-stop window. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a122d6e4bcfcac3b1089d8a549c2a4144" name="a122d6e4bcfcac3b1089d8a549c2a4144"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a122d6e4bcfcac3b1089d8a549c2a4144">&#9670;&#160;</a></span>BuildDescriptors()</h2>
@@ -1437,7 +1437,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneCaptureTexId = Shader.PropertyToID(&quot;_SceneCaptureTex&quot;)</td>
+          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneCaptureTexId = Shader.PropertyToID(&quot;_BL2D_SceneTex&quot;)</td>
         </tr>
       </table>
   </td>
@@ -1459,7 +1459,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneLightColorTexId = Shader.PropertyToID(&quot;_SceneLightColorTex&quot;)</td>
+          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneLightColorTexId = Shader.PropertyToID(&quot;_BL2D_FieldColorTex&quot;)</td>
         </tr>
       </table>
   </td>
@@ -1481,7 +1481,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneLightTexId = Shader.PropertyToID(&quot;_SceneLightTex&quot;)</td>
+          <td class="memname">readonly int BalloonParty.Editor.Maps.GameRenderMapsWindow.SceneLightTexId = Shader.PropertyToID(&quot;_BL2D_FieldTex&quot;)</td>
         </tr>
       </table>
   </td>

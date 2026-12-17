@@ -135,7 +135,7 @@ Files</h2></td></tr>
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadNone">What it provides    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><code>TimeOfDayService</code>   </td><td class="markdownTableBodyNone">Holds the direction toward the light and works out its colour from the settings. Each change goes to the shaders through <code>AmbientLight.Set</code> (<code>Shared/SceneLight/</code>), and it is the only caller. It doesn't decide the direction: at rest it is the settings' own, and while night mode is on, <code>TimeOfDayCycle</code> or <code>TimeOfDayClock</code> sets it with <code>SetDirection</code>    </td></tr>
+<td class="markdownTableBodyNone"><code>TimeOfDayService</code>   </td><td class="markdownTableBodyNone">Holds the direction toward the light and works out its colour from the settings. Each change goes to the shaders through the light package's <code>AmbientLight.Set</code>, and it is the only caller. It doesn't decide the direction: at rest it is the settings' own, and while night mode is on, <code>TimeOfDayCycle</code> or <code>TimeOfDayClock</code> sets it with <code>SetDirection</code>    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><code>TimeOfDayClock</code>   </td><td class="markdownTableBodyNone">Turns the light by the clock: one full circle every <code>SecondsPerCycle</code>, on unscaled time, faster on the title screen. Works only while night mode is on and the source is <code>Realtime</code>    </td></tr>
 <tr class="markdownTableRowOdd">

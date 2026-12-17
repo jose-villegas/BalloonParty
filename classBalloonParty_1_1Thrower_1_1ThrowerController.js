@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Thrower_1_1ThrowerController =
 [
-    [ "ThrowerController", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#af35e9748c9671127dd0a059ab8ba64bf", null ],
+    [ "ThrowerController", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ac6a661e2cb9e9fcaa6ae9ec4ae5b391e", null ],
     [ "AnnounceReady", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a09f2ce83ee2de61aa7ca8ed288bbd4fe", null ],
     [ "ClampAndQuantizeAimDirection", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#acfc24424de127a8fecc2acf833a7bbfa", null ],
     [ "ClearLoaded", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ae6bf5b80cebe205ab8fa4b438c1416b1", null ],
@@ -53,7 +53,7 @@ var classBalloonParty_1_1Thrower_1_1ThrowerController =
     [ "_levelTransitionCompletedSubscriber", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a33ae1dfafe4445e58c45e48a809559bb", null ],
     [ "_levelUpAbandonedSubscriber", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a05cdfcae7b7b514f9eb473f292b9bc94", null ],
     [ "_levelUpSubscriber", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a4b64a807f334a9ed6a0682a007cdf944", null ],
-    [ "_lightField", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a8c3750a461fb7b77d7c57f704d5364c7", null ],
+    [ "_lightField", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#acd82441637260770c3f997a9be9aff3e", null ],
     [ "_loadedProjectile", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#ad0bde76211da1b11cfa35d3a0a17bc47", null ],
     [ "_loadedPublisher", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a5102f4bfcfccdc139343074116db7b83", null ],
     [ "_loadedView", "classBalloonParty_1_1Thrower_1_1ThrowerController.html#a36f7f1f7304bcdb2b1903c0bc8257bbe", null ],

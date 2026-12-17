@@ -12,7 +12,6 @@ var dir_da555cc5272c9bb1aca8990be5c6787a =
     [ "Pool", "dir_4563255b505542449f783ad1a2c29c21.html", "dir_4563255b505542449f783ad1a2c29c21" ],
     [ "Quality", "dir_00c002f6d4864c769ad71d7368af9112.html", "dir_00c002f6d4864c769ad71d7368af9112" ],
     [ "Rendering", "dir_f3dc499ad4b8b10510430f2112edaed8.html", "dir_f3dc499ad4b8b10510430f2112edaed8" ],
-    [ "SceneLight", "dir_67ca636446834eb5455409db158e8bf0.html", "dir_67ca636446834eb5455409db158e8bf0" ],
     [ "Thermal", "dir_89521fc31666724186ae76e14a2445b9.html", "dir_89521fc31666724186ae76e14a2445b9" ],
     [ "TimeOfDay", "dir_ffd84e214f2e685f017359c72122b347.html", "dir_ffd84e214f2e685f017359c72122b347" ],
     [ "AimAngleGrid.cs", "AimAngleGrid_8cs.html", "AimAngleGrid_8cs" ],

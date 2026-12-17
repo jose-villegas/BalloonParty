@@ -11,7 +11,7 @@ var searchData=
   ['reactivecounterlabel_8',['ReactiveCounterLabel',['../classBalloonParty_1_1UI_1_1ReactiveCounterLabel.html',1,'BalloonParty::UI']]],
   ['reactivepropertybinder_2d2_2dg_9',['ReactivePropertyBinder-2-g',['../classBalloonParty_1_1UI_1_1Binding_1_1ReactivePropertyBinder-2-g.html',1,'BalloonParty::UI::Binding']]],
   ['rectanchormath_10',['RectAnchorMath',['../classBalloonParty_1_1UI_1_1RectAnchorMath.html',1,'BalloonParty::UI']]],
-  ['registration_11',['Registration',['../classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources_1_1Registration.html',1,'BalloonParty.Balloon.View.FormationGlowSources.Registration'],['../classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService_1_1Registration.html',1,'BalloonParty.Shared.SceneLight.SceneLightFieldService.Registration']]],
+  ['registration_11',['Registration',['../classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources_1_1Registration.html',1,'BalloonParty::Balloon::View::FormationGlowSources']]],
   ['rejectedballooneffect_12',['RejectedBalloonEffect',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html',1,'BalloonParty::Balloon::Spawner']]],
   ['releasepayload_13',['ReleasePayload',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher_1_1ReleasePayload.html',1,'BalloonParty::Editor::Release::ReleasePublisher']]],
   ['releasepublisher_14',['ReleasePublisher',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher.html',1,'BalloonParty::Editor::Release']]],

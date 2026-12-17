@@ -1,36 +1,17 @@
 <map id="BalloonParty.Balloon.View.FormationGlowView" name="BalloonParty.Balloon.View.FormationGlowView">
-<area shape="rect" id="Node000001" title="The blue light ring round unbreakables in formation, on the ground beneath them (FormationGlow shader..." alt="" coords="917,280,1110,324"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="588,5,712,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="726,23,769,30,813,43,856,62,894,88,937,134,969,187,993,238,1008,280,1003,278,988,240,965,189,932,137,891,92,853,67,811,48,768,36,728,28"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html" title="Which rings the formation glow draws (FormationGlow shader), how brightly, and how far each has disso..." alt="" coords="553,57,747,102"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="761,99,830,123,863,139,894,158,928,187,957,219,1001,280,996,279,953,222,924,190,891,163,861,144,828,128,762,105"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts.html" title="The rings over the balloons item covers stand round (ICoveredHosts)." alt="" coords="553,126,747,171"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="762,170,829,190,894,217,944,246,987,279,982,279,941,251,891,222,827,195,762,176"/>
-<area shape="rect" id="Node000005" href="$structBalloonParty_1_1Balloon_1_1View_1_1FormationGlowBeam.html" title="The light one group of joined formation rings casts: a beam from one end of the group to the other." alt="" coords="553,196,747,240"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="762,233,893,261,949,278,944,279,892,266,762,238"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light.html" title="One light a caller owns and turns on and off in SceneLightFieldService." alt="" coords="553,330,747,375"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="761,334,919,314,914,316,763,340"/>
-<area shape="rect" id="Node000007" href="$structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html" title="A light&#39;s colour, and the tag a shader can tell it by to leave it out (a lamp that shouldn&#39;t light it..." alt="" coords="200,280,393,324"/>
-<area shape="poly" id="edge17_Node000001_Node000007" title=" " alt="" coords="407,298,433,298,893,298,919,300,914,301,893,303,433,303,409,303"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="408,315,555,337,550,340,409,320"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="24,288,115,316"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="129,300,201,300,197,304,131,304"/>
-<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html" title="The blue light ring around unbreakables in formation (Balloon/View/FormationGlowView): a ring round e..." alt="" coords="531,400,769,444"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="757,392,892,351,966,324,961,326,894,356,759,397"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources.html" title="The balloons that can light the formation glow, each in from its bind until its despawn." alt="" coords="553,469,747,514"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="759,461,826,437,891,405,946,364,989,326,993,323,949,368,894,409,829,442,761,466"/>
-<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html" title="The balloons item covers stand round now, for views that draw a cover as one body with what it covers..." alt="" coords="536,538,764,583"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="775,531,835,506,891,471,927,436,958,395,1000,326,1004,323,962,398,931,439,894,476,838,511,776,536"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="546,608,754,652"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="768,608,833,584,863,567,891,546,915,521,936,492,969,430,991,370,1005,327,1009,323,996,372,974,432,940,495,919,524,894,550,866,572,835,589,769,613"/>
-<area shape="rect" id="Node000013" title=" " alt="" coords="221,521,371,549"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="378,550,410,558,508,585,532,593,572,607,567,607,531,598,507,590,409,563,378,556"/>
-<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="200,573,393,618"/>
-<area shape="poly" id="edge13_Node000012_Node000014" title=" " alt="" coords="409,603,549,619,543,620,409,609"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="5,581,134,609"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="148,593,201,594,197,596,150,598"/>
-<area shape="rect" id="Node000016" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="183,642,409,687"/>
-<area shape="poly" id="edge15_Node000012_Node000016" title=" " alt="" coords="424,649,549,639,543,640,425,655"/>
-<area shape="rect" id="Node000017" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html" title="The rectangle of the world the light field covers, centred on the world&#39;s origin, and its size in tex..." alt="" coords="200,712,393,756"/>
-<area shape="poly" id="edge16_Node000012_Node000017" title=" " alt="" coords="390,704,507,670,570,653,575,652,508,675,391,709"/>
+<area shape="rect" id="Node000001" title="The blue light ring round unbreakables in formation, on the ground beneath them (FormationGlow shader..." alt="" coords="391,196,584,240"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="62,5,186,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="200,30,285,55,328,74,368,97,426,146,470,195,465,195,422,150,365,101,325,78,283,60,201,35"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html" title="Which rings the formation glow draws (FormationGlow shader), how brightly, and how far each has disso..." alt="" coords="27,57,221,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="218,104,243,111,306,130,368,153,449,194,444,196,366,158,305,135,242,116,220,109"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts.html" title="The rings over the balloons item covers stand round (ICoveredHosts)." alt="" coords="27,126,221,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,167,393,198,388,201,236,172"/>
+<area shape="rect" id="Node000005" href="$structBalloonParty_1_1Balloon_1_1View_1_1FormationGlowBeam.html" title="The light one group of joined formation rings casts: a beam from one end of the group to the other." alt="" coords="27,196,221,240"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="236,215,393,216,388,219,237,220"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html" title="The blue light ring around unbreakables in formation (Balloon/View/FormationGlowView): a ring round e..." alt="" coords="5,265,243,310"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="257,259,392,235,388,238,258,264"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources.html" title="The balloons that can light the formation glow, each in from its bind until its despawn." alt="" coords="27,334,221,379"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="217,327,242,319,305,301,366,279,445,242,450,239,368,284,306,306,243,324,219,332"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Balloon_1_1Formation_1_1ICoveredHosts.html" title="The balloons item covers stand round now, for views that draw a cover as one body with what it covers..." alt="" coords="10,404,238,448"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="232,396,300,370,365,334,422,286,465,242,470,239,426,290,368,338,302,375,234,401"/>
 </map>

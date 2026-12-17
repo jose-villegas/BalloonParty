@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler =
 [
-    [ "LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a2007df3c37467154dc08d7dceb074932", null ],
+    [ "LaserItemHandler", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a37c3efa7e38bbc2eec3bfb1e3afbaf84", null ],
     [ "Activate", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#aa0ea19703ae06acd138b828b16f1e129", null ],
     [ "CastCross", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a5cd910b0e1c21c3e7e3ba5df027629bb", null ],
     [ "CastDirection", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a3b41d2784419dd4df5b737c6f2a7afd6", null ],
@@ -21,7 +21,7 @@ var classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler =
     [ "_hitDispatcher", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#aafc5857aedf024ac18797741d70fa0c8", null ],
     [ "_hitModels", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#afc384090c67edea6099e2f6ddec26f70", null ],
     [ "_itemConfig", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a8c7685a1b71ccc1a8b21f88cfe124274", null ],
-    [ "_lightField", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a2d81d59f1175a9542421c32e58157fe9", null ],
+    [ "_lightField", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#ab964c4dcd3c629f39e89469485ef8d28", null ],
     [ "_neighborBuffer", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#a84018d7e81f3bca8523da8986abd0976", null ],
     [ "_overlap", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#aeb484d0ed2a3f95bd0046ba82cf63f31", null ],
     [ "_palette", "classBalloonParty_1_1Item_1_1Laser_1_1LaserItemHandler.html#ab033bd35e3e2e7d6ca2ce92a743f2247", null ],

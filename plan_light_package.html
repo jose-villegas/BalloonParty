@@ -110,20 +110,20 @@ $(function(){initNavTree('plan_light_package.html',''); initResizable(true); });
   <div class="headertitle"><div class="title">2D Light Package</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md855"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md856"></a>
 2D Light Package</h1>
-<p>Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity package of its own, then finish that package to the standard the Unity Asset Store asks for.</p>
-<p><b>Status: Phases 0 and 1 are done. In the game, the light is an assembly of its own that uses nothing else of the game (<code><a class="el" href="Shared_2SceneLight_2README_8md.html">Shared/SceneLight/README.md</a></code>). The package itself is not started.</b> Working name <em>Bounce <a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> 2D</em>, package id <code>com.baiyuandian.bouncelight2d</code>. The name has not been checked against the store or for trademarks.</p>
-<p>Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own tests, and can be used in Lunar Deploy. Phases 3 to 5 exist only for other people's games.</p>
+<p>The 2D lighting (the light field and the screen-space bounce light) is a Unity package of its own. Finish it to the standard the Unity Asset Store asks for.</p>
+<p><b>Status: Phases 0 and 1 are done, and Phase 2 but for its tablet run.</b> The package is <em>Bounce Light 2D</em>, <code>com.baiyuandian.bouncelight2d</code>, in a public repository of its own, <a href="https://github.com/jose-villegas/bounce-light-2d">jose-villegas/bounce-light-2d</a>, and the game takes it by version tag. Nothing on the Asset Store has that name; trademark registers have not been searched.</p>
+<p>Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting has a clean boundary and its own tests, and can be used in Lunar Deploy. Phases 3 to 5 exist only for other people's games.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md857"></a>
+<h2><a class="anchor" id="autotoc_md858"></a>
 What the product is</h2>
 <p>Two systems that work together (<a class="el" href="arch_light_field.html">Scene Light Field (2D Multi-Light)</a>, <a class="el" href="arch_screen_space_light.html">Screen-Space Light (2D GI)</a>):</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Part   </th><th class="markdownTableHeadNone">What it does    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> field</b>   </td><td class="markdownTableBodyNone">Up to 32 point and beam lights are drawn into one small texture holding brightness, direction and colour. Any shader reads all of them with one or two samples, however many lights there are.    </td></tr>
+<td class="markdownTableBodyNone"><b>Light field</b>   </td><td class="markdownTableBodyNone">Up to 32 point and beam lights are drawn into one small texture holding brightness, direction and colour. Any shader reads all of them with one or two samples, however many lights there are.    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><b>Bounce light</b>   </td><td class="markdownTableBodyNone">A small copy of the scene is blurred along the light's direction. Nearby objects tint each other and cast soft shadows, and the result is laid over the frame with one blended quad.   </td></tr>
 </table>
@@ -131,7 +131,7 @@ What the product is</h2>
 <ul>
 <li>The tilt is fixed, so every shadow has the same short reach: one distance in the settings (0.65 world units in this game). Turning the sun turns the shadows but never lengthens them, so there is no low sun and no long evening shadow.</li>
 <li>An object only blocks or tints what lies within that reach. Nothing farther away counts, and nothing off screen.</li>
-<li><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a> arrives from one direction plus the point and beam lights, not from the whole sky, so a corner doesn't darken because its view of the sky is blocked.</li>
+<li>Light arrives from one direction plus the point and beam lights, not from the whole sky, so a corner doesn't darken because its view of the sky is blocked.</li>
 <li>Colour is gathered once. It does not travel around corners or through several bounces, which is what the radiance-cascade products on the store are built to do.</li>
 </ul>
 <p>That suits a board or a top-down scene seen from above, and it is why the effect needs so few samples. It doesn't suit a side-on cave lit by a torch, where walls must block light across the whole screen. The store requires the description to disclose limitations (guideline 3.1.a), and a buyer expecting radiance cascades would ask for a refund. Version 1 keeps this model: the full sky and long shadows need a different technique, not a longer reach (<em>Later: a real sky</em>).</p>
@@ -144,9 +144,9 @@ What the product is</h2>
 </ul>
 <p><b>Its weak point is the scene copy</b>, which draws the captured layers a second time. With it switched off on the Legion tablet, the main thread did about 23% less work (<a class="el" href="plan_performance_recovery.html">Performance Recovery</a>). "Fast on mobile" can't be advertised until Phase 4 has numbers from a scene that isn't this game.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md859"></a>
+<h2><a class="anchor" id="autotoc_md860"></a>
 What stands between the code and a package</h2>
-<h3><a class="anchor" id="autotoc_md860"></a>
+<h3><a class="anchor" id="autotoc_md861"></a>
 What the game needs of it</h3>
 <p>The store allows a UPM package to depend only on Unity's packages or others in the same product (5.2.c), so the light uses none of the game's libraries (VContainer, UniRx, UniTask). What is the game's own stays in the game:</p>
 <table class="markdownTable">
@@ -168,8 +168,8 @@ What the game needs of it</h3>
 <td class="markdownTableBodyNone"><code>TimeOfDayService</code>   </td><td class="markdownTableBodyNone">Calls the light's ambient API   </td></tr>
 </table>
 <p><b>Shader hooks.</b> The gather and the overlay are include files with three optional macros: how much a spot receives shadow, what colour counts as neutral there, and how far the overlay may brighten it. The package's own shaders leave them at their defaults. The game has two short shader files that define them for clouds, the meadow and the balloons, and assigns those in the settings.</p>
-<p><b>The 42 shaders that read the light don't change.</b> <code>SceneLight.cginc</code> is a thin wrapper that includes the light's library, and holds the game-only helpers (night re-grade, desaturation, highlight ramps).</p>
-<h3><a class="anchor" id="autotoc_md861"></a>
+<p><b>The game's 42 shaders that read the light use the names they know.</b> <code>Include/SceneLight.cginc</code> includes the package's library, maps those names to the package's, and holds the game-only helpers (night re-grade, desaturation, highlight ramps).</p>
+<h3><a class="anchor" id="autotoc_md862"></a>
 Missing for other games</h3>
 <p>This game has one still camera and one colour setup. Most 2D games don't.</p>
 <table class="markdownTable">
@@ -196,10 +196,10 @@ Missing for other games</h3>
 </table>
 <p>Version 1 supports URP and orthographic cameras only. Perspective cameras, the built-in pipeline and HDRP are out.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md863"></a>
+<h2><a class="anchor" id="autotoc_md864"></a>
 Phases</h2>
 <p>Each phase ends with the per-phase review, and the owner signs off last.</p>
-<h3><a class="anchor" id="autotoc_md864"></a>
+<h3><a class="anchor" id="autotoc_md865"></a>
 Phase 0: prove it works with a moving camera</h3>
 <p>The moving camera is the one problem that could sink the product, so it goes first, in a throwaway Unity project outside this repository: a 52 by 32 unit pixel-art village with 240 sprites and 26 lights, in Linear colour.</p>
 <p><b>The bar:</b> light stays fixed to its objects while scrolling at 10 units a second and zooming, with no swimming or flicker at the edges, and the still picture is good enough to put on a store page.</p>
@@ -226,24 +226,26 @@ Phase 0: prove it works with a moving camera</h3>
 <li><b>Moving objects</b> take their light with them one frame late: 9 levels at worst on a walking figure, the same as in the game.</li>
 <li><b>A lamp must not cast.</b> The light sits inside its own sprite, which would shadow it on every side. The package needs an obvious way to leave an object out of the copy.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md865"></a>
+<h3><a class="anchor" id="autotoc_md866"></a>
 Phase 1: cut the ties, inside the game</h3>
 <p>The light gets tests of its own (batching, skipping unchanged frames, overflow past 32 lights, resizing, flashes ending, where shadow and bounce land), and takes everything of the game as a plain value or a hook, above.</p>
 <p><b>The bar:</b> the code to be moved references nothing else in the game, and the picture is the same.</p>
 <ul>
-<li>The light is the assembly <code>BalloonParty.SceneLight</code>, which references only Unity and URP, so the compiler checks the first half of the bar.</li>
+<li>The light is an assembly that references only Unity and URP, so the compiler checks the first half of the bar.</li>
 <li>The field and its colour map are equal to the old ones to the last bit, over a fixed set of 12 lights and over the reference scenes: a day and a night sky, a meadow by day and night, two coloured lights overlapping, and a laser.</li>
 <li>The old and the new bounce shaders, run on the same live inputs in those scenes, gave the same pixels, apart from one value in the meadow that differed by 1 of 255.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md866"></a>
-Phase 2: move it out</h3>
-<ol type="1">
-<li>Create the package repository with the usual layout: <code>Runtime</code>, <code>Editor</code>, <code>ShaderLibrary</code>, <code>Shaders</code>, <code>Tests</code>, <code>Samples~</code>, <code>Documentation~</code>.</li>
-<li>Rename to the package's namespace and <code>_BL2D_</code> shader globals; the wrapper maps the old names. The scene capture's texture gets a place in the library too: <code>DiscoBall.shader</code> and <code>UnbreakableBalloon.shader</code> declare it themselves, and would read an empty one after the rename with no error. Names held as strings change with it, in <code><a class="el" href="FrameBreakdown_8cs.html">Editor/Staging/FrameBreakdown.cs</a></code>, <code><a class="el" href="GameRenderMapsWindow_8cs.html">Editor/Maps/GameRenderMapsWindow.cs</a></code>, <code>Tools/art/shatter</code>, <code>Tools/gi</code> and the tests. <code><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a></code> and <code>Light2DSettings</code> get names that don't read as Unity's own <code><a class="el" href="GodRaysLook_8cs.html#a90519392e763b626f8e41b3c580fa94d">Light</a></code> and <code>Light2D</code>.</li>
-<li>The game takes the package by version tag, as it does the <code>com.sharedkit</code> ones.</li>
-</ol>
-<p><b>Done when</b> the game's tests pass, the pictures still match, and a tablet run costs the same as before.</p>
 <h3><a class="anchor" id="autotoc_md867"></a>
+Phase 2: move it out</h3>
+<p>The package has the usual layout (<code>Runtime</code>, <code>Editor</code>, <code>ShaderLibrary</code>, <code>Shaders</code>, <code>Tests</code>) at the root of its repository, its own namespace <code>Baiyuandian.BounceLight</code>, and shader names that start with <code>BL2D_</code> and <code>_BL2D_</code>. The game pins a version tag in <code>Packages/manifest.json</code>, as it does for the <code>com.sharedkit</code> packages, and lists the package under <code>testables</code>, so its tests run with the game's.</p>
+<p><b>The bar:</b> the game's tests pass, the pictures still match, and a tablet run costs the same as before.</p>
+<ul>
+<li>The field and its colour map are still equal to the last bit, over the same 12 lights and the same reference scenes.</li>
+<li><code>LightReadingShaderTests</code> compiles every game shader that reads the light, because a name missing from the package's library turns whatever the shader draws magenta and no C# build says so.</li>
+<li><b>Still to check: the tablet run.</b> Nothing that is drawn changed, so no difference is expected.</li>
+</ul>
+<p><b>To change the light</b>, clone the package beside this repository, point the manifest's line at it (<code>"file:../../bounce-light-2d"</code>, from the main checkout) while working, then push, tag, and pin the new tag.</p>
+<h3><a class="anchor" id="autotoc_md868"></a>
 Phase 3: make it work for other games</h3>
 <p>Build the fixes in <em>Missing for other games</em>, in that order. The components:</p>
 <table class="markdownTable">
@@ -259,7 +261,7 @@ Phase 3: make it work for other games</h3>
 <td class="markdownTableBodyNone"><code>AmbientLight2D</code>   </td><td class="markdownTableBodyNone">anywhere   </td><td class="markdownTableBodyNone">the main light's direction, colour and strength   </td></tr>
 </table>
 <p><b>Done when</b> a new URP 2D project goes from import to a lit, scrolling scene in under five minutes, following only the manual.</p>
-<h3><a class="anchor" id="autotoc_md868"></a>
+<h3><a class="anchor" id="autotoc_md869"></a>
 Phase 4: samples, manual, numbers</h3>
 <ul>
 <li>Three samples that suit a high sun: a scrolling top-down village, a night garden, and a scene where every setting can be turned on and off. <b>No <a class="el" href="namespaceBalloonParty.html">BalloonParty</a> art, fonts or sounds.</b> Public-domain (CC0) sprites are an option; the Phase 0 village is made of <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack">Ninja Adventure</a>. Check the store's rules on third-party art first, and list it in the notices file.</li>
@@ -268,12 +270,12 @@ Phase 4: samples, manual, numbers</h3>
 <li>Run on Windows, Android and WebGL. iOS and consoles are listed as untested unless someone runs them.</li>
 <li>Tests on the oldest supported Unity (6000.3) and the newest, with Fast Enter Play Mode on.</li>
 </ul>
-<h3><a class="anchor" id="autotoc_md869"></a>
+<h3><a class="anchor" id="autotoc_md870"></a>
 Phase 5: the store</h3>
 <p>The owner does the account steps: publisher profile, identity checks, payout details, agreements, and pressing Submit. Everything else is prepared for them: package, description, pictures, video.</p>
 <p><b>Submit as a normal asset package first.</b> The newer UPM route also needs an enrolment with identity checks and a verified web domain. The source is laid out for both, so UPM can follow. Whether the uploader accepts a package kept under <code>Packages/</code> has not been confirmed; if not, the release script copies it under one <code>Assets/</code> folder.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md871"></a>
+<h2><a class="anchor" id="autotoc_md872"></a>
 Later: a real sky</h2>
 <p>Not part of version 1. The idea is a sun that can stand anywhere on a dome over the plane, and a sky that lights the scene from every side:</p>
 <ul>
@@ -287,7 +289,7 @@ Later: a real sky</h2>
 <li><b>What height means for a sprite drawn from the front.</b> In a top-down village a house shows its front wall, so its picture is not its footprint on the ground. The shadow should start at the foot.</li>
 </ul>
 <hr  />
-<h2><a class="anchor" id="autotoc_md873"></a>
+<h2><a class="anchor" id="autotoc_md874"></a>
 Store requirements that shape the work</h2>
 <p>From the <a href="https://assetstore.unity.com/publishing/submission-guidelines">submission guidelines</a>, as updated 23 October 2026:</p>
 <table class="markdownTable">
@@ -316,15 +318,15 @@ Store requirements that shape the work</h2>
 </table>
 <p>Review takes at least five business days. After release, support and updates for new Unity versions are the publisher's job under the <a href="https://unity.com/legal/as-provider">provider agreement</a>.</p>
 <hr  />
-<h2><a class="anchor" id="autotoc_md875"></a>
+<h2><a class="anchor" id="autotoc_md876"></a>
 Open decisions</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Decision   </th><th class="markdownTableHeadNone">Recommendation   </th><th class="markdownTableHeadNone">Needed by    </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Where the package lives   </td><td class="markdownTableBodyNone">A private repository. This one is public under MIT, so the lighting as it stands is already free to use and stays so; what Phase 3 adds need not be. The catch: people outside can no longer build the game from source   </td><td class="markdownTableBodyNone">Phase 2    </td></tr>
+<td class="markdownTableBodyNone">What Phase 3 adds: public too?   </td><td class="markdownTableBodyNone">The repository is public under MIT, so what is in it is free to use and stays so. If the finished package is to be sold, what Phase 3 adds has to go somewhere private, and people outside can then no longer build the game with it   </td><td class="markdownTableBodyNone">Phase 3    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">The name   </td><td class="markdownTableBodyNone">Check the store and trademarks, then fix the package id, which can't change after release   </td><td class="markdownTableBodyNone">Phase 2    </td></tr>
+<td class="markdownTableBodyNone">Trademarks   </td><td class="markdownTableBodyNone">Search the registers for <em>Bounce Light 2D</em>. The package id can't change after release   </td><td class="markdownTableBodyNone">Phase 5    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">Oldest Unity   </td><td class="markdownTableBodyNone">6000.3: fewer versions to keep working   </td><td class="markdownTableBodyNone">Phase 3   </td></tr>
 </table>

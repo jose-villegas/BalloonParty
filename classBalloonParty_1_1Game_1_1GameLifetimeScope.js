@@ -18,7 +18,7 @@ var classBalloonParty_1_1Game_1_1GameLifetimeScope =
     [ "_itemPreviewConfig", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#adab843a0bc7ec987e63d671431c6329d", null ],
     [ "_itemPreviewPenPrefab", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#a3c6ea11c56efc8d697704e520a9bd31f", null ],
     [ "_levelPacingConfiguration", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#ac9847526bcabd91cf5eabc20ab4883f2", null ],
-    [ "_lightSettings", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#a82ff3bd0475539fbda33a85331ad4a55", null ],
+    [ "_lightSettings", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#a51dff2323b0be6834d90f9709850e3cf", null ],
     [ "_overflowSettings", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#a5c53d301b8f151180299ea0360e739a7", null ],
     [ "_predictionTraceConfig", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aaaf0970d2158aafd5140dfeb805f1052", null ],
     [ "_projectileFlightConfig", "classBalloonParty_1_1Game_1_1GameLifetimeScope.html#aa1955f850907af9c7194d9eb099a0b16", null ],

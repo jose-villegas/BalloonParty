@@ -1,5 +1,0 @@
-<map id="BalloonParty.Shared.SceneLight.SceneLightFieldService" name="BalloonParty.Shared.SceneLight.SceneLightFieldService">
-<area shape="rect" id="Node000001" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="5,81,213,126"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,184,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,47,111,81,107,79,107,51"/>
-</map>

@@ -1,22 +1,7 @@
 <map id="BalloonParty.Prediction.PredictionTraceLights" name="BalloonParty.Prediction.PredictionTraceLights">
-<area shape="rect" id="Node000001" title="Optional capsule (segment) lights mirroring the prediction line while the player aims — one per trace..." alt="" coords="874,126,1048,171"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="221,5,371,33"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="387,26,508,41,681,62,756,77,850,105,904,126,898,125,849,110,755,82,681,67,507,46,387,31"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldService.html" title="Draws the light FIELD: a small texture over the part of the world in view that holds what the lights ..." alt="" coords="539,92,747,136"/>
-<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="379,34,410,42,572,90,567,92,409,47,380,40"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html" title="Prediction trace settings: how the line is segmented, how far it reaches, how many reflections it giv..." alt="" coords="531,161,755,206"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="770,176,849,168,871,168,876,167,850,173,770,181"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="762,124,876,139,871,139,762,129"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1Light2DSettings.html" title="How the light field, the scene capture and the bounce light are drawn." alt="" coords="200,57,393,102"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="408,88,542,103,537,104,409,93"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="5,65,134,93"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="148,77,201,78,197,81,150,82"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1SceneLightFieldResources.html" title="Holds the scene&#45;light field&#39;s GPU resources (two ping&#45;pong RTs, the smaller colour map,..." alt="" coords="183,126,409,171"/>
-<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="424,133,541,123,536,125,425,138"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Shared_1_1SceneLight_1_1LightFieldArea.html" title="The rectangle of the world the light field covers, centred on the world&#39;s origin, and its size in tex..." alt="" coords="200,196,393,240"/>
-<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="391,188,507,154,531,146,566,137,571,136,532,151,508,159,393,193"/>
-<area shape="rect" id="Node000009" href="$structBalloonParty_1_1Shared_1_1SceneLight_1_1LightTint.html" title="A light&#39;s colour, and the tag a shader can tell it by to leave it out (a lamp that shouldn&#39;t light it..." alt="" coords="546,240,740,284"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="745,232,849,198,912,172,917,171,851,203,746,237"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="251,264,341,292"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="357,272,549,266,543,266,357,278"/>
+<area shape="rect" id="Node000001" title="Optional capsule (segment) lights mirroring the prediction line while the player aims — one per trace..." alt="" coords="99,115,273,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,156,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,50,167,114,162,115,103,55"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html" title="Prediction trace settings: how the line is segmented, how far it reaches, how many reflections it giv..." alt="" coords="180,5,403,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="262,60,209,117,206,112,257,62"/>
 </map>

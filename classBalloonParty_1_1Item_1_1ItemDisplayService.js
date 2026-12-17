@@ -1,7 +1,7 @@
 var classBalloonParty_1_1Item_1_1ItemDisplayService =
 [
     [ "ApplySorting", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a3a6c1dbb34f0efaa397274d7efd28d8c", null ],
-    [ "Bind", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a262a11cd6d2efcde25b85a0e13eade1c", null ],
+    [ "Bind", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a607cce91667ab4163372ef580fee995f", null ],
     [ "OnItemChanged", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a30267b4fac08b3fc17deba248061b967", null ],
     [ "RecolorActiveVisual", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a88aa32fc864f1edb0098d555abd2f456", null ],
     [ "ReturnActiveVisual", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a1b9cf71ca2cf4dc8dc431860a2502ebc", null ],
@@ -14,7 +14,7 @@ var classBalloonParty_1_1Item_1_1ItemDisplayService =
     [ "_config", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a993f515211f53eeb8aec0ea908190f99", null ],
     [ "_disposables", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#ace5e070b5441bdae4a87cfac0a887079", null ],
     [ "_itemConfig", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0495fc7d0c304b67bb2375fb828c2e51", null ],
-    [ "_lightField", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a2cc3077ec9a96351085e05322faed006", null ],
+    [ "_lightField", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a385ebd6f0895efa83a7e8a012bba96d1", null ],
     [ "_onSortingFootprintChanged", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0d6edaf74aa2123ec08224e1089b5705", null ],
     [ "_palette", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#ae39377086da6c6e4b42cd74ecdf48155", null ],
     [ "_poolManager", "classBalloonParty_1_1Item_1_1ItemDisplayService.html#acf3e341f81fc0e9f3885336f74450d2d", null ],
