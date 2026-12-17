@@ -8,6 +8,8 @@ var interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationS
     [ "GiftCoverPreference", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a0132b253190bfa0bd75e94bc057e36b9", null ],
     [ "GrowthBias", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aced534e15232fc0fa6dd0661ef72c4a8", null ],
     [ "HorizontalBottomClearance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a29d6af280feaabfa6fc0601541bd818c", null ],
+    [ "MovingGuaranteedFrom", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aadf85c3ab9b3387f316cba93d750d028", null ],
+    [ "MovingPity", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af899382e50f1bc138d91ba6355117060", null ],
     [ "ReshapeEveryCycles", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a64a49c20049a09246e61a1d4b48a3f9f", null ],
     [ "SnakeStepsPerBeat", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a49e6a58cddddba66cf379f3644d90baa", null ],
     [ "SpotChoices", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#ada71cd4f8cd3413be4ec54509e232556", null ],

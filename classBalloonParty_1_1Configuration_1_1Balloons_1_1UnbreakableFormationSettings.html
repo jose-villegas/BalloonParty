@@ -154,6 +154,12 @@ Properties</h2></td></tr>
 <tr class="memitem:a3c4e050eb426c54d560e1bed7c3428db" id="r_a3c4e050eb426c54d560e1bed7c3428db"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c4e050eb426c54d560e1bed7c3428db">HorizontalBottomClearance</a><code> [get]</code></td></tr>
 <tr class="memdesc:a3c4e050eb426c54d560e1bed7c3428db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bottom rows a horizontal line never uses, at least <a class="el" href="#ab5c0ad5596ec2193680a896854ae5369" title="Bottom rows a formation never uses, so spawn lines always have room to enter.">BottomClearance</a>, so a wall across the board stands well above the cannon.  <br /></td></tr>
 <tr class="separator:a3c4e050eb426c54d560e1bed7c3428db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae90a19271c04770e35837eb42e1ea9b" id="r_aae90a19271c04770e35837eb42e1ea9b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae90a19271c04770e35837eb42e1ea9b">MovingGuaranteedFrom</a><code> [get]</code></td></tr>
+<tr class="memdesc:aae90a19271c04770e35837eb42e1ea9b"><td class="mdescLeft">&#160;</td><td class="mdescRight">The level's completion from which a reshape takes a template that moves, if none has been picked on the level yet and one fits the board; past it, the rest only when none does.  <br /></td></tr>
+<tr class="separator:aae90a19271c04770e35837eb42e1ea9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abb5ea3191e59f210a989d4fb3c51a115" id="r_abb5ea3191e59f210a989d4fb3c51a115"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abb5ea3191e59f210a989d4fb3c51a115">MovingPity</a><code> [get]</code></td></tr>
+<tr class="memdesc:abb5ea3191e59f210a989d4fb3c51a115"><td class="mdescLeft">&#160;</td><td class="mdescRight">Until a template that moves (<a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a010fea070835a220fff4f43f16f48e75" title="Whether any of its parts walks or turns (FormationPart.Moves).">FormationTemplate.Moves</a>) has been picked on the level, how much the level's completion favours one: it weighs (1 + this × completion, 0 to 1) times its weight.  <br /></td></tr>
+<tr class="separator:abb5ea3191e59f210a989d4fb3c51a115"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a01b531274e6f824801e352d346827438" id="r_a01b531274e6f824801e352d346827438"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a01b531274e6f824801e352d346827438">ReshapeEveryCycles</a><code> [get]</code></td></tr>
 <tr class="memdesc:a01b531274e6f824801e352d346827438"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cycles between the board's reshapes.  <br /></td></tr>
 <tr class="separator:a01b531274e6f824801e352d346827438"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -200,6 +206,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:aa4b744d90086acebd3bda329f788aee0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f8435bb42127b8aa098e7c6d68f5bd6" id="r_a8f8435bb42127b8aa098e7c6d68f5bd6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f8435bb42127b8aa098e7c6d68f5bd6">_horizontalBottomClearance</a> = 4</td></tr>
 <tr class="separator:a8f8435bb42127b8aa098e7c6d68f5bd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6de99ec0c819de6b3bacb7bfbc39e743" id="r_a6de99ec0c819de6b3bacb7bfbc39e743"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6de99ec0c819de6b3bacb7bfbc39e743">_movingGuaranteedFrom</a> = 0.8f</td></tr>
+<tr class="separator:a6de99ec0c819de6b3bacb7bfbc39e743"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a72a0e8c5a5ba73477baac51b963619ce" id="r_a72a0e8c5a5ba73477baac51b963619ce"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a72a0e8c5a5ba73477baac51b963619ce">_movingPity</a> = 2f</td></tr>
+<tr class="separator:a72a0e8c5a5ba73477baac51b963619ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a24ccfafa5e479d3ff2ca880b36abe12c" id="r_a24ccfafa5e479d3ff2ca880b36abe12c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24ccfafa5e479d3ff2ca880b36abe12c">_reshapeEveryCycles</a> = 6</td></tr>
 <tr class="separator:a24ccfafa5e479d3ff2ca880b36abe12c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3b8c1ddb84e7f2ccb9d91f8af8692a45" id="r_a3b8c1ddb84e7f2ccb9d91f8af8692a45"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b8c1ddb84e7f2ccb9d91f8af8692a45">_snakeStepsPerBeat</a> = 2</td></tr>
@@ -385,6 +395,50 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._horizontalBottomClearance = 4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6de99ec0c819de6b3bacb7bfbc39e743" name="a6de99ec0c819de6b3bacb7bfbc39e743"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6de99ec0c819de6b3bacb7bfbc39e743">&#9670;&#160;</a></span>_movingGuaranteedFrom</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._movingGuaranteedFrom = 0.8f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a72a0e8c5a5ba73477baac51b963619ce" name="a72a0e8c5a5ba73477baac51b963619ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a72a0e8c5a5ba73477baac51b963619ce">&#9670;&#160;</a></span>_movingPity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings._movingPity = 2f</td>
         </tr>
       </table>
   </td>
@@ -802,6 +856,60 @@ Private Attributes</h2></td></tr>
 <p>Bottom rows a horizontal line never uses, at least <a class="el" href="#ab5c0ad5596ec2193680a896854ae5369" title="Bottom rows a formation never uses, so spawn lines always have room to enter.">BottomClearance</a>, so a wall across the board stands well above the cannon. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a29d6af280feaabfa6fc0601541bd818c">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
+<a id="aae90a19271c04770e35837eb42e1ea9b" name="aae90a19271c04770e35837eb42e1ea9b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae90a19271c04770e35837eb42e1ea9b">&#9670;&#160;</a></span>MovingGuaranteedFrom</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings.MovingGuaranteedFrom</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The level's completion from which a reshape takes a template that moves, if none has been picked on the level yet and one fits the board; past it, the rest only when none does. </p>
+<p>0: no guarantee. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#aadf85c3ab9b3387f316cba93d750d028">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
+
+</div>
+</div>
+<a id="abb5ea3191e59f210a989d4fb3c51a115" name="abb5ea3191e59f210a989d4fb3c51a115"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abb5ea3191e59f210a989d4fb3c51a115">&#9670;&#160;</a></span>MovingPity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.Balloons.UnbreakableFormationSettings.MovingPity</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Until a template that moves (<a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a010fea070835a220fff4f43f16f48e75" title="Whether any of its parts walks or turns (FormationPart.Moves).">FormationTemplate.Moves</a>) has been picked on the level, how much the level's completion favours one: it weighs (1 + this × completion, 0 to 1) times its weight. </p>
+<p>0: no pull. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af899382e50f1bc138d91ba6355117060">BalloonParty.Configuration.Balloons.IUnbreakableFormationSettings</a>.</p>
 
 </div>
 </div>

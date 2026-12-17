@@ -127,8 +127,8 @@ $(function(){initNavTree('structBalloonParty_1_1Balloon_1_1Formation_1_1Template
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a17ec13147d2b63d180eb05fa7145ca9b" id="r_a17ec13147d2b63d180eb05fa7145ca9b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a17ec13147d2b63d180eb05fa7145ca9b">TemplateQuery</a> (<a class="el" href="namespaceBalloonParty_1_1Configuration_1_1Level.html#a01e4593a9e3e5db9a1d18043a7098c08">ScenarioKind</a> scheduledScenario, int level, int maxCalls, <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html">FormationTemplate</a> standing, int reshapesWithoutGrowth=0, float completion=0f)</td></tr>
-<tr class="separator:a17ec13147d2b63d180eb05fa7145ca9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7223d54236c4f96746a7801a2c19696c" id="r_a7223d54236c4f96746a7801a2c19696c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7223d54236c4f96746a7801a2c19696c">TemplateQuery</a> (<a class="el" href="namespaceBalloonParty_1_1Configuration_1_1Level.html#a01e4593a9e3e5db9a1d18043a7098c08">ScenarioKind</a> scheduledScenario, int level, int maxCalls, <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html">FormationTemplate</a> standing, int reshapesWithoutGrowth=0, float completion=0f, bool movedThisLevel=false)</td></tr>
+<tr class="separator:a7223d54236c4f96746a7801a2c19696c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-attribs" name="pac-attribs"></a>
 Package Attributes</h2></td></tr>
@@ -138,6 +138,8 @@ Package Attributes</h2></td></tr>
 <tr class="separator:a90ab3e3ecd6c221bf0f0bc81112ffa30"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a929e31e6cb9813584e3034f586128f8b" id="r_a929e31e6cb9813584e3034f586128f8b"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a929e31e6cb9813584e3034f586128f8b">MaxCalls</a></td></tr>
 <tr class="separator:a929e31e6cb9813584e3034f586128f8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a53db660c1a53bc76014735584b001af0" id="r_a53db660c1a53bc76014735584b001af0"><td class="memItemLeft" align="right" valign="top">readonly bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a53db660c1a53bc76014735584b001af0">MovedThisLevel</a></td></tr>
+<tr class="separator:a53db660c1a53bc76014735584b001af0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a483baf0f9bc38d1bebf7e8f551626b04" id="r_a483baf0f9bc38d1bebf7e8f551626b04"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a483baf0f9bc38d1bebf7e8f551626b04">ReshapesWithoutGrowth</a></td></tr>
 <tr class="separator:a483baf0f9bc38d1bebf7e8f551626b04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8bf3768f4b7475ee2bbe9410c6bf1846" id="r_a8bf3768f4b7475ee2bbe9410c6bf1846"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="namespaceBalloonParty_1_1Configuration_1_1Level.html#a01e4593a9e3e5db9a1d18043a7098c08">ScenarioKind</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8bf3768f4b7475ee2bbe9410c6bf1846">ScheduledScenario</a></td></tr>
@@ -147,9 +149,10 @@ Package Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>What a reshape asks of the catalog: the level's scheduled scenario (not its backdrop, which a bonus level draws over it) and the level, the most unbreakables it may call from the spawner, the template standing now, which the pick leaves out unless nothing else fits, and what favours the templates that grow the board: how many reshapes in a row have left it no bigger, and how much of the level is done, 0 to 1. </p>
+<p>Whether a template that moves has been picked on the level yet: until one has, the pick leans toward them. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="a17ec13147d2b63d180eb05fa7145ca9b" name="a17ec13147d2b63d180eb05fa7145ca9b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17ec13147d2b63d180eb05fa7145ca9b">&#9670;&#160;</a></span>TemplateQuery()</h2>
+<a id="a7223d54236c4f96746a7801a2c19696c" name="a7223d54236c4f96746a7801a2c19696c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7223d54236c4f96746a7801a2c19696c">&#9670;&#160;</a></span>TemplateQuery()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -185,7 +188,12 @@ Package Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>completion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>completion</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>movedThisLevel</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -253,6 +261,28 @@ Package Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly int BalloonParty.Balloon.Formation.TemplateQuery.MaxCalls</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a53db660c1a53bc76014735584b001af0" name="a53db660c1a53bc76014735584b001af0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53db660c1a53bc76014735584b001af0">&#9670;&#160;</a></span>MovedThisLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly bool BalloonParty.Balloon.Formation.TemplateQuery.MovedThisLevel</td>
         </tr>
       </table>
   </td>

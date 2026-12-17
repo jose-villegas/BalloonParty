@@ -323,7 +323,7 @@ var searchData=
   ['levellabel_2ecs_320',['LevelLabel.cs',['../LevelLabel_8cs.html',1,'']]],
   ['levelmetricssnapshot_321',['LevelMetricsSnapshot',['../classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html',1,'BalloonParty.Game.Telemetry.LevelMetricsSnapshot'],['../classBalloonParty_1_1Game_1_1Telemetry_1_1LevelMetricsSnapshot.html#adc45fa812827ed5d26773d12060ceed3',1,'BalloonParty.Game.Telemetry.LevelMetricsSnapshot.LevelMetricsSnapshot()']]],
   ['levelmetricssnapshot_2ecs_322',['LevelMetricsSnapshot.cs',['../LevelMetricsSnapshot_8cs.html',1,'']]],
-  ['levelnumber_323',['LevelNumber',['../classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a30507a7b350d104c22eb021ad23a091e',1,'BalloonParty::Balloon::Reward::RewardBalloonService']]],
+  ['levelnumber_323',['LevelNumber',['../classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a30507a7b350d104c22eb021ad23a091e',1,'BalloonParty.Balloon.Reward.RewardBalloonService.LevelNumber'],['../classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a71fcd8773db3c22e8ecfca48bf03b611',1,'BalloonParty.Balloon.Formation.TemplateApplier.LevelNumber()']]],
   ['levelpacingconfiguration_324',['LevelPacingConfiguration',['../classBalloonParty_1_1Configuration_1_1Level_1_1LevelPacingConfiguration.html',1,'BalloonParty::Configuration::Level']]],
   ['levelpacingconfiguration_2ecs_325',['LevelPacingConfiguration.cs',['../LevelPacingConfiguration_8cs.html',1,'']]],
   ['levelpacingcurvepanel_326',['LevelPacingCurvePanel',['../classBalloonParty_1_1Editor_1_1LevelPacingCurvePanel.html',1,'BalloonParty::Editor']]],

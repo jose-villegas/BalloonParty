@@ -10,6 +10,7 @@ var classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate =
     [ "_toLevel", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#ad649d6ba22d8da373200591fa6cfc7c1", null ],
     [ "_weight", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#ac592fa0732f609e75171b787e186df4e", null ],
     [ "FromLevel", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a430897fce346d21fe8a4d99f1d124e33", null ],
+    [ "Moves", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a010fea070835a220fff4f43f16f48e75", null ],
     [ "Name", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a2bfcb848921bdc71be303f34e8814353", null ],
     [ "Parts", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a535251baa641152b3f4bcad42f3b691b", null ],
     [ "Scenarios", "classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html#a1eb6400bfa84fb86f3c126067fccf4c8", null ],

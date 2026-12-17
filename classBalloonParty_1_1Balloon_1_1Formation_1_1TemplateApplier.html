@@ -157,6 +157,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:a45390c0fdc0e5bfd75ce0ff027605442"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7be069808fbf5098bcc042d42f8cd213" id="r_a7be069808fbf5098bcc042d42f8cd213"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7be069808fbf5098bcc042d42f8cd213">IsTemplateSlot</a> (Vector2Int slot)</td></tr>
 <tr class="separator:a7be069808fbf5098bcc042d42f8cd213"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71fcd8773db3c22e8ecfca48bf03b611" id="r_a71fcd8773db3c22e8ecfca48bf03b611"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71fcd8773db3c22e8ecfca48bf03b611">LevelNumber</a> ()</td></tr>
+<tr class="separator:a71fcd8773db3c22e8ecfca48bf03b611"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a73b775940d6c27a6ba242da34f7167ec" id="r_a73b775940d6c27a6ba242da34f7167ec"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a73b775940d6c27a6ba242da34f7167ec">LineUpSnake</a> (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> snake)</td></tr>
 <tr class="separator:a73b775940d6c27a6ba242da34f7167ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0b06f651db53dedaf882bb0c9bba0bfb" id="r_a0b06f651db53dedaf882bb0c9bba0bfb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b06f651db53dedaf882bb0c9bba0bfb">MoveBalloonsOutOfTheWay</a> ()</td></tr>
@@ -201,6 +203,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:aff605f7777780d1d887ef050eb622500"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ce8ce758453cace619a230c8bf9a8df" id="r_a4ce8ce758453cace619a230c8bf9a8df"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html">IActiveLevelParameters</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4ce8ce758453cace619a230c8bf9a8df">_level</a></td></tr>
 <tr class="separator:a4ce8ce758453cace619a230c8bf9a8df"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5774c7353c4a4e86b0f985335f8206ce" id="r_a5774c7353c4a4e86b0f985335f8206ce"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5774c7353c4a4e86b0f985335f8206ce">_movedOnLevel</a> = int.MinValue</td></tr>
+<tr class="separator:a5774c7353c4a4e86b0f985335f8206ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab444188a69129b207c754ca3d05d4d7e" id="r_ab444188a69129b207c754ca3d05d4d7e"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="structBalloonParty_1_1Balloon_1_1Formation_1_1SlotMove.html">SlotMove</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab444188a69129b207c754ca3d05d4d7e">_moves</a> = new()</td></tr>
 <tr class="separator:ab444188a69129b207c754ca3d05d4d7e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aba7b19dc93bb1836bad61ef9dbd18c75" id="r_aba7b19dc93bb1836bad61ef9dbd18c75"><td class="memItemLeft" align="right" valign="top">readonly List&lt; <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba7b19dc93bb1836bad61ef9dbd18c75">_partFormations</a> = new()</td></tr>
@@ -543,6 +547,31 @@ Static Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a71fcd8773db3c22e8ecfca48bf03b611" name="a71fcd8773db3c22e8ecfca48bf03b611"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71fcd8773db3c22e8ecfca48bf03b611">&#9670;&#160;</a></span>LevelNumber()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Formation.TemplateApplier.LevelNumber </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1042,6 +1071,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Level_1_1IActiveLevelParameters.html">IActiveLevelParameters</a> BalloonParty.Balloon.Formation.TemplateApplier._level</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5774c7353c4a4e86b0f985335f8206ce" name="a5774c7353c4a4e86b0f985335f8206ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5774c7353c4a4e86b0f985335f8206ce">&#9670;&#160;</a></span>_movedOnLevel</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Formation.TemplateApplier._movedOnLevel = int.MinValue</td>
         </tr>
       </table>
   </td>
