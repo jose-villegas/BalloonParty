@@ -648,7 +648,7 @@
 <!-- Node43 -->
 <g id="Node000043" class="node">
 <title>Node43</title>
-<g id="a_Node000043"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a ring, a spinner or a spinning cross once about its centre (FormationRing, FormationSpinner),...">
+<g id="a_Node000043"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html" target="_top" xlink:title="Turns a shape that turns about a centre (TurnsOnBeat) once about it (FormationRing,...">
 <polygon fill="white" stroke="#666666" points="1387.25,-2955.5 1216,-2955.5 1216,-2922 1387.25,-2922 1387.25,-2955.5"/>
 <text xml:space="preserve" text-anchor="start" x="1224" y="-2942" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="1301.62" y="-2929.25" font-family="Helvetica,sans-Serif" font-size="10.00">FormationTurner</text>
@@ -1691,40 +1691,40 @@
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1141.38" y="-2805.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _selector</text>
 </g>
-<!-- Node53 -->
-<g id="Node000053" class="node">
-<title>Node53</title>
-<g id="a_Node000053"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" target="_top" xlink:title="A template picked for the board, each of its parts planned (TemplateSelector).">
+<!-- Node54 -->
+<g id="Node000054" class="node">
+<title>Node54</title>
+<g id="a_Node000054"><a xlink:href="classBalloonParty_1_1Balloon_1_1Formation_1_1TemplatePlan.html" target="_top" xlink:title="A template picked for the board, each of its parts planned (TemplateSelector).">
 <polygon fill="white" stroke="#666666" points="1070.88,-2813.5 899.62,-2813.5 899.62,-2780 1070.88,-2780 1070.88,-2813.5"/>
 <text xml:space="preserve" text-anchor="start" x="907.62" y="-2800" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.Formation.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.25" y="-2787.25" font-family="Helvetica,sans-Serif" font-size="10.00">TemplatePlan</text>
 </a>
 </g>
 </g>
-<!-- Node53&#45;&gt;Node45 -->
-<g id="edge86_Node000045_Node000053" class="edge">
-<title>Node53&#45;&gt;Node45</title>
-<g id="a_edge86_Node000045_Node000053"><a xlink:title=" ">
+<!-- Node54&#45;&gt;Node45 -->
+<g id="edge86_Node000045_Node000054" class="edge">
+<title>Node54&#45;&gt;Node45</title>
+<g id="a_edge86_Node000045_Node000054"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1054.73,-2776.35C1073.41,-2770.86 1089.21,-2766.33 1091.5,-2766 1132.15,-2760.18 1177.56,-2762.74 1215.65,-2767.42"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1053.86,-2772.96 1045.25,-2779.14 1055.84,-2779.67 1053.86,-2772.96"/>
 </a>
 </g>
 <text xml:space="preserve" text-anchor="middle" x="1141.38" y="-2769.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _plan</text>
 </g>
-<!-- Node54 -->
-<g id="Node000054" class="node">
-<title>Node54</title>
-<g id="a_Node000054"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" target="_top" xlink:title="A set of formations that stand together, and when it may be picked: where, from and to which level,...">
+<!-- Node55 -->
+<g id="Node000055" class="node">
+<title>Node55</title>
+<g id="a_Node000055"><a xlink:href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" target="_top" xlink:title="A set of formations that stand together, and when it may be picked: where, from and to which level,...">
 <polygon fill="#fff0f0" stroke="red" points="1063,-2761.5 907.5,-2761.5 907.5,-2728 1063,-2728 1063,-2761.5"/>
 <text xml:space="preserve" text-anchor="start" x="915.5" y="-2748" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Configuration.</text>
 <text xml:space="preserve" text-anchor="middle" x="985.25" y="-2735.25" font-family="Helvetica,sans-Serif" font-size="10.00">Balloons.FormationTemplate</text>
 </a>
 </g>
 </g>
-<!-- Node54&#45;&gt;Node45 -->
-<g id="edge87_Node000045_Node000054" class="edge">
-<title>Node54&#45;&gt;Node45</title>
-<g id="a_edge87_Node000045_Node000054"><a xlink:title=" ">
+<!-- Node55&#45;&gt;Node45 -->
+<g id="edge87_Node000045_Node000055" class="edge">
+<title>Node55&#45;&gt;Node45</title>
+<g id="a_edge87_Node000045_Node000055"><a xlink:title=" ">
 <path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M1074.26,-2739.19C1110.69,-2738.47 1153.23,-2739.66 1191.25,-2746 1214.47,-2749.87 1239.41,-2757.93 1259.61,-2765.52"/>
 <polygon fill="#9a32cd" stroke="#9a32cd" points="1074.58,-2735.68 1064.68,-2739.44 1074.76,-2742.68 1074.58,-2735.68"/>
 </a>

@@ -1,23 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" title=" " alt="" coords="5,342,141,370"/>
-<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Audio_1_1Editor_1_1SoundBankConfigurationEditor.html" title=" " alt="" coords="208,5,428,50"/>
-<area shape="poly" id="edge959_Node000000_Node000001" title=" " alt="" coords="75,326,84,270,103,198,118,161,136,124,159,90,187,60,209,47,206,51,190,64,163,93,141,127,123,163,108,200,89,271,80,327"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Configuration_1_1Editor_1_1GameDisplayConfigurationEditor.html" title=" " alt="" coords="199,74,436,136"/>
-<area shape="poly" id="edge960_Node000000_Node000002" title=" " alt="" coords="80,326,95,286,117,237,148,188,187,146,206,134,203,138,190,150,152,191,122,240,100,288,85,327"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Configuration_1_1Editor_1_1ItemPreviewConfigEditor.html" title="Adds a live, play&#45;mode&#45;only panel below the default inspector showing what ItemSightTracker currently..." alt="" coords="206,160,430,205"/>
-<area shape="poly" id="edge961_Node000000_Node000003" title=" " alt="" coords="87,327,128,270,155,240,187,215,213,203,209,207,190,219,159,244,132,273,92,330"/>
-<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Configuration_1_1Editor_1_1ProjectileFlightConfigEditor.html" title=" " alt="" coords="198,229,438,274"/>
-<area shape="poly" id="edge962_Node000000_Node000004" title=" " alt="" coords="105,331,144,306,188,284,222,273,218,277,190,289,146,311,109,334"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Editor_1_1ColorableBalloonVariantEditor.html" title=" " alt="" coords="214,299,422,343"/>
-<area shape="poly" id="edge963_Node000000_Node000005" title=" " alt="" coords="155,342,215,334,211,338,158,346"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Editor_1_1PaintDripOverlayEditor.html" title="Adds an in&#45;editor preview to PaintDripOverlay: scrub the drip with a slider or press Play to run it o..." alt="" coords="229,368,407,413"/>
-<area shape="poly" id="edge964_Node000000_Node000006" title=" " alt="" coords="155,365,230,376,226,379,157,370"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Editor_1_1RainbowBalloonVariantEditor.html" title="Replaces the inherited single&#45;colour preview (meaningless for a rainbow — it has no concrete colour) ..." alt="" coords="217,437,419,482"/>
-<area shape="poly" id="edge965_Node000000_Node000007" title=" " alt="" coords="106,376,146,400,190,423,223,436,218,438,188,427,144,405,107,381"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Editor_1_1ShadowBake_1_1ImageShadowBakerEditor.html" title="Inspector for ImageShadowBaker: bakes a blurred silhouette sprite and wires it into a shadow Image ch..." alt="" coords="206,507,430,551"/>
-<area shape="poly" id="edge966_Node000000_Node000008" title=" " alt="" coords="90,380,132,438,159,467,190,492,214,506,208,507,187,497,155,471,128,441,89,386"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html" title="Inspector for SpriteShadowBaker: bakes a blurred silhouette sprite and wires it into the prefab." alt="" coords="207,576,428,621"/>
-<area shape="poly" id="edge967_Node000000_Node000009" title=" " alt="" coords="82,382,99,424,121,472,151,521,190,562,210,575,205,576,187,566,147,524,116,475,94,426,82,387"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html" title="Bake logic for SpriteLayerCombiner: flattens the assigned sprite layers into one straight&#45;alpha PNG s..." alt="" coords="189,645,447,690"/>
-<area shape="poly" id="edge968_Node000000_Node000010" title=" " alt="" coords="78,382,91,437,110,504,143,573,165,604,190,631,208,645,203,645,187,635,160,607,138,575,105,506,85,438,77,387"/>
+<area shape="rect" id="Node000000" title=" " alt="" coords="5,14,153,42"/>
+<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Editor_1_1Bush_1_1BushBakerState.html" title=" " alt="" coords="201,5,383,50"/>
+<area shape="poly" id="edge957_Node000000_Node000001" title=" " alt="" coords="168,25,203,27,198,28,169,30"/>
 </map>

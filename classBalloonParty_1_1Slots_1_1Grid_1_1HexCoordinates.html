@@ -136,6 +136,12 @@ Static Public Member Functions</h2></td></tr>
 <tr class="separator:a17b83fd500e4149aa935c79417c612c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80a20e1c7d34a3e2155a7b459bfe48a4" id="r_a80a20e1c7d34a3e2155a7b459bfe48a4"><td class="memItemLeft" align="right" valign="top">static Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80a20e1c7d34a3e2155a7b459bfe48a4">IndexToWorldPosition</a> (Vector2Int index, Vector2 separation, Vector2 offset)</td></tr>
 <tr class="separator:a80a20e1c7d34a3e2155a7b459bfe48a4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a559e12707af91fa0537fd62f01108655" id="r_a559e12707af91fa0537fd62f01108655"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a559e12707af91fa0537fd62f01108655">Opposite</a> (int direction)</td></tr>
+<tr class="memdesc:a559e12707af91fa0537fd62f01108655"><td class="mdescLeft">&#160;</td><td class="mdescRight">The direction opposite <em>direction</em> , in 0 to 5.  <br /></td></tr>
+<tr class="separator:a559e12707af91fa0537fd62f01108655"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd492851497d1a199dddc1229137aac7" id="r_abd492851497d1a199dddc1229137aac7"><td class="memItemLeft" align="right" valign="top">static Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abd492851497d1a199dddc1229137aac7">Rotate</a> (Vector2Int slot, Vector2Int centre, int turns)</td></tr>
+<tr class="memdesc:abd492851497d1a199dddc1229137aac7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><em>slot</em>  turned <em>turns</em>  60° steps clockwise on screen about <em>centre</em> , at the same distance from it: a neighbour east of the centre turns to the one south-east.  <br /></td></tr>
+<tr class="separator:abd492851497d1a199dddc1229137aac7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab98ceaa27dad848be1ada5a45480c8bf" id="r_ab98ceaa27dad848be1ada5a45480c8bf"><td class="memItemLeft" align="right" valign="top">static Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab98ceaa27dad848be1ada5a45480c8bf">Step</a> (Vector2Int slot, int direction)</td></tr>
 <tr class="memdesc:ab98ceaa27dad848be1ada5a45480c8bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">The neighbour one step from <em>slot</em>  in <em>direction</em> : 0 east, then clockwise on screen in 60° turns.  <br /></td></tr>
 <tr class="separator:ab98ceaa27dad848be1ada5a45480c8bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -344,6 +350,70 @@ Static Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a559e12707af91fa0537fd62f01108655" name="a559e12707af91fa0537fd62f01108655"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a559e12707af91fa0537fd62f01108655">&#9670;&#160;</a></span>Opposite()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int BalloonParty.Slots.Grid.HexCoordinates.Opposite </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>direction</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The direction opposite <em>direction</em> , in 0 to 5. </p>
+
+</div>
+</div>
+<a id="abd492851497d1a199dddc1229137aac7" name="abd492851497d1a199dddc1229137aac7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd492851497d1a199dddc1229137aac7">&#9670;&#160;</a></span>Rotate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Vector2Int BalloonParty.Slots.Grid.HexCoordinates.Rotate </td>
+          <td>(</td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>slot</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>turns</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p><em>slot</em>  turned <em>turns</em>  60° steps clockwise on screen about <em>centre</em> , at the same distance from it: a neighbour east of the centre turns to the one south-east. </p>
+<p>Any slot turns, not only those on the six lines through the centre. </p>
 
 </div>
 </div>

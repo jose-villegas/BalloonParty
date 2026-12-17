@@ -1,7 +1,9 @@
 <map id="BalloonParty.Balloon.Formation.FormationPlanner" name="BalloonParty.Balloon.Formation.FormationPlanner">
-<area shape="rect" id="Node000001" title="Finds where a formation of one shape can stand and which candidate goes to which of its slots." alt="" coords="89,115,318,160"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html" title="Whether the balloons no ordinary shot gets through (unbreakables, deflectors) link one side of the bo..." alt="" coords="5,5,178,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,58,183,114,178,115,124,63"/>
-<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html" title="What the parts of a template planned so far hold, for the parts after them: the slots their members w..." alt="" coords="201,5,430,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="285,60,228,117,225,112,280,62"/>
+<area shape="rect" id="Node000001" title="Finds where a formation of one shape can stand and which candidate goes to which of its slots." alt="" coords="334,75,562,119"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Slots_1_1Grid_1_1ShotWall.html" title="Whether the balloons no ordinary shot gets through (unbreakables, deflectors) link one side of the bo..." alt="" coords="33,5,206,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,46,341,73,336,75,221,52"/>
+<area shape="rect" id="Node000003" href="$classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateLayout.html" title="What the parts of a template planned so far hold, for the parts after them: the slots their members w..." alt="" coords="5,75,234,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="249,94,336,96,331,98,250,100"/>
+<area shape="rect" id="Node000004" href="$structBalloonParty_1_1Configuration_1_1Balloons_1_1FormationPart.html" title="One formation of a FormationTemplate: a shape and how long it is." alt="" coords="21,144,218,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="233,140,336,120,342,119,234,145"/>
 </map>

@@ -4,10 +4,12 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
     [ "CoverHolds", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1CoverHolds" ],
     [ "FormationAssignment", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1FormationAssignment" ],
     [ "FormationHinge", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge" ],
+    [ "FormationMoves", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves" ],
     [ "FormationPlanner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner" ],
     [ "FormationRing", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing" ],
     [ "FormationRoster", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster" ],
     [ "FormationShapesExtensions", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationShapesExtensions.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationShapesExtensions" ],
+    [ "FormationSlider", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider" ],
     [ "FormationSpinner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner" ],
     [ "FormationTube", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube" ],
     [ "FormationTurner", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner" ],
@@ -41,7 +43,11 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "SlantedTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a6667ad6022053c610f66e6465d0ac822", null ],
       [ "Cross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746ae76b449b9fc8536af7557ffa6321d269", null ],
       [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a18205404fe6507d42b3b2d25aaf62f21", null ],
-      [ "SpinningCross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a5f19cda0a80bf1074829dd22e1588d6e", null ]
+      [ "SpinningCross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a5f19cda0a80bf1074829dd22e1588d6e", null ],
+      [ "SpinningTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a72b70733ff96d7fc81e69ac201948e5a", null ],
+      [ "Slider", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a2d9b9a764fb0be4be10e1b2fce63f561", null ],
+      [ "Propeller", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a78350398197afc76cd883e47a6067294", null ],
+      [ "Boomerang", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a8c9d96b1ef82662dd41a42e8528876b6", null ]
     ] ],
     [ "FormationShapes", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9", [
       [ "None", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a6adf97f83acf6453d4a6a4b1070f3754", null ],
@@ -54,6 +60,10 @@ var namespaceBalloonParty_1_1Balloon_1_1Formation =
       [ "Spinner", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a9b2c85dd7af17d4528bd7489e72c59c5", null ],
       [ "Hinge", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a18205404fe6507d42b3b2d25aaf62f21", null ],
       [ "SpinningCross", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a5f19cda0a80bf1074829dd22e1588d6e", null ],
+      [ "SpinningTube", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a72b70733ff96d7fc81e69ac201948e5a", null ],
+      [ "Slider", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a2d9b9a764fb0be4be10e1b2fce63f561", null ],
+      [ "Propeller", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a78350398197afc76cd883e47a6067294", null ],
+      [ "Boomerang", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a8c9d96b1ef82662dd41a42e8528876b6", null ],
       [ "All", "namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9ab1c94ca2fbc3e78fc30069c8d0f01680", null ]
     ] ]
 ];

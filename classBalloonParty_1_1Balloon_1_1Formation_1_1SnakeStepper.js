@@ -6,6 +6,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper =
     [ "DirectionHeading", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a167d40ad9ff4d619d4a3d7f6469783d1", null ],
     [ "FreeFromHead", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#ac43f871d02e17de42df92e5f73fc1ae7", null ],
     [ "FreeFromTail", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#ac6514a5cd5b2eaa2e92345eb415ec6a9", null ],
+    [ "HeadingBetween", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a8ad040f40bc939503c93ee64c2fa94ae", null ],
     [ "LastSnakeRow", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a2b7797dc9337f616d2b6f193da6c2896", null ],
     [ "LoadWall", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#a472736744d2564d55fb2928a8b537ce6", null ],
     [ "TryStep", "classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeStepper.html#ace5221728a1572086ef17eb5946f818c", null ],

@@ -138,7 +138,7 @@ Properties</h2></td></tr>
 <tr class="memdesc:a60f8de529e3eb03c664a987d2ec1cfcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cycle's arrangement that last formed or re-planned it.  <br /></td></tr>
 <tr class="separator:a60f8de529e3eb03c664a987d2ec1cfcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a657d6023a77b6442f501887ddeab2c07" id="r_a657d6023a77b6442f501887ddeab2c07"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a657d6023a77b6442f501887ddeab2c07">Clockwise</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a657d6023a77b6442f501887ddeab2c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">The way a formation that turns on the beat is turning.  <br /></td></tr>
+<tr class="memdesc:a657d6023a77b6442f501887ddeab2c07"><td class="mdescLeft">&#160;</td><td class="mdescRight">The way a formation that turns on the beat is turning; for a slider, whether it is sliding along its <a class="el" href="#afbb3961fe761fccb2e2435f93704a750" title="A snake&#39;s walking direction (Slots.Grid.HexCoordinates.Step); its members run head first.">Heading</a> rather than back.  <br /></td></tr>
 <tr class="separator:a657d6023a77b6442f501887ddeab2c07"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afbb3961fe761fccb2e2435f93704a750" id="r_afbb3961fe761fccb2e2435f93704a750"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afbb3961fe761fccb2e2435f93704a750">Heading</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:afbb3961fe761fccb2e2435f93704a750"><td class="mdescLeft">&#160;</td><td class="mdescRight">A snake's walking direction (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1HexCoordinates.html#ab98ceaa27dad848be1ada5a45480c8bf" title="The neighbour one step from slot  in direction : 0 east, then clockwise on screen in 60° turns.">Slots.Grid.HexCoordinates.Step</a>); its members run head first.  <br /></td></tr>
@@ -160,10 +160,10 @@ Properties</h2></td></tr>
 <tr class="memitem:a8aad8dd00893057380b75d9ae12b2155" id="r_a8aad8dd00893057380b75d9ae12b2155"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8aad8dd00893057380b75d9ae12b2155">Shape</a><code> [get, set]</code></td></tr>
 <tr class="separator:a8aad8dd00893057380b75d9ae12b2155"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5408fcb393ab363910cb66ed0c2eee1c" id="r_a5408fcb393ab363910cb66ed0c2eee1c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5408fcb393ab363910cb66ed0c2eee1c">Swing</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a5408fcb393ab363910cb66ed0c2eee1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A hinge's steps one way before it swings back (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583" title="Whether a hinge of this swing turns all the way round rather than back and forth.">FormationHinge.TurnsRound</a>: all the way round instead).  <br /></td></tr>
+<tr class="memdesc:a5408fcb393ab363910cb66ed0c2eee1c"><td class="mdescLeft">&#160;</td><td class="mdescRight">A hinge's steps one way before it swings back (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583" title="Whether a hinge of this swing turns all the way round rather than back and forth.">FormationHinge.TurnsRound</a>: all the way round instead), or a slider's slots before it slides back.  <br /></td></tr>
 <tr class="separator:a5408fcb393ab363910cb66ed0c2eee1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8f59b50f46c2b8276490eae1b9f7343b" id="r_a8f59b50f46c2b8276490eae1b9f7343b"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f59b50f46c2b8276490eae1b9f7343b">SwingAt</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a8f59b50f46c2b8276490eae1b9f7343b"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many steps clockwise of its arc's start a hinge stands, 0 to <a class="el" href="#a5408fcb393ab363910cb66ed0c2eee1c" title="A hinge&#39;s steps one way before it swings back (FormationHinge.TurnsRound: all the way round instead).">Swing</a>.  <br /></td></tr>
+<tr class="memdesc:a8f59b50f46c2b8276490eae1b9f7343b"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many steps clockwise of its arc's start a hinge stands, or a slider along its travel, 0 to <a class="el" href="#a5408fcb393ab363910cb66ed0c2eee1c" title="A hinge&#39;s steps one way before it swings back (FormationHinge.TurnsRound: all the way round instead),...">Swing</a>.  <br /></td></tr>
 <tr class="separator:a8f59b50f46c2b8276490eae1b9f7343b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa3528f9f648cff5030a0001b5f645062" id="r_aa3528f9f648cff5030a0001b5f645062"><td class="memItemLeft" align="right" valign="top">Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa3528f9f648cff5030a0001b5f645062">TurnCentre</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:aa3528f9f648cff5030a0001b5f645062"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a ring, a spinner, a spinning cross or a hinge turns about: a ring's members hold neighbours of it, the middle member of a spinner or a cross stands on it, and a hinge's pivot.  <br /></td></tr>
@@ -289,7 +289,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The way a formation that turns on the beat is turning. </p>
+<p>The way a formation that turns on the beat is turning; for a slider, whether it is sliding along its <a class="el" href="#afbb3961fe761fccb2e2435f93704a750" title="A snake&#39;s walking direction (Slots.Grid.HexCoordinates.Step); its members run head first.">Heading</a> rather than back. </p>
 
 </div>
 </div>
@@ -314,6 +314,7 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>A snake's walking direction (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1HexCoordinates.html#ab98ceaa27dad848be1ada5a45480c8bf" title="The neighbour one step from slot  in direction : 0 east, then clockwise on screen in 60° turns.">Slots.Grid.HexCoordinates.Step</a>); its members run head first. </p>
+<p>A slider's direction from the start of its travel to the end. </p>
 
 </div>
 </div>
@@ -478,7 +479,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>A hinge's steps one way before it swings back (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583" title="Whether a hinge of this swing turns all the way round rather than back and forth.">FormationHinge.TurnsRound</a>: all the way round instead). </p>
+<p>A hinge's steps one way before it swings back (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html#a74f5a8058d45e874689f1a2bdc2cd583" title="Whether a hinge of this swing turns all the way round rather than back and forth.">FormationHinge.TurnsRound</a>: all the way round instead), or a slider's slots before it slides back. </p>
 
 </div>
 </div>
@@ -502,7 +503,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>How many steps clockwise of its arc's start a hinge stands, 0 to <a class="el" href="#a5408fcb393ab363910cb66ed0c2eee1c" title="A hinge&#39;s steps one way before it swings back (FormationHinge.TurnsRound: all the way round instead).">Swing</a>. </p>
+<p>How many steps clockwise of its arc's start a hinge stands, or a slider along its travel, 0 to <a class="el" href="#a5408fcb393ab363910cb66ed0c2eee1c" title="A hinge&#39;s steps one way before it swings back (FormationHinge.TurnsRound: all the way round instead),...">Swing</a>. </p>
 
 </div>
 </div>

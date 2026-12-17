@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Formation_1_1Formation
 </div><!--header-->
 <div class="contents">
 
-<p>Turns a ring, a spinner or a spinning cross once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>), and turns every one of them but the hinges the other way on the board's turn-back beat.  
+<p>Turns a shape that turns about a centre (<a class="el" href="#afa4ace9e01b64e49325801850f11e9c3">TurnsOnBeat</a>) once about it (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>); slides a slider one slot, back and forth along its travel (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider.html" title="A slider&#39;s geometry: a block of rows of its width, each row one step down a diagonal (its lean,...">FormationSlider</a>); and turns every one of them but the hinges and sliders the other way on the board's turn-back beat.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Balloon.Formation.FormationTurner:</div>
@@ -139,6 +139,8 @@ Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
+<tr class="memitem:aa50e2888764ace7a74fd6cef1ca53494" id="r_aa50e2888764ace7a74fd6cef1ca53494"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa50e2888764ace7a74fd6cef1ca53494">MovesOnBeat</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape)</td></tr>
+<tr class="separator:aa50e2888764ace7a74fd6cef1ca53494"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afa4ace9e01b64e49325801850f11e9c3" id="r_afa4ace9e01b64e49325801850f11e9c3"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afa4ace9e01b64e49325801850f11e9c3">TurnsOnBeat</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape)</td></tr>
 <tr class="separator:afa4ace9e01b64e49325801850f11e9c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -170,7 +172,7 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a98ef0361056a77c5cafb883b7a6709dd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Turns a ring, a spinner or a spinning cross once about its centre (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>), and turns every one of them but the hinges the other way on the board's turn-back beat. </p>
+<div class="textblock"><p>Turns a shape that turns about a centre (<a class="el" href="#afa4ace9e01b64e49325801850f11e9c3">TurnsOnBeat</a>) once about it (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRing.html" title="A ring&#39;s geometry: its members hold neighbours of one slot, its centre, and it turns by each member t...">FormationRing</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSpinner.html" title="A spinner&#39;s geometry: a straight line of three or five through one slot, its centre,...">FormationSpinner</a>), or a hinge about its pivot, back and forth across its arc (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationHinge.html" title="A hinge&#39;s geometry: a straight line of two to four whose end member, the pivot, holds its slot while ...">FormationHinge</a>); slides a slider one slot, back and forth along its travel (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider.html" title="A slider&#39;s geometry: a block of rows of its width, each row one step down a diagonal (its lean,...">FormationSlider</a>); and turns every one of them but the hinges and sliders the other way on the board's turn-back beat. </p>
 <p>Owned by <a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html" title="Keeps the board&#39;s unbreakables in formations (Formation catalog).">UnbreakableFormationService</a>. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a18452ada9286d0117e413958277b2900" name="a18452ada9286d0117e413958277b2900"></a>
@@ -236,6 +238,31 @@ Private Attributes</h2></td></tr>
   </td>
   <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa50e2888764ace7a74fd6cef1ca53494" name="aa50e2888764ace7a74fd6cef1ca53494"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa50e2888764ace7a74fd6cef1ca53494">&#9670;&#160;</a></span>MovesOnBeat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationTurner.MovesOnBeat </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a></td>          <td class="paramname"><span class="paramname"><em>shape</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">

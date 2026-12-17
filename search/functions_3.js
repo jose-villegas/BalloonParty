@@ -60,7 +60,7 @@ var searchData=
   ['diagonaldown_57',['DiagonalDown',['../classBalloonParty_1_1Slots_1_1Grid_1_1HexCoordinates.html#a6e86f542f5e5f03cef47ba142d741b84',1,'BalloonParty::Slots::Grid::HexCoordinates']]],
   ['dig_58',['Dig',['../structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#aff224f776634503f909ec85f81b4f4ce',1,'BalloonParty::Scenario::View::WaterRippleBuffer::Dig']]],
   ['digstep_59',['DigStep',['../classBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer.html#aac6fe200baa35efd1ad6c5846ade8f19',1,'BalloonParty::Scenario::View::WaterRippleBuffer']]],
-  ['direction_60',['Direction',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html#ae9246b9daff1400e4a08df740d7cc6da',1,'BalloonParty::Balloon::Formation::FormationTube']]],
+  ['direction_60',['Direction',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider.html#a71080cd33ce3b0873d52c01cf8d656e6',1,'BalloonParty.Balloon.Formation.FormationSlider.Direction()'],['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube.html#ae9246b9daff1400e4a08df740d7cc6da',1,'BalloonParty.Balloon.Formation.FormationTube.Direction()']]],
   ['directionat_61',['DirectionAt',['../classBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow.html#a77db4050dbce9ec0789991f218335b20',1,'BalloonParty::Editor::ShieldChains::ShieldChainWindow']]],
   ['directionbetween_62',['DirectionBetween',['../classBalloonParty_1_1Slots_1_1Grid_1_1HexCoordinates.html#a2555d587532cf3c12144b392528ea6d7',1,'BalloonParty::Slots::Grid::HexCoordinates']]],
   ['directionfromangle_63',['DirectionFromAngle',['../classBalloonParty_1_1Shared_1_1Extensions_1_1VectorMathExtensions.html#a834bfa0109b711c57fa93019f0124701',1,'BalloonParty::Shared::Extensions::VectorMathExtensions']]],

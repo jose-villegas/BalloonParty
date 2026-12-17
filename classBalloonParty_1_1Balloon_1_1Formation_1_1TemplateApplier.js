@@ -21,6 +21,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier =
     [ "Reshape", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ace5ed1e61bb7293811e6afde749f3453", null ],
     [ "ReshapeDue", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a3bf357d751b673c45b33e07671d20057", null ],
     [ "SendOutOfTheWay", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a81e804a9fe34ebbe09398cd951b77510", null ],
+    [ "StartSliding", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#afe125e4ce53a78e02ad7c7324e7208bc", null ],
     [ "StartTurning", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ab61742a8a14fc489c3717906f8b77058", null ],
     [ "TakeCalled", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a6a3c76ccfa669a4f1f09fe08a018c2e9", null ],
     [ "TakeFirstRetiring", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a18c808ec297606031bdd2b5c6e54fd26", null ],

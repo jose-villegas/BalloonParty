@@ -109,6 +109,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Formation_1_1Formation
 <div class="header">
   <div class="summary">
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
+<a href="#pac-static-attribs">Static Package Attributes</a> &#124;
 <a href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTube-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Balloon.Formation.FormationTube Class Reference</div></div>
 </div><!--header-->
@@ -128,12 +129,27 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:ab4a71c4094688f603a9dd0da977c56de" id="r_ab4a71c4094688f603a9dd0da977c56de"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab4a71c4094688f603a9dd0da977c56de">AddSlots</a> (Vector2Int anchor, int direction, int length, List&lt; Vector2Int &gt; slots)</td></tr>
 <tr class="memdesc:ab4a71c4094688f603a9dd0da977c56de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Adds the first line's slots, then the second's, in order from the anchor.  <br /></td></tr>
 <tr class="separator:ab4a71c4094688f603a9dd0da977c56de"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac147ed46d9c6fdb82e94e4783c0f90ea" id="r_ac147ed46d9c6fdb82e94e4783c0f90ea"><td class="memItemLeft" align="right" valign="top">static Vector2Int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac147ed46d9c6fdb82e94e4783c0f90ea">AnchorAbout</a> (Vector2Int centre, int direction, int length)</td></tr>
+<tr class="memdesc:ac147ed46d9c6fdb82e94e4783c0f90ea"><td class="mdescLeft">&#160;</td><td class="mdescRight">The anchor of a tube of <em>length</em>  running along <em>direction</em>  whose middle line turns about <em>centre</em> : the middle slot of that line, or of the two in the middle the one further along.  <br /></td></tr>
+<tr class="separator:ac147ed46d9c6fdb82e94e4783c0f90ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae9246b9daff1400e4a08df740d7cc6da" id="r_ae9246b9daff1400e4a08df740d7cc6da"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae9246b9daff1400e4a08df740d7cc6da">Direction</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, int variant)</td></tr>
 <tr class="memdesc:ae9246b9daff1400e4a08df740d7cc6da"><td class="mdescLeft">&#160;</td><td class="mdescRight">The direction a tube of <em>shape</em>  runs in for <em>variant</em> .  <br /></td></tr>
 <tr class="separator:ae9246b9daff1400e4a08df740d7cc6da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fa3a5344d5727c6ed779d9760db816b" id="r_a0fa3a5344d5727c6ed779d9760db816b"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0fa3a5344d5727c6ed779d9760db816b">TurnsAbout</a> (<a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a> grid, Vector2Int centre, int length, int lastRow, int lastFlatRow, List&lt; Vector2Int &gt; scratch)</td></tr>
+<tr class="memdesc:a0fa3a5344d5727c6ed779d9760db816b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a spinning tube of <em>length</em>  can turn all the way round <em>centre</em> : at every turn its walls are on the board and no deeper than <em>lastRow</em> , and when it lies level, no deeper than <em>lastFlatRow</em> , the deepest a line across the board may lie.  <br /></td></tr>
+<tr class="separator:a0fa3a5344d5727c6ed779d9760db816b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af0224e2496b0cef6fcfd3cfa577d0e46" id="r_af0224e2496b0cef6fcfd3cfa577d0e46"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af0224e2496b0cef6fcfd3cfa577d0e46">Variants</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape)</td></tr>
 <tr class="memdesc:af0224e2496b0cef6fcfd3cfa577d0e46"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many ways <em>shape</em>  can run: one for a level tube, two for a slanted one.  <br /></td></tr>
 <tr class="separator:af0224e2496b0cef6fcfd3cfa577d0e46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
+Static Package Attributes</h2></td></tr>
+<tr class="memitem:a49ded65f6b77405bc4a950fbdd6a836f" id="r_a49ded65f6b77405bc4a950fbdd6a836f"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a49ded65f6b77405bc4a950fbdd6a836f">MostSpinningLength</a> = 4</td></tr>
+<tr class="memdesc:a49ded65f6b77405bc4a950fbdd6a836f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The longest spinning tube: one of 5 has room to turn all the way round in very few places.  <br /></td></tr>
+<tr class="separator:a49ded65f6b77405bc4a950fbdd6a836f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abfcaa33a6fffe10cfd611cb811207b7b" id="r_abfcaa33a6fffe10cfd611cb811207b7b"><td class="memItemLeft" align="right" valign="top">const int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abfcaa33a6fffe10cfd611cb811207b7b">SpinReach</a> = 2</td></tr>
+<tr class="memdesc:abfcaa33a6fffe10cfd611cb811207b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far from the slot it turns about a spinning tube's walls stand, at most.  <br /></td></tr>
+<tr class="separator:abfcaa33a6fffe10cfd611cb811207b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>A tube's geometry: two parallel lines of the same length with one free line between them, a tunnel a ball can run through. </p>
@@ -252,6 +268,42 @@ Static Package Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ac147ed46d9c6fdb82e94e4783c0f90ea" name="ac147ed46d9c6fdb82e94e4783c0f90ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac147ed46d9c6fdb82e94e4783c0f90ea">&#9670;&#160;</a></span>AnchorAbout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static Vector2Int BalloonParty.Balloon.Formation.FormationTube.AnchorAbout </td>
+          <td>(</td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>direction</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>length</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The anchor of a tube of <em>length</em>  running along <em>direction</em>  whose middle line turns about <em>centre</em> : the middle slot of that line, or of the two in the middle the one further along. </p>
+
+</div>
+</div>
 <a id="ae9246b9daff1400e4a08df740d7cc6da" name="ae9246b9daff1400e4a08df740d7cc6da"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae9246b9daff1400e4a08df740d7cc6da">&#9670;&#160;</a></span>Direction()</h2>
 
@@ -283,6 +335,58 @@ Static Package Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a0fa3a5344d5727c6ed779d9760db816b" name="a0fa3a5344d5727c6ed779d9760db816b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fa3a5344d5727c6ed779d9760db816b">&#9670;&#160;</a></span>TurnsAbout()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static bool BalloonParty.Balloon.Formation.FormationTube.TurnsAbout </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html">SlotGrid</a></td>          <td class="paramname"><span class="paramname"><em>grid</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector2Int</td>          <td class="paramname"><span class="paramname"><em>centre</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>length</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lastRow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>lastFlatRow</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">List&lt; Vector2Int &gt;</td>          <td class="paramname"><span class="paramname"><em>scratch</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a spinning tube of <em>length</em>  can turn all the way round <em>centre</em> : at every turn its walls are on the board and no deeper than <em>lastRow</em> , and when it lies level, no deeper than <em>lastFlatRow</em> , the deepest a line across the board may lie. </p>
+<p><em>scratch</em>  is overwritten. </p>
+
+</div>
+</div>
 <a id="af0224e2496b0cef6fcfd3cfa577d0e46" name="af0224e2496b0cef6fcfd3cfa577d0e46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af0224e2496b0cef6fcfd3cfa577d0e46">&#9670;&#160;</a></span>Variants()</h2>
 
@@ -307,6 +411,55 @@ Static Package Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>How many ways <em>shape</em>  can run: one for a level tube, two for a slanted one. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a49ded65f6b77405bc4a950fbdd6a836f" name="a49ded65f6b77405bc4a950fbdd6a836f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49ded65f6b77405bc4a950fbdd6a836f">&#9670;&#160;</a></span>MostSpinningLength</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int BalloonParty.Balloon.Formation.FormationTube.MostSpinningLength = 4</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The longest spinning tube: one of 5 has room to turn all the way round in very few places. </p>
+
+</div>
+</div>
+<a id="abfcaa33a6fffe10cfd611cb811207b7b" name="abfcaa33a6fffe10cfd611cb811207b7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abfcaa33a6fffe10cfd611cb811207b7b">&#9670;&#160;</a></span>SpinReach</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const int BalloonParty.Balloon.Formation.FormationTube.SpinReach = 2</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How far from the slot it turns about a spinning tube's walls stand, at most. </p>
 
 </div>
 </div>

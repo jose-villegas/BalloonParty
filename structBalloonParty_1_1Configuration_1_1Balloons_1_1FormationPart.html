@@ -122,8 +122,8 @@ $(function(){initNavTree('structBalloonParty_1_1Configuration_1_1Balloons_1_1For
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:ad0af5d9276c2ce36c48bf649fe3d61fe" id="r_ad0af5d9276c2ce36c48bf649fe3d61fe"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad0af5d9276c2ce36c48bf649fe3d61fe">FormationPart</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, int length, bool joined=false, int swing=1)</td></tr>
-<tr class="separator:ad0af5d9276c2ce36c48bf649fe3d61fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adc0ad542376ddbab6d1b6f929b9867a0" id="r_adc0ad542376ddbab6d1b6f929b9867a0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc0ad542376ddbab6d1b6f929b9867a0">FormationPart</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> shape, int length, bool joined=false, int swing=1, int height=1, bool slidesDiagonally=false)</td></tr>
+<tr class="separator:adc0ad542376ddbab6d1b6f929b9867a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
 Static Package Attributes</h2></td></tr>
@@ -132,7 +132,10 @@ Static Package Attributes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
+<tr class="memitem:a5cde7d86d3f5e89ff8d8fbde1103e57a" id="r_a5cde7d86d3f5e89ff8d8fbde1103e57a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5cde7d86d3f5e89ff8d8fbde1103e57a">Height</a><code> [get]</code></td></tr>
+<tr class="separator:a5cde7d86d3f5e89ff8d8fbde1103e57a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad9ac055271553b74b47f1a2feb227266" id="r_ad9ac055271553b74b47f1a2feb227266"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9ac055271553b74b47f1a2feb227266">IsTube</a><code> [get]</code></td></tr>
+<tr class="memdesc:ad9ac055271553b74b47f1a2feb227266"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a later tube part may join it: a tube that stands still.  <br /></td></tr>
 <tr class="separator:ad9ac055271553b74b47f1a2feb227266"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80d9a9b51e4042774c201b815fe65499" id="r_a80d9a9b51e4042774c201b815fe65499"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80d9a9b51e4042774c201b815fe65499">Joined</a><code> [get]</code></td></tr>
 <tr class="separator:a80d9a9b51e4042774c201b815fe65499"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -141,30 +144,36 @@ Properties</h2></td></tr>
 <tr class="memitem:a35d16e3d1a74b9ccfcb9e7e04343575a" id="r_a35d16e3d1a74b9ccfcb9e7e04343575a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35d16e3d1a74b9ccfcb9e7e04343575a">Members</a><code> [get]</code></td></tr>
 <tr class="separator:a35d16e3d1a74b9ccfcb9e7e04343575a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a793ac05f90936f58fcd43539f282c574" id="r_a793ac05f90936f58fcd43539f282c574"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a793ac05f90936f58fcd43539f282c574">Moves</a><code> [get]</code></td></tr>
-<tr class="memdesc:a793ac05f90936f58fcd43539f282c574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether it walks or turns while it stands, rather than holding still till the next reshape.  <br /></td></tr>
+<tr class="memdesc:a793ac05f90936f58fcd43539f282c574"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether it walks, turns or slides while it stands, rather than holding still till the next reshape.  <br /></td></tr>
 <tr class="separator:a793ac05f90936f58fcd43539f282c574"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a59a69b99134515ca3f20c3fc0febd7b7" id="r_a59a69b99134515ca3f20c3fc0febd7b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a59a69b99134515ca3f20c3fc0febd7b7">Shape</a><code> [get]</code></td></tr>
 <tr class="separator:a59a69b99134515ca3f20c3fc0febd7b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6c3ae4e18523058209cc9db9e8266cc" id="r_af6c3ae4e18523058209cc9db9e8266cc"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af6c3ae4e18523058209cc9db9e8266cc">SlidesDiagonally</a><code> [get]</code></td></tr>
+<tr class="separator:af6c3ae4e18523058209cc9db9e8266cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9b79cdcf8eb7b886dabc2762d88370d4" id="r_a9b79cdcf8eb7b886dabc2762d88370d4"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b79cdcf8eb7b886dabc2762d88370d4">Swing</a><code> [get]</code></td></tr>
 <tr class="separator:a9b79cdcf8eb7b886dabc2762d88370d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
+<tr class="memitem:a2aea20c9d840d2ca4f4b270ce04e70bc" id="r_a2aea20c9d840d2ca4f4b270ce04e70bc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2aea20c9d840d2ca4f4b270ce04e70bc">_height</a></td></tr>
+<tr class="separator:a2aea20c9d840d2ca4f4b270ce04e70bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adb020325c3f3028325c4f9adf14676ac" id="r_adb020325c3f3028325c4f9adf14676ac"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb020325c3f3028325c4f9adf14676ac">_joined</a></td></tr>
 <tr class="separator:adb020325c3f3028325c4f9adf14676ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adb29d4bac590ca364b27beb2bb9c2644" id="r_adb29d4bac590ca364b27beb2bb9c2644"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adb29d4bac590ca364b27beb2bb9c2644">_length</a></td></tr>
 <tr class="separator:adb29d4bac590ca364b27beb2bb9c2644"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adc3a791c06a54ebdcdf8b696ef62c2a7" id="r_adc3a791c06a54ebdcdf8b696ef62c2a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adc3a791c06a54ebdcdf8b696ef62c2a7">_shape</a></td></tr>
 <tr class="separator:adc3a791c06a54ebdcdf8b696ef62c2a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a375f7af15350deedcc57e37011a2e904" id="r_a375f7af15350deedcc57e37011a2e904"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a375f7af15350deedcc57e37011a2e904">_slidesDiagonally</a></td></tr>
+<tr class="separator:a375f7af15350deedcc57e37011a2e904"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7c348d0d015db53e9fadb92c432cd709" id="r_a7c348d0d015db53e9fadb92c432cd709"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7c348d0d015db53e9fadb92c432cd709">_swing</a></td></tr>
 <tr class="separator:a7c348d0d015db53e9fadb92c432cd709"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One formation of a <a class="el" href="classBalloonParty_1_1Configuration_1_1Balloons_1_1FormationTemplate.html" title="A set of formations that stand together, and when it may be picked: where, from and to which level,...">FormationTemplate</a>: a shape and how long it is. </p>
-<p>A tube's length is the length of each of its two lines, so it takes twice that many members; a cross's is that of each of its two lines, which share their middle; every other shape takes its length. </p>
+<p>A tube's length is the length of each of its two lines, so it takes twice that many members; a cross's is that of each of its two lines, which share their middle; a slider's is its width, and it takes that times its height; a propeller's or a boomerang's is each arm's, and it takes its arms and the member they turn about; every other shape takes its length. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
-<a id="ad0af5d9276c2ce36c48bf649fe3d61fe" name="ad0af5d9276c2ce36c48bf649fe3d61fe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad0af5d9276c2ce36c48bf649fe3d61fe">&#9670;&#160;</a></span>FormationPart()</h2>
+<a id="adc0ad542376ddbab6d1b6f929b9867a0" name="adc0ad542376ddbab6d1b6f929b9867a0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc0ad542376ddbab6d1b6f929b9867a0">&#9670;&#160;</a></span>FormationPart()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -190,7 +199,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>swing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>&#160;)</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>swing</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>height</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>slidesDiagonally</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -203,6 +222,28 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
+<a id="a2aea20c9d840d2ca4f4b270ce04e70bc" name="a2aea20c9d840d2ca4f4b270ce04e70bc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2aea20c9d840d2ca4f4b270ce04e70bc">&#9670;&#160;</a></span>_height</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.Balloons.FormationPart._height</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="adb020325c3f3028325c4f9adf14676ac" name="adb020325c3f3028325c4f9adf14676ac"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adb020325c3f3028325c4f9adf14676ac">&#9670;&#160;</a></span>_joined</h2>
 
@@ -269,6 +310,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="a375f7af15350deedcc57e37011a2e904" name="a375f7af15350deedcc57e37011a2e904"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a375f7af15350deedcc57e37011a2e904">&#9670;&#160;</a></span>_slidesDiagonally</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Configuration.Balloons.FormationPart._slidesDiagonally</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a7c348d0d015db53e9fadb92c432cd709" name="a7c348d0d015db53e9fadb92c432cd709"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7c348d0d015db53e9fadb92c432cd709">&#9670;&#160;</a></span>_swing</h2>
 
@@ -314,6 +377,28 @@ Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Property Documentation</h2>
+<a id="a5cde7d86d3f5e89ff8d8fbde1103e57a" name="a5cde7d86d3f5e89ff8d8fbde1103e57a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cde7d86d3f5e89ff8d8fbde1103e57a">&#9670;&#160;</a></span>Height</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.Balloons.FormationPart.Height</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ad9ac055271553b74b47f1a2feb227266" name="ad9ac055271553b74b47f1a2feb227266"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad9ac055271553b74b47f1a2feb227266">&#9670;&#160;</a></span>IsTube</h2>
 
@@ -333,6 +418,8 @@ Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Whether a later tube part may join it: a tube that stands still. </p>
 
 </div>
 </div>
@@ -422,7 +509,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Whether it walks or turns while it stands, rather than holding still till the next reshape. </p>
+<p>Whether it walks, turns or slides while it stands, rather than holding still till the next reshape. </p>
 
 </div>
 </div>
@@ -437,6 +524,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746">FormationShape</a> BalloonParty.Configuration.Balloons.FormationPart.Shape</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af6c3ae4e18523058209cc9db9e8266cc" name="af6c3ae4e18523058209cc9db9e8266cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6c3ae4e18523058209cc9db9e8266cc">&#9670;&#160;</a></span>SlidesDiagonally</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Configuration.Balloons.FormationPart.SlidesDiagonally</td>
         </tr>
       </table>
   </td>

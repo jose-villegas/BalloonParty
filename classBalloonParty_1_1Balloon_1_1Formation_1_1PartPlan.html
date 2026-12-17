@@ -140,8 +140,11 @@ Properties</h2></td></tr>
 <tr class="memitem:a35231375d075a73a57379d76d96d7190" id="r_a35231375d075a73a57379d76d96d7190"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1StandingFormation.html">StandingFormation</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a35231375d075a73a57379d76d96d7190">Predecessor</a><code> [get, set]</code></td></tr>
 <tr class="memdesc:a35231375d075a73a57379d76d96d7190"><td class="mdescLeft">&#160;</td><td class="mdescRight">The snake walking now that this part goes on as (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1SnakeDealer.html" title="Deals a snakes-only template (the meadow&#39;s) out of the snakes walking on the board (Formation catalog...">SnakeDealer</a>), keeping its id; null for a part that takes up a formation anew.  <br /></td></tr>
 <tr class="separator:a35231375d075a73a57379d76d96d7190"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a932a347ea8822fdb2a207e0a289094cb" id="r_a932a347ea8822fdb2a207e0a289094cb"><td class="memItemLeft" align="right" valign="top">int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a932a347ea8822fdb2a207e0a289094cb">SlideDirection</a><code> [get, set]</code></td></tr>
+<tr class="memdesc:a932a347ea8822fdb2a207e0a289094cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The direction a slider first slides in; null for any other shape.  <br /></td></tr>
+<tr class="separator:a932a347ea8822fdb2a207e0a289094cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a42c959c9292bb581074792fb0f82d299" id="r_a42c959c9292bb581074792fb0f82d299"><td class="memItemLeft" align="right" valign="top">Vector2Int?&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a42c959c9292bb581074792fb0f82d299">TurnCentre</a><code> [get, set]</code></td></tr>
-<tr class="memdesc:a42c959c9292bb581074792fb0f82d299"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a ring, spinner or hinge turns about (a hinge's pivot); null for any other shape.  <br /></td></tr>
+<tr class="memdesc:a42c959c9292bb581074792fb0f82d299"><td class="mdescLeft">&#160;</td><td class="mdescRight">The slot a turning shape (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#afa4ace9e01b64e49325801850f11e9c3">FormationTurner.TurnsOnBeat</a>) turns about; null for any other shape.  <br /></td></tr>
 <tr class="separator:a42c959c9292bb581074792fb0f82d299"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -308,6 +311,30 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="a932a347ea8822fdb2a207e0a289094cb" name="a932a347ea8822fdb2a207e0a289094cb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a932a347ea8822fdb2a207e0a289094cb">&#9670;&#160;</a></span>SlideDirection</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int? BalloonParty.Balloon.Formation.PartPlan.SlideDirection</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel set">set</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The direction a slider first slides in; null for any other shape. </p>
+
+</div>
+</div>
 <a id="a42c959c9292bb581074792fb0f82d299" name="a42c959c9292bb581074792fb0f82d299"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a42c959c9292bb581074792fb0f82d299">&#9670;&#160;</a></span>TurnCentre</h2>
 
@@ -328,7 +355,7 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The slot a ring, spinner or hinge turns about (a hinge's pivot); null for any other shape. </p>
+<p>The slot a turning shape (<a class="el" href="classBalloonParty_1_1Balloon_1_1Formation_1_1FormationTurner.html#afa4ace9e01b64e49325801850f11e9c3">FormationTurner.TurnsOnBeat</a>) turns about; null for any other shape. </p>
 
 </div>
 </div>

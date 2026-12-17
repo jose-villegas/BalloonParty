@@ -33,6 +33,7 @@ var searchData=
   ['projectilefire_30',['ProjectileFire',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0ea6111722f15c613a723c91bec33c27995',1,'BalloonParty.Configuration.Effects.ProjectileFire'],['../namespaceBalloonParty_1_1Slots_1_1Actor.html#a62e521bc8cad6be75a1029d9b639d2cca6111722f15c613a723c91bec33c27995',1,'BalloonParty.Slots.Actor.ProjectileFire']]],
   ['projectileimpact_31',['ProjectileImpact',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#aa497a0a93fafc1826a66a3c8ee7b8a0ea1f4a87dac642b8064a663eb742408cb2',1,'BalloonParty::Configuration::Effects']]],
   ['projectiletrail_32',['ProjectileTrail',['../namespaceBalloonParty_1_1Configuration_1_1Effects.html#ac4f273f40bd759431308899fdb1194bda87950d62eb5a4df533e10c0411199f3c',1,'BalloonParty::Configuration::Effects']]],
-  ['proximity_33',['Proximity',['../namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6baf8dfb524e6ddea9129cc2f955d55db19',1,'BalloonParty::Item']]],
-  ['puff_34',['Puff',['../namespaceBalloonParty_1_1Slots_1_1Actor_1_1Archetype.html#a88ec606a89830d8d05e349537cc52473a79083698467c2e5753058afc20884569',1,'BalloonParty::Slots::Actor::Archetype']]]
+  ['propeller_33',['Propeller',['../namespaceBalloonParty_1_1Balloon_1_1Formation.html#a7d189f644fea0191bb4f5acaef4bf746a78350398197afc76cd883e47a6067294',1,'BalloonParty.Balloon.Formation.Propeller'],['../namespaceBalloonParty_1_1Balloon_1_1Formation.html#a8d2d65777aaac2e933178f9b7ba0c7b9a78350398197afc76cd883e47a6067294',1,'BalloonParty.Balloon.Formation.Propeller']]],
+  ['proximity_34',['Proximity',['../namespaceBalloonParty_1_1Item.html#a3cee616f1b5780b8981284d91d31be6baf8dfb524e6ddea9129cc2f955d55db19',1,'BalloonParty::Item']]],
+  ['puff_35',['Puff',['../namespaceBalloonParty_1_1Slots_1_1Actor_1_1Archetype.html#a88ec606a89830d8d05e349537cc52473a79083698467c2e5753058afc20884569',1,'BalloonParty::Slots::Actor::Archetype']]]
 ];

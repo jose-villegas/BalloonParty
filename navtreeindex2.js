@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"IGraphicsQualityStore_8cs.html":[7,0,16,10,9],
+"IGraphicsQualityTier_8cs.html":[7,0,3,21],
 "IGraphicsQualityWatchSettings_8cs.html":[7,0,3,22],
 "IGraphicsQuality_8cs.html":[7,0,16,10,7],
 "IGridActorConfiguration_8cs.html":[7,0,3,6,3],
@@ -142,12 +144,12 @@ var NAVTREEINDEX2 =
 "ITimeOfDayNight_8cs.html":[7,0,16,13,1],
 "ITimeOfDaySettings_8cs.html":[7,0,3,5,19],
 "ITimeScaleClaims_8cs.html":[7,0,16,8,0],
-"IToughSnakeBody_8cs.html":[7,0,1,1,12],
+"IToughSnakeBody_8cs.html":[7,0,1,1,14],
 "IToughSnakeSpringSettings_8cs.html":[7,0,3,0,24],
 "ITrailEndpoint_8cs.html":[7,0,16,9,5],
 "ITransformCapture_8cs.html":[7,0,9,26],
 "ITransitionOutgoingContent_8cs.html":[7,0,17,0,14],
-"IUnbreakableCaller_8cs.html":[7,0,1,1,13],
+"IUnbreakableCaller_8cs.html":[7,0,1,1,15],
 "IUnbreakableFormationSettings_8cs.html":[7,0,3,0,25],
 "IUpgradeDraft_8cs.html":[7,0,7,12,3],
 "IUpgradeSettings_8cs.html":[7,0,16,41],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "LevelLabel_8cs.html":[7,0,20,8,3],
 "LevelMetricsSnapshot_8cs.html":[7,0,7,11,15],
 "LevelPacingConfiguration_8cs.html":[7,0,3,9,20],
-"LevelPacingCurvePanel_8cs.html":[7,0,6,32],
-"LevelPacingMigrationTool_8cs.html":[7,0,6,33],
-"LevelPacingValidator_8cs.html":[7,0,3,9,21]
+"LevelPacingCurvePanel_8cs.html":[7,0,6,32]
 };

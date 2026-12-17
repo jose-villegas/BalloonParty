@@ -8,6 +8,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster =
     [ "DropLostMembers", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#a0a1d7348dc15e9d22009030b1df29bc8", null ],
     [ "Enlist", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#aa9b60fed78eaea2a48e6a2462530571c", null ],
     [ "ForgetLanded", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#a9a5c9a10027b02ed86f97057c99e4713", null ],
+    [ "HasBeatMover", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#abcfae8ccde7c19a1c65750a39a3b772b", null ],
     [ "HasShape", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#a9322c4ad6a7d74185ac9eb3e819d4fd1", null ],
     [ "InFormation", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#aff62e466b4b8c03916d69a9083076683", null ],
     [ "MovesNow", "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationRoster.html#aca2703e8b4cd17fbfbd8baba09a9e858", null ],
