@@ -37,6 +37,10 @@ namespace BalloonParty.Configuration.Balloons
         internal bool Joined => _joined;
         internal int Swing => Mathf.Clamp(_swing, 1, HexCoordinates.Directions);
         internal bool IsTube => _shape is FormationShape.Tube or FormationShape.SlantedTube;
+
+        /// <summary>Whether it walks or turns while it stands, rather than holding still till the next reshape.</summary>
+        internal bool Moves => _shape is FormationShape.Snake or FormationShape.Ring or FormationShape.Spinner
+            or FormationShape.Hinge or FormationShape.SpinningCross;
         internal int Members => _shape switch
         {
             FormationShape.Tube or FormationShape.SlantedTube => _length * 2,

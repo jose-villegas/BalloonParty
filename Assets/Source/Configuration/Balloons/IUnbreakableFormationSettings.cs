@@ -92,6 +92,18 @@ namespace BalloonParty.Configuration.Balloons
         /// </summary>
         float CompletionBias { get; }
 
+        /// <summary>
+        ///     Until a template that moves (<see cref="FormationTemplate.Moves" />) has been picked on the level, how much
+        ///     the level's completion favours one: it weighs (1 + this × completion, 0 to 1) times its weight. 0: no pull.
+        /// </summary>
+        float MovingPity { get; }
+
+        /// <summary>
+        ///     The level's completion from which a reshape takes a template that moves, if none has been picked on the
+        ///     level yet and one fits the board; past it, the rest only when none does. 0: no guarantee.
+        /// </summary>
+        float MovingGuaranteedFrom { get; }
+
         /// <summary>The formation templates a reshape picks from (@ref plan_formation_catalog).</summary>
         IReadOnlyList<FormationTemplate> Templates { get; }
     }

@@ -49,6 +49,23 @@ namespace BalloonParty.Configuration.Balloons
             }
         }
 
+        /// <summary>Whether any of its parts walks or turns (<see cref="FormationPart.Moves" />).</summary>
+        internal bool Moves
+        {
+            get
+            {
+                for (var i = 0; i < _parts.Length; i++)
+                {
+                    if (_parts[i].Moves)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
         // Unity builds an entry added in the inspector through this, so it starts with the fields' defaults.
         private FormationTemplate()
         {

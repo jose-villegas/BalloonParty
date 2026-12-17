@@ -3,6 +3,7 @@ using System.Linq;
 using BalloonParty.Balloon.Formation;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
+using BalloonParty.Configuration;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Level;
@@ -20,9 +21,16 @@ namespace BalloonParty.Tests.Balloon
     public class FormationTemplateTests
     {
         private const string ConfigPath = "Assets/Configuration/BalloonsConfiguration.asset";
+        private const string GridConfigPath = "Assets/Configuration/SlotGridConfig.asset";
 
         // The most unbreakables the catalog's largest template stands.
         private const int MostOnTheBoard = 14;
+
+        // Unbreakables come only from the catalog, and the owner shows all of it from the first level they stand on.
+        private const int FirstLevelWithUnbreakables = 5;
+
+        // Water opens on a formation worth seeing: none of its templates is a small one.
+        private const int FewestOnWater = 5;
 
         private SlotGrid _grid;
         private IUnbreakableFormationSettings _settings;
@@ -718,6 +726,80 @@ namespace BalloonParty.Tests.Balloon
                     Assert.IsTrue(!meadow || part.Length >= 2, $"{template.Name}: a snake of two or more");
                 }
             }
+        }
+
+        // A row and a wheel on an empty board at 90% of the level, with a roll that lands on the first: past the
+        // guarantee the wheel stands unless one that moves has been picked on the level already.
+        [TestCase(false, "Wheel")]
+        [TestCase(true, "Row")]
+        public void Selector_PastTheGuarantee_TakesATemplateThatMoves_UnlessOneHasStoodThisLevel(
+            bool movedThisLevel, string expected)
+        {
+            _settings.MovingGuaranteedFrom.Returns(0.8f);
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var wheel = Template("Wheel", Part(FormationShape.Spinner, 3));
+
+            Assert.AreEqual(expected, PickAt(0.9f, movedThisLevel, 0f, row, wheel).Template.Name);
+        }
+
+        [Test]
+        public void Selector_PastTheGuarantee_WithNoTemplateThatMoves_TakesTheRest()
+        {
+            _settings.MovingGuaranteedFrom.Returns(0.8f);
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+
+            Assert.AreSame(row, PickAt(0.9f, false, 0f, row).Template);
+        }
+
+        // Halfway through the level, at a pity of 2, the wheel weighs twice the row: a roll of 0.4 lands on it, and on
+        // the row once one that moves has stood, when the two weigh the same.
+        [TestCase(false, "Wheel")]
+        [TestCase(true, "Row")]
+        public void Selector_BeforeTheGuarantee_TheMoreOfTheLevelIsDone_TheMoreItFavoursATemplateThatMoves(
+            bool movedThisLevel, string expected)
+        {
+            _settings.MovingPity.Returns(2f);
+            var row = Template("Row", Part(FormationShape.Horizontal, 3));
+            var wheel = Template("Wheel", Part(FormationShape.Spinner, 3));
+
+            Assert.AreEqual(expected, PickAt(0.5f, movedThisLevel, 0.4f, row, wheel).Template.Name);
+        }
+
+        [Test]
+        public void ShippedCatalog_EveryTemplateIsDealtFromTheFirstLevelWithUnbreakables()
+        {
+            foreach (var template in Shipped().Templates)
+            {
+                Assert.AreEqual(FirstLevelWithUnbreakables, template.FromLevel, template.Name);
+                Assert.AreEqual(0, template.ToLevel, $"{template.Name}: dealt to the end");
+            }
+        }
+
+        // A water board that holds no unbreakables yet must still find a template it can call whole.
+        [Test]
+        public void ShippedCatalog_WaterTemplatesTakeFiveOrMore_AndSomeCanBeCalledOntoAnEmptyBoard()
+        {
+            var water = Shipped().Templates.Where(t => t.Scenarios.Includes(ScenarioKind.Water)).ToList();
+
+            Assert.IsNotEmpty(water);
+            foreach (var template in water)
+            {
+                Assert.GreaterOrEqual(template.Total, FewestOnWater, template.Name);
+            }
+
+            // A reshape calls at most a line's width.
+            var columns = AssetDatabase.LoadAssetAtPath<SlotGridConfig>(GridConfigPath).SlotsSize.x;
+            Assert.IsTrue(water.Any(t => t.Total <= columns));
+        }
+
+        private TemplatePlan PickAt(float completion, bool movedThisLevel, float roll, params FormationTemplate[] catalog)
+        {
+            var plan = new TemplatePlan();
+            var query = new TemplateQuery(ScenarioKind.Sky, 5, MostOnTheBoard, null, completion: completion,
+                movedThisLevel: movedThisLevel);
+            Assert.IsTrue(new TemplateSelector().TryPick(_grid, catalog, query, _members, _settings, _ => 0, () => roll,
+                plan));
+            return plan;
         }
 
         private static IUnbreakableFormationSettings Shipped()

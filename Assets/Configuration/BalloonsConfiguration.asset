@@ -363,7 +363,7 @@ MonoBehaviour:
       - _shape: 0
         _length: 2
         _joined: 0
-      _scenarios: 5
+      _scenarios: 1
       _fromLevel: 5
       _toLevel: 0
       _weight: 1
@@ -372,7 +372,7 @@ MonoBehaviour:
       - _shape: 0
         _length: 3
         _joined: 0
-      _scenarios: 5
+      _scenarios: 1
       _fromLevel: 5
       _toLevel: 0
       _weight: 1
@@ -381,8 +381,8 @@ MonoBehaviour:
       - _shape: 1
         _length: 3
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 6
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 0.5
     - _name: Backslash
@@ -390,8 +390,8 @@ MonoBehaviour:
       - _shape: 2
         _length: 3
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 6
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 0.5
     - _name: Guard
@@ -399,8 +399,8 @@ MonoBehaviour:
       - _shape: 3
         _length: 3
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 6
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Wheel
@@ -408,8 +408,8 @@ MonoBehaviour:
       - _shape: 6
         _length: 3
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 8
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Twin rows
@@ -420,8 +420,8 @@ MonoBehaviour:
       - _shape: 0
         _length: 2
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 9
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Short tube
@@ -429,8 +429,8 @@ MonoBehaviour:
       - _shape: 7
         _length: 2
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 9
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Halo
@@ -438,8 +438,8 @@ MonoBehaviour:
       - _shape: 5
         _length: 4
         _joined: 0
-      _scenarios: 5
-      _fromLevel: 10
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Tube
@@ -448,7 +448,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 11
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Big wheel
@@ -457,7 +457,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Cross
@@ -466,7 +466,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Two wheels
@@ -478,7 +478,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 13
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Slanted tube
@@ -487,7 +487,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 13
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Wheel and row
@@ -499,7 +499,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 14
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Spinning cross
@@ -508,7 +508,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 15
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Wheel and halo
@@ -520,7 +520,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 16
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Halo and guard
@@ -532,7 +532,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 18
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Twin halos
@@ -544,7 +544,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Long slanted tube
@@ -553,7 +553,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Bent tube
@@ -565,7 +565,7 @@ MonoBehaviour:
         _length: 1
         _joined: 1
       _scenarios: 5
-      _fromLevel: 21
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Gears
@@ -577,7 +577,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 22
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Fortress
@@ -589,7 +589,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 22
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Gate
@@ -598,8 +598,8 @@ MonoBehaviour:
         _length: 3
         _joined: 0
         _swing: 2
-      _scenarios: 5
-      _fromLevel: 9
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Long gate
@@ -608,8 +608,8 @@ MonoBehaviour:
         _length: 4
         _joined: 0
         _swing: 3
-      _scenarios: 5
-      _fromLevel: 14
+      _scenarios: 1
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Worm
@@ -639,7 +639,7 @@ MonoBehaviour:
         _length: 2
         _joined: 0
       _scenarios: 2
-      _fromLevel: 6
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Serpent
@@ -648,7 +648,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 8
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Brood
@@ -663,7 +663,7 @@ MonoBehaviour:
         _length: 2
         _joined: 0
       _scenarios: 2
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Pair of threes
@@ -675,7 +675,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 2
-      _fromLevel: 14
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Great serpent
@@ -684,7 +684,7 @@ MonoBehaviour:
         _length: 6
         _joined: 0
       _scenarios: 2
-      _fromLevel: 18
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Two serpents
@@ -696,7 +696,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 24
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Grand cross
@@ -705,7 +705,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Three wheels
@@ -720,7 +720,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Halo and gears
@@ -732,7 +732,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 14
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Long tube
@@ -741,7 +741,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 14
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Citadel
@@ -753,7 +753,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 5
-      _fromLevel: 16
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Bastion
@@ -765,7 +765,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 18
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Twin tubes
@@ -777,7 +777,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 18
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Great bent tube
@@ -789,7 +789,7 @@ MonoBehaviour:
         _length: 2
         _joined: 1
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Watchtowers
@@ -804,7 +804,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 5
-      _fromLevel: 20
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Clockwork
@@ -819,7 +819,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 22
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Twin crosses
@@ -831,7 +831,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 22
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Tube stack
@@ -843,7 +843,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 5
-      _fromLevel: 24
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Hydra
@@ -858,7 +858,7 @@ MonoBehaviour:
         _length: 3
         _joined: 0
       _scenarios: 2
-      _fromLevel: 12
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Leviathans
@@ -870,7 +870,7 @@ MonoBehaviour:
         _length: 5
         _joined: 0
       _scenarios: 2
-      _fromLevel: 16
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Nest
@@ -885,7 +885,7 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 20
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     - _name: Swarm
@@ -900,11 +900,13 @@ MonoBehaviour:
         _length: 4
         _joined: 0
       _scenarios: 2
-      _fromLevel: 22
+      _fromLevel: 5
       _toLevel: 0
       _weight: 1
     _growthBias: 0.25
     _completionBias: 1
+    _movingPity: 2
+    _movingGuaranteedFrom: 0.8
   _formationGlow:
     _enabled: 1
     _ringRadius: 0.4
@@ -952,7 +954,7 @@ MonoBehaviour:
     _sortingLayerName: Balloons
     _sortingOrder: -1
   _nukeOdds:
-    _fromLevel: 4
+    _fromLevel: 5
     _perLevel: 1
     _cooldownLines: 150
     _sureLevel: 10

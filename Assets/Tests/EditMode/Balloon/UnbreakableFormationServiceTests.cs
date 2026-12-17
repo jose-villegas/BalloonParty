@@ -476,6 +476,36 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(expected, _service.Members.Count);
         }
 
+        // At 90% of the level, with a roll that lands on the first template drawn: the first reshape takes a wheel,
+        // as none that moves has stood on the level; the second, with one picked, the row rather than the other
+        // wheel; and the first on the next level a wheel again rather than the diagonal.
+        [Test]
+        public void PastTheGuarantee_EachLevelTakesATemplateThatMoves_Once()
+        {
+            _settings.ReshapeEveryCycles.Returns(1);
+            _settings.MovingGuaranteedFrom.Returns(0.8f);
+            _settings.Catalog(
+                Template("Row 3", Part(FormationShape.Horizontal, 3)),
+                Template("Diagonal 3", Part(FormationShape.DiagonalDownRight, 3)),
+                Template("Wheel", Part(FormationShape.Spinner, 3)),
+                Template("Other wheel", Part(FormationShape.Spinner, 3)));
+            _service.Random01 = () => 0f;
+            _caller.ArriveOnCall();
+            _levelParameters.AllowedColors.Returns(new[] { "Red" });
+            _progress.GetRequiredPoints().Returns(10);
+            _progress.GetProgress("Red").Returns(9);
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 4), new Vector2Int(3, 5));
+
+            Arrange();
+            Assert.AreEqual(FormationShape.Spinner, _service.CurrentShape);
+            Arrange();
+            Assert.AreEqual(FormationShape.Horizontal, _service.CurrentShape);
+            _level.Level.Returns(2);
+            Arrange();
+
+            Assert.AreEqual(FormationShape.Spinner, _service.CurrentShape);
+        }
+
         // The first reshape takes the diagonal of three; the second, pulled once, the row of five; the third, with
         // its pull spent on that growth, the diagonal of five at even odds (a roll of 0.3 of two), where a pull
         // left over would weigh the row of six three to one and take it.

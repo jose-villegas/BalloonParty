@@ -582,7 +582,9 @@ left for unbreakables to be called.
 A template's total is what the board holds after a reshape, so the unbreakables climb on their own: the next
 reshape picks from that total up, until the player cuts them down. Only the catalog says how many unbreakables
 stand; the level generator deals none. Before the catalog's first level no template matches, so none stands.
-The catalog's templates hold 2 to 14 unbreakables; those past 8 start at level 12.
+Every template is dealt from level 5, the first with unbreakables, so how big the board grows is the climb's
+doing alone. The catalog's templates hold 2 to 14 unbreakables. On the water none holds fewer than 5, so a water
+level opens on a formation worth seeing; the smaller ones stand only in the sky.
 
 **The pull toward growth.** `TemplateApplier` counts the reshapes in a row that left the board no bigger: one
 that took a template of the board's count, or found none that fits. Only a reshape that could have grown the
@@ -600,6 +602,13 @@ unbreakables it would add). With `CompletionBias` at 1 and no other pull, a temp
 as likely as one of the board's count halfway through a level, and seven times at its end. A new level starts
 with none of it.
 
+**A formation that moves on every level.** A template moves (`FormationTemplate.Moves`) when one of its parts
+walks or turns: a snake, a ring, a spinner, a hinge or a spinning cross. Until a reshape on the level has picked
+one, `TemplateApplier` says so in the query, and the selector weighs each that moves (1 + `MovingPity` ×
+completion) times more. From `MovingGuaranteedFrom` of the level (0.8) it draws only those that move, and the rest
+only when none of them fits the board. The applier remembers the level a moving template was last picked on; a
+new level, and a run reset, start over. The meadow's templates are all snakes, so there it changes nothing.
+
 ## Settings
 
 The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfiguration` under
@@ -607,7 +616,8 @@ The settings are `IUnbreakableFormationSettings`, nested in `BalloonsConfigurati
 - `Enabled` (all formations, tough snakes too)
 - `ToughSnakes` (on: the toughs walk as one snake. `ToughSnakeMinMembers` (2) toughs on the board start it, it steps
   every `ToughSnakeStepSeconds`, and it keeps out of the bottom `HorizontalBottomClearance` rows)
-- `Templates`: the catalog (see "Templates" above)
+- `Templates`: the catalog (see "Templates" above), with `GrowthBias` (0.25), `CompletionBias` (1),
+  `MovingPity` (2) and `MovingGuaranteedFrom` (0.8) for how a reshape draws from it
 - the clock: `BeatSeconds` (1.7: seconds of play between beats), `BeatsPerCycle` (2, so a cycle is 3.4 s),
   `ReshapeEveryCycles` (6: cycles between the board's reshapes, 20.4 s) and `SnakeStepsPerBeat` (2: an
   unbreakable snake steps on the beat and the off-beat, every 0.85 s)

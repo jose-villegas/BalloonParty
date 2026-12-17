@@ -48,6 +48,10 @@ namespace BalloonParty.Balloon.Formation
         // Reshapes in a row that left the board no bigger: each favours the templates that grow it a little more.
         private int _reshapesWithoutGrowth;
 
+        // The level a template that moves was last picked on: until one is on the current level, the pick leans
+        // toward them.
+        private int _movedOnLevel = int.MinValue;
+
         internal TemplateApplier(
             SlotGrid grid, IUnbreakableFormationSettings settings, IActiveLevelParameters level,
             ILevelProgress progress, IUnbreakableCaller caller, FormationRoster roster, SnakeStepper stepper, Func<float> random01)
@@ -105,6 +109,11 @@ namespace BalloonParty.Balloon.Formation
                 CountWithoutGrowth(query);
             }
 
+            if (_plan.Template.Moves)
+            {
+                _movedOnLevel = LevelNumber();
+            }
+
             ApplyTemplate(relocate);
         }
 
@@ -112,6 +121,7 @@ namespace BalloonParty.Balloon.Formation
         {
             _standing = null;
             _reshapesWithoutGrowth = 0;
+            _movedOnLevel = int.MinValue;
         }
 
         private static bool KeepFormations()
@@ -189,15 +199,22 @@ namespace BalloonParty.Balloon.Formation
 
         // The level's scheduled scenario and number, and how many may be called: none on a level with no threats
         // (an extra-colour level), which re-forms what stands, nor for the cheat's boards, and a line's width
-        // otherwise. A board the cheat's shapes are set for takes its templates whatever the level.
+        // otherwise. A board the cheat's shapes are set for takes its templates whatever the level. And whether a
+        // template that moves has been picked on this level yet.
         private TemplateQuery Query()
         {
             var current = _level?.Current;
             var scenario = current?.ScheduledScenario ?? ScenarioKind.Sky;
             var maxCalls = KeepFormations() || (current?.IsExtraColorLevel ?? false) ? 0 : _grid.Columns;
-            var level = CheatShapes() != FormationShapes.None ? int.MaxValue : _level?.Level ?? 0;
+            var level = CheatShapes() != FormationShapes.None ? int.MaxValue : LevelNumber();
             var completion = _progress == null ? 0f : LevelCompletion.Of(_progress, current?.AllowedColors);
-            return new TemplateQuery(scenario, level, maxCalls, _standing, _reshapesWithoutGrowth, completion);
+            return new TemplateQuery(scenario, level, maxCalls, _standing, _reshapesWithoutGrowth, completion,
+                _movedOnLevel == LevelNumber());
+        }
+
+        private int LevelNumber()
+        {
+            return _level?.Level ?? 0;
         }
 
         // With the cheat's shapes set, only the templates made of those shapes.

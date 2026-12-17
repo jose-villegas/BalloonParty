@@ -101,6 +101,10 @@ On a reshape, with N unbreakables on the board:
    times (1 + (`GrowthBias` × that count + `CompletionBias` × completion) × n). `CompletionBias` is 1: halfway
    through a level a template bringing six more is four times as likely as one of the board's count, and at its
    end seven times. A new level starts at none.
+   **A formation that moves on every level.** Until a reshape on the level has picked a template that moves (a
+   snake, ring, spinner, hinge or spinning cross in it), each that moves weighs (1 + `MovingPity` × completion)
+   times more; `MovingPity` is 2, so halfway through the level it is twice as likely. From `MovingGuaranteedFrom`
+   (0.8) of the level only those that move are drawn, the rest only if none fits.
 4. **Place.** Each part's spot is a random pick among its cheapest few (`SpotChoices`), as today, so the same
    template stands somewhere else each time. The unbreakables on the board are given out to the parts in the
    order they are listed, each part taking those nearest its spot; whatever a part still lacks is spawned for
@@ -149,9 +153,10 @@ templates still re-form what stands, but call none: a template must then total e
 
 ## 6. Difficulty
 
-The catalog's level rules and weights replace the level generator's unbreakable counts: an early level deals
-only small templates, later ones bigger and mixed ones, and the climb (section 3) is bounded by the largest
-template a level deals. The largest total is 14, from level 22; templates past 8 start at level 12. The pace is
+The catalog's weights replace the level generator's unbreakable counts. Every template is dealt from level 5, the
+first with unbreakables, so the board's size is set by the climb (section 3) alone: a board starts from what one
+reshape may call, at most a line's width, and grows from there. The largest total is 14. On the water every
+template holds 5 or more. The pace is
 checked on the Legion against today's, by where each bot skill first loses (`Tools/playtest/device_copies.py`).
 The templates past 8 and the pull toward growth have not been checked there yet.
 
@@ -183,54 +188,54 @@ level deals.
 
 | Template | Parts | Total | Scenarios | From level |
 |---|---|---|---|---|
-| Pair | Row 2 | 2 | Sky, Water | 5 |
-| Row | Row 3 | 3 | Sky, Water | 5 |
-| Slash, Backslash | Diagonal 3, one each way | 3 | Sky, Water | 6 |
-| Guard | Cover 3 | 3 | Sky, Water | 6 |
-| Wheel | Spinner 3 | 3 | Sky, Water | 8 |
-| Twin rows | Row 2, Row 2 | 4 | Sky, Water | 9 |
-| Halo | Ring 4 | 4 | Sky, Water | 10 |
-| Big wheel | Spinner 5 | 5 | Sky, Water | 12 |
-| Short tube | Tube 2 | 4 | Sky, Water | 9 |
-| Tube | Tube 3 | 6 | Sky, Water | 11 |
-| Cross | Cross 3 | 5 | Sky, Water | 12 |
-| Slanted tube | Slanted tube 3 | 6 | Sky, Water | 13 |
-| Two wheels | Spinner 3, Spinner 3 | 6 | Sky, Water | 13 |
-| Wheel and row | Spinner 3, Row 3 | 6 | Sky, Water | 14 |
-| Spinning cross | Spinning cross 3 | 5 | Sky, Water | 15 |
-| Wheel and halo | Spinner 3, Ring 4 | 7 | Sky, Water | 16 |
-| Halo and guard | Ring 4, Cover 3 | 7 | Sky, Water | 18 |
-| Twin halos | Ring 4, Ring 4 | 8 | Sky, Water | 20 |
-| Long slanted tube | Slanted tube 4 | 8 | Sky, Water | 20 |
-| Bent tube | Tube 2, Slanted tube 1 joined (and its corner) | 8 | Sky, Water | 21 |
-| Gears | Spinner 5, Spinner 3 | 8 | Sky, Water | 22 |
-| Fortress | Spinner 5, Row 3 | 8 | Sky, Water | 22 |
-| Gate | Hinge 3, swing 2 | 3 | Sky, Water | 9 |
-| Long gate | Hinge 4, swing 3 | 4 | Sky, Water | 14 |
+| Pair | Row 2 | 2 | Sky | 5 |
+| Row | Row 3 | 3 | Sky | 5 |
+| Slash, Backslash | Diagonal 3, one each way | 3 | Sky | 5 |
+| Guard | Cover 3 | 3 | Sky | 5 |
+| Wheel | Spinner 3 | 3 | Sky | 5 |
+| Twin rows | Row 2, Row 2 | 4 | Sky | 5 |
+| Halo | Ring 4 | 4 | Sky | 5 |
+| Big wheel | Spinner 5 | 5 | Sky, Water | 5 |
+| Short tube | Tube 2 | 4 | Sky | 5 |
+| Tube | Tube 3 | 6 | Sky, Water | 5 |
+| Cross | Cross 3 | 5 | Sky, Water | 5 |
+| Slanted tube | Slanted tube 3 | 6 | Sky, Water | 5 |
+| Two wheels | Spinner 3, Spinner 3 | 6 | Sky, Water | 5 |
+| Wheel and row | Spinner 3, Row 3 | 6 | Sky, Water | 5 |
+| Spinning cross | Spinning cross 3 | 5 | Sky, Water | 5 |
+| Wheel and halo | Spinner 3, Ring 4 | 7 | Sky, Water | 5 |
+| Halo and guard | Ring 4, Cover 3 | 7 | Sky, Water | 5 |
+| Twin halos | Ring 4, Ring 4 | 8 | Sky, Water | 5 |
+| Long slanted tube | Slanted tube 4 | 8 | Sky, Water | 5 |
+| Bent tube | Tube 2, Slanted tube 1 joined (and its corner) | 8 | Sky, Water | 5 |
+| Gears | Spinner 5, Spinner 3 | 8 | Sky, Water | 5 |
+| Fortress | Spinner 5, Row 3 | 8 | Sky, Water | 5 |
+| Gate | Hinge 3, swing 2 | 3 | Sky | 5 |
+| Long gate | Hinge 4, swing 3 | 4 | Sky | 5 |
 | Worm | Snake 2 | 2 | Meadow | 5 |
 | Long worm | Snake 3 | 3 | Meadow | 5 |
-| Twins | 2 × Snake 2 | 4 | Meadow | 6 |
-| Serpent | Snake 4 | 4 | Meadow | 8 |
-| Brood | 3 × Snake 2 | 6 | Meadow | 12 |
-| Pair of threes | 2 × Snake 3 | 6 | Meadow | 14 |
-| Great serpent | Snake 6 | 6 | Meadow | 18 |
-| Two serpents | 2 × Snake 4 | 8 | Meadow | 24 |
-| Grand cross | Cross 5 | 9 | Sky, Water | 12 |
-| Three wheels | 3 × Spinner 3 | 9 | Sky, Water | 12 |
-| Halo and gears | Spinner 5, Ring 4 | 9 | Sky, Water | 14 |
-| Long tube | Tube 5 | 10 | Sky, Water | 14 |
-| Citadel | Spinner 5, Ring 5 | 10 | Sky, Water | 16 |
-| Bastion | Cross 5, Row 3 | 12 | Sky, Water | 18 |
-| Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 18 |
-| Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 20 |
-| Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 20 |
-| Clockwork | Spinner 5, Ring 4, Spinner 3 | 12 | Sky, Water | 22 |
-| Twin crosses | Cross 5, Cross 3 | 14 | Sky, Water | 22 |
-| Tube stack | Tube 4, Tube 3 | 14 | Sky, Water | 24 |
-| Hydra | 3 × Snake 3 | 9 | Meadow | 12 |
-| Leviathans | 2 × Snake 5 | 10 | Meadow | 16 |
-| Nest | 3 × Snake 4 | 12 | Meadow | 20 |
-| Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 22 |
+| Twins | 2 × Snake 2 | 4 | Meadow | 5 |
+| Serpent | Snake 4 | 4 | Meadow | 5 |
+| Brood | 3 × Snake 2 | 6 | Meadow | 5 |
+| Pair of threes | 2 × Snake 3 | 6 | Meadow | 5 |
+| Great serpent | Snake 6 | 6 | Meadow | 5 |
+| Two serpents | 2 × Snake 4 | 8 | Meadow | 5 |
+| Grand cross | Cross 5 | 9 | Sky, Water | 5 |
+| Three wheels | 3 × Spinner 3 | 9 | Sky, Water | 5 |
+| Halo and gears | Spinner 5, Ring 4 | 9 | Sky, Water | 5 |
+| Long tube | Tube 5 | 10 | Sky, Water | 5 |
+| Citadel | Spinner 5, Ring 5 | 10 | Sky, Water | 5 |
+| Bastion | Cross 5, Row 3 | 12 | Sky, Water | 5 |
+| Twin tubes | 2 × Tube 3 | 12 | Sky, Water | 5 |
+| Great bent tube | Tube 3, Slanted tube 2 joined (and its corner) | 12 | Sky, Water | 5 |
+| Watchtowers | Cover 3, Ring 4, Ring 4 | 11 | Sky, Water | 5 |
+| Clockwork | Spinner 5, Ring 4, Spinner 3 | 12 | Sky, Water | 5 |
+| Twin crosses | Cross 5, Cross 3 | 14 | Sky, Water | 5 |
+| Tube stack | Tube 4, Tube 3 | 14 | Sky, Water | 5 |
+| Hydra | 3 × Snake 3 | 9 | Meadow | 5 |
+| Leviathans | 2 × Snake 5 | 10 | Meadow | 5 |
+| Nest | 3 × Snake 4 | 12 | Meadow | 5 |
+| Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 5 |
 
 ## 9. Code
 
@@ -283,6 +288,11 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
    the board stays at its size, the likelier a reshape takes a bigger jump (section 3).
 8. **A pull from the level's completion** (2026-12-15): the further the player is through a level, the likelier a
    reshape takes a template with more unbreakables (section 3).
+9. **The whole catalog from the first level with unbreakables** (2026-12-17): every template is dealt from level
+   5, and on the water every template holds 5 or more (section 6).
+10. **A formation that moves on every level** (2026-12-17): a pull toward the templates that move that grows with
+    the level's completion until one is picked, and from 80% of the level one for certain when one fits
+    (section 3).
 
 Still open:
 

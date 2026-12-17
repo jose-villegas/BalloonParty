@@ -15,7 +15,9 @@ namespace BalloonParty.Balloon.Formation
     ///     board, in order, each clear of the ones before it. Of those that match, one is picked at random by
     ///     weight, leaving out the template standing now unless nothing else fits. The longer the board has gone
     ///     without growing, and the more of the level is done, the more a template weighs for each unbreakable it
-    ///     would add. Its parts are planned with the spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
+    ///     would add. Until a template that moves has been picked on the level, the more of the level is done the
+    ///     more those that move weigh, and from <see cref="IUnbreakableFormationSettings.MovingGuaranteedFrom" />
+    ///     of it they are drawn first, the rest only if none fits. Its parts are planned with the spot picks the caller gives, so the same template stands somewhere else each time. A template of snakes
     ///     alone is dealt out of the snakes walking instead (<see cref="SnakeDealer" />). Pure: it reads the grid and
     ///     plans, and moves nothing.
     /// </summary>
@@ -27,11 +29,14 @@ namespace BalloonParty.Balloon.Formation
         private readonly SnakeDealer _dealer;
         private readonly List<IWriteableFormationMember> _free = new();
         private readonly List<FormationTemplate> _drawable = new();
+        private readonly List<FormationTemplate> _pool = new();
         private readonly Func<FormationTemplate, float> _weightOf;
 
-        // Set for each pick: the board's count, and how much each unbreakable a template adds multiplies its weight.
+        // Set for each pick: the board's count, how much each unbreakable a template adds multiplies its weight,
+        // and how much more a template that moves weighs.
         private int _onBoard;
         private float _growthPull;
+        private float _movingPull;
 
         internal TemplateSelector()
         {
@@ -72,20 +77,21 @@ namespace BalloonParty.Balloon.Formation
                 }
             }
 
-            // Drawn by weight one at a time, each tried on the board and set aside if it doesn't fit: the same odds
-            // as a pick among those that fit, without trying them all.
             _onBoard = unbreakables.Count;
             _growthPull = settings.GrowthBias * query.ReshapesWithoutGrowth
                           + settings.CompletionBias * query.Completion;
-            while (_drawable.Count > 0)
-            {
-                var index = Mathf.Max(0, _drawable.PickWeightedIndex(_weightOf, random01()));
-                if (TryPlace(grid, _drawable[index], unbreakables, standing, settings, pickIndex, random01, planOut))
-                {
-                    return true;
-                }
+            _movingPull = query.MovedThisLevel ? 0f : settings.MovingPity * query.Completion;
 
-                _drawable.RemoveAt(index);
+            // Past the guarantee a template that moves goes first; the rest only when none of those fits.
+            if (MovingDue(query, settings) && TryDraw(true, grid, unbreakables, standing, settings, pickIndex,
+                    random01, planOut))
+            {
+                return true;
+            }
+
+            if (TryDraw(false, grid, unbreakables, standing, settings, pickIndex, random01, planOut))
+            {
+                return true;
             }
 
             return standingMatches
@@ -104,10 +110,48 @@ namespace BalloonParty.Balloon.Formation
                    && total - onBoard <= query.MaxCalls;
         }
 
-        // A template's own weight, times the pull toward growth for each unbreakable it adds to the board.
+        private static bool MovingDue(TemplateQuery query, IUnbreakableFormationSettings settings)
+        {
+            var from = settings.MovingGuaranteedFrom;
+            return !query.MovedThisLevel && from > 0f && query.Completion >= from;
+        }
+
+        // A template's own weight, times the pull toward growth for each unbreakable it adds to the board, and the
+        // pull toward one that moves.
         private float WeightOf(FormationTemplate template)
         {
-            return template.Weight * (1f + _growthPull * (template.Total - _onBoard));
+            var weight = template.Weight * (1f + _growthPull * (template.Total - _onBoard));
+            return template.Moves ? weight * (1f + _movingPull) : weight;
+        }
+
+        // Drawn by weight one at a time, each tried on the board and set aside if it doesn't fit: the same odds as a
+        // pick among those that fit, without trying them all. With movingOnly, only the templates that move.
+        private bool TryDraw(
+            bool movingOnly, SlotGrid grid, IReadOnlyList<IWriteableFormationMember> unbreakables,
+            IReadOnlyList<StandingFormation> standing, IUnbreakableFormationSettings settings,
+            Func<int, int> pickIndex, Func<float> random01, TemplatePlan planOut)
+        {
+            _pool.Clear();
+            for (var i = 0; i < _drawable.Count; i++)
+            {
+                if (!movingOnly || _drawable[i].Moves)
+                {
+                    _pool.Add(_drawable[i]);
+                }
+            }
+
+            while (_pool.Count > 0)
+            {
+                var index = Mathf.Max(0, _pool.PickWeightedIndex(_weightOf, random01()));
+                if (TryPlace(grid, _pool[index], unbreakables, standing, settings, pickIndex, random01, planOut))
+                {
+                    return true;
+                }
+
+                _pool.RemoveAt(index);
+            }
+
+            return false;
         }
 
         private bool TryPlace(

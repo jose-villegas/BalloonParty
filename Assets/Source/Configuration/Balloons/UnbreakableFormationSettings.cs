@@ -92,6 +92,15 @@ namespace BalloonParty.Configuration.Balloons
                  "0 = the level's completion makes no difference.")]
         [SerializeField] [Min(0f)] private float _completionBias = 1f;
 
+        [Tooltip("How much the level's completion favours a template that moves (a snake, ring, spinner, hinge or " +
+                 "spinning cross) while none has been picked on the level yet: it weighs (1 + this × completion) " +
+                 "times its weight. At 2, halfway through a level it is twice as likely. 0 = no pull.")]
+        [SerializeField] [Min(0f)] private float _movingPity = 2f;
+
+        [Tooltip("The level's completion, 0 to 1, from which a reshape takes a template that moves if none has " +
+                 "been picked on the level yet and one fits the board. 0 = no guarantee.")]
+        [SerializeField] [Range(0f, 1f)] private float _movingGuaranteedFrom = 0.8f;
+
         public bool Enabled => _enabled;
         public bool ToughSnakes => _toughSnakes;
         public float BeatSeconds => Mathf.Max(0.1f, _beatSeconds);
@@ -108,6 +117,8 @@ namespace BalloonParty.Configuration.Balloons
         public int TurnReverseEveryCycles => Mathf.Max(0, _turnReverseEveryCycles);
         public float GrowthBias => Mathf.Max(0f, _growthBias);
         public float CompletionBias => Mathf.Max(0f, _completionBias);
+        public float MovingPity => Mathf.Max(0f, _movingPity);
+        public float MovingGuaranteedFrom => Mathf.Clamp01(_movingGuaranteedFrom);
         public IReadOnlyList<FormationTemplate> Templates => _templates;
     }
 }
