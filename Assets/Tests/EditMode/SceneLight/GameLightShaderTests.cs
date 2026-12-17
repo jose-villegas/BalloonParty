@@ -185,6 +185,9 @@ namespace BalloonParty.Tests.SceneLight
             _scene = LightPictures.SceneCopy(Size, Size, Sky, block, alphaZeroBlock ? Rect.zero : Middle);
             _gather.SetFloat("_TapStepScale", Reach / 8f / ViewHeight);
             _gather.SetFloat("_TapAspect", 1f);
+            _gather.SetFloat("_SideAspect", 1f);
+            _gather.SetVector("_LightMin", new Vector4(-2f, -2f));
+            _gather.SetVector("_LightSize", new Vector4(4f, 4f));
             _gather.SetFloat("_TapDecay", 0.8f);
             _gather.SetFloat("_TapStart", 1f);
             _gather.SetFloat("_MipSpread", 0.3f);
@@ -199,6 +202,10 @@ namespace BalloonParty.Tests.SceneLight
         {
             LightPictures.Fill(_frame, new Color(grey, grey, grey));
             _overlay.SetTexture("_LightTex", _light);
+
+            // A blit's quad stands from 0 to 1 in the world.
+            _overlay.SetVector("_LightMin", Vector4.zero);
+            _overlay.SetVector("_LightSize", Vector4.one);
             _overlay.SetColor("_AmbientColor", ambient);
             _overlay.SetFloat("_MagnitudeRef", 1f);
             Graphics.Blit(null, _frame, _overlay, 0);

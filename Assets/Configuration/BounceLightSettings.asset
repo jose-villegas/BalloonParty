@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fec8e2d924384eeb8157fe09b97a67ca, type: 3}
   m_Name: BounceLightSettings
   m_EditorClassIdentifier: Baiyuandian.BounceLight::Baiyuandian.BounceLight.BounceLightSettings
+  _movingCamera: 0
+  _margin: 1.5
   _texelsPerUnit: 16
   _colorDownscale: 2
   _fieldFrameInterval: 1
@@ -32,5 +34,6 @@ MonoBehaviour:
   _secondaryBounceWeight: 0.5
   _gatherShader: {fileID: 4800000, guid: 8a14fe89476c045b294beadef2be1e12, type: 3}
   _overlayShader: {fileID: 4800000, guid: 93bf1f4f895d74648adb05d6b926be02, type: 3}
+  _captureTexelsPerUnit: 24
   _captureDownscale: 7
   _captureFrameInterval: 1

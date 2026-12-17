@@ -66,7 +66,7 @@ uses none of the game's libraries (VContainer, UniRx, UniTask). What is the game
 |---|---|
 | The container | The light is components on the camera and a plain C# class; the game registers them |
 | The palette | Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag |
-| The view's size | A value passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. Measuring a camera is Phase 3's component |
+| The light's area | A rectangle passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. The settings' Moving Camera is off |
 | The graphics quality | Plain multipliers for resolution and refresh |
 | Clouds, meadow, and the balloons' night colours in the shaders | Hooks, below |
 | The day cycle and the shield-flash curve | They have a settings asset of the game's; the light has its own |
@@ -87,8 +87,6 @@ This game has one still camera and one colour setup. Most 2D games don't.
 
 | Gap | Why | Fix |
 |---|---|---|
-| **A moving camera** | The field is a rectangle centred on the world origin, and the bounce light uses the previous frame's copy, so scrolling would slide the light off its objects | The field follows the camera in whole-texel steps. Each copy remembers the area it covers, with a margin, and the overlay samples it by world position, so a late copy still lines up |
-| **More lights than the 32 drawn** | They are taken in the order they were turned on, so far lamps can use up the places of the near ones | Skip a light that doesn't reach the field's area before counting |
 | **Linear colour** | The game is in Gamma; new projects start in Linear | Create the textures for the active colour space, send the lights' colours converted as the main light's is, and tune defaults in both |
 | **Same reach in both quality modes** | The step between samples assumes 8 of them, and the low-cost mode takes 5, so it reaches about two thirds as far (0.42 against 0.67 world units at this game's settings) | Set the step from the number of samples taken |
 | **HDR glow** | The copy is 8-bit, so a light brighter than white bounces as white | An optional HDR copy, with coverage still in alpha |
@@ -172,7 +170,12 @@ under `testables`, so its tests run with the game's.
 
 ### Phase 3: make it work for other games
 
-Build the fixes in *Missing for other games*, in that order. The components:
+**Built so far**, in version 0.2.0: a camera that scrolls, zooms and rolls
+(the field, the copy and the bounce cover the view and a margin in steps of 16 texels, and everything is read by its
+place in the world), lights out of view left out before the 32 are counted, and a mirror-ball reflection with its
+shader. The game passes its rectangle with Moving Camera off, and its still pictures are unchanged.
+
+Build the rest of the fixes in *Missing for other games*, in that order. The components:
 
 | Component | Goes on | Job |
 |---|---|---|

@@ -32,7 +32,9 @@ namespace BalloonParty.Display
         void ITickable.Tick()
         {
             _field.RefreshScale = _quality.Tier.RefreshScale;
-            _field.Tick(_display.ViewSize(), Time.deltaTime, Time.unscaledDeltaTime);
+            // The view at rest, not the camera's: the cinematic zooms that, and another size builds the field again.
+            var view = _display.ViewSize();
+            _field.Tick(new Rect(view * -0.5f, view), Time.deltaTime, Time.unscaledDeltaTime);
         }
 
         void ICadencedEffect.ApplyPhaseOffset(float offset01)

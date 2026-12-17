@@ -39,6 +39,13 @@ namespace BalloonParty.Tests.SceneLight
             Assert.That(_settings.GatherShader.keywordSpace.FindKeyword("BL2D_LOW_QUALITY").isValid, Is.True);
         }
 
+        // The game's camera never scrolls, and a moving one's margin would draw a copy half as large again.
+        [Test]
+        public void TheCamera_IsOneThatNeverMoves()
+        {
+            Assert.That(_settings.MovingCamera, Is.False);
+        }
+
         // The generic shaders run without the game's rules (the meadow, the cloud gate, the cap on a balloon's lift)
         // and look right in a still, so only the names show that these are the game's.
         [Test]
