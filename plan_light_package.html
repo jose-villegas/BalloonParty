@@ -157,7 +157,7 @@ What the game needs of it</h3>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">The palette   </td><td class="markdownTableBodyNone">Each light has a colour, and an optional tag from 0 to 15 for shaders that ignore some lights. The game passes the palette colour and uses the index as the tag    </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">The view's size   </td><td class="markdownTableBodyNone">A value passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. Measuring a camera is Phase 3's component    </td></tr>
+<td class="markdownTableBodyNone">The light's area   </td><td class="markdownTableBodyNone">A rectangle passed each frame: the view at rest, because the level-up cinematic zooms the camera and another size builds the field again. The settings' Moving Camera is off    </td></tr>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone">The graphics quality   </td><td class="markdownTableBodyNone">Plain multipliers for resolution and refresh    </td></tr>
 <tr class="markdownTableRowOdd">
@@ -175,10 +175,6 @@ Missing for other games</h3>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Gap   </th><th class="markdownTableHeadNone">Why   </th><th class="markdownTableHeadNone">Fix    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone"><b>A moving camera</b>   </td><td class="markdownTableBodyNone">The field is a rectangle centred on the world origin, and the bounce light uses the previous frame's copy, so scrolling would slide the light off its objects   </td><td class="markdownTableBodyNone">The field follows the camera in whole-texel steps. Each copy remembers the area it covers, with a margin, and the overlay samples it by world position, so a late copy still lines up    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><b>More lights than the 32 drawn</b>   </td><td class="markdownTableBodyNone">They are taken in the order they were turned on, so far lamps can use up the places of the near ones   </td><td class="markdownTableBodyNone">Skip a light that doesn't reach the field's area before counting    </td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><b>Linear colour</b>   </td><td class="markdownTableBodyNone">The game is in Gamma; new projects start in Linear   </td><td class="markdownTableBodyNone">Create the textures for the active colour space, send the lights' colours converted as the main light's is, and tune defaults in both    </td></tr>
 <tr class="markdownTableRowEven">
@@ -247,7 +243,8 @@ Phase 2: move it out</h3>
 <p><b>To change the light</b>, clone the package beside this repository, point the manifest's line at it (<code>"file:../../bounce-light-2d"</code>, from the main checkout) while working, then push, tag, and pin the new tag.</p>
 <h3><a class="anchor" id="autotoc_md868"></a>
 Phase 3: make it work for other games</h3>
-<p>Build the fixes in <em>Missing for other games</em>, in that order. The components:</p>
+<p><b>Built so far</b>, in version 0.2.0: a camera that scrolls, zooms and rolls (the field, the copy and the bounce cover the view and a margin in steps of 16 texels, and everything is read by its place in the world), lights out of view left out before the 32 are counted, and a mirror-ball reflection with its shader. The game passes its rectangle with Moving Camera off, and its still pictures are unchanged.</p>
+<p>Build the rest of the fixes in <em>Missing for other games</em>, in that order. The components:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">Component   </th><th class="markdownTableHeadNone">Goes on   </th><th class="markdownTableHeadNone">Job    </th></tr>
