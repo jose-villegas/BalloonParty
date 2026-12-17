@@ -9,7 +9,8 @@ namespace BalloonParty.Configuration.Balloons
     ///     One formation of a <see cref="FormationTemplate" />: a shape and how long it is. A tube's length is the
     ///     length of each of its two lines, so it takes twice that many members; a cross's is that of
     ///     each of its two lines, which share their middle; a slider's is its width, and it takes that times its
-    ///     height; every other shape takes its length.
+    ///     height; a propeller's or a boomerang's is each arm's, and it takes its arms and the member they turn
+    ///     about; every other shape takes its length.
     /// </summary>
     [Serializable]
     public struct FormationPart
@@ -21,7 +22,8 @@ namespace BalloonParty.Configuration.Balloons
         [SerializeField] private FormationShape _shape;
 
         [Tooltip("Members, or for a tube the length of each of its two lines, or for a cross the length of each " +
-                 "of its two lines (odd: they share their middle; a spinning cross 3 or 5).")]
+                 "of its two lines (odd: they share their middle; a spinning cross 3 or 5), or for a propeller " +
+                 "or a boomerang the length of each arm (1 or 2).")]
         [SerializeField] [Min(1)] private int _length;
 
         [Tooltip("A tube that starts where the tube part before it ends, its lines continuing that one's: the " +
@@ -52,12 +54,14 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Whether it walks, turns or slides while it stands, rather than holding still till the next reshape.</summary>
         internal bool Moves => _shape is FormationShape.Snake or FormationShape.Ring or FormationShape.Spinner
             or FormationShape.Hinge or FormationShape.SpinningCross or FormationShape.SpinningTube
-            or FormationShape.Slider;
+            or FormationShape.Slider or FormationShape.Propeller or FormationShape.Boomerang;
         internal int Members => _shape switch
         {
             FormationShape.Tube or FormationShape.SlantedTube or FormationShape.SpinningTube => _length * 2,
             FormationShape.Cross or FormationShape.SpinningCross => (_length * 2) - 1,
             FormationShape.Slider => _length * Height,
+            FormationShape.Propeller => (_length * 3) + 1,
+            FormationShape.Boomerang => (_length * 2) + 1,
             _ => _length,
         };
 

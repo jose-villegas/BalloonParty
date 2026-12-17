@@ -39,6 +39,12 @@ namespace BalloonParty.Balloon.Formation
         // The line (FormationSpinner.Axes) a still cross starts from, the south-east one, so its two are the diagonals.
         private const int DiagonalAxis = 1;
 
+        // A propeller's three arms stand a third of a turn apart, a boomerang's two a sixth.
+        private const int PropellerArms = 3;
+        private const int PropellerArmsApart = 2;
+        private const int BoomerangArms = 2;
+        private const int BoomerangArmsApart = 1;
+
         // Hex directions (HexCoordinates.Step) in the order a cover takes them: below, the sides, above. The two
         // orders differ only in which of a pair comes first, so a cover with an odd count tries both.
         private static readonly int[][] CoverOrders =
@@ -84,9 +90,9 @@ namespace BalloonParty.Balloon.Formation
         internal Vector2Int? CoveredHost { get; private set; }
 
         /// <summary>
-        ///     The slot the last plan's ring, spinner, spinning cross, spinning tube or hinge turns about (a hinge's
-        ///     pivot, a spinning tube's the middle slot of its free line); null after any other shape, or a plan
-        ///     that found no spot.
+        ///     The slot the last plan's turning shape (<see cref="FormationTurner.TurnsOnBeat" />) turns about: a
+        ///     hinge's pivot, a spinning tube's the middle slot of its free line, a ring's centre, any other's middle
+        ///     member; null after any other shape, or a plan that found no spot.
         /// </summary>
         internal Vector2Int? TurnCentre { get; private set; }
 
@@ -197,7 +203,8 @@ namespace BalloonParty.Balloon.Formation
         // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
         // side of its middle, a hinge is its pivot and one to three out, a cover fits round its host, a tube is two
         // lines, a spinning one of 2 to 4 (longer has room to turn in too few places), a cross two odd diagonals
-        // sharing their middle (5, 9, ...), a spinning one only as far out as a spinner reaches. A template's count
+        // sharing their middle (5, 9, ...), a spinning one only as far out as a spinner reaches, as is a
+        // propeller (4 or 7) and a boomerang (3 or 5), each its arms and the member they turn about. A template's count
         // is the catalog's own word: only the wall check keeps a long row from spanning the board.
         internal static bool TakesCount(FormationShape shape, int count)
         {
@@ -213,6 +220,10 @@ namespace BalloonParty.Balloon.Formation
                 FormationShape.Cross => count >= 5 && (count - 1) % 4 == 0,
                 FormationShape.SpinningCross => count >= 5 && (count - 1) % 4 == 0
                                                 && ArmOf(shape, count) <= FormationSpinner.Reach,
+                FormationShape.Propeller => count >= 4 && (count - 1) % 3 == 0
+                                            && ArmOf(shape, count) <= FormationSpinner.Reach,
+                FormationShape.Boomerang => count >= 3 && count % 2 == 1
+                                            && ArmOf(shape, count) <= FormationSpinner.Reach,
                 _ => count >= 1,
             };
         }
@@ -234,10 +245,28 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        // How far out from the middle a spinner's or a cross's members stand.
+        // How far out from the middle a spinner's, a cross's, a propeller's or a boomerang's members stand.
         private static int ArmOf(FormationShape shape, int count)
         {
-            return shape == FormationShape.Spinner ? count / 2 : (count - 1) / 4;
+            return shape switch
+            {
+                FormationShape.Spinner => count / 2,
+                FormationShape.Propeller => (count - 1) / 3,
+                FormationShape.Boomerang => (count - 1) / 2,
+                _ => (count - 1) / 4,
+            };
+        }
+
+        // The ways a shape turning about a centre can lie: a line or a cross looks the same half a turn round, so
+        // three; a propeller a third of a turn round, so two; a boomerang points any of six ways.
+        private static int LiesOf(FormationShape shape)
+        {
+            return shape switch
+            {
+                FormationShape.Boomerang => HexCoordinates.Directions,
+                FormationShape.Propeller => HexCoordinates.Directions / PropellerArms,
+                _ => FormationSpinner.Axes,
+            };
         }
 
         // The wall as it will stand once the earlier parts are in: their unbreakables off the slots they leave, onto
@@ -285,7 +314,8 @@ namespace BalloonParty.Balloon.Formation
             {
                 _layout.KeepDisc(grid, anchor, 1);
             }
-            else if (shape is FormationShape.Spinner or FormationShape.SpinningCross)
+            else if (shape is FormationShape.Spinner or FormationShape.SpinningCross or FormationShape.Propeller
+                     or FormationShape.Boomerang)
             {
                 _layout.KeepDisc(grid, anchor, ArmOf(shape, count));
             }
@@ -330,6 +360,8 @@ namespace BalloonParty.Balloon.Formation
                     break;
                 case FormationShape.Spinner:
                 case FormationShape.SpinningCross:
+                case FormationShape.Propeller:
+                case FormationShape.Boomerang:
                     CollectSpinnerSpots(grid, shape, candidates, count, lastRow, anchor);
                     break;
                 case FormationShape.Hinge:
@@ -397,8 +429,9 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // One spot for a centre the spinner can turn all the way round: the cheapest of the three lines through
-        // it, or of a spinning cross's three pairs of them. One for each line would fill the few cheapest spots with one centre's three, and the pick among
-        // them would nearly always stand the spinner in the same place.
+        // it, of a spinning cross's three pairs of them, of a propeller's ways, or of the six ways a boomerang
+        // points. One for each would fill the few cheapest spots with one centre's, and the pick among them would
+        // nearly always stand the spinner in the same place.
         private void CollectSpinnerSpots(
             SlotGrid grid, FormationShape shape, IReadOnlyList<IWriteableFormationMember> candidates, int count,
             int lastRow, Vector2Int centre)
@@ -410,7 +443,7 @@ namespace BalloonParty.Balloon.Formation
             }
 
             var first = _spots.Count;
-            for (var axis = 0; axis < FormationSpinner.Axes; axis++)
+            for (var axis = 0; axis < LiesOf(shape); axis++)
             {
                 if (BuildSlots(grid, shape, centre, count, lastRow, axis))
                 {
@@ -872,6 +905,14 @@ namespace BalloonParty.Balloon.Formation
 
                     break;
 
+                case FormationShape.Propeller:
+                    AddArmSlots(anchor, ArmOf(shape, count), variant, PropellerArms, PropellerArmsApart);
+                    break;
+
+                case FormationShape.Boomerang:
+                    AddArmSlots(anchor, ArmOf(shape, count), variant, BoomerangArms, BoomerangArmsApart);
+                    break;
+
                 case FormationShape.Hinge:
                     // The pivot, then the line out from it along the arc's start direction.
                     for (var i = 0; i < count; i++)
@@ -929,6 +970,20 @@ namespace BalloonParty.Balloon.Formation
             }
 
             return true;
+        }
+
+        // The member turned about, then arms arms of arm members each, the first along variant and each next apart
+        // sixths of a turn clockwise of the one before.
+        private void AddArmSlots(Vector2Int centre, int arm, int variant, int arms, int apart)
+        {
+            _slots.Add(centre);
+            for (var a = 0; a < arms; a++)
+            {
+                for (var i = 1; i <= arm; i++)
+                {
+                    _slots.Add(FormationSpinner.Out(centre, variant + (a * apart), i));
+                }
+            }
         }
 
         // The line through the shared middle along axis from end to end, then the arms of the next line clockwise.

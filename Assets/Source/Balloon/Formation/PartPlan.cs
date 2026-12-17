@@ -18,7 +18,8 @@ namespace BalloonParty.Balloon.Formation
         internal FormationPart Part { get; set; }
 
         /// <summary>
-        ///     The slot a ring, spinner, spinning cross, spinning tube or hinge turns about; null for any other shape.
+        ///     The slot a turning shape (<see cref="FormationTurner.TurnsOnBeat" />) turns about; null for any other
+        ///     shape.
         /// </summary>
         internal Vector2Int? TurnCentre { get; set; }
 

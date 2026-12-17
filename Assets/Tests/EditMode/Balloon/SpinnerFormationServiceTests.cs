@@ -312,6 +312,73 @@ namespace BalloonParty.Tests.Balloon
             }
         }
 
+        [TestCase((int)FormationShape.Propeller, 1)]
+        [TestCase((int)FormationShape.Propeller, 2)]
+        [TestCase((int)FormationShape.Boomerang, 1)]
+        [TestCase((int)FormationShape.Boomerang, 2)]
+        public void APropellerOrBoomerang_FormsWhereItsUnbreakablesStand_AndTurnsOnEveryBeatAboutItsHub(
+            int shapeId, int arm)
+        {
+            var shape = (FormationShape)shapeId;
+            FormArms(shape, arm);
+            var formation = _service.Formations.Single();
+            var centre = formation.TurnCentre;
+            Assert.AreEqual(shape, formation.Shape);
+            Assert.AreEqual(_unbreakables.Count, formation.MemberList.Count);
+            Assert.IsTrue(_service.HasTurningFormation, "one standing alone still wants its beat");
+            var hub = _unbreakables.SingleOrDefault(u => u.SlotIndex.Value == centre);
+            Assert.IsNotNull(hub, "a member stands on the centre");
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+
+            for (var turns = 1; turns <= 6; turns++)
+            {
+                _service.TurnOnTheBeat(Relocate);
+
+                CollectionAssert.AreEqual(
+                    start.Select(s => HexCoordinates.Rotate(s, centre, turns)), _unbreakables.Select(u => u.SlotIndex.Value),
+                    "after " + turns + " turns");
+                Assert.IsTrue(_unbreakables.All(u => _grid.At(u.SlotIndex.Value) == u));
+                Assert.AreEqual(centre, hub.SlotIndex.Value, "the hub never moves");
+            }
+        }
+
+        [TestCase((int)FormationShape.Propeller)]
+        [TestCase((int)FormationShape.Boomerang)]
+        public void APropellerOrBoomerang_TurnsTheOtherWayOnTheReverseCycle(int shapeId)
+        {
+            var shape = (FormationShape)shapeId;
+            FormArms(shape, 1);
+            var formation = _service.Formations.Single();
+            var centre = formation.TurnCentre;
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+            Arrange();
+            Arrange();
+            Assert.IsTrue(formation.Clockwise, "cycles 2 and 3 of every 4");
+
+            Arrange();
+
+            Assert.IsFalse(formation.Clockwise, "cycle 4 turns it round");
+            _service.TurnOnTheBeat(Relocate);
+            CollectionAssert.AreEqual(
+                start.Select(s => HexCoordinates.Rotate(s, centre, -1)), _unbreakables.Select(u => u.SlotIndex.Value));
+        }
+
+        [Test]
+        public void APropellerWithAnArmBlockedBothWays_MissesTheBeat_AndKeepsItsSlots()
+        {
+            FormArms(FormationShape.Propeller, 1);
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+            var relocations = _relocations;
+            var centre = _service.Formations.Single().TurnCentre;
+            Outsider(HexCoordinates.Rotate(start[1], centre, 1));
+            Outsider(HexCoordinates.Rotate(start[1], centre, -1));
+
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations, _relocations);
+            CollectionAssert.AreEqual(start, _unbreakables.Select(u => u.SlotIndex.Value));
+        }
+
         [Test]
         public void ASpinner_TurnsTheOtherWayOnTheReverseCycle()
         {
@@ -496,6 +563,24 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(Centre, spinner.TurnCentre);
             Assert.AreEqual(clockwise, spinner.Clockwise);
             return spinner;
+        }
+
+        // Unbreakables standing as a propeller (a hub and three arms, 120 degrees apart) or a boomerang (an apex and
+        // two arms, 60 apart) of the arm length about (3, 3), so the plan costs nothing there.
+        private void FormArms(FormationShape shape, int arm)
+        {
+            var propeller = shape == FormationShape.Propeller;
+            _settings.Catalog(Template(shape.ToString(), Part(shape, arm)));
+            AddUnbreakables(Centre);
+            for (var a = 0; a < (propeller ? 3 : 2); a++)
+            {
+                for (var distance = 1; distance <= arm; distance++)
+                {
+                    AddUnbreakables(Slot(a * (propeller ? 2 : 1), distance));
+                }
+            }
+
+            Arrange();
         }
 
         // The four slots round (3, 3) a length-two spinning tube's walls stand on when it lies level: its free line

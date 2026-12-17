@@ -202,6 +202,43 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsTrue(FormationSpinner.TryTurn(_grid, centre, _members, true, null, _moves), "a null wall checks nothing");
         }
 
+        // A propeller's arms are 120 degrees apart and a boomerang's 60: turned about the hub or the apex, each member
+        // keeps its distance and the arms keep their angle, and six turns put every member back on its slot.
+        [Test]
+        public void TryTurn_APropellerOrBoomerang_KeepsItsShapeEveryTurn_AndIsBackOnItsSlotsAfterSix(
+            [Values(true, false)] bool propeller, [Values(1, 2)] int arm, [Values(true, false)] bool clockwise)
+        {
+            AddMember(Centre);
+            AddArms(propeller ? 3 : 2, propeller ? 2 : 1, arm);
+            var start = _members.Select(m => m.SlotIndex.Value).ToList();
+            var distances = start.Select(s => HexCoordinates.Distance(Centre, s)).ToList();
+            var turn = clockwise ? 1 : -1;
+
+            for (var turns = 1; turns <= 6; turns++)
+            {
+                Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, clockwise, null, _moves), "turn " + turns);
+                Assert.AreEqual(_members.Count - 1, _moves.Count, "every member but the hub");
+                Apply(_moves);
+
+                var now = _members.Select(m => m.SlotIndex.Value).ToList();
+                Assert.AreEqual(Centre, now[0], "the hub stays");
+                CollectionAssert.AreEqual(distances, now.Select(s => HexCoordinates.Distance(Centre, s)).ToList());
+                CollectionAssert.AreEqual(start.Select(s => HexCoordinates.Rotate(s, Centre, turns * turn)), now);
+                var directions = now.Skip(1).Select(s => Locate(s).direction).Distinct().ToList();
+                Assert.AreEqual(propeller ? 3 : 2, directions.Count, "one direction per arm");
+                foreach (var a in directions)
+                {
+                    foreach (var other in directions.Where(d => d != a))
+                    {
+                        var gap = (other - a + 6) % 6;
+                        Assert.IsTrue(propeller ? gap is 2 or 4 : gap is 1 or 5, "the arms keep their angle");
+                    }
+                }
+            }
+
+            CollectionAssert.AreEqual(start, _members.Select(m => m.SlotIndex.Value).ToList());
+        }
+
         [Test]
         public void TryTurn_MembersPivotOnTheCentre_AndTheBalloonsTheyTradeWithGoStraight()
         {
@@ -529,6 +566,18 @@ namespace BalloonParty.Tests.Balloon
             var balloon = new BalloonModel();
             _grid.Place(balloon, null, slot);
             return balloon;
+        }
+
+        // Arms of the given length out from the centre, the first along direction 0 and each next apart directions on.
+        private void AddArms(int arms, int apart, int arm)
+        {
+            for (var a = 0; a < arms; a++)
+            {
+                for (var distance = 1; distance <= arm; distance++)
+                {
+                    AddMember(Along(Centre, a * apart, distance));
+                }
+            }
         }
 
         // From one end to the other along the axis: arm members on the far side, the middle one, arm on the near side.

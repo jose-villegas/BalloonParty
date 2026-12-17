@@ -49,6 +49,12 @@ namespace BalloonParty.Balloon.Formation
         SpinningTube,
         // A block of its length across by its height down one diagonal that slides one slot a beat along a row
         // or a diagonal, its travel of steps one way and as many back (FormationSlider).
-        Slider
+        Slider,
+        // Three arms of the same length from a hub member, a third of a turn apart, turning 60° about the hub on
+        // every beat as a spinner does.
+        Propeller,
+        // Two arms of the same length from the member at its point, 60° apart, turning about that point on every
+        // beat as a spinner does.
+        Boomerang
     }
 }

@@ -392,7 +392,7 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        // A ring, spinner, spinning cross or spinning tube turns about the slot its part was planned round, either
+        // A shape that turns about a centre turns about the slot its part was planned round, either
         // way. A hinge stands at the start of its arc, so it swings clockwise first, unless it turns all the way
         // round.
         private void StartTurning(StandingFormation formation, PartPlan part)

@@ -238,7 +238,8 @@ namespace BalloonParty.Balloon.Formation
         }
 
         /// <summary>
-        ///     Every ring, spinner, spinning cross, spinning tube, hinge and slider moves once, the way it is going.
+        ///     Every formation the turner moves (<see cref="FormationTurner.MovesOnBeat" />) moves once, the way it
+        ///     is going.
         ///     A ring's members each go to the next of its centre's neighbours; a spinner's, a cross's and a tube's
         ///     go 60° round their centre, a hinge's round its pivot, swinging back at the ends of its arc; a
         ///     slider's slide one slot along its travel, back at its ends. A balloon in the way

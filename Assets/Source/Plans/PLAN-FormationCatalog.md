@@ -248,6 +248,12 @@ level deals.
 | Chevron | Slanted tube 3, Slanted tube 3 joined (and its corner) | 14 | Sky, Water | 5 |
 | S-bend | Slanted tube 2, 1 and 2, each joined to the last (and their corners) | 14 | Sky, Water | 5 |
 | Chimney | Slanted tube 5 | 10 | Sky, Water | 5 |
+| Small propeller | Propeller 1 | 4 | Sky | 5 |
+| Propeller | Propeller 2 | 7 | Sky, Water | 5 |
+| Small boomerang | Boomerang 1 | 3 | Sky | 5 |
+| Boomerang | Boomerang 2 | 5 | Sky, Water | 5 |
+| Twin boomerangs | 2 × Boomerang 1 | 6 | Sky, Water | 5 |
+| Propeller and boomerang | Propeller 2, Boomerang 1 | 10 | Sky, Water | 5 |
 
 ## 9. Code
 
@@ -307,7 +313,8 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 10. **A formation that moves on every level** (2026-12-17): a pull toward the templates that move that grows with
     the level's completion until one is picked, and from 80% of the level one for certain when one fits
     (section 3).
-11. **Sliders, spinning tubes and long tunnels** (2026-12-17), favouring formations that move (section 12).
+11. **Sliders, spinning tubes and long tunnels** (2026-12-17), favouring formations that move, and of the
+    other moving shapes drawn with them, the propeller and the boomerang (section 12).
 
 Still open:
 
@@ -316,9 +323,9 @@ Still open:
   calls are not eased by the player's need. Whether a template's calls should be (fewer called at the last
   heart) is for the pace phase.
 
-## 12. Sliders, spinning tubes and long tunnels
+## 12. Sliders, spinning tubes, long tunnels, propellers and boomerangs
 
-Three additions, the first two of them formations that move. Like every shape, a template names only their
+Five additions, all but the tunnels formations that move. Like every shape, a template names only their
 make-up: where each stands, which way it leans and which way it first goes are found on the board at each
 reshape, among the spots that fit.
 
@@ -343,5 +350,10 @@ reshape, among the spots that fit.
   stair (slant, level, slant the same way) does not, as its third tube's free line runs into the second's
   wall.
 
-Not built: the propeller, boomerang, gear, carousel and pulse drawn alongside these on 2026-12-17, for the
-owner to choose among.
+- **Propeller** (`FormationShape.Propeller`): three arms of one or two members, a third of a turn apart, from
+  a hub member, turning about the hub as a spinner does. **Boomerang** (`FormationShape.Boomerang`): two arms of
+  one or two, 60° apart, from the member at its point, turning about that member. Both are spinners in every
+  other rule (`FormationSpinner`'s centre rule and turn, the disc kept clear, the turn-back beat); a template
+  pairs a two-arm one with a one-arm one, as two discs of two fit the board in very few places.
+
+The gear, carousel and pulse drawn alongside these were not taken up.

@@ -583,6 +583,18 @@ namespace BalloonParty.Tests.Balloon
         [TestCase((int)FormationShape.SpinningTube, 10, false)]
         [TestCase((int)FormationShape.Slider, 1, true)]
         [TestCase((int)FormationShape.Slider, 6, true)]
+        [TestCase((int)FormationShape.Propeller, 1, false)]
+        [TestCase((int)FormationShape.Propeller, 3, false)]
+        [TestCase((int)FormationShape.Propeller, 4, true)]
+        [TestCase((int)FormationShape.Propeller, 5, false)]
+        [TestCase((int)FormationShape.Propeller, 7, true)]
+        [TestCase((int)FormationShape.Propeller, 10, false)]
+        [TestCase((int)FormationShape.Boomerang, 1, false)]
+        [TestCase((int)FormationShape.Boomerang, 2, false)]
+        [TestCase((int)FormationShape.Boomerang, 3, true)]
+        [TestCase((int)FormationShape.Boomerang, 4, false)]
+        [TestCase((int)FormationShape.Boomerang, 5, true)]
+        [TestCase((int)FormationShape.Boomerang, 7, false)]
         public void TakesCount_FollowsEachShapesRule(int shape, int count, bool expected)
         {
             Assert.AreEqual(expected, FormationPlanner.TakesCount((FormationShape)shape, count));
@@ -670,16 +682,17 @@ namespace BalloonParty.Tests.Balloon
             }
         }
 
-        // The templates that stand a spinning tube, a slider or a bend are the ones whose room is hard to find: each
+        // The templates that stand a spinning tube, a slider, a propeller, a boomerang or a bend are the ones whose room is hard to find: each
         // must lay out on an empty board whichever of the cheapest spots the caller picks first.
         [Test]
-        public void ShippedCatalog_EveryTemplateWithATurningTubeASliderOrABend_LaysOutWhateverSpotIsPicked(
+        public void ShippedCatalog_EveryTemplateWithATurningTubeASliderAPropellerABoomerangOrABend_LaysOutWhateverSpotIsPicked(
             [Values(0, 2, 5, 11)] int pick)
         {
             var settings = Shipped();
             BuildGrid(6, 11);
             var hard = settings.Templates.Where(t => t.Parts.Any(p =>
-                p.Shape is FormationShape.SpinningTube or FormationShape.Slider || p.Joined)).ToList();
+                p.Shape is FormationShape.SpinningTube or FormationShape.Slider or FormationShape.Propeller
+                    or FormationShape.Boomerang || p.Joined)).ToList();
             Assert.IsNotEmpty(hard);
             foreach (var template in hard)
             {
@@ -888,6 +901,167 @@ namespace BalloonParty.Tests.Balloon
             Assert.Greater(HexCoordinates.Distance(centre, _planner.TurnCentre.Value), 2, "neither turns into the other");
         }
 
+        [TestCase((int)FormationShape.Propeller, 1, 4)]
+        [TestCase((int)FormationShape.Propeller, 2, 7)]
+        [TestCase((int)FormationShape.Boomerang, 1, 3)]
+        [TestCase((int)FormationShape.Boomerang, 2, 5)]
+        public void ArmedPart_TakesItsArmsAndTheMemberTheyTurnAbout_AndMoves(int shapeId, int arm, int members)
+        {
+            var shape = (FormationShape)shapeId;
+            var part = new FormationPart(shape, arm);
+
+            Assert.AreEqual(members, part.Members);
+            Assert.IsTrue(part.Moves);
+            Assert.IsTrue(FormationPlanner.TakesCount(shape, part.Members));
+            Assert.IsTrue(FormationTurner.TurnsOnBeat(shape));
+        }
+
+        [Test]
+        public void Propeller_IsAHubAndThreeArmsAThirdOfATurnApart_ThatTurnAboutTheHub(
+            [Values(1, 2)] int arm)
+        {
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Propeller, arm), free: none));
+
+            var centre = _planner.TurnCentre.Value;
+            var slots = Slots();
+            Assert.AreEqual((3 * arm) + 1, slots.Distinct().Count());
+            Assert.IsTrue(slots.Contains(centre), "the hub");
+            var directions = ArmDirections(centre, slots, arm);
+            Assert.AreEqual(3, directions.Count);
+            Assert.IsTrue(directions.All(d => directions.Contains((d + 2) % 6)), "120 degrees apart");
+            Assert.IsTrue(FormationSpinner.IsCentre(_grid, centre, arm, LastRowOfTheBoard, LastFlatRowOfTheBoard));
+        }
+
+        [Test]
+        public void Boomerang_IsAnApexAndTwoArmsASixthOfATurnApart_ThatTurnAboutTheApex(
+            [Values(1, 2)] int arm)
+        {
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Boomerang, arm), free: none));
+
+            var centre = _planner.TurnCentre.Value;
+            var slots = Slots();
+            Assert.AreEqual((2 * arm) + 1, slots.Distinct().Count());
+            Assert.IsTrue(slots.Contains(centre), "the apex");
+            var directions = ArmDirections(centre, slots, arm);
+            Assert.AreEqual(2, directions.Count);
+            var gap = directions[1] - directions[0];
+            Assert.IsTrue(gap is 1 or 5, "60 degrees apart");
+            Assert.IsTrue(FormationSpinner.IsCentre(_grid, centre, arm, LastRowOfTheBoard, LastFlatRowOfTheBoard));
+        }
+
+        // Unbreakables already standing as a boomerang cost nothing to keep, so each of the six ways it can point is
+        // the cheapest lie for some board: it is not stuck to the three a spinner has.
+        [Test]
+        public void Boomerang_StandingAlready_IsPlannedPointingTheWayItStands([Values(0, 1, 2, 3, 4, 5)] int way)
+        {
+            var centre = new Vector2Int(3, 3);
+            var stood = new[] { centre, FormationSpinner.Out(centre, way, 1), FormationSpinner.Out(centre, way + 1, 1) };
+            AddMembers(stood);
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Boomerang, 1)));
+
+            CollectionAssert.AreEquivalent(stood, Slots());
+            Assert.IsEmpty(_called);
+        }
+
+        [Test]
+        public void Propeller_StandingAlready_IsPlannedWhereItStands([Values(0, 1)] int way)
+        {
+            var centre = new Vector2Int(3, 3);
+            var stood = new[]
+            {
+                centre, FormationSpinner.Out(centre, way, 1), FormationSpinner.Out(centre, way + 2, 1),
+                FormationSpinner.Out(centre, way + 4, 1),
+            };
+            AddMembers(stood);
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Propeller, 1)));
+
+            CollectionAssert.AreEquivalent(stood, Slots());
+            Assert.AreEqual(centre, _planner.TurnCentre.Value);
+        }
+
+        [Test]
+        public void Boomerang_PlannedFromEveryPick_StaysWithinTheBoardItTurnsIn()
+        {
+            _settings.SpotChoices.Returns(12);
+            var none = new List<IWriteableFormationMember>();
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Boomerang, 2), _ => pick, none), $"pick {pick}");
+
+                var centre = _planner.TurnCentre.Value;
+                Assert.IsTrue(FormationSpinner.IsCentre(_grid, centre, 2, LastRowOfTheBoard, LastFlatRowOfTheBoard), $"pick {pick}");
+                Assert.IsTrue(Slots().Contains(centre) && Slots().Count == 5, $"pick {pick}");
+            }
+        }
+
+        [Test]
+        public void Propeller_OnABoardTooNarrowToTurnIn_HasNoSpot_UntilItsArmsAreShorter()
+        {
+            BuildGrid(3, 11);
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Propeller, 2), free: none));
+            Assert.IsNull(_planner.TurnCentre);
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Propeller, 1), free: none));
+        }
+
+        [TestCase((int)FormationShape.Propeller, (int)FormationShape.Propeller, 1, 1)]
+        [TestCase((int)FormationShape.Propeller, (int)FormationShape.Boomerang, 2, 1)]
+        [TestCase((int)FormationShape.Boomerang, (int)FormationShape.Boomerang, 1, 1)]
+        [TestCase((int)FormationShape.Boomerang, (int)FormationShape.Spinner, 2, 1)]
+        [TestCase((int)FormationShape.Propeller, (int)FormationShape.SpinningCross, 1, 1)]
+        public void TwoTurningParts_NeverTurnIntoEachOther(int firstId, int secondId, int arm, int armAfter)
+        {
+            var first = (FormationShape)firstId;
+            var second = (FormationShape)secondId;
+            var none = new List<IWriteableFormationMember>();
+            var secondLength = second is FormationShape.Spinner or FormationShape.SpinningCross ? (2 * armAfter) + 1 : armAfter;
+            Assert.IsTrue(PlanPart(new FormationPart(first, arm), free: none));
+            var centre = _planner.TurnCentre.Value;
+            var firstSlots = Slots();
+
+            Assert.IsTrue(PlanPart(new FormationPart(second, secondLength), free: none));
+
+            Assert.Greater(HexCoordinates.Distance(centre, _planner.TurnCentre.Value), arm + armAfter, "the discs are apart");
+            Assert.IsFalse(Slots().Any(s => firstSlots.Contains(s)), "no slot twice");
+        }
+
+        [Test]
+        public void ShippedCatalog_TheTwoPartTurningTemplates_KeepTheirDiscsApart()
+        {
+            var twoDiscs = Shipped().Templates.Where(t =>
+                t.Parts.Count == 2 && t.Parts.All(p => p.Shape is FormationShape.Propeller or FormationShape.Boomerang)).ToList();
+            Assert.GreaterOrEqual(twoDiscs.Count, 2, "Twin boomerangs, and Propeller and boomerang");
+            var none = new List<IWriteableFormationMember>();
+            for (var pick = 0; pick < 6; pick++)
+            {
+                foreach (var template in twoDiscs)
+                {
+                    _layout.Clear();
+                    _assignments.Clear();
+                    _called.Clear();
+                    Assert.IsTrue(PlanPart(template.Parts[0], _ => pick, none), $"{template.Name}, pick {pick}");
+                    var centre = _planner.TurnCentre.Value;
+                    var first = Slots();
+
+                    Assert.IsTrue(PlanPart(template.Parts[1], _ => 0, none), $"{template.Name}, pick {pick}");
+
+                    Assert.Greater(HexCoordinates.Distance(centre, _planner.TurnCentre.Value),
+                        template.Parts[0].Length + template.Parts[1].Length, $"{template.Name}, pick {pick}");
+                    Assert.AreEqual(template.Total, first.Concat(Slots()).Distinct().Count(),
+                        $"{template.Name}: no slot twice");
+                }
+            }
+        }
+
         [Test]
         public void TwoCovers_NeverStandRoundOneHost()
         {
@@ -1086,6 +1260,31 @@ namespace BalloonParty.Tests.Balloon
         private List<Vector2Int> Slots()
         {
             return _assignments.Select(a => a.Target).Concat(_called).ToList();
+        }
+
+        // The directions from the centre the slots of an armed shape lie in, sorted: each of its arms is arm long.
+        private static List<int> ArmDirections(Vector2Int centre, List<Vector2Int> slots, int arm)
+        {
+            var directions = new List<int>();
+            foreach (var slot in slots.Where(s => s != centre))
+            {
+                Assert.IsTrue(FormationSpinner.TryLocate(centre, slot, arm, out var direction, out _), "on a line out from the hub");
+                if (!directions.Contains(direction))
+                {
+                    directions.Add(direction);
+                }
+            }
+
+            foreach (var direction in directions)
+            {
+                for (var i = 1; i <= arm; i++)
+                {
+                    Assert.IsTrue(slots.Contains(FormationSpinner.Out(centre, direction, i)), "each arm is unbroken");
+                }
+            }
+
+            directions.Sort();
+            return directions;
         }
 
         // Splits a tube's slots into its two lines: slots a step apart are on one line.

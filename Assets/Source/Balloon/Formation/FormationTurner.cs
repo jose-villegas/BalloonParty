@@ -7,7 +7,7 @@ using BalloonParty.Slots.Grid;
 namespace BalloonParty.Balloon.Formation
 {
     /// <summary>
-    ///     Turns a ring, a spinner, a spinning cross or a spinning tube once about its centre
+    ///     Turns a shape that turns about a centre (<see cref="TurnsOnBeat" />) once about it
     ///     (<see cref="FormationRing" />, <see cref="FormationSpinner" />), or a hinge about its pivot, back and
     ///     forth across its arc (<see cref="FormationHinge" />); slides a slider one slot, back and forth along its
     ///     travel (<see cref="FormationSlider" />); and turns every one of them but the hinges and sliders the other
@@ -34,7 +34,8 @@ namespace BalloonParty.Balloon.Formation
         internal static bool TurnsOnBeat(FormationShape shape)
         {
             return shape is FormationShape.Ring or FormationShape.Spinner or FormationShape.Hinge
-                or FormationShape.SpinningCross or FormationShape.SpinningTube;
+                or FormationShape.SpinningCross or FormationShape.SpinningTube or FormationShape.Propeller
+                or FormationShape.Boomerang;
         }
 
         // The shapes Turn moves on the beat: those that turn, and sliders.
@@ -90,8 +91,8 @@ namespace BalloonParty.Balloon.Formation
         }
 
         // Turning back has a beat of its own, one for the whole board: every TurnReverseEveryCycles cycles, every
-        // ring, spinner, spinning cross and spinning tube standing turns the other way, together. A hinge and a
-        // slider go back at the ends of their travel instead, unless the hinge turns all the way round.
+        // formation standing that turns about a centre turns the other way, together. A hinge and a slider go back
+        // at the ends of their travel instead, unless the hinge turns all the way round.
         internal void TurnBackOnTheBeat(int cycles)
         {
             var every = _settings.TurnReverseEveryCycles;

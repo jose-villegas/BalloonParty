@@ -1089,6 +1089,90 @@ MonoBehaviour:
       _fromLevel: 5
       _toLevel: 0
       _weight: 1
+    - _name: Small propeller
+      _parts:
+      - _shape: 14
+        _length: 1
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 1
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Propeller
+      _parts:
+      - _shape: 14
+        _length: 2
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Small boomerang
+      _parts:
+      - _shape: 15
+        _length: 1
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 1
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Boomerang
+      _parts:
+      - _shape: 15
+        _length: 2
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Twin boomerangs
+      _parts:
+      - _shape: 15
+        _length: 1
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      - _shape: 15
+        _length: 1
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
+    - _name: Propeller and boomerang
+      _parts:
+      - _shape: 14
+        _length: 2
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      - _shape: 15
+        _length: 1
+        _joined: 0
+        _swing: 1
+        _height: 1
+        _slidesDiagonally: 0
+      _scenarios: 5
+      _fromLevel: 5
+      _toLevel: 0
+      _weight: 1
     _growthBias: 0.25
     _completionBias: 1
     _movingPity: 2
