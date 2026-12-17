@@ -528,9 +528,10 @@ const fruit = FRUIT.map(([name, x, w, bottom, flip, rot]) => {
 });
 // How the fruit comes in: each let go from a height of its own between the two above where it rests, all falling at
 // one gravity (frame units per ms squared), so the higher ones land later and bounce higher; keeping this much of its
-// speed at each bounce, and fading in over the first of the fall; let go `apart` ms after the one before it; its
-// shadow's fade and spread as BIRD_SHADOW's.
-const FRUIT_DROP = { apart: 92, heights: [120, 290], gravity: 0.0045, keep: 0.55, fadeIn: 150,
+// speed at each bounce; let go `apart` ms after the one before it; its shadow's fade and spread as BIRD_SHADOW's. Each
+// fades in over `fadeIn` ms, however fast its clock runs: the light shows through it until it is whole, so a fruit
+// fading in slowly over the sun looks to be behind it.
+const FRUIT_DROP = { apart: 92, heights: [120, 290], gravity: 0.0045, keep: 0.55, fadeIn: 100,
   shadow: { fade: 200, spread: 160 } };
 // All of it runs on one clock, which starts at `slow` of full speed as the counter comes in and picks up evenly to full
 // speed over `pickUp` ms: the first fruit comes seldom and falls and bounces slowly, the last quickly.
@@ -1141,10 +1142,12 @@ function render(t) {
     // The fruit drops in along the ledge one at a time, here and there, from when the counter comes in until the end,
     // fading in as it starts to fall, and bounces to rest.
     const fruitClock = pickingUp(t - T.counter, FRUIT_PACE);
+    const { slow, pickUp } = FRUIT_PACE;
+    const fruitRate = lerp(slow, 1, clamp01((t - T.counter) / pickUp));
     for (const [i, p] of fruitInTurn.entries()) {
       const since = fruitClock - i * FRUIT_DROP.apart;
       const height = bounceHeight(since, p.dropFrom, FRUIT_DROP);
-      const there = seg(since, 0, FRUIT_DROP.fadeIn);
+      const there = seg(since / fruitRate, 0, FRUIT_DROP.fadeIn);
       setT(p, { ty: -height, rot: p.rot ?? 0, op: there, pivot: p.at(0.5, 1) });
       if (p.shadow) {
         const { grow, op } = shadowFrom(height, FRUIT_DROP.shadow);
