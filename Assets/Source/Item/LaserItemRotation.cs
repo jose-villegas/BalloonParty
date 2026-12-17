@@ -1,10 +1,9 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
-using Light = BalloonParty.Shared.SceneLight.Light;
 using Random = UnityEngine.Random;
 
 namespace BalloonParty.Item
@@ -21,7 +20,7 @@ namespace BalloonParty.Item
 
         // The item icon is pooled through a non-injecting channel, so the host (ItemDisplayService)
         // hands these in via Configure rather than DI.
-        private SceneLightFieldService _lightField;
+        private LightField _lightField;
         private IGamePalette _palette;
         private LaserSettings _laserSettings;
 
@@ -32,8 +31,8 @@ namespace BalloonParty.Item
         private int _previousIndex;
         private float _elapsed;
         private bool _stopped;
-        private Light _horizontal;
-        private Light _vertical;
+        private FieldLight _horizontal;
+        private FieldLight _vertical;
         private IDisposable _horizontalRegistration;
         private IDisposable _verticalRegistration;
 
@@ -100,7 +99,7 @@ namespace BalloonParty.Item
         // Called by the host each time the icon is shown (the pool channel doesn't DI-inject). Derives
         // the hex-aligned angle set from the live slot separation, then registers the telegraph now
         // that the service is available — OnEnable ran too early to have it.
-        internal void Configure(SceneLightFieldService lightField, IGamePalette palette, LaserSettings settings, Vector2 slotSeparation)
+        internal void Configure(LightField lightField, IGamePalette palette, LaserSettings settings, Vector2 slotSeparation)
         {
             _lightField = lightField;
             _palette = palette;
@@ -160,8 +159,8 @@ namespace BalloonParty.Item
             // Idle telegraph reads as the LaserAim colour; the fired beam takes the owner's colour.
             var tint = _palette.LightTintOf(GamePalette.UnbreakableColorId);
             var center = transform.position;
-            _horizontal = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
-            _vertical = Light.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
+            _horizontal = FieldLight.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
+            _vertical = FieldLight.Segment(center, center, _laserSettings.TelegraphHalfWidth, _laserSettings.TelegraphIntensity, tint);
             _horizontalRegistration = _lightField.RegisterLight(_horizontal);
             _verticalRegistration = _lightField.RegisterLight(_vertical);
             UpdateTelegraph();

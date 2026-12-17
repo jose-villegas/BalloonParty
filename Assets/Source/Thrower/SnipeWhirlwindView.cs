@@ -1,12 +1,11 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Scenario;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using DG.Tweening;
 using UnityEngine;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Thrower
 {
@@ -78,12 +77,12 @@ namespace BalloonParty.Thrower
         [Tooltip("Seconds the landing burst ramps over; 0 is a single-frame pop.")]
         [SerializeField] [Min(0f)] private float _landingStampSeconds = 0.15f;
 
-        private SceneLightFieldService _lightField;
+        private LightField _lightField;
         private DisturbanceFieldService _disturbanceField;
         private SmokeFieldService _smokeField;
         private Vector3 _lastStampPosition;
         private Vector3 _lastSmokePosition;
-        private Light _skyLight;
+        private FieldLight _skyLight;
         private IDisposable _skyLightRegistration;
         private Tween _tween;
         private Vector3 _funnelScale;
@@ -113,7 +112,7 @@ namespace BalloonParty.Thrower
         ///     smoke and the displacement are each skipped when their field is missing.
         /// </summary>
         internal void Bind(
-            SceneLightFieldService lightField, DisturbanceFieldService disturbanceField, SmokeFieldService smokeField)
+            LightField lightField, DisturbanceFieldService disturbanceField, SmokeFieldService smokeField)
         {
             _lightField = lightField;
             _disturbanceField = disturbanceField;
@@ -139,7 +138,7 @@ namespace BalloonParty.Thrower
                 return;
             }
 
-            _skyLight ??= new Light(transform.position);
+            _skyLight ??= new FieldLight(transform.position);
             _skyLight.Tint = skyLightTint;
             _lastStampPosition = SkyLightPosition(transform.position, _skyLightHeight, 0f);
             _lastSmokePosition = _lastStampPosition;

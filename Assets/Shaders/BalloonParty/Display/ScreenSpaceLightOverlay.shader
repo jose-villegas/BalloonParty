@@ -1,6 +1,6 @@
 Shader "BalloonParty/Display/ScreenSpaceLightOverlay"
 {
-    // The bounce light laid over the frame (see Light2D/BounceOverlay.cginc), with the game's two rules: on a ground
+    // The bounce light laid over the frame (see the package's BounceOverlay.cginc), with the game's two rules: on a ground
     // level the backdrop the bounce is measured against is the meadow, and a balloon is never lifted into the bloom.
     Properties
     {
@@ -69,9 +69,9 @@ Shader "BalloonParty/Display/ScreenSpaceLightOverlay"
                 return _MaxLift / max(brightest, 0.5);
             }
 
-            #define LIGHT2D_NEUTRAL_COLOR(worldPos, background) NeutralColor(worldPos, background)
-            #define LIGHT2D_MAX_LIFT(magnitude) MaxLift(magnitude)
-            #include "../Light2D/BounceOverlay.cginc"
+            #define BL2D_NEUTRAL_COLOR(worldPos, background) NeutralColor(worldPos, background)
+            #define BL2D_MAX_LIFT(magnitude) MaxLift(magnitude)
+            #include "Packages/com.baiyuandian.bouncelight2d/ShaderLibrary/BounceOverlay.cginc"
             ENDCG
         }
     }

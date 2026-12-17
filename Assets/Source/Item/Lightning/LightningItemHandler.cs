@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Projectile.Model;
@@ -17,7 +17,6 @@ using VContainer;
 using VContainer.Unity;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Palette;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Item.Lightning
 {
@@ -42,7 +41,7 @@ namespace BalloonParty.Item.Lightning
         private readonly IGamePalette _palette;
         private readonly PoolManager _poolManager;
         private readonly SlotGrid _grid;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
 
         // Safe to share: set and consumed synchronously within one CollectSortedTargets call.
         private readonly ByDistanceComparer _distanceComparer = new();
@@ -56,7 +55,7 @@ namespace BalloonParty.Item.Lightning
             IGamePalette palette,
             SlotGrid grid,
             PoolManager poolManager,
-            SceneLightFieldService lightField)
+            LightField lightField)
         {
             _itemConfig = itemConfig;
             _hitDispatcher = hitDispatcher;
@@ -177,7 +176,7 @@ namespace BalloonParty.Item.Lightning
                 // is safe even though jumps arrive after Activate returns.
                 var lightning = settings.Lightning;
                 _lightField.Flash(
-                    Light.Segment(positions[index], pos, lightning.PopLightRadius, lightning.PopLightIntensity,
+                    FieldLight.Segment(positions[index], pos, lightning.PopLightRadius, lightning.PopLightIntensity,
                         _palette.LightTintOf(matchColor)),
                     lightning.PopLightSeconds);
             }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.GridActors;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Game.Level;
@@ -16,7 +17,6 @@ using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using DG.Tweening;
 using MessagePipe;
 using UniRx;
@@ -69,7 +69,7 @@ namespace BalloonParty.Thrower
         private readonly IProjectileRegistryWriter _registry;
         private readonly ThrowerOriginProvider _originProvider;
         private readonly PredictionTraceProvider _traceProvider;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
         private readonly IGamePalette _palette;
         private readonly CompositeDisposable _subscriptions = new();
 
@@ -155,7 +155,7 @@ namespace BalloonParty.Thrower
             IProjectileRegistryWriter registry,
             ThrowerOriginProvider originProvider,
             PredictionTraceProvider traceProvider,
-            SceneLightFieldService lightField,
+            LightField lightField,
             IGamePalette palette)
         {
             _view = view;

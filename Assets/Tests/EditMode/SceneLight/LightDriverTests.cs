@@ -1,8 +1,8 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Display;
 using BalloonParty.Shared.Quality;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.TimeOfDay;
 using NSubstitute;
 using NUnit.Framework;
@@ -17,12 +17,12 @@ namespace BalloonParty.Tests.SceneLight
     public class LightDriverTests
     {
         private static readonly int CloudGateId = Shader.PropertyToID("_CloudGateStrength");
-        private static readonly int BoundsSizeId = Shader.PropertyToID("_SceneLightFieldBoundsSize");
+        private static readonly int BoundsSizeId = Shader.PropertyToID("_BL2D_FieldSize");
 
         private float _cloudGate;
         private Vector4 _bounds;
         private GameObject _camera;
-        private Light2DSettings _settings;
+        private BounceLightSettings _settings;
         private IGraphicsQuality _quality;
         private IGraphicsQualityTier _tier;
 
@@ -34,7 +34,7 @@ namespace BalloonParty.Tests.SceneLight
             _tier = Substitute.For<IGraphicsQualityTier>();
             _quality = Substitute.For<IGraphicsQuality>();
             _quality.Tier.Returns(_tier);
-            _settings = ScriptableObject.CreateInstance<Light2DSettings>();
+            _settings = ScriptableObject.CreateInstance<BounceLightSettings>();
             _settings.TexelsPerUnit = 8;
             _settings.ColorDownscale = 2;
             _settings.MaxLights = 32;
@@ -115,7 +115,7 @@ namespace BalloonParty.Tests.SceneLight
             _tier.RefreshScale.Returns(3f);
             var display = Substitute.For<IGameDisplayConfiguration>();
             display.GetOrthogonalSize().Returns(5f);
-            var field = new SceneLightFieldService(_settings);
+            var field = new LightField(_settings);
 
             try
             {
@@ -137,11 +137,11 @@ namespace BalloonParty.Tests.SceneLight
             }
         }
 
-        private (SceneCaptureService capture, ScreenSpaceLightService bounce) CameraServices()
+        private (SceneCapture capture, BounceLight2D bounce) CameraServices()
         {
-            _camera = new GameObject("LightDriverTests", typeof(Camera), typeof(SceneCaptureService),
-                typeof(ScreenSpaceLightService));
-            return (_camera.GetComponent<SceneCaptureService>(), _camera.GetComponent<ScreenSpaceLightService>());
+            _camera = new GameObject("LightDriverTests", typeof(Camera), typeof(SceneCapture),
+                typeof(BounceLight2D));
+            return (_camera.GetComponent<SceneCapture>(), _camera.GetComponent<BounceLight2D>());
         }
     }
 }

@@ -2,6 +2,7 @@
 using UnityEditor;
 #endif
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Configuration.Effects;
@@ -14,8 +15,6 @@ using MessagePipe;
 using UniRx;
 using UnityEngine;
 using VContainer;
-using BalloonParty.Shared.SceneLight;
-using Light = BalloonParty.Shared.SceneLight.Light;
 using Random = UnityEngine.Random;
 
 namespace BalloonParty.Balloon.Type
@@ -60,15 +59,15 @@ namespace BalloonParty.Balloon.Type
         private MaterialPropertyBlock _block;
         private float _instancePhase;
         private Vector3 _pushedCenter;
-        private SceneCaptureService _sceneCapture;
+        private SceneCapture _sceneCapture;
         private DisturbanceFieldService _disturbanceField;
         private IGamePalette _palette;
         private IPublisher<SpeckSpawnRequestMessage> _speckPublisher;
-        private SceneLightFieldService _lightField;
+        private LightField _lightField;
         private ISubscriber<BalloonDeflectedMessage> _deflectedSubscriber;
         private IBalloonModel _model;
-        private Light _moveLight;
-        private Light _flashLight;
+        private FieldLight _moveLight;
+        private FieldLight _flashLight;
         private IDisposable _flashRegistration;
         private float _flashOffTime;
         private float _moveLightValue;
@@ -138,8 +137,8 @@ namespace BalloonParty.Balloon.Type
 
         [Inject]
         private void Construct(
-            SceneCaptureService sceneCapture, DisturbanceFieldService disturbanceField, IGamePalette palette,
-            IPublisher<SpeckSpawnRequestMessage> speckPublisher, SceneLightFieldService lightField,
+            SceneCapture sceneCapture, DisturbanceFieldService disturbanceField, IGamePalette palette,
+            IPublisher<SpeckSpawnRequestMessage> speckPublisher, LightField lightField,
             ISubscriber<BalloonDeflectedMessage> deflectedSubscriber)
         {
             _sceneCapture = sceneCapture;
@@ -188,7 +187,7 @@ namespace BalloonParty.Balloon.Type
                 // fixed here at construction and TickLights only ever touches Position/Intensity.
                 _moveLightValue = 0f;
                 _lastLightPos = transform.position;
-                _moveLight = new Light(transform.position, _moveLightRadius, 0f, _unbreakableTint);
+                _moveLight = new FieldLight(transform.position, _moveLightRadius, 0f, _unbreakableTint);
                 _lightField.RegisterLight(_moveLight).AddTo(disposables);
                 _deflectedSubscriber.Subscribe(OnDeflected).AddTo(disposables);
                 disposables.Add(Disposable.Create(() => { EndFlash(); _moveLight = null; }));
@@ -281,7 +280,7 @@ namespace BalloonParty.Balloon.Type
                 return;
             }
 
-            _flashLight ??= new Light(
+            _flashLight ??= new FieldLight(
                 transform.position, _deflectFlashRadius, _deflectFlashIntensity, _sparksTint);
             _flashLight.Radius = _deflectFlashRadius;
             _flashLight.EndRadius = _deflectFlashRadius;

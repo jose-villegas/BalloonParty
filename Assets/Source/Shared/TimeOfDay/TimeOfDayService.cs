@@ -1,6 +1,6 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -14,7 +14,7 @@ namespace BalloonParty.Shared.TimeOfDay
     ///     while night mode is on — deriving the colour/intensity and exposing
     ///     them both as globals and through <see cref="ISceneLightRuntime"/> for the CPU-side consumers
     ///     (sky tint, GI) that can't read the globals. Replaces the ambient push formerly bolted onto
-    ///     <see cref="SceneLightFieldService"/>, which now owns only the local light field.
+    ///     <see cref="LightField"/>, which now owns only the local light field.
     ///
     ///     The shader globals follow the direction exactly. What <see cref="ISceneLightRuntime"/> hands the
     ///     CPU-side readers moves in steps too small to see (<see cref="ReaderStepDegrees"/>,

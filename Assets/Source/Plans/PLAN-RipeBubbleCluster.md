@@ -344,7 +344,7 @@ classDiagram
     RipeBubbleBurst --> IHitDispatcher : ripple hits
     RipeBubbleBurst ..> NudgeMessage : shockwave before the hits
     RipeBubbleBurst --> DisturbanceFieldService : pull then shock
-    RipeBubbleBurst --> SceneLightFieldService : flash
+    RipeBubbleBurst --> LightField : flash
     RipeBubbleBurst --> BalloonModel : TryCoat
     RipeBubbleBurst --> BubbleClusterModel : one more bubble
     RipeBubbleBurst --> IBalloonPopper : the foamed cluster leaves
@@ -498,7 +498,7 @@ All of it is done from C# with the soap shader's existing properties; nothing he
   with a brief inward pull and then the `BubbleRipple` profile's outward shock (the profile raised to
   radius 2.4, strength 6, over 0.12 s; the pull is its radius times `BlastImplosionRadiusScale` and minus
   its strength times `BlastImplosionStrengthScale`, over `BlastImplosionSeconds`), and flashes a neutral
-  light (`SceneLightFieldService.Flash`). `RipeBubbleBurstView` draws the explosion from its pool of loose
+  light (`LightField.Flash`). `RipeBubbleBurstView` draws the explosion from its pool of loose
   bubbles: the ring, one soap bubble in the coat's material under the balloons, growing from about the
   folded bubble's size to the blast's radius and fading over `RingSeconds`, and `BlastBubbles` (14) bubbles
   filled with the warning colour, thrown outward over the balloons, each along its own spoke, hard at first

@@ -70,7 +70,7 @@ namespace BalloonParty.Scenario.View
         private ScenarioContentRoot _scenarioRoot;
         private WaterImpactCollector _impacts;
         private BackdropMix _mix;
-        // Scenario, like the sky it replaces, so SceneCaptureService captures the meadow for the GI. Its shaders
+        // Scenario, like the sky it replaces, so SceneCapture captures the meadow for the GI. Its shaders
         // write colour only, never the capture's coverage alpha, so the full-screen ground doesn't read as one
         // big occluder. NameToLayer cannot be called from a static field initializer on a MonoBehaviour.
         private static int GroundLayer = -1;
@@ -340,7 +340,7 @@ namespace BalloonParty.Scenario.View
             _wake = new GrassWakeBuffer(_settings.WakeMaterial);
         }
 
-        // Default layer, which SceneCaptureService leaves out: the GI measures the sky and the ground under the mist,
+        // Default layer, which SceneCapture leaves out: the GI measures the sky and the ground under the mist,
         // not a white sheet that would read as a bright bounce. Drawn only while a reveal runs.
         private void BuildMist()
         {

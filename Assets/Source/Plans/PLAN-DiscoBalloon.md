@@ -246,7 +246,7 @@ built from the golden balloon's, so it keeps the knot and reads as a balloon.
   once every five seconds around the vertical axis (`_SpinSpeed`, 1.2 rad/s), so the ball reads as spinning: tiles slide across the face and over the limb. Each tile is
   flat: its normal is the sphere normal at the tile's centre, quantized. That one choice is what makes it
   read as a mosaic and not as chrome.
-- **Reflection.** Each tile samples `_SceneCaptureTex`, the board as `SceneCaptureService` renders it, which
+- **Reflection.** Each tile samples `_SceneCaptureTex`, the board as `SceneCapture` renders it, which
   the unbreakable balloon already uses. The sample is offset by the tile's flat normal, so each mirror
   shows its own flat piece of the board, and the pieces jump from tile to tile. The variant calls
   `Acquire()` and `Release()` on the capture when it is enabled and disabled, as `UnbreakableBalloonVariant`
@@ -278,7 +278,7 @@ disc each frame, so the shader only runs over the ground the disc covers, with t
 pushed each frame. It draws a soft wash inside the disc that fades as the disc grows, and a bright
 edge band whose colour runs through `RainbowBandColor` by angle, turning slowly. It sorts with the god rays,
 below the balloons, so it sweeps through the gaps, and the balloons themselves show the edge as they flip to
-rainbow. A short `SceneLightFieldService.Flash` at the pop (the rainbow balloon's pop's, in
+rainbow. A short `LightField.Flash` at the pop (the rainbow balloon's pop's, in
 `BalloonPopPresenter`) lights the board for a beat. The drip on each painted balloon is a rainbow one: the
 `PaintDrip` shader's per-instance `_Rainbow` draws the level's colours in diagonal bands, and the Paint
 item's rainbow holder now drips the same way.
@@ -321,7 +321,7 @@ chime over it. Picked without listening, so they want a pass by ear.
    (a rainbow bomb converts its survivors, a rainbow laser, a rainbow Snipe lance blooms). The board's items
    all go rainbow together and can cascade. Do you want that, or should a hosted item keep its concrete
    version?
-4. **Reflection cost.** `SceneCaptureService` renders a second camera while a ball is on screen. The
+4. **Reflection cost.** `SceneCapture` renders a second camera while a ball is on screen. The
    unbreakable balloon already pays this cost, and the two share one capture. If a device build shows the
    cost, fall back to the golden balloon's horizon reflection.
 5. **The silhouette.** The plan keeps the balloon outline and knot, as the reward plan decided for the golden

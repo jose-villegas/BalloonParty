@@ -1,11 +1,11 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration;
 using BalloonParty.Prediction;
 using BalloonParty.Projectile;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.Pool;
-using BalloonParty.Shared.SceneLight;
 using UniRx;
 using UnityEngine;
 using BalloonParty.Configuration.Items;
@@ -26,7 +26,7 @@ namespace BalloonParty.Item
         private IGamePalette _palette;
         private IItemConfiguration _itemConfig;
         private PoolManager _poolManager;
-        private SceneLightFieldService _lightField;
+        private LightField _lightField;
         private IProjectileFacingSource _projectileFacing;
         private IReadOnlyReactiveProperty<Vector2Int> _slotIndex;
         private Action _onSortingFootprintChanged;
@@ -46,7 +46,7 @@ namespace BalloonParty.Item
             int baseSortingOffset,
             int balloonRendererCount,
             PoolManager poolManager,
-            SceneLightFieldService lightField = null,
+            LightField lightField = null,
             IProjectileFacingSource projectileFacing = null,
             Action onSortingFootprintChanged = null)
         {

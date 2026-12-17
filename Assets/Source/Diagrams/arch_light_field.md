@@ -26,18 +26,18 @@ digraph SceneLightField {
         style=filled;
         fillcolor="#f5e8dc";
 
-        Light [label="Light (plain C#)\nPosition / EndPosition\nRadius / Intensity\nFalloffPower / Tint\n(Version counts changes)", fillcolor="#fff5e0"];
-        Segment [label="Light.Segment(start, end, …)\ncapsule / area light"];
+        Light [label="FieldLight (plain C#)\nPosition / EndPosition\nRadius / Intensity\nFalloffPower / Tint\n(Version counts changes)", fillcolor="#fff5e0"];
+        Segment [label="FieldLight.Segment(start, end, …)\ncapsule / area light"];
 
         Light -> Segment [label="factory", style=dashed, dir=none];
     }
 
     subgraph cluster_service {
-        label="SceneLightFieldService — ticked by SceneLightFieldDriver";
+        label="LightField — ticked by SceneLightFieldDriver";
         style=filled;
         fillcolor="#f5f5dc";
 
-        Registry [label="Lights that are on\nRegisterLight(Light) → IDisposable\nFlash(…, seconds)\nClearLights()"];
+        Registry [label="Lights that are on\nRegisterLight(FieldLight) → IDisposable\nFlash(…, seconds)\nClearLights()"];
         Dirty    [label="Has a light changed?\n(its Version since\nthe last drawing)"];
         Pipeline [label="2-pass pipeline\n(changed + cadence cap)"];
 
@@ -56,16 +56,16 @@ digraph SceneLightField {
         Accumulate -> Gradient;
     }
 
-    FieldRT [label="_SceneLightTex (global RT)\nR = local boost\nGB = direction weight\nA = light's tag", fillcolor="#cfe0f0"];
-    ColorRT [label="_SceneLightColorTex (global RT)\nsmaller, ARGB32\nRGB = the lights' colours\nA = coloured share", fillcolor="#cfe0f0"];
+    FieldRT [label="_BL2D_FieldTex (global RT)\nR = local boost\nGB = direction weight\nA = light's tag", fillcolor="#cfe0f0"];
+    ColorRT [label="_BL2D_FieldColorTex (global RT)\nsmaller, ARGB32\nRGB = the lights' colours\nA = coloured share", fillcolor="#cfe0f0"];
 
     subgraph cluster_globals {
         label="Published globals";
         style=filled;
         fillcolor="#f0f0f0";
 
-        Bounds  [label="_SceneLightFieldBoundsMin / Size\n(world-space rect)"];
-        OnFlag  [label="_SceneLightFieldOn\n(0 until first render)"];
+        Bounds  [label="_BL2D_FieldMin / Size\n(world-space rect)"];
+        OnFlag  [label="_BL2D_FieldOn\n(0 until first render)"];
     }
 
     subgraph cluster_consumers {
@@ -73,9 +73,9 @@ digraph SceneLightField {
         style=filled;
         fillcolor="#f5dce8";
 
-        Include [label="SceneLight.cginc\nSceneLightDirectionAt(worldPos)\nSceneLightMagnitudeAt(worldPos)\nSceneLightTintAt(worldPos)\nShadowLightFadeAt(worldPos)", fillcolor="#ffe8f5"];
+        Include [label="SceneLight.cginc\n(the package's functions\nby the game's names)\nSceneLightDirectionAt(worldPos)\nSceneLightMagnitudeAt(worldPos)\nSceneLightTintAt(worldPos)\nShadowLightFadeAt(worldPos)", fillcolor="#ffe8f5"];
 
-        GI       [label="ScreenSpaceLightService\nper-fragment field direction\n+ magnitude coupling"];
+        GI       [label="BounceLight2D\nper-fragment field direction\n+ magnitude coupling"];
         PuffCloud [label="PuffCloud.shader\n(per-pixel)"];
         PaintBlob [label="PaintBlob.shader\n(per-object VTF)"];
         Bodies   [label="World bodies\nTough / Soap / Rainbow\nUnbreakable / BushLeaf"];
@@ -84,11 +84,11 @@ digraph SceneLightField {
     }
 
     /* Producer → Model */
-    Projectile -> Light [label="new Light(…)"];
-    Laser      -> Segment [label="Light.Segment(…)"];
-    Bomb       -> Light [label="new Light(…)"];
-    Lightning  -> Light [label="new Light(…)"];
-    Cheat      -> Light [label="new Light(…)"];
+    Projectile -> Light [label="new FieldLight(…)"];
+    Laser      -> Segment [label="FieldLight.Segment(…)"];
+    Bomb       -> Light [label="new FieldLight(…)"];
+    Lightning  -> Light [label="new FieldLight(…)"];
+    Cheat      -> Light [label="new FieldLight(…)"];
 
     /* Model → Service */
     Light    -> Registry [label="RegisterLight\n→ IDisposable"];
@@ -119,7 +119,7 @@ digraph SceneLightField {
     Include -> Specks;
 
     /* Flat globals (rest / field-off) */
-    SceneLightSettings [label="TimeOfDayService\n(through AmbientLight.Set)\n_SceneLightDir\n_SceneLightColor\n_SceneLightIntensity", fillcolor="#dce8f5"];
+    SceneLightSettings [label="TimeOfDayService\n(through AmbientLight.Set)\n_BL2D_MainDirection\n_BL2D_MainColor\n_BL2D_MainIntensity", fillcolor="#dce8f5"];
     SceneLightSettings -> Include [label="flat fallback\n(field OFF)", style=dashed];
 }
 @enddot
@@ -128,17 +128,18 @@ digraph SceneLightField {
 
 The **scene light field** — a screen/world-space RT that collapses N point/area lights into a
 single per-position composite (direction + magnitude + colour) that every consumer samples once.
+It is in the package [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), apart from the producers and `SceneLight.cginc`.
 The architecture mirrors the disturbance field: a batched stamp pipeline producing a global RT,
 shared coordinates, and a cginc include for consumers.
 
-**Producers** are game sources that own a `Light` and register it with the service.
+**Producers** are game sources that own a `FieldLight` and register it with the field.
 Each light is a small C# object (`Position`/`EndPosition`/`Radius`/`Intensity`/`FalloffPower`/
 `Tint`, a colour with an optional tag). Point lights have `EndPosition == Position` (disc falloff);
 area lights set them apart (capsule — the laser cross is two of these). Registration is
-`RegisterLight(Light) → IDisposable`; disposing turns it off. No built-in decay — a fade is the
+`RegisterLight(FieldLight) → IDisposable`; disposing turns it off. No built-in decay — a fade is the
 caller animating `Intensity`. `Flash` turns a light on for a time, for a caller that is gone before it ends.
 
-**The service** (`SceneLightFieldService`, ticked once a frame by `SceneLightFieldDriver`) compares each registered
+**The field** (`LightField`, ticked once a frame by `SceneLightFieldDriver`) compares each registered
 light's `Version` with the one it last drew. It draws only when a light has changed AND the cadence cap
 (`FieldFrameInterval`, authored as "every N frames at 60 fps") has elapsed, so a light that moves every frame (a
 tracked projectile) can't run the pipeline faster than that, whatever the display's refresh rate. An idle scene
@@ -152,7 +153,7 @@ tracked projectile) can't run the pipeline faster than that, whatever the displa
    R is soft-clamped
    (\f$ \mathit{MaxBoost}\cdot\big(1-e^{-\mathit{sum}/\mathit{MaxBoost}}\big) \f$); A writes
    the dominant light's tag (\f$ (\mathit{tag}+1)/16 \f$). A second pass
-   of the same shader renders the **light-colour map** (`_SceneLightColorTex`, `ARGB32`, the field's size
+   of the same shader renders the **light-colour map** (`_BL2D_FieldColorTex`, `ARGB32`, the field's size
    divided by `ColorDownscale`): RGB = the lights' own colours blended by how much light each
    adds, times A; A = the share of the local light that has one.
 2. **Gradient** — derives direction from `grad(R)` via central difference. Blends from rest GB
@@ -161,14 +162,14 @@ tracked projectile) can't run the pipeline faster than that, whatever the displa
    the local one.
 
 **Consumers** read the field through `SceneLight.cginc` (`SceneLightDirectionAt`, `…MagnitudeAt`,
-`…TintAt`, `ShadowLightFadeAt`). When `_SceneLightFieldOn < 0.5` (field off, edit mode, or no
-service alive) all helpers return the flat globals — bit-identical to the pre-field state. This
+`…TintAt`, `ShadowLightFadeAt`). When `_BL2D_FieldOn < 0.5` (field off, edit mode, or no
+field running) all helpers return the flat globals — bit-identical to the pre-field state. This
 makes the field a strictly additive seam.
 
 ## Key design decisions
 
 1. **Lights are state, not events.** Unlike the disturbance field (fire a stamp, it lingers/diffuses),
-   a light is simply on or off. The caller owns the lifecycle — there is no decay in the service.
+   a light is simply on or off. The caller owns the lifecycle — there is no decay in the field.
    A flash is a light with an end time.
 
 2. **Direction is derived, not stamped.** The gradient pass computes direction from `grad(R)` —
@@ -187,7 +188,7 @@ makes the field a strictly additive seam.
    leaving lights out, which needs the dominant light's identity.
 
 5. **Device-build safety.** The `Hidden/` shaders are serialized on the settings asset
-   (`Light2DSettings`). `Shader.Find` is an editor-only fallback — an unassigned slot
+   (`BounceLightSettings`). `Shader.Find` is an editor-only fallback — an unassigned slot
    breaks the field on device.
 
 6. **Dirty-gated cost.** The pipeline is skipped entirely when nothing changed. An idle scene with
@@ -197,7 +198,7 @@ makes the field a strictly additive seam.
 7. **Cadence-capped, not just dirty-gated.** A light that dirties every tick (a tracked projectile)
    would otherwise re-render at the display's full refresh rate for identical visuals — 2× the GPU
    cost on a 120 Hz panel versus 60 Hz. `FieldFrameInterval` is authored as "every N frames at 60 fps"
-   and reinterpreted as seconds, accumulated with unscaled time (mirroring `SceneCaptureService`'s
+   and reinterpreted as seconds, accumulated with unscaled time (mirroring `SceneCapture`'s
    capture cadence), decoupling render cost from display refresh. The very first render is exempt
    from the cap so consumers never sample an empty RT.
 
@@ -209,7 +210,7 @@ makes the field a strictly additive seam.
 | **G/B** | 0.5-biased \f$ \mathit{weight}\cdot \mathit{localDir} \f$ (direction toward nearest local light) | `0.5` (neutral) |
 | **A** | Dominant light's tag \f$ (\mathit{tag}+1)/16 \f$; 0 = none. Point-sampled, used only to leave lights out | `0` exactly |
 
-The light-colour map `_SceneLightColorTex` is a separate, smaller `ARGB32` RT: RGB = the lights'
+The light-colour map `_BL2D_FieldColorTex` is a separate, smaller `ARGB32` RT: RGB = the lights'
 blended colours times A, A = the share of the local light that has one. Consumers read the
 colour from it as `keyColor * (1 - a) + rgb`.
 
@@ -225,13 +226,14 @@ colour from it as `keyColor * (1 - a) + rgb`.
 
 ## Relationship to the GI
 
-`ScreenSpaceLightService` (the screen-space GI, see @ref arch_screen_space_light) is a
+`BounceLight2D` (the screen-space GI, see @ref arch_screen_space_light) is a
 **field consumer**: its gather shader reads the local direction and magnitude per-fragment via
-`SceneLight.cginc`. A local light bends the bleed and shadows around it; field-off reproduces
-the old single-direction march. The composite couples intensity: bounce scales by absolute R,
+`LightField.cginc`. A local light bends the bleed and shadows around it; field-off it is a
+single-direction march. The composite couples intensity: bounce scales by absolute R,
 shadow scales by R relative to the owner's `Intensity` reference. See the updated GI diagram.
 
 ## See also
 
 - @ref arch_screen_space_light — the GI composite that consumes this field
-- `Shared/SceneLight/README.md` — implementation details and API reference
+- [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d) — the package's README: the lights, the shader functions, the textures
+- `Display/README.md` — what the game gives it

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.CardReveal;
 using BalloonParty.Configuration.Cinematics;
 using BalloonParty.Game.CardReveal;
@@ -13,7 +14,6 @@ using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pool;
-using BalloonParty.Shared.SceneLight;
 using Cysharp.Threading.Tasks;
 using MessagePipe;
 using Shared.Localization;
@@ -97,7 +97,7 @@ namespace BalloonParty.UI.CardReveal
         [Inject] private ICardRevealSettings _settings;
         [Inject] private ICinematicsSettings _cinematics;
         [Inject] private ISubscriber<LevelAscendStartedMessage> _ascendStarted;
-        [Inject] private SceneLightFieldService _lightField;
+        [Inject] private LightField _lightField;
         [Inject] private DisturbanceFieldService _disturbanceField;
         [Inject] private PoolManager _pool;
         [Inject] private IBonusLevelCue _bonusLevelCue;

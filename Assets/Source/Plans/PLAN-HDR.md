@@ -59,14 +59,14 @@ the pipeline at all.
 
 | Target | Owner | Format | What its alpha holds | Under HDR |
 |---|---|---|---|---|
-| `SceneCapture` (camera) | `Display/SceneCaptureService` | ARGB32 + 24-bit depth, mips | Sprite coverage, read by the screen-space light | Unchanged; post stays off. Set `allowHDR = false` on the camera anyway, so nothing depends on that inheritance. An `ARGBHalf` capture would let the chrome balloon reflect a pop's real brightness (Phase 4). `B10G11R11` is ruled out: no alpha. |
-| Light buffers (blits) | `Display/ScreenSpaceLightService` | ARGB32 | Shadow amount | Unchanged. |
+| `SceneCapture` (camera) | `SceneCapture` (the light package's) | ARGB32 + 24-bit depth, mips | Sprite coverage, read by the screen-space light | Unchanged; post stays off. Set `allowHDR = false` on the camera anyway, so nothing depends on that inheritance. An `ARGBHalf` capture would let the chrome balloon reflect a pop's real brightness (Phase 4). `B10G11R11` is ruled out: no alpha. |
+| Light buffers (blits) | `BounceLight2D` (the light package's) | ARGB32 | Shadow amount | Unchanged. |
 | Bush branch and leaf bakes (cameras, editor) | `Editor/Bush/BushBranchBaker`, `BushLeafBaker` | ARGB32 + depth | Leaf/branch coverage | Unchanged. Set `allowHDR = false` for the same reason. |
 | Shadow bakes, sprite combiner (blits, editor) | `Editor/ShadowBake/*`, `Editor/SpriteCombine/*` | ARGB32 | Coverage | Unchanged. |
 | Water caustics | `Scenario/View/WaterCausticBuffer` | R8, mips | — | Unchanged (a light mask, 0–1). |
 | Water ripples | `Scenario/View/WaterRippleBuffer` | ARGBHalf | Simulation state | Unchanged (data, not colour). |
 | Grass wake | `Scenario/View/GrassWakeBuffer` | ARGBHalf | Simulation state | Unchanged. |
-| Scene-light field | `Shared/SceneLight/SceneLightFieldResources` | ARGBHalf (ARGB32 fallback) | Palette index of the local light | Unchanged. **This is already HDR data**: R holds the local boost, up to 3. A second, smaller RT, the light-colour map (`ColorTexture`, ARGB32), holds palette colours and shares in 0..1: not HDR data, left as is. |
+| Scene-light field | `LightFieldTextures` (the light package's) | ARGBHalf (ARGB32 fallback) | Palette index of the local light | Unchanged. **This is already HDR data**: R holds the local boost, up to 3. A second, smaller RT, the light-colour map (`ColorTexture`, ARGB32), holds palette colours and shares in 0..1: not HDR data, left as is. |
 | Disturbance field | `Shared/Disturbance/DisturbanceFieldResources` | ARGBHalf (ARGB32 fallback) | Data | Unchanged. |
 | Smoke field | `Scenario/SmokeFieldResources` | ARGBHalf (ARGB32 fallback) | Smoke opacity | Unchanged. |
 | Background (cloud) field | `Scenario/BackgroundFieldService` | RG16 (ARGB32 fallback) | — | Unchanged. |
@@ -232,7 +232,7 @@ flowchart TD
 
 | Task | Detail | Status |
 |---|---|---|
-| 0.1 Pin the offscreen cameras to LDR | `allowHDR = false` on the capture camera (`SceneCaptureService.CreateCaptureCamera`) and the two bush bake cameras. No visual change; removes the reliance on URP inheriting the target's format. | Done |
+| 0.1 Pin the offscreen cameras to LDR | `allowHDR = false` on the capture camera (`SceneCapture.CreateCaptureCamera`) and the two bush bake cameras. No visual change; removes the reliance on URP inheriting the target's format. | Done |
 | 0.2 `fixed` → `half` on the paths that carry range | The shader list in item 8. No change on Vulkan or Metal. | Done: 13 shaders and `Include/Composite.cginc`, compiled for Vulkan, GLES3, Metal and D3D |
 | 0.3 Baselines | Screenshots of each scenario (sky, meadow, water) at day and night, a busy pop frame, the level-up, a heads-up, plus a device profile. Reuse the `Baselines~` drill from @ref plan_hdr_color_pipeline. | Editor shots done, in `Baselines~/hdr-gamma-ldr/` with the capture scripts (`capture/`) to re-shoot the same states after the switch. The night pops on the meadow and the water already clip lit balloons to white. Open: the device profile |
 | 0.4 An HDR view in the Render Maps window | An exposure slider and a "values above 1" highlight in `Editor/ChannelPreview`, so Phase 2 can see what it's doing. | Done: "Exposure (stops)" and "Mark > 1" |

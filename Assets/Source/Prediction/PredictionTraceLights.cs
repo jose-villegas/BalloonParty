@@ -1,9 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Shared;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Prediction
 {
@@ -21,13 +20,13 @@ namespace BalloonParty.Prediction
     internal sealed class PredictionTraceLights : IDisposable
     {
         private readonly IPredictionTraceConfig _config;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
         private readonly LightTint _tint;
-        private readonly List<Light> _lights = new();
+        private readonly List<FieldLight> _lights = new();
         private readonly List<IDisposable> _registrations = new();
         private readonly List<float> _cumulativeLengths = new();
 
-        internal PredictionTraceLights(SceneLightFieldService lightField, IPredictionTraceConfig config, LightTint tint)
+        internal PredictionTraceLights(LightField lightField, IPredictionTraceConfig config, LightTint tint)
         {
             _lightField = lightField;
             _config = config;
@@ -111,7 +110,7 @@ namespace BalloonParty.Prediction
 
             for (var i = 0; i < legCount; i++)
             {
-                var light = Light.Segment(Vector3.zero, Vector3.zero,
+                var light = FieldLight.Segment(Vector3.zero, Vector3.zero,
                     _config.LightHalfWidth,
                     _config.LightIntensity,
                     _tint,

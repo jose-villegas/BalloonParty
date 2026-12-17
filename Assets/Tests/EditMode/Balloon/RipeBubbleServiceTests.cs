@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Spawner;
@@ -15,7 +16,6 @@ using BalloonParty.Projectile.Model;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
@@ -174,7 +174,7 @@ namespace BalloonParty.Tests.Balloon
                 return true;
             });
             // The flash is held for no time (the settings' 0), so the light service is never started.
-            var lightField = new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>());
+            var lightField = new LightField(ScriptableObject.CreateInstance<BounceLightSettings>());
             _nudges.Clear();
             var nudgePublisher = Substitute.For<IPublisher<NudgeMessage>>();
             nudgePublisher.When(p => p.Publish(Arg.Any<NudgeMessage>()))

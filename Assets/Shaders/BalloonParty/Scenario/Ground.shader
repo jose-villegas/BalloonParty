@@ -53,7 +53,7 @@ Shader "BalloonParty/Scenario/Ground"
         Lighting Off
         ZWrite Off
         Blend [_SrcBlend] [_DstBlend]
-        // Colour only: SceneCaptureService captures the ground for the GI bounce, and its alpha is the
+        // Colour only: SceneCapture captures the ground for the GI bounce, and its alpha is the
         // capture's sprite-coverage mask; a full-screen ground writing it would read as one big occluder.
         ColorMask RGB
 

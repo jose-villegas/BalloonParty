@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Configuration;
@@ -7,7 +8,6 @@ using BalloonParty.Shared;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using Cysharp.Threading.Tasks;
@@ -17,7 +17,6 @@ using VContainer;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Palette;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Item.Bomb
 {
@@ -32,7 +31,7 @@ namespace BalloonParty.Item.Bomb
         private readonly List<Collider2D> _overlapResults = new(8);
         private readonly Vector2Int[] _neighborBuffer = new Vector2Int[6];
         private readonly DisturbanceFieldService _disturbanceField;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
         private readonly IMushroomBlast _mushrooms;
 
         public ItemType Type => ItemType.Bomb;
@@ -46,7 +45,7 @@ namespace BalloonParty.Item.Bomb
             ItemEffectPlayer effectPlayer,
             BalloonOverlapQuery overlap,
             DisturbanceFieldService disturbanceField,
-            SceneLightFieldService lightField,
+            LightField lightField,
             IMushroomBlast mushrooms)
         {
             _mushrooms = mushrooms;

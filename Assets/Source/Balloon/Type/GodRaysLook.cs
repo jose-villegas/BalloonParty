@@ -1,12 +1,11 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using UniRx;
 using UnityEngine;
 using VContainer;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Balloon.Type
 {
@@ -47,9 +46,9 @@ namespace BalloonParty.Balloon.Type
         [SerializeField] private float _lightFalloffPower = 1.5f;
 
         [Inject] private IGamePalette _palette;
-        [Inject] private SceneLightFieldService _lightField;
+        [Inject] private LightField _lightField;
 
-        private Light _light;
+        private FieldLight _light;
         private float _rayReach;
 
         // After the balloon has moved this frame, so the light keeps to it as it glides and grows in with its spawn.
@@ -88,7 +87,7 @@ namespace BalloonParty.Balloon.Type
                 _rayReach = _rays.sharedMaterial != null && _rays.sharedMaterial.HasProperty(RayReachId)
                     ? _rays.sharedMaterial.GetFloat(RayReachId)
                     : 0f;
-                _light = new Light(_rays.transform.position, MinLightRadius, 0f, default, _lightFalloffPower);
+                _light = new FieldLight(_rays.transform.position, MinLightRadius, 0f, default, _lightFalloffPower);
                 _lightField.RegisterLight(_light).AddTo(disposables);
                 disposables.Add(Disposable.Create(() => _light = null));
             }

@@ -31,14 +31,14 @@ costs one fetch, but averages a wider square: level 3 averages 8 x 8 texels of t
 | Colour | <img src="gi/mip-0.png" width="90"> | <img src="gi/mip-1.png" width="90"> | <img src="gi/mip-2.png" width="90"> | <img src="gi/mip-3.png" width="90"> | <img src="gi/mip-4.png" width="90"> | <img src="gi/mip-5.png" width="90"> |
 | Coverage | <img src="gi/mip-0-coverage.png" width="90"> | <img src="gi/mip-1-coverage.png" width="90"> | <img src="gi/mip-2-coverage.png" width="90"> | <img src="gi/mip-3-coverage.png" width="90"> | <img src="gi/mip-4-coverage.png" width="90"> | <img src="gi/mip-5-coverage.png" width="90"> |
 
-The buffer is 77 x 137, half the capture's size (`SmearDownscale` 2). It is worked out again each time the
+The buffer is 77 x 137, half the capture's size (`GatherDownscale` 2). It is worked out again each time the
 capture refreshes, from the capture of the frame before.
 
 ## The march
 
 For each texel of the buffer the shader takes the light's direction there from the light field: the time
 of day's light, turned by any local light nearby (a blast, for one). Then it steps along it. A step is
-`SmearDistance` / 8, so 0.081 world units; the first tap sits `TapStart` steps out (1.215), each next one a
+`Reach` / 8, so 0.081 world units; the first tap sits `TapStart` steps out (1.215), each next one a
 step further, eight taps in all, the last 0.67 world units away. Each tap counts `TapDecay` (0.65) times as
 much as the one before it: the first counts 1, the eighth 0.05, so what stands close matters most.
 
@@ -108,7 +108,7 @@ Shadow and bounce go into one multiplier, so a bright bounce takes some of the s
 
 ## The settings
 
-They are on `Light2DSettings` (`Assets/Configuration/Light2DSettings.asset`), and tune live in Play mode. Each below is shown at a lower value, the game's,
+They are on `BounceLightSettings` (`Assets/Configuration/BounceLightSettings.asset`), and tune live in Play mode. Each below is shown at a lower value, the game's,
 and a higher one, on the same board. The ones that move the shadow are taken with the bounce strength at 0, so
 *what the light does* is the shadow alone (their buffer's bounce is still shown). The ones that move only the
 bounce are taken at the game's settings.
@@ -121,15 +121,15 @@ keeps a sharp edge; high, it blurs into a soft dark between the balloons.
 | What the light does | <img src="gi/shadowMipSpread-0.01-light.jpg" width="150"> | <img src="gi/shadowMipSpread-game-light.jpg" width="150"> | <img src="gi/shadowMipSpread-2-light.jpg" width="150"> |
 | Shadow | <img src="gi/shadowMipSpread-0.01-shadow.png" width="150"> | <img src="gi/shadowMipSpread-game-shadow.png" width="150"> | <img src="gi/shadowMipSpread-2-shadow.png" width="150"> |
 
-**`SmearDistance`**: how far the marches reach. Short, the shadow hugs each balloon and the bounce is close
+**`Reach`**: how far the marches reach. Short, the shadow hugs each balloon and the bounce is close
 to a blurred picture of the board; long, the shadow reaches further and the bounce washes out toward the
 average colour round it.
 
 | | 0.3 | 0.65 (the game's) | 1.5 |
 |---|---|---|---|
-| What the light does | <img src="gi/smearDistance-0.3-light.jpg" width="150"> | <img src="gi/smearDistance-game-light.jpg" width="150"> | <img src="gi/smearDistance-1.5-light.jpg" width="150"> |
-| Shadow | <img src="gi/smearDistance-0.3-shadow.png" width="150"> | <img src="gi/smearDistance-game-shadow.png" width="150"> | <img src="gi/smearDistance-1.5-shadow.png" width="150"> |
-| Bounce | <img src="gi/smearDistance-0.3-bounce.png" width="150"> | <img src="gi/smearDistance-game-bounce.png" width="150"> | <img src="gi/smearDistance-1.5-bounce.png" width="150"> |
+| What the light does | <img src="gi/reach-0.3-light.jpg" width="150"> | <img src="gi/reach-game-light.jpg" width="150"> | <img src="gi/reach-1.5-light.jpg" width="150"> |
+| Shadow | <img src="gi/reach-0.3-shadow.png" width="150"> | <img src="gi/reach-game-shadow.png" width="150"> | <img src="gi/reach-1.5-shadow.png" width="150"> |
+| Bounce | <img src="gi/reach-0.3-bounce.png" width="150"> | <img src="gi/reach-game-bounce.png" width="150"> | <img src="gi/reach-1.5-bounce.png" width="150"> |
 
 **`TapDecay`**: how quickly far taps stop counting. Low, only the nearest taps matter, much as a short
 reach does; high, the far taps count nearly as much as the near ones, and both the shadow and the bounce
@@ -184,11 +184,11 @@ light is flat: the shadow is lost under it.
 
 | Part | File |
 |---|---|
-| The two passes, the march and the soften | `Assets/Shaders/BalloonParty/Light2D/BounceGather.cginc` |
-| The quad that lays it on | `Assets/Shaders/BalloonParty/Light2D/BounceOverlay.cginc` |
+| The two passes, the march and the soften | `ShaderLibrary/BounceGather.cginc` in [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d) |
+| The quad that lays it on | `ShaderLibrary/BounceOverlay.cginc`, there too |
 | This game's part: where shadows land, what counts as neutral, the cap | `ScreenSpaceLightSmear.shader` and `ScreenSpaceLightOverlay.shader` in `Assets/Shaders/BalloonParty/Display/` |
-| The service that runs them | `Assets/Source/Shared/SceneLight/ScreenSpaceLightService.cs` |
-| The capture it reads | `Assets/Source/Shared/SceneLight/SceneCaptureService.cs` |
+| The service that runs them | `Runtime/BounceLight2D.cs`, there too |
+| The capture it reads | `Runtime/SceneCapture.cs`, there too |
 | The design, as a diagram | `Assets/Source/Diagrams/arch_screen_space_light.md` |
 
 ## Retaking the pictures

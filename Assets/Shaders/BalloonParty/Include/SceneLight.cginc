@@ -3,11 +3,36 @@
 
 // The game's door to the scene light (see @ref plan_lighting): the light field's own functions, and what only this
 // game's surfaces need on top of them.
-#include "../Light2D/SceneLightField.cginc"
+#include "Packages/com.baiyuandian.bouncelight2d/ShaderLibrary/LightField.cginc"
 
-// The game's lights take their colours from its palette, and its shaders say so.
-#define SceneLightPaletteColorAt    SceneLightLocalColorAt
-#define SceneLightPaletteColorAtLOD SceneLightLocalColorAtLOD
+// The game's shaders know the package's uniforms and functions by these names. Macros reach neither a Properties block
+// nor C#: there, as in the Frame Debugger, the uniforms are _BL2D_*.
+#define _SceneLightDir                 _BL2D_MainDirection
+#define _SceneLightColor               _BL2D_MainColor
+#define _SceneLightFieldOn             _BL2D_FieldOn
+#define _SceneCaptureTex               _BL2D_SceneTex
+#define SceneLightDirection            BL2D_MainDirection
+#define SceneLightTint                 BL2D_MainTint
+#define ShadowLightFade                BL2D_ShadowFade
+#define SceneLightAmbientMagnitude     BL2D_MainMagnitude
+#define SceneLightFieldUV              BL2D_FieldUV
+#define SceneLightFieldSample          BL2D_FieldSample
+#define SceneLightFieldSampleLOD       BL2D_FieldSampleLOD
+#define SceneLightDirectionAt          BL2D_DirectionAt
+#define SceneLightDirectionAtLOD       BL2D_DirectionAtLOD
+#define SceneLightFlowAtLOD            BL2D_FlowAtLOD
+#define SceneLightLocalFlowAtLOD       BL2D_LocalFlowAtLOD
+#define SceneLightMagnitudeAt          BL2D_MagnitudeAt
+#define SceneLightTintAt               BL2D_TintAt
+#define SceneLightTintAtLOD            BL2D_TintAtLOD
+#define SceneLightLocalAt              BL2D_LocalTintAt
+#define SceneLightLocalAtLOD           BL2D_LocalTintAtLOD
+#define ShadowLightFadeAt              BL2D_ShadowFadeAt
+#define ShadowLightFadeAtLOD           BL2D_ShadowFadeAtLOD
+#define SceneLightTintMaskedAtLOD      BL2D_TintMaskedAtLOD
+#define SceneLightDirectionMaskedAtLOD BL2D_DirectionMaskedAtLOD
+#define SceneLightPaletteColorAt       BL2D_LocalColorAt
+#define SceneLightPaletteColorAtLOD    BL2D_LocalColorAtLOD
 
 // What to add to a tint so its time-of-day part is re-graded for a gameplay surface: `hue` keeps that
 // much of the light's colour (0 = only its brightness), `dimming` that much of its darkening (0 = none,

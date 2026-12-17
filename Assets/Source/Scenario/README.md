@@ -11,8 +11,8 @@ after the camera's flat clear colour and behind every other backdrop layer (`Bac
 bakes nothing: the look (a stack of circles sharing one tangent point toward the scene light, growing
 outward from the light's own colour to an authored horizon colour, with a slow per-ring wave and
 cloud-perturbed edges) lives entirely in `Shaders/BalloonParty/Display/SkyScatter.shader`, driven off
-uniforms the shader already has for free — `SceneLight.cginc`'s flat globals (`_SceneLightDir`/
-`_SceneLightColor`/`_SceneLightIntensity`) and `BackgroundField.cginc`'s shared cloud-density map. The
+uniforms the shader already has for free — `SceneLight.cginc`'s flat globals (`_SceneLightDir`,
+`_SceneLightColor`, `SceneLightAmbientMagnitude()`) and `BackgroundField.cginc`'s shared cloud-density map. The
 service's only job is building and sizing the quad once: a plain-C# DI singleton (`IStartable`/
 `IDisposable`, no `MonoBehaviour`) that builds the quad via the shared `Shared/Rendering/
 QuadRendererBuilder`, assigns the material/sorting
@@ -80,7 +80,7 @@ Plan: `Plans/PLAN-TerrainBiomes.md`.
   Game scene is preloaded additively, so an unparented object would land in the Launcher and die with it.
   It builds one stationary floor quad with `QuadRendererBuilder` from `IGroundSettings` (material,
   overscan, sorting order −15: above the sky at −20, below the clouds at −10) on the **Scenario** layer, like
-  the sky it replaces, so `SceneCaptureService` captures the meadow for the GI. Both ground shaders write
+  the sky it replaces, so `SceneCapture` captures the meadow for the GI. Both ground shaders write
   colour only (`ColorMask RGB`): the capture's alpha is its sprite-coverage mask, and a full-screen ground
   writing it would read as one big occluder. The floor draws through its own instance of the material, so a
   reveal can switch its blend state without touching the asset. Over the quad it builds one mesh of grass
@@ -105,7 +105,7 @@ Plan: `Plans/PLAN-TerrainBiomes.md`.
   the floor's material instance (the floor's quad mesh is shared, so it stays).
 - `Shaders/BalloonParty/Scenario/GroundMist.shader`: the reveal's mist, on a second overscanned quad that
   `GroundView` turns on only while a reveal runs, at sorting order −9 (over the cloud backdrop, under the
-  paint and the board) on the **Default** layer, which `SceneCaptureService` leaves out, so the GI never reads
+  paint and the board) on the **Default** layer, which `SceneCapture` leaves out, so the GI never reads
   it as a bright bounce. Thick outside the hole, it thins inward over `MistReach` (1.6 world units), frayed by
   two drifting taps of the shared cloud noise, and it is never thinner than the sky showing through the
   ground's soft edge, so no seam shows. At its thickest it is still see-through (`MistOpacity`, 0.6), so the
@@ -411,7 +411,7 @@ near an edge is off the screen. With a margin shorter than that distance, the sh
 view (see `Display/README.md`).
 
 It is a **plain-C# DI singleton** — `IStartable/ITickable/IDisposable`, no `MonoBehaviour` and no scene
-GameObject — exactly like its siblings `DisturbanceFieldService` / `SceneLightFieldService`. Its bounds
+GameObject — exactly like its siblings `DisturbanceFieldService` / `LightField`. Its bounds
 come from `IGameDisplayConfiguration` via the shared `DisturbanceFieldCoordinates` (origin-centered, so
 it aligns with the disturbance/light fields and needs no camera). It is registered in `AppLifetimeScope`
 — the persistent app root, not the per-run `GameLifetimeScope` — so it exists before either scene loads,

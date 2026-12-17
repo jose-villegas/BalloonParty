@@ -3,7 +3,7 @@
 Editor-only **Game Render Maps** window (`Tools > BalloonParty > Game Render Maps`) — a
 unified play-mode preview for the project's shared render-target "maps," with
 per-channel RGBA isolation. Supersedes `DisturbanceFieldPreviewWindow`; the
-per-inspector previews on `SceneCaptureService` / `ScreenSpaceLightService` stay as-is
+per-inspector previews on `SceneCapture` / `BounceLight2D` stay as-is
 (useful with that component selected in the Hierarchy) but this is the one-stop window
 for comparing any of them.
 
@@ -17,10 +17,10 @@ for comparing any of them.
 
 Five built-in maps, plus a `Custom…` slot for ad hoc inspection:
 
-- **Scene Capture** — the downscaled capture-layer scene color (`Shader.GetGlobalTexture(_SceneCaptureTex)`), read from `SceneCaptureService`. RGB is scene color; alpha is a sprite coverage mask (~0 over open sky/ground, ~1 over casters) that doubles as the GI light buffer's occlusion/shadow source, since the capture camera clears with alpha 0.
+- **Scene Capture** — the downscaled capture-layer scene color (`Shader.GetGlobalTexture(_BL2D_SceneTex)`), read from `SceneCapture`. RGB is scene color; alpha is a sprite coverage mask (~0 over open sky/ground, ~1 over casters) that doubles as the GI light buffer's occlusion/shadow source, since the capture camera clears with alpha 0.
 - **Disturbance Field** — the global disturbance texture (`Shader.GetGlobalTexture(_DisturbanceTex)`). R is density (1.0 = undisturbed equilibrium, stamped toward 0.0 by cloud/foliage displacement); G/B are 0.5-biased X/Y displacement; A is a packed palette tag.
-- **Scene Light Field** — the global light field (`Shader.GetGlobalTexture(_SceneLightTex)`). R is light magnitude; G/B are 0.5-biased toward-light direction; A is a packed palette tag.
-- **GI Light Buffer** — `ScreenSpaceLightService.LightTexture`, found in-scene via `FindAnyObjectByType`. RGB is bounce color (scene color marched toward the light, minus ambient sky); A is shadow amount (occluder coverage marched away from the light, masked off the casters themselves so only the ground beside them darkens).
+- **Scene Light Field** — the global light field (`Shader.GetGlobalTexture(_BL2D_FieldTex)`). R is light magnitude; G/B are 0.5-biased toward-light direction; A is a packed palette tag.
+- **GI Light Buffer** — `BounceLight2D.LightTexture`, found in-scene via `FindAnyObjectByType`. RGB is bounce color (scene color marched toward the light, minus ambient sky); A is shadow amount (occluder coverage marched away from the light, masked off the casters themselves so only the ground beside them darkens).
 - **Background Field** — the global cloud-density RT (`Shader.GetGlobalTexture(_BackgroundDensityTex)`), baked by `BackgroundFieldService`. RG16: R is the thresholded [0,1] cloud shape every consumer (the `BackgroundCloud` backdrop, sprite drop-shadows, the GI light smear, the wall net) taps at its world position; G is the same field before thresholding, for consumers that want to blend against the smooth gradient (e.g. the wall net's visibility) instead of the near-binary shape; B/A unused.
 - **Custom…** — any `Texture` you assign via an `ObjectField`, for one-off inspection outside the registered maps.
 
@@ -54,13 +54,13 @@ Each built-in map is a `MapDescriptor`: a name, a `Func<Texture> Fetch`, an
 unavailable-hint string, and four channel-tooltip strings. Descriptors are built once
 into a static `Descriptors` array (`BuildDescriptors`) — this is a plain lookup
 registry, not a service dependency: the window doesn't inject or reference
-`SceneCaptureService`/`ScreenSpaceLightService` directly, it only knows the global
-shader-texture IDs (`_SceneCaptureTex`, `_DisturbanceTex`) and, for the GI buffer,
+`SceneCapture`/`BounceLight2D` directly, it only knows the global
+shader-texture IDs (`_BL2D_SceneTex`, `_DisturbanceTex`) and, for the GI buffer,
 looks the service up by type at fetch time. This keeps the window decoupled from those
 systems' lifetimes.
 
 The GI light buffer is the one exception to "just a global texture fetch": it's
-ping-ponged (see `ScreenSpaceLightService.LightTexture`), so `FetchLightBuffer` calls
+ping-ponged (see `BounceLight2D.LightTexture`), so `FetchLightBuffer` calls
 `FindAnyObjectByType` and re-resolves `LightTexture` fresh on every repaint rather
 than caching the service or the texture reference — caching either would risk showing a
 buffer that's already been swapped out from under it.
@@ -71,7 +71,7 @@ buffer that's already been swapped out from under it.
 is the editor-only blit that masks `_MainTex` down to the toggled channels via
 `_ChannelMask`. `GameRenderMapsWindow` resolves it with `Shader.Find` rather than a
 serialized reference — safe here because this window is editor-only tooling that's
-never shipped, so the build-stripping concern that makes `ScreenSpaceLightService`
+never shipped, so the build-stripping concern that makes `BounceLight2D`
 serialize its shaders doesn't apply. If the shader fails to load (`Shader.Find` returns
 null — `dotnet build` can't validate shader compilation, so a typo here only surfaces in
 the editor), the window falls back to `EditorGUI.DrawPreviewTexture` with no material
@@ -89,4 +89,4 @@ also on, alpha is masked but not shown. The shader always forces output alpha to
 ## Dependencies
 
 - `BalloonParty.Editor` assembly (editor-only platform).
-- References `BalloonParty.Display` (`SceneCaptureService`, `ScreenSpaceLightService`) for the global texture IDs and the GI buffer lookup — no dependency on `BalloonParty.Runtime` beyond that.
+- References the light package (`SceneCapture`, `BounceLight2D`) for the global texture IDs and the GI buffer lookup — no dependency on `BalloonParty.Runtime` beyond that.

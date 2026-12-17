@@ -45,7 +45,7 @@ layer the BalloonParty-specific lens below on top of its output. Do not reimplem
 - **Editor-only** gizmo code / fields guarded by `#if UNITY_EDITOR` where required.
 - **New global render-target "maps" must be registered in the map viewer.** Any new camera-sized global
   RT field published for shaders (a `Shader.SetGlobalTexture` of a field the way `_DisturbanceTex` /
-  `_SceneLightTex` / `_CloudDensityTex` are) must get a `MapDescriptor` in `GameRenderMapsWindow`
+  `_BL2D_FieldTex` / `_CloudDensityTex` are) must get a `MapDescriptor` in `GameRenderMapsWindow`
   (`Editor/Maps/`) — with per-channel meaning strings — so it's inspectable under
   Tools ▸ BalloonParty ▸ Game Render Maps. Flag a new global field RT that isn't listed there.
 - **Use the internal editor GUI tooling — never hand-roll it.** Property drawers extend

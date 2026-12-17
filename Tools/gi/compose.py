@@ -11,7 +11,7 @@ import os
 import numpy as np
 from PIL import Image
 
-# The shader's tap count (ScreenSpaceLightSmear.shader).
+# The gather's tap count (the light package's BounceGather.cginc).
 TAPS = 8
 # How much brighter "what the light does" is drawn than it is, as the frame page's "what it adds" is.
 LIGHT_GAIN = 3
@@ -20,7 +20,7 @@ MIP_LEVELS = 6
 # The settings each picture row shows: the pass it comes from, and the buffer channels it moves.
 KNOBS = {
     "shadowMipSpread": ("shadow-alone", ("shadow",)),
-    "smearDistance": ("shadow-alone", ("shadow", "bounce")),
+    "reach": ("shadow-alone", ("shadow", "bounce")),
     "tapDecay": ("shadow-alone", ("shadow", "bounce")),
     "tapStart": ("shadow-alone", ("shadow", "bounce")),
     "shadowStrength": ("shadow-alone", ()),
@@ -154,7 +154,7 @@ def plots(layout):
     texel = layout.view_h / capture.size[1]
     max_mip = math.log2(max(capture.size))
     taps = np.arange(TAPS)
-    distance = (settings["_tapStart"] + taps) * settings["_smearDistance"] / TAPS
+    distance = (settings["_tapStart"] + taps) * settings["_reach"] / TAPS
     weight = settings["_tapDecay"] ** taps
     bounce_mip = np.minimum(settings["_mipSpread"] * np.log2(1 + taps), max_mip)
     shadow_mip = np.minimum(settings["_shadowMipSpread"] * np.log2(1 + taps), max_mip)

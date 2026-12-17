@@ -5,7 +5,7 @@ Shader "BalloonParty/Balloon/DiscoBall"
     // with aluminium grout between them. The grid turns about the balloon's up, about once every five seconds, so the ball reads as spinning, so tiles slide across the face
     // and over the limb. Each tile is flat (one normal, its centre's, tipped a little at random), which is what
     // makes it read as a mosaic and not as chrome: it reflects its own piece of the board from the shared scene
-    // capture (_SceneCaptureTex, SceneCaptureService), and the pieces jump from tile to tile. The base silver is
+    // capture (_SceneCaptureTex, SceneCapture), and the pieces jump from tile to tile. The base silver is
     // lit by the scene light at the ball, so it is bright at noon and dim at night; a tile whose normal turns
     // through the light's angle flashes, and the glitter sparkles only on those flashes. The flashes and the broad
     // sheen under them are the ball's whole highlight: the prefab switches the base balloon's smooth shine sprites
@@ -146,7 +146,6 @@ Shader "BalloonParty/Balloon/DiscoBall"
             };
 
             sampler2D _MainTex;
-            sampler2D _SceneCaptureTex;
             fixed4 _RendererColor;
             fixed4 _Color;
 

@@ -508,7 +508,7 @@ ring adds less to that sum as it goes, down to only the threshold, which is what
 member, and the noise eats its light as far as the dissolving rings' share of the sum. The light is
 additive and HDR (`HdrBoost`, 2.5 over the palette blue), so it blooms. It sorts under the balloons
 (`Balloons` -2), built on the `Effects` layer: the main camera draws it in play and the launch screen's mask takes `Effects` too (for the specks), but no ring glows there: the quad's renderer is on only while a ring glows. While a ball flies, its lens (`Display/README.md`, `EffectsMapCompositor`) bends and fades the rings around it, and the rings are laid over the board with the other effects instead of under the balloons; they sort back under them when the map is released. The renderer is watched by `LayerPresence`, since it is not pooled.
-The GI capture (`Display/SceneCaptureService`) draws it too, so the rings are in the colour the GI smear
+The GI capture (`SceneCapture`) draws it too, so the rings are in the colour the GI smear
 bounces and their light spreads over the ground beside them. The shader writes colour only, so a ring
 adds no coverage to the capture and casts no shadow. The capture is 8 bits, so the ring's HDR blue clamps
 there toward cyan. Rings join only with the rings of their own formation: two formations standing side by
@@ -540,7 +540,7 @@ most, 8 in the starter catalog, in at most two covers (three members at least ea
 the hosts' rings precedence in `FormationGlowField.Write`.
 
 The rings also cast a local light on what stands round them, in the formation blue, through the
-scene-light field (`Shared/SceneLight/SceneLightFieldService`): the bounce above only reaches the ground,
+scene-light field (`LightField`): the bounce above only reaches the ground,
 and this one lights the balloons' sides. A light per ring would use up the field's 32 lights on one
 long formation, so `FormationGlowBeams` puts the rings of one formation that join into one outline (centres
 closer than `FormationGlowField.JoinDistance`, about 1.1) in one group, chains included, so two formations

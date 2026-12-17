@@ -1,3 +1,4 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Display;
@@ -12,7 +13,6 @@ using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Quality;
 using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.TimeOfDay;
 using BalloonParty.Slots.Actor;
 using Shared.Leaderboards;
@@ -98,8 +98,8 @@ namespace BalloonParty.Game
             // resolve here (found in the prefab hierarchy) and persist because this scope does. Scene scopes
             // resolve them from this parent instead of each owning a camera.
             builder.RegisterComponentInHierarchy<OrthogonalSizeCameraController>();
-            builder.RegisterComponentInHierarchy<SceneCaptureService>();
-            builder.RegisterComponentInHierarchy<ScreenSpaceLightService>();
+            builder.RegisterComponentInHierarchy<SceneCapture>();
+            builder.RegisterComponentInHierarchy<BounceLight2D>();
             builder.RegisterEntryPoint<SceneCaptureDriver>();
             builder.RegisterComponentInHierarchy<CameraBackgroundTint>();
             builder.RegisterComponentInHierarchy<CinematicCameraView>();

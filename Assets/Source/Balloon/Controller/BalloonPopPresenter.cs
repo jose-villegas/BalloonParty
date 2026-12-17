@@ -1,9 +1,9 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Scenario;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using UnityEngine;
 using VContainer;
@@ -21,7 +21,7 @@ namespace BalloonParty.Balloon.Controller
         private readonly IGamePalette _palette;
         private readonly DisturbanceFieldService _disturbanceField;
         private readonly SmokeFieldService _smokeField;
-        private readonly SceneLightFieldService _sceneLightField;
+        private readonly LightField _sceneLightField;
         private readonly IBalloonsConfiguration _balloonsConfig;
 
         [Inject]
@@ -29,7 +29,7 @@ namespace BalloonParty.Balloon.Controller
             IGamePalette palette,
             DisturbanceFieldService disturbanceField,
             SmokeFieldService smokeField,
-            SceneLightFieldService sceneLightField,
+            LightField sceneLightField,
             IBalloonsConfiguration balloonsConfig)
         {
             _palette = palette;

@@ -46,14 +46,14 @@ TAP_TEXEL = (-0.19, -1.57)
 # The square the pictures show, in world units: the three columns and the grass round them.
 CROP = {"x": 0.15, "y": -0.4, "size": 4.2}
 
-LIGHT_FIELDS = ["_smearDistance", "_tapDecay", "_tapStart", "_mipSpread", "_shadowMipSpread", "_shadowStrength",
+LIGHT_FIELDS = ["_reach", "_tapDecay", "_tapStart", "_mipSpread", "_shadowMipSpread", "_shadowStrength",
                 "_bounceStrength", "_secondaryBounceWeight"]
 
 # Each setting at a lower and a higher value than the game's. "as-is" keeps the game's settings; "shadow-alone", for
 # the settings that move the shadow, sets the bounce strength to 0 so none of the shadow is taken back.
 VARIANTS = {
     "_shadowMipSpread": (0.01, 2.0),
-    "_smearDistance": (0.3, 1.5),
+    "_reach": (0.3, 1.5),
     "_tapDecay": (0.35, 0.95),
     "_tapStart": (0.0, 3.0),
     "_mipSpread": (0.0, 3.0),
@@ -64,12 +64,12 @@ VARIANTS = {
 PASSES = {
     "as-is": ({}, list(VARIANTS)),
     "shadow-alone": ({"_bounceStrength": 0.0},
-                     ["_shadowMipSpread", "_smearDistance", "_tapDecay", "_tapStart", "_shadowStrength"]),
+                     ["_shadowMipSpread", "_reach", "_tapDecay", "_tapStart", "_shadowStrength"]),
 }
 
 REFLECT = r'''
 var bf = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Public;
-var svcType = System.Type.GetType("BalloonParty.Shared.SceneLight.ScreenSpaceLightService, BalloonParty.SceneLight");
+var svcType = System.Type.GetType("Baiyuandian.BounceLight.BounceLight2D, Baiyuandian.BounceLight");
 var svc = UnityEngine.Object.FindFirstObjectByType(svcType);
 var light = svcType.GetField("_settings", bf).GetValue(svc);
 '''
@@ -166,7 +166,7 @@ def capture(project):
     try:
         stage_board(board)
         original = board.read(LIGHT_FIELDS)
-        view = board.eval('var c = UnityEngine.Camera.main; var d = UnityEngine.Shader.GetGlobalVector("_SceneLightDir");'
+        view = board.eval('var c = UnityEngine.Camera.main; var d = UnityEngine.Shader.GetGlobalVector("_BL2D_MainDirection");'
                           'var ci = System.Globalization.CultureInfo.InvariantCulture;'
                           'return c.orthographicSize.ToString("R", ci) + " " + c.aspect.ToString("R", ci) + " " + '
                           'c.pixelHeight + " " + d.x.ToString("R", ci) + " " + d.y.ToString("R", ci);').split()

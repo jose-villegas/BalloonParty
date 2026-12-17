@@ -1,4 +1,5 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Type;
@@ -13,7 +14,6 @@ using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Rendering;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pool;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Actor;
 using DG.Tweening;
@@ -76,7 +76,7 @@ namespace BalloonParty.Balloon.View
         [Inject] private PoolManager _poolManager;
         [Inject] private BalloonMotionTicker _motionTicker;
         [Inject] private BalloonSwayTicker _swayTicker;
-        [Inject] private SceneLightFieldService _lightField;
+        [Inject] private LightField _lightField;
         [Inject] private IProjectileFacingSource _projectileFacing;
 
         private readonly CompositeDisposable _bindDisposables = new();

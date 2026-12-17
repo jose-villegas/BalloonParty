@@ -69,7 +69,7 @@ already piercing), swelling in over the fall and fading as the whirlwind ends. T
 loaded ball's pierce too: `PredictionTraceCalculator.Calculate(..., startsPiercing)` draws it straight
 through balloons, turning only at walls, instead of showing a bounce off the first tough.
 
-First a bright scene light (`Shared/SceneLight/`) drops from `_skyLightHeight` (10 world units, above the board's top edge)
+First a bright scene light (a `FieldLight`) drops from `_skyLightHeight` (10 world units, above the board's top edge)
 straight down onto the cannon, on an ease-in, so it leaves the sky slowly and lands fast. The roll comes as
 the reload starts, so the light and the whirlwind only have the reload to play in: the fall takes what
 `IWeaponStats.ReloadSeconds` (the reload while a shot flies, as the one just fired does: 2 s, less with Faster

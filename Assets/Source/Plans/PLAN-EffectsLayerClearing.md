@@ -99,7 +99,7 @@ open while a clearing is.
 | Nuke blast flood, disco wash, bubble merge cue, paint drip overlay | Balloons layer, under or on the balloons | no: the ground beneath the balloons or a balloon's own coat, never over the ball (open question 1) |
 | Ball trail (`ProjectileTrail`), snipe lance line, trace prediction | `Projectile` / `TracePrediction` | no: they *are* the ball's readout |
 | Danger walls (`Limits`), clouds, bushes, puffs, the wall net | board layers | no: gameplay information |
-| Screen-space light quad (`ScreenSpaceLightService`) | `TransparentFX`, Sky 32000 | no: it lights the board, and the composite sorts below it |
+| Screen-space light quad (`BounceLight2D`) | `TransparentFX`, Sky 32000 | no: it lights the board, and the composite sorts below it |
 
 The main camera's effects live on several physics layers that also hold board pieces (`Items` holds the
 badges as well as item VFX, `Projectile` the ball as well as the shield VFX). So this phase needs a new
@@ -183,7 +183,7 @@ How the stamps are fed:
 
 ## Compositing
 
-The effects camera is a runtime child of the camera it serves, like `SceneCaptureService`'s capture camera.
+The effects camera is a runtime child of the camera it serves, like `SceneCapture`'s capture camera.
 It has the same projection, mirrored every frame, culls only the effect layers, clears to transparent black
 and has post-processing off. Its target is the map: `ARGB32` for the HUD and `ARGBHalf` for the main camera,
 whose colour buffer is HDR and so keeps values above 1 for bloom.

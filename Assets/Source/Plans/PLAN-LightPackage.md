@@ -2,13 +2,15 @@
 
 # 2D Light Package
 
-Move the 2D lighting (the light field and the screen-space bounce light) out of the game into a Unity
-package of its own, then finish that package to the standard the Unity Asset Store asks for.
+The 2D lighting (the light field and the screen-space bounce light) is a Unity package of its own. Finish it to
+the standard the Unity Asset Store asks for.
 
-**Status: Phases 0 and 1 are done. In the game, the light is an assembly of its own that uses nothing else of the game (`Shared/SceneLight/README.md`). The package itself is not started.** Working name *Bounce Light 2D*, package id
-`com.baiyuandian.bouncelight2d`. The name has not been checked against the store or for trademarks.
+**Status: Phases 0 and 1 are done, and Phase 2 but for its tablet run.** The package is *Bounce Light 2D*,
+`com.baiyuandian.bouncelight2d`, in a public repository of its own,
+[jose-villegas/bounce-light-2d](https://github.com/jose-villegas/bounce-light-2d), and the game takes it by version tag.
+Nothing on the Asset Store has that name; trademark registers have not been searched.
 
-Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting gets a clean boundary, its own
+Phases 1 and 2 are worth doing even if nothing is ever sold: the lighting has a clean boundary and its own
 tests, and can be used in Lunar Deploy. Phases 3 to 5 exist only for other people's games.
 
 ---
@@ -75,9 +77,9 @@ receives shadow, what colour counts as neutral there, and how far the overlay ma
 shaders leave them at their defaults. The game has two short shader files that define them for clouds, the
 meadow and the balloons, and assigns those in the settings.
 
-**The 42 shaders that read the light don't change.** `SceneLight.cginc` is a thin wrapper that includes the
-light's library, and holds the game-only helpers (night re-grade, desaturation,
-highlight ramps).
+**The game's 42 shaders that read the light use the names they know.** `Include/SceneLight.cginc` includes the package's
+library, maps those names to the package's, and holds the game-only helpers (night re-grade, desaturation, highlight
+ramps).
 
 ### Missing for other games
 
@@ -145,8 +147,7 @@ ending, where shadow and bounce land), and takes everything of the game as a pla
 
 **The bar:** the code to be moved references nothing else in the game, and the picture is the same.
 
-- The light is the assembly `BalloonParty.SceneLight`, which references only Unity and URP, so the compiler checks the
-  first half of the bar.
+- The light is an assembly that references only Unity and URP, so the compiler checks the first half of the bar.
 - The field and its colour map are equal to the old ones to the last bit, over a fixed set of 12 lights and over the
   reference scenes: a day and a night sky, a meadow by day and night, two coloured lights overlapping, and a laser.
 - The old and the new bounce shaders, run on the same live inputs in those scenes, gave the same pixels, apart from one
@@ -154,17 +155,20 @@ ending, where shadow and bounce land), and takes everything of the game as a pla
 
 ### Phase 2: move it out
 
-1. Create the package repository with the usual layout: `Runtime`, `Editor`, `ShaderLibrary`, `Shaders`, `Tests`,
-   `Samples~`, `Documentation~`.
-2. Rename to the package's namespace and `_BL2D_` shader globals; the wrapper maps the old names. The scene capture's
-   texture gets a place in the library too: `DiscoBall.shader` and `UnbreakableBalloon.shader` declare it themselves,
-   and would read an empty one after the rename with no error. Names held as strings change with it, in
-   `Editor/Staging/FrameBreakdown.cs`, `Editor/Maps/GameRenderMapsWindow.cs`, `Tools/art/shatter`, `Tools/gi` and the
-   tests.
-   `Light` and `Light2DSettings` get names that don't read as Unity's own `Light` and `Light2D`.
-3. The game takes the package by version tag, as it does the `com.sharedkit` ones.
+The package has the usual layout (`Runtime`, `Editor`, `ShaderLibrary`, `Shaders`, `Tests`) at the root of its
+repository, its own namespace `Baiyuandian.BounceLight`, and shader names that start with `BL2D_` and `_BL2D_`. The
+game pins a version tag in `Packages/manifest.json`, as it does for the `com.sharedkit` packages, and lists the package
+under `testables`, so its tests run with the game's.
 
-**Done when** the game's tests pass, the pictures still match, and a tablet run costs the same as before.
+**The bar:** the game's tests pass, the pictures still match, and a tablet run costs the same as before.
+
+- The field and its colour map are still equal to the last bit, over the same 12 lights and the same reference scenes.
+- `LightReadingShaderTests` compiles every game shader that reads the light, because a name missing from the package's
+  library turns whatever the shader draws magenta and no C# build says so.
+- **Still to check: the tablet run.** Nothing that is drawn changed, so no difference is expected.
+
+**To change the light**, clone the package beside this repository, point the manifest's line at it
+(`"file:../../bounce-light-2d"`, from the main checkout) while working, then push, tag, and pin the new tag.
 
 ### Phase 3: make it work for other games
 
@@ -251,6 +255,6 @@ publisher's job under the [provider agreement](https://unity.com/legal/as-provid
 
 | Decision | Recommendation | Needed by |
 |---|---|---|
-| Where the package lives | A private repository. This one is public under MIT, so the lighting as it stands is already free to use and stays so; what Phase 3 adds need not be. The catch: people outside can no longer build the game from source | Phase 2 |
-| The name | Check the store and trademarks, then fix the package id, which can't change after release | Phase 2 |
+| What Phase 3 adds: public too? | The repository is public under MIT, so what is in it is free to use and stays so. If the finished package is to be sold, what Phase 3 adds has to go somewhere private, and people outside can then no longer build the game with it | Phase 3 |
+| Trademarks | Search the registers for *Bounce Light 2D*. The package id can't change after release | Phase 5 |
 | Oldest Unity | 6000.3: fewer versions to keep working | Phase 3 |

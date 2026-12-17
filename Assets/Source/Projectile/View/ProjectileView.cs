@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Game.Flight;
@@ -12,7 +13,6 @@ using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Pause;
 using BalloonParty.Shared.Pool;
 using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Scenario;
 using BalloonParty.Slots.Actor;
@@ -27,7 +27,6 @@ using BalloonParty.Configuration.Palette;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Projectile.View
 {
@@ -66,7 +65,7 @@ namespace BalloonParty.Projectile.View
         [Inject] private PauseService _pauseService;
         [Inject] private DisturbanceFieldService _disturbanceField;
         [Inject] private SmokeFieldService _smokeField;
-        [Inject] private SceneLightFieldService _lightField;
+        [Inject] private LightField _lightField;
         [Inject] private ISceneLightSettings _sceneLightSettings;
         [Inject] private IShieldFieldSettings _shieldSettings;
         [Inject] private IPublisher<MushroomBouncedMessage> _mushroomBouncedPublisher;
@@ -79,12 +78,12 @@ namespace BalloonParty.Projectile.View
 
         private ContactFilter2D _balloonCastFilter;
         private IWriteableProjectileModel _model;
-        private Light _light;
+        private FieldLight _light;
         private IDisposable _lightRegistration;
-        private Light _shieldFlashLight;
+        private FieldLight _shieldFlashLight;
         private IDisposable _shieldFlashRegistration;
         private float _shieldFlashOffTime;
-        private Light _sparkFlashLight;
+        private FieldLight _sparkFlashLight;
         private IDisposable _sparkFlashRegistration;
         private float _sparkFlashOffTime;
         private LightTint _sparksTint;
@@ -256,7 +255,7 @@ namespace BalloonParty.Projectile.View
 
                 // Colourless shots read as the Sparks tint; recoloured shots take their own colour
                 // (kept in step by UpdateGlowColor).
-                _light = new Light(transform.position, _visual.LightRadius, _visual.LightIntensity, ShotTint());
+                _light = new FieldLight(transform.position, _visual.LightRadius, _visual.LightIntensity, ShotTint());
                 _lightRegistration = _lightField.RegisterLight(_light);
 
                 // Fade the glow in on fire, even before a colour hit — colourless shots use the
@@ -1027,7 +1026,7 @@ namespace BalloonParty.Projectile.View
             var radius = curve.ScaleByVelocity(_visual.ShieldFlashRadius, velocityT);
             var intensity = curve.ScaleByVelocity(_visual.ShieldFlashIntensity, velocityT);
 
-            _shieldFlashLight ??= new Light(position, radius, intensity, SparksTint());
+            _shieldFlashLight ??= new FieldLight(position, radius, intensity, SparksTint());
             _shieldFlashLight.Position = position;
             _shieldFlashLight.EndPosition = position;
             _shieldFlashLight.Radius = radius;
@@ -1047,7 +1046,7 @@ namespace BalloonParty.Projectile.View
         // from OnTriggerEnter2D per plow, at the strike point.
         private void FlashPierceSpark(Vector3 position)
         {
-            _sparkFlashLight ??= new Light(position, _visual.PierceSparkRadius, _visual.PierceSparkIntensity, SparksTint());
+            _sparkFlashLight ??= new FieldLight(position, _visual.PierceSparkRadius, _visual.PierceSparkIntensity, SparksTint());
             _sparkFlashLight.Position = position;
             _sparkFlashLight.EndPosition = position;
             _sparkFlashLight.Radius = _visual.PierceSparkRadius;

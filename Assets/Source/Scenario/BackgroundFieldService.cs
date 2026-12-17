@@ -18,7 +18,7 @@ namespace BalloonParty.Scenario
     ///     it — plus its world bounds — as global shader properties, so every consumer reads the SAME map
     ///     with a single tap (the BackgroundCloud backdrop, sprite drop-shadows, the GI/light smear, the
     ///     wall net). A plain-C# DI singleton exactly like its siblings
-    ///     <c>DisturbanceFieldService</c> / <c>SceneLightFieldService</c>: bounds come from
+    ///     <c>DisturbanceFieldService</c> / <c>LightField</c>: bounds come from
     ///     <see cref="IGameDisplayConfiguration" /> (entry-point-independent — no camera, so the Launcher's
     ///     additive-load dual-camera boot can't confuse it), the cloud roll is tuned on the blit material
     ///     (<see cref="IBackgroundFieldSettings.DensityMaterial" />), and there is no scene GameObject to place or

@@ -59,11 +59,11 @@ namespace BalloonParty.Editor
         // (Tools/art/balloon_pop/bake_pin.py).
         private const int PinSheetColumns = 2;
 
-        // A layer the main camera draws and the screen-space light's scene capture records (SceneCaptureService's
+        // A layer the main camera draws and the screen-space light's scene capture records (SceneCapture's
         // captured layers), so the reveal casts and bounces light as the board's balloons do.
         private const string RevealLayer = "Balloons";
 
-        // Above every gameplay sprite, and just under the screen-space light's overlay (ScreenSpaceLightService:
+        // Above every gameplay sprite, and just under the screen-space light's overlay (BounceLight2D:
         // Sky, 32000), which then tints the reveal like the board.
         private const string RevealSortingLayer = "Sky";
         private const int RevealSortingOrder = 31999;

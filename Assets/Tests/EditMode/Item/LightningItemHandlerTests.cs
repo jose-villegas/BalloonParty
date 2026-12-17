@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration;
 using BalloonParty.Item;
@@ -10,7 +11,6 @@ using BalloonParty.Projectile.Model;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pool;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
 using BalloonParty.Configuration.Effects;
@@ -73,7 +73,7 @@ namespace BalloonParty.Tests.Item
 
             // A real service (RegisterLight only lists — no RT before its first Tick), so the
             // per-jump light path exercises without a full render setup.
-            var lightField = new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>());
+            var lightField = new LightField(ScriptableObject.CreateInstance<BounceLightSettings>());
 
             _handler = new LightningItemHandler(
                 itemConfig,
@@ -222,7 +222,7 @@ namespace BalloonParty.Tests.Item
             dispatcher.When(d => d.Dispatch(Arg.Any<ActorHitMessage>()))
                 .Do(ci => published.Add(ci.Arg<ActorHitMessage>()));
 
-            var lightField = new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>());
+            var lightField = new LightField(ScriptableObject.CreateInstance<BounceLightSettings>());
             var handler = new LightningItemHandler(
                 itemConfig, dispatcher, Substitute.For<IGamePalette>(), _grid, new PoolManager(), lightField);
 

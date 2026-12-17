@@ -1,5 +1,5 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Palette;
-using BalloonParty.Shared.SceneLight;
 
 namespace BalloonParty.Shared.Extensions
 {

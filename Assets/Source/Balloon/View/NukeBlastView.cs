@@ -1,12 +1,11 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Shared;
 using BalloonParty.Shared.Disturbance;
-using BalloonParty.Shared.SceneLight;
 using DG.Tweening;
 using UnityEngine;
 using VContainer;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Balloon.View
 {
@@ -22,9 +21,9 @@ namespace BalloonParty.Balloon.View
     {
         private INukeBlastSettings _settings;
         private INukeFuseSettings _fuse;
-        private SceneLightFieldService _sceneLight;
+        private LightField _sceneLight;
         private DisturbanceFieldService _disturbance;
-        private Light _light;
+        private FieldLight _light;
         private IDisposable _lightRegistration;
         private Tween _lightFade;
 
@@ -36,7 +35,7 @@ namespace BalloonParty.Balloon.View
 
         [Inject]
         internal void Construct(
-            IBalloonsConfiguration balloons, SceneLightFieldService sceneLight, DisturbanceFieldService disturbance)
+            IBalloonsConfiguration balloons, LightField sceneLight, DisturbanceFieldService disturbance)
         {
             _settings = balloons.NukeBlast;
             _fuse = balloons.NukeFuse;
@@ -49,7 +48,7 @@ namespace BalloonParty.Balloon.View
         {
             base.Show(center);
             ReleaseLight();
-            _light = new Light(center, _settings.LightReach, _settings.LightIntensity);
+            _light = new FieldLight(center, _settings.LightReach, _settings.LightIntensity);
             _lightRegistration = _sceneLight.RegisterLight(_light);
             // The push's impact carries the blast, which on water digs the crater.
             _disturbance.Stamp(

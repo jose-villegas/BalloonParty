@@ -108,9 +108,9 @@ cam.allowHDR = false;
 cam.allowMSAA = false;
 camGo.transform.position = new UnityEngine.Vector3(centre.x, centre.y, centre.z - 10f);
 
-var lightDir = UnityEngine.Shader.PropertyToID("_SceneLightDir");
-var lightColor = UnityEngine.Shader.PropertyToID("_SceneLightColor");
-var fieldOn = UnityEngine.Shader.PropertyToID("_SceneLightFieldOn");
+var lightDir = UnityEngine.Shader.PropertyToID("_BL2D_MainDirection");
+var lightColor = UnityEngine.Shader.PropertyToID("_BL2D_MainColor");
+var fieldOn = UnityEngine.Shader.PropertyToID("_BL2D_FieldOn");
 var liveDir = UnityEngine.Shader.GetGlobalVector(lightDir);
 var liveColor = UnityEngine.Shader.GetGlobalColor(lightColor);
 var liveField = UnityEngine.Shader.GetGlobalFloat(fieldOn);

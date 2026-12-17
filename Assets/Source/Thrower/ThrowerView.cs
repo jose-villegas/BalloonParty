@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Prediction;
 using BalloonParty.Scenario;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using DG.Tweening;
 using UnityEngine;
 using VContainer;
@@ -69,7 +69,7 @@ namespace BalloonParty.Thrower
 
         [Inject]
         internal void Construct(
-            SceneLightFieldService lightField, DisturbanceFieldService disturbanceField, SmokeFieldService smokeField)
+            LightField lightField, DisturbanceFieldService disturbanceField, SmokeFieldService smokeField)
         {
             if (_snipeWhirlwind != null)
             {

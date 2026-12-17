@@ -3,7 +3,7 @@
     "rootNamespace": "BalloonParty.Tests",
     "references": [
         "BalloonParty.Runtime",
-        "BalloonParty.SceneLight",
+        "Baiyuandian.BounceLight",
         "BalloonParty.Editor",
         "VContainer",
         "VContainer.Editor",

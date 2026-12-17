@@ -147,7 +147,7 @@ Shader "BalloonParty/Scenario/Water"
         Lighting Off
         ZWrite Off
         Blend [_SrcBlend] [_DstBlend]
-        // Colour only, like the meadow floor: SceneCaptureService captures the backdrop for the GI bounce, and its
+        // Colour only, like the meadow floor: SceneCapture captures the backdrop for the GI bounce, and its
         // alpha is the capture's sprite-coverage mask; a full-screen surface writing it would read as an occluder.
         ColorMask RGB
 

@@ -1,14 +1,13 @@
 using System;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Formation;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Diagnostics;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Rendering;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Balloon.View
 {
@@ -40,13 +39,13 @@ namespace BalloonParty.Balloon.View
         private readonly FormationGlowHosts _hosts = new();
         private readonly int[] _groups = new int[FormationGlowField.MaxPoints];
         private readonly FormationGlowBeam[] _beams = new FormationGlowBeam[FormationGlowBeams.MaxBeams];
-        private readonly Light[] _lights = new Light[FormationGlowBeams.MaxBeams];
+        private readonly FieldLight[] _lights = new FieldLight[FormationGlowBeams.MaxBeams];
         private readonly IDisposable[] _lit = new IDisposable[FormationGlowBeams.MaxBeams];
 
         private IFormationGlowSettings _settings;
         private FormationGlowSources _sources;
         private ICoveredHosts _coveredHosts;
-        private SceneLightFieldService _lightField;
+        private LightField _lightField;
         private LightTint _lightTint;
         private float _lightJoinDistance;
         private Material _material;
@@ -96,7 +95,7 @@ namespace BalloonParty.Balloon.View
         [Inject]
         internal void Construct(
             IBalloonsConfiguration balloons, FormationGlowSources sources, IGamePalette palette,
-            SceneLightFieldService lightField, ICoveredHosts coveredHosts)
+            LightField lightField, ICoveredHosts coveredHosts)
         {
             _settings = balloons.FormationGlow;
             _sources = sources;
@@ -159,7 +158,7 @@ namespace BalloonParty.Balloon.View
                 }
 
                 var beam = _beams[i];
-                var light = _lights[i] ??= new Light(
+                var light = _lights[i] ??= new FieldLight(
                     beam.Start, _settings.LightRadius, 0f, _lightTint, _settings.LightFalloffPower);
                 light.Position = beam.Start;
                 light.EndPosition = beam.End;

@@ -29,8 +29,8 @@ namespace BalloonParty.Editor.Staging
         private const string LightOverlayShader = "ScreenSpaceLightOverlay";
         private const string EffectsCompositeShader = "EffectsMapComposite";
 
-        private static readonly int SceneLightColorId = Shader.PropertyToID("_SceneLightColor");
-        private static readonly int SceneLightFieldOnId = Shader.PropertyToID("_SceneLightFieldOn");
+        private static readonly int SceneLightColorId = Shader.PropertyToID("_BL2D_MainColor");
+        private static readonly int SceneLightFieldOnId = Shader.PropertyToID("_BL2D_FieldOn");
 
         // In the order the main camera draws them: each picture holds its group and every one before it.
         private static readonly string[] Groups =

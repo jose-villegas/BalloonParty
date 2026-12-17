@@ -2,7 +2,7 @@
     "name": "BalloonParty.Runtime",
     "rootNamespace": "BalloonParty",
     "references": [
-        "BalloonParty.SceneLight",
+        "Baiyuandian.BounceLight",
         "UniRx",
         "UniTask",
         "VContainer",

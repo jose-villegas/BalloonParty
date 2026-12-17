@@ -1,7 +1,7 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Quality;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer.Unity;
 
@@ -14,14 +14,14 @@ namespace BalloonParty.Display
     /// </summary>
     internal sealed class SceneLightFieldDriver : ITickable, ICadencedEffect
     {
-        private readonly SceneLightFieldService _field;
+        private readonly LightField _field;
         private readonly IGameDisplayConfiguration _display;
         private readonly IGraphicsQuality _quality;
 
         int ICadencedEffect.BlitWeight => 2;
 
         internal SceneLightFieldDriver(
-            SceneLightFieldService field, IGameDisplayConfiguration display, IGraphicsQuality quality)
+            LightField field, IGameDisplayConfiguration display, IGraphicsQuality quality)
         {
             _field = field;
             _display = display;

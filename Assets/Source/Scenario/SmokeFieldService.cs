@@ -20,7 +20,7 @@ namespace BalloonParty.Scenario
     ///     Owns the smoke field: a persistent screen-space RT that accumulates palette-colored stamps
     ///     and decays them over time. Publishes the RT as global shader properties
     ///     (<c>_SmokeTex</c>, <c>_SmokeBoundsMin/Size</c>) so any consumer can sample it.
-    ///     Architecture mirrors <c>DisturbanceFieldService</c> / <c>SceneLightFieldService</c>:
+    ///     Architecture mirrors <c>DisturbanceFieldService</c> / <c>LightField</c>:
     ///     plain-C# DI singleton, no MonoBehaviour, ping-pong blit pipeline. On a paper (bonus) level
     ///     (<see cref="IActiveScenario" />) a second field runs beside it, the ink: sources whose profile is on the
     ///     <see cref="PaintLayer.Ink" /> layer (pops, the Paint item) stamp there instead, wider, each newer stroke

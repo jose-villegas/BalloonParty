@@ -15,8 +15,8 @@ digraph ScreenSpaceLight {
         fillcolor="#dce8f5";
 
         MainCam  [label="Main Camera\n(orthographic, static)"];
-        Capture  [label="SceneCaptureService\nchild camera, depth −1\nsolid-color clear, alpha 0\n+ auto mipmap generation"];
-        CapTex   [label="_SceneCaptureTex\n(low-res RT + mip chain)\nRGB = scene, A = coverage", fillcolor="#cfe0f0"];
+        Capture  [label="SceneCapture\nchild camera, depth −1\nsolid-color clear, alpha 0\n+ auto mipmap generation"];
+        CapTex   [label="_BL2D_SceneTex\n(low-res RT + mip chain)\nRGB = scene, A = coverage", fillcolor="#cfe0f0"];
 
         MainCam -> Capture [label="framing, bg color"];
         Capture -> CapTex  [label="renders\ncaptured layers"];
@@ -27,9 +27,9 @@ digraph ScreenSpaceLight {
         style=filled;
         fillcolor="#e0f0e8";
 
-        FieldRT  [label="_SceneLightTex\nR = local boost\nGB = direction weight\nA = light's tag", fillcolor="#cfe0f0"];
-        Include  [label="SceneLightField.cginc\nSceneLightDirectionAt(worldPos)\nSceneLightMagnitudeAt(worldPos)"];
-        FlatFall [label="Field-OFF fallback\n→ flat _SceneLightDir\n→ _SceneLightIntensity", style=dashed];
+        FieldRT  [label="_BL2D_FieldTex\nR = local boost\nGB = direction weight\nA = light's tag", fillcolor="#cfe0f0"];
+        Include  [label="LightField.cginc\nBL2D_DirectionAt(worldPos)\nBL2D_MagnitudeAt(worldPos)"];
+        FlatFall [label="Field-OFF fallback\n→ flat _BL2D_MainDirection\n→ _BL2D_MainIntensity", style=dashed];
 
         FieldRT -> Include;
         FlatFall -> Include [style=dashed];
@@ -40,13 +40,13 @@ digraph ScreenSpaceLight {
         style=filled;
         fillcolor="#f0e8f5";
 
-        SO [label="Light2DSettings\n(asset, assigned on\nthe components)"];
+        SO [label="BounceLightSettings\n(asset, assigned on\nthe components)"];
         SO -> Pass0 [label="march params", style=dotted];
         SO -> Overlay [label="shadow/bounce\nstrength", style=dotted];
     }
 
     subgraph cluster_smear {
-        label="BounceGather.cginc — blit chain, runs at SmearDownscale";
+        label="BounceGather.cginc — blit chain, runs at GatherDownscale";
         style=filled;
         fillcolor="#f5f5dc";
 
@@ -79,7 +79,7 @@ digraph ScreenSpaceLight {
     MainCam  -> Overlay  [label="_AmbientColor\n= camera bg", style=dashed];
     Quad     -> Frame    [label="2·src·dst\n(darken + brighten)"];
 
-    Service [label="ScreenSpaceLightService\n(on Main Camera)\nowns blit chain + quad", fillcolor="#f5dce8"];
+    Service [label="BounceLight2D\n(on Main Camera)\nowns blit chain + quad", fillcolor="#f5dce8"];
     Service -> Pass0   [label="drives", lhead=cluster_smear, style=dotted];
     Service -> Overlay [label="drives", style=dotted];
     Service -> Capture [label="Acquire/Release", style=dotted];
@@ -103,23 +103,24 @@ Light gather in 2D. Shadow stays single-direction (toward the light) for correct
 When the field is off, the shader falls back to the flat global direction — bit-identical to the
 original single-direction march.
 
-**Configuration** is the `Light2DSettings` asset, assigned on the two components on the Main Camera. What changes while
+**Configuration** is the `BounceLightSettings` asset, assigned on the two components on the Main Camera. What changes while
 the game runs (the graphics quality, the deeper shadows at night) `SceneCaptureDriver` (`Display/`) sets on them, and
 the main light comes from `AmbientLight`. The settings are live-tunable in play mode.
 
 **The game's part** is two short shader files, `Display/ScreenSpaceLightSmear.shader` and
-`Display/ScreenSpaceLightOverlay.shader`. They define hooks and include the shared code (`Shared/SceneLight/README.md`):
+`Display/ScreenSpaceLightOverlay.shader`. They define the hooks and include the rest
+from the package [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), which holds everything on this page but those two files and the driver:
 a shadow lands on clouds and on grass, the bounce is measured against the meadow on a ground level, and a balloon is
 never lifted into the bloom.
 
-**Capture** — `SceneCaptureService` (`Shared/SceneLight/`)
+**Capture** — `SceneCapture`
 renders the captured layers into a low-res RT (with auto-generated mip chain) on a **time-paced
 cadence**, clearing to a **solid color with alpha 0**. The mip chain enables cone-march sampling:
 near taps read mip 0 (sharp), far taps read higher mips (averaged over wider area). Result:
 `RGB` is the composited scene (sprites over the sky clear), `A` is a sprite-coverage mask. This
 capture is shared — the Unbreakable chrome reflection is another consumer.
 
-**Gather** (`BounceGather.cginc`, 2 blit passes, run at `SmearDownscale` below capture
+**Gather** (`BounceGather.cginc`, 2 blit passes, run at `GatherDownscale` below capture
 resolution — the buffer is low-frequency, so it tolerates the drop; pass 1's soften doubles
 as the upsample filter and the overlay samples it bilinearly):
 - **Pass 0** — **RSM-style 4-direction VPL gather**. Shadow and bounce are decoupled:
@@ -132,7 +133,7 @@ as the upsample filter and the overlay samples it bilinearly):
     are scaled by `_SecondaryWeight` (0–1). Setting it to 0 collapses to the old
     single-direction march. All 4 directions rotate with the field's local direction, so
     a nearby point light bends the entire gather pattern around it.
-- **Pass 1** is a 3×3 box blur that removes the smear's directional streaks.
+- **Pass 1** is a 3×3 box blur that removes the march's directional streaks.
 
 **Composite** (`BounceOverlay.cginc`): a camera-fitted quad on `TransparentFX`,
 sorting `Sky`/32000 (above gameplay, below UI), drawn with `Blend DstColor SrcColor`
@@ -149,7 +150,7 @@ preserving authored shadow strength.
 2. **Blit chain runs from `LateUpdate`, not a camera callback.** URP's RenderGraph
    rejects `Graphics.Blit` issued from inside render callbacks. `LateUpdate` runs outside
    the render loop entirely, reading the **previous** frame's capture (invisible at the
-   time-paced capture cadence). It also only rebuilds when `SceneCaptureService.ContentVersion`
+   time-paced capture cadence). It also only rebuilds when `SceneCapture.ContentVersion`
    has advanced (or targets were resized) — the chain is a pure function of the capture, so
    between refreshes it would just reproduce the last result. The version stamps at the
    *start* of the capture's own `LateUpdate` (last frame's `enabled` camera rendered last
@@ -181,20 +182,20 @@ clusters.
 
 ## In-editor setup
 
-1. `ScreenSpaceLightService` sits on the **Main Camera**, beside `SceneCaptureService`;
-   the smear/overlay shader refs are on the `Light2DSettings` asset.
-2. The capture mask excludes `TransparentFX` and the background, and includes what
-   should cast/bounce (Grid, Balloons, …).
+1. `BounceLight2D` sits on the **Main Camera**, beside `SceneCapture`;
+   the gather/overlay shader refs are on the `BounceLightSettings` asset.
+2. The capture mask includes what should cast and bounce (Grid, Balloons, …) and the ground, whose shaders
+   write no alpha, so it lends its colour and casts nothing. `TransparentFX`, the overlay's own layer, is left out.
 3. All knobs on the asset tune live in play mode; disable the
    service component to A/B. Its inspector previews the bounce (RGB) and shadow (A)
    buffers.
 
 ## Cost
 
-Two blits at `SmearDownscale` below capture resolution per *unique* capture (the chain
+Two blits at `GatherDownscale` below capture resolution per *unique* capture (the chain
 skips entirely between `ContentVersion` advances) + one fullscreen alpha-blended quad
 with a single low-res fetch every frame. Pass 0's tap count is quality-gated
-(`_LOW_QUALITY_SMEAR`, mobile-only): desktop runs the full 4×8 + 8 + 1 = 41 fetches per
+(`BL2D_LOW_QUALITY`, mobile-only): desktop runs the full 4×8 + 8 + 1 = 41 fetches per
 pixel (minus the skipped shadow march on sprite-covered fragments); mobile drops to 2
 bounce directions and 5 taps per direction (2×5 + 5 + 1 = 16 fetches, a 61% cut). At the
 default downscale of 2 the fragment count is also a quarter of the capture's — trivial on

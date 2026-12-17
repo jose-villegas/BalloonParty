@@ -10,7 +10,7 @@ namespace BalloonParty.Projectile
     ///     <see cref="PredictionTraceProvider"/>) with the followed shot's live direction into one
     ///     read-only surface (<see cref="IProjectileFacingSource"/>) a pooled item visual can hold onto —
     ///     the pooled icon isn't DI-injected, so a host (e.g. BalloonView) resolves this singleton once
-    ///     and hands it down, mirroring how ItemDisplayService threads SceneLightFieldService through to
+    ///     and hands it down, mirroring how ItemDisplayService threads LightField through to
     ///     LaserItemRotation.
     /// </summary>
     internal sealed class ProjectileFacingSource : IProjectileFacingSource

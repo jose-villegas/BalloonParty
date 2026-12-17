@@ -49,9 +49,9 @@ coincidence would cost), not a literal cap on blits per frame.
 
 ## Known gap
 
-`ScreenSpaceLightService` (`Shared/SceneLight/`) performs 2 blits of its own each time it rebuilds
+`BounceLight2D` (the light package's) performs 2 blits of its own each time it rebuilds
 (see `Diagrams/arch_screen_space_light.md`), but it does not implement `ICadencedEffect`
-— it rebuilds off `SceneCaptureService.ContentVersion` instead of its own cadence timer,
+— it rebuilds off `SceneCapture.ContentVersion` instead of its own cadence timer,
 so the coordinator has no weight for it and can't place it relative to the others. See
 `PLAN-PerformanceRecovery.md` item G1 for the proposed fix (register it, then evolve the
 coordinator from one-time phase assignment into an active per-frame blit budget).

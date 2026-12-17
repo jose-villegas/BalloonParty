@@ -100,7 +100,7 @@ Shader "BalloonParty/Balloon/UnbreakableBalloon"
         Blend    SrcAlpha OneMinusSrcAlpha
 
         // The reflection source is the shared low-res scene capture bound globally as
-        // _SceneCaptureTex (SceneCaptureService on the main camera) — the GrabPass this
+        // _SceneCaptureTex (SceneCapture on the main camera) — the GrabPass this
         // replaces forced a full-screen mid-frame resolve on tile GPUs.
 
         Pass
@@ -145,7 +145,6 @@ Shader "BalloonParty/Balloon/UnbreakableBalloon"
             float4    _MainTex_ST;
             float4    _MainTex_TexelSize;
 
-            sampler2D _SceneCaptureTex;
 
             #ifdef UNITY_INSTANCING_ENABLED
                 UNITY_INSTANCING_BUFFER_START(PerDrawSprite)

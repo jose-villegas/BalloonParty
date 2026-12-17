@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Display;
 using BalloonParty.EditorUI.Utilities;
-using BalloonParty.Shared.SceneLight;
 using UnityEditor;
 using UnityEngine;
 
@@ -14,7 +14,7 @@ namespace BalloonParty.Editor.Maps
     ///     Unified play-mode preview for the project's shared render-target "maps" — scene
     ///     capture, disturbance field, and the screen-space GI light buffer — with per-channel
     ///     RGBA isolation. Supersedes <c>DisturbanceFieldPreviewWindow</c>; the per-inspector
-    ///     previews on <see cref="SceneCaptureService"/> and <see cref="ScreenSpaceLightService"/>
+    ///     previews on <see cref="SceneCapture"/> and <see cref="BounceLight2D"/>
     ///     stay as-is (useful with that component selected) but this is the one-stop window.
     /// </summary>
     internal sealed class GameRenderMapsWindow : EditorWindow
@@ -22,10 +22,10 @@ namespace BalloonParty.Editor.Maps
         private const string GenericChannelTooltipFormat =
             "Raw {0} channel — no defined meaning for this texture; assign anything to inspect it channel-by-channel.";
 
-        private static readonly int SceneCaptureTexId = Shader.PropertyToID("_SceneCaptureTex");
+        private static readonly int SceneCaptureTexId = Shader.PropertyToID("_BL2D_SceneTex");
         private static readonly int DisturbanceTexId = Shader.PropertyToID("_DisturbanceTex");
-        private static readonly int SceneLightTexId = Shader.PropertyToID("_SceneLightTex");
-        private static readonly int SceneLightColorTexId = Shader.PropertyToID("_SceneLightColorTex");
+        private static readonly int SceneLightTexId = Shader.PropertyToID("_BL2D_FieldTex");
+        private static readonly int SceneLightColorTexId = Shader.PropertyToID("_BL2D_FieldColorTex");
         private static readonly int BackgroundDensityTexId = Shader.PropertyToID("_BackgroundDensityTex");
         private static readonly int SmokeTexId = Shader.PropertyToID("_SmokeTex");
         private static readonly int ChannelMaskId = Shader.PropertyToID("_ChannelMask");
@@ -360,7 +360,7 @@ namespace BalloonParty.Editor.Maps
 
             // Shader.Find (rather than a serialized reference) is fine here — this is an
             // editor-only tool window, never shipped, so build-stripping of Shader.Find-only
-            // references (the reason ScreenSpaceLightService serializes its shaders) doesn't apply.
+            // references (the reason BounceLight2D serializes its shaders) doesn't apply.
             var shader = Shader.Find("Hidden/BalloonParty/Editor/ChannelPreview");
             if (shader == null)
             {
@@ -394,9 +394,9 @@ namespace BalloonParty.Editor.Maps
                 return null;
             }
 
-            // Ping-ponged (see ScreenSpaceLightService.LightTexture) — re-resolved every call
+            // Ping-ponged (see BounceLight2D.LightTexture) — re-resolved every call
             // rather than cached, so a repaint always sees whichever buffer is current.
-            var service = UnityEngine.Object.FindAnyObjectByType<ScreenSpaceLightService>();
+            var service = UnityEngine.Object.FindAnyObjectByType<BounceLight2D>();
             return service != null ? service.LightTexture : null;
         }
 
@@ -443,7 +443,7 @@ namespace BalloonParty.Editor.Maps
                     "Downscaled capture-layer scene color — green channel.",
                     "Downscaled capture-layer scene color — blue channel.",
                     "Sprite coverage mask — ~0 over open sky/ground, ~1 over casters. The capture " +
-                    "camera clears with alpha 0 (SceneCaptureService.ApplyBackgroundColor), so this " +
+                    "camera clears with alpha 0 (SceneCapture.ApplyBackgroundColor), so this " +
                     "doubles as the GI light buffer's occlusion/shadow source.",
                     hasMipChain: true),
 
@@ -462,7 +462,7 @@ namespace BalloonParty.Editor.Maps
                 new MapDescriptor(
                     "Scene Light Field",
                     () => Application.isPlaying ? Shader.GetGlobalTexture(SceneLightTexId) : null,
-                    "No light field bound — SceneLightFieldService binds it once the game scope starts.",
+                    "No light field bound — LightField binds it once the game scope starts.",
                     "Magnitude — light amount. 1.0 = the key light's intensity at rest; sources add " +
                     "above it, soft-capped so overlaps never blow out.",
                     "Direction X — 0.5-biased toward-light direction (0.5 = zero). Recomputed each tick " +
@@ -475,7 +475,7 @@ namespace BalloonParty.Editor.Maps
                 new MapDescriptor(
                     "Scene Light Colour",
                     () => Application.isPlaying ? Shader.GetGlobalTexture(SceneLightColorTexId) : null,
-                    "No light colour map bound — SceneLightFieldService binds it once the game scope starts.",
+                    "No light colour map bound — LightField binds it once the game scope starts.",
                     "The tagged local lights' blended palette colour, red, times the tagged share (A).",
                     "The tagged local lights' blended palette colour, green, times the tagged share (A).",
                     "The tagged local lights' blended palette colour, blue, times the tagged share (A).",
@@ -485,7 +485,7 @@ namespace BalloonParty.Editor.Maps
                 new MapDescriptor(
                     "GI Light Buffer",
                     FetchLightBuffer,
-                    "No light buffer yet — ScreenSpaceLightService isn't in the scene, or it hasn't built its first frame yet.",
+                    "No light buffer yet — BounceLight2D isn't in the scene, or it hasn't built its first frame yet.",
                     "Bounce color, red — scene color marched toward the light, minus ambient sky.",
                     "Bounce color, green — scene color marched toward the light, minus ambient sky.",
                     "Bounce color, blue — scene color marched toward the light, minus ambient sky.",

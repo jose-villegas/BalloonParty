@@ -1,7 +1,7 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Shared.Cadence;
 using BalloonParty.Shared.Quality;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.TimeOfDay;
 using UnityEngine;
 using VContainer.Unity;
@@ -17,8 +17,8 @@ namespace BalloonParty.Display
     {
         private static readonly int CloudGateStrengthId = Shader.PropertyToID("_CloudGateStrength");
 
-        private readonly SceneCaptureService _capture;
-        private readonly ScreenSpaceLightService _bounceLight;
+        private readonly SceneCapture _capture;
+        private readonly BounceLight2D _bounceLight;
         private readonly IGraphicsQuality _quality;
         private readonly ISceneLightRuntime _light;
         private readonly ISceneLightSettings _settings;
@@ -26,7 +26,7 @@ namespace BalloonParty.Display
         int ICadencedEffect.BlitWeight => 3;
 
         internal SceneCaptureDriver(
-            SceneCaptureService capture, ScreenSpaceLightService bounceLight, IGraphicsQuality quality,
+            SceneCapture capture, BounceLight2D bounceLight, IGraphicsQuality quality,
             ISceneLightRuntime light, ISceneLightSettings settings)
         {
             _capture = capture;

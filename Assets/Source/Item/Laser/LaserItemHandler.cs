@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
 using BalloonParty.Configuration;
@@ -8,7 +9,6 @@ using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.Pool;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Grid;
@@ -20,7 +20,6 @@ using VContainer.Unity;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Configuration.Items;
 using BalloonParty.Configuration.Palette;
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Item.Laser
 {
@@ -38,7 +37,7 @@ namespace BalloonParty.Item.Laser
         private readonly HashSet<IBalloonModel> _hitModels = new();
         private readonly Vector2Int[] _neighborBuffer = new Vector2Int[6];
         private readonly DisturbanceFieldService _disturbanceField;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
 
         // Cross-activation: rotation arrives via TransformCapturedMessage before activation.
         private readonly Dictionary<ISlotActor, Quaternion> _capturedRotations = new();
@@ -59,7 +58,7 @@ namespace BalloonParty.Item.Laser
             ItemEffectPlayer effectPlayer,
             BalloonOverlapQuery overlap,
             DisturbanceFieldService disturbanceField,
-            SceneLightFieldService lightField)
+            LightField lightField)
         {
             _itemConfig = itemConfig;
             _hitDispatcher = hitDispatcher;
@@ -139,10 +138,10 @@ namespace BalloonParty.Item.Laser
 
             var seconds = effect != null && effect.Duration > 0f ? effect.Duration : laserSettings.BeamLightFallbackSeconds;
             _lightField.Flash(
-                Light.Segment(worldPosition - right, worldPosition + right, halfWidth, intensity, tint, falloff),
+                FieldLight.Segment(worldPosition - right, worldPosition + right, halfWidth, intensity, tint, falloff),
                 seconds);
             _lightField.Flash(
-                Light.Segment(worldPosition - up, worldPosition + up, halfWidth, intensity, tint, falloff),
+                FieldLight.Segment(worldPosition - up, worldPosition + up, halfWidth, intensity, tint, falloff),
                 seconds);
         }
 

@@ -210,7 +210,7 @@ The whole frame as a list. Steps 1 to 12 happen before any camera draws.
 2. The disturbance field takes this frame's stamps and, every 0.05 s, spreads and settles
    (`DisturbanceFieldService`).
 3. The light field is rebuilt if a light moved, appeared or faded: every light added, then the way
-   to the light worked out; the colour map with it (`SceneLightFieldService`).
+   to the light worked out; the colour map with it (`LightField`).
 4. The background field is rebaked every third frame from noise and the disturbance field
    (`BackgroundFieldService`).
 5. The smoke field takes its stamps and fades (`SmokeFieldService`).
@@ -220,9 +220,9 @@ The whole frame as a list. Steps 1 to 12 happen before any camera draws.
 
 7. The ground's own buffers step: the grass wake in the meadow, the ripples and caustics on the water
    (`GroundView`).
-8. The scene capture camera is switched on for this frame (`SceneCaptureService`).
+8. The scene capture camera is switched on for this frame (`SceneCapture`).
 9. The GI light buffer is made from the capture of the frame before: gather, then soften
-   (`ScreenSpaceLightService`).
+   (`BounceLight2D`).
 10. The specks of dust and pollen move, pushed by the disturbance field and tinted by the light
     (`SpeckField`).
 11. The scenario's grade is written for the post-processing (`ScenarioGradeView`).

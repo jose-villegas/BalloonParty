@@ -31,7 +31,7 @@ namespace BalloonParty.Shared
         ///     while aiming. Off by default: an earlier attempt at this relit the actors the line crosses
         ///     and read as noise rather than a telegraph. Kept as a per-config toggle for experimentation
         ///     rather than deleted, since the underlying capsule-light machinery (<see
-        ///     cref="BalloonParty.Shared.SceneLight.Light.Segment" />) is otherwise unused by this system.
+        ///     cref="Baiyuandian.BounceLight.FieldLight.Segment" />) is otherwise unused by this system.
         /// </summary>
         bool LightingEnabled { get; }
 

@@ -1,6 +1,6 @@
 Shader "Hidden/BalloonParty/Display/ScreenSpaceLightSmear"
 {
-    // The bounce light's buffer (see Light2D/BounceGather.cginc), where shadows land on the game's backdrop: on the
+    // The bounce light's buffer (see the package's BounceGather.cginc), where shadows land on the game's backdrop: on the
     // clouds in the sky, and on the grass everywhere on a ground level. _CloudGateStrength says how much of a shadow
     // is lost where there is no cloud; with no cloud field, none is.
     Properties
@@ -20,7 +20,7 @@ Shader "Hidden/BalloonParty/Display/ScreenSpaceLightSmear"
             #pragma vertex vert_img
             #pragma fragment BounceGatherFrag
             #pragma target 3.0
-            #pragma multi_compile_local _ _LOW_QUALITY_SMEAR
+            #pragma multi_compile_local _ BL2D_LOW_QUALITY
             #include "../Include/BackgroundField.cginc"
             #include "../Include/Ground.cginc"
 
@@ -32,8 +32,8 @@ Shader "Hidden/BalloonParty/Display/ScreenSpaceLightSmear"
                 return lerp(1.0, surface, _CloudGateStrength);
             }
 
-            #define LIGHT2D_SHADOW_RECEIVED(worldPos) ShadowReceived(worldPos)
-            #include "../Light2D/BounceGather.cginc"
+            #define BL2D_SHADOW_RECEIVED(worldPos) ShadowReceived(worldPos)
+            #include "Packages/com.baiyuandian.bouncelight2d/ShaderLibrary/BounceGather.cginc"
             ENDCG
         }
 
@@ -43,7 +43,7 @@ Shader "Hidden/BalloonParty/Display/ScreenSpaceLightSmear"
             #pragma vertex vert_img
             #pragma fragment BounceSoftenFrag
             #pragma target 3.0
-            #include "../Light2D/BounceGather.cginc"
+            #include "Packages/com.baiyuandian.bouncelight2d/ShaderLibrary/BounceGather.cginc"
             ENDCG
         }
     }

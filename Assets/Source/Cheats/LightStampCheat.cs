@@ -3,18 +3,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using UnityEngine;
 using VContainer;
-// Disambiguate from UnityEngine.Light — both are in scope here (see the SceneLight README).
-using Light = BalloonParty.Shared.SceneLight.Light;
 
 namespace BalloonParty.Cheats
 {
     /// <summary>
-    ///     Places lights into <see cref="SceneLightFieldService"/> to eyeball the field. Palette is chosen
+    ///     Places lights into <see cref="LightField"/> to eyeball the field. Palette is chosen
     ///     from a name dropdown (works on touch — no right/middle-click), then a tap on the board turns a
     ///     light on there; each stays until "Clear" turns them all off. Demonstrates the caller-owned
     ///     on/off lifecycle: a registration is disposed to remove its light.
@@ -24,7 +22,7 @@ namespace BalloonParty.Cheats
         private const float LightRadius = 1.0f;
         private const float LightIntensity = 1.0f;
 
-        [Inject] private SceneLightFieldService _field;
+        [Inject] private LightField _field;
         [Inject] private IGamePalette _palette;
 
         private readonly List<IDisposable> _placed = new();
@@ -50,7 +48,7 @@ namespace BalloonParty.Cheats
                 return;
             }
 
-            var light = new Light(world.Value, LightRadius, LightIntensity, _palette.LightTintAt(_paletteIndex));
+            var light = new FieldLight(world.Value, LightRadius, LightIntensity, _palette.LightTintAt(_paletteIndex));
             _placed.Add(_field.RegisterLight(light));
         }
 
@@ -96,7 +94,7 @@ namespace BalloonParty.Cheats
             _placed.Clear();
         }
 
-        // _paletteIndex is a raw index into IGamePalette.Colors (see SceneLightFieldService), so the
+        // _paletteIndex is a raw index into IGamePalette.Colors (see LightField), so the
         // display name has to come from the same list.
         private string PaletteName()
         {

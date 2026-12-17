@@ -988,16 +988,6 @@ def _editor_referenced_names() -> set[str]:
     return _EDITOR_REFERENCED_NAMES
 
 
-def _is_in_own_assembly(path: Path) -> bool:
-    """Whether a folder between `path` and the source root holds an assembly definition."""
-    for folder in path.resolve().parents:
-        if folder == SOURCE_ROOT or SOURCE_ROOT not in folder.parents:
-            return False
-        if any(folder.glob("*.asmdef")):
-            return True
-    return False
-
-
 def check_public_visibility(path: Path, lines: list[str], result: AuditResult):
     """Flag public classes/structs that could potentially be internal.
 
@@ -1009,9 +999,8 @@ def check_public_visibility(path: Path, lines: list[str], result: AuditResult):
     - Attribute subclasses
     - [Serializable] types (exposed in public SOs)
     - Types referenced from an Editor assembly (genuinely cross-assembly)
-    - Types of a runtime assembly of its own below the source root: what is public there is what the game uses
     """
-    if is_in_editor(path) or _is_in_own_assembly(path):
+    if is_in_editor(path):
         return
 
     full_text = "".join(lines)

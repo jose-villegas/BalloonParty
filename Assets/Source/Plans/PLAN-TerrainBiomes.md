@@ -65,7 +65,7 @@ What the backdrop is today, back to front (all on sorting layer `Default`):
   clouds already use both. The floor and the blades read its field-aware forms
   (`SceneLightTintAt`, per pixel on the floor and per blade root on the blades), so the
   local light of pops and items lands on the grass as it does on the sprites.
-- **GI capture** picks GameObject layers (`SceneCaptureService._capturedLayers`), not
+- **GI capture** picks GameObject layers (`SceneCapture._capturedLayers`), not
   sorting layers. The ground is on the captured Scenario layer, writing colour but not
   the capture's coverage alpha, so the light buffer gathers the meadow as it gathers the
   sky. The overlay measures bounce against the meadow's lit average

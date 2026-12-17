@@ -24,7 +24,7 @@ namespace BalloonParty.Item.Preview
         // Lazily resolved rather than injected — Camera.main is already Unity's cached lookup, this local
         // cache just keeps it off the per-frame path (the established pattern — ThrowerView.cs:75,
         // CinematicCameraView.cs:13, CameraShakeView.cs:33). Not DI-registered:
-        // RegisterComponentInHierarchy<Camera> risks binding SceneCaptureService's capture camera instead
+        // RegisterComponentInHierarchy<Camera> risks binding SceneCapture's capture camera instead
         // of the main one, a risk not worth taking for a presentational read.
         private Camera _camera;
         private int _lastRefreshedFrame = -1;

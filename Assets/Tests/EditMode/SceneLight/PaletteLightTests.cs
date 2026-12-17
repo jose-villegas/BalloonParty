@@ -1,7 +1,7 @@
 using System.Linq;
+using Baiyuandian.BounceLight;
 using BalloonParty.Configuration.Palette;
 using BalloonParty.Shared.Extensions;
-using BalloonParty.Shared.SceneLight;
 using NSubstitute;
 using NUnit.Framework;
 using UnityEngine;

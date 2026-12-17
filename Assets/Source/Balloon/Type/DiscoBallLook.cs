@@ -1,6 +1,6 @@
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.View;
-using BalloonParty.Shared.SceneLight;
 using UniRx;
 using UnityEngine;
 using VContainer;
@@ -20,7 +20,7 @@ namespace BalloonParty.Balloon.Type
         [SerializeField] private SpriteRenderer _body;
 
         private MaterialPropertyBlock _block;
-        private SceneCaptureService _sceneCapture;
+        private SceneCapture _sceneCapture;
 
         // Null-guarded: a pooled instance runs its first OnEnable before injection.
         private void OnEnable()
@@ -34,7 +34,7 @@ namespace BalloonParty.Balloon.Type
         }
 
         [Inject]
-        private void Construct(SceneCaptureService sceneCapture)
+        private void Construct(SceneCapture sceneCapture)
         {
             _sceneCapture = sceneCapture;
 

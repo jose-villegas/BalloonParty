@@ -1,11 +1,11 @@
 using System.Collections.Generic;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration.Balloons;
 using BalloonParty.Configuration.Effects;
 using BalloonParty.Nudge;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Capabilities;
 using BalloonParty.Slots.Grid;
@@ -41,7 +41,7 @@ namespace BalloonParty.Balloon.Controller
         private readonly IRipeBubbleSettings _settings;
         private readonly RipeRoom _room;
         private readonly DisturbanceFieldService _disturbanceField;
-        private readonly SceneLightFieldService _lightField;
+        private readonly LightField _lightField;
         private readonly IPublisher<NudgeMessage> _nudgePublisher;
         private readonly Vector2Int[] _neighborSlots = new Vector2Int[6];
         private readonly IWriteableSlotActor[] _neighbors = new IWriteableSlotActor[6];
@@ -53,7 +53,7 @@ namespace BalloonParty.Balloon.Controller
         [Inject]
         internal RipeBubbleBurst(SlotGrid grid, IHitDispatcher hitDispatcher, IBalloonPopper popper,
             IBalloonsConfiguration balloonsConfig, RipeRoom room, DisturbanceFieldService disturbanceField,
-            SceneLightFieldService lightField, IPublisher<NudgeMessage> nudgePublisher)
+            LightField lightField, IPublisher<NudgeMessage> nudgePublisher)
         {
             _grid = grid;
             _hitDispatcher = hitDispatcher;

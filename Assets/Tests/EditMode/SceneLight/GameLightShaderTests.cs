@@ -1,4 +1,4 @@
-using BalloonParty.Shared.SceneLight;
+using Baiyuandian.BounceLight;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -11,17 +11,17 @@ namespace BalloonParty.Tests.SceneLight
     [TestFixture]
     public class GameLightShaderTests
     {
-        private const string SettingsPath = "Assets/Configuration/Light2DSettings.asset";
+        private const string SettingsPath = "Assets/Configuration/BounceLightSettings.asset";
         private const int Size = 64;
         private const float ViewHeight = 4f;
         private const float Reach = 1f;
 
-        private static readonly int DirectionId = Shader.PropertyToID("_SceneLightDir");
-        private static readonly int ColorId = Shader.PropertyToID("_SceneLightColor");
-        private static readonly int IntensityId = Shader.PropertyToID("_SceneLightIntensity");
-        private static readonly int FieldOnId = Shader.PropertyToID("_SceneLightFieldOn");
-        private static readonly int BoundsMinId = Shader.PropertyToID("_SceneLightFieldBoundsMin");
-        private static readonly int BoundsSizeId = Shader.PropertyToID("_SceneLightFieldBoundsSize");
+        private static readonly int DirectionId = Shader.PropertyToID("_BL2D_MainDirection");
+        private static readonly int ColorId = Shader.PropertyToID("_BL2D_MainColor");
+        private static readonly int IntensityId = Shader.PropertyToID("_BL2D_MainIntensity");
+        private static readonly int FieldOnId = Shader.PropertyToID("_BL2D_FieldOn");
+        private static readonly int BoundsMinId = Shader.PropertyToID("_BL2D_FieldMin");
+        private static readonly int BoundsSizeId = Shader.PropertyToID("_BL2D_FieldSize");
         private static readonly int CloudGateId = Shader.PropertyToID("_CloudGateStrength");
         private static readonly int CloudActiveId = Shader.PropertyToID("_BackgroundFieldActive");
         private static readonly int CloudTexId = Shader.PropertyToID("_BackgroundDensityTex");
@@ -56,7 +56,7 @@ namespace BalloonParty.Tests.SceneLight
         public void SetUp()
         {
             Assume.That(LightPictures.CanDraw, "needs a graphics device");
-            var settings = AssetDatabase.LoadAssetAtPath<Light2DSettings>(SettingsPath);
+            var settings = AssetDatabase.LoadAssetAtPath<BounceLightSettings>(SettingsPath);
             Assert.That(settings, Is.Not.Null, $"{SettingsPath} should load");
 
             _direction = Shader.GetGlobalVector(DirectionId);
@@ -82,7 +82,7 @@ namespace BalloonParty.Tests.SceneLight
             Shader.SetGlobalFloat(GroundCoverageId, 0f);
             Shader.SetGlobalVector(GroundRevealId, Vector4.zero);
 
-            _gather = new Material(settings.SmearShader);
+            _gather = new Material(settings.GatherShader);
             _overlay = new Material(settings.OverlayShader);
             _raw = Target();
             _light = Target();

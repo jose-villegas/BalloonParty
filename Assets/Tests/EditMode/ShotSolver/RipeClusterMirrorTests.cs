@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using Baiyuandian.BounceLight;
 using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Balloon.Spawner;
@@ -26,7 +27,6 @@ using BalloonParty.Shared;
 using BalloonParty.Shared.Disturbance;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Messages;
-using BalloonParty.Shared.SceneLight;
 using BalloonParty.Shared.TimeOfDay;
 using BalloonParty.Slots.Actor;
 using BalloonParty.Slots.Capabilities;
@@ -156,7 +156,7 @@ namespace BalloonParty.Tests.ShotSolver
             _ripe = new RipeBubbleService(
                 _grid, clock, _balloons, levelProgress, new RipeBubbleBurst(
                     _grid, _dispatcher, Substitute.For<IBalloonPopper>(), _balloons, room, disturbanceField,
-                    new SceneLightFieldService(ScriptableObject.CreateInstance<Light2DSettings>()),
+                    new LightField(ScriptableObject.CreateInstance<BounceLightSettings>()),
                     Substitute.For<IPublisher<NudgeMessage>>()),
                 room, Capture<ActorHitMessage>(h => _rippleHears = h), Quiet<BubbleMergedMessage>(),
                 Quiet<GameOverMessage>(),
