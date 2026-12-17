@@ -1,13 +1,13 @@
 {
   "dependencies": {
     "com.baiyuandian.bouncelight2d": {
-      "version": "https://github.com/jose-villegas/bounce-light-2d.git#v0.2.0",
+      "version": "https://github.com/jose-villegas/bounce-light-2d.git#v0.2.1",
       "depth": 0,
       "source": "git",
       "dependencies": {
         "com.unity.render-pipelines.universal": "17.3.0"
       },
-      "hash": "ae732d6462245c0b6caead847b3ceae32e955444"
+      "hash": "a93b7c0e61c8e1f03d00ffe4e44879d4a614ce69"
     },
     "com.balloonparty.editorui": {
       "version": "file:com.balloonparty.editorui",
