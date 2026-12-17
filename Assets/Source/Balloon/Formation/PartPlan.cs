@@ -17,11 +17,16 @@ namespace BalloonParty.Balloon.Formation
 
         internal FormationPart Part { get; set; }
 
-        /// <summary>The slot a ring, spinner or hinge turns about (a hinge's pivot); null for any other shape.</summary>
+        /// <summary>
+        ///     The slot a ring, spinner, spinning cross, spinning tube or hinge turns about; null for any other shape.
+        /// </summary>
         internal Vector2Int? TurnCentre { get; set; }
 
         /// <summary>The slot of the balloon a cover stands round; null for any other shape.</summary>
         internal Vector2Int? CoveredHost { get; set; }
+
+        /// <summary>The direction a slider first slides in; null for any other shape.</summary>
+        internal int? SlideDirection { get; set; }
 
         /// <summary>
         ///     The snake walking now that this part goes on as (<see cref="SnakeDealer" />), keeping its id; null for a

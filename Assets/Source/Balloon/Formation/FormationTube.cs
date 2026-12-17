@@ -14,6 +14,57 @@ namespace BalloonParty.Balloon.Formation
     /// </summary>
     internal static class FormationTube
     {
+        /// <summary>The longest spinning tube: one of 5 has room to turn all the way round in very few places.</summary>
+        internal const int MostSpinningLength = 4;
+
+        /// <summary>How far from the slot it turns about a spinning tube's walls stand, at most.</summary>
+        internal const int SpinReach = 2;
+
+        /// <summary>
+        ///     The anchor of a tube of <paramref name="length" /> running along <paramref name="direction" /> whose
+        ///     middle line turns about <paramref name="centre" />: the middle slot of that line, or of the two in the
+        ///     middle the one further along.
+        /// </summary>
+        internal static Vector2Int AnchorAbout(Vector2Int centre, int direction, int length)
+        {
+            // The middle line runs one step clockwise of the first line (AddMiddle): back across to it, then back
+            // along it to its start.
+            var anchor = HexCoordinates.Step(centre, HexCoordinates.Opposite(direction + 1));
+            for (var i = 1; i < (length + 1) / 2; i++)
+            {
+                anchor = HexCoordinates.Step(anchor, HexCoordinates.Opposite(direction));
+            }
+
+            return anchor;
+        }
+
+        /// <summary>
+        ///     Whether a spinning tube of <paramref name="length" /> can turn all the way round
+        ///     <paramref name="centre" />: at every turn its walls are on the board and no deeper than
+        ///     <paramref name="lastRow" />, and when it lies level, no deeper than <paramref name="lastFlatRow" />,
+        ///     the deepest a line across the board may lie. <paramref name="scratch" /> is overwritten.
+        /// </summary>
+        internal static bool TurnsAbout(
+            SlotGrid grid, Vector2Int centre, int length, int lastRow, int lastFlatRow, List<Vector2Int> scratch)
+        {
+            scratch.Clear();
+            AddSlots(AnchorAbout(centre, 0, length), 0, length, scratch);
+            for (var turn = 0; turn < HexCoordinates.Directions; turn++)
+            {
+                var deepest = turn % FormationSpinner.Axes == 0 ? lastFlatRow : lastRow;
+                for (var i = 0; i < scratch.Count; i++)
+                {
+                    var slot = HexCoordinates.Rotate(scratch[i], centre, turn);
+                    if (!grid.InBounds(slot) || slot.y > deepest)
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
         /// <summary>How many ways <paramref name="shape" /> can run: one for a level tube, two for a slanted one.</summary>
         internal static int Variants(FormationShape shape)
         {

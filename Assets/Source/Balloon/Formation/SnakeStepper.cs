@@ -161,7 +161,14 @@ namespace BalloonParty.Balloon.Formation
             // The grid's spacing is the same everywhere, so any slot measures it; this one has all six neighbours
             // on a board of 3 by 3 or more, though the world maths doesn't need them on the board.
             var from = new Vector2Int(2, 2);
-            Vector2 step = _grid.IndexToWorldPosition(HexCoordinates.Step(from, direction)) - _grid.IndexToWorldPosition(from);
+            return HeadingBetween(from, HexCoordinates.Step(from, direction));
+        }
+
+        // The way from one slot to another, in world space: a member turning or sliding heads straight for the slot
+        // it lands on.
+        internal Vector2 HeadingBetween(Vector2Int from, Vector2Int to)
+        {
+            Vector2 step = _grid.IndexToWorldPosition(to) - _grid.IndexToWorldPosition(from);
             return step.sqrMagnitude > 0f ? step.normalized : Vector2.right;
         }
 

@@ -97,11 +97,11 @@ namespace BalloonParty.Balloon.Formation
         /// <summary>
         ///     Plans one turn into <paramref name="moves" />: the member on <paramref name="centre" /> stays, each
         ///     other member goes 60° round it at its own distance (a move pivoting on the centre), and a balloon it
-        ///     lands on takes the slot it left. False, with no moves, when a member stands on none of the lines through the centre, when a
-        ///     slot the line would turn into is off the board or holds something it can't trade places with
-        ///     (<see cref="SnakeWalk.IsOpen" />), or when the turn would close <paramref name="wall" /> (null
-        ///     checks nothing). A hinge turns the same way about its pivot, its members out to
-        ///     <paramref name="reach" />.
+        ///     lands on takes the slot it left. False, with no moves, when a member stands further out than
+        ///     <paramref name="reach" />, when a slot a member would turn into is off the board or holds something
+        ///     it can't trade places with (<see cref="SnakeWalk.IsOpen" />), or when the turn would close
+        ///     <paramref name="wall" /> (null checks nothing). A hinge turns the same way about its pivot, and a
+        ///     spinning tube about the middle of its free line, its walls off the lines through it.
         /// </summary>
         internal static bool TryTurn(
             SlotGrid grid, Vector2Int centre, IReadOnlyList<IWriteableFormationMember> members, bool clockwise,
@@ -117,7 +117,7 @@ namespace BalloonParty.Balloon.Formation
                     continue;
                 }
 
-                if (!TryLocate(centre, from, reach, out var direction, out var distance))
+                if (HexCoordinates.Distance(centre, from) > reach)
                 {
                     moves.Clear();
                     return false;
@@ -125,8 +125,8 @@ namespace BalloonParty.Balloon.Formation
 
                 // A cross turns one of its lines into the slots of the other. A slot a fellow member holds is free
                 // by the time this one lands: the batch lifts every mover first.
-                var target = Out(centre, direction + turn, distance);
-                if (!grid.InBounds(target) || (!StandsOn(members, target) && !SnakeWalk.IsOpen(grid, target)))
+                var target = HexCoordinates.Rotate(from, centre, turn);
+                if (!grid.InBounds(target) || (!FormationMoves.StandsOn(members, target) && !SnakeWalk.IsOpen(grid, target)))
                 {
                     moves.Clear();
                     return false;
@@ -135,7 +135,7 @@ namespace BalloonParty.Balloon.Formation
                 moves.Add(new SlotMove(members[i], target, centre));
             }
 
-            if (ClosesWall(members, wall, moves))
+            if (FormationMoves.ClosesWall(wall, moves))
             {
                 moves.Clear();
                 return false;
@@ -154,7 +154,7 @@ namespace BalloonParty.Balloon.Formation
             for (var i = 0; i < turning; i++)
             {
                 var taken = moves[i].Target;
-                if (StandsOn(members, taken) || grid.IsEmpty(taken.x, taken.y)
+                if (FormationMoves.StandsOn(members, taken) || grid.IsEmpty(taken.x, taken.y)
                     || grid.At(taken) is not IWriteableDynamicSlotActor balloon)
                 {
                     continue;
@@ -202,48 +202,6 @@ namespace BalloonParty.Balloon.Formation
             }
 
             return false;
-        }
-
-        private static bool StandsOn(IReadOnlyList<IWriteableFormationMember> members, Vector2Int slot)
-        {
-            for (var i = 0; i < members.Count; i++)
-            {
-                if (members[i].SlotIndex.Value == slot)
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        // The members off the slots they leave and onto those they turn into, then back.
-        private static bool ClosesWall(
-            IReadOnlyList<IWriteableFormationMember> members, ShotWall wall, IReadOnlyList<SlotMove> moves)
-        {
-            if (wall == null)
-            {
-                return false;
-            }
-
-            Shift(wall, moves, true);
-            var closes = wall.Spans();
-            Shift(wall, moves, false);
-            return closes;
-        }
-
-        private static void Shift(ShotWall wall, IReadOnlyList<SlotMove> moves, bool turned)
-        {
-            // Every slot emptied before any is filled: one member's target can be another's slot.
-            for (var i = 0; i < moves.Count; i++)
-            {
-                wall.Set(turned ? moves[i].Actor.SlotIndex.Value : moves[i].Target, false);
-            }
-
-            for (var i = 0; i < moves.Count; i++)
-            {
-                wall.Set(turned ? moves[i].Target : moves[i].Actor.SlotIndex.Value, true);
-            }
         }
     }
 }

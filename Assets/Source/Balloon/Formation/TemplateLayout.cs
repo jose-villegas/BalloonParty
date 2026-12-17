@@ -20,7 +20,8 @@ namespace BalloonParty.Balloon.Formation
         /// <summary>Whether the last part planned is a tube, which the next part may join.</summary>
         internal bool LastIsTube { get; private set; }
 
-        internal FormationShape LastTubeShape { get; private set; }
+        /// <summary>The direction the last tube runs in (<see cref="FormationTube.Direction" />).</summary>
+        internal int LastTubeDirection { get; private set; }
 
         internal void Clear()
         {
@@ -54,9 +55,9 @@ namespace BalloonParty.Balloon.Formation
         }
 
         /// <summary>Records a tube's shape and its middle line as the last part.</summary>
-        internal void SetTube(FormationShape shape, IReadOnlyList<Vector2Int> middle)
+        internal void SetTube(int direction, IReadOnlyList<Vector2Int> middle)
         {
-            LastTubeShape = shape;
+            LastTubeDirection = direction;
             TubeMiddle.Clear();
             TubeMiddle.AddRange(middle);
             LastIsTube = true;

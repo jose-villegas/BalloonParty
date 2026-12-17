@@ -23,28 +23,31 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 
 | File | What it does |
 |---|---|
-| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board), `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), `Cross` (two diagonals of one odd length sharing their middle slot) `Hinge` (a line of two to four turning about its end member, back and forth) and `SpinningCross` (a cross turning about its middle member on the beat); only templates deal the last five |
+| `FormationShape` | The shapes: `Horizontal`, `DiagonalDownRight`, `DiagonalDownLeft`, `ItemCover` (three to six around a balloon carrying a bomb, a snipe or a lightning, or around a gift balloon, shielding it from the cannon: below it first, then its sides, then above), `Snake` (a line that walks the board), `Ring` (four or five round one slot, turning on the beat) `Spinner` (a straight line of three or five turning about its middle member on the beat), `Tube` and `SlantedTube` (two level rows, or two parallel diagonals, of the same length with one free line between them), `Cross` (two diagonals of one odd length sharing their middle slot) `Hinge` (a line of two to four turning about its end member, back and forth), `SpinningCross` (a cross turning about its middle member on the beat), `SpinningTube` (a tube of lines of two to four turning on the beat about the middle slot of its free line) and `Slider` (a block of rows that slides along its rows or a diagonal, back and forth); only templates deal the last seven |
 | `FormationShapes` | A set of those shapes, one bit each: the cheat `CheatState.FormationShapes` keeps a board's templates to those made of them. `Allows(shape)` asks it |
 | `SnakeWalk` | Where a snake's head steps next: straight on if it can, else the gentlest open turn |
 | `FormationHinge` | A hinge's geometry, pure: the slots its arc sweeps about its pivot, and whether a slot can be a pivot for an arc. Its turn is the spinner's (`FormationSpinner.TryTurn` with the pivot as centre) |
-| `FormationSpinner` | A spinner's geometry, pure: whether a slot can be a spinner's centre, the plan of one turn (each member 60° round the middle member at its own distance, balloons in the way traded out), and where a slot lies on the lines through a centre |
+| `FormationSpinner` | A spinner's geometry, pure: whether a slot can be a spinner's centre, the plan of one turn (any member within reach goes 60° round the centre at its own distance, `HexCoordinates.Rotate`, so it turns a hinge's line, a spinning cross and a spinning tube's walls alike; balloons in the way traded out), and where a slot lies on the lines through a centre |
+| `FormationSlider` | A slider's geometry, pure: its block (rows of its length, each one step down its lean diagonal from the one above), the slots its travel sweeps, and the plan of one slide (every member one slot along the direction, balloons in the way traded out to its rows' tail slots) |
+| `FormationMoves` | What every formation that moves as one batch asks of the board: whether a member stands on a slot (`StandsOn`) and whether the batch would close the wall (`ClosesWall`). A turn and a slide both ask it |
 | `FormationRing` | A ring's geometry, pure: whether a slot can be a ring's centre, the plan of one turn (each member to the next neighbour round the centre, balloons in the way traded out) |
 | `SnakeBody` | Where free toughs fall in behind the tough snake's tail: a line on from it that they take in one batch, the balloons on it moving out to the slots they left |
 | `SlotMove` | One actor and the slot it moves to. The service hands the balancer each arrangement and each snake step as a batch of these, and every actor in a batch leaves its slot before any lands. A move with a `Pivot` (a spinner's member) glides round that slot rather than straight |
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
 | `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. |
-| `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line |
+| `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line. For a spinning tube: the anchor that puts the middle line's middle slot on a centre (`AnchorAbout`), whether it can turn all the way round that centre (`TurnsAbout`), the longest length (`MostSpinningLength`, 4) and how far out its walls stand (`SpinReach`, 2) |
 | `SnakeDealer` | Pure: deals a snakes-only template (the meadow's) from the snakes walking, longest to longest, a long snake's tail left behind turned round, a short one grown on from its tail by leftovers and then calls; `TemplateSelector` uses it for every such template |
-| `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). See "Templates" below |
+| `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). A tunnel whose joins find no room is retried with its first tube on the next spot, up to 16 spots past the cheapest. See "Templates" below |
+| `TemplateLayout` | What the parts planned so far hold and keep clear, for the next part. It remembers the direction of the last tube (`LastTubeDirection`), so a joined tube is never one that runs straight on |
 | `FormationAssignment` | One member and the slot it goes to |
-| `StandingFormation` | One standing formation: its members, its shape, its id, a snake's heading, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring, a spinner or a hinge turns about (`TurnCentre`, a hinge's pivot), its turning way, and a hinge's swing and where it stands in its arc (`Swing`, `SwingAt`) |
+| `StandingFormation` | One standing formation: its members, its shape, its id, a snake's heading, whether it is a tough snake (`Armoured`), the balloon a cover or a ring stands round (`Host`, and `HostLit`: only a cover's gets a ring of light), and the centre a ring, a spinner, a spinning cross or tube, or a hinge turns about (`TurnCentre`, a hinge's pivot), its turning way, a hinge's swing and where it stands in its arc (`Swing`, `SwingAt`), and for a slider its direction first (`Heading`), whether it is going that way or back (`Clockwise`) and its travel and place in it (`Swing`, `SwingAt`) |
 | `UnbreakableFormationService` | The controller, and the only one of these the rest of the game sees. The balancer calls it on the clock (`ArrangeOnCycle`, `StepSnakes`, `TurnOnTheBeat`, `StepToughSnake`, `GatherToughSnake`); it counts the run's cycles, watches the grid for members lost, and hands each call to the plain classes below, which it makes itself (they are not in the DI container). While they move members it tells the grid's changes apart from a member being lost |
 | `FormationRoster` | The formations standing now and who is in them: hands out formation objects and their ids, keeps the flat list of every member and the members still on their way to their slots (called, or dealt to another snake), and lets members go when their formation ends or they leave the board. It owns the `CoverHolds` |
 | `CoverHolds` | Holds the balloon a cover or a ring stands round in its slot for as long as the formation stands round it, lets it go when that ends, and keeps the list `ICoveredHosts` hands the views |
-| `TemplateApplier` | The reshape: picks the template (`TemplateSelector`), hands each of its parts the standing formations in order (keeping their ids), moves every unbreakable into its slot and the balloons out of the way in one batch, lines up the snakes laid out as rows (a dealt snake goes on as dealt), starts the rings, spinners and hinges turning, and calls the unbreakables the template lacks (`IUnbreakableCaller`) |
+| `TemplateApplier` | The reshape: picks the template (`TemplateSelector`), hands each of its parts the standing formations in order (keeping their ids), moves every unbreakable into its slot and the balloons out of the way in one batch, lines up the snakes laid out as rows (a dealt snake goes on as dealt), starts the rings, spinners, spinning crosses and tubes and hinges turning and the sliders sliding, and calls the unbreakables the template lacks (`IUnbreakableCaller`) |
 | `ToughSnakeKeeper` | The toughs' snake: starts it from the biggest group of touching toughs, takes each free tough in at its tail, closes the gaps a popped member leaves, and steps it on its own clock |
 | `SnakeStepper` | Steps a snake, unbreakable or tough, once along the board (`SnakeWalk`), and answers what every formation's moves ask: whether a member is held for a lance's discharge, the shot wall a move must not close, and a direction's heading in world space |
-| `FormationTurner` | Turns a ring, a spinner or a hinge once about its centre (`FormationRing`, `FormationSpinner`; a hinge about its pivot), turning back when it can't pass or a hinge reaches the end of its arc, and turns every ring and spinner standing the other way on the board's turn-back beat |
+| `FormationTurner` | Moves a formation once a beat: turns a ring, a spinner, a spinning cross or tube once about its centre (`FormationRing`, `FormationSpinner`), a hinge about its pivot, or slides a slider one slot (`FormationSlider`), going back when it can't pass or a hinge or slider reaches the end of its arc or travel. `MovesOnBeat` names every shape it moves, `TurnsOnBeat` those of them that turn. On the board's turn-back beat it turns every ring, spinner, spinning cross and spinning tube standing the other way |
 | `IUnbreakableCaller` | How the service brings an unbreakable a template lacks onto the board: `Call(slot)` hands back the unbreakable now rising to that slot, or nothing. `Balloon/Spawner/CalledUnbreakables` answers it |
 | `IToughSnakeBody` | The tough snake's members, head first, for the view that draws its springs (`Balloon/View/ToughSnakeSpringView`) |
 | `ICoveredHosts`, `CoveredHost` | The balloons item covers stand round now, each with its formation's id and the world centre of its slot, for the view that draws a ring of light over them (`Balloon/View/FormationGlowHosts`). A ring's centre balloon is not listed. The service holds each host in its slot meanwhile, through `Balloon/Model/IWriteableCoverHost` |
@@ -55,12 +58,13 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 rhythm comes before anything else, so a doomed shot's last glide, which freezes the rest of the board,
 doesn't hold the beat: an unbreakable snake steps on its tick right through it, a ring or a spinner turns on its beat
 right through it, and a cycle that
-falls due in the glide runs in the balance after it. A ring, a spinner or a hinge turns once a beat (`TurnOnTheBeat`), on the beat
-and not on a snake's off-beat step; one formed or re-planned in the balance that turns it waits for the
-next beat. The service counts the cycles it arranges in the run (a run reset starts the count over). The run's first
+falls due in the glide runs in the balance after it. A ring, a spinner, a spinning cross or tube, a hinge or a slider
+moves once a beat (`TurnOnTheBeat`), on the beat and not on a snake's off-beat step; one formed or re-planned in
+the balance that moves it waits for the next beat. The balancer asks for turn beats while any such formation
+stands (`FormationRoster.HasBeatMover`), whether or not a snake does. The service counts the cycles it arranges in the run (a run reset starts the count over). The run's first
 cycle and every `ReshapeEveryCycles` (6) after it is a **reshape**, one for the whole board: only then does the board take up a template, so a formation holds its
 shape between reshapes, losing members or not. Turning back can be one beat for the whole board too: every
-`TurnReverseEveryCycles` cycles every ring and every spinner standing turns the other way, together, and a
+`TurnReverseEveryCycles` cycles every ring, spinner, spinning cross and spinning tube standing turns the other way, together, and a
 formation formed on that very cycle keeps the way it started. It is 0, off: a ring or a spinner turns one way for
 as long as it stands, and the next one formed on the reshape starts its own way. An unbreakable snake steps `SnakeStepsPerBeat`
 times a beat, evenly spaced. On every cycle the balancer asks the service to `ArrangeOnCycle`, which does the reshape when one is due. The
@@ -97,8 +101,9 @@ bubbles' merging as well as the unbreakables.
    moment. A balloon on a slot of the template goes, in the same batch, to the nearest slot a member left or empty
    slot the template doesn't use; those on the members' slots go first, so every member lands on a free slot, and
    one on a slot called from the spawner (below) takes what is left. A snake part laid out as a row sets off along
-   it east or west at random (a dealt one walks on as dealt, see "The meadow's snakes"); a ring or a spinner starts
-   turning, either way at random, and a hinge swings clockwise from the start of its arc.
+   it east or west at random (a dealt one walks on as dealt, see "The meadow's snakes"); a ring, a spinner, a spinning cross or a spinning tube starts
+   turning, either way at random, a hinge swings clockwise from the start of its arc, and a slider slides
+   along the direction its spot gave it.
 4. **Calling.** A part may have more slots than the board has unbreakables for. For each such slot that is empty
    the service asks `IUnbreakableCaller.Call(slot)`, which makes an unbreakable at once that rises from below the
    slot's column straight to it (`CalledUnbreakables`, `Balloon/Spawner/README.md`) and hands it back. The service
@@ -282,6 +287,46 @@ of the line turns 60° about the pivot, which never moves, the way a gate swings
   lie above `HorizontalBottomClearance`. The arc's slots are kept clear of the template's other parts.
 - **Heading.** As a spinner's: each member but the pivot heads along its arc and is marked walking; the pivot
   keeps its heading.
+
+## Spinning tubes
+
+A spinning tube is a tube (two level rows or two parallel diagonals with a free line between them) of lines of two
+to four, turning on the beat about the middle slot of its free line, as a spinner turns about its middle member. A
+tube of five is left out: it has room to turn all the way round in too few places.
+
+- **Turning.** On every beat the whole tube turns 60° about that slot: level, one slant, the other slant, level
+  again. Its walls stand off the lines through the slot, so each member goes 60° round that
+  slot (`HexCoordinates.Rotate`, which `FormationSpinner.TryTurn` uses for any member within reach, `SpinReach`
+  (2) out). The free line turns with the walls, so a ball runs through only when it lines up with the shot.
+  Balloons in the way are traded out as a spinner's are, and the no-wall rule applies to each turn.
+- **Turning back.** It starts either way at random and turns back at once when blocked, as a spinner does. It also
+  turns the other way on the board's turn-back beat, with the rings and spinners.
+- **The centre.** The planner (`FormationPlanner`, `FormationTube.TurnsAbout`) stands it only where all six turns
+  stay on the board and above the clearances: its walls above `BottomClearance` at every turn, and above
+  `HorizontalBottomClearance` when it lies level. Every slot its walls turn through must be passable (empty, a
+  balloon it trades places with, or an unbreakable moving into the template), so it can turn from its first beat. The
+  disc it sweeps is kept clear of the template's other parts.
+- **Heading.** As a spinner's: every member heads along its arc round the centre and is marked walking.
+
+## Sliders
+
+A slider is a block of unbreakables: `Length` wide, `Height` rows, each row one step down its **lean** diagonal
+(south-east or south-west) from the one above, so it stands as a parallelogram. On every beat the whole block slides
+one slot.
+
+- **Sliding.** It slides along its rows (east or west) or along a diagonal (the other four ways), the way its spot
+  first gave it (`StandingFormation.Heading`). Its `Swing`, 1 to 6, is its travel: that many slots one way, then as many
+  back, as a hinge swings (`SwingAt` counts where it is, `Clockwise` says whether it is going forth or back). Each
+  member goes one slot along the direction (`FormationSlider.TrySlide`). A balloon in a slot it slides into goes to the
+  tail slot of that row, the one the row leaves, as one batch (`SlotMove`).
+- **Blocked.** It slides back at once when something it can't trade places with stands in the way, or when the slide
+  would close the wall (see "Rules a formation keeps"); blocked both ways, it misses the beat. A member a lance
+  plowed holds it until the discharge. The turn-back beat leaves it alone, as it does a hinge.
+- **Keeping clear.** Every slot of its whole travel is kept clear of the template's other parts, so a template may
+  hold several sliders and they never meet. One that slides along its rows keeps the rows' bottom clearance
+  (`HorizontalBottomClearance`), since its rows are lines across the board; one on a diagonal keeps `BottomClearance`.
+- **Where it goes.** It has no centre. The spot the planner chose gives it its lean and the direction it first
+  slides (`FormationPlanner.SlideDirection`); the applier starts it at the start of its travel.
 
 ## Tough snakes
 
@@ -559,7 +604,7 @@ member keeps its chrome under its formation's blue.
 
 A **template** (`Configuration/Balloons/FormationTemplate`) is a set of formations that stand together, each a
 `FormationPart`: a shape and its length (a tube's length is each line's, so it takes twice that many), and for
-a hinge its swing. It says
+a hinge its swing, and for a slider its height, its travel (`Swing`) and whether it slides along a diagonal. It says
 where it may stand (`FormationScenarios`: sky, meadow, water), from and to which level, and its weight. The
 catalog is the list in the formation settings, `BalloonsConfiguration.asset`'s `Templates`
 (@ref plan_formation_catalog).
@@ -568,12 +613,13 @@ catalog is the list in the formation settings, `BalloonsConfiguration.asset`'s `
 backdrop) and whose total is the board's count of unbreakables or more, but by no more than the query's
 `MaxCalls`, so none is ever left out. It draws among them by weight, pulled toward growth (below), and tries
 each drawn template on the board: its parts in the order listed, each by `FormationPlanner.TryPlanPart` on the slots the parts
-before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring, a spinner, a spinning cross or a
-hinge keeps clear every slot it sweeps as it turns, so two never turn into each other; a cover keeps its host, so no
+before it left, and it fits only when every part finds a spot and every unbreakable a slot. A ring, a spinner, a spinning cross, a spinning tube, a
+hinge or a slider keeps clear every slot it sweeps as it moves, so two never move into each other; a cover keeps its host, so no
 other part takes it or stands round it; a tube needs its middle line open, clear of every other part; a part
 marked `Joined` is a tube whose middle line runs on from the middle of the tube listed just before it, the two
-making one longer tube: straight on when they are the same shape, bent where a level one meets a slanted one,
-the bend taking two more members to close the gap its lines leave at the outer corner. A drawn template that doesn't fit is set aside and
+making one longer tube. Every join is a 60° bend (a level tube into a slanted one, or one slant into the other:
+chevrons and S-bends), taking two more members to close the gap its lines leave at the outer corner; one that
+would run straight on is refused, since a straight run is one longer tube. A drawn template that doesn't fit is set aside and
 another drawn, which gives the same odds as picking among those that fit. The one standing is left out unless
 nothing else fits. Parts are planned with the caller's spot picks, or the cheapest spots when those leave a
 later part no room. Each part's plan lists its slots in laid-out order, its unbreakables' slots, and the slots
@@ -603,7 +649,7 @@ as likely as one of the board's count halfway through a level, and seven times a
 with none of it.
 
 **A formation that moves on every level.** A template moves (`FormationTemplate.Moves`) when one of its parts
-walks or turns: a snake, a ring, a spinner, a hinge or a spinning cross. Until a reshape on the level has picked
+walks, turns or slides: a snake, a ring, a spinner, a hinge, a spinning cross, a spinning tube or a slider. Until a reshape on the level has picked
 one, `TemplateApplier` says so in the query, and the selector weighs each that moves (1 + `MovingPity` ×
 completion) times more. From `MovingGuaranteedFrom` of the level (0.8) it draws only those that move, and the rest
 only when none of them fits the board. The applier remembers the level a moving template was last picked on; a

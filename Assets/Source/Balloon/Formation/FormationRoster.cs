@@ -72,6 +72,20 @@ namespace BalloonParty.Balloon.Formation
             return false;
         }
 
+        /// <summary>Whether a formation stands that the turner moves on the beat (<see cref="FormationTurner.MovesOnBeat" />).</summary>
+        internal bool HasBeatMover()
+        {
+            for (var i = 0; i < _formations.Count; i++)
+            {
+                if (FormationTurner.MovesOnBeat(_formations[i].Shape) && !_formations[i].Armoured)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         internal bool InFormation(IWriteableFormationMember member)
         {
             return _formationOf.ContainsKey(member);

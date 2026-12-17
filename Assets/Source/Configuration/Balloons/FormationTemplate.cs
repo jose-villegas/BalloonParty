@@ -39,7 +39,7 @@ namespace BalloonParty.Configuration.Balloons
                 for (var i = 0; i < _parts.Length; i++)
                 {
                     total += _parts[i].Members;
-                    if (_parts[i].Joined && i > 0 && _parts[i - 1].Shape != _parts[i].Shape)
+                    if (_parts[i].Joined && i > 0)
                     {
                         total += FormationPart.BendMembers;
                     }

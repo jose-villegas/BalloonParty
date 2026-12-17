@@ -73,9 +73,7 @@ namespace BalloonParty.Balloon.Formation
         internal bool ToughSnakeLanded =>
             _roster.ToughSnake() is { MemberList: { Count: > 0 } members } && members[0].IsStable.Value;
         internal bool HasUnbreakableSnake => _roster.HasShape(FormationShape.Snake);
-        internal bool HasTurningFormation =>
-            _roster.HasShape(FormationShape.Ring) || _roster.HasShape(FormationShape.Spinner)
-            || _roster.HasShape(FormationShape.Hinge) || _roster.HasShape(FormationShape.SpinningCross);
+        internal bool HasTurningFormation => _roster.HasBeatMover();
 
         public IReadOnlyList<ISlotActor> ToughSnakeMembers =>
             _roster.ToughSnake() is { } snake ? snake.MemberList : Array.Empty<ISlotActor>();
@@ -240,11 +238,12 @@ namespace BalloonParty.Balloon.Formation
         }
 
         /// <summary>
-        ///     Every ring, spinner and hinge turns once, the way it is turning. A ring's members each go to the next
-        ///     of its centre's neighbours; a spinner's go 60° round the member in its middle, a hinge's round its
-        ///     pivot, swinging back at the ends of its arc. A balloon in the way
-        ///     goes to a slot the formation leaves. One that cannot turn that way turns back at once, and one that
-        ///     cannot turn either way misses the beat. Like <see cref="StepSnakes" />,
+        ///     Every ring, spinner, spinning cross, spinning tube, hinge and slider moves once, the way it is going.
+        ///     A ring's members each go to the next of its centre's neighbours; a spinner's, a cross's and a tube's
+        ///     go 60° round their centre, a hinge's round its pivot, swinging back at the ends of its arc; a
+        ///     slider's slide one slot along its travel, back at its ends. A balloon in the way
+        ///     goes to a slot the formation leaves. One that cannot go that way goes back at once, and one that
+        ///     cannot go either way misses the beat. Like <see cref="StepSnakes" />,
         ///     <paramref name="relocate" /> carries out each turn's moves at once, and with
         ///     <paramref name="afterArranging" /> a formation formed or re-planned in the same balance waits for
         ///     the next beat.
@@ -258,7 +257,7 @@ namespace BalloonParty.Balloon.Formation
                 for (var i = 0; i < formations.Count; i++)
                 {
                     var formation = formations[i];
-                    if (FormationTurner.TurnsOnBeat(formation.Shape) && _roster.MovesNow(formation, afterArranging))
+                    if (FormationTurner.MovesOnBeat(formation.Shape) && _roster.MovesNow(formation, afterArranging))
                     {
                         _turner.Turn(formation, relocate);
                     }

@@ -21,7 +21,7 @@ namespace BalloonParty.Balloon.Formation
 
         /// <summary>
         ///     A snake's walking direction (<see cref="Slots.Grid.HexCoordinates.Step" />); its members run head
-        ///     first.
+        ///     first. A slider's direction from the start of its travel to the end.
         /// </summary>
         internal int Heading { get; set; }
 
@@ -58,16 +58,22 @@ namespace BalloonParty.Balloon.Formation
         /// </summary>
         internal Vector2Int TurnCentre { get; set; }
 
-        /// <summary>The way a formation that turns on the beat is turning.</summary>
+        /// <summary>
+        ///     The way a formation that turns on the beat is turning; for a slider, whether it is sliding along its
+        ///     <see cref="Heading" /> rather than back.
+        /// </summary>
         internal bool Clockwise { get; set; }
 
         /// <summary>
         ///     A hinge's steps one way before it swings back (<see cref="FormationHinge.TurnsRound" />: all the way
-        ///     round instead).
+        ///     round instead), or a slider's slots before it slides back.
         /// </summary>
         internal int Swing { get; set; }
 
-        /// <summary>How many steps clockwise of its arc's start a hinge stands, 0 to <see cref="Swing" />.</summary>
+        /// <summary>
+        ///     How many steps clockwise of its arc's start a hinge stands, or a slider along its travel, 0 to
+        ///     <see cref="Swing" />.
+        /// </summary>
         internal int SwingAt { get; set; }
 
         internal void Reset()

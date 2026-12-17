@@ -23,6 +23,9 @@ namespace BalloonParty.Balloon.Formation
     /// </summary>
     internal sealed class TemplateSelector
     {
+        // How many spots past the cheapest a tunnel's first tube is tried on before the template is given up.
+        private const int TunnelRetries = 16;
+
         private static readonly Func<int, int> Cheapest = _ => 0;
         private readonly FormationPlanner _planner = new();
         private readonly TemplateLayout _layout = new();
@@ -164,21 +167,48 @@ namespace BalloonParty.Balloon.Formation
                 : TryLayEither(grid, template, unbreakables, settings, pickIndex, plan);
         }
 
-        // The cheapest spots are known to fit together when any do; the caller's picks may land a part where a
-        // later one finds no room.
+        // The caller's picks may land a part where a later one finds no room, so the cheapest spots are tried
+        // next. A tunnel's first tube may stand where the tube joined to it can't bend, cheapest or not: it is
+        // tried on its next spots in turn, up to TunnelRetries of them.
         private bool TryLayEither(
             SlotGrid grid, FormationTemplate template, IReadOnlyList<IWriteableFormationMember> unbreakables,
             IUnbreakableFormationSettings settings, Func<int, int> pickIndex, TemplatePlan plan)
         {
-            return TryLay(grid, template, unbreakables, settings, pickIndex, plan)
-                   || TryLay(grid, template, unbreakables, settings, Cheapest, plan);
+            if (TryLay(grid, template, unbreakables, settings, pickIndex, plan)
+                || TryLay(grid, template, unbreakables, settings, Cheapest, plan))
+            {
+                return true;
+            }
+
+            for (var skip = 1; skip <= TunnelRetries && HasJoin(template); skip++)
+            {
+                if (TryLay(grid, template, unbreakables, settings, Cheapest, plan, skip))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool HasJoin(FormationTemplate template)
+        {
+            for (var p = 0; p < template.Parts.Count; p++)
+            {
+                if (template.Parts[p].Joined)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         // Plans every part in order, each from the unbreakables the parts before it left free. Fails unless every
-        // unbreakable is given a slot.
+        // unbreakable is given a slot. The first tube of a tunnel takes the spot tunnelSkip past the cheapest.
         private bool TryLay(
             SlotGrid grid, FormationTemplate template, IReadOnlyList<IWriteableFormationMember> unbreakables,
-            IUnbreakableFormationSettings settings, Func<int, int> pickIndex, TemplatePlan plan)
+            IUnbreakableFormationSettings settings, Func<int, int> pickIndex, TemplatePlan plan, int tunnelSkip = 0)
         {
             plan.Begin(template);
             _layout.Clear();
@@ -192,8 +222,10 @@ namespace BalloonParty.Balloon.Formation
             for (var p = 0; p < parts.Count; p++)
             {
                 var part = plan.Add(parts[p]);
+                var startsTunnel = p + 1 < parts.Count && parts[p + 1].Joined && !parts[p].Joined;
                 if (!_planner.TryPlanPart(
-                        grid, parts[p], _free, _layout, settings, pickIndex, part.Assignments, part.Called))
+                        grid, parts[p], _free, _layout, settings, pickIndex, part.Assignments, part.Called,
+                        startsTunnel ? tunnelSkip : 0))
                 {
                     return false;
                 }
@@ -201,6 +233,7 @@ namespace BalloonParty.Balloon.Formation
                 part.Slots.AddRange(_planner.LastSlots);
                 part.TurnCentre = _planner.TurnCentre;
                 part.CoveredHost = _planner.CoveredHost;
+                part.SlideDirection = _planner.SlideDirection;
                 for (var a = 0; a < part.Assignments.Count; a++)
                 {
                     _free.Remove(part.Assignments[a].Member);

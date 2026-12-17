@@ -1,5 +1,6 @@
 namespace BalloonParty.Balloon.Formation
 {
+    // Templates store a shape as its number: a new shape goes at the end.
     internal enum FormationShape
     {
         Horizontal,
@@ -41,6 +42,13 @@ namespace BalloonParty.Balloon.Formation
 
         // A cross that turns as a spinner does: two of the three lines through its middle member, the open one
         // coming round with each turn. FormationSpinner is its geometry too.
-        SpinningCross
+        SpinningCross,
+        // A tube that turns 60° on every beat about the middle slot of its free line, as a spinner does: level,
+        // then one slant, then the other. Its walls carry the free line round with them, so a ball runs through
+        // it only when it lines up with the shot.
+        SpinningTube,
+        // A block of its length across by its height down one diagonal that slides one slot a beat along a row
+        // or a diagonal, its travel of steps one way and as many back (FormationSlider).
+        Slider
     }
 }

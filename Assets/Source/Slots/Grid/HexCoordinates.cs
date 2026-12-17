@@ -73,6 +73,33 @@ namespace BalloonParty.Slots.Grid
             return new Vector2Int(q + ((r - (r & 1)) / 2), r);
         }
 
+        /// <summary>
+        ///     <paramref name="slot" /> turned <paramref name="turns" /> 60° steps clockwise on screen about
+        ///     <paramref name="centre" />, at the same distance from it: a neighbour east of the centre turns to the
+        ///     one south-east. Any slot turns, not only those on the six lines through the centre.
+        /// </summary>
+        public static Vector2Int Rotate(Vector2Int slot, Vector2Int centre, int turns)
+        {
+            var cq = centre.x - ((centre.y - (centre.y & 1)) / 2);
+            var dq = slot.x - ((slot.y - (slot.y & 1)) / 2) - cq;
+            var dr = slot.y - centre.y;
+            for (var i = Turn(turns, 0); i > 0; i--)
+            {
+                var q = -dr;
+                dr += dq;
+                dq = q;
+            }
+
+            var r = centre.y + dr;
+            return new Vector2Int(cq + dq + ((r - (r & 1)) / 2), r);
+        }
+
+        /// <summary>The direction opposite <paramref name="direction" />, in 0 to 5.</summary>
+        public static int Opposite(int direction)
+        {
+            return Turn(direction, Directions / 2);
+        }
+
         /// <summary><paramref name="direction" /> turned <paramref name="turns" /> 60° steps clockwise, in 0 to 5.</summary>
         public static int Turn(int direction, int turns)
         {

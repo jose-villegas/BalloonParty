@@ -655,7 +655,8 @@ namespace BalloonParty.Balloon.Controller
             {
                 cycle = _beats % _formations.BeatsPerCycle == 0;
 
-                // A ring, a spinner or a hinge turns once a beat, on the beat: a snake's off-beat step is not its turn.
+                // A ring, spinner, cross, spinning tube, hinge or slider moves once a beat, on the beat: a snake's
+                // off-beat step is not its turn.
                 turnDue = _formations.HasTurningFormation;
             }
 

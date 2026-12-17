@@ -32,6 +32,10 @@ namespace BalloonParty.Tests.Balloon
         // Water opens on a formation worth seeing: none of its templates is a small one.
         private const int FewestOnWater = 5;
 
+        // On the 11-row board of SetUp, with two rows kept clear (four for a line across the board).
+        private const int LastRowOfTheBoard = 8;
+        private const int LastFlatRowOfTheBoard = 6;
+
         private SlotGrid _grid;
         private IUnbreakableFormationSettings _settings;
         private FormationPlanner _planner;
@@ -426,19 +430,87 @@ namespace BalloonParty.Tests.Balloon
             CollectionAssert.AreEquivalent(new[] { true, false }, ways, "down-right and down-left");
         }
 
+        // Every join bends and takes its corner's two members, so a tube running straight on from the last (the
+        // same shape, the same way) is no join at all: it is one longer tube.
         [Test]
-        public void JoinedTube_OfTheSameShape_ContinuesTheLastOne()
+        public void JoinedTube_RunningStraightOnFromTheLastOne_IsRefused([Values(0, 1, 5, 11)] int pick)
         {
+            _settings.SpotChoices.Returns(12);
             var none = new List<IWriteableFormationMember>();
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), free: none));
-            var first = _planner.LastSlots.ToList();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2), _ => pick, none));
 
-            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true), free: none));
-            var second = _planner.LastSlots.ToList();
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Tube, 2, joined: true), _ => pick, none));
+        }
 
-            Assert.AreEqual(4, second.Count, "a straight join takes no corner");
-            CollectionAssert.IsEmpty(first.Intersect(second));
-            AssertOneSealedTunnel(first, second, 2);
+        [Test]
+        public void JoinedSlantedTube_OfTheSameShape_BendsIntoTheOtherSlant_AsAChevron()
+        {
+            _settings.SpotChoices.Returns(12);
+            var none = new List<IWriteableFormationMember>();
+            var chevrons = 0;
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SlantedTube, 2), _ => pick, none));
+                var first = _planner.LastSlots.ToList();
+                var joined = new FormationPart(FormationShape.SlantedTube, 2, joined: true);
+
+                if (!PlanPart(joined, _ => 0, none))
+                {
+                    continue;
+                }
+
+                chevrons++;
+                var second = _planner.LastSlots.ToList();
+                Assert.AreEqual(joined.Members + FormationPart.BendMembers, second.Count, "its two lines and the corner");
+                Assert.AreEqual(2, second.Count - 4, "the corner takes exactly two");
+                CollectionAssert.IsEmpty(first.Intersect(second));
+                Assert.AreNotEqual(
+                    HexCoordinates.DirectionBetween(first[0], first[1]),
+                    HexCoordinates.DirectionBetween(second[0], second[1]), "the second slants the other way");
+                AssertOneSealedTunnel(first, second, 2);
+            }
+
+            Assert.Greater(chevrons, 0, "some first tube leaves room for the bend");
+        }
+
+        [TestCase((int)FormationShape.SlantedTube, (int)FormationShape.SlantedTube, 10)]
+        [TestCase((int)FormationShape.Tube, (int)FormationShape.Tube, 10)]
+        [TestCase((int)FormationShape.Tube, (int)FormationShape.SlantedTube, 10)]
+        public void Total_AJoinedTubeAlwaysTakesTheBendsTwoMembers_WhateverItsShape(int first, int second, int total)
+        {
+            var template = Template(
+                "Joined", new FormationPart((FormationShape)first, 2),
+                new FormationPart((FormationShape)second, 2, joined: true));
+
+            Assert.AreEqual(total, template.Total);
+        }
+
+        [Test]
+        public void Total_AThreePartBend_CountsEachJoinsCorner()
+        {
+            var template = Template(
+                "S-bend", new FormationPart(FormationShape.SlantedTube, 2),
+                new FormationPart(FormationShape.SlantedTube, 1, joined: true),
+                new FormationPart(FormationShape.SlantedTube, 2, joined: true));
+
+            Assert.AreEqual(4 + (2 + 2) + (4 + 2), template.Total);
+        }
+
+        [TestCase((int)FormationShape.SpinningTube, 3, 1, 6, true)]
+        [TestCase((int)FormationShape.SpinningTube, 2, 1, 4, true)]
+        [TestCase((int)FormationShape.Slider, 3, 2, 6, true)]
+        [TestCase((int)FormationShape.Slider, 2, 1, 2, true)]
+        [TestCase((int)FormationShape.Slider, 3, 0, 3, true)]
+        [TestCase((int)FormationShape.Tube, 3, 1, 6, false)]
+        [TestCase((int)FormationShape.Cross, 3, 1, 5, false)]
+        public void Part_TakesAsManyMembersAsItsShapeLaysOut_AndMovesWhenItTurnsOrSlides(
+            int shape, int length, int height, int members, bool moves)
+        {
+            var part = new FormationPart((FormationShape)shape, length, height: height);
+
+            Assert.AreEqual(members, part.Members);
+            Assert.AreEqual(moves, part.Moves);
         }
 
         [Test]
@@ -503,6 +575,14 @@ namespace BalloonParty.Tests.Balloon
         [TestCase((int)FormationShape.SpinningCross, 5, true)]
         [TestCase((int)FormationShape.SpinningCross, 9, true)]
         [TestCase((int)FormationShape.SpinningCross, 13, false)]
+        [TestCase((int)FormationShape.SpinningTube, 4, true)]
+        [TestCase((int)FormationShape.SpinningTube, 6, true)]
+        [TestCase((int)FormationShape.SpinningTube, 8, true)]
+        [TestCase((int)FormationShape.SpinningTube, 2, false)]
+        [TestCase((int)FormationShape.SpinningTube, 5, false)]
+        [TestCase((int)FormationShape.SpinningTube, 10, false)]
+        [TestCase((int)FormationShape.Slider, 1, true)]
+        [TestCase((int)FormationShape.Slider, 6, true)]
         public void TakesCount_FollowsEachShapesRule(int shape, int count, bool expected)
         {
             Assert.AreEqual(expected, FormationPlanner.TakesCount((FormationShape)shape, count));
@@ -587,6 +667,169 @@ namespace BalloonParty.Tests.Balloon
                 var query = new TemplateQuery(ScenarioKind.Sky, template.FromLevel, MostOnTheBoard, null);
                 Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
                     _ => 0, () => 0f, new TemplatePlan()), template.Name);
+            }
+        }
+
+        // The templates that stand a spinning tube, a slider or a bend are the ones whose room is hard to find: each
+        // must lay out on an empty board whichever of the cheapest spots the caller picks first.
+        [Test]
+        public void ShippedCatalog_EveryTemplateWithATurningTubeASliderOrABend_LaysOutWhateverSpotIsPicked(
+            [Values(0, 2, 5, 11)] int pick)
+        {
+            var settings = Shipped();
+            BuildGrid(6, 11);
+            var hard = settings.Templates.Where(t => t.Parts.Any(p =>
+                p.Shape is FormationShape.SpinningTube or FormationShape.Slider || p.Joined)).ToList();
+            Assert.IsNotEmpty(hard);
+            foreach (var template in hard)
+            {
+                var query = new TemplateQuery(ScenarioKind.Sky, template.FromLevel, MostOnTheBoard, null);
+
+                Assert.IsTrue(new TemplateSelector().TryPick(_grid, new[] { template }, query, _members, settings,
+                    n => System.Math.Min(pick, n - 1), () => 0f, new TemplatePlan()), $"{template.Name}, pick {pick}");
+            }
+        }
+
+        [Test]
+        public void SpinningTube_PlansItsWallsAboutTheMiddleOfAFreeLine_ThatTurnsAllTheWayRound(
+            [Values(2, 3, 4)] int length)
+        {
+            _settings.SpotChoices.Returns(12);
+            var none = new List<IWriteableFormationMember>();
+            var scratch = new List<Vector2Int>();
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SpinningTube, length), _ => pick, none));
+
+                var centre = _planner.TurnCentre.Value;
+                var slots = Slots();
+                Assert.AreEqual(2 * length, slots.Distinct().Count(), $"pick {pick}");
+                Assert.IsFalse(slots.Contains(centre), "the centre is on the free line");
+                Assert.IsTrue(Enumerable.Range(0, FormationSpinner.Axes).Any(direction =>
+                {
+                    var walls = new List<Vector2Int>();
+                    FormationTube.AddSlots(FormationTube.AnchorAbout(centre, direction, length), direction, length, walls);
+                    return walls.Count == slots.Count && walls.All(slots.Contains);
+                }), $"pick {pick}: its walls are a tube about the centre, level or slanted");
+                Assert.IsTrue(
+                    FormationTube.TurnsAbout(_grid, centre, length, LastRowOfTheBoard, LastFlatRowOfTheBoard, scratch),
+                    $"pick {pick}: it can turn all the way round");
+            }
+        }
+
+        [Test]
+        public void SpinningTube_OnABoardTooNarrowToTurnIn_HasNoSpot()
+        {
+            BuildGrid(3, 11);
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.SpinningTube, 4), free: none));
+            Assert.IsNull(_planner.TurnCentre);
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SpinningTube, 2), free: none), "a short one fits");
+        }
+
+        [Test]
+        public void SpinningTube_AndASpinner_KeepOutOfEachOthersTurns()
+        {
+            var none = new List<IWriteableFormationMember>();
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.SpinningTube, 3), free: none));
+            var tube = _planner.TurnCentre.Value;
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Spinner, 3), free: none));
+
+            Assert.Greater(HexCoordinates.Distance(tube, _planner.TurnCentre.Value), FormationTube.SpinReach);
+        }
+
+        [Test]
+        public void Slider_LaysABlockOfItsWidthAndHeight_AndSweepsItsTravelOnTheBoard(
+            [Values(false, true)] bool diagonally)
+        {
+            const int travel = 2;
+            var part = new FormationPart(
+                FormationShape.Slider, 2, swing: travel, height: 2, slidesDiagonally: diagonally);
+
+            Assert.IsTrue(PlanPart(part, free: new List<IWriteableFormationMember>()));
+
+            var slots = _planner.LastSlots.ToList();
+            Assert.AreEqual(4, slots.Distinct().Count());
+            var direction = _planner.SlideDirection.Value;
+            Assert.AreEqual(diagonally, direction % FormationSpinner.Axes != 0, "along its rows, or a diagonal");
+            Assert.AreEqual(slots[0].y + 1, slots[2].y, "two rows");
+            Assert.AreEqual(slots[0].y, slots[1].y);
+            Assert.AreEqual(slots[2].y, slots[3].y);
+            Assert.AreEqual(slots[1], HexCoordinates.Step(slots[0], 0), "each row from its west end");
+            Assert.IsTrue(
+                slots[2] == HexCoordinates.Step(slots[0], 1) || slots[2] == HexCoordinates.Step(slots[0], 2),
+                "the second row one step down a diagonal");
+            var sweep = new List<Vector2Int>();
+            FormationSlider.Sweep(slots, direction, travel, sweep);
+            var deepest = diagonally ? LastRowOfTheBoard : LastFlatRowOfTheBoard;
+            Assert.IsTrue(sweep.All(s => _grid.InBounds(s) && s.y <= deepest), "the whole travel on the board, above the clearance");
+        }
+
+        [Test]
+        public void Slider_WhoseTravelWouldRunOffTheBoard_HasNoSpot()
+        {
+            var none = new List<IWriteableFormationMember>();
+
+            Assert.IsTrue(
+                PlanPart(new FormationPart(FormationShape.Slider, 6, swing: 1), free: none), "six and one more slot fill seven");
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Slider, 6, swing: 2), free: none));
+            Assert.IsNull(_planner.SlideDirection);
+            Assert.IsFalse(PlanPart(new FormationPart(FormationShape.Slider, 7, swing: 1), free: none));
+        }
+
+        [Test]
+        public void Slider_NeverSweepsThroughAnUnbreakableThatIsNotItsOwn()
+        {
+            _settings.SpotChoices.Returns(12);
+            var outsider = new Vector2Int(3, 3);
+            _grid.Place(new UnbreakableBalloonModel(new BalloonModelConfig()), null, outsider);
+            var none = new List<IWriteableFormationMember>();
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+
+                Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Slider, 2, swing: 3), _ => pick, none));
+
+                var sweep = new List<Vector2Int>();
+                FormationSlider.Sweep(_planner.LastSlots, _planner.SlideDirection.Value, 3, sweep);
+                CollectionAssert.DoesNotContain(sweep, outsider, $"pick {pick}");
+            }
+        }
+
+        [Test]
+        public void Slider_SlidesThroughBalloons_ItTradesPlacesWith()
+        {
+            for (var row = 0; row < _grid.Rows; row++)
+            {
+                for (var col = 0; col < _grid.Columns; col++)
+                {
+                    _grid.Place(new BalloonModel(), null, new Vector2Int(col, row));
+                }
+            }
+
+            Assert.IsTrue(PlanPart(new FormationPart(FormationShape.Slider, 2, swing: 2), free: new List<IWriteableFormationMember>()));
+        }
+
+        [Test]
+        public void TwoSliders_OfOneTemplate_NeverShareASlotEitherSweeps()
+        {
+            _settings.SpotChoices.Returns(12);
+            var none = new List<IWriteableFormationMember>();
+            var part = new FormationPart(FormationShape.Slider, 2, swing: 2, height: 2);
+            for (var pick = 0; pick < 12; pick++)
+            {
+                _layout.Clear();
+                Assert.IsTrue(PlanPart(part, _ => pick, none), $"first, pick {pick}");
+                var firstSweep = SweepOfLastSlider(2);
+
+                Assert.IsTrue(PlanPart(part, _ => pick, none), $"second, pick {pick}");
+                var secondSweep = SweepOfLastSlider(2);
+
+                CollectionAssert.IsEmpty(firstSweep.Intersect(secondSweep), $"pick {pick}");
             }
         }
 
@@ -800,6 +1043,14 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsTrue(new TemplateSelector().TryPick(_grid, catalog, query, _members, _settings, _ => 0, () => roll,
                 plan));
             return plan;
+        }
+
+        // The slots the slider planned last passes over, each once.
+        private List<Vector2Int> SweepOfLastSlider(int travel)
+        {
+            var sweep = new List<Vector2Int>();
+            FormationSlider.Sweep(_planner.LastSlots, _planner.SlideDirection.Value, travel, sweep);
+            return sweep;
         }
 
         private static IUnbreakableFormationSettings Shipped()

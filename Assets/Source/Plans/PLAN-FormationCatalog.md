@@ -236,6 +236,18 @@ level deals.
 | Leviathans | 2 × Snake 5 | 10 | Meadow | 5 |
 | Nest | 3 × Snake 4 | 12 | Meadow | 5 |
 | Swarm | 2 × Snake 5, Snake 4 | 14 | Meadow | 5 |
+| Turnstile | Spinning tube 2 | 4 | Sky | 5 |
+| Spinning tube | Spinning tube 3 | 6 | Sky, Water | 5 |
+| Long spinning tube | Spinning tube 4 | 8 | Sky, Water | 5 |
+| Shutter | Slider 3 × 2, along its rows, travel 3 | 6 | Sky, Water | 5 |
+| Pistons | 2 × Slider 2 × 2, along their rows, travel 2 | 8 | Sky, Water | 5 |
+| Elevator | Slider 2 × 2, along a diagonal, travel 3 | 4 | Sky | 5 |
+| Doors | 2 × Slider 1 × 3, along their rows, travel 1 | 6 | Sky, Water | 5 |
+| Crossing | Slider 2 × 1 along its row, travel 3; Slider 1 × 2 along a diagonal, travel 3 | 4 | Sky | 5 |
+| Small chevron | Slanted tube 2, Slanted tube 2 joined (and its corner) | 10 | Sky, Water | 5 |
+| Chevron | Slanted tube 3, Slanted tube 3 joined (and its corner) | 14 | Sky, Water | 5 |
+| S-bend | Slanted tube 2, 1 and 2, each joined to the last (and their corners) | 14 | Sky, Water | 5 |
+| Chimney | Slanted tube 5 | 10 | Sky, Water | 5 |
 
 ## 9. Code
 
@@ -249,6 +261,8 @@ level deals.
 - `BalloonSpawner`: called unbreakables, each for its part; the level mix's unbreakable entry and the
   reinforcement path come out.
 - `UnbreakableFormationLook` and the motion light: red only on the way to a slot.
+- `FormationSlider` and `FormationTube`'s spinning layout, planned by `FormationPlanner` and moved on the beat
+  by `FormationTurner` (section 12).
 - Cheats: `CheatState.FormationShapes` keeps the board to the templates made of the shapes it names, which is
   what the README shots ask for (a spinner, a ring, a cover); the stage tool places balloons without them.
 - Docs: `Balloon/Formation/README.md`, `Balloon/Spawner/README.md`, `PLAN-UnbreakableFormations.md` (marked as
@@ -293,6 +307,7 @@ Each phase ends with the review protocol (architect, tests, reviewer), then the 
 10. **A formation that moves on every level** (2026-12-17): a pull toward the templates that move that grows with
     the level's completion until one is picked, and from 80% of the level one for certain when one fits
     (section 3).
+11. **Sliders, spinning tubes and long tunnels** (2026-12-17), favouring formations that move (section 12).
 
 Still open:
 
@@ -300,3 +315,33 @@ Still open:
 - The assist's threat ease no longer touches unbreakables: reinforcements were its formation half, and the
   calls are not eased by the player's need. Whether a template's calls should be (fewer called at the last
   heart) is for the pace phase.
+
+## 12. Sliders, spinning tubes and long tunnels
+
+Three additions, the first two of them formations that move. Like every shape, a template names only their
+make-up: where each stands, which way it leans and which way it first goes are found on the board at each
+reshape, among the spots that fit.
+
+- **Slider** (`FormationShape.Slider`, `FormationSlider`): a block of rows of its length, its height of rows,
+  each row one step down a diagonal from the one above, so it stands as a parallelogram. On every beat the
+  whole block slides one slot, along its rows (left and right) or along a diagonal (up and down); its travel
+  (`Swing`, 1 to 6) of slots one way, then as many back, as a hinge swings. A balloon in a slot it slides into
+  takes the slot its row's tail leaves. A slide that would close the wall, or meets something it can't trade
+  places with, sends it back the other way. Every slot of its travel is kept clear of the template's other
+  parts, so a template may hold several sliders that never meet. One that slides along its rows keeps the
+  rows' bottom clearance.
+- **Spinning tube** (`FormationShape.SpinningTube`): a tube of length 2 to 4 that turns 60° on every beat about
+  the middle slot of its free line, as a spinner does, and turns back on the board's turn-back beat. Its walls
+  are off the lines through that slot, so the turn rotates any slot (`HexCoordinates.Rotate`), the spinner's
+  turn for every shape that turns about a centre. It is planned where it can turn all the way round, its walls
+  above the clearance at every turn and above the rows' clearance when level; the disc it sweeps is kept clear.
+  The free line turns with it, so a ball runs through only when it lines up with the shot. Length 5 is left
+  out: it has room to turn in three places on the board.
+- **Long tunnels**: tubes joined end to end, as before, where every join is a 60° bend that takes two more
+  members to close its outer corner: level into slanted, or now one slant into the other. A straight run is
+  one longer tube, so a joined tube that runs straight on is not taken. Chevrons and S-bends come of this; a
+  stair (slant, level, slant the same way) does not, as its third tube's free line runs into the second's
+  wall.
+
+Not built: the propeller, boomerang, gear, carousel and pulse drawn alongside these on 2026-12-17, for the
+owner to choose among.

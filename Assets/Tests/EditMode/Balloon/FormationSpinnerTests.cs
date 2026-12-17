@@ -245,7 +245,7 @@ namespace BalloonParty.Tests.Balloon
         }
 
         [Test]
-        public void TryTurn_AMemberOnNoneOfTheLines_ReturnsFalseWithNoMoves()
+        public void TryTurn_AMemberFarFromTheCentreOnNoLine_ReturnsFalseWithNoMoves()
         {
             AddLine(Centre, 0, 1);
             AddMember(new Vector2Int(0, 7));
@@ -254,6 +254,71 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsFalse(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves));
 
             Assert.AreEqual(0, _moves.Count);
+        }
+
+        [Test]
+        public void TryTurn_AMemberOffEveryLineThroughTheCentre_TurnsAboutItLikeAnyOther(
+            [Values(true, false)] bool clockwise)
+        {
+            // East, then south-east of that: two steps off, but on none of the six lines.
+            var bent = HexCoordinates.Step(HexCoordinates.Step(Centre, 0), 1);
+            AddMember(Centre);
+            AddMember(bent);
+            var turn = clockwise ? 1 : -1;
+
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, clockwise, null, _moves));
+
+            Assert.AreEqual(1, _moves.Count, "every member but the one on the centre");
+            Assert.AreEqual(
+                HexCoordinates.Step(HexCoordinates.Step(Centre, turn), 1 + turn), _moves[0].Target,
+                "the bent path turned with it");
+            Assert.AreEqual(Centre, _moves[0].Pivot);
+        }
+
+        [Test]
+        public void TryTurn_AnOffLineMemberTurnedSixTimes_IsBackOnItsSlot_AtItsDistanceAllTheWay()
+        {
+            var bent = HexCoordinates.Step(HexCoordinates.Step(Centre, 0), 1);
+            AddMember(Centre);
+            var member = AddMember(bent);
+
+            for (var turns = 1; turns <= 6; turns++)
+            {
+                Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves), "turn " + turns);
+                Apply(_moves);
+                Assert.AreEqual(HexCoordinates.Rotate(bent, Centre, turns), member.SlotIndex.Value);
+                Assert.AreEqual(2, HexCoordinates.Distance(Centre, member.SlotIndex.Value));
+            }
+
+            Assert.AreEqual(bent, member.SlotIndex.Value);
+        }
+
+        [Test]
+        public void TryTurn_ABalloonInTheSlotAnOffLineMemberTurnsInto_GoesToTheSlotThatMemberLeft()
+        {
+            var bent = HexCoordinates.Step(HexCoordinates.Step(Centre, 0), 1);
+            AddMember(Centre);
+            AddMember(bent);
+            var balloon = PlaceBalloon(HexCoordinates.Rotate(bent, Centre, 1));
+
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves));
+
+            Assert.AreEqual(2, _moves.Count);
+            Assert.AreEqual(bent, _moves.Single(m => ReferenceEquals(m.Actor, balloon)).Target);
+        }
+
+        [Test]
+        public void TryTurn_AnOffLineMemberFurtherThanTheReach_ReturnsFalse_UntilTheReachIsLonger()
+        {
+            var far = HexCoordinates.Step(HexCoordinates.Step(HexCoordinates.Step(Centre, 0), 0), 1);
+            Assert.AreEqual(3, HexCoordinates.Distance(Centre, far), "control");
+            AddMember(Centre);
+            AddMember(far);
+
+            Assert.IsFalse(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves));
+            Assert.AreEqual(0, _moves.Count);
+            Assert.IsTrue(FormationSpinner.TryTurn(_grid, Centre, _members, true, null, _moves, reach: 3));
+            Assert.AreEqual(HexCoordinates.Rotate(far, Centre, 1), _moves[0].Target);
         }
 
         [Test]

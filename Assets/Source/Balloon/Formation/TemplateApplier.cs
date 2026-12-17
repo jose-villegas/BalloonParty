@@ -308,6 +308,10 @@ namespace BalloonParty.Balloon.Formation
                 {
                     StartTurning(formation, _plan.Part(p));
                 }
+                else if (formation.Shape == FormationShape.Slider)
+                {
+                    StartSliding(formation, _plan.Part(p));
+                }
             }
 
             _standing = _plan.Template;
@@ -388,8 +392,9 @@ namespace BalloonParty.Balloon.Formation
             }
         }
 
-        // A ring, a spinner or a spinning cross turns about the slot its part was planned round, either way. A hinge stands at the start
-        // of its arc, so it swings clockwise first, unless it turns all the way round.
+        // A ring, spinner, spinning cross or spinning tube turns about the slot its part was planned round, either
+        // way. A hinge stands at the start of its arc, so it swings clockwise first, unless it turns all the way
+        // round.
         private void StartTurning(StandingFormation formation, PartPlan part)
         {
             Log.Assert(part.TurnCentre.HasValue, "UnbreakableFormations", "a turning formation was planned with no centre");
@@ -399,6 +404,16 @@ namespace BalloonParty.Balloon.Formation
             formation.Clockwise = formation.Shape != FormationShape.Hinge || FormationHinge.TurnsRound(formation.Swing)
                 ? _random01() < 0.5f
                 : true;
+        }
+
+        // A slider stands at the start of its travel, so it slides along its heading first.
+        private void StartSliding(StandingFormation formation, PartPlan part)
+        {
+            Log.Assert(part.SlideDirection.HasValue, "UnbreakableFormations", "a slider was planned with no direction");
+            formation.Heading = part.SlideDirection.GetValueOrDefault();
+            formation.Swing = part.Part.Swing;
+            formation.SwingAt = 0;
+            formation.Clockwise = true;
         }
 
         // A balloon on a slot of the template (the planner lets a part plan over one that can trade places) goes,

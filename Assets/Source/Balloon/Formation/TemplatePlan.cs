@@ -51,6 +51,7 @@ namespace BalloonParty.Balloon.Formation
             plan.Called.Clear();
             plan.TurnCentre = null;
             plan.CoveredHost = null;
+            plan.SlideDirection = null;
             plan.Predecessor = null;
             plan.Heading = null;
             return plan;

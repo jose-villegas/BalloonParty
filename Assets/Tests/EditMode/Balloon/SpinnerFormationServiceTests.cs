@@ -359,6 +359,61 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(Centre, _service.Formations[0].TurnCentre);
         }
 
+        [Test]
+        public void ASpinningTube_FormsAboutTheMiddleOfItsFreeLine_AndTurnsWithTheFreeLineStillStraightAndOpen()
+        {
+            var tube = FormSpinningTube();
+            Assert.AreEqual(Centre, tube.TurnCentre);
+            Assert.IsTrue(_service.HasTurningFormation, "a spinning tube alone on the board still wants its beat");
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+
+            for (var turns = 1; turns <= 6; turns++)
+            {
+                _service.TurnOnTheBeat(Relocate);
+
+                CollectionAssert.AreEqual(
+                    start.Select(s => HexCoordinates.Rotate(s, Centre, turns)), _unbreakables.Select(u => u.SlotIndex.Value),
+                    "after " + turns + " turns");
+                Assert.IsTrue(_unbreakables.All(u => _grid.At(u.SlotIndex.Value) == u));
+                var open = Enumerable.Range(0, HexCoordinates.Directions)
+                    .Where(d => _grid.IsEmpty(Slot(d, 1).x, Slot(d, 1).y)).ToList();
+                Assert.AreEqual(2, open.Count, "two neighbours of the centre stay open");
+                Assert.AreEqual(open[0] + 3, open[1], "on opposite sides: one straight line through it");
+                Assert.IsTrue(_grid.IsEmpty(Centre.x, Centre.y));
+            }
+        }
+
+        [Test]
+        public void ASpinningTube_TurnsTheOtherWayOnTheReverseCycle()
+        {
+            var tube = FormSpinningTube();
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+            Arrange();
+            Arrange();
+            Assert.IsTrue(tube.Clockwise, "cycles 2 and 3 of every 4");
+
+            Arrange();
+
+            Assert.IsFalse(tube.Clockwise, "cycle 4 turns it round");
+            _service.TurnOnTheBeat(Relocate);
+            CollectionAssert.AreEqual(
+                start.Select(s => HexCoordinates.Rotate(s, Centre, -1)), _unbreakables.Select(u => u.SlotIndex.Value));
+        }
+
+        [Test]
+        public void ASpinningTubeWithSomethingOnItsFreeLine_MissesTheBeat_AsEveryTurnFillsThatLine()
+        {
+            FormSpinningTube();
+            var start = _unbreakables.Select(u => u.SlotIndex.Value).ToList();
+            Outsider(Slot(0, 1));
+            var relocations = _relocations;
+
+            _service.TurnOnTheBeat(Relocate);
+
+            Assert.AreEqual(relocations, _relocations);
+            CollectionAssert.AreEqual(start, _unbreakables.Select(u => u.SlotIndex.Value));
+        }
+
         // The slot distance steps along direction from (3, 3): 0 east, then clockwise.
         private static Vector2Int Slot(int direction, int distance)
         {
@@ -441,6 +496,21 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(Centre, spinner.TurnCentre);
             Assert.AreEqual(clockwise, spinner.Clockwise);
             return spinner;
+        }
+
+        // The four slots round (3, 3) a length-two spinning tube's walls stand on when it lies level: its free line
+        // is the centre and the slots east and west of it, so the plan costs nothing there.
+        private StandingFormation FormSpinningTube()
+        {
+            _settings.Catalog(Template("Turnstile", Part(FormationShape.SpinningTube, 2)));
+            AddUnbreakables(Slot(4, 1), Slot(5, 1), Slot(2, 1), Slot(1, 1));
+
+            Arrange();
+
+            var tube = _service.Formations.Single();
+            Assert.AreEqual(FormationShape.SpinningTube, tube.Shape);
+            Assert.IsTrue(tube.Clockwise);
+            return tube;
         }
 
         private ProjectileModel Plow(object member)

@@ -74,8 +74,8 @@ namespace BalloonParty.Balloon.Formation
         private bool _joined;
         private int _bend;
 
-        // A hinge part's swing, for its spots and the arc it keeps clear.
-        private int _swing;
+        // The part being planned: a hinge's swing, a slider's size, axis and travel.
+        private FormationPart _part;
 
         /// <summary>
         ///     The slot of the balloon the last plan's cover stands round; null after any other shape, or a plan that
@@ -84,10 +84,17 @@ namespace BalloonParty.Balloon.Formation
         internal Vector2Int? CoveredHost { get; private set; }
 
         /// <summary>
-        ///     The slot the last plan's ring, spinner, spinning cross or hinge turns about (a hinge's pivot); null
-        ///     after any other shape, or a plan that found no spot.
+        ///     The slot the last plan's ring, spinner, spinning cross, spinning tube or hinge turns about (a hinge's
+        ///     pivot, a spinning tube's the middle slot of its free line); null after any other shape, or a plan
+        ///     that found no spot.
         /// </summary>
         internal Vector2Int? TurnCentre { get; private set; }
+
+        /// <summary>
+        ///     The direction the last plan's slider first slides in, from the start of its travel; null after any
+        ///     other shape, or a plan that found no spot.
+        /// </summary>
+        internal int? SlideDirection { get; private set; }
 
         /// <summary>The last plan's slots in the order its shape lays them out; read it before planning again.</summary>
         internal IReadOnlyList<Vector2Int> LastSlots => _slots;
@@ -99,29 +106,32 @@ namespace BalloonParty.Balloon.Formation
         ///     slots left over are for unbreakables called from the spawner (<paramref name="calledOut" />), each
         ///     counting as the rows it rises. A shape that turns also keeps clear every slot it sweeps as it turns, a
         ///     tube needs its middle line open, and a joined tube starts where the last one ends. False when no spot
-        ///     fits, or the part asks for a count its shape can't take.
+        ///     fits, or the part asks for a count its shape can't take. A <paramref name="skip" /> past 0 takes the
+        ///     spot that many past the cheapest instead of a pick, and is false when there are no more.
         /// </summary>
         internal bool TryPlanPart(
             SlotGrid grid, FormationPart part, IReadOnlyList<IWriteableFormationMember> free, TemplateLayout layout,
             IUnbreakableFormationSettings settings, Func<int, int> pickIndex,
-            List<FormationAssignment> assignmentsOut, List<Vector2Int> calledOut)
+            List<FormationAssignment> assignmentsOut, List<Vector2Int> calledOut, int skip = 0)
         {
             assignmentsOut.Clear();
             calledOut.Clear();
             CoveredHost = null;
             TurnCentre = null;
+            SlideDirection = null;
             var shape = part.Shape;
             if (!TakesCount(shape, part.Members) || (part.Joined && !(part.IsTube && layout.LastIsTube)))
             {
                 return false;
             }
 
-            var bend = part.Joined && layout.LastTubeShape != shape ? FormationPart.BendMembers : 0;
+            var bend = part.Joined ? FormationPart.BendMembers : 0;
             var count = part.Members + bend;
 
-            // A level tube is two rows across the board, kept as high as a row; a slanted one leaves lanes open, as a
-            // diagonal does.
-            var isRow = shape is FormationShape.Horizontal or FormationShape.Snake or FormationShape.Tube;
+            // A level tube is two rows across the board, kept as high as a row, and so is a slider that sweeps along
+            // its rows; a slanted one leaves lanes open, as a diagonal does.
+            var isRow = shape is FormationShape.Horizontal or FormationShape.Snake or FormationShape.Tube
+                        || (shape == FormationShape.Slider && !part.SlidesDiagonally);
             var clearance = isRow
                 ? Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance)
                 : settings.BottomClearance;
@@ -134,7 +144,7 @@ namespace BalloonParty.Balloon.Formation
             _layout = layout;
             _joined = part.Joined;
             _bend = bend;
-            _swing = part.Swing;
+            _part = part;
             try
             {
                 _lastFlatRow = grid.Rows - 1 - Mathf.Max(settings.HorizontalBottomClearance, settings.BottomClearance);
@@ -148,6 +158,11 @@ namespace BalloonParty.Balloon.Formation
                     return false;
                 }
 
+                if (skip >= _spots.Count)
+                {
+                    return false;
+                }
+
                 _spots.Sort(SpotByCost.Instance);
                 var choices = Mathf.Min(_spots.Count, Mathf.Max(1, settings.SpotChoices));
                 if (_giftPreference > 0f && _spots[0].Gift)
@@ -155,7 +170,7 @@ namespace BalloonParty.Balloon.Formation
                     choices = LeadingGiftSpots(choices);
                 }
 
-                var chosen = _spots[Mathf.Clamp(pickIndex(choices), 0, choices - 1)];
+                var chosen = _spots[skip > 0 ? skip : Mathf.Clamp(pickIndex(choices), 0, choices - 1)];
                 BuildSlots(grid, shape, chosen.Anchor, count, lastRow, chosen.Variant);
                 Assign(free, count, assignmentsOut);
                 for (var s = 0; s < _slots.Count; s++)
@@ -166,15 +181,7 @@ namespace BalloonParty.Balloon.Formation
                     }
                 }
 
-                if (shape == FormationShape.ItemCover)
-                {
-                    CoveredHost = chosen.Anchor;
-                }
-                else if (FormationTurner.TurnsOnBeat(shape))
-                {
-                    TurnCentre = chosen.Anchor;
-                }
-
+                SetWhatItStandsBy(shape, chosen);
                 Record(grid, shape, chosen.Anchor, count, chosen.Variant, assignmentsOut);
                 return true;
             }
@@ -183,14 +190,15 @@ namespace BalloonParty.Balloon.Formation
                 _layout = null;
                 _joined = false;
                 _bend = 0;
-                _swing = 0;
+                _part = default;
             }
         }
 
         // The counts a part's shape can stand in: a ring leaves one of its six open, a spinner has as many on each
-        // side of its middle, a hinge is its pivot and one to three out, a cover fits round its host, a tube is two lines, a cross two odd diagonals sharing
-        // their middle (5, 9, ...), a spinning one only as far out as a spinner reaches. A template's count is the catalog's
-        // own word: only the wall check keeps a long row from spanning the board.
+        // side of its middle, a hinge is its pivot and one to three out, a cover fits round its host, a tube is two
+        // lines, a spinning one of 2 to 4 (longer has room to turn in too few places), a cross two odd diagonals
+        // sharing their middle (5, 9, ...), a spinning one only as far out as a spinner reaches. A template's count
+        // is the catalog's own word: only the wall check keeps a long row from spanning the board.
         internal static bool TakesCount(FormationShape shape, int count)
         {
             return shape switch
@@ -200,11 +208,30 @@ namespace BalloonParty.Balloon.Formation
                 FormationShape.Hinge => count >= FormationHinge.LeastMembers && count <= FormationHinge.MostMembers,
                 FormationShape.ItemCover => count >= CoverMinMembers && count <= CoverMembers,
                 FormationShape.Tube or FormationShape.SlantedTube => count >= 2 && count % 2 == 0,
+                FormationShape.SpinningTube => count >= 4 && count % 2 == 0
+                                               && count / 2 <= FormationTube.MostSpinningLength,
                 FormationShape.Cross => count >= 5 && (count - 1) % 4 == 0,
                 FormationShape.SpinningCross => count >= 5 && (count - 1) % 4 == 0
                                                 && ArmOf(shape, count) <= FormationSpinner.Reach,
                 _ => count >= 1,
             };
+        }
+
+        // The host a cover stands round, the centre a turning shape turns about, or the way a slider first goes.
+        private void SetWhatItStandsBy(FormationShape shape, Spot chosen)
+        {
+            if (shape == FormationShape.ItemCover)
+            {
+                CoveredHost = chosen.Anchor;
+            }
+            else if (FormationTurner.TurnsOnBeat(shape))
+            {
+                TurnCentre = chosen.Anchor;
+            }
+            else if (shape == FormationShape.Slider)
+            {
+                SlideDirection = FormationSlider.Direction(chosen.Variant);
+            }
         }
 
         // How far out from the middle a spinner's or a cross's members stand.
@@ -245,7 +272,7 @@ namespace BalloonParty.Balloon.Formation
             if (shape is FormationShape.Tube or FormationShape.SlantedTube)
             {
                 _layout.Kept.AddRange(_middle);
-                _layout.SetTube(shape, _middle);
+                _layout.SetTube(FormationTube.Direction(shape, variant), _middle);
                 return;
             }
 
@@ -264,7 +291,16 @@ namespace BalloonParty.Balloon.Formation
             }
             else if (shape == FormationShape.Hinge)
             {
-                FormationHinge.Sweep(anchor, variant, _swing, count, _sweep);
+                FormationHinge.Sweep(anchor, variant, _part.Swing, count, _sweep);
+                _layout.Kept.AddRange(_sweep);
+            }
+            else if (shape == FormationShape.SpinningTube)
+            {
+                _layout.KeepDisc(grid, anchor, FormationTube.SpinReach);
+            }
+            else if (shape == FormationShape.Slider)
+            {
+                FormationSlider.Sweep(_slots, FormationSlider.Direction(variant), _part.Swing, _sweep);
                 _layout.Kept.AddRange(_sweep);
             }
         }
@@ -302,6 +338,12 @@ namespace BalloonParty.Balloon.Formation
                 case FormationShape.Tube:
                 case FormationShape.SlantedTube:
                     CollectTubeSpots(grid, shape, candidates, count, lastRow, anchor);
+                    break;
+                case FormationShape.SpinningTube:
+                    CollectSpinningTubeSpots(grid, candidates, count, lastRow, anchor);
+                    break;
+                case FormationShape.Slider:
+                    CollectSliderSpots(grid, candidates, count, lastRow, anchor);
                     break;
                 case FormationShape.ItemCover:
                     if (IsCoverHost(grid, anchor, out var gift) && !(_layout?.Holds(anchor) ?? false))
@@ -376,6 +418,97 @@ namespace BalloonParty.Balloon.Formation
                 }
             }
 
+            KeepCheapest(first);
+        }
+
+        // One spot for a centre a spinning tube can turn all the way round, as for a spinner's: the cheapest of the
+        // three ways its middle line can run through it.
+        private void CollectSpinningTubeSpots(
+            SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, int lastRow,
+            Vector2Int centre)
+        {
+            if (!FormationTube.TurnsAbout(grid, centre, count / 2, lastRow, _lastFlatRow, _sweep)
+                || !SweepsClear(centre, FormationTube.SpinReach))
+            {
+                return;
+            }
+
+            var first = _spots.Count;
+            for (var direction = 0; direction < FormationSpinner.Axes; direction++)
+            {
+                if (BuildSlots(grid, FormationShape.SpinningTube, centre, count, lastRow, direction)
+                    && SpinClear(grid, candidates, centre))
+                {
+                    TryAddSpot(grid, candidates, count, centre, direction);
+                }
+            }
+
+            KeepCheapest(first);
+        }
+
+        // One spot for each lean and slide direction from the anchor, the block's north-west slot, whose whole
+        // travel stays on the board, above the clearance and clear of the parts before it.
+        private void CollectSliderSpots(
+            SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int count, int lastRow,
+            Vector2Int anchor)
+        {
+            for (var variant = 0; variant < FormationSlider.Variants; variant++)
+            {
+                if (FormationSlider.Takes(variant, _part.Height, _part.SlidesDiagonally)
+                    && BuildSlots(grid, FormationShape.Slider, anchor, count, lastRow, variant)
+                    && SlideClear(grid, candidates, lastRow, variant))
+                {
+                    TryAddSpot(grid, candidates, count, anchor, variant);
+                }
+            }
+        }
+
+        // Every slot the block slides through is on the board, above the clearance and none of the parts before
+        // it; past its own slots, each is one it can slide into: empty, a balloon it trades places with, or an
+        // unbreakable on its way into the template.
+        private bool SlideClear(
+            SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, int lastRow, int variant)
+        {
+            FormationSlider.Sweep(_slots, FormationSlider.Direction(variant), _part.Swing, _sweep);
+            for (var i = 0; i < _sweep.Count; i++)
+            {
+                var slot = _sweep[i];
+                if (!grid.InBounds(slot) || slot.y > lastRow || (_layout != null && _layout.Holds(slot)))
+                {
+                    return false;
+                }
+
+                if (!Holds(_slots, slot) && !SnakeWalk.IsOpen(grid, slot) && !IsCandidateOn(grid, slot, candidates))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Every slot a spinning tube's walls turn into as it goes round is one it can turn into, as a hinge's arc
+        // must be: one blocked from the first beat would stand still till the next reshape.
+        private bool SpinClear(SlotGrid grid, IReadOnlyList<IWriteableFormationMember> candidates, Vector2Int centre)
+        {
+            for (var turn = 1; turn < HexCoordinates.Directions; turn++)
+            {
+                for (var i = 0; i < _slots.Count; i++)
+                {
+                    var slot = HexCoordinates.Rotate(_slots[i], centre, turn);
+                    if (!Holds(_slots, slot) && !SnakeWalk.IsOpen(grid, slot) && !IsCandidateOn(grid, slot, candidates))
+                    {
+                        return false;
+                    }
+                }
+            }
+
+            return true;
+        }
+
+        // Of the spots added since first, keeps only the cheapest, in first's place.
+        private void KeepCheapest(int first)
+        {
             for (var i = _spots.Count - 1; i > first; i--)
             {
                 if (_spots[i].Cost < _spots[first].Cost)
@@ -487,22 +620,14 @@ namespace BalloonParty.Balloon.Formation
             var first = _spots.Count;
             for (var start = 0; start < HexCoordinates.Directions; start++)
             {
-                if (FormationHinge.IsPivot(grid, pivot, start, _swing, count, lastRow, _lastFlatRow, _sweep)
+                if (FormationHinge.IsPivot(grid, pivot, start, _part.Swing, count, lastRow, _lastFlatRow, _sweep)
                     && ArcClear(grid, candidates, count) && BuildSlots(grid, FormationShape.Hinge, pivot, count, lastRow, start))
                 {
                     TryAddSpot(grid, candidates, count, pivot, start);
                 }
             }
 
-            for (var i = _spots.Count - 1; i > first; i--)
-            {
-                if (_spots[i].Cost < _spots[first].Cost)
-                {
-                    _spots[first] = _spots[i];
-                }
-
-                _spots.RemoveAt(i);
-            }
+            KeepCheapest(first);
         }
 
         // Past the line itself (the sweep's first count - 1 slots), every slot of the arc is one the line can swing
@@ -608,10 +733,15 @@ namespace BalloonParty.Balloon.Formation
             return true;
         }
 
-        // False when a joined tube doesn't continue the last one, or bends where it should run straight on.
+        // False when a joined tube doesn't continue the last one, or runs the same way: a join always bends 60°.
         private bool AddTubeSlots(FormationShape shape, Vector2Int anchor, int count, int variant)
         {
             var direction = FormationTube.Direction(shape, variant);
+            if (_joined && direction == _layout.LastTubeDirection)
+            {
+                return false;
+            }
+
             var length = (count - _bend) / 2;
             FormationTube.AddSlots(anchor, direction, length, _slots);
             FormationTube.AddMiddle(anchor, direction, length, _middle);
@@ -766,6 +896,16 @@ namespace BalloonParty.Balloon.Formation
 
                 case FormationShape.SpinningCross:
                     AddCrossSlots(anchor, ArmOf(shape, count), variant);
+                    break;
+
+                case FormationShape.SpinningTube:
+                    var spinAnchor = FormationTube.AnchorAbout(anchor, variant, count / 2);
+                    FormationTube.AddSlots(spinAnchor, variant, count / 2, _slots);
+                    FormationTube.AddMiddle(spinAnchor, variant, count / 2, _middle);
+                    break;
+
+                case FormationShape.Slider:
+                    FormationSlider.AddSlots(anchor, _part.Length, _part.Height, FormationSlider.Lean(variant), _slots);
                     break;
             }
 
