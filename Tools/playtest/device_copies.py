@@ -7,8 +7,8 @@ Each PACKAGE is a copy of the game already installed (a build with cheats, which
 spec). Every copy plays the skills in order, the copies side by side. A run's ticks are pulled into
 Logs/playtest/<stamp>-<LABEL>-<skill>-rN/ticks.jsonl. A run is never wiped from the device before
 its ticks are on the PC: a pull that keeps failing stops that copy's runs. ADOPT_DIR names the folder of a run
-already playing on that copy: it is waited for and pulled, not started. L,T,R,B places the copy's freeform window
-after each launch (am task resize), so the copies stand side by side and none covers another.
+already playing on that copy: it is waited for and pulled, not started. L,T,R,B launches the copy as a floating
+(freeform) window and places it (am task resize), so the copies stand side by side and none covers another.
 """
 import datetime
 import os
@@ -27,6 +27,8 @@ LOG = os.path.join(REPO, "Logs", "playtest", "device_copies.log")
 LOCK = threading.Lock()
 GRACE = 420
 LAUNCH_FLAGS = os.environ.get("LAUNCH_FLAGS", "")
+# Android's freeform windowing mode: a copy launched without it opens fullscreen and covers the others.
+FREEFORM = "--windowingMode 5"
 
 
 def log(text):
@@ -134,7 +136,8 @@ def play(serial, package, curve, bounds, adopt, skills, seconds):
                 return
             adb(serial, "shell", "am", "force-stop", package)
             adb(serial, "shell", "rm", "-rf", f"{files}/autoplay")
-            adb(serial, "shell", f"am start {LAUNCH_FLAGS} -n {activity} -e autoplay '{spec_for(skill, seconds)}'")
+            window = FREEFORM if bounds else ""
+            adb(serial, "shell", f"am start {window} {LAUNCH_FLAGS} -n {activity} -e autoplay '{spec_for(skill, seconds)}'")
             started = time.time()
             place(serial, package, bounds)
             log(f"{package}: {curve} {skill} round {round_number} started -> {os.path.basename(out_dir)}")

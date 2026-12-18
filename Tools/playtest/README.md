@@ -157,8 +157,8 @@ windows (2026-11-20: six copies, each at about 0.9 game seconds per wall second,
 
 ```bash
 python3 Tools/playtest/device_copies.py 192.168.0.8:38359 3000 \
-    "com.baiyuandian.balloonparty.t1|today|8,222,505,1262|" \
-    "com.baiyuandian.balloonparty.n1|newcurve|513,222,1010,1262|" -- average high average high
+    "com.baiyuandian.balloonparty.t1|today|8,300,505,1380|" \
+    "com.baiyuandian.balloonparty.n1|newcurve|513,300,1010,1380|" -- average high average high
 ```
 
 - **A copy is a build with its own app id**, so the copies install next to each other, built to keep playing
@@ -170,7 +170,10 @@ python3 Tools/playtest/device_copies.py 192.168.0.8:38359 3000 \
   from level 1 for the given seconds, pressing Retry on a game over. The label (`today`, `newcurve`) only names
   the run's folder: `Logs/playtest/<stamp>-<label>-<skill>-rN/ticks.jsonl`.
 - **The four numbers place the copy's window** (left, top, right, bottom, in pixels, through `am task resize`).
-  Keep the windows from covering each other: a window that is fully covered stops playing.
+  A copy given them launches as a floating window (`am start --windowingMode 5`); without that it opens
+  fullscreen over the others. Keep the windows from covering each other: a window that is fully covered stops
+  playing. The screen's own size decides the layout: in landscape (3040x1904) six windows of 497x1080 fit in one
+  row (`8,300,505,1380`, then 505 pixels right for each next one).
 - **It survives a dropped connection.** Wi-Fi debugging drops now and then; the runner reconnects and keeps
   waiting, and never wipes a run from the device before its ticks are on the PC. `device_bot.py` gives up on
   the run instead.
