@@ -29,7 +29,9 @@ namespace BalloonParty.Game.Run
                 return;
             }
 #endif
-            builder.Register<IAdService, NoAdService>(Lifetime.Singleton);
+            // Made here, not by the container: IL2CPP strips a constructor only reflection calls, and the scope
+            // then fails to build on a device.
+            builder.Register<IAdService>(_ => new NoAdService(), Lifetime.Singleton);
         }
 
 #if UNITY_ANDROID && !UNITY_EDITOR
