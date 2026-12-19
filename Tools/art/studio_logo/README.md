@@ -141,6 +141,5 @@ Over it, a girl's voice says the shop's name a syllable at a time, bǎi, yuán, 
 sign starts to turn and its character drops: at 1130, 1530 and 1930 ms (`SYLLABLE_AT`; the signs turn from 950 ms,
 400 ms apart). `voice_syllables.py` voices each character alone, so each keeps its tone, with Microsoft's Xiaoyi
 (zh-CN-XiaoyiNeural, a young woman's cartoon voice) raised 25 Hz to sound younger, through edge-tts
-(`pip install edge-tts`), which asks Edge's read-aloud service; the clips are kept in `sound/source/`. That service
-is not licensed for a shipped game, so a release needs the three clips again from Azure Speech under a licence, or
-recorded, saved over the same files.
+(`pip install edge-tts`), which asks Edge's read-aloud service. The three clips are kept in `sound/source/`.
+`logo_sound.py` mixes those recordings into `sound/logo.wav` without contacting the speech service.
