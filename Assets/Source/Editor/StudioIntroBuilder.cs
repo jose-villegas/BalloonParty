@@ -1,20 +1,21 @@
 using BalloonParty.Game;
 using Shared.IntroVideo.Editor;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Video;
+using UnityEngine.SceneManagement;
 
 namespace BalloonParty.Editor
 {
     /// <summary>
     ///     Builds the studio's logo into the Launcher scene through the package's <see cref="IntroVideoBuilder" />,
-    ///     replacing any built before, and points the scene's <see cref="LaunchLifetimeScope" /> at it.
+    ///     replacing any built before, and points the scene's <see cref="LaunchLifetimeScope" /> at it. The scene holds
+    ///     no clip: the studio package bakes the video and adds it to each player build.
     ///     <see cref="Build" /> is the menu item's and automation's entry point.
     /// </summary>
     internal static class StudioIntroBuilder
     {
         private const string ScenePath = "Assets/Scenes/Launcher.unity";
-        private const string ClipPath = "Assets/Art/StudioLogo/StudioLogo.mp4";
 
         // Over the launch canvas and the settings menu on it; black is logo.html's page colour, the video's edges.
         private static readonly IntroVideoLayout Layout = new()
@@ -22,14 +23,33 @@ namespace BalloonParty.Editor
             Name = "StudioIntro",
             SortingOrder = 5000,
             Background = Color.black,
-            Aspect = 9f / 16f,
+            Aspect = 16f / 9f,
         };
 
         [MenuItem("Tools/BalloonParty/Launch/Build Studio Intro")]
         internal static void Build()
         {
-            var clip = AssetDatabase.LoadAssetAtPath<VideoClip>(ClipPath);
-            IntroVideoBuilder.BuildInto<StudioIntroView>(ScenePath, clip, Layout, Wire);
+            // BuildInto needs a clip, so the scene is opened and saved here.
+            var scene = SceneManager.GetSceneByPath(ScenePath);
+            var openedHere = !scene.isLoaded;
+            if (openedHere)
+            {
+                scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Additive);
+            }
+
+            try
+            {
+                Wire(IntroVideoBuilder.Build<StudioIntroView>(scene, null, Layout));
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+            }
+            finally
+            {
+                if (openedHere)
+                {
+                    EditorSceneManager.CloseScene(scene, true);
+                }
+            }
         }
 
         private static void Wire(StudioIntroView view)

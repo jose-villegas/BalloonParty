@@ -23,8 +23,9 @@
     "com.google.play.games": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.google.play.games#playgames/v2.3.0-patch.1",
     "com.neuecc.unirx": "7.1.0",
     "com.sharedkit.ads": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.ads#ads/v0.1.0",
+    "com.sharedkit.baiyuandian": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.baiyuandian#baiyuandian/v0.1.2",
     "com.sharedkit.haptics": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.haptics#haptics/v0.2.0",
-    "com.sharedkit.introvideo": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.introvideo#introvideo/v0.1.0",
+    "com.sharedkit.introvideo": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.introvideo#introvideo/v0.2.0",
     "com.sharedkit.leaderboards": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.2.1",
     "com.sharedkit.localization": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.localization#localization/v0.1.0",
     "com.sharedkit.odometer": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.odometer#odometer/v0.1.0",
@@ -85,6 +86,7 @@
   "testables": [
     "com.baiyuandian.bouncelight2d",
     "com.sharedkit.ads",
+    "com.sharedkit.baiyuandian",
     "com.sharedkit.haptics",
     "com.sharedkit.introvideo",
     "com.sharedkit.leaderboards",
