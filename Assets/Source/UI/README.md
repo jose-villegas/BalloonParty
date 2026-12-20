@@ -2,6 +2,8 @@
 
 All HUD and menu elements. Each sub-folder owns one distinct player-facing feature.
 
+`RollingCounterDisplay` forwards values and placeholders to the shared odometer. Showing a placeholder cancels any active roll, and the next value appears immediately.
+
 Each self-contained UI section has its own VContainer child scope, inheriting all game services from `GameLifetimeScope` while keeping its registrations local.
 
 ## Scopes

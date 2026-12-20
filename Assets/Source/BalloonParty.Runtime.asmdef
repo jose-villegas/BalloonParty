@@ -21,7 +21,8 @@
         "Shared.Haptics",
         "Shared.Ads",
         "Shared.Ads.AdMob",
-        "Shared.Localization"
+        "Shared.Localization",
+        "Shared.Odometer"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
