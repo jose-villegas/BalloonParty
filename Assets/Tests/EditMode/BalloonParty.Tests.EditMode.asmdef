@@ -15,6 +15,7 @@
         "Unity.TextMeshPro",
         "Shared.Leaderboards",
         "Shared.Localization",
+        "Shared.Odometer",
         "Shared.Haptics",
         "Shared.Ads"
     ],

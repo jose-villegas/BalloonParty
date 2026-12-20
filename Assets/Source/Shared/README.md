@@ -2,6 +2,8 @@
 
 Types and utilities used across multiple features.
 
+`com.sharedkit.odometer` owns the counter animation and integer formatting. `RollingTextAnimator` preserves prefab references and tuning. Plain TMP labels use the same formatter through `SetThousands`.
+
 ## Contents
 
 | File / Folder | What it provides |
