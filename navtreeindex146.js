@@ -1,7 +1,5 @@
 var NAVTREEINDEX146 =
 {
-"namespaceBalloonParty_1_1Game_1_1Telemetry.html#afe92d9f4b6c560e2af24ec284ae652c1a94e8a499539d1a472f3b5dbbb85508c0":[5,0,0,6,11,31,2],
-"namespaceBalloonParty_1_1Game_1_1Telemetry.html#afe92d9f4b6c560e2af24ec284ae652c1ab243e7fccc7a9e8b7cbce046875c08ac":[5,0,0,6,11,31,1],
 "namespaceBalloonParty_1_1Game_1_1Upgrades.html":[5,0,0,6,12],
 "namespaceBalloonParty_1_1Haptics.html":[5,0,0,7],
 "namespaceBalloonParty_1_1Item.html":[5,0,0,8],
@@ -249,5 +247,7 @@ var NAVTREEINDEX146 =
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aa5dcddfe1229c26686d7abc62e4223ec":[5,0,0,15,1,18,3],
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ab3fb6cd550a52ce3f69b60a4261937fa":[5,0,0,15,1,18,2],
 "namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762ac0062863e3e99f67607ad1ae9a4299a7":[5,0,0,15,1,18,7],
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762adc6e84a67852dd96c1ba57da273b26ac":[5,0,0,15,1,18,5]
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762adc6e84a67852dd96c1ba57da273b26ac":[5,0,0,15,1,18,5],
+"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aff6e0f3ea4bd148ea37497a00a98bf98":[5,0,0,15,1,18,4],
+"namespaceBalloonParty_1_1Slots_1_1Grid.html":[5,0,0,15,2]
 };

@@ -1,7 +1,5 @@
 var NAVTREEINDEX158 =
 {
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a17b98893ebfce0219a0a4856afe0b702":[5,0,0,6,11,16,2],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a17b98893ebfce0219a0a4856afe0b702":[6,0,0,6,11,16,2],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a61643705cfa3bba0ab54fcca670c516c":[5,0,0,6,11,16,8],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a61643705cfa3bba0ab54fcca670c516c":[6,0,0,6,11,16,8],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a6d7f25c9632d0b55126ea9eeac059b2e":[5,0,0,6,11,16,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX158 =
 "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a7c5e379cc27f535219e493bdefa5b428":[5,0,0,8,3,1,0,0],
 "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#a7c5e379cc27f535219e493bdefa5b428":[6,0,0,8,3,1,0,0],
 "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#ac5f4a6c9f8dba6043113f8b7215ed79b":[5,0,0,8,3,1,0,4],
-"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#ac5f4a6c9f8dba6043113f8b7215ed79b":[6,0,0,8,3,1,0,4]
+"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#ac5f4a6c9f8dba6043113f8b7215ed79b":[6,0,0,8,3,1,0,4],
+"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#adca91bb1c4df0747fa12fdbd04799476":[5,0,0,8,3,1,0,5],
+"structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html#adca91bb1c4df0747fa12fdbd04799476":[6,0,0,8,3,1,0,5]
 };

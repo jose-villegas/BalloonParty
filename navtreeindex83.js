@@ -1,7 +1,5 @@
 var NAVTREEINDEX83 =
 {
-"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a03c1af73fad3e8d8cd64dd43d0f31c60":[5,0,0,7,5,5],
-"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a03c1af73fad3e8d8cd64dd43d0f31c60":[6,0,0,7,5,5],
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a2d8fc47b46d7e4d942c3d4708441d436":[5,0,0,7,5,0],
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a2d8fc47b46d7e4d942c3d4708441d436":[6,0,0,7,5,0],
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a36ec92678d32d676751daaed659b0066":[5,0,0,7,5,1],
@@ -249,5 +247,7 @@ var NAVTREEINDEX83 =
 "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0495fc7d0c304b67bb2375fb828c2e51":[5,0,0,8,17,13],
 "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0495fc7d0c304b67bb2375fb828c2e51":[6,0,0,8,17,13],
 "classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0d6edaf74aa2123ec08224e1089b5705":[5,0,0,8,17,15],
-"classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0d6edaf74aa2123ec08224e1089b5705":[6,0,0,8,17,15]
+"classBalloonParty_1_1Item_1_1ItemDisplayService.html#a0d6edaf74aa2123ec08224e1089b5705":[6,0,0,8,17,15],
+"classBalloonParty_1_1Item_1_1ItemDisplayService.html#a1b9cf71ca2cf4dc8dc431860a2502ebc":[5,0,0,8,17,4],
+"classBalloonParty_1_1Item_1_1ItemDisplayService.html#a1b9cf71ca2cf4dc8dc431860a2502ebc":[6,0,0,8,17,4]
 };

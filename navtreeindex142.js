@@ -1,7 +1,5 @@
 var NAVTREEINDEX142 =
 {
-"interfaceBalloonParty_1_1Projectile_1_1Model_1_1IWriteableProjectileModel.html#ae101aa82fb69df5e7cf91fb1a15711af":[6,0,0,12,2,3,6],
-"interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html":[5,0,0,13,9],
 "interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html":[6,0,0,13,9],
 "interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html#a5f5fdfa7f675b1055e74c0aea911bb17":[5,0,0,13,9,0],
 "interfaceBalloonParty_1_1Scenario_1_1IActiveScenario.html#a5f5fdfa7f675b1055e74c0aea911bb17":[6,0,0,13,9,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX142 =
 "interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#a5c0e76e0a6be7fe05231d24a60f41c2a":[6,0,0,14,40,4],
 "interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#a742ea5ebc2c8b84126107f3d5cfd4335":[5,0,0,14,40,2],
 "interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#a742ea5ebc2c8b84126107f3d5cfd4335":[6,0,0,14,40,2],
-"interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#ae42615523b0c01dede319af0bc423beb":[5,0,0,14,40,0]
+"interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#ae42615523b0c01dede319af0bc423beb":[5,0,0,14,40,0],
+"interfaceBalloonParty_1_1Shared_1_1IScoreTrailConfig.html#ae42615523b0c01dede319af0bc423beb":[6,0,0,14,40,0],
+"interfaceBalloonParty_1_1Shared_1_1IShieldChainSettings.html":[5,0,0,14,41]
 };

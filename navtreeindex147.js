@@ -1,7 +1,5 @@
 var NAVTREEINDEX147 =
 {
-"namespaceBalloonParty_1_1Slots_1_1Capabilities.html#af915a4f3df9f513ca2c08e1a87aff762aff6e0f3ea4bd148ea37497a00a98bf98":[5,0,0,15,1,18,4],
-"namespaceBalloonParty_1_1Slots_1_1Grid.html":[5,0,0,15,2],
 "namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39":[5,0,0,15,2,13],
 "namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39a93f07b720ebf7d1246512569761a5804":[5,0,0,15,2,13,1],
 "namespaceBalloonParty_1_1Slots_1_1Grid.html#a6efd918aa80f2918a2b989c8b0090a39af429e45eaf722cbbb524b40a0313aa67":[5,0,0,15,2,13,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX147 =
 "plan_future_ideas.html#autotoc_md591":[3,5,0,5,0],
 "plan_future_ideas.html#autotoc_md592":[3,5,0,5,1],
 "plan_future_ideas.html#autotoc_md593":[3,5,0,5,2],
-"plan_future_ideas.html#autotoc_md595":[3,5,0,6]
+"plan_future_ideas.html#autotoc_md595":[3,5,0,6],
+"plan_future_ideas.html#autotoc_md597":[3,5,0,7],
+"plan_future_ideas.html#autotoc_md598":[3,5,0,7,0]
 };

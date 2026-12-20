@@ -133,8 +133,6 @@ Static Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
-<tr class="memitem:a8f7f18a7fd3f28e0fc54875bf84e29fc" id="r_a8f7f18a7fd3f28e0fc54875bf84e29fc"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8f7f18a7fd3f28e0fc54875bf84e29fc">ClipPath</a> = &quot;Assets/Art/StudioLogo/StudioLogo.mp4&quot;</td></tr>
-<tr class="separator:a8f7f18a7fd3f28e0fc54875bf84e29fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad871b64bc15d1a0a552c4ab8284be392" id="r_ad871b64bc15d1a0a552c4ab8284be392"><td class="memItemLeft" align="right" valign="top">static readonly IntroVideoLayout&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad871b64bc15d1a0a552c4ab8284be392">Layout</a></td></tr>
 <tr class="separator:ad871b64bc15d1a0a552c4ab8284be392"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae651dc2c5c9f401f4f47f2b3ec226d57" id="r_ae651dc2c5c9f401f4f47f2b3ec226d57"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae651dc2c5c9f401f4f47f2b3ec226d57">ScenePath</a> = &quot;Assets/Scenes/Launcher.unity&quot;</td></tr>
@@ -142,7 +140,7 @@ Static Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Builds the studio's logo into the Launcher scene through the package's IntroVideoBuilder, replacing any built before, and points the scene's <a class="el" href="classBalloonParty_1_1Game_1_1LaunchLifetimeScope.html">LaunchLifetimeScope</a> at it. </p>
-<p><a class="el" href="#aa0c983c8f4f3700dd14916a5b5a00f3a">Build</a> is the menu item's and automation's entry point. </p>
+<p>The scene holds no clip: the studio package bakes the video and adds it to each player build. <a class="el" href="#aa0c983c8f4f3700dd14916a5b5a00f3a">Build</a> is the menu item's and automation's entry point. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="aa0c983c8f4f3700dd14916a5b5a00f3a" name="aa0c983c8f4f3700dd14916a5b5a00f3a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa0c983c8f4f3700dd14916a5b5a00f3a">&#9670;&#160;</a></span>Build()</h2>
@@ -220,28 +218,6 @@ Static Private Attributes</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Member Data Documentation</h2>
-<a id="a8f7f18a7fd3f28e0fc54875bf84e29fc" name="a8f7f18a7fd3f28e0fc54875bf84e29fc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f7f18a7fd3f28e0fc54875bf84e29fc">&#9670;&#160;</a></span>ClipPath</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">const string BalloonParty.Editor.StudioIntroBuilder.ClipPath = &quot;Assets/Art/StudioLogo/StudioLogo.mp4&quot;</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="ad871b64bc15d1a0a552c4ab8284be392" name="ad871b64bc15d1a0a552c4ab8284be392"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad871b64bc15d1a0a552c4ab8284be392">&#9670;&#160;</a></span>Layout</h2>
 
@@ -266,7 +242,7 @@ Static Private Attributes</h2></td></tr>
 <div class="line">            Name = <span class="stringliteral">&quot;StudioIntro&quot;</span>,</div>
 <div class="line">            SortingOrder = 5000,</div>
 <div class="line">            Background = Color.black,</div>
-<div class="line">            Aspect = 9f / 16f,</div>
+<div class="line">            Aspect = 16f / 9f,</div>
 <div class="line">        }</div>
 </div><!-- fragment -->
 </div>

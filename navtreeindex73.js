@@ -1,7 +1,5 @@
 var NAVTREEINDEX73 =
 {
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a72148a10018f547b54ab58f0f2c30459":[5,0,0,6,8,6,63],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a72148a10018f547b54ab58f0f2c30459":[6,0,0,6,8,6,63],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a7255649b457209298a8d1a3565a07174":[5,0,0,6,8,6,70],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a7255649b457209298a8d1a3565a07174":[6,0,0,6,8,6,70],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a74e4b04b6df467a0a0ccc8f3988499b6":[5,0,0,6,8,6,61],
@@ -249,5 +247,7 @@ var NAVTREEINDEX73 =
 "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a724735a29844e8acfc3110696c819d80":[5,0,0,6,8,10,10],
 "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a724735a29844e8acfc3110696c819d80":[6,0,0,6,8,10,10],
 "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a811ff3b7df80f1d40b904980e63266ee":[5,0,0,6,8,10,17],
-"classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a811ff3b7df80f1d40b904980e63266ee":[6,0,0,6,8,10,17]
+"classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a811ff3b7df80f1d40b904980e63266ee":[6,0,0,6,8,10,17],
+"classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a857f65eeac76d2588af6f20b159b1ad7":[5,0,0,6,8,10,20],
+"classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html#a857f65eeac76d2588af6f20b159b1ad7":[6,0,0,6,8,10,20]
 };

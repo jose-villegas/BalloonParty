@@ -17,6 +17,9 @@ var hierarchy =
     [ "BalloonParty.Game.Telemetry.AxisSlot", "structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlot.html", null ],
     [ "BalloonParty.Game.Telemetry.AxisSlotInfo", "structBalloonParty_1_1Game_1_1Telemetry_1_1AxisSlotInfo.html", null ],
     [ "BalloonParty.Scenario.BackdropMix", "classBalloonParty_1_1Scenario_1_1BackdropMix.html", null ],
+    [ "BaiyuandianIntro", null, [
+      [ "BalloonParty.Game.StudioIntroView", "classBalloonParty_1_1Game_1_1StudioIntroView.html", null ]
+    ] ],
     [ "BalloonParty.Shared.Messages.BalanceBalloonsMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1BalanceBalloonsMessage.html", null ],
     [ "BalloonParty.Shared.Extensions.BalanceBiasExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1BalanceBiasExtensions.html", null ],
     [ "BalloonParty.Balloon.Controller.BalanceDebugRecorder", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder.html", null ],
@@ -928,9 +931,6 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Balloon.Spawner.InitialLayerPlan", "classBalloonParty_1_1Balloon_1_1Spawner_1_1InitialLayerPlan.html", null ],
     [ "BalloonParty.Shared.Extensions.InputHelper", "classBalloonParty_1_1Shared_1_1Extensions_1_1InputHelper.html", null ],
-    [ "IntroVideo", null, [
-      [ "BalloonParty.Game.StudioIntroView", "classBalloonParty_1_1Game_1_1StudioIntroView.html", null ]
-    ] ],
     [ "BalloonParty.Nudge.INudgeable", "interfaceBalloonParty_1_1Nudge_1_1INudgeable.html", [
       [ "BalloonParty.Balloon.View.BalloonView", "classBalloonParty_1_1Balloon_1_1View_1_1BalloonView.html", null ]
     ] ],

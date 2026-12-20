@@ -1,7 +1,5 @@
 var NAVTREEINDEX161 =
 {
-"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a5a6ec46cff78da312a5bdcb46c177c28":[5,0,0,13,0,9,1,2],
-"structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a5a6ec46cff78da312a5bdcb46c177c28":[6,0,0,13,0,9,1,2],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a7a9ecf65e972877de05f7e27bca4358e":[5,0,0,13,0,9,1,4],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a7a9ecf65e972877de05f7e27bca4358e":[6,0,0,13,0,9,1,4],
 "structBalloonParty_1_1Scenario_1_1View_1_1WaterRippleBuffer_1_1Dig.html#a8983c9c4539a72cab75f044d80c47f36":[5,0,0,13,0,9,1,1],
@@ -249,5 +247,7 @@ var NAVTREEINDEX161 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#ae91a9b00a1446efecdf08078f5e60c8c":[5,0,0,14,7,5,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#ae91a9b00a1446efecdf08078f5e60c8c":[6,0,0,14,7,5,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#af667ba77744a0b7ad053ce9c9f5757ce":[5,0,0,14,7,5,3],
-"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#af667ba77744a0b7ad053ce9c9f5757ce":[6,0,0,14,7,5,3]
+"structBalloonParty_1_1Shared_1_1Messages_1_1BonusCardDealtMessage.html#af667ba77744a0b7ad053ce9c9f5757ce":[6,0,0,14,7,5,3],
+"structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html":[5,0,0,14,7,6],
+"structBalloonParty_1_1Shared_1_1Messages_1_1BubbleMergedMessage.html":[6,0,0,14,7,6]
 };

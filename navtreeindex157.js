@@ -1,7 +1,5 @@
 var NAVTREEINDEX157 =
 {
-"structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a4c02818774755b1d19ebc94655365972":[5,0,0,6,29,0,2],
-"structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a4c02818774755b1d19ebc94655365972":[6,0,0,6,29,0,2],
 "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a782c51c26534c35d3170ac27ce827429":[5,0,0,6,29,0,3],
 "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a782c51c26534c35d3170ac27ce827429":[6,0,0,6,29,0,3],
 "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html#a7a2fa012d0f1f7d5bbd76584e236a6a9":[5,0,0,6,29,0,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX157 =
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#ad93b13d5d5875bc4f6a267fa7f23eff5":[5,0,0,6,11,14,0,6],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricCatalog_1_1Entry.html#ad93b13d5d5875bc4f6a267fa7f23eff5":[6,0,0,6,11,14,0,6],
 "structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html":[5,0,0,6,11,16],
-"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html":[6,0,0,6,11,16]
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html":[6,0,0,6,11,16],
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a17b98893ebfce0219a0a4856afe0b702":[5,0,0,6,11,16,2],
+"structBalloonParty_1_1Game_1_1Telemetry_1_1MetricScopeState.html#a17b98893ebfce0219a0a4856afe0b702":[6,0,0,6,11,16,2]
 };

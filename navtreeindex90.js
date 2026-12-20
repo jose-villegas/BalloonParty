@@ -1,7 +1,5 @@
 var NAVTREEINDEX90 =
 {
-"classBalloonParty_1_1Item_1_1SightReaction.html#ad39bd93bea4fbeab862126e2a5eefbf9":[5,0,0,8,30,0],
-"classBalloonParty_1_1Item_1_1SightReaction.html#ad39bd93bea4fbeab862126e2a5eefbf9":[6,0,0,8,30,0],
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html":[5,0,0,8,31],
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html":[6,0,0,8,31],
 "classBalloonParty_1_1Item_1_1SightScalePulseReaction.html#a006b12819976bcb8877e5ad1aa91e94f":[5,0,0,8,31,3],
@@ -249,5 +247,7 @@ var NAVTREEINDEX90 =
 "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#aa7f4fc12a760bc36f14a48ae96a8fa2f":[5,0,0,8,7,8,2],
 "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#aa7f4fc12a760bc36f14a48ae96a8fa2f":[6,0,0,8,7,8,2],
 "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#ad1746ab44e3ddae16537af95aaa25df1":[5,0,0,8,7,8,7],
-"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#ad1746ab44e3ddae16537af95aaa25df1":[6,0,0,8,7,8,7]
+"classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#ad1746ab44e3ddae16537af95aaa25df1":[6,0,0,8,7,8,7],
+"classBalloonParty_1_1Item_1_1Snipe_1_1NukeAftermath.html":[5,0,0,8,7,9],
+"classBalloonParty_1_1Item_1_1Snipe_1_1NukeAftermath.html":[6,0,0,8,7,9]
 };

@@ -1,7 +1,5 @@
 var NAVTREEINDEX107 =
 {
-"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html":[5,0,0,14,9,15],
-"classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html":[6,0,0,14,9,15],
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#a1d75a27054115381ec7f8ff557813dc5":[5,0,0,14,9,15,2],
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#a1d75a27054115381ec7f8ff557813dc5":[6,0,0,14,9,15,2],
 "classBalloonParty_1_1Shared_1_1Pool_1_1TrailFlightRegistry-1-g.html#a79fc5fa418205412854f76262401de48":[5,0,0,14,9,15,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX107 =
 "classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#ab2632ce3f14f7802a0e9abbc056caca9":[5,0,0,14,11,8,0],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#ab2632ce3f14f7802a0e9abbc056caca9":[6,0,0,14,11,8,0],
 "classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#abfc2b1b71fd79feaca8f76b8e7c1dbc2":[5,0,0,14,11,8,10],
-"classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#abfc2b1b71fd79feaca8f76b8e7c1dbc2":[6,0,0,14,11,8,10]
+"classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#abfc2b1b71fd79feaca8f76b8e7c1dbc2":[6,0,0,14,11,8,10],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#acfe0baf7862d754ff7a123492013046a":[5,0,0,14,11,8,1],
+"classBalloonParty_1_1Shared_1_1Rendering_1_1ImageShadowBaker.html#acfe0baf7862d754ff7a123492013046a":[6,0,0,14,11,8,1]
 };

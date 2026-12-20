@@ -1,7 +1,5 @@
 var NAVTREEINDEX95 =
 {
-"classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html":[5,0,0,12,1,9],
-"classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html":[6,0,0,12,1,9],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7532587ff8291ecb4850470018dc00af":[5,0,0,12,1,9,1],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7532587ff8291ecb4850470018dc00af":[6,0,0,12,1,9,1],
 "classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html#a7647fd6d1e8f72dfb301360e2abac4c5":[5,0,0,12,1,9,2],
@@ -249,5 +247,7 @@ var NAVTREEINDEX95 =
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aa5a8d52bab7d93dd8cafadb3ad49c3dc":[5,0,0,12,2,6,4],
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aa5a8d52bab7d93dd8cafadb3ad49c3dc":[6,0,0,12,2,6,4],
 "classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aa669e063c2a797a7aadac11150821dce":[5,0,0,12,2,6,21],
-"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aa669e063c2a797a7aadac11150821dce":[6,0,0,12,2,6,21]
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aa669e063c2a797a7aadac11150821dce":[6,0,0,12,2,6,21],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aab1ae05d3fd87f240c7082b18908d65d":[5,0,0,12,2,6,2],
+"classBalloonParty_1_1Projectile_1_1Model_1_1ProjectileFlightState.html#aab1ae05d3fd87f240c7082b18908d65d":[6,0,0,12,2,6,2]
 };

@@ -1,7 +1,5 @@
 var NAVTREEINDEX170 =
 {
-"structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a1b8257bea75ca19787fa9b33b56aa198":[5,0,0,18,10,0,15],
-"structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a1b8257bea75ca19787fa9b33b56aa198":[6,0,0,18,10,0,15],
 "structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a1de8abd1ca4c346f3b448159d338b465":[5,0,0,18,10,0,14],
 "structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a1de8abd1ca4c346f3b448159d338b465":[6,0,0,18,10,0,14],
 "structBalloonParty_1_1UI_1_1Telemetry_1_1MetricBinding.html#a20303e2022e7c80b7860dc9d40e85c87":[5,0,0,18,10,0,5],

@@ -1,7 +1,5 @@
 var NAVTREEINDEX98 =
 {
-"classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a7dc5b15f943a331923c8fe659b46f2a6":[5,0,0,12,3,2,91],
-"classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a7dc5b15f943a331923c8fe659b46f2a6":[6,0,0,12,3,2,91],
 "classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a7ef6eb0ca6dfa90f5d20dab130d4ab92":[5,0,0,12,3,2,11],
 "classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a7ef6eb0ca6dfa90f5d20dab130d4ab92":[6,0,0,12,3,2,11],
 "classBalloonParty_1_1Projectile_1_1View_1_1ProjectileView.html#a815fdaa0915a652f6768bc9322497036":[5,0,0,12,3,2,49],
@@ -249,5 +247,7 @@ var NAVTREEINDEX98 =
 "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a56ec3c6dd0306d49e2701c8dce37894a":[5,0,0,13,13,7],
 "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a56ec3c6dd0306d49e2701c8dce37894a":[6,0,0,13,13,7],
 "classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a58743bf5ccad1de282961f347909e7f5":[5,0,0,13,13,22],
-"classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a58743bf5ccad1de282961f347909e7f5":[6,0,0,13,13,22]
+"classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a58743bf5ccad1de282961f347909e7f5":[6,0,0,13,13,22],
+"classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a694a05bb6ee93945015f54bb22ee9ffe":[5,0,0,13,13,18],
+"classBalloonParty_1_1Scenario_1_1SmokeFieldResources.html#a694a05bb6ee93945015f54bb22ee9ffe":[6,0,0,13,13,18]
 };

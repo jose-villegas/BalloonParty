@@ -1,5 +1,5 @@
 <map id="BalloonParty.Game.StudioIntroView" name="BalloonParty.Game.StudioIntroView">
-<area shape="rect" id="Node000001" title="The studio&#39;s logo, the package&#39;s IntroVideo: played once as the app opens, over the launch screen." alt="" coords="5,81,195,126"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="56,5,144,33"/>
+<area shape="rect" id="Node000001" title="The studio&#39;s logo, the package&#39;s BaiyuandianIntro: played once as the app opens, over the launch scre..." alt="" coords="5,81,195,126"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="34,5,166,33"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,47,102,81,98,79,98,51"/>
 </map>

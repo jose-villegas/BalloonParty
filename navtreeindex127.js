@@ -1,7 +1,5 @@
 var NAVTREEINDEX127 =
 {
-"classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html#abf10fc2a98fc9321c359ce83d748e13b":[5,0,0,18,7,2,10],
-"classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html#abf10fc2a98fc9321c359ce83d748e13b":[6,0,0,18,7,2,10],
 "classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html#adfaef315f1b6759dc9da99894f3ebc60":[5,0,0,18,7,2,8],
 "classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html#adfaef315f1b6759dc9da99894f3ebc60":[6,0,0,18,7,2,8],
 "classBalloonParty_1_1UI_1_1LevelUp_1_1UpgradeCardView.html#ae8e7bc2c62a89971354408d3d05fb2d8":[5,0,0,18,7,2,7],
@@ -249,5 +247,7 @@ var NAVTREEINDEX127 =
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a7b44bd0ce85e1e5d7a7e69d6e24fa349":[5,0,0,18,8,0,60],
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a7b44bd0ce85e1e5d7a7e69d6e24fa349":[6,0,0,18,8,0,60],
 "classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a7bf1d1494c7e1a57ae1c1cc793e21b60":[5,0,0,18,8,0,53],
-"classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a7bf1d1494c7e1a57ae1c1cc793e21b60":[6,0,0,18,8,0,53]
+"classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a7bf1d1494c7e1a57ae1c1cc793e21b60":[6,0,0,18,8,0,53],
+"classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a814544ef3811a136407dde0e3c3ecb65":[5,0,0,18,8,0,19],
+"classBalloonParty_1_1UI_1_1Score_1_1ColorProgressBar.html#a814544ef3811a136407dde0e3c3ecb65":[6,0,0,18,8,0,19]
 };

@@ -1,7 +1,5 @@
 var NAVTREEINDEX115 =
 {
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac3f4856ef0fe05860af70ca7591aac1a":[5,0,0,15,0,35,93],
-"classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac3f4856ef0fe05860af70ca7591aac1a":[6,0,0,15,0,35,93],
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac75304f8778af24cd3b270f2dff8bb8d":[5,0,0,15,0,35,97],
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#ac75304f8778af24cd3b270f2dff8bb8d":[6,0,0,15,0,35,97],
 "classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html#aca113c39124622c8b6f3d48bf04ace78":[5,0,0,15,0,35,101],
@@ -249,5 +247,7 @@ var NAVTREEINDEX115 =
 "classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#af905d94c9a02f630cc7307cede6fd6fe":[5,0,0,15,2,4,2],
 "classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#af905d94c9a02f630cc7307cede6fd6fe":[6,0,0,15,2,4,2],
 "classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#afc824321a5eedfa7cdb9ef6886900038":[5,0,0,15,2,4,5],
-"classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#afc824321a5eedfa7cdb9ef6886900038":[6,0,0,15,2,4,5]
+"classBalloonParty_1_1Slots_1_1Grid_1_1MoveWeightEvaluator.html#afc824321a5eedfa7cdb9ef6886900038":[6,0,0,15,2,4,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html":[5,0,0,15,2,5],
+"classBalloonParty_1_1Slots_1_1Grid_1_1MushroomBoard.html":[6,0,0,15,2,5]
 };

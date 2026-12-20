@@ -1,7 +1,5 @@
 var NAVTREEINDEX168 =
 {
-"structBalloonParty_1_1Solver_1_1ShotBalloonState.html#aac38d0567dea36c599d6fb44bf88cf08":[5,0,0,16,4,14],
-"structBalloonParty_1_1Solver_1_1ShotBalloonState.html#aac38d0567dea36c599d6fb44bf88cf08":[6,0,0,16,4,14],
 "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#ab145041a2b20a2f4236746f660b1c620":[5,0,0,16,4,4],
 "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#ab145041a2b20a2f4236746f660b1c620":[6,0,0,16,4,4],
 "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#abd99b12a968836af6ca5e822439098a6":[5,0,0,16,4,15],
@@ -249,5 +247,7 @@ var NAVTREEINDEX168 =
 "structBalloonParty_1_1Solver_1_1ShotLeftBumper.html":[5,0,0,16,16],
 "structBalloonParty_1_1Solver_1_1ShotLeftBumper.html":[6,0,0,16,16],
 "structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a47113923dab86c11b4d323284edf4576":[5,0,0,16,16,0],
-"structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a47113923dab86c11b4d323284edf4576":[6,0,0,16,16,0]
+"structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a47113923dab86c11b4d323284edf4576":[6,0,0,16,16,0],
+"structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a86be171c688e4ef0dd86c4d37b2777ea":[5,0,0,16,16,1],
+"structBalloonParty_1_1Solver_1_1ShotLeftBumper.html#a86be171c688e4ef0dd86c4d37b2777ea":[6,0,0,16,16,1]
 };

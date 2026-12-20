@@ -1,7 +1,5 @@
 var NAVTREEINDEX82 =
 {
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a28a90ad530de15274fcb2ed22277b883":[5,0,0,6,12,5,51],
-"classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a28a90ad530de15274fcb2ed22277b883":[6,0,0,6,12,5,51],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a293b77f7b1316bc594c57a2c36c5e107":[5,0,0,6,12,5,22],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a293b77f7b1316bc594c57a2c36c5e107":[6,0,0,6,12,5,22],
 "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html#a295a13d141a6b433cbf1f5f333e058aa":[5,0,0,6,12,5,63],
@@ -249,5 +247,7 @@ var NAVTREEINDEX82 =
 "classBalloonParty_1_1Haptics_1_1HapticsSettings.html#af3f90ee6e9e277b9869fb4683c305678":[5,0,0,7,4,14],
 "classBalloonParty_1_1Haptics_1_1HapticsSettings.html#af3f90ee6e9e277b9869fb4683c305678":[6,0,0,7,4,14],
 "classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html":[5,0,0,7,5],
-"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html":[6,0,0,7,5]
+"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html":[6,0,0,7,5],
+"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a03c1af73fad3e8d8cd64dd43d0f31c60":[5,0,0,7,5,5],
+"classBalloonParty_1_1Haptics_1_1HeartLossHaptics.html#a03c1af73fad3e8d8cd64dd43d0f31c60":[6,0,0,7,5,5]
 };

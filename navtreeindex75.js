@@ -1,7 +1,5 @@
 var NAVTREEINDEX75 =
 {
-"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#a88e35505fe5227581624f1d0ea596e43":[5,0,0,6,9,29,6],
-"classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#a88e35505fe5227581624f1d0ea596e43":[6,0,0,6,9,29,6],
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#a8d40f14567f9328e2db55ccb785c3412":[5,0,0,6,9,29,2],
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#a8d40f14567f9328e2db55ccb785c3412":[6,0,0,6,9,29,2],
 "classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html#aadecf2c45ab7cdb9da0b0c0b0e29dc1d":[5,0,0,6,9,29,4],
@@ -249,5 +247,7 @@ var NAVTREEINDEX75 =
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#a573617eeee87fa37636904db7522667c":[5,0,0,6,10,0,4,2],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#a573617eeee87fa37636904db7522667c":[6,0,0,6,10,0,4,2],
 "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#a6ee5ffc331bce18a3454fa457efa99e6":[5,0,0,6,10,0,4,4],
-"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#a6ee5ffc331bce18a3454fa457efa99e6":[6,0,0,6,10,0,4,4]
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#a6ee5ffc331bce18a3454fa457efa99e6":[6,0,0,6,10,0,4,4],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#ad03c3a75d18fb3dc9786a3652c34f736":[5,0,0,6,10,0,4,0],
+"classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1DefaultScoreTrailBehaviour.html#ad03c3a75d18fb3dc9786a3652c34f736":[6,0,0,6,10,0,4,0]
 };

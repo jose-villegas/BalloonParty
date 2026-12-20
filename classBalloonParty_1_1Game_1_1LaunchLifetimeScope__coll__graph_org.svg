@@ -758,7 +758,7 @@
 <!-- Node30 -->
 <g id="Node000030" class="node">
 <title>Node30</title>
-<g id="a_Node000030"><a xlink:href="classBalloonParty_1_1Game_1_1StudioIntroView.html" target="_top" xlink:title="The studio&#39;s logo, the package&#39;s IntroVideo: played once as the app opens, over the launch screen.">
+<g id="a_Node000030"><a xlink:href="classBalloonParty_1_1Game_1_1StudioIntroView.html" target="_top" xlink:title="The studio&#39;s logo, the package&#39;s BaiyuandianIntro: played once as the app opens, over the launch scre...">
 <polygon fill="white" stroke="#666666" points="1767.88,-220.66 1625.88,-220.66 1625.88,-187.16 1767.88,-187.16 1767.88,-220.66"/>
 <text xml:space="preserve" text-anchor="start" x="1633.88" y="-207.16" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Studio</text>
 <text xml:space="preserve" text-anchor="middle" x="1696.88" y="-194.41" font-family="Helvetica,sans-Serif" font-size="10.00">IntroView</text>
@@ -779,8 +779,8 @@
 <g id="Node000031" class="node">
 <title>Node31</title>
 <g id="a_Node000031"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1460.5,-214.29 1394.25,-214.29 1394.25,-193.54 1460.5,-193.54 1460.5,-214.29"/>
-<text xml:space="preserve" text-anchor="middle" x="1427.38" y="-200.79" font-family="Helvetica,sans-Serif" font-size="10.00">IntroVideo</text>
+<polygon fill="white" stroke="#666666" points="1477,-214.29 1377.75,-214.29 1377.75,-193.54 1477,-193.54 1477,-214.29"/>
+<text xml:space="preserve" text-anchor="middle" x="1427.38" y="-200.79" font-family="Helvetica,sans-Serif" font-size="10.00">BaiyuandianIntro</text>
 </a>
 </g>
 </g>
@@ -788,8 +788,8 @@
 <g id="edge49_Node000030_Node000031" class="edge">
 <title>Node31&#45;&gt;Node30</title>
 <g id="a_edge49_Node000030_Node000031"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1472.29,-203.91C1513.86,-203.91 1576.95,-203.91 1625.53,-203.91"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1472.42,-200.41 1462.42,-203.91 1472.42,-207.41 1472.42,-200.41"/>
+<path fill="none" stroke="#63b8ff" d="M1488.78,-203.91C1529.35,-203.91 1582.95,-203.91 1625.46,-203.91"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1488.95,-200.41 1478.95,-203.91 1488.95,-207.41 1488.95,-200.41"/>
 </a>
 </g>
 </g>

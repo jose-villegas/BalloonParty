@@ -1,7 +1,5 @@
 var NAVTREEINDEX163 =
 {
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileBuffGainedMessage.html#af9fb16f10432f05e542a905c2d005a87":[5,0,0,14,7,40,1],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileBuffGainedMessage.html#af9fb16f10432f05e542a905c2d005a87":[6,0,0,14,7,40,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html":[5,0,0,14,7,41],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html":[6,0,0,14,7,41],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html#a0357d364cb05e168dbd8292493bc1b0e":[5,0,0,14,7,41,0],
@@ -249,5 +247,7 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#aa72e696d09fed998186cf5a02346489a":[5,0,0,14,7,64,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#aa72e696d09fed998186cf5a02346489a":[6,0,0,14,7,64,1],
 "structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#ade1705945e631f685f2e49c6e838410d":[5,0,0,14,7,64,0],
-"structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#ade1705945e631f685f2e49c6e838410d":[6,0,0,14,7,64,0]
+"structBalloonParty_1_1Shared_1_1Messages_1_1ThrowerReadyMessage.html#ade1705945e631f685f2e49c6e838410d":[6,0,0,14,7,64,0],
+"structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html":[5,0,0,14,7,65],
+"structBalloonParty_1_1Shared_1_1Messages_1_1TooltipMessage.html":[6,0,0,14,7,65]
 };
