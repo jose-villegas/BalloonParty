@@ -1724,7 +1724,6 @@ var hierarchy =
       [ "BalloonParty.Scenario.View.ScenarioGradeView", "classBalloonParty_1_1Scenario_1_1View_1_1ScenarioGradeView.html", null ],
       [ "BalloonParty.Scenario.View.SmokeFieldView", "classBalloonParty_1_1Scenario_1_1View_1_1SmokeFieldView.html", null ],
       [ "BalloonParty.Scenario.View.WallNetView", "classBalloonParty_1_1Scenario_1_1View_1_1WallNetView.html", null ],
-      [ "BalloonParty.Shared.Animation.RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", null ],
       [ "BalloonParty.Shared.Animation.TweenOscillator", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator.html", null ],
       [ "BalloonParty.Shared.Animation.TweenTracker", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html", null ],
       [ "BalloonParty.Shared.Diagnostics.FPSCounter", "classBalloonParty_1_1Shared_1_1Diagnostics_1_1FPSCounter.html", null ],
@@ -1975,6 +1974,9 @@ var hierarchy =
     [ "BalloonParty.Balloon.Controller.RipeBubbleRule", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleRule.html", null ],
     [ "BalloonParty.Balloon.Controller.RipeBubbleService.RipeFuse", "structBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService_1_1RipeFuse.html", null ],
     [ "BalloonParty.Shared.Messages.RipeFuseBeatMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html", null ],
+    [ "RollingCounter", null, [
+      [ "BalloonParty.Shared.Animation.RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", null ]
+    ] ],
     [ "BalloonParty.Projectile.Controller.BumperLookahead.Run", "structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html", null ],
     [ "BalloonParty.Shared.Messages.RunResetMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html", null ],
     [ "BalloonParty.Game.Run.RunResetOrder", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html", null ],

@@ -1,7 +1,7 @@
 var searchData=
 [
   ['l_20—_20art_20driven_20art_20led_20strong_0',['A2 — Look re-tune · &lt;strong&gt;P0 · L — art-driven, art-led&lt;/strong&gt;',['../plan_hdr_color_pipeline.html#autotoc_md780',1,'']]],
-  ['label_1',['Label',['../structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1TabParts.html#a4d96c7eb4cb071cb680729e30822b482',1,'BalloonParty.Editor.SettingsMenuBuilder.TabParts.Label'],['../classBalloonParty_1_1UI_1_1RollingCounterDisplay.html#ab767e2707f089ba485a08f33aaf31a8e',1,'BalloonParty.UI.RollingCounterDisplay.Label'],['../classBalloonParty_1_1Editor_1_1UiTheme.html#a555d79c65e87fb6fafad141ab2d52fac',1,'BalloonParty.Editor.UiTheme.Label()']]],
+  ['label_1',['Label',['../structBalloonParty_1_1Editor_1_1SettingsMenuBuilder_1_1TabParts.html#a4d96c7eb4cb071cb680729e30822b482',1,'BalloonParty.Editor.SettingsMenuBuilder.TabParts.Label'],['../classBalloonParty_1_1Editor_1_1UiTheme.html#a555d79c65e87fb6fafad141ab2d52fac',1,'BalloonParty.Editor.UiTheme.Label()']]],
   ['label_2',['Formatting comes from the catalog, not the label',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/UI/Telemetry/README.md#autotoc_md1395',1,'']]],
   ['labelfor_3',['LabelFor',['../classBalloonParty_1_1Editor_1_1MusicalNoteDrawer.html#a1cd61bf221c288384032ee2883a17b68',1,'BalloonParty::Editor::MusicalNoteDrawer']]],
   ['labels_4',['Labels',['..//home/runner/work/BalloonParty/BalloonParty/Assets/Source/Localization/README.md#autotoc_md326',1,'']]],

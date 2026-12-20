@@ -1063,7 +1063,7 @@ var annotated_dup =
         [ "Animation", "namespaceBalloonParty_1_1Shared_1_1Animation.html", [
           [ "OscillationChannel", "structBalloonParty_1_1Shared_1_1Animation_1_1OscillationChannel.html", "structBalloonParty_1_1Shared_1_1Animation_1_1OscillationChannel" ],
           [ "PathHelper", "classBalloonParty_1_1Shared_1_1Animation_1_1PathHelper.html", "classBalloonParty_1_1Shared_1_1Animation_1_1PathHelper" ],
-          [ "RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator" ],
+          [ "RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", null ],
           [ "TweenOscillator", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator.html", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator" ],
           [ "TweenTracker", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html", "classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker" ]
         ] ],
