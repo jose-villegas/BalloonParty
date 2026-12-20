@@ -21143,7 +21143,7 @@ VideoPlayer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1249059861}
   m_Enabled: 1
-  m_VideoClip: {fileID: 32900000, guid: f301c78d2db7b9142b4226161fa94626, type: 3}
+  m_VideoClip: {fileID: 0}
   m_TargetCameraAlpha: 1
   m_TargetCamera3DLayout: 0
   m_TargetCamera: {fileID: 0}
@@ -35509,7 +35509,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.AspectRatioFitter
   m_AspectMode: 3
-  m_AspectRatio: 0.5625
+  m_AspectRatio: 1.7777778
 --- !u!222 &1993390180
 CanvasRenderer:
   m_ObjectHideFlags: 0

@@ -4,8 +4,10 @@ The studio's animated logo, 百元店 (bǎiyuándiàn): a capybara shopkeeper po
 storefront as it builds itself around him, fruit dropping onto its counter and bouncing to rest all the while, the shop's back doors behind him swing open onto a beach at sunset
 whose palms swing in and settle while the sun sets and the sea keeps moving, the signs BǍI, YUÁN and DIÀN flip
 round a syllable apart, 百, 元 and 店 dropping in to hang over the view with them as a girl's voice says each, he holds up a price tag of 100 as TODO A 100 drops in above him and a glint runs round his
-glasses, and a macaw flies in and perches on the counter's ledge. It plays as the game opens, over the launch screen (`Game/StudioIntroView`), from a copy of the baked video at
-`Assets/Art/StudioLogo/StudioLogo.mp4`.
+glasses, and a macaw flies in and perches on the counter's ledge.
+
+This folder is how the logo was first made. The game no longer plays this version: `Game/StudioIntroView` plays the
+`com.sharedkit.baiyuandian` package's, whose own `Source~` holds the current animation.
 
 Every element is a piece of its own, traced to an SVG, and `logo.html` animates them.
 

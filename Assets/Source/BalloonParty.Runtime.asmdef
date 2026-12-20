@@ -17,6 +17,7 @@
         "Unity.RenderPipelines.Core.Runtime",
         "Shared.Leaderboards",
         "Shared.Leaderboards.PlayGames",
+        "Shared.Baiyuandian",
         "Shared.IntroVideo",
         "Shared.Haptics",
         "Shared.Ads",

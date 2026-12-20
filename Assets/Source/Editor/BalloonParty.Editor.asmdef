@@ -16,6 +16,7 @@
         "UniRx",
         "com.balloonparty.editorui.Editor",
         "Shared.Leaderboards",
+        "Shared.Baiyuandian",
         "Shared.IntroVideo",
         "Shared.IntroVideo.Editor",
         "Shared.Localization"
