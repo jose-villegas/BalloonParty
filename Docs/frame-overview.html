@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BalloonParty · Frame composition</title>
+<style>
+  :root { color-scheme: dark; background: #10131a; --bar: clamp(36px, 6dvh, 52px); }
+  body { margin: 0; height: 100dvh; display: grid; grid-template-columns: 100%; place-items: center; }
+  main { width: min(100%, (100dvh - var(--bar)) * 16 / 9); }
+  video, canvas { display: block; width: 100%; cursor: pointer; }
+  video { aspect-ratio: 16 / 9; }
+  canvas, .portrait video { display: none; }
+  .portrait { width: min(100%, (100dvh - var(--bar)) * 1144 / 1784); }
+  .portrait canvas { display: block; }
+  nav { display: flex; padding-inline: 1%; align-items: center; height: var(--bar); }
+  a, button { display: grid; place-items: center; background: none; border: 0; color: #c4cfda;
+              cursor: pointer; width: 44px; height: 100%; padding: 0; }
+  :is(a, button):hover { color: #8ae3de; }
+  svg { width: 20px; height: 20px; fill: currentColor; }
+  input { flex: 1; min-width: 0; margin: 0 10px; cursor: pointer; accent-color: #8ae3de; }
+  [hidden] { display: none; }
+</style>
+<main aria-label="BalloonParty frame composition">
+  <video src="frame-overview.mp4" muted playsinline loop controls preload="auto"
+         aria-label="Final frame, render maps and draw stages with source pixel dimensions"></video>
+  <canvas width="1144" height="1784" aria-hidden="true"></canvas>
+  <nav aria-label="Playback" hidden>
+    <button id="toggle" aria-label="Play">
+      <svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg>
+    </button>
+    <input type="range" min="0" max="0" step="0.016666666666666666" value="0" aria-label="Seek in seconds">
+    <a download="BalloonParty-frame.mp4" aria-label="Download MP4" title="Download MP4">
+      <svg viewBox="0 0 24 24"><path d="M11 3h2v10l4-4 1.5 1.5L12 17l-6.5-6.5L7 9l4 4zM4 19h16v2H4z"/></svg>
+    </a>
+    <button id="full" aria-label="Full screen" title="Full screen">
+      <svg viewBox="0 0 24 24"><path d="M3 3h7v2H5v5H3zm11 0h7v7h-2V5h-5zM3 14h2v5h5v2H3zm16 0h2v7h-7v-2h5z"/></svg>
+    </button>
+  </nav>
+</main>
+<script>
+  const main = document.querySelector("main");
+  const video = document.querySelector("video");
+  const seek = document.querySelector("input");
+  const toggle = document.querySelector("#toggle");
+  const full = document.querySelector("#full");
+  const ctx = document.querySelector("canvas").getContext("2d");
+  const portrait = matchMedia("(max-aspect-ratio: 1/1)");
+
+  // Reflow whole tiles, including their captions, from one decoded frame on tall displays.
+  function draw() {
+    if (!portrait.matches || video.readyState < 2) return;
+    ctx.drawImage(video, 764, 0, 576, 1080, 0, 0, 576, 1080);
+    ctx.drawImage(video, 1352, 0, 568, 1080, 576, 0, 568, 1080);
+    for (let i = 0; i < 12; ++i) {
+      ctx.drawImage(video, 20 + i % 4 * 180, 8 + Math.floor(i / 4) * 352, 180, 352,
+                    32 + i % 6 * 180, 1080 + Math.floor(i / 6) * 352, 180, 352);
+    }
+  }
+  function resize() {
+    main.classList.toggle("portrait", portrait.matches);
+    draw();
+  }
+  function update() {
+    seek.value = video.currentTime;
+    draw();
+    if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(update);
+    else if (!video.paused) requestAnimationFrame(update);
+  }
+  function playPause() {
+    if (video.paused) video.play();
+    else video.pause();
+  }
+  function state() {
+    toggle.title = toggle.ariaLabel = video.paused ? "Play" : "Pause";
+    toggle.querySelector("path").setAttribute("d", video.paused ? "M6 4v16l14-8z" : "M5 4h5v16H5zm9 0h5v16h-5z");
+  }
+  video.onloadedmetadata = () => seek.max = video.duration;
+  video.onloadeddata = draw;
+  video.onseeked = draw;
+  video.onplay = () => {
+    state();
+    if (!video.requestVideoFrameCallback) update();
+  };
+  video.onpause = state;
+  toggle.onclick = video.onclick = ctx.canvas.onclick = playPause;
+  seek.oninput = () => video.currentTime = Number(seek.value);
+  document.querySelector("a").href = video.src;
+  full.hidden = !document.fullscreenEnabled;
+  full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+  document.onkeydown = event => {
+    if (event.code === "Space" && event.target === document.body) {
+      event.preventDefault();
+      playPause();
+    }
+  };
+  portrait.onchange = resize;
+  resize();
+  if (video.requestVideoFrameCallback) update();
+  video.controls = false;
+  document.querySelector("nav").hidden = false;
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) video.play().catch(state);
+</script>
+</html>

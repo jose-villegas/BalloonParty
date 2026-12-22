@@ -34,6 +34,26 @@ main checkout). The tool drives `Tools/stage` (`SceneStage` and `FrameBreakdown`
 In all four setups the ball is loaded as a lance, and the shot is the best-scoring one that pops the nuke; only
 the bonus level's may pop a golden balloon on its way.
 
+## Single-page overview at 60 fps
+
+Open [the player](../../Docs/frame-overview.html) locally with `frame-overview.mp4` beside it. To share
+one file, use the MP4 or the standalone `Logs/frame/BalloonParty-frame.html` with the video embedded.
+
+```bash
+python Tools/frame/overview.py --record   # new recording in Logs/frame/glory60/, then encode
+python Tools/frame/overview.py            # encode that recording again without Unity
+```
+
+Recording requires the Unity CLI and an open Editor out of Play mode, with the 1080 × 1920 Game view
+visible. Use `--project PATH` to select the Editor and `--capture DIR` to keep another take. Recording
+requires a new directory. Neither command replaces the long reference or its raw capture.
+
+The board settles using `glory.json`'s normal timing. Before solving and firing the shot, the recorder
+sets `Time.fixedDeltaTime` to 1/60 s for this Play session because the paused Editor steps by that
+interval. Each step supplies one Game view, its render maps and its draw stages. The encoder checks
+Unity frame numbers and unscaled times in `clock.txt`, checks the native map sizes in `maps.txt`
+against the PNGs, and writes one video frame per step. Encoding requires Pillow and ffmpeg.
+
 ## The setup file
 
 | Key | What it says |

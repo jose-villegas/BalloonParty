@@ -57,7 +57,8 @@ fixed, two runs still came out different (measured 2026-11-20), so each retake p
 
 ## The film
 
-`--film` films a reel of about 20 seconds, listed in the driver's `Highlights` table. It opens on the frame
+`--film` films a reel of about 25 seconds, listed in the driver's `Highlights` table. The first four shots
+show Meadow, Water, Sky and the bonus level in turn. The reel opens on the frame
 page's shot (`Tools/frame/glory.json`, see `Tools/frame/README.md`): the meadow at dusk on level 4, its board as
 the setup writes it, built as `frame_doc.py` builds it, and the lance it fires through the silver greens into the
 nuke. As on the frame page, no balloons come on their own (`CheatState.EmptyBoard`), so the board is the
@@ -70,12 +71,12 @@ they can score.
 | Combination | Map | Time | Also on the board |
 |---|---|---|---|
 | The frame page's lance into the nuke; on to its blast | Meadow | Dusk | The setup's board |
+| A ball let into one of two turning rings of unbreakables, ricocheting round inside it ten times and more | Water | Dawn | The rings |
 | A bomb whose blast sets off a laser | Sky | Dawn | The level's tied toughs |
 | Lightning and paint in one shot | Bonus level | Day | |
 | The Sharpshooter's lance along a spinner of five unbreakables, the whole line in one pass | Sky | Dusk | The spinner |
 | The Sharpshooter's lance through a disco ball on a full board, its shields carrying it on through the board the ball turned rainbow | Bonus level | Night | |
 | A ball through a field of bubble clusters round two spinners, bursting the ripe ones one into the next while ripe ones at its edge foam, soaping the balloons beside them | Water | Day | Two spinners of three |
-| A ball let into one of two turning rings of unbreakables, ricocheting round inside it ten times and more | Water | Dawn | The rings |
 | The mushrooms' lance through a golden balloon, whose free card is Lucky Find | Meadow | Noon | |
 | The Sharpshooter's lance through the unbreakables round a bomb | Water | Night | Unbreakables covering the bomb |
 

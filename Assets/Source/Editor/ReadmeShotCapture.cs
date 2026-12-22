@@ -294,8 +294,8 @@ namespace BalloonParty.Editor
 
         private static readonly float[] BurstSeconds = { 0.1f, 0.2f, 0.3f, 0.4f, 0.5f, 0.6f, 0.8f, 1f, 1.2f };
 
-        // The film, in order, about 20 s: the frame page's shot, then combinations, each a shot that sets off
-        // several things at once or one that arms the ball for the next, aimed for the most it can score. Between
+        // Open on Meadow, Water and Sky before returning to any map. Each combination sets off
+        // several things at once or arms the ball for the next shot. Each aims for the highest score. Between
         // them every item but the shield and the snipe, a disco ball, a golden balloon and the free card it deals,
         // the mushrooms' lance and a ripe bubble cluster; every map at more than one time of day, and formations
         // that hold still, turn and cover, none on the bonus level, which has no threats. The other lances are the
@@ -305,6 +305,8 @@ namespace BalloonParty.Editor
         private static readonly Highlight[] Highlights =
         {
             Highlight.Written("frame-nuke", "Tools/frame/glory.json"),
+            new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
+                playOut: true, landed: true, seconds: RingSeconds),
             new("bomb-laser", "sky", 9, DawnAngle, "bomb,laser", items: new[] { ItemType.Bomb, ItemType.Laser }),
             new("lightning-paint", "paper", 7, DayAngle, "lightning,paint",
                 items: new[] { ItemType.Lightning, ItemType.Paint }),
@@ -315,8 +317,6 @@ namespace BalloonParty.Editor
                 straight: true, seconds: DiscoSeconds),
             new("bubbles-spinners", "water", 8, DayAngle, "bubbles", formation: FormationShapes.Spinner,
                 bubbleField: true, playOut: true, seconds: BubbleSeconds),
-            new("ring-ricochets", "water", 8, DawnAngle, "ricochets10", formation: FormationShapes.Ring,
-                playOut: true, landed: true, seconds: RingSeconds),
             new("chain-golden", "meadow", 4, DayAngle, "chain,golden", gifts: new[] { BalloonType.Golden },
                 playOut: true, freeCard: UpgradeKind.ItemOdds, seek: true),
             new("snipe-bomb", "water", 8, NightAngle, "bomb", lance: true, formation: FormationShapes.ItemCover,
