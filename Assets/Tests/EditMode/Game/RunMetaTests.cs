@@ -168,6 +168,41 @@ namespace BalloonParty.Tests.Game
             AssertStored(9, 900);
         }
 
+        // The newest save was damaged, the prefs were gone, and the app was killed right after setting it aside.
+        [Test]
+        public void Launch_TheBestIsOnlyInWhatWasSetAside_FindsIt()
+        {
+            var meta = Launch();
+            meta.RecordRun(9, 900);
+            meta.RecordRun(10, 1000);
+            _folder.Damage("save.best.b");
+            _prefs.Clear();
+            var document = _folder.Open().Open(ProgressSaves.Best);
+            Assert.AreEqual(SaveStatus.Done, ProgressSaves.Answer(document.SetAsideAsync()).Status);
+            Assert.That(Stored(), Is.Null);
+            ExpectWarning("only left in");
+
+            AssertBest(Launch(), 9, 900);
+
+            AssertStored(9, 900);
+            Assert.AreEqual(9, new Build0013(_prefs).BestLevel);
+        }
+
+        [Test]
+        public void Launch_NothingSetAsideCanBeRead_IsZeroAndSavesNothing()
+        {
+            Launch().RecordRun(9, 900);
+            _folder.Damage("save.best.a", "save.best.b");
+            _prefs.Clear();
+            ExpectWarning("Unreadable");
+
+            AssertBest(Launch(), 0, 0);
+            AssertBest(Launch(), 0, 0);
+
+            Assert.That(Stored(), Is.Null);
+            Assert.That(_prefs.HasKey(RunMeta.BestLevelKey), Is.False);
+        }
+
         [Test]
         public void NewerSave_IsLeftAlone()
         {

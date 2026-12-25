@@ -15,8 +15,7 @@ namespace BalloonParty.Game.Run
     {
         internal const string Folder = "saves";
 
-        internal static readonly SaveType<RunRecord> Best = new SaveType<RunRecord>("best", version: 1)
-            .Check(record => record.BestLevel < 0 || record.BestScore < 0 ? "A best below zero" : null);
+        internal static readonly SaveType<RunRecord> Best = BestNamed("best");
 
         /// <summary>
         ///     Of the snapshot's version, so a run saved by a newer game is left for that game. Raising it needs a
@@ -44,6 +43,13 @@ namespace BalloonParty.Game.Run
             builder.RegisterInstance<ISaves>(
                 new Saves(new FileBackend(Path.Combine(Application.persistentDataPath, Folder))));
             builder.RegisterInstance<IDevicePrefs>(new DevicePrefs());
+        }
+
+        /// <summary>The best run's document under another name, as one that was set aside has.</summary>
+        internal static SaveType<RunRecord> BestNamed(string name)
+        {
+            return new SaveType<RunRecord>(name, version: 1)
+                .Check(record => record.BestLevel < 0 || record.BestScore < 0 ? "A best below zero" : null);
         }
 
         /// <summary>Saves and has the answer when it returns, so a kill right after it loses nothing.</summary>
