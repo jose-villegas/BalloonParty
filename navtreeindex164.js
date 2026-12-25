@@ -1,5 +1,11 @@
 var NAVTREEINDEX164 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#aeaa6dafcb57f12c4c218babd98b9ad8d":[5,0,0,14,7,49,6],
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#aeaa6dafcb57f12c4c218babd98b9ad8d":[6,0,0,14,7,49,6],
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#af9d9fe4f4ab964a5e2f3e04d5b438eaf":[5,0,0,14,7,49,5],
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#af9d9fe4f4ab964a5e2f3e04d5b438eaf":[6,0,0,14,7,49,5],
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#afafa183e6148eddba6a95d7924340443":[5,0,0,14,7,49,3],
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#afafa183e6148eddba6a95d7924340443":[6,0,0,14,7,49,3],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html":[5,0,0,14,7,50],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html":[6,0,0,14,7,50],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html#a3e43bde9a9b59ea1671c4256ac91453d":[5,0,0,14,7,50,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX164 =
 "structBalloonParty_1_1Shared_1_1PierceItemCircle.html#ab3862a6acb4320e103ec0a6722dda470":[5,0,0,14,53,2],
 "structBalloonParty_1_1Shared_1_1PierceItemCircle.html#ab3862a6acb4320e103ec0a6722dda470":[6,0,0,14,53,2],
 "structBalloonParty_1_1Shared_1_1PierceItemCircle.html#aeb33e37cfe88968c664d86322aec9828":[5,0,0,14,53,0],
-"structBalloonParty_1_1Shared_1_1PierceItemCircle.html#aeb33e37cfe88968c664d86322aec9828":[6,0,0,14,53,0],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html":[5,0,0,14,10,0],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html":[6,0,0,14,10,0],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a45ff9f2c9a16d3286fd6319ca0a24b38":[5,0,0,14,10,0,4],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a45ff9f2c9a16d3286fd6319ca0a24b38":[6,0,0,14,10,0,4],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a52e2bd896dfe1bd1fc1a437763816e92":[5,0,0,14,10,0,6],
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a52e2bd896dfe1bd1fc1a437763816e92":[6,0,0,14,10,0,6]
+"structBalloonParty_1_1Shared_1_1PierceItemCircle.html#aeb33e37cfe88968c664d86322aec9828":[6,0,0,14,53,0]
 };

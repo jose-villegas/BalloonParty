@@ -1,5 +1,11 @@
 var NAVTREEINDEX144 =
 {
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html":[6,0,0,14,10,5],
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a1fb8adcbbe48f09694c6e75baf2ce468":[5,0,0,14,10,5,0],
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a1fb8adcbbe48f09694c6e75baf2ce468":[6,0,0,14,10,5,0],
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a9a0d16afb51bb4bcfd2ab672adacab24":[5,0,0,14,10,5,1],
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a9a0d16afb51bb4bcfd2ab672adacab24":[6,0,0,14,10,5,1],
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html":[5,0,0,14,10,6],
 "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html":[6,0,0,14,10,6],
 "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html#a06ffcbd7f57eddbc549a1201c4593568":[5,0,0,14,10,6,5],
 "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html#a06ffcbd7f57eddbc549a1201c4593568":[6,0,0,14,10,6,5],
@@ -243,11 +249,5 @@ var NAVTREEINDEX144 =
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html":[6,0,0,15,1,10],
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html#a5419ca3dc69e35376638bf36524942f6":[5,0,0,15,1,10,0],
 "interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html#a5419ca3dc69e35376638bf36524942f6":[6,0,0,15,1,10,0],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html":[5,0,0,15,1,11],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html":[6,0,0,15,1,11],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html#ab99b665de3d0dcb77bc5115a616e60c7":[5,0,0,15,1,11,0],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html#ab99b665de3d0dcb77bc5115a616e60c7":[6,0,0,15,1,11,0],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPassThrough.html":[5,0,0,15,1,12],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPassThrough.html":[6,0,0,15,1,12],
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPressureMovable.html":[5,0,0,15,1,13]
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html":[5,0,0,15,1,11]
 };

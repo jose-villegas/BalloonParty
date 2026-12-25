@@ -1,5 +1,11 @@
 var NAVTREEINDEX153 =
 {
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279":[5,0,0,3,13,17],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279":[6,0,0,3,13,17],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a918a0bd0d252585649c57e7969025254":[5,0,0,3,13,4],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a918a0bd0d252585649c57e7969025254":[6,0,0,3,13,4],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a91ce998a1fcf517ec9665e921782c361":[5,0,0,3,13,22],
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a91ce998a1fcf517ec9665e921782c361":[6,0,0,3,13,22],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a9c7a830ad588f33253d840f612b02a25":[5,0,0,3,13,21],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a9c7a830ad588f33253d840f612b02a25":[6,0,0,3,13,21],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#ac05d0cd3fdc7e479bf2821ec22fa1664":[5,0,0,3,13,14],
@@ -243,11 +249,5 @@ var NAVTREEINDEX153 =
 "structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html#ada976a1c5bfb64451ed58e847f9135df":[5,0,0,3,7,2,2],
 "structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html#ada976a1c5bfb64451ed58e847f9135df":[6,0,0,3,7,2,2],
 "structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html#af520821b590bb5e8d60c37ac0f495669":[5,0,0,3,7,2,4],
-"structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html#af520821b590bb5e8d60c37ac0f495669":[6,0,0,3,7,2,4],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html":[5,0,0,3,8,4],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html":[6,0,0,3,8,4],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html#a2a618904ba11dae2f8f47c2487ed15d9":[5,0,0,3,8,4,8],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html#a2a618904ba11dae2f8f47c2487ed15d9":[6,0,0,3,8,4,8],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html#a2fbedf493af53685c2699f000d6143cc":[5,0,0,3,8,4,7],
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html#a2fbedf493af53685c2699f000d6143cc":[6,0,0,3,8,4,7]
+"structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html#af520821b590bb5e8d60c37ac0f495669":[6,0,0,3,7,2,4]
 };

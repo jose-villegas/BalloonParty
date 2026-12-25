@@ -1,5 +1,11 @@
 var NAVTREEINDEX143 =
 {
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html":[6,0,0,14,35],
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html#a00073b8bdb9f04a7146624e5eda73053":[5,0,0,14,35,1],
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html#a00073b8bdb9f04a7146624e5eda73053":[6,0,0,14,35,1],
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html#a45b1aaeaa79420f2e593fa061a9ad432":[5,0,0,14,35,0],
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html#a45b1aaeaa79420f2e593fa061a9ad432":[6,0,0,14,35,0],
+"interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html":[5,0,0,14,36],
 "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html":[6,0,0,14,36],
 "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html#a00307e7f8d5ad902684b0177cdc28d69":[5,0,0,14,36,2],
 "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html#a00307e7f8d5ad902684b0177cdc28d69":[6,0,0,14,36,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX143 =
 "interfaceBalloonParty_1_1Shared_1_1Pool_1_1ITrailEndpoint.html#a1ff87a0200d1bbdbc1e8db8076d0a526":[6,0,0,14,9,5,0],
 "interfaceBalloonParty_1_1Shared_1_1Pool_1_1ITrailEndpoint.html#a6116c8ca7997976bd5c7920842f3f3ab":[5,0,0,14,9,5,1],
 "interfaceBalloonParty_1_1Shared_1_1Pool_1_1ITrailEndpoint.html#a6116c8ca7997976bd5c7920842f3f3ab":[6,0,0,14,9,5,1],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html":[5,0,0,14,10,5],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html":[6,0,0,14,10,5],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a1fb8adcbbe48f09694c6e75baf2ce468":[5,0,0,14,10,5,0],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a1fb8adcbbe48f09694c6e75baf2ce468":[6,0,0,14,10,5,0],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a9a0d16afb51bb4bcfd2ab672adacab24":[5,0,0,14,10,5,1],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html#a9a0d16afb51bb4bcfd2ab672adacab24":[6,0,0,14,10,5,1],
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html":[5,0,0,14,10,6]
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html":[5,0,0,14,10,5]
 };

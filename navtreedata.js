@@ -25,77 +25,77 @@
 var NAVTREE =
 [
   [ "BalloonParty", "index.html", [
-    [ "BalloonParty", "index.html#autotoc_md332", [
-      [ "Documentation", "index.html#autotoc_md334", null ],
-      [ "Architecture at a Glance", "index.html#autotoc_md336", null ],
-      [ "Quick Links", "index.html#autotoc_md338", null ]
+    [ "BalloonParty", "index.html#autotoc_md333", [
+      [ "Documentation", "index.html#autotoc_md335", null ],
+      [ "Architecture at a Glance", "index.html#autotoc_md337", null ],
+      [ "Quick Links", "index.html#autotoc_md339", null ]
     ] ],
     [ "Code Style Guide", "style_guide.html", [
-      [ "Code Style Guide", "style_guide.html#autotoc_md1154", [
-        [ "Architecture — MVC", "style_guide.html#autotoc_md1156", null ],
-        [ "Stack", "style_guide.html#autotoc_md1158", null ],
-        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1160", [
-          [ "Scopes", "style_guide.html#autotoc_md1161", null ],
-          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1162", null ],
-          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1163", null ],
-          [ "Injection timing", "style_guide.html#autotoc_md1164", null ]
+      [ "Code Style Guide", "style_guide.html#autotoc_md1156", [
+        [ "Architecture — MVC", "style_guide.html#autotoc_md1158", null ],
+        [ "Stack", "style_guide.html#autotoc_md1160", null ],
+        [ "Dependency Injection — VContainer", "style_guide.html#autotoc_md1162", [
+          [ "Scopes", "style_guide.html#autotoc_md1163", null ],
+          [ "Instantiating prefabs with child scopes", "style_guide.html#autotoc_md1164", null ],
+          [ "Eager creation for RegisterComponentOnNewGameObject", "style_guide.html#autotoc_md1165", null ],
+          [ "Injection timing", "style_guide.html#autotoc_md1166", null ]
         ] ],
-        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1166", null ],
-        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1168", [
-          [ "Message design rules", "style_guide.html#autotoc_md1169", null ]
+        [ "Reactive Programming — UniRx", "style_guide.html#autotoc_md1168", null ],
+        [ "Messaging — MessagePipe", "style_guide.html#autotoc_md1170", [
+          [ "Message design rules", "style_guide.html#autotoc_md1171", null ]
         ] ],
-        [ "Async — UniTask", "style_guide.html#autotoc_md1171", null ],
-        [ "Navigation State", "style_guide.html#autotoc_md1173", [
-          [ "States", "style_guide.html#autotoc_md1174", null ],
-          [ "Scene preloading flow", "style_guide.html#autotoc_md1175", null ],
-          [ "Editor standalone play", "style_guide.html#autotoc_md1176", null ]
+        [ "Async — UniTask", "style_guide.html#autotoc_md1173", null ],
+        [ "Navigation State", "style_guide.html#autotoc_md1175", [
+          [ "States", "style_guide.html#autotoc_md1176", null ],
+          [ "Scene preloading flow", "style_guide.html#autotoc_md1177", null ],
+          [ "Editor standalone play", "style_guide.html#autotoc_md1178", null ]
         ] ],
-        [ "Cinematic State", "style_guide.html#autotoc_md1177", [
-          [ "States", "style_guide.html#autotoc_md1178", null ],
-          [ "Pause Integration", "style_guide.html#autotoc_md1179", null ]
+        [ "Cinematic State", "style_guide.html#autotoc_md1179", [
+          [ "States", "style_guide.html#autotoc_md1180", null ],
+          [ "Pause Integration", "style_guide.html#autotoc_md1181", null ]
         ] ],
-        [ "Object Pooling", "style_guide.html#autotoc_md1181", null ],
-        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1183", null ],
-        [ "Animation", "style_guide.html#autotoc_md1185", null ],
-        [ "Unity Project Settings", "style_guide.html#autotoc_md1187", null ],
-        [ "Code Quality Constraints", "style_guide.html#autotoc_md1189", [
-          [ "Comments", "style_guide.html#autotoc_md1190", null ],
-          [ "Naming & Readability", "style_guide.html#autotoc_md1191", null ],
-          [ "Visibility", "style_guide.html#autotoc_md1192", null ],
-          [ "Architecture & Reuse", "style_guide.html#autotoc_md1193", null ],
-          [ "Formatting", "style_guide.html#autotoc_md1194", null ]
+        [ "Object Pooling", "style_guide.html#autotoc_md1183", null ],
+        [ "Configuration — Single Source of Truth", "style_guide.html#autotoc_md1185", null ],
+        [ "Animation", "style_guide.html#autotoc_md1187", null ],
+        [ "Unity Project Settings", "style_guide.html#autotoc_md1189", null ],
+        [ "Code Quality Constraints", "style_guide.html#autotoc_md1191", [
+          [ "Comments", "style_guide.html#autotoc_md1192", null ],
+          [ "Naming & Readability", "style_guide.html#autotoc_md1193", null ],
+          [ "Visibility", "style_guide.html#autotoc_md1194", null ],
+          [ "Architecture & Reuse", "style_guide.html#autotoc_md1195", null ],
+          [ "Formatting", "style_guide.html#autotoc_md1196", null ]
         ] ],
-        [ "Member Ordering", "style_guide.html#autotoc_md1196", [
-          [ "Fields & Properties", "style_guide.html#autotoc_md1197", null ],
-          [ "Methods", "style_guide.html#autotoc_md1198", null ],
-          [ "Canonical Example", "style_guide.html#autotoc_md1199", null ]
+        [ "Member Ordering", "style_guide.html#autotoc_md1198", [
+          [ "Fields & Properties", "style_guide.html#autotoc_md1199", null ],
+          [ "Methods", "style_guide.html#autotoc_md1200", null ],
+          [ "Canonical Example", "style_guide.html#autotoc_md1201", null ]
         ] ],
-        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1201", null ],
-        [ "UI Scope Architecture", "style_guide.html#autotoc_md1203", [
-          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1204", null ]
+        [ "Model Interface Pattern — Read/Write Separation", "style_guide.html#autotoc_md1203", null ],
+        [ "UI Scope Architecture", "style_guide.html#autotoc_md1205", [
+          [ "Dynamically instantiated prefab scopes", "style_guide.html#autotoc_md1206", null ]
         ] ],
-        [ "Cheat Console", "style_guide.html#autotoc_md1206", null ],
-        [ "Logging", "style_guide.html#autotoc_md1208", null ],
-        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1210", [
-          [ "Build-stripping rules", "style_guide.html#autotoc_md1211", null ]
+        [ "Cheat Console", "style_guide.html#autotoc_md1208", null ],
+        [ "Logging", "style_guide.html#autotoc_md1210", null ],
+        [ "Gizmos & Editor Drawing", "style_guide.html#autotoc_md1212", [
+          [ "Build-stripping rules", "style_guide.html#autotoc_md1213", null ]
         ] ],
-        [ "Living Documentation", "style_guide.html#autotoc_md1213", null ],
-        [ "Enforcement Tooling", "style_guide.html#autotoc_md1215", [
-          [ "Quick reference", "style_guide.html#autotoc_md1216", null ]
+        [ "Living Documentation", "style_guide.html#autotoc_md1215", null ],
+        [ "Enforcement Tooling", "style_guide.html#autotoc_md1217", [
+          [ "Quick reference", "style_guide.html#autotoc_md1218", null ]
         ] ]
       ] ]
     ] ],
     [ "Architecture Diagrams", "architecture.html", "architecture" ],
     [ "Plans", "plans.html", "plans" ],
     [ "Bush Baking Tools", "editor_bush.html", [
-      [ "Bush Baking Tools", "editor_bush.html#autotoc_md152", [
-        [ "Contents", "editor_bush.html#autotoc_md153", null ],
-        [ "Shaders (in Assets/Shaders/BalloonParty/Grid/Editor/)", "editor_bush.html#autotoc_md154", null ],
-        [ "Pipeline", "editor_bush.html#autotoc_md155", [
-          [ "Branch Map + Variant Export", "editor_bush.html#autotoc_md156", null ],
-          [ "Leaf Atlas", "editor_bush.html#autotoc_md157", null ]
+      [ "Bush Baking Tools", "editor_bush.html#autotoc_md153", [
+        [ "Contents", "editor_bush.html#autotoc_md154", null ],
+        [ "Shaders (in Assets/Shaders/BalloonParty/Grid/Editor/)", "editor_bush.html#autotoc_md155", null ],
+        [ "Pipeline", "editor_bush.html#autotoc_md156", [
+          [ "Branch Map + Variant Export", "editor_bush.html#autotoc_md157", null ],
+          [ "Leaf Atlas", "editor_bush.html#autotoc_md158", null ]
         ] ],
-        [ "Dependencies", "editor_bush.html#autotoc_md158", null ]
+        [ "Dependencies", "editor_bush.html#autotoc_md159", null ]
       ] ]
     ] ],
     [ "Packages", "namespaces.html", [
@@ -251,56 +251,56 @@ var NAVTREEINDEX =
 "classBalloonParty_1_1Solver_1_1ShotMotionMath.html#a8e6edd3d27ea0118bce4ac5a0aa22054",
 "classBalloonParty_1_1Solver_1_1ShotSimulator.html#af2f4f4d006c01c211fe559141e1888df",
 "classBalloonParty_1_1Thrower_1_1ThrowerController.html#acd82441637260770c3f997a9be9aff3e",
-"classBalloonParty_1_1UI_1_1CanvasLeastHeight.html#a132473eadb5537eeba591f07280bfcc5",
-"classBalloonParty_1_1UI_1_1CardReveal_1_1PopSheetLoader.html#a7bba15c2599da47efef5dcb3ccd3a426",
-"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html#ac5dd0d6c5b92a9b4248319b533a1ce15",
-"classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html#a53c45e67248a99d42b3163fc2a04060b",
-"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a20f21523a5868c2f4fccb92c07f6449c",
-"classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpLayer.html#abd18cb9d08ee6b8d3c9a92cf9e7bb4e9",
-"classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html#a698812e65c98d3728dfdcf73954067ba",
-"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a4a3840c68ef119d72e8f9189d21894e2",
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#aa4402da049f509430ea3d93f373f042c",
-"classBalloonParty_1_1UI_1_1Score_1_1ShapeInkView.html#a093dddd55bfa64593cd37c4e01cf62db",
-"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#ac7fc4676bf04edf62007ce0465c51318",
-"functions_h.html",
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html#a5f2155fa4827e82120910a7612e55f39",
-"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBubbleMergeCueSettings.html#a6d5c88c601af43e2018c852057aa79bd",
-"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRipeBubbleSettings.html#a64ce45727ca4968e29c233cb5b4ae358",
-"interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html#a3098f6fef4c88e6170dcbdb90698edb0",
-"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#a8ce9b8f303d645ae3adf98c3214a6361",
-"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#afe98297e798568d2073f07848c3a31b5",
-"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ILevelPacingConfiguration.html#acb9d4e6cb5b4c8093a33ff6ea5be0956",
-"interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealth.html#aba5dcf71aeedfa978a174823d9586c62",
-"interfaceBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1IScoreTrailReporter.html",
-"interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html#a745949fa0b33553e4a26b4219814e0c3",
-"interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html",
-"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html",
-"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPressureMovable.html",
-"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56dae38f161f104780d651e487674b3130ac",
-"namespaceBalloonParty_1_1Shared_1_1Diagnostics.html",
-"plan_card_reveal.html#autotoc_md422",
-"plan_grid_actor_expansion.html#autotoc_md737",
-"plan_reward_balloons.html",
-"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html#a69c97c895eb089266361909eb8968f8f",
-"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b",
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a9c7a830ad588f33253d840f612b02a25",
-"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html#a6c943c210f7bb9b1e6436d523e5019d0",
-"structBalloonParty_1_1Configuration_1_1Level_1_1LevelScoringCurve.html#ace3e61cc8d552a9f5fd8c0119f7250bf",
-"structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Flight.html",
-"structBalloonParty_1_1Game_1_1BalloonReach.html#a742801cfcb13c0b7460f6a821db5973a",
-"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#af7dd5d8adf75cfe01a775947aa3c4baa",
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html#a512fab6723c74c3a6ce25e88df866ffe",
-"structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker_1_1ApproachPen.html#a5ab86570cdb7d7b4aec687b1c69e8b8b",
-"structBalloonParty_1_1Scenario_1_1GroundRevealDecision.html#a6287552e34423d8012d1ebb3c53295ca",
-"structBalloonParty_1_1Shared_1_1Disturbance_1_1LerpStampScheduler_1_1LerpStamp.html",
-"structBalloonParty_1_1Shared_1_1Messages_1_1MushroomBouncedMessage.html",
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeFuseBeatMessage.html",
-"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a65f1e833e542b0ac59c28dc0f5fca62b",
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#ae8ef53df13c876043051e4fd5a30ee0d",
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#aff08944301437fb74475be0a83db0261",
-"structBalloonParty_1_1Slots_1_1Grid_1_1SlotGridChangedEvent.html#a2d9a6e4d51d1b83962412b31bdcbeb56",
-"structBalloonParty_1_1Solver_1_1ShotFlightSeed.html#af9cb514e5f012896a31f601c8627ba3f",
-"structBalloonParty_1_1Solver_1_1ShotSlotLattice.html#aa0b3f2d841a98ccd48c10b3e122ea2f2"
+"classBalloonParty_1_1UI_1_1CanvasCameraBinder.html#a7c854d0316d9aa738651aa49c8ba411d",
+"classBalloonParty_1_1UI_1_1CardReveal_1_1PopSheetLoader.html#a569f32fc4b2e8dead2dea096c70e72a9",
+"classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonMark.html#ab5d61656dc20f04975c71761dca65899",
+"classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html#a41e06823ac6a6c9c5a0a9c10074c57b6",
+"classBalloonParty_1_1UI_1_1GameOver_1_1GameOverScreen.html#a118ab26e49d7f7cf84c0fcef1cf9f3be",
+"classBalloonParty_1_1UI_1_1HeadsUp_1_1HeadsUpLayer.html#ab31cb38507531a0702f84892dc04a4f2",
+"classBalloonParty_1_1UI_1_1LevelUp_1_1LevelUpPopUp.html#a61f2ef4725ccb1dca0a4b9bf3f172377",
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a30b2dbc5cf93dff1d13b0528291c4499",
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c0b29cc845ab67184444966d9167642",
+"classBalloonParty_1_1UI_1_1Score_1_1ScoreUILifetimeScope.html#a406a6be66550de206eef5b4ede8c76f0",
+"classBalloonParty_1_1UI_1_1TimeOfDayTint.html#a7a9ab8df847a50a20139dff64b6d8474",
+"functions_func_t.html",
+"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a79f895784526050bfcff55519d8bc44a",
+"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBubbleMergeCueSettings.html#a13a5c7f3e291df0855cb14fce40e8d9e",
+"interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRipeBubbleSettings.html#a4c537ce43370859fe072d46c49333744",
+"interfaceBalloonParty_1_1Configuration_1_1Cinematics_1_1ICinematicsSettings.html",
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1IProjectileVisualConfig.html#a4d90b3dcc16f8ec891e58e2495a710bf",
+"interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ITimeOfDaySettings.html#ae5610dccea393b3c8b2427c808595be4",
+"interfaceBalloonParty_1_1Configuration_1_1Level_1_1ILevelPacingConfiguration.html#a98cb7c0e99d13e683ba04563bb09cc9d",
+"interfaceBalloonParty_1_1Game_1_1Health_1_1IPlayerHealing.html#a24e15bf4005853834dd9e3d763b124eb",
+"interfaceBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1IScoreTrailBehaviour.html",
+"interfaceBalloonParty_1_1Projectile_1_1IProjectileRegistry.html#a1241360bade70321271136aa24b22bf2",
+"interfaceBalloonParty_1_1Shared_1_1IPitySettings.html",
+"interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html",
+"interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IPaintable.html",
+"namespaceBalloonParty_1_1Configuration_1_1HeadsUp.html#a68201558b6833c8e802011a7df79f56da4aca5ee9a087fb9218bfb662fe92605c",
+"namespaceBalloonParty_1_1Shared_1_1Animation.html#a3b98750e703da851323fd98e58c6879ba85a7cd587d6142dbfc1a4de05af7b75d",
+"plan_card_reveal.html",
+"plan_grid_actor_expansion.html#autotoc_md730",
+"plan_performance_recovery.html#autotoc_md993",
+"structBalloonParty_1_1Balloon_1_1Controller_1_1BalanceDebugRecorder_1_1NodeRecord.html",
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a827ae60470b3b291b892da0fcdf1320a",
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279",
+"structBalloonParty_1_1Configuration_1_1Items_1_1ItemTypeWeight.html",
+"structBalloonParty_1_1Configuration_1_1Level_1_1LevelScoringCurve.html#a7a19b4d58c8b0cce74a57f14cf18cf3d",
+"structBalloonParty_1_1Editor_1_1Bush_1_1LeafVenationSimulator_1_1VeinSegment.html#a1c050369f6f8d40af93016273adaa727",
+"structBalloonParty_1_1Game_1_1BalloonReach.html#a1ce01e787f3d26beef22c62f6edab91b",
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aa64450b6c336781fd5cd4dd7ae60ddd7",
+"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html",
+"structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker_1_1ApproachPen.html",
+"structBalloonParty_1_1Projectile_1_1ProjectileRegistry_1_1Entry.html#a4f1d1b12f14026b3a6850256d990e326",
+"structBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService_1_1PendingStamp.html#a575723ed0381e7cf164e9bbc4e5b8ecc",
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a15318f099fd09bf5c122fffe1b8f7e19",
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#aeaa6dafcb57f12c4c218babd98b9ad8d",
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html",
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a412a1df74bc3b7663161456a0a659e5b",
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af4bb3df4c1d26cef64296e6f360af47e",
+"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a9411f02b8555bd2c734d78cf264f05ca",
+"structBalloonParty_1_1Solver_1_1ShotFlightSeed.html#accc576aabf7a82a12128316803c68809",
+"structBalloonParty_1_1Solver_1_1ShotSlotLattice.html#a0bf0239030714781bcacf3306eaa49f4"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

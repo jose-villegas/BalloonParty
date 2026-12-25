@@ -1,5 +1,11 @@
 var NAVTREEINDEX167 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af4bb3df4c1d26cef64296e6f360af47e":[5,0,0,15,0,21,10],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af4bb3df4c1d26cef64296e6f360af47e":[6,0,0,15,0,21,10],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af9a130ba9a2a748c7d9a2b6910da1ca5":[5,0,0,15,0,21,6],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af9a130ba9a2a748c7d9a2b6910da1ca5":[6,0,0,15,0,21,6],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#afdde565d1b8a6b71df3ea817f2786d2e":[5,0,0,15,0,21,26],
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#afdde565d1b8a6b71df3ea817f2786d2e":[6,0,0,15,0,21,26],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#aff08944301437fb74475be0a83db0261":[5,0,0,15,0,21,16],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#aff08944301437fb74475be0a83db0261":[6,0,0,15,0,21,16],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#affb11cecf1e38344d8521fe33ab91770":[5,0,0,15,0,21,14],
@@ -243,11 +249,5 @@ var NAVTREEINDEX167 =
 "structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a3fee5bd17fb53cee63ae96a2556fd06d":[5,0,0,15,2,7,4],
 "structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a3fee5bd17fb53cee63ae96a2556fd06d":[6,0,0,15,2,7,4],
 "structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a8176203cdf6749963419ddd766762cb4":[5,0,0,15,2,7,3],
-"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a8176203cdf6749963419ddd766762cb4":[6,0,0,15,2,7,3],
-"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a9411f02b8555bd2c734d78cf264f05ca":[5,0,0,15,2,7,1],
-"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a9411f02b8555bd2c734d78cf264f05ca":[6,0,0,15,2,7,1],
-"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a9d60c7ce50e269541afcb7be3b8c8cc3":[5,0,0,15,2,7,2],
-"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a9d60c7ce50e269541afcb7be3b8c8cc3":[6,0,0,15,2,7,2],
-"structBalloonParty_1_1Slots_1_1Grid_1_1SlotGridChangedEvent.html":[5,0,0,15,2,9],
-"structBalloonParty_1_1Slots_1_1Grid_1_1SlotGridChangedEvent.html":[6,0,0,15,2,9]
+"structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html#a8176203cdf6749963419ddd766762cb4":[6,0,0,15,2,7,3]
 };

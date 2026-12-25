@@ -1,5 +1,11 @@
 var NAVTREEINDEX128 =
 {
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a30b2dbc5cf93dff1d13b0528291c4499":[5,0,0,18,25,6],
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a30b2dbc5cf93dff1d13b0528291c4499":[6,0,0,18,25,6],
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a32ce5c45d00eee1c71c0964bcaabca3c":[5,0,0,18,25,2],
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a32ce5c45d00eee1c71c0964bcaabca3c":[6,0,0,18,25,2],
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a49ce039bf520d825ab4dfb3695e7dbf4":[5,0,0,18,25,12],
+"classBalloonParty_1_1UI_1_1ScaleDownButton.html#a49ce039bf520d825ab4dfb3695e7dbf4":[6,0,0,18,25,12],
 "classBalloonParty_1_1UI_1_1ScaleDownButton.html#a4a3840c68ef119d72e8f9189d21894e2":[5,0,0,18,25,16],
 "classBalloonParty_1_1UI_1_1ScaleDownButton.html#a4a3840c68ef119d72e8f9189d21894e2":[6,0,0,18,25,16],
 "classBalloonParty_1_1UI_1_1ScaleDownButton.html#a4a9534d0e64b97f2f6e3406bb733ba0a":[5,0,0,18,25,3],
@@ -243,11 +249,5 @@ var NAVTREEINDEX128 =
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9aad64162d87acf8e6ee791538f70e49":[5,0,0,18,8,1,47],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9aad64162d87acf8e6ee791538f70e49":[6,0,0,18,8,1,47],
 "classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c099eb45247dfe338f34e56f5de4a5c":[5,0,0,18,8,1,10],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c099eb45247dfe338f34e56f5de4a5c":[6,0,0,18,8,1,10],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c0b29cc845ab67184444966d9167642":[5,0,0,18,8,1,7],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c0b29cc845ab67184444966d9167642":[6,0,0,18,8,1,7],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c23f4a77fd0b418ed0e72bffb06803e":[5,0,0,18,8,1,13],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c23f4a77fd0b418ed0e72bffb06803e":[6,0,0,18,8,1,13],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#aa175316c2e4b48e2a9c6f45d05e3d147":[5,0,0,18,8,1,32],
-"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#aa175316c2e4b48e2a9c6f45d05e3d147":[6,0,0,18,8,1,32]
+"classBalloonParty_1_1UI_1_1Score_1_1FlyingTrail.html#a9c099eb45247dfe338f34e56f5de4a5c":[6,0,0,18,8,1,10]
 };

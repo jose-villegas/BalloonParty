@@ -1,5 +1,11 @@
 var NAVTREEINDEX163 =
 {
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a15318f099fd09bf5c122fffe1b8f7e19":[5,0,0,14,7,26,2],
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a15318f099fd09bf5c122fffe1b8f7e19":[6,0,0,14,7,26,2],
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a2597fe2fd11df227ac2fd4eb544a9239":[5,0,0,14,7,26,1],
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a2597fe2fd11df227ac2fd4eb544a9239":[6,0,0,14,7,26,1],
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a7d69e1eeb1326103a57a7971034c146a":[5,0,0,14,7,26,0],
+"structBalloonParty_1_1Shared_1_1Messages_1_1LevelUpFillTrailsMessage.html#a7d69e1eeb1326103a57a7971034c146a":[6,0,0,14,7,26,0],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomBouncedMessage.html":[5,0,0,14,7,27],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomBouncedMessage.html":[6,0,0,14,7,27],
 "structBalloonParty_1_1Shared_1_1Messages_1_1MushroomBouncedMessage.html#a3feb1ea4290375aab0d4fc18f98a17d9":[5,0,0,14,7,27,1],
@@ -243,11 +249,5 @@ var NAVTREEINDEX163 =
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#add48e482dfcefb491e5bbe278515de37":[5,0,0,14,7,49,12],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#add48e482dfcefb491e5bbe278515de37":[6,0,0,14,7,49,12],
 "structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#ae0e6b0b663342fda34b4657a20bbf35c":[5,0,0,14,7,49,10],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#ae0e6b0b663342fda34b4657a20bbf35c":[6,0,0,14,7,49,10],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#aeaa6dafcb57f12c4c218babd98b9ad8d":[5,0,0,14,7,49,6],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#aeaa6dafcb57f12c4c218babd98b9ad8d":[6,0,0,14,7,49,6],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#af9d9fe4f4ab964a5e2f3e04d5b438eaf":[5,0,0,14,7,49,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#af9d9fe4f4ab964a5e2f3e04d5b438eaf":[6,0,0,14,7,49,5],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#afafa183e6148eddba6a95d7924340443":[5,0,0,14,7,49,3],
-"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#afafa183e6148eddba6a95d7924340443":[6,0,0,14,7,49,3]
+"structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html#ae0e6b0b663342fda34b4657a20bbf35c":[6,0,0,14,7,49,10]
 };

@@ -1,5 +1,11 @@
 var NAVTREEINDEX158 =
 {
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aa64450b6c336781fd5cd4dd7ae60ddd7":[5,0,0,6,10,0,2,9],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aa64450b6c336781fd5cd4dd7ae60ddd7":[6,0,0,6,10,0,2,9],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aac771a32f8c5c767958ebb802407ec74":[5,0,0,6,10,0,2,6],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aac771a32f8c5c767958ebb802407ec74":[6,0,0,6,10,0,2,6],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aea5ee16b8d7558582b1a6dbb5380771f":[5,0,0,6,10,0,2,10],
+"structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#aea5ee16b8d7558582b1a6dbb5380771f":[6,0,0,6,10,0,2,10],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#af7dd5d8adf75cfe01a775947aa3c4baa":[5,0,0,6,10,0,2,3],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#af7dd5d8adf75cfe01a775947aa3c4baa":[6,0,0,6,10,0,2,3],
 "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreGroupRequest.html#afa519e5e7afff8373f5dbfc9722c585c":[5,0,0,6,10,0,2,5],
@@ -243,11 +249,5 @@ var NAVTREEINDEX158 =
 "structBalloonParty_1_1Item_1_1Effects_1_1EffectHit.html#ad0a9cbf78775e8bbe95a29bdf6835201":[5,0,0,8,1,1,7],
 "structBalloonParty_1_1Item_1_1Effects_1_1EffectHit.html#ad0a9cbf78775e8bbe95a29bdf6835201":[6,0,0,8,1,1,7],
 "structBalloonParty_1_1Item_1_1Effects_1_1EffectHit.html#af3ec7cf96db948da93089ed47ce12711":[5,0,0,8,1,1,6],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectHit.html#af3ec7cf96db948da93089ed47ce12711":[6,0,0,8,1,1,6],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html":[5,0,0,8,1,2],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html":[6,0,0,8,1,2],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html#a287378ef52cd19a5cde9e3b036fef2b6":[5,0,0,8,1,2,2],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html#a287378ef52cd19a5cde9e3b036fef2b6":[6,0,0,8,1,2,2],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html#a4fdc8f298c8aea62d544ea3fd23e8394":[5,0,0,8,1,2,4],
-"structBalloonParty_1_1Item_1_1Effects_1_1EffectOccupant.html#a4fdc8f298c8aea62d544ea3fd23e8394":[6,0,0,8,1,2,4]
+"structBalloonParty_1_1Item_1_1Effects_1_1EffectHit.html#af3ec7cf96db948da93089ed47ce12711":[6,0,0,8,1,1,6]
 };

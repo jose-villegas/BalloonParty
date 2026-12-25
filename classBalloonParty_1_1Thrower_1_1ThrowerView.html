@@ -156,6 +156,8 @@ Package Functions</h2></td></tr>
 <tr class="separator:a5d7d7a3a01e30948fafae92e61be3544"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9df0ba0caed14ac720e3195c36b3f806" id="r_a9df0ba0caed14ac720e3195c36b3f806"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9df0ba0caed14ac720e3195c36b3f806">PlaySnipeWhirlwind</a> (Color color, LightTint skyLightTint, float reloadSeconds)</td></tr>
 <tr class="separator:a9df0ba0caed14ac720e3195c36b3f806"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2a3c0bfdb3bee7e409fcba5ac2068da" id="r_af2a3c0bfdb3bee7e409fcba5ac2068da"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2a3c0bfdb3bee7e409fcba5ac2068da">SetMuzzleContact</a> (float slidePosition)</td></tr>
+<tr class="separator:af2a3c0bfdb3bee7e409fcba5ac2068da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -190,10 +192,14 @@ Private Member Functions</h2></td></tr>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ae80b62d359efd40be729f6189df1b82e" id="r_ae80b62d359efd40be729f6189df1b82e"><td class="memItemLeft" align="right" valign="top">Camera&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae80b62d359efd40be729f6189df1b82e">_camera</a></td></tr>
 <tr class="separator:ae80b62d359efd40be729f6189df1b82e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad09546795f19ff4c9602b3323b462047" id="r_ad09546795f19ff4c9602b3323b462047"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad09546795f19ff4c9602b3323b462047">_contactOpacity</a></td></tr>
+<tr class="separator:ad09546795f19ff4c9602b3323b462047"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a091aba8c60cc0e6ee5ae8ba47c54c82b" id="r_a091aba8c60cc0e6ee5ae8ba47c54c82b"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a091aba8c60cc0e6ee5ae8ba47c54c82b">_entranceDuration</a> = 1f</td></tr>
 <tr class="separator:a091aba8c60cc0e6ee5ae8ba47c54c82b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aeba0f875e9e035950f58db230126fe82" id="r_aeba0f875e9e035950f58db230126fe82"><td class="memItemLeft" align="right" valign="top">Vector3&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeba0f875e9e035950f58db230126fe82">_entranceOffset</a> = new(0f, 0.5f, 0f)</td></tr>
 <tr class="separator:aeba0f875e9e035950f58db230126fe82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a282d195d1701e402a39e9233a763b65c" id="r_a282d195d1701e402a39e9233a763b65c"><td class="memItemLeft" align="right" valign="top">SpriteRenderer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a282d195d1701e402a39e9233a763b65c">_muzzleContact</a></td></tr>
+<tr class="separator:a282d195d1701e402a39e9233a763b65c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:addd0721ff2f7f213c6143335b08f4dc7" id="r_addd0721ff2f7f213c6143335b08f4dc7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#addd0721ff2f7f213c6143335b08f4dc7">_pressCheckedFrame</a> = -1</td></tr>
 <tr class="separator:addd0721ff2f7f213c6143335b08f4dc7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad35ba0ea4128b05c83b15d6d32a00b69" id="r_ad35ba0ea4128b05c83b15d6d32a00b69"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad35ba0ea4128b05c83b15d6d32a00b69">_pressOnControl</a></td></tr>
@@ -400,6 +406,31 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af2a3c0bfdb3bee7e409fcba5ac2068da" name="af2a3c0bfdb3bee7e409fcba5ac2068da"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2a3c0bfdb3bee7e409fcba5ac2068da">&#9670;&#160;</a></span>SetMuzzleContact()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Thrower.ThrowerView.SetMuzzleContact </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>slidePosition</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a61ce5833aa6eb8a2fef0e005e89e7768" name="a61ce5833aa6eb8a2fef0e005e89e7768"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a61ce5833aa6eb8a2fef0e005e89e7768">&#9670;&#160;</a></span>SetTrace()</h2>
 
@@ -501,6 +532,28 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad09546795f19ff4c9602b3323b462047" name="ad09546795f19ff4c9602b3323b462047"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad09546795f19ff4c9602b3323b462047">&#9670;&#160;</a></span>_contactOpacity</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Thrower.ThrowerView._contactOpacity</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a091aba8c60cc0e6ee5ae8ba47c54c82b" name="a091aba8c60cc0e6ee5ae8ba47c54c82b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a091aba8c60cc0e6ee5ae8ba47c54c82b">&#9670;&#160;</a></span>_entranceDuration</h2>
 
@@ -534,6 +587,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">Vector3 BalloonParty.Thrower.ThrowerView._entranceOffset = new(0f, 0.5f, 0f)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a282d195d1701e402a39e9233a763b65c" name="a282d195d1701e402a39e9233a763b65c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a282d195d1701e402a39e9233a763b65c">&#9670;&#160;</a></span>_muzzleContact</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">SpriteRenderer BalloonParty.Thrower.ThrowerView._muzzleContact</td>
         </tr>
       </table>
   </td>

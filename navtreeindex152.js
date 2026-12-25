@@ -1,5 +1,11 @@
 var NAVTREEINDEX152 =
 {
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a827ae60470b3b291b892da0fcdf1320a":[5,0,0,1,3,12,4],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a827ae60470b3b291b892da0fcdf1320a":[6,0,0,1,3,12,4],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a955cddf45b1d4e41bca65c735ff677a4":[5,0,0,1,3,12,12],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a955cddf45b1d4e41bca65c735ff677a4":[6,0,0,1,3,12,12],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a99f0ff7e36745ab7664a125fcac98368":[5,0,0,1,3,12,8],
+"structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a99f0ff7e36745ab7664a125fcac98368":[6,0,0,1,3,12,8],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b":[5,0,0,1,3,12,11],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b":[6,0,0,1,3,12,11],
 "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab9965f22afcbac2a4e64f188bbb91f18":[5,0,0,1,3,12,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX152 =
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a7c8853b7fcd9c9c38ef795bdfe771ce6":[5,0,0,3,13,0],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a7c8853b7fcd9c9c38ef795bdfe771ce6":[6,0,0,3,13,0],
 "structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a81ca8e25ec746bde94b6249cd55ef59f":[5,0,0,3,13,10],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a81ca8e25ec746bde94b6249cd55ef59f":[6,0,0,3,13,10],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279":[5,0,0,3,13,17],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a8803690c0ebb6490be75e18f8a947279":[6,0,0,3,13,17],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a918a0bd0d252585649c57e7969025254":[5,0,0,3,13,4],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a918a0bd0d252585649c57e7969025254":[6,0,0,3,13,4],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a91ce998a1fcf517ec9665e921782c361":[5,0,0,3,13,22],
-"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a91ce998a1fcf517ec9665e921782c361":[6,0,0,3,13,22]
+"structBalloonParty_1_1Configuration_1_1BigScoreFormationSettings.html#a81ca8e25ec746bde94b6249cd55ef59f":[6,0,0,3,13,10]
 };

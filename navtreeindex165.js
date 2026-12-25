@@ -1,5 +1,11 @@
 var NAVTREEINDEX165 =
 {
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html":[5,0,0,14,10,0],
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html":[6,0,0,14,10,0],
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a45ff9f2c9a16d3286fd6319ca0a24b38":[5,0,0,14,10,0,4],
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a45ff9f2c9a16d3286fd6319ca0a24b38":[6,0,0,14,10,0,4],
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a52e2bd896dfe1bd1fc1a437763816e92":[5,0,0,14,10,0,6],
+"structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a52e2bd896dfe1bd1fc1a437763816e92":[6,0,0,14,10,0,6],
 "structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a65f1e833e542b0ac59c28dc0f5fca62b":[5,0,0,14,10,0,1],
 "structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a65f1e833e542b0ac59c28dc0f5fca62b":[6,0,0,14,10,0,1],
 "structBalloonParty_1_1Shared_1_1Quality_1_1DeviceProfile.html#a8dd02dbeb0f65741939d7b1e6c5d8465":[5,0,0,14,10,0,0],
@@ -243,11 +249,5 @@ var NAVTREEINDEX165 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a1c0b593e6fc606d812506b065372add1":[5,0,0,15,0,0,28,5],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a1c0b593e6fc606d812506b065372add1":[6,0,0,15,0,0,28,5],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a35c1ab7fcfff3c618fe63458f50d7c30":[5,0,0,15,0,0,28,4],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a35c1ab7fcfff3c618fe63458f50d7c30":[6,0,0,15,0,0,28,4],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a412a1df74bc3b7663161456a0a659e5b":[5,0,0,15,0,0,28,3],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a412a1df74bc3b7663161456a0a659e5b":[6,0,0,15,0,0,28,3],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a532a9135e0fdf936863144970925b409":[5,0,0,15,0,0,28,0],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a532a9135e0fdf936863144970925b409":[6,0,0,15,0,0,28,0],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#aaf742cbc74c8e2c64f5834959be62cec":[5,0,0,15,0,0,28,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#aaf742cbc74c8e2c64f5834959be62cec":[6,0,0,15,0,0,28,6]
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a35c1ab7fcfff3c618fe63458f50d7c30":[6,0,0,15,0,0,28,4]
 };

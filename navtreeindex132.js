@@ -1,5 +1,11 @@
 var NAVTREEINDEX132 =
 {
+"functions_func_t.html":[6,3,1,19],
+"functions_func_u.html":[6,3,1,20],
+"functions_func_v.html":[6,3,1,21],
+"functions_func_w.html":[6,3,1,22],
+"functions_func_x.html":[6,3,1,23],
+"functions_g.html":[6,3,0,7],
 "functions_h.html":[6,3,0,8],
 "functions_i.html":[6,3,0,9],
 "functions_j.html":[6,3,0,10],
@@ -73,10 +79,10 @@ var NAVTREEINDEX132 =
 "globals_type.html":[7,1,1],
 "hierarchy.html":[6,2],
 "index.html":[],
-"index.html#autotoc_md332":[0],
-"index.html#autotoc_md334":[0,0],
-"index.html#autotoc_md336":[0,1],
-"index.html#autotoc_md338":[0,2],
+"index.html#autotoc_md333":[0],
+"index.html#autotoc_md335":[0,0],
+"index.html#autotoc_md337":[0,1],
+"index.html#autotoc_md339":[0,2],
 "interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html":[5,0,0,0,0,1],
 "interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html":[6,0,0,0,0,1],
 "interfaceBalloonParty_1_1Audio_1_1Configuration_1_1IAudioMixerSettings.html#a45846e55eb0b54a43c655c65d6cf4f21":[5,0,0,0,0,1,2],
@@ -243,11 +249,5 @@ var NAVTREEINDEX132 =
 "interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a67cf12f344e896df5e2e398f8298a1ab":[6,0,0,1,2,14,4],
 "interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a76294bf735ba1535932a393b29e045c4":[5,0,0,1,2,14,2],
 "interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a76294bf735ba1535932a393b29e045c4":[6,0,0,1,2,14,2],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a79f895784526050bfcff55519d8bc44a":[5,0,0,1,2,14,5],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a79f895784526050bfcff55519d8bc44a":[6,0,0,1,2,14,5],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#adb6f47d0cdc46121366eff80c4a6f0ff":[5,0,0,1,2,14,1],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#adb6f47d0cdc46121366eff80c4a6f0ff":[6,0,0,1,2,14,1],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html":[5,0,0,1,2,15],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html":[6,0,0,1,2,15],
-"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableCoverHost.html#a5f2155fa4827e82120910a7612e55f39":[5,0,0,1,2,15,0]
+"interfaceBalloonParty_1_1Balloon_1_1Model_1_1IWriteableBalloonModel.html#a79f895784526050bfcff55519d8bc44a":[5,0,0,1,2,14,5]
 };

@@ -1,5 +1,11 @@
 var NAVTREEINDEX166 =
 {
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a412a1df74bc3b7663161456a0a659e5b":[5,0,0,15,0,0,28,3],
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a412a1df74bc3b7663161456a0a659e5b":[6,0,0,15,0,0,28,3],
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a532a9135e0fdf936863144970925b409":[5,0,0,15,0,0,28,0],
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#a532a9135e0fdf936863144970925b409":[6,0,0,15,0,0,28,0],
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#aaf742cbc74c8e2c64f5834959be62cec":[5,0,0,15,0,0,28,6],
+"structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#aaf742cbc74c8e2c64f5834959be62cec":[6,0,0,15,0,0,28,6],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#ae8ef53df13c876043051e4fd5a30ee0d":[5,0,0,15,0,0,28,8],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1SlotRenderData.html#ae8ef53df13c876043051e4fd5a30ee0d":[6,0,0,15,0,0,28,8],
 "structBalloonParty_1_1Slots_1_1Actor_1_1Cluster_1_1SlotClusterChangedEvent.html":[5,0,0,15,0,1,6],
@@ -243,11 +249,5 @@ var NAVTREEINDEX166 =
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#ae6abcc1046c119475ff93ea69c139199":[5,0,0,15,0,21,19],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#ae6abcc1046c119475ff93ea69c139199":[6,0,0,15,0,21,19],
 "structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#ae72e136a3bee06bafa43fc01abe2a88b":[5,0,0,15,0,21,0],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#ae72e136a3bee06bafa43fc01abe2a88b":[6,0,0,15,0,21,0],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af4bb3df4c1d26cef64296e6f360af47e":[5,0,0,15,0,21,10],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af4bb3df4c1d26cef64296e6f360af47e":[6,0,0,15,0,21,10],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af9a130ba9a2a748c7d9a2b6910da1ca5":[5,0,0,15,0,21,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#af9a130ba9a2a748c7d9a2b6910da1ca5":[6,0,0,15,0,21,6],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#afdde565d1b8a6b71df3ea817f2786d2e":[5,0,0,15,0,21,26],
-"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#afdde565d1b8a6b71df3ea817f2786d2e":[6,0,0,15,0,21,26]
+"structBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementLimits.html#ae72e136a3bee06bafa43fc01abe2a88b":[6,0,0,15,0,21,0]
 };
