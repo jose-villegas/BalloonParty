@@ -96,6 +96,7 @@ namespace BalloonParty.Balloon.View
             public bool GlowsInFormation => true;
             public bool StandsInFormation => false;
             public int GlowFormation => Formation;
+            public int GlowOutline => Formation;
         }
     }
 }

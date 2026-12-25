@@ -71,6 +71,7 @@ namespace BalloonParty.Balloon.Type
             _model is IFormationMember { InFormation: { Value: true } } && ShowsFormation(_model);
 
         int IFormationGlowSource.GlowFormation => _model is IFormationMember member ? member.FormationId : 0;
+        int IFormationGlowSource.GlowOutline => _model is IFormationMember member ? member.OutlineId : 0;
 
         private void Awake()
         {

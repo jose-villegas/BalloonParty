@@ -30,6 +30,7 @@ namespace BalloonParty.Tests.Balloon
         private FormationGlowField _field;
         private List<IFormationGlowSource> _sources;
         private Vector4[] _points;
+        private float[] _outlines;
         private float[] _formations;
         private float _threshold;
         private int _count;
@@ -47,6 +48,7 @@ namespace BalloonParty.Tests.Balloon
             _field = new FormationGlowField();
             _sources = new List<IFormationGlowSource>();
             _points = new Vector4[FormationGlowField.MaxPoints];
+            _outlines = new float[FormationGlowField.MaxPoints];
             _formations = new float[FormationGlowField.MaxPoints];
             _threshold = FormationGlowField.Threshold(RingRadius, Reach);
         }
@@ -304,13 +306,13 @@ namespace BalloonParty.Tests.Balloon
             var look = new FakeSource { Centre = new Vector2(Pitch, 0f), InFormation = true };
             sources.Add(new FakeSource { Centre = Vector2.zero, InFormation = true });
             var first = sources.Add(look);
-            _field.Step(sources.All, _settings, Settled, _points, _formations, out _);
+            _field.Step(sources.All, _settings, Settled, _points, _outlines, _formations, out _);
 
             // Popped and spawned again from the pool before the view's next frame.
             first.Dispose();
             look.Centre = new Vector2(-Pitch, 0f);
             sources.Add(look);
-            _count = _field.Step(sources.All, _settings, Dissolve * 0.5f, _points, _formations, out _);
+            _count = _field.Step(sources.All, _settings, Dissolve * 0.5f, _points, _outlines, _formations, out _);
 
             Assert.AreEqual(3, _count);
             Assert.That(Has(new Vector2(Pitch, 0f)), Is.True, "the old ring dissolves where it was");
@@ -322,7 +324,7 @@ namespace BalloonParty.Tests.Balloon
         {
             Add(1f, 2f);
             Add(1f + Pitch, 2f);
-            _field.Step(_sources, _settings, Settled, _points, _formations, out var bounds);
+            _field.Step(_sources, _settings, Settled, _points, _outlines, _formations, out var bounds);
 
             var margin = Reach + RingWidth * 3f;
             Assert.AreEqual(1f - margin, bounds.xMin, 1e-5f);
@@ -398,8 +400,8 @@ namespace BalloonParty.Tests.Balloon
             var neck = new Vector2(Pitch * 1.5f, 0.4f);
             Assert.That(Vector2.Distance(neck, new Vector2(Pitch, 0f)), Is.GreaterThan(RingRadius), "past a lone ring");
             var asOne = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold);
-            var first = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold, _formations, 1f);
-            var second = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold, _formations, 2f);
+            var first = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold, _outlines, 1f);
+            var second = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold, _outlines, 2f);
 
             Assert.That(asOne, Is.GreaterThan(_threshold), "as one formation the neck would be inside the outline");
             Assert.That(first, Is.LessThan(_threshold), "the first formation's outline does not reach into the neck");
@@ -454,16 +456,46 @@ namespace BalloonParty.Tests.Balloon
             CollectionAssert.AreEqual(new[] { 1f, 1f, 2f, 2f }, new ArraySegment<float>(_formations, 0, _count));
         }
 
-        private FakeSource Add(float x, float y, bool inFormation = true, int formation = 0)
+        // Two tubes joined end to end: a wall runs on from one into the other, so their rings close the neck two
+        // formations would leave between them, while each ring still casts its light with its own tube's.
+        [Test]
+        public void TwoFormations_SharingAnOutline_JoinIntoOne_AndKeepTheirFormations()
         {
-            var source = new FakeSource { Centre = new Vector2(x, y), InFormation = inFormation, Formation = formation };
+            Add(0f, 0f, formation: 1, outline: 1);
+            Add(Pitch * 3f, 0f, formation: 2, outline: 1);
+            Add(0f, -2f, formation: 1, outline: 3);
+            Add(Pitch, 0f, formation: 1, outline: 1);
+            Add(Pitch * 2f, 0f, formation: 2, outline: 1);
+            Step(Settled);
+
+            var neck = new Vector2(Pitch * 1.5f, 0.4f);
+            var wall = FormationGlowField.FieldAt(_points, _count, neck, Reach, _threshold, _outlines, 1f);
+
+            Assert.That(wall, Is.GreaterThan(_threshold), "one outline runs past the joint");
+            CollectionAssert.AreEqual(new[] { 1f, 1f, 1f, 1f, 3f }, new ArraySegment<float>(_outlines, 0, _count));
+            for (var i = 0; i < _count; i++)
+            {
+                Assert.AreEqual(_points[i].x > Pitch * 1.5f ? 2f : 1f, _formations[i], $"ring {i} keeps its formation");
+            }
+        }
+
+        private FakeSource Add(
+            float x, float y, bool inFormation = true, int formation = 0, int? outline = null)
+        {
+            var source = new FakeSource
+            {
+                Centre = new Vector2(x, y),
+                InFormation = inFormation,
+                Formation = formation,
+                Outline = outline ?? formation,
+            };
             _sources.Add(source);
             return source;
         }
 
         private int Step(float seconds)
         {
-            _count = _field.Step(_sources, _settings, seconds, _points, _formations, out _);
+            _count = _field.Step(_sources, _settings, seconds, _points, _outlines, _formations, out _);
             return _count;
         }
 
@@ -500,11 +532,13 @@ namespace BalloonParty.Tests.Balloon
             public bool InFormation;
             public bool Stands;
             public int Formation;
+            public int Outline;
 
             public Vector2 GlowCentre => Centre;
             public bool GlowsInFormation => InFormation;
             public bool StandsInFormation => InFormation && Stands;
             public int GlowFormation => Formation;
+            public int GlowOutline => Outline;
         }
     }
 }

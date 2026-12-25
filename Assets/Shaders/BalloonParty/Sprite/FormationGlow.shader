@@ -1,11 +1,12 @@
 Shader "BalloonParty/Sprite/FormationGlow"
 {
     // The blue light ring round unbreakables in formation (FormationGlowView), on the ground beneath them. Each
-    // member adds a smooth bump to its formation's field, (1 - d²/reach²)³, zero past its reach, and the ring is
+    // member adds a smooth bump to its outline's field, (1 - d²/reach²)³, zero past its reach, and the ring is
     // drawn where the field crosses a threshold: alone, that's a circle at the ring radius; as members draw close,
     // their fields sum and the rings bulge toward each other, neck and join into one outline round the group, as
-    // metaballs do. Each formation has a field of its own, so two formations side by side keep an outline each
-    // and never run into one; where their light overlaps, the brighter shows.
+    // metaballs do. Each outline has a field of its own (a formation's, or a tunnel wall's, all along the tubes
+    // joined into it), so two formations side by side keep one each and never run into one; where their light
+    // overlaps, the brighter shows.
     // The distance to that outline is the field's excess over its gradient, so the line keeps one
     // width however the members bunch. Each member's weight (how close its nearest fellow is, and how far into
     // the formation it is) dims its part of the light, blended by the members' share of the field at each point.
@@ -56,8 +57,8 @@ Shader "BalloonParty/Sprite/FormationGlow"
             // dissolve's noise grains per world unit (x).
             float4 _GlowPoints[MAX_POINTS];
             float _GlowCount;
-            // Each member's formation. The members of one formation come next to each other.
-            float _GlowFormations[MAX_POINTS];
+            // Each member's outline. The members of one outline come next to each other.
+            float _GlowOutlines[MAX_POINTS];
             float4 _GlowField;
             float4 _GlowDissolve;
 
@@ -96,11 +97,11 @@ Shader "BalloonParty/Sprite/FormationGlow"
                             lerp(Hash(i + float2(0, 1)), Hash(i + float2(1, 1)), u.x), u.y);
             }
 
-            // One formation's light at a point, from what its members summed there: its field and the field's
+            // One outline's light at a point, from what its members summed there: its field and the field's
             // gradient, their plain sum, and that sum weighted by brightness and by how far each has dissolved.
-            // The noise is worked out by the first formation that reaches the point (it is under 0 until then),
+            // The noise is worked out by the first outline that reaches the point (it is under 0 until then),
             // so a point no ring reaches pays for none.
-            float FormationLight(float2 world, float field, float2 gradient, float3 sums, inout float noise)
+            float OutlineLight(float2 world, float field, float2 gradient, float3 sums, inout float noise)
             {
                 float raw = sums.x;
                 if (raw <= 0.0)
@@ -139,7 +140,7 @@ Shader "BalloonParty/Sprite/FormationGlow"
                 float3 sums = 0.0;
                 float light = 0.0;
                 float noise = -1.0;
-                float formation = _GlowFormations[0];
+                float outline = _GlowOutlines[0];
 
                 for (int i = 0; i < MAX_POINTS; i++)
                 {
@@ -148,11 +149,11 @@ Shader "BalloonParty/Sprite/FormationGlow"
                         break;
                     }
 
-                    // The next formation's members start here: the one before is done, and its light is taken.
-                    if (_GlowFormations[i] != formation)
+                    // The next outline's members start here: the one before is done, and its light is taken.
+                    if (_GlowOutlines[i] != outline)
                     {
-                        light = max(light, FormationLight(IN.world, field, gradient, sums, noise));
-                        formation = _GlowFormations[i];
+                        light = max(light, OutlineLight(IN.world, field, gradient, sums, noise));
+                        outline = _GlowOutlines[i];
                         field = 0.0;
                         gradient = 0.0;
                         sums = 0.0;
@@ -173,7 +174,7 @@ Shader "BalloonParty/Sprite/FormationGlow"
                     }
                 }
 
-                light = max(light, FormationLight(IN.world, field, gradient, sums, noise));
+                light = max(light, OutlineLight(IN.world, field, gradient, sums, noise));
                 return half4(_Color.rgb * (_HdrBoost * light), 0);
             }
             ENDCG

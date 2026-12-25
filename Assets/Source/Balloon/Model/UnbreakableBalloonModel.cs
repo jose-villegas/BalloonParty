@@ -25,6 +25,7 @@ namespace BalloonParty.Balloon.Model
         public IReadOnlyReactiveProperty<bool> InFormation => _membership.InFormation;
         public Vector2 FormationHeading => _membership.Heading;
         public int FormationId => _membership.FormationId;
+        public int OutlineId => _membership.OutlineId;
         public bool Walking => _membership.Walking;
 
         // Always: EvaluateHit returns Deflect for every non-piercing hit, and there is no durability to
@@ -59,6 +60,11 @@ namespace BalloonParty.Balloon.Model
         public void SetFormationId(int id)
         {
             _membership.SetFormationId(id);
+        }
+
+        public void SetOutlineId(int id)
+        {
+            _membership.SetOutlineId(id);
         }
 
         public void ResolveScoreAttribution(

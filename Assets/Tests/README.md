@@ -1025,7 +1025,7 @@ Tests the directed pressure search (`TryResolve`) — a board-up shove propagati
 | Relocation terminals (nearest/farthest) end the chain | 3 | Relocator not vacating, or wrong gap picked |
 | Puff at entry seeds the balloon above it | 1 | Traversability seeding regression blocks relief |
 
-### Formation templates on the board (in `UnbreakableFormationServiceTests`, `RingFormationServiceTests`, `SpinnerFormationServiceTests`, `ToughSnakeTests`, `BalloonBalancerTests`, `ShippedEarlyLevelsTests`) — 47 cases
+### Formation templates on the board (in `UnbreakableFormationServiceTests`, `RingFormationServiceTests`, `SpinnerFormationServiceTests`, `ToughSnakeTests`, `BalloonBalancerTests`, `ShippedEarlyLevelsTests`) — 51 cases
 
 Phase 2 of `Plans/PLAN-FormationCatalog.md`: a reshape takes a template from the catalog, moves every unbreakable into it in one batch and calls the ones it lacks through `IUnbreakableCaller` (faked by `FakeUnbreakableCaller`; the catalogs are built with `FormationTestCatalog`).
 
@@ -1038,6 +1038,7 @@ Phase 2 of `Plans/PLAN-FormationCatalog.md`: a reshape takes a template from the
 | Losing members: the rest stand until the next reshape; a formation left with none is released; a cover with no member frees its balloon, one with a member left still holds it | 4 | A formation breaking up between reshapes, or a covered balloon held by nobody |
 | The clock: a cycle falls due on an empty board, and the template it picks is arranged in the balance that follows | 2 | No first template ever called |
 | The tough snake is never taken into a template; no debug preset or catalogue piece deals the unbreakable | 2 | Lone unbreakables back on the board |
+| Tunnels: each wall of a joined one is one outline through all its tubes, for members moved in and called alike, while the tubes stay a formation each; tubes not joined share none; members that leave a tube for a row glow in the row's outline | 4 | A ring breaking where two tubes meet, or two tunnels side by side running into one |
 
 ### The meadow's snakes, dealt (`SnakeDealerTests`, and cases in `UnbreakableFormationServiceTests`) — 30 cases
 
@@ -1085,9 +1086,9 @@ An unbreakable's lights (`UnbreakableFormationLook.ShowsFormation`, the same rul
 |---|---|---|
 | Standing is blue with or without a formation; rising and gliding are red; an unstable member that walks (a snake's step, a turn) stays blue | 5 | A lone unbreakable red for good, or a snake flashing red at each step |
 
-### `FormationGlowFieldTests` — 24 tests
+### `FormationGlowFieldTests` — 25 tests
 
-The formation glow's field (`Balloon/View/FormationGlowField`): which rings light and how brightly, how a disconnected ring dissolves instead of vanishing, where the shader's rings join, and that they join only within a formation.
+The formation glow's field (`Balloon/View/FormationGlowField`): which rings light and how brightly, how a disconnected ring dissolves instead of vanishing, where the shader's rings join, and that they join only within an outline.
 
 | Area | Tests | What could break |
 |---|---|---|
@@ -1100,6 +1101,7 @@ The formation glow's field (`Balloon/View/FormationGlowField`): which rings ligh
 | Bounds cover the rings and their light; capped at the array size | 2 | Quad clips the ring, or the array overruns |
 | Neighbours' rings join, two slots apart they don't, and a dissolving neighbour eases the merge off | 3 | Reach default no longer joins a line, or a merge snaps apart |
 | Two formations side by side keep an outline each; rings are written formation by formation; a member beside only another formation's lights nothing; a dissolving ring keeps its formation | 4 | Neighbouring formations run into one outline, the shader's per-formation sum is fed out of order, or a popped member's ring dissolves into the formation next door |
+| Two formations sharing an outline (tubes joined into one tunnel) join into one, each ring keeping its own formation for its light | 1 | A tunnel wall breaks into a ring per tube, or its light cuts the bend |
 
 ### Formation covers: the covered balloon, its ring, the preference for gifts, and the hold (in `FormationGlowHostsTests`, `FormationGlowBeamsTests`, `FormationPlannerTests`, `UnbreakableFormationServiceTests`, `CoveredBombNeedTests`, `BalancePlannerTests`, `PressurePropagationTests`, `BalloonBalancerTests`, `NukeBalloonModelTests`, `ShotSolver/CoveredHostMirrorTests`) — 66 cases
 

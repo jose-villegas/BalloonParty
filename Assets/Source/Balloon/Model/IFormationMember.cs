@@ -22,6 +22,12 @@ namespace BalloonParty.Balloon.Model
         int FormationId { get; }
 
         /// <summary>
+        ///     Which outline its ring of light joins: its formation's, or in a tube its wall's, which every tube
+        ///     joined to that one shares. It keeps its last value as <see cref="FormationId" /> does.
+        /// </summary>
+        int OutlineId { get; }
+
+        /// <summary>
         ///     Its formation walks (a snake): it keeps the formation's look while it glides from slot to slot.
         ///     Cleared when it leaves its formation.
         /// </summary>

@@ -25,7 +25,7 @@ namespace BalloonParty.Balloon.Formation
         // be rising or gliding to their slots.
         private readonly HashSet<IWriteableFormationMember> _arriving = new();
 
-        // The last formation id handed out; each formation taken up gets the next.
+        // The last id handed out; each formation taken up gets the next, and so does each further wall of a tunnel.
         private int _lastFormationId;
 
         internal IReadOnlyList<IWriteableFormationMember> Members => _members;
@@ -239,8 +239,14 @@ namespace BalloonParty.Balloon.Formation
                 _spareFormations.RemoveAt(last);
             }
 
-            formation.Id = ++_lastFormationId;
+            formation.Id = TakeId();
             return formation;
+        }
+
+        /// <summary>An id no formation has, for an outline that is not a whole formation's (<see cref="TubeWalls" />).</summary>
+        internal int TakeId()
+        {
+            return ++_lastFormationId;
         }
 
         // Frees the formation's members and keeps the formation object for the next one; the caller takes it
