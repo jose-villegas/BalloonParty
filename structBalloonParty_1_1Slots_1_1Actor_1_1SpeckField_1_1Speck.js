@@ -8,6 +8,7 @@ var structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck =
     [ "PaletteIndex", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#ab50455903aa4b8a5cd342cb7626e4a26", null ],
     [ "Position", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#a8a5ec70b87e3e8f8ae5206ddd055e367", null ],
     [ "PrevPaletteIndex", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#ae7001dfb408b114839b57da7688a3047", null ],
+    [ "RewardTint", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#ae6c625cfa946fe58b642cfdb5eb6aa66", null ],
     [ "Seed", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#a3115e1ae4a97e3ceccf458d3e5f648da", null ],
     [ "Velocity", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html#aff83702cd3271bba6473a76430bd9d82", null ]
 ];

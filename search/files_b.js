@@ -74,5 +74,10 @@ var searchData=
   ['localizationregistration_2ecs_71',['LocalizationRegistration.cs',['../LocalizationRegistration_8cs.html',1,'']]],
   ['localizerobservables_2ecs_72',['LocalizerObservables.cs',['../LocalizerObservables_8cs.html',1,'']]],
   ['log_2ecs_73',['Log.cs',['../Log_8cs.html',1,'']]],
-  ['lossforecast_2ecs_74',['LossForecast.cs',['../LossForecast_8cs.html',1,'']]]
+  ['lossforecast_2ecs_74',['LossForecast.cs',['../LossForecast_8cs.html',1,'']]],
+  ['luckywrapmodel_2ecs_75',['LuckyWrapModel.cs',['../LuckyWrapModel_8cs.html',1,'']]],
+  ['luckywrapoverlay_2ecs_76',['LuckyWrapOverlay.cs',['../LuckyWrapOverlay_8cs.html',1,'']]],
+  ['luckywrapsettings_2ecs_77',['LuckyWrapSettings.cs',['../LuckyWrapSettings_8cs.html',1,'']]],
+  ['luckywrapview_2ecs_78',['LuckyWrapView.cs',['../LuckyWrapView_8cs.html',1,'']]],
+  ['luckywrapwave_2ecs_79',['LuckyWrapWave.cs',['../LuckyWrapWave_8cs.html',1,'']]]
 ];

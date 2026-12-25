@@ -112,6 +112,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloon
 <a href="#pro-methods">Protected Member Functions</a> &#124;
 <a href="#pac-methods">Package Functions</a> &#124;
 <a href="#properties">Properties</a> &#124;
+<a href="#pri-attribs">Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Balloon.Model.GoldenBalloonModel Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
@@ -153,6 +154,8 @@ Protected Member Functions</h2></td></tr>
 Package Functions</h2></td></tr>
 <tr class="memitem:a22bc3342bfb222ff0220fa75f670bbfd" id="r_a22bc3342bfb222ff0220fa75f670bbfd"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a22bc3342bfb222ff0220fa75f670bbfd">GoldenBalloonModel</a> (<a class="el" href="structBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelConfig.html">BalloonModelConfig</a> config)</td></tr>
 <tr class="separator:a22bc3342bfb222ff0220fa75f670bbfd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8d30534ec7001556ee85ddecd7c06244" id="r_a8d30534ec7001556ee85ddecd7c06244"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a8d30534ec7001556ee85ddecd7c06244">TryWrap</a> (<a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Model.html#a2c8c49b440b13a250b90814dc40344ed">WrapTier</a> tier, int multiplier)</td></tr>
+<tr class="separator:a8d30534ec7001556ee85ddecd7c06244"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="properties" name="properties"></a>
 Properties</h2></td></tr>
@@ -212,6 +215,8 @@ Properties</h2></td></tr>
 <tr class="memitem:a41c756776fb1dbb3fc8a9f0b23072aba" id="r_a41c756776fb1dbb3fc8a9f0b23072aba"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a41c756776fb1dbb3fc8a9f0b23072aba">RegistryHandle</a> = -1<code> [get, set]</code></td></tr>
 <tr class="memdesc:a41c756776fb1dbb3fc8a9f0b23072aba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque slot index into <code>BalloonControllerRegistry</code>, -1 while unregistered; consumers must not interpret it.  <br /></td></tr>
 <tr class="separator:a41c756776fb1dbb3fc8a9f0b23072aba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac9c5f180c75fa3a77da3e33c6ff6761a" id="r_ac9c5f180c75fa3a77da3e33c6ff6761a"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#ac9c5f180c75fa3a77da3e33c6ff6761a">ScoreValue</a><code> [get]</code></td></tr>
+<tr class="separator:ac9c5f180c75fa3a77da3e33c6ff6761a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a20428a0019057df304a05f4eaebb5a41" id="r_a20428a0019057df304a05f4eaebb5a41"><td class="memItemLeft" align="right" valign="top">ReactiveProperty&lt; Vector2Int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a20428a0019057df304a05f4eaebb5a41">SlotIndex</a> = new()<code> [get]</code></td></tr>
 <tr class="separator:a20428a0019057df304a05f4eaebb5a41"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a36dbdccf45a239e9af5da358559d5b59" id="r_a36dbdccf45a239e9af5da358559d5b59"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; Vector2Int &gt; IDynamicSlotActor.&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a36dbdccf45a239e9af5da358559d5b59">SlotIndex</a><code> [get]</code></td></tr>
@@ -224,6 +229,15 @@ Properties</h2></td></tr>
 <tr class="separator:a930632f81c404fd8533854103a3a5c32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae76ae1159cbc6a4d31c8242453ac46f8" id="r_ae76ae1159cbc6a4d31c8242453ac46f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60e">BalloonType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#ae76ae1159cbc6a4d31c8242453ac46f8">TypeName</a><code> [get]</code></td></tr>
 <tr class="separator:ae76ae1159cbc6a4d31c8242453ac46f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a922794a4ce9dd6590464175e3d1dde33" id="r_a922794a4ce9dd6590464175e3d1dde33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Model.html#a2c8c49b440b13a250b90814dc40344ed">WrapTier</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a922794a4ce9dd6590464175e3d1dde33">Wrap</a><code> [get, private set]</code></td></tr>
+<tr class="separator:a922794a4ce9dd6590464175e3d1dde33"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a518f0728c0680fa5010be4631a2a963e" id="r_a518f0728c0680fa5010be4631a2a963e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a518f0728c0680fa5010be4631a2a963e">WrapMultiplier</a> = 1<code> [get, private set]</code></td></tr>
+<tr class="separator:a518f0728c0680fa5010be4631a2a963e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
+Private Attributes</h2></td></tr>
+<tr class="memitem:a52c0eb9ef520404acfbc4c01d83e1b04" id="r_a52c0eb9ef520404acfbc4c01d83e1b04"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a52c0eb9ef520404acfbc4c01d83e1b04">_basePoints</a></td></tr>
+<tr class="separator:a52c0eb9ef520404acfbc4c01d83e1b04"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The golden reward balloon (PLAN-RewardBalloons): a <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html" title="A plated reward balloon (the golden balloon, the disco ball): it takes hits as an unbreakable does.">PlatedBalloonModel</a> whose pop pays a free card (<code>RewardBalloonPayout</code>). </p>
@@ -333,6 +347,35 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="a8d30534ec7001556ee85ddecd7c06244" name="a8d30534ec7001556ee85ddecd7c06244"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d30534ec7001556ee85ddecd7c06244">&#9670;&#160;</a></span>TryWrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Balloon.Model.BalloonModelBase.TryWrap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Model.html#a2c8c49b440b13a250b90814dc40344ed">WrapTier</a></td>          <td class="paramname"><span class="paramname"><em>tier</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>multiplier</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel package">package</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aea56ecf61f3446e632329fee67d94ed8" name="aea56ecf61f3446e632329fee67d94ed8"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aea56ecf61f3446e632329fee67d94ed8">&#9670;&#160;</a></span>WeightBias()</h2>
 
@@ -363,6 +406,29 @@ Properties</h2></td></tr>
 <p>Offset added to <em>candidate</em> 's balance weight; higher = preferred. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IBalanceInfluence.html#a85a366448ceaec2f39640421510f9f68">BalloonParty.Slots.Actor.IBalanceInfluence</a>.</p>
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a52c0eb9ef520404acfbc4c01d83e1b04" name="a52c0eb9ef520404acfbc4c01d83e1b04"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52c0eb9ef520404acfbc4c01d83e1b04">&#9670;&#160;</a></span>_basePoints</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Balloon.Model.BalloonModelBase._basePoints</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>
@@ -896,6 +962,28 @@ Properties</h2></td></tr>
 
 </div>
 </div>
+<a id="ac9c5f180c75fa3a77da3e33c6ff6761a" name="ac9c5f180c75fa3a77da3e33c6ff6761a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac9c5f180c75fa3a77da3e33c6ff6761a">&#9670;&#160;</a></span>ScoreValue</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Model.BalloonModelBase.ScoreValue</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a20428a0019057df304a05f4eaebb5a41" name="a20428a0019057df304a05f4eaebb5a41"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a20428a0019057df304a05f4eaebb5a41">&#9670;&#160;</a></span>SlotIndex <span class="overload">[1/4]</span></h2>
 
@@ -1035,6 +1123,50 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html#a4009b159afd7c256d2d1b986837e4a62">BalloonParty.Balloon.Model.IBalloonModel</a>.</p>
+
+</div>
+</div>
+<a id="a922794a4ce9dd6590464175e3d1dde33" name="a922794a4ce9dd6590464175e3d1dde33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a922794a4ce9dd6590464175e3d1dde33">&#9670;&#160;</a></span>Wrap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespaceBalloonParty_1_1Balloon_1_1Model.html#a2c8c49b440b13a250b90814dc40344ed">WrapTier</a> BalloonParty.Balloon.Model.BalloonModelBase.Wrap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span><span class="mlabel package">package</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a518f0728c0680fa5010be4631a2a963e" name="a518f0728c0680fa5010be4631a2a963e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a518f0728c0680fa5010be4631a2a963e">&#9670;&#160;</a></span>WrapMultiplier</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Model.BalloonModelBase.WrapMultiplier = 1</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private-set">private set</span><span class="mlabel package">package</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

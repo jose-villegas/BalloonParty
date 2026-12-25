@@ -6,8 +6,10 @@ var classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel =
     [ "EvaluateNormalHit", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a38f649d61b0710f4730ca8060ec7d969", null ],
     [ "SetFuseSecondsLeft", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a2e8710dcee7cb79c54e5d3cca0e3fff5", null ],
     [ "SetHeldByCover", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a0b3de9f8e1232c8b9ab10d3db0eae12b", null ],
+    [ "TryWrap", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a8d30534ec7001556ee85ddecd7c06244", null ],
     [ "WeightBias", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#aea56ecf61f3446e632329fee67d94ed8", null ],
     [ "_armed", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#aa5a6acdda26e1f79083c712cdf9a16d0", null ],
+    [ "_basePoints", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a52c0eb9ef520404acfbc4c01d83e1b04", null ],
     [ "_fuseSecondsLeft", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#ab6fcd46e5408c954d5dc1cf02e97faff", null ],
     [ "Armed", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#aea5d74d8914f658a9ef767104de9f35c", null ],
     [ "BalancePriority", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a2600a21c9a273a51aafc048e85c4e6fd", null ],
@@ -32,10 +34,13 @@ var classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel =
     [ "OmnidirectionalBalance", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a22f8ea549452a62da8d27eb109d28ee7", null ],
     [ "PushResponse", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a3c70d4b8a1918af03e4a3815c67b4762", null ],
     [ "RegistryHandle", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a41c756776fb1dbb3fc8a9f0b23072aba", null ],
+    [ "ScoreValue", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#ac9c5f180c75fa3a77da3e33c6ff6761a", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a20428a0019057df304a05f4eaebb5a41", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a36dbdccf45a239e9af5da358559d5b59", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a3dc2521cee200da8e6891ca6f284e06f", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a2066d9ec0d8b0cee371c41689c99ef27", null ],
     [ "SurviveOutcome", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a40338186191f621cdee6836c88c46477", null ],
-    [ "TypeName", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#ae76ae1159cbc6a4d31c8242453ac46f8", null ]
+    [ "TypeName", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#ae76ae1159cbc6a4d31c8242453ac46f8", null ],
+    [ "Wrap", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a922794a4ce9dd6590464175e3d1dde33", null ],
+    [ "WrapMultiplier", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html#a518f0728c0680fa5010be4631a2a963e", null ]
 ];

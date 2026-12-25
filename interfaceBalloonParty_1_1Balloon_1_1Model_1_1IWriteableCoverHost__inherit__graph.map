@@ -10,14 +10,16 @@
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="473,182,508,180,503,181,474,187"/>
 <area shape="rect" id="Node000006" href="$classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html" title="A plated reward balloon (the golden balloon, the disco ball): it takes hits as an unbreakable does." alt="" coords="506,213,708,258"/>
 <area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="473,215,508,221,503,222,474,220"/>
-<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html" title=" " alt="" coords="506,283,708,327"/>
-<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="417,228,507,268,539,282,534,282,505,273,417,233"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html" title=" " alt="" coords="506,352,708,397"/>
-<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="388,232,441,286,473,314,507,337,532,352,526,351,505,342,470,318,437,290,386,237"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Balloon_1_1Model_1_1DiscoBalloonModel.html" title="The disco ball reward balloon (PLAN&#45;DiscoBalloon): a PlatedBalloonModel whose pop sends a wave across..." alt="" coords="756,144,959,189"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="705,206,772,190,777,189,706,211"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html" title="The golden reward balloon (PLAN&#45;RewardBalloons): a PlatedBalloonModel whose pop pays a free card (Rew..." alt="" coords="756,213,959,258"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="724,233,759,235,753,236,724,238"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html" title="The nuke reward balloon (PLAN&#45;NukeBalloon): a PlatedBalloonModel that is never popped by a hit." alt="" coords="756,283,959,327"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="706,260,777,282,772,282,705,265"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html" title=" " alt="" coords="506,283,708,327"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="417,228,507,268,539,282,534,282,505,273,417,233"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html" title=" " alt="" coords="506,352,708,397"/>
+<area shape="poly" id="edge11_Node000002_Node000012" title=" " alt="" coords="388,232,441,286,473,314,507,337,532,352,526,351,505,342,470,318,437,290,386,237"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Balloon_1_1Model_1_1DiscoBalloonModel.html" title="The disco ball reward balloon (PLAN&#45;DiscoBalloon): a PlatedBalloonModel whose pop sends a wave across..." alt="" coords="756,109,959,154"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="696,204,707,199,731,182,755,164,780,156,785,154,758,169,734,186,710,203,697,209"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html" title="The golden reward balloon (PLAN&#45;RewardBalloons): a PlatedBalloonModel whose pop pays a free card (Rew..." alt="" coords="756,179,959,223"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="723,217,759,215,753,216,724,222"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Balloon_1_1Model_1_1LuckyWrapModel.html" title=" " alt="" coords="756,248,959,293"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="724,249,759,256,753,256,724,254"/>
+<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html" title="The nuke reward balloon (PLAN&#45;NukeBalloon): a PlatedBalloonModel that is never popped by a hit." alt="" coords="756,317,959,362"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="697,262,710,268,734,286,758,303,785,317,779,316,755,307,731,290,707,273,696,267"/>
 </map>

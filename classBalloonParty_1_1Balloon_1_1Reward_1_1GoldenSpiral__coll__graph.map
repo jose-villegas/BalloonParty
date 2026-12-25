@@ -1,0 +1,23 @@
+<map id="BalloonParty.Balloon.Reward.GoldenSpiral" name="BalloonParty.Balloon.Reward.GoldenSpiral">
+<area shape="rect" id="Node000001" title=" " alt="" coords="801,140,1012,184"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="566,5,650,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="665,28,712,43,802,90,876,139,871,139,800,95,710,48,665,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="568,57,648,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="662,81,712,94,844,139,839,139,710,99,663,86"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="505,109,711,154"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="726,141,803,151,798,151,727,146"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="559,177,656,205"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="671,182,803,172,798,173,672,188"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1IGoldenSpiralView.html" title=" " alt="" coords="511,229,704,274"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="699,221,827,186,832,184,700,227"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Balloon_1_1Model_1_1IBalloonModel.html" title=" " alt="" coords="507,298,709,343"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="697,289,710,283,801,232,873,185,878,183,803,236,712,288,698,294"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IDynamicSlotActor.html" title=" " alt="" coords="255,229,433,274"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="447,275,523,297,518,298,446,281"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="5,229,184,274"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="199,249,257,250,252,252,200,254"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHitable.html" title=" " alt="" coords="233,298,455,343"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="471,318,509,320,503,321,471,323"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Slots_1_1Capabilities_1_1IHasNudge.html" title=" " alt="" coords="233,368,455,412"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="446,360,518,344,523,343,447,366"/>
+</map>

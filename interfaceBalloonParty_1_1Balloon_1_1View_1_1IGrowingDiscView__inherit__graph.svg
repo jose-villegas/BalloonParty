@@ -125,7 +125,7 @@ var sectionId = 'dynsection-0';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html" target="_top" xlink:title="Draws the disco ball&#39;s wave on the BalloonParty/Sprite/DiscoWave material, whose shader draws the rai...">
+<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Balloon_1_1View_1_1DiscoWaveView.html" target="_top" xlink:title="Draws the disco ball&#39;s wave on the BalloonParty/Sprite/DiscoWave material, whose shader draws the whi...">
 <polygon fill="white" stroke="#666666" points="507,-124.5 362,-124.5 362,-91 507,-91 507,-124.5"/>
 <text xml:space="preserve" text-anchor="start" x="370" y="-111" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Balloon.View.</text>
 <text xml:space="preserve" text-anchor="middle" x="434.5" y="-98.25" font-family="Helvetica,sans-Serif" font-size="10.00">DiscoWaveView</text>

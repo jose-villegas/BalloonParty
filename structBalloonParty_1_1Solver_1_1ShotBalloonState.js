@@ -2,6 +2,7 @@ var structBalloonParty_1_1Solver_1_1ShotBalloonState =
 [
     [ "ShotBalloonState", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a1b94e17ee5cfbe5aba4d846ef6b31ac4", null ],
     [ "Actor", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#af79f854257f6fa26e3181d4bf8ea897e", null ],
+    [ "BubbleMultiplier", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#ad5e7af3654d3adc47923db6871db2a05", null ],
     [ "Coat", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#a461c48f45522175de43450e5583f1f4a", null ],
     [ "ColorId", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#ad62f78a22fb477944f01895e58090215", null ],
     [ "ContactKind", "structBalloonParty_1_1Solver_1_1ShotBalloonState.html#ab145041a2b20a2f4236746f660b1c620", null ],

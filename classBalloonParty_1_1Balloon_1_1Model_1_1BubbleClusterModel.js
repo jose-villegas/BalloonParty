@@ -8,9 +8,11 @@ var classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel =
     [ "SetBubbles", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a09ef1059496fe54745388e851f788915", null ],
     [ "SetFuseLeft", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a46d54a01fc05e8a1b9bc1780fa0bc0aa", null ],
     [ "SetHeldByCover", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a0b3de9f8e1232c8b9ab10d3db0eae12b", null ],
+    [ "TryWrap", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a8d30534ec7001556ee85ddecd7c06244", null ],
     [ "Unripen", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#acc30ca1466571035701ff0be8654944e", null ],
     [ "WeightBias", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#aea56ecf61f3446e632329fee67d94ed8", null ],
     [ "_balanceBias", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a068329feee77d5d5ba1bdfdabe249d6c", null ],
+    [ "_basePoints", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a52c0eb9ef520404acfbc4c01d83e1b04", null ],
     [ "_colorSource", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#aacb85e45a47b00469628d81743787dcb", null ],
     [ "_fuseLeft", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#aa9bcc949dc694c642c1a7a8cd7fec9a4", null ],
     [ "_heldAtHit", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a35c29eb2abfa4c3a179e1f4de0f4d610", null ],
@@ -36,11 +38,14 @@ var classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel =
     [ "PushResponse", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a4b4ce9756f5ca0587e106878a3a61638", null ],
     [ "RegistryHandle", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a41c756776fb1dbb3fc8a9f0b23072aba", null ],
     [ "Ripe", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a1bd118b40fc8b563c32536f622aedbfa", null ],
-    [ "ScoreValue", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#af30220bdbafcef8a82e777b21aa49e07", null ],
+    [ "ScoreValue", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#ac9c5f180c75fa3a77da3e33c6ff6761a", null ],
+    [ "ScoreValue", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#adaf9d7fc481f54c2fcee73214ac42857", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a20428a0019057df304a05f4eaebb5a41", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a36dbdccf45a239e9af5da358559d5b59", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a3dc2521cee200da8e6891ca6f284e06f", null ],
     [ "SlotIndex", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a2066d9ec0d8b0cee371c41689c99ef27", null ],
     [ "SurviveOutcome", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a930632f81c404fd8533854103a3a5c32", null ],
-    [ "TypeName", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#ae76ae1159cbc6a4d31c8242453ac46f8", null ]
+    [ "TypeName", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#ae76ae1159cbc6a4d31c8242453ac46f8", null ],
+    [ "Wrap", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a922794a4ce9dd6590464175e3d1dde33", null ],
+    [ "WrapMultiplier", "classBalloonParty_1_1Balloon_1_1Model_1_1BubbleClusterModel.html#a518f0728c0680fa5010be4631a2a963e", null ]
 ];

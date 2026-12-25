@@ -2,7 +2,7 @@ var structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot =
 [
     [ "ShotBalloonSnapshot", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#a312342964a33d245b401dd396834f737", null ],
     [ "AtSlotCenter", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#a55be4b08cfb992af76b760d6c90a7eca", null ],
-    [ "ForBubbleClusterTarget", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#ab4c55d7b63da751ed72d55772f522bd4", null ],
+    [ "ForBubbleClusterTarget", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#ac2d76835c7f934675de543a0978d46f6", null ],
     [ "ForColorTarget", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#aaf8e7a91592d4ca8dd8cd3f83c0d3a85", null ],
     [ "ForDiscoTarget", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#a26f8a7fb0a3cd9dae0934d4fae2c11a0", null ],
     [ "ForGoldenTarget", "structBalloonParty_1_1Solver_1_1ShotBalloonSnapshot.html#a947847b185f8db3f3058dfe987127b51", null ],

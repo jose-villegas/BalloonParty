@@ -1,7 +1,9 @@
 <map id="BalloonParty.Configuration.Balloons.DiscoWaveSettings" name="BalloonParty.Configuration.Balloons.DiscoWaveSettings">
-<area shape="rect" id="Node000001" title=" " alt="" coords="378,40,584,85"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="378,75,584,119"/>
 <area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IDiscoWaveSettings.html" title="The disco ball&#39;s wave (PLAN&#45;DiscoBalloon): a disc that grows from the pop across the board and paints..." alt="" coords="5,5,216,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,36,380,52,375,54,231,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="231,48,380,77,375,79,231,53"/>
 <area shape="rect" id="Node000003" href="$classBalloonParty_1_1Nudge_1_1NudgeOverride.html" title=" " alt="" coords="14,75,207,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,84,380,71,375,72,223,89"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="222,94,380,96,375,98,223,100"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Configuration_1_1Balloons_1_1RingLightSettings.html" title=" " alt="" coords="12,144,209,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="223,143,380,116,375,117,224,148"/>
 </map>

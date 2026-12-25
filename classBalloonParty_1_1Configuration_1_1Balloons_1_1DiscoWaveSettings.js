@@ -1,17 +1,31 @@
 var classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings =
 [
+    [ "_beadCount", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#af0d51df77b7ef1170c494602b38d824a", null ],
+    [ "_beadRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a473e615ae4bae6ec96a38e8c4914f9eb", null ],
     [ "_burstScale", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a9504b130701d35bd4a3d183ba9640ebf", null ],
     [ "_discMaterial", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#af499247482f3cfbc5052703581f21f30", null ],
     [ "_nudgeOverrides", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a0b77e593203a9570a528d8ae640c6395", null ],
+    [ "_periodGrowth", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a0d5b983d384405b2ac5146b353256cd1", null ],
     [ "_rainbowLines", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a4d6961da550b72736ab061b32419253c", null ],
+    [ "_ringLight", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#acafe321749cfc20d51dd3fb0da8add0e", null ],
     [ "_seconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a05c97fcfd319989402550978ae1e26f6", null ],
     [ "_sortingLayerName", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a005d6cdeb2840334aef07d7a0b7198af", null ],
     [ "_sortingOrder", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#aff6c803f8b14f6d75a75913cd9560d38", null ],
+    [ "_spiral", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#aa81d73017fd9e5a988b08d560960ba5d", null ],
+    [ "_trailSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a45a06a9c367a926a3615c9a693391518", null ],
+    [ "_turnsPerUnit", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a28e1088f3bd596b158c894b95ffd19d5", null ],
+    [ "BeadCount", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#ad30035f0ad4b6e81b3bbdb2c1db6e21b", null ],
+    [ "BeadRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a33c5324373afa353d8371c7c63c24442", null ],
     [ "BurstScale", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a0b554739deef2f7e8590313c5a527e05", null ],
     [ "DiscMaterial", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#aa86e4f896d5bd8daf47c3fe6617abd93", null ],
     [ "NudgeOverrides", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#abc608546f51fd1b4ed9e8aa37de63ad9", null ],
+    [ "PeriodGrowth", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a578f10890fd04b595181d50ab5e5b00b", null ],
     [ "RainbowLines", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a1abb86c2428b8bba27bcd77cf7fee01c", null ],
+    [ "RingLight", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#aef8b952231fa8613cf574097dfd3ef88", null ],
     [ "Seconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a9a6a912d6e44ff2f880a0a7920b4583d", null ],
     [ "SortingLayerName", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#aba51831d3c451e3e7dc3ad95818860b4", null ],
-    [ "SortingOrder", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a7ef1b0c0b2cbb79d8df066cddb6b7f98", null ]
+    [ "SortingOrder", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a7ef1b0c0b2cbb79d8df066cddb6b7f98", null ],
+    [ "Spiral", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a6c0a5e55fd1bdffb667bd31b5df47a59", null ],
+    [ "TrailSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a9fe997786794012f8b7433d85e6defcb", null ],
+    [ "TurnsPerUnit", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a746ad2f3cf4acf2a9769b780d9776bb5", null ]
 ];

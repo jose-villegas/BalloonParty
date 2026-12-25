@@ -14,6 +14,7 @@ var namespaceBalloonParty_1_1Display =
     [ "IEffectsClearingSource", "interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource.html", "interfaceBalloonParty_1_1Display_1_1IEffectsClearingSource" ],
     [ "NavigationCameraReveal", "classBalloonParty_1_1Display_1_1NavigationCameraReveal.html", "classBalloonParty_1_1Display_1_1NavigationCameraReveal" ],
     [ "OrthogonalSizeCameraController", "classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController.html", "classBalloonParty_1_1Display_1_1OrthogonalSizeCameraController" ],
+    [ "RingLight", "classBalloonParty_1_1Display_1_1RingLight.html", "classBalloonParty_1_1Display_1_1RingLight" ],
     [ "SceneCaptureDriver", "classBalloonParty_1_1Display_1_1SceneCaptureDriver.html", "classBalloonParty_1_1Display_1_1SceneCaptureDriver" ],
     [ "SceneLightFieldDriver", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver.html", "classBalloonParty_1_1Display_1_1SceneLightFieldDriver" ]
 ];

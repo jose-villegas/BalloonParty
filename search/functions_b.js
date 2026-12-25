@@ -117,5 +117,8 @@ var searchData=
   ['lower_114',['Lower',['../classBalloonParty_1_1Shared_1_1Quality_1_1GraphicsQualityDetection.html#a102efbfb91d91104ec438b611b3a730e',1,'BalloonParty::Shared::Quality::GraphicsQualityDetection']]],
   ['lowestblockingrow_115',['LowestBlockingRow',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonPlacementResolver.html#ae501acaab9a37eff3fa6b62fb84ed172',1,'BalloonParty::Balloon::Spawner::BalloonPlacementResolver']]],
   ['lowestlayer_116',['LowestLayer',['../classBalloonParty_1_1Shared_1_1Rendering_1_1LayerPresence.html#a3cb8339c1242d7912aff167986563c0d',1,'BalloonParty::Shared::Rendering::LayerPresence']]],
-  ['lowestpriorityslot_117',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]]
+  ['lowestpriorityslot_117',['LowestPrioritySlot',['../classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ada8abe178150a29df123ac1d4fb7239d',1,'BalloonParty::Audio::VoiceLimiter']]],
+  ['luckywrap_118',['LuckyWrap',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ad83dd5a3fcd5ef41cdeb7ae2964675c5',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]],
+  ['luckywrapmodel_119',['LuckyWrapModel',['../classBalloonParty_1_1Balloon_1_1Model_1_1LuckyWrapModel.html#a2391cc56254d7d60ba9de27b46979526',1,'BalloonParty::Balloon::Model::LuckyWrapModel']]],
+  ['luckywrapwave_120',['LuckyWrapWave',['../classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html#a96a44ae229c747a4868a8d8a0d30c1de',1,'BalloonParty::Balloon::Reward::LuckyWrapWave']]]
 ];

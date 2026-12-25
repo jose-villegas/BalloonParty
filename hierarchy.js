@@ -9,6 +9,7 @@ var hierarchy =
     [ "BalloonParty.Editor.GradientTextureDrawer.GradientStorage.AlphaKeyEntry", "classBalloonParty_1_1Editor_1_1GradientTextureDrawer_1_1GradientStorage_1_1AlphaKeyEntry.html", null ],
     [ "BalloonParty.Shared.Extensions.AnimationCurveExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1AnimationCurveExtensions.html", null ],
     [ "BalloonParty.Item.Preview.ItemPreviewTicker.ApproachPen", "structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewTicker_1_1ApproachPen.html", null ],
+    [ "BalloonParty.Balloon.View.GoldenSpiralView.Arm", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView_1_1Arm.html", null ],
     [ "BalloonParty.Editor.Release.ReleasePublisher.AssetResponse", "classBalloonParty_1_1Editor_1_1Release_1_1ReleasePublisher_1_1AssetResponse.html", null ],
     [ "BalloonParty.Audio.Editor.AttributionLedger", "classBalloonParty_1_1Audio_1_1Editor_1_1AttributionLedger.html", null ],
     [ "BalloonParty.Audio.Editor.AttributionRecord", "classBalloonParty_1_1Audio_1_1Editor_1_1AttributionRecord.html", null ],
@@ -196,6 +197,7 @@ var hierarchy =
     [ "BalloonParty.UI.ClothRibbon.ClothRibbonWriting.Face", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1ClothRibbonWriting_1_1Face.html", null ],
     [ "BalloonParty.Display.EffectsClearingStamper.Fade", "structBalloonParty_1_1Display_1_1EffectsClearingStamper_1_1Fade.html", null ],
     [ "BalloonParty.Game.Run.FailureOffer", "structBalloonParty_1_1Game_1_1Run_1_1FailureOffer.html", null ],
+    [ "BalloonParty.Balloon.Reward.FibonacciSpiral", "classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html", null ],
     [ "BalloonParty.Editor.CardRevealBuilder.Flight", "structBalloonParty_1_1Editor_1_1CardRevealBuilder_1_1Flight.html", null ],
     [ "BalloonParty.Editor.EffectPreview.PaintSplashPreviewModule.FlightState", "classBalloonParty_1_1Editor_1_1EffectPreview_1_1PaintSplashPreviewModule_1_1FlightState.html", null ],
     [ "BalloonParty.Balloon.View.RipeBubbleBurstView.FoamHop", "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1FoamHop.html", null ],
@@ -242,6 +244,7 @@ var hierarchy =
     [ "BalloonParty.Configuration.Palette.GamePaletteExtensions", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePaletteExtensions.html", null ],
     [ "BalloonParty.Game.GameScopeRegistration", "classBalloonParty_1_1Game_1_1GameScopeRegistration.html", null ],
     [ "BalloonParty.Editor.GameSettingsBuilder", "classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html", null ],
+    [ "BalloonParty.Configuration.Balloons.GoldenSpiralSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html", null ],
     [ "BalloonParty.Configuration.GpuQualityRule", "classBalloonParty_1_1Configuration_1_1GpuQualityRule.html", null ],
     [ "BalloonParty.Editor.GradientTextureDrawer.GradientStorage", "classBalloonParty_1_1Editor_1_1GradientTextureDrawer_1_1GradientStorage.html", null ],
     [ "BalloonParty.Shared.Rendering.GradientTextureHelper", "classBalloonParty_1_1Shared_1_1Rendering_1_1GradientTextureHelper.html", null ],
@@ -269,6 +272,7 @@ var hierarchy =
     [ "BalloonParty.Configuration.HeadsUp.HeadsUpStyle", "structBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyle.html", null ],
     [ "BalloonParty.Configuration.HeadsUp.HeadsUpStyleIds", "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleIds.html", null ],
     [ "BalloonParty.Configuration.HeadsUp.HeadsUpStyleSettings", "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html", null ],
+    [ "BalloonParty.Configuration.Balloons.HeartPulseSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1HeartPulseSettings.html", null ],
     [ "BalloonParty.Game.Run.HeldCardRecord", "classBalloonParty_1_1Game_1_1Run_1_1HeldCardRecord.html", null ],
     [ "BalloonParty.Slots.Grid.HexCoordinates", "classBalloonParty_1_1Slots_1_1Grid_1_1HexCoordinates.html", null ],
     [ "BalloonParty.Configuration.Balloons.HitVfxOverride", "classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html", null ],
@@ -312,6 +316,7 @@ var hierarchy =
         [ "BalloonParty.Balloon.Model.PlatedBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html", [
           [ "BalloonParty.Balloon.Model.DiscoBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1DiscoBalloonModel.html", null ],
           [ "BalloonParty.Balloon.Model.GoldenBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html", null ],
+          [ "BalloonParty.Balloon.Model.LuckyWrapModel", "classBalloonParty_1_1Balloon_1_1Model_1_1LuckyWrapModel.html", null ],
           [ "BalloonParty.Balloon.Model.NukeBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html", null ]
         ] ],
         [ "BalloonParty.Balloon.Model.ToughBalloonModel", "classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html", null ],
@@ -533,6 +538,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Controller.RipeBubbleService", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService.html", null ],
       [ "BalloonParty.Balloon.Formation.UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", null ],
       [ "BalloonParty.Balloon.Reward.DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", null ],
+      [ "BalloonParty.Balloon.Reward.GoldenSpiral", "classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html", null ],
+      [ "BalloonParty.Balloon.Reward.HeartPulse", "classBalloonParty_1_1Balloon_1_1Reward_1_1HeartPulse.html", null ],
+      [ "BalloonParty.Balloon.Reward.LuckyWrapWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeOdds", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html", null ],
@@ -544,6 +552,7 @@ var hierarchy =
       [ "BalloonParty.Balloon.View.FormationGlowSources.Registration", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources_1_1Registration.html", null ],
       [ "BalloonParty.Display.CameraShakeController", "classBalloonParty_1_1Display_1_1CameraShakeController.html", null ],
       [ "BalloonParty.Display.EffectsClearingController", "classBalloonParty_1_1Display_1_1EffectsClearingController.html", null ],
+      [ "BalloonParty.Display.RingLight", "classBalloonParty_1_1Display_1_1RingLight.html", null ],
       [ "BalloonParty.Game.Assist.ArmourNeed", "classBalloonParty_1_1Game_1_1Assist_1_1ArmourNeed.html", null ],
       [ "BalloonParty.Game.Assist.CoveredBombNeed", "classBalloonParty_1_1Game_1_1Assist_1_1CoveredBombNeed.html", null ],
       [ "BalloonParty.Game.CardReveal.CardRevealBoardHold", "classBalloonParty_1_1Game_1_1CardReveal_1_1CardRevealBoardHold.html", null ],
@@ -726,6 +735,9 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Configuration.Palette.IGamePalette", "interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html", [
       [ "BalloonParty.Configuration.Palette.GamePalette", "classBalloonParty_1_1Configuration_1_1Palette_1_1GamePalette.html", null ]
+    ] ],
+    [ "BalloonParty.Balloon.View.IGoldenSpiralView", "interfaceBalloonParty_1_1Balloon_1_1View_1_1IGoldenSpiralView.html", [
+      [ "BalloonParty.Balloon.View.GoldenSpiralView", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html", null ]
     ] ],
     [ "BalloonParty.Shared.Quality.IGraphicsQuality", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html", [
       [ "BalloonParty.Shared.Quality.IGraphicsQualitySelection", "interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQualitySelection.html", [
@@ -911,6 +923,12 @@ var hierarchy =
     ] ],
     [ "BalloonParty.Game.Health.ILossForecast", "interfaceBalloonParty_1_1Game_1_1Health_1_1ILossForecast.html", [
       [ "BalloonParty.Game.Health.LossForecast", "classBalloonParty_1_1Game_1_1Health_1_1LossForecast.html", null ]
+    ] ],
+    [ "BalloonParty.Configuration.Balloons.ILuckyWrapSettings", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html", [
+      [ "BalloonParty.Configuration.Balloons.LuckyWrapSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1LuckyWrapSettings.html", null ]
+    ] ],
+    [ "BalloonParty.Balloon.View.ILuckyWrapView", "interfaceBalloonParty_1_1Balloon_1_1View_1_1ILuckyWrapView.html", [
+      [ "BalloonParty.Balloon.View.LuckyWrapView", "classBalloonParty_1_1Balloon_1_1View_1_1LuckyWrapView.html", null ]
     ] ],
     [ "BalloonParty.Shared.Extensions.ImageExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1ImageExtensions.html", null ],
     [ "BalloonParty.Audio.IMelodicContext", "interfaceBalloonParty_1_1Audio_1_1IMelodicContext.html", [
@@ -1128,6 +1146,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Controller.RipeRoom", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeRoom.html", null ],
       [ "BalloonParty.Balloon.Formation.UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", null ],
       [ "BalloonParty.Balloon.Reward.DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", null ],
+      [ "BalloonParty.Balloon.Reward.GoldenSpiral", "classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html", null ],
+      [ "BalloonParty.Balloon.Reward.HeartPulse", "classBalloonParty_1_1Balloon_1_1Reward_1_1HeartPulse.html", null ],
+      [ "BalloonParty.Balloon.Reward.LuckyWrapWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeOdds", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html", null ],
@@ -1358,6 +1379,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Controller.RipeBubbleService", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService.html", null ],
       [ "BalloonParty.Balloon.Formation.UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", null ],
       [ "BalloonParty.Balloon.Reward.DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", null ],
+      [ "BalloonParty.Balloon.Reward.GoldenSpiral", "classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html", null ],
+      [ "BalloonParty.Balloon.Reward.HeartPulse", "classBalloonParty_1_1Balloon_1_1Reward_1_1HeartPulse.html", null ],
+      [ "BalloonParty.Balloon.Reward.LuckyWrapWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeOdds", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html", null ],
@@ -1475,6 +1499,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Controller.BubbleMergeService", "classBalloonParty_1_1Balloon_1_1Controller_1_1BubbleMergeService.html", null ],
       [ "BalloonParty.Balloon.Controller.RipeBubbleService", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleService.html", null ],
       [ "BalloonParty.Balloon.Reward.DiscoWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html", null ],
+      [ "BalloonParty.Balloon.Reward.GoldenSpiral", "classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html", null ],
+      [ "BalloonParty.Balloon.Reward.HeartPulse", "classBalloonParty_1_1Balloon_1_1Reward_1_1HeartPulse.html", null ],
+      [ "BalloonParty.Balloon.Reward.LuckyWrapWave", "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeBlast", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeBlast.html", null ],
       [ "BalloonParty.Balloon.Reward.NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html", null ],
       [ "BalloonParty.Balloon.Spawner.RejectedBalloonEffect", "classBalloonParty_1_1Balloon_1_1Spawner_1_1RejectedBalloonEffect.html", null ],
@@ -1675,7 +1702,10 @@ var hierarchy =
       [ "BalloonParty.Balloon.View.BubbleMergeView", "classBalloonParty_1_1Balloon_1_1View_1_1BubbleMergeView.html", null ],
       [ "BalloonParty.Balloon.View.FoamCoatOverlay", "classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html", null ],
       [ "BalloonParty.Balloon.View.FormationGlowView", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html", null ],
+      [ "BalloonParty.Balloon.View.GoldenSpiralView", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html", null ],
       [ "BalloonParty.Balloon.View.GrowingDiscView", "classBalloonParty_1_1Balloon_1_1View_1_1GrowingDiscView.html", null ],
+      [ "BalloonParty.Balloon.View.LuckyWrapOverlay", "classBalloonParty_1_1Balloon_1_1View_1_1LuckyWrapOverlay.html", null ],
+      [ "BalloonParty.Balloon.View.LuckyWrapView", "classBalloonParty_1_1Balloon_1_1View_1_1LuckyWrapView.html", null ],
       [ "BalloonParty.Balloon.View.NukeCloudView", "classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.html", null ],
       [ "BalloonParty.Balloon.View.PaintDripOverlay", "classBalloonParty_1_1Balloon_1_1View_1_1PaintDripOverlay.html", null ],
       [ "BalloonParty.Balloon.View.RipeBubbleBurstView", "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html", null ],
@@ -1968,11 +1998,13 @@ var hierarchy =
     [ "BalloonParty.Game.Run.RetryAds", "classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html", null ],
     [ "BalloonParty.Game.CardReveal.RevealedCard", "classBalloonParty_1_1Game_1_1CardReveal_1_1RevealedCard.html", null ],
     [ "BalloonParty.Balloon.Reward.RewardBalloonPop", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop.html", null ],
+    [ "BalloonParty.Slots.Actor.SpeckField.RewardSweep", "structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1RewardSweep.html", null ],
     [ "BalloonParty.Editor.LaunchBalloonsBuilder.Ribbon", "structBalloonParty_1_1Editor_1_1LaunchBalloonsBuilder_1_1Ribbon.html", null ],
     [ "BalloonParty.UI.ClothRibbon.RibbonCloth", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonCloth.html", null ],
     [ "BalloonParty.UI.ClothRibbon.RibbonClothSettings", "classBalloonParty_1_1UI_1_1ClothRibbon_1_1RibbonClothSettings.html", null ],
     [ "BalloonParty.Balloon.View.FormationGlowField.Ring", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField_1_1Ring.html", null ],
     [ "BalloonParty.Balloon.View.RipeBubbleBurstView.Ring", "structBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView_1_1Ring.html", null ],
+    [ "BalloonParty.Configuration.Balloons.RingLightSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1RingLightSettings.html", null ],
     [ "BalloonParty.Balloon.Controller.RipeBubbleBurst", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html", null ],
     [ "BalloonParty.Shared.Messages.RipeBubbleBurstMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RipeBubbleBurstMessage.html", null ],
     [ "BalloonParty.Balloon.Controller.RipeBubbleRule", "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleRule.html", null ],
@@ -1987,6 +2019,7 @@ var hierarchy =
     [ "BalloonParty.Game.Run.RunResetOrder", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html", null ],
     [ "BalloonParty.Shared.Messages.RunRestartCompletedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html", null ],
     [ "BalloonParty.Game.Run.RunSnapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html", null ],
+    [ "BalloonParty.Balloon.Reward.FibonacciSpiral.Sample", "structBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral_1_1Sample.html", null ],
     [ "BalloonParty.Editor.ShadowBake.SpriteShadowBakerEditor.ScaleCompensation", "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html", null ],
     [ "BalloonParty.Configuration.Effects.ScenarioGrade", "structBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGrade.html", null ],
     [ "BalloonParty.Configuration.Level.ScenarioSchedule", "classBalloonParty_1_1Configuration_1_1Level_1_1ScenarioSchedule.html", null ],

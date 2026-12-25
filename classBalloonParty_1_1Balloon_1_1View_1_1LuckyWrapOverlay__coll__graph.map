@@ -1,0 +1,7 @@
+<map id="BalloonParty.Balloon.View.LuckyWrapOverlay" name="BalloonParty.Balloon.View.LuckyWrapOverlay">
+<area shape="rect" id="Node000001" title=" " alt="" coords="65,115,258,160"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,129,42"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,51,145,114,140,115,87,56"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html" title=" " alt="" coords="153,5,362,50"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="231,61,183,116,179,112,226,63"/>
+</map>

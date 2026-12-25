@@ -1,0 +1,32 @@
+<map id="BalloonParty.Balloon.Reward.LuckyWrapWave" name="BalloonParty.Balloon.Reward.LuckyWrapWave">
+<area shape="rect" id="Node000001" title=" " alt="" coords="946,220,1157,264"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="688,5,772,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="787,23,855,39,891,53,923,72,963,106,996,146,1041,220,1036,219,992,149,959,110,920,76,888,58,854,44,788,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="690,57,770,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="785,68,853,77,889,86,923,101,960,127,993,158,1039,220,1034,219,989,162,957,131,920,106,887,91,852,82,786,74"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="5,129,212,174"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="226,133,353,122,506,117,671,122,754,131,835,145,885,158,933,177,1014,219,1009,219,931,182,883,163,834,150,754,136,671,128,506,122,353,128,228,138"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="266,160,439,204"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="226,164,268,170,264,172,228,169"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="681,228,779,256"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="794,239,948,241,943,242,795,244"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Game_1_1Level_1_1ILevelProgress.html" title="Read surface of the player&#39;s progression through levels." alt="" coords="636,280,824,324"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="838,279,948,261,943,262,840,284"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="644,160,816,204"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="831,198,948,222,942,222,831,203"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="454,179,646,181,641,183,455,184"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="261,229,444,274"/>
+<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="459,229,646,196,641,199,460,234"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="264,298,442,343"/>
+<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="456,305,530,284,566,269,600,249,607,241,611,233,615,224,624,214,642,206,647,204,627,219,620,227,616,235,612,244,603,253,569,273,532,289,458,310"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="19,298,198,343"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="212,318,265,319,261,322,214,323"/>
+<area shape="rect" id="Node000012" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="264,368,442,412"/>
+<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="457,385,495,378,533,367,569,349,599,325,609,312,612,299,611,272,610,244,614,229,623,215,641,203,646,200,627,218,619,232,615,245,617,272,618,300,613,314,603,329,572,354,535,372,496,384,458,390"/>
+<area shape="rect" id="Node000013" href="$interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html" title=" " alt="" coords="625,349,835,394"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="815,341,834,334,923,298,999,266,1004,264,925,302,836,339,816,346"/>
+<area shape="rect" id="Node000014" href="$interfaceBalloonParty_1_1Balloon_1_1View_1_1ILuckyWrapView.html" title=" " alt="" coords="633,418,827,463"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="821,409,833,403,891,370,944,332,1024,265,1029,263,947,336,894,375,836,408,822,415"/>
+<area shape="rect" id="Node000015" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="635,488,825,532"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="821,479,833,473,880,447,920,413,955,374,987,333,1034,266,1039,263,992,336,959,378,924,417,883,452,836,478,823,484"/>
+</map>

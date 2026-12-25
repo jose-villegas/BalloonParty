@@ -110,16 +110,16 @@ $(function(){initNavTree('plan_language_packs.html',''); initResizable(true); })
   <div class="headertitle"><div class="title">Language packs</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><h1><a class="anchor" id="autotoc_md820"></a>
+<div class="textblock"><h1><a class="anchor" id="autotoc_md822"></a>
 Language packs</h1>
 <blockquote class="doxtable">
 <p>Plan for loading a language only when the player picks it: its strings and the script fonts it needs come as one pack, loaded without blocking the game and shown by a download overlay. The packs stay in the app for now; the loader is the seam a download from a server slots into later. </p>
 </blockquote>
 <p><b>Status:</b> proposed on 2026-12-12, awaiting the owner's go-ahead.</p>
-<h2><a class="anchor" id="autotoc_md821"></a>
+<h2><a class="anchor" id="autotoc_md823"></a>
 1. Today</h2>
 <p>Every table (<code>Assets/Configuration/Localization/&lt;code&gt;.txt</code>, 65 KB for 19 languages) and every script font (<code>Assets/Fonts/Scripts/</code>, 573 KB for seven subsets) is referenced directly by <code>LocalizationSettings</code>, so all of them load with the app scope. <code>LanguageSet.Load</code> parses every table at startup, and <code>ScriptFontFallback.Install</code> makes a dynamic TMP font from every script font and draws every language's name into it, for the language list. A switch is synchronous: <code>LanguageSelection.Choose</code> sets <code>Localizer.Language</code> and every label rewrites in the same frame.</p>
-<h2><a class="anchor" id="autotoc_md822"></a>
+<h2><a class="anchor" id="autotoc_md824"></a>
 2. What stays in the app, and what becomes a pack</h2>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -132,7 +132,7 @@ Language packs</h1>
 <td class="markdownTableBodyNone">A names font for each script: only the glyphs of the languages' names   </td><td class="markdownTableBodyNone"></td></tr>
 </table>
 <p>The headers are all that Auto's locale matching and the language list need, so the list still shows every language in its own words and nothing else is loaded until a row is picked. The language list draws 日本語, 한국어, 简体中文 and 繁體中文 from the names fonts. Each is a few kilobytes and holds only its script's characters from the <code>@name</code> lines; <code>Tools/fonts/subset_fonts.py</code> cuts them beside the packs' subsets. A language that inherits (<code>es-419</code> from <code>es</code>) loads its parent's pack with its own.</p>
-<h2><a class="anchor" id="autotoc_md823"></a>
+<h2><a class="anchor" id="autotoc_md825"></a>
 3. Loading</h2>
 <ul>
 <li><code>ILanguagePackSource.LoadAsync(code, progress, cancellation)</code> returns a pack: its parsed table and its fonts. The first source reads them from the app (<code>Resources.LoadAsync</code>, as <code>UI/CardReveal/PopSheetLoader</code> loads its sheets). A later source downloads a pack from a server into <code>Application.persistentDataPath</code> and reads it from there, behind the same interface; nothing above it changes.</li>
@@ -141,7 +141,7 @@ Language packs</h1>
 <li><b>Failure.</b> A pack that doesn't load leaves the language as it was; the overlay says so and offers to try again. The kept choice is only written once the switch is done.</li>
 <li><b>Startup.</b> The kept language's pack loads during the studio intro. If it isn't in by the time the launch screen shows, the overlay shows over it until it is. A kept language whose pack can't load reads English and the overlay says so.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md824"></a>
+<h2><a class="anchor" id="autotoc_md826"></a>
 4. The download overlay</h2>
 <p>A screen of its own, reused for anything the game downloads later:</p>
 <ul>
@@ -149,7 +149,7 @@ Language packs</h1>
 <li><b>View:</b> <code>DownloadOverlayView</code>, built in the game-over screen's theme by an Editor builder: the theme's dim over everything, which blocks taps, and a card with "Downloading" over the language's name (in its names font), a progress bar in the theme's blue, and Cancel. On a failure the card says the download failed, with Try again and Cancel.</li>
 <li>It shows only when a load has run longer than a short wait (about 0.3 s). Today's packs load from the app in a frame or two, so the overlay would only flash; the wait keeps it for loads a player would notice.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md825"></a>
+<h2><a class="anchor" id="autotoc_md827"></a>
 5. Phases</h2>
 <ol type="1">
 <li><b>Split.</b> Headers parsed up front; bodies parsed on demand; the names fonts; the language list draws from them. Still synchronous, so nothing else changes yet.</li>
@@ -157,14 +157,14 @@ Language packs</h1>
 <li><b>Overlay.</b> <code>Downloads</code>, <code>DownloadOverlayView</code> and its builder, wired to the switch and startup.</li>
 </ol>
 <p>A server source is not in this plan: it needs a host, a pack format and a version check, and is its own plan.</p>
-<h2><a class="anchor" id="autotoc_md826"></a>
+<h2><a class="anchor" id="autotoc_md828"></a>
 6. Tests</h2>
 <ul>
 <li><code>ShippedStringTablesTests</code> reads each language's table and fonts through its pack, and checks that each names font draws every language name in its script.</li>
 <li>New: a switch keeps the old language until the pack is in; a pack that fails leaves the language as it was and the choice unwritten; a second pick while one loads wins and the first is dropped; the language left is released; English never is.</li>
 <li><code>LaunchSettingsControllerTests</code> and <code>SettingsMenuFakes</code> await the pick.</li>
 </ul>
-<h2><a class="anchor" id="autotoc_md827"></a>
+<h2><a class="anchor" id="autotoc_md829"></a>
 7. Needs a look in the Editor or on a device</h2>
 <p>The overlay over the launch screen and over play; a slow pack (a test source that waits) to see the progress bar, the failure card and Try again; the language list's names in their fonts. </p>
 </div></div><!-- contents -->

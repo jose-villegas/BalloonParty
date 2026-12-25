@@ -141,6 +141,8 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="OrthogonalSizeCameraController_8cs.html">OrthogonalSizeCameraController.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="RingLight_8cs.html">RingLight.cs</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SceneCaptureDriver_8cs.html">SceneCaptureDriver.cs</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="SceneLightFieldDriver_8cs.html">SceneLightFieldDriver.cs</a></td></tr>
@@ -148,7 +150,7 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Camera and screen-adaptation logic.</p>
-<h1><a class="anchor" id="autotoc_md148"></a>
+<h1><a class="anchor" id="autotoc_md150"></a>
 Contents</h1>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -180,11 +182,12 @@ Contents</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>CameraBackgroundTint</code>   </td><td class="markdownTableBodyNone"><code>[ExecuteAlways]</code> MonoBehaviour on the persistent camera — the scene light's diffuse term for the camera's solid clear colour (the <code>Sprite/Diffuse</code> response applied to the background). Owns the AUTHORED base colour so the multiply can never compound (<code>camera.backgroundColor</code> becomes derived state; <code>Reset()</code> adopts the camera's current colour, so adding it is visually a no-op). <code>Light Influence</code> eases unlit↔fully lit. Reads colour/intensity from <code>ISceneLightRuntime</code> (injected by VContainer) — the live ambient value, which a later night-mode phase can animate at runtime, not just static config. Applied once in <code>OnEnable</code> in play mode; the editor additionally keeps re-applying every <code>Update</code> (guarded to edit mode, i.e. <code>!Application.isPlaying</code>), so inspector tweaks to the base colour, light influence, or the light settings asset still preview live; in edit mode (no DI) falls back to neutral white   </td></tr>
 </table>
-<h2><a class="anchor" id="autotoc_md149"></a>
+<h2><a class="anchor" id="autotoc_md151"></a>
 Lens reflection</h2>
 <p><code>EffectsMapComposite</code> treats the flying shot's lens as a shallow paraboloid, 45% of its radius high. The sun sets the glint's direction and colour. A low elevation moves it away from the pencil, and a narrow falloff along the light direction keeps it thin as it moves around the dome. The Fresnel falloff uses the range of view angles on this shallow cap. The centre stays clear, and the rim reflects a little cool sky and more light on the sunward side. <code>LensHighlight</code> scales both reflections. Refraction and dispersion use the original mask slope.</p>
-<h1><a class="anchor" id="autotoc_md150"></a>
+<h1><a class="anchor" id="autotoc_md152"></a>
 What the game gives the light</h1>
+<p><code>RingLight</code> registers one circular light with Bounce Light 2D. The game's <code>Display/FieldAccumulate</code> shader reads a negative end radius as the ring's half-width and uses the start radius for the outer extent, so the package can cull it normally. Both accumulation passes measure distance to the rim. The existing gradient pass points receivers towards that rim from either side. As with a beam, the caller disposes the registration when the effect ends. Lucky Wrap uses an untagged tint for this light. Disco can split that single light into beads: the unused endpoint encodes their count in sixteenths of a half-width. Only one Disco wave runs at once. Its <code>_DiscoTrail</code> gives the field and the visible disc the same spiral pitch, period growth and trail length in half-width units. Both evaluate the path at the current radius for the heads and at smaller radii for the fading trails.</p>
 <p>The light is a package, <a href="https://github.com/jose-villegas/bounce-light-2d">Bounce Light 2D</a>, and knows nothing of the game. Its <a href="https://github.com/jose-villegas/bounce-light-2d/blob/main/Documentation~/index.md">documentation</a> covers the lights, the shader functions and the hooks. The game hands it plain values:</p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
@@ -208,7 +211,7 @@ What the game gives the light</h1>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone">The settings   </td><td class="markdownTableBodyNone"><code>Assets/Configuration/BounceLightSettings.asset</code>, assigned on the Main Camera's two components and on the <code>GameLifetimeScope</code>   </td></tr>
 </table>
-<h1><a class="anchor" id="autotoc_md151"></a>
+<h1><a class="anchor" id="autotoc_md153"></a>
 How it works</h1>
 <p><code>GameDisplayConfiguration</code> (in <code>Configuration/</code>) holds a reference world width and height. <code>GetOrthogonalSize()</code> computes the orthographic size that fits both against the current screen aspect (<code>max</code> of fit-width and fit-height), so the play field is fully visible on every device without letterboxing or clipping. Its custom editor previews the resulting size for common device ratios, in the inspector and as a Scene-view overlay.</p>
 <p>The screen can change shape while the game runs (a foldable opens, a split screen is dragged, the Editor's Game view is resized). On Android it reaches the running game because the activity is resizable (Player Settings, Resizable Activity); the game stays portrait, so a large screen held sideways is turned upright, or shows the game upright in its middle. What is sized from it follows in one of two ways (<code>Configuration/GameDisplayExtensions</code>):</p>
@@ -218,7 +221,7 @@ How it works</h1>
 </ul>
 <p>Buffers the size of the screen (<code>ScreenBuffer</code>) check their own size as they are used.</p>
 <p>There is a single persistent camera for the whole session (the <code>Main Camera</code> nested in the app-root prefab, <code>DontDestroyOnLoad</code>, with its <code>HUD Camera</code> overlay as a child) — Launch and Game never had, and now never get, their own camera. The whole camera pipeline (<code>OrthogonalSizeCameraController</code>, <code>SceneCapture</code> and <code>BounceLight2D</code> from the light package, <code>CameraBackgroundTint</code>, <code>CinematicCameraView</code>, <code>CameraShakeView</code>, <code>NavigationCameraReveal</code>) is registered via <code>RegisterComponentInHierarchy&lt;T&gt;()</code> in <code>AppLifetimeScope</code> (<code>Game/</code>) against that one prefab; <code>GameLifetimeScope</code> and <code>LaunchLifetimeScope</code> resolve them from the parent rather than owning their own copies.</p>
-<h1><a class="anchor" id="autotoc_md152"></a>
+<h1><a class="anchor" id="autotoc_md154"></a>
 URP RenderGraph constraints</h1>
 <p>The project runs URP's 2D Renderer. Two constraints apply to anyone touching <code>SceneCapture</code> or <code>BounceLight2D</code>:</p>
 <ul>

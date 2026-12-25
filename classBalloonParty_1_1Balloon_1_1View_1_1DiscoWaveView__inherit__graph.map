@@ -1,5 +1,5 @@
 <map id="BalloonParty.Balloon.View.DiscoWaveView" name="BalloonParty.Balloon.View.DiscoWaveView">
-<area shape="rect" id="Node000001" title="Draws the disco ball&#39;s wave on the BalloonParty/Sprite/DiscoWave material, whose shader draws the rai..." alt="" coords="488,40,681,85"/>
+<area shape="rect" id="Node000001" title="Draws the disco ball&#39;s wave on the BalloonParty/Sprite/DiscoWave material, whose shader draws the whi..." alt="" coords="488,40,681,85"/>
 <area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1View_1_1GrowingDiscView.html" title="A disc grown from a pop across the board, drawn as a quad centred on the pop and sized to the disc ea..." alt="" coords="247,5,440,50"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="455,41,490,48,485,48,455,46"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="40,14,164,42"/>

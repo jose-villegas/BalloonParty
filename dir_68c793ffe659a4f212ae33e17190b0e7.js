@@ -17,6 +17,7 @@ var dir_68c793ffe659a4f212ae33e17190b0e7 =
     [ "IWriteableBalloonModel.cs", "IWriteableBalloonModel_8cs.html", "IWriteableBalloonModel_8cs" ],
     [ "IWriteableCoverHost.cs", "IWriteableCoverHost_8cs.html", "IWriteableCoverHost_8cs" ],
     [ "IWriteableFormationMember.cs", "IWriteableFormationMember_8cs.html", "IWriteableFormationMember_8cs" ],
+    [ "LuckyWrapModel.cs", "LuckyWrapModel_8cs.html", "LuckyWrapModel_8cs" ],
     [ "NukeBalloonModel.cs", "NukeBalloonModel_8cs.html", "NukeBalloonModel_8cs" ],
     [ "PlatedBalloonModel.cs", "PlatedBalloonModel_8cs.html", "PlatedBalloonModel_8cs" ],
     [ "ToughBalloonModel.cs", "ToughBalloonModel_8cs.html", "ToughBalloonModel_8cs" ],

@@ -1,0 +1,25 @@
+var classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings =
+[
+    [ "_firstRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a3017d7043d476ff6eb97cbc75ad0425c", null ],
+    [ "_flightSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a57c9c8baa032de5c73db3b4e979b06dd", null ],
+    [ "_intensity", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#accaa387f7e1e536dc8cea1959f73a523", null ],
+    [ "_lightRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a10636361276abded8034f6da92bd0c3b", null ],
+    [ "_material", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#acfbf9d7c19ea9dcbeb18f1bf86e6f074", null ],
+    [ "_smokeSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#ad42a5babd3efd9a006bee01ef2f64feb", null ],
+    [ "_smokeWidth", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#ab7ba7e2e5c19f86d7a9a6aee5e28390b", null ],
+    [ "_sortingLayerName", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#adea864337b8a34b305bfcca8591638e5", null ],
+    [ "_sortingOrder", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a62dd1c7e8eadbfa25ef788cf800092c7", null ],
+    [ "_tipRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#adbf3c39fa66e5da20925ba5f64303118", null ],
+    [ "_tips", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a2230779b16e113e2e42caceaf54588ee", null ],
+    [ "FirstRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a569e7e916ace8e52c5e8251898db2554", null ],
+    [ "FlightSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#ac6bd70af29334a69e778f8eb3c854138", null ],
+    [ "Intensity", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#ac180adf91fa7cb730849c06ce2856f49", null ],
+    [ "LightRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a580656bff40ce0fbc954f830a1ba0cb3", null ],
+    [ "Material", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#ae35e36869e2a96c6410fdcc66b932b4f", null ],
+    [ "SmokeSeconds", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a64c17cde79ec774146280dc535921803", null ],
+    [ "SmokeWidth", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a2363829574e9ae1f6013b6ecbbffaf8c", null ],
+    [ "SortingLayerName", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a3e25d73f54e53b15141f1a931b103294", null ],
+    [ "SortingOrder", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#adc3fa91017d83edf4cc0ca8fa56d9652", null ],
+    [ "TipRadius", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a1d38d819668364e67c10ae76fcdde79d", null ],
+    [ "Tips", "classBalloonParty_1_1Configuration_1_1Balloons_1_1GoldenSpiralSettings.html#a056242854f3d0ba22f6026b825ea2fe3", null ]
+];

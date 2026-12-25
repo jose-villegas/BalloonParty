@@ -9,7 +9,6 @@ var classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView =
     [ "ReleaseLight", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#ac0f4ae33bd2e15c8b8749ad9b2d4f5b3", null ],
     [ "SetRadius", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#ad3d9e8e1be2dc748edca1b0eb132c5d7", null ],
     [ "Show", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a1e5d0f7b30429b6515a48c641dbecdf8", null ],
-    [ "_block", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a53c482a59a30b74a099c51d0607a7198", null ],
     [ "_disturbance", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a52ddb631123cc567e9ef69a21558c6d0", null ],
     [ "_fuse", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#ae7d7cf74faebcb63e0b603ed49776107", null ],
     [ "_light", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a0e1ce83e156b4a8298590b1c4ac98d88", null ],
@@ -19,7 +18,8 @@ var classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView =
     [ "_renderer", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a13d9fcf8adf1cc583899b52b7126fbbc", null ],
     [ "_sceneLight", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a7bffcf0b00fcfc82d15661265a1b35f2", null ],
     [ "_settings", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#af13dc7622fb93f5181188556a922fd27", null ],
-    [ "EdgeMargin", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a9774b33396a24c61ab6363196ad6e30d", null ],
     [ "ProgressId", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a50970c6019ec32d5c652d14538b10269", null ],
-    [ "RadiusId", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a3d4eb684b4b7b46b8b24e22af680fd3b", null ]
+    [ "RadiusId", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a3d4eb684b4b7b46b8b24e22af680fd3b", null ],
+    [ "Block", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a91b51aad82db3341ac99621119a82cef", null ],
+    [ "EdgeMargin", "classBalloonParty_1_1Balloon_1_1View_1_1NukeBlastView.html#a42e9cd2877972318fbfcad821f49a917", null ]
 ];

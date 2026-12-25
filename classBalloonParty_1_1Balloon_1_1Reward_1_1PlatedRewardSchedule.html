@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedReward
 </div><!--header-->
 <div class="contents">
 
-<p>When one plated reward balloon (the golden balloon, the disco ball) is due, and whether one is on the board.  
+<p>When one plated reward balloon is due, and whether one is on the board.  
  <a href="#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
@@ -185,10 +185,10 @@ Private Attributes</h2></td></tr>
 <tr class="separator:aa5f4609547bcc00a52bd7e2af90647cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>When one plated reward balloon (the golden balloon, the disco ball) is due, and whether one is on the board. </p>
+<div class="textblock"><p>When one plated reward balloon is due, and whether one is on the board. </p>
 <p>On a purple level it rolls every few lines from <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#af78a10d22eab21e967c6fcb7a17b9408">PlatedRewardTuning.PurpleAtCompletion</a>, each roll's chance the next entry of <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab3993cf6a939d45560bd381dc062036b">PlatedRewardTuning.PurpleChances</a>, so each further one is rarer and the list's length caps the level. A first entry of 1 makes the first one sure. </p>
 <p>Off a purple level, every <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ad99c1e0362b290a8577c96ffe74a363d">PlatedRewardTuning.OrdinaryEveryLevels</a> levels from the sure level on roll once, on their first line, for a single one at <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a10be3f48a2988c9fae37920484c79946">PlatedRewardTuning.AtCompletion</a>. The chance eases off the further past the sure level the run is (<a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ad9d6cf23b93cc99e544a24d8f0aad5a1">PlatedRewardTuning.ChanceHalvedAfterLevels</a>), and a soft pity raises it by <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a827ae60470b3b291b892da0fcdf1320a">PlatedRewardTuning.ChanceGrowthPerLevel</a> for each level since the last one was placed, so an eased chance never stays low. <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a76f613ea3c7beab8c2f0097bfe196326">PlatedRewardTuning.SureLevel</a> needs no roll and brings its one early (<a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a955cddf45b1d4e41bca65c735ff677a4">PlatedRewardTuning.SureAtCompletion</a>), the player's first sight of the balloon. </p>
-<p>A level that lost that roll can still win one as it goes: each <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a413914f0ba36a5294bd6f6fe59c450ef">PlatedRewardTuning.PityEveryCompletion</a> more of it done rolls again, the first at <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a99f0ff7e36745ab7664a125fcac98368">PlatedRewardTuning.PityChancePerStep</a>, each later one that much likelier, and a won one comes at once. Only the disco ball's tuning sets it. </p>
+<p>A level that lost that roll can still win one as it goes: each <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a413914f0ba36a5294bd6f6fe59c450ef">PlatedRewardTuning.PityEveryCompletion</a> more of it done rolls again, the first at <a class="el" href="structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a99f0ff7e36745ab7664a125fcac98368">PlatedRewardTuning.PityChancePerStep</a>, each later one that much likelier, and a won one comes at once. Disco and Lucky Wrap share those settings. </p>
 <p>A won roll stays due until the balloon is placed: a line with no room for it passes it on. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a876d8f4d17060d4d07ddc7aa7591fc2e" name="a876d8f4d17060d4d07ddc7aa7591fc2e"></a>

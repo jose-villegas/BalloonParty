@@ -254,14 +254,18 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a4ea598ebbd2c73b0c43d595de521160a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80606d69e2b6c368f298134fc0d4bfe0" id="r_a80606d69e2b6c368f298134fc0d4bfe0"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IWeaponStats.html">IWeaponStats</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a80606d69e2b6c368f298134fc0d4bfe0">_weapon</a></td></tr>
 <tr class="separator:a80606d69e2b6c368f298134fc0d4bfe0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a519914bf8e4342fdc0b8ce0b2b654478" id="r_a519914bf8e4342fdc0b8ce0b2b654478"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html">PlatedRewardSchedule</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a519914bf8e4342fdc0b8ce0b2b654478">_wrap</a></td></tr>
+<tr class="separator:a519914bf8e4342fdc0b8ce0b2b654478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af589d75908a70d092fe9aa62e34c7da6" id="r_af589d75908a70d092fe9aa62e34c7da6"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html">ILuckyWrapSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af589d75908a70d092fe9aa62e34c7da6">_wrapSettings</a></td></tr>
+<tr class="separator:af589d75908a70d092fe9aa62e34c7da6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Decides when the reward balloons come (PLAN-RewardBalloons, PLAN-DiscoBalloon). </p>
 <p>At most one of each on the board, and only a type the catalogue has an entry for. </p>
-<p>The plated ones, the golden balloon and the disco ball, share their rules (<a class="el" href="classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html" title="When one plated reward balloon (the golden balloon, the disco ball) is due, and whether one is on the...">PlatedRewardSchedule</a>) and differ only in their numbers: on a purple level, rolled every <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a3f308b2112f2bbf2cdf6f163a091f2d6" title="Spawn lines between a purple level&#39;s reward rolls, golden and heart each on its own count.">IRewardBalloonSettings.PurpleRollEveryLines</a> lines from a share of the level done, each further one rarer; elsewhere, now and then a single one, likelier early in the run and the longer since the last, and always one on its sure level. The disco ball's first on a purple level is sure. </p>
+<p>The golden balloon, disco ball and Lucky Wrap share their rules (<a class="el" href="classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html" title="When one plated reward balloon is due, and whether one is on the board.">PlatedRewardSchedule</a>) and differ only in their numbers: on a purple level, rolled every <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a3f308b2112f2bbf2cdf6f163a091f2d6" title="Spawn lines between a purple level&#39;s reward rolls, golden and heart each on its own count.">IRewardBalloonSettings.PurpleRollEveryLines</a> lines from a share of the level done, each further one rarer; elsewhere, now and then a single one, likelier early in the run and the longer since the last, and always one on its sure level. The disco ball's first on a purple level is sure. </p>
 <p>The heart, on a purple level, is rolled every few lines from the level's start (at full hearts too), each further one rarer (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a63d3deeed89176797eedbea50c6fc0a4" title="A purple level&#39;s heart balloons, rolled from the level&#39;s start, at full hearts too: the chance each r...">IRewardBalloonSettings.PurpleHeartChances</a>). Elsewhere it comes from a chance per second of play while a heart is missing, likelier the more are, after a cooldown since the last: each line rolls for the seconds since the one before, so a faster spawn clock brings it no sooner. </p>
 <p>The nuke (PLAN-NukeBalloon) rolls on every line from its first level, its chance raised by the trouble the player is in (<a class="el" href="classBalloonParty_1_1Balloon_1_1Reward_1_1NukeSchedule.html" title="When the nuke balloon is due (PLAN-NukeBalloon), and whether one is on the board.">NukeSchedule</a>, <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Reward_1_1INukeOdds.html" title="The nuke balloon&#39;s chance on a clock line (PLAN-NukeBalloon), raised by the trouble the player is in.">INukeOdds</a>). </p>
-<p>A line brings one at most: the nuke first, then the golden balloon, the disco ball and the heart. One that loses the line stays due for the next. The Party Favors card (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IWeaponStats.html#a7314de42c8dd30d9821dc616288cad37" title="Party Favors&#39; boost to the reward balloons: each roll that brings a golden, heart,...">IWeaponStats.RewardBalloonOdds</a>) raises every roll's chance, the nuke's too: that one still only rises with trouble. </p>
+<p>A line brings one at most: the nuke first, then the golden balloon, Disco, Lucky Wrap and the heart. One that loses the line stays due for the next. The Party Favors card (<a class="el" href="interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IWeaponStats.html#a7314de42c8dd30d9821dc616288cad37" title="Party Favors&#39; boost to the reward balloons: each roll that brings a golden, heart,...">IWeaponStats.RewardBalloonOdds</a>) raises every roll's chance, the nuke's too: that one still only rises with trouble. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a39dd181c087f7c4df9ecab86f4f762b7" name="a39dd181c087f7c4df9ecab86f4f762b7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a39dd181c087f7c4df9ecab86f4f762b7">&#9670;&#160;</a></span>RewardBalloonService()</h2>
@@ -1210,6 +1214,50 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Game_1_1Upgrades_1_1IWeaponStats.html">IWeaponStats</a> BalloonParty.Balloon.Reward.RewardBalloonService._weapon</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a519914bf8e4342fdc0b8ce0b2b654478" name="a519914bf8e4342fdc0b8ce0b2b654478"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a519914bf8e4342fdc0b8ce0b2b654478">&#9670;&#160;</a></span>_wrap</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html">PlatedRewardSchedule</a> BalloonParty.Balloon.Reward.RewardBalloonService._wrap</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af589d75908a70d092fe9aa62e34c7da6" name="af589d75908a70d092fe9aa62e34c7da6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af589d75908a70d092fe9aa62e34c7da6">&#9670;&#160;</a></span>_wrapSettings</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html">ILuckyWrapSettings</a> BalloonParty.Balloon.Reward.RewardBalloonService._wrapSettings</td>
         </tr>
       </table>
   </td>

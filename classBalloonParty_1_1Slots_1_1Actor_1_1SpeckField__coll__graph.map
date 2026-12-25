@@ -1,16 +1,16 @@
 <map id="BalloonParty.Slots.Actor.SpeckField" name="BalloonParty.Slots.Actor.SpeckField">
-<area shape="rect" id="Node000001" title="A GPU&#45;simulated field of ambient specks (dust/pollen)." alt="" coords="1116,229,1295,274"/>
+<area shape="rect" id="Node000001" title="A GPU&#45;simulated field of ambient specks (dust/pollen)." alt="" coords="1116,264,1295,309"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="792,39,916,67"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="931,63,1013,87,1055,105,1094,128,1123,152,1149,178,1190,229,1185,228,1145,182,1119,156,1091,133,1053,110,1011,92,931,68"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="931,61,972,70,1014,84,1056,103,1094,128,1127,161,1156,197,1196,265,1191,263,1152,200,1123,164,1091,132,1053,108,1012,89,970,75,932,66"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Effects_1_1ISpeckFieldSettings.html" title="Tuning for the ambient GPU speck field, composed from cohesive groups (Motion, Appearance,..." alt="" coords="756,91,952,135"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="957,137,1025,160,1093,187,1170,229,1165,229,1091,191,1023,165,957,143"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="962,138,1029,162,1094,193,1142,227,1183,264,1178,263,1139,232,1091,198,1027,167,962,143"/>
 <area shape="rect" id="Node000004" href="$classBalloonParty_1_1Slots_1_1Actor_1_1ScenarioContentRoot.html" title="Parent transform for scenario static content; a level transition moves this root, not each child." alt="" coords="765,160,943,205"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="959,200,1093,226,1119,234,1114,234,1092,232,959,205"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="958,204,1093,241,1150,263,1145,263,1092,246,958,209"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="395,10,545,38"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="552,5,594,3,636,6,677,18,714,40,724,53,729,67,728,94,726,121,729,133,738,146,767,167,762,167,734,150,725,135,721,121,723,93,724,67,720,56,710,44,675,23,635,12,594,8,554,10"/>
 <area shape="rect" id="Node000006" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html" title="Screen&#45;space disturbance field any system can stamp into; GPU resources live in DisturbanceFieldResou..." alt="" coords="736,229,972,274"/>
 <area shape="poly" id="edge8_Node000006_Node000005" title=" " alt="" coords="560,39,589,48,659,72,686,88,714,117,722,131,726,144,725,169,726,192,730,204,738,215,753,229,747,229,734,219,725,206,720,193,720,169,720,145,717,133,710,120,683,92,657,76,587,53,561,44"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="987,249,1119,251,1113,252,988,254"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="987,262,1119,277,1113,278,988,267"/>
 <area shape="rect" id="Node000007" title=" " alt="" coords="428,62,512,90"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="527,83,589,100,657,121,684,135,714,161,723,176,726,190,729,203,738,215,755,229,750,229,734,219,724,205,721,191,718,177,710,164,681,139,655,126,587,105,528,88"/>
 <area shape="rect" id="Node000008" title=" " alt="" coords="430,114,510,142"/>
@@ -33,9 +33,11 @@
 <area shape="rect" id="Node000016" href="$classBalloonParty_1_1Shared_1_1Disturbance_1_1LerpStampScheduler.html" title="Spreads a stamp&#39;s strength over its duration as sub&#45;stamps; evicts the oldest ramp when maxStamps is ..." alt="" coords="352,577,588,622"/>
 <area shape="poly" id="edge17_Node000006_Node000016" title=" " alt="" coords="603,596,633,589,661,578,688,563,710,543,720,522,724,492,722,416,719,339,723,308,734,285,746,276,751,273,738,288,729,309,725,340,727,416,729,492,725,524,714,546,691,567,664,583,634,594,604,601"/>
 <area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Configuration_1_1Palette_1_1IGamePalette.html" title=" " alt="" coords="756,299,952,343"/>
-<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="967,296,1092,271,1119,269,1114,270,1093,277,968,301"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="967,308,1092,295,1119,295,1114,296,1093,301,968,313"/>
 <area shape="rect" id="Node000018" href="$interfaceBalloonParty_1_1Shared_1_1Quality_1_1IGraphicsQuality.html" title="The quality the game draws at: the player&#39;s choice, or on Auto the one the device was found to get." alt="" coords="752,368,956,413"/>
-<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="956,361,1023,339,1091,312,1165,275,1170,273,1093,316,1025,344,957,366"/>
-<area shape="rect" id="Node000019" href="$structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html" title=" " alt="" coords="765,437,943,482"/>
-<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="957,432,1026,407,1091,370,1119,347,1145,321,1186,276,1190,273,1149,325,1123,351,1094,375,1028,412,959,438"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="970,361,1092,327,1147,310,1152,308,1093,333,971,367"/>
+<area shape="rect" id="Node000019" href="$structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1RewardSweep.html" title=" " alt="" coords="760,437,948,482"/>
+<area shape="poly" id="edge20_Node000001_Node000019" title=" " alt="" coords="962,430,1027,407,1091,376,1139,342,1179,310,1183,308,1143,346,1094,380,1029,412,963,435"/>
+<area shape="rect" id="Node000020" href="$structBalloonParty_1_1Slots_1_1Actor_1_1SpeckField_1_1Speck.html" title=" " alt="" coords="765,507,943,551"/>
+<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="957,505,1026,480,1060,462,1091,441,1124,409,1152,373,1191,311,1195,308,1156,376,1128,413,1094,445,1063,467,1028,485,958,510"/>
 </map>

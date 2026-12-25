@@ -3,6 +3,7 @@ var structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning =
     [ "PlatedRewardTuning", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ab9965f22afcbac2a4e64f188bbb91f18", null ],
     [ "Disco", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a4a5b4ace5b729d800e1ff2fc04afe611", null ],
     [ "Golden", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#aff14631bc786c52ac92e00d9d78ba8d7", null ],
+    [ "LuckyWrap", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ad83dd5a3fcd5ef41cdeb7ae2964675c5", null ],
     [ "AtCompletion", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a10be3f48a2988c9fae37920484c79946", null ],
     [ "ChanceGrowthPerLevel", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#a827ae60470b3b291b892da0fcdf1320a", null ],
     [ "ChanceHalvedAfterLevels", "structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#ad9d6cf23b93cc99e544a24d8f0aad5a1", null ],

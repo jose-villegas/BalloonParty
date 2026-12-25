@@ -1,19 +1,21 @@
 <map id="BalloonParty.Slots.Capabilities.IDeflectsShots" name="BalloonParty.Slots.Capabilities.IDeflectsShots">
-<area shape="rect" id="Node000001" title="A slot actor that bounces an ordinary shot rather than letting it through or popping." alt="" coords="5,213,228,258"/>
-<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html" title="A plated reward balloon (the golden balloon, the disco ball): it takes hits as an unbreakable does." alt="" coords="295,75,497,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,202,211,164,275,129,307,118,303,121,277,134,214,169,160,206"/>
-<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html" title=" " alt="" coords="295,144,497,189"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="223,207,305,188,301,191,225,211"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html" title=" " alt="" coords="295,213,497,258"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="242,233,297,235,292,237,244,238"/>
-<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html" title=" " alt="" coords="284,283,508,327"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="224,260,306,281,300,283,224,265"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GatekeeperActorModel.html" title=" " alt="" coords="276,352,516,397"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="159,265,214,302,277,337,308,352,303,351,275,342,211,307,158,270"/>
+<area shape="rect" id="Node000001" title="A slot actor that bounces an ordinary shot rather than letting it through or popping." alt="" coords="5,248,228,293"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Balloon_1_1Model_1_1PlatedBalloonModel.html" title="A plated reward balloon (the golden balloon, the disco ball): it takes hits as an unbreakable does." alt="" coords="295,109,497,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="157,237,211,199,275,164,307,153,303,156,277,169,214,204,160,241"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html" title=" " alt="" coords="295,179,497,223"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="223,241,305,223,301,225,225,246"/>
+<area shape="rect" id="Node000008" href="$classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html" title=" " alt="" coords="295,248,497,293"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="242,268,297,269,292,271,244,273"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html" title=" " alt="" coords="284,317,508,362"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="224,294,306,316,300,318,224,300"/>
+<area shape="rect" id="Node000010" href="$classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GatekeeperActorModel.html" title=" " alt="" coords="276,387,516,431"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="159,299,214,337,277,372,308,386,303,386,275,377,211,342,158,305"/>
 <area shape="rect" id="Node000003" href="$classBalloonParty_1_1Balloon_1_1Model_1_1DiscoBalloonModel.html" title="The disco ball reward balloon (PLAN&#45;DiscoBalloon): a PlatedBalloonModel whose pop sends a wave across..." alt="" coords="564,5,766,50"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="499,68,578,49,573,52,501,73"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="463,100,563,60,598,49,594,52,565,65,465,105"/>
 <area shape="rect" id="Node000004" href="$classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html" title="The golden reward balloon (PLAN&#45;RewardBalloons): a PlatedBalloonModel whose pop pays a free card (Rew..." alt="" coords="564,75,766,119"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="512,94,566,96,561,98,514,100"/>
-<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html" title="The nuke reward balloon (PLAN&#45;NukeBalloon): a PlatedBalloonModel that is never popped by a hit." alt="" coords="564,144,766,189"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="500,121,578,143,573,144,501,127"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="512,114,566,109,561,111,513,119"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Balloon_1_1Model_1_1LuckyWrapModel.html" title=" " alt="" coords="564,144,766,189"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="512,144,566,153,561,154,513,149"/>
+<area shape="rect" id="Node000006" href="$classBalloonParty_1_1Balloon_1_1Model_1_1NukeBalloonModel.html" title="The nuke reward balloon (PLAN&#45;NukeBalloon): a PlatedBalloonModel that is never popped by a hit." alt="" coords="564,213,766,258"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="502,157,517,164,542,181,565,199,592,213,587,213,563,203,539,186,515,169,502,163"/>
 </map>

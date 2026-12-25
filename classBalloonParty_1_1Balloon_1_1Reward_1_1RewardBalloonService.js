@@ -40,6 +40,8 @@ var classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService =
     [ "_settings", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a2231ffbfa5ed73b71115fc772ade5ba9", null ],
     [ "_spawnClock", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a4ea598ebbd2c73b0c43d595de521160a", null ],
     [ "_weapon", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a80606d69e2b6c368f298134fc0d4bfe0", null ],
+    [ "_wrap", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a519914bf8e4342fdc0b8ce0b2b654478", null ],
+    [ "_wrapSettings", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#af589d75908a70d092fe9aa62e34c7da6", null ],
     [ "AnyOnBoard", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a505cfa5a11928f632fc3f6f7f6337fce", null ],
     [ "LevelNumber", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a30507a7b350d104c22eb021ad23a091e", null ],
     [ "Odds", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html#a872ca71934b86eb663bdc08340e8ad6f", null ],

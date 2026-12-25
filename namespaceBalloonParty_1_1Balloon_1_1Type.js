@@ -24,6 +24,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Type =
       [ "Golden", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60ea7d2b88f5977b8a31c6193b4c81a43daf", null ],
       [ "Heart", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60eaf4a6ceffc0054a855f31f42083328df9", null ],
       [ "Disco", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60ea6b8a071d3bbcb8dbc788e488f7ece25c", null ],
-      [ "Nuke", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60ea3de95e239def5d190d48e38c3867c9fe", null ]
+      [ "Nuke", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60ea3de95e239def5d190d48e38c3867c9fe", null ],
+      [ "LuckyWrap", "namespaceBalloonParty_1_1Balloon_1_1Type.html#a17a93fed9c04e38825567a4f5cc4b60eab1962a2a9539530078d03febea10a1d7", null ]
     ] ]
 ];

@@ -1,0 +1,25 @@
+var interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings =
+[
+    [ "CatchSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ac1b1b820c134fe5f8cbabbbd5a3a4c1e", null ],
+    [ "Chance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ac9bbc0b907da448aa9a25bdeb3617f22", null ],
+    [ "Foil", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ad18c1dc34d6575e4ddbf2a2f1a00db86", null ],
+    [ "Gift", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#afa8caf67c479b4e6bb99ac0c289e6dbd", null ],
+    [ "GiftMaterial", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#addd109259d457c6563db2eb88a41aefa", null ],
+    [ "Gold", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ada6f1bb68f8e93989475bab5825c6e51", null ],
+    [ "GoldChance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#aea69f5a942533b736e610d872b6b9d70", null ],
+    [ "GoldLight", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ac95667f682e6004ec7f7777a028f8771", null ],
+    [ "GoldMultiplier", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ace9dcc956fe38df2d2fe5b33821990b5", null ],
+    [ "GoldParticles", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ab47c515e713c8c8ca5a88fe35db797fc", null ],
+    [ "PurpleChances", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#aa779a445b14f832b401924138e0cd7ec", null ],
+    [ "ReleaseSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a088cf172a93a91af0fb22da4db4de508", null ],
+    [ "ReturnSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a4d38e9231361abff8f2b2952583682fe", null ],
+    [ "RingLight", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a2db0b7c51039866c9f03d87311636cde", null ],
+    [ "Silver", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a0c69b0aa18afd8666941bc2b3134efe2", null ],
+    [ "SilverLight", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#ac90b998d0220ca96a4b364e8f60f0adb", null ],
+    [ "SilverMultiplier", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a0ecb07067dcb053a1c41c6f7de4cd230", null ],
+    [ "SilverParticles", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#aacb752e96db5931ec392d564f1407855", null ],
+    [ "Streamer", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a7d0ad6a10be8e0ffd0b61076f6cc3a9e", null ],
+    [ "SureLevel", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a73a8f278afc55af032690f172d2c8a73", null ],
+    [ "SweepSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a0e2ae29f868370949bac98e3a58669e5", null ],
+    [ "WindSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1ILuckyWrapSettings.html#a0461722f3c1fe54e125264b405298a50", null ]
+];
