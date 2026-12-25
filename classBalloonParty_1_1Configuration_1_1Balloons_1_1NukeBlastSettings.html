@@ -149,6 +149,8 @@ Properties</h2></td></tr>
 <tr class="memitem:a922a995ee230718e348dd19304a821eb" id="r_a922a995ee230718e348dd19304a821eb"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a922a995ee230718e348dd19304a821eb">CloudSortingOrder</a><code> [get]</code></td></tr>
 <tr class="memdesc:a922a995ee230718e348dd19304a821eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The cloud's sorting order on <a class="el" href="#a216aefe4529bcda472781d6b6aa6ebf9">SortingLayerName</a>: above the balloons.  <br /></td></tr>
 <tr class="separator:a922a995ee230718e348dd19304a821eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd536212189deba4c5b36733f7af5955" id="r_acd536212189deba4c5b36733f7af5955"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acd536212189deba4c5b36733f7af5955">Embers</a><code> [get]</code></td></tr>
+<tr class="separator:acd536212189deba4c5b36733f7af5955"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af2b47a9ca30684ccfc5f364fe4cca7c0" id="r_af2b47a9ca30684ccfc5f364fe4cca7c0"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2b47a9ca30684ccfc5f364fe4cca7c0">ImpactRadius</a><code> [get]</code></td></tr>
 <tr class="memdesc:af2b47a9ca30684ccfc5f364fe4cca7c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">World radius the blast throws aside what it lands in, reported with the push's impact: on water, its crater's edge.  <br /></td></tr>
 <tr class="separator:af2b47a9ca30684ccfc5f364fe4cca7c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -207,6 +209,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a552da008ebbc29b9776009ca7e355178"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a154acf018a3e0232b89d340bac74e97e" id="r_a154acf018a3e0232b89d340bac74e97e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a154acf018a3e0232b89d340bac74e97e">_cloudSortingOrder</a> = 40</td></tr>
 <tr class="separator:a154acf018a3e0232b89d340bac74e97e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeceb206c841c66638355baddc970aaa5" id="r_aeceb206c841c66638355baddc970aaa5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeceb206c841c66638355baddc970aaa5">_embers</a> = 160</td></tr>
+<tr class="separator:aeceb206c841c66638355baddc970aaa5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2baceff49569806435e6bc40c35e8cbe" id="r_a2baceff49569806435e6bc40c35e8cbe"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2baceff49569806435e6bc40c35e8cbe">_impactRadius</a> = 3.5f</td></tr>
 <tr class="separator:a2baceff49569806435e6bc40c35e8cbe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a469694d266d1a9ed4fed4145fb56f0c7" id="r_a469694d266d1a9ed4fed4145fb56f0c7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a469694d266d1a9ed4fed4145fb56f0c7">_impactSeconds</a> = 1f</td></tr>
@@ -360,6 +364,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">int BalloonParty.Configuration.Balloons.NukeBlastSettings._cloudSortingOrder = 40</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeceb206c841c66638355baddc970aaa5" name="aeceb206c841c66638355baddc970aaa5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeceb206c841c66638355baddc970aaa5">&#9670;&#160;</a></span>_embers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.Balloons.NukeBlastSettings._embers = 160</td>
         </tr>
       </table>
   </td>
@@ -855,6 +881,30 @@ Private Attributes</h2></td></tr>
 <p>The cloud's sorting order on <a class="el" href="#a216aefe4529bcda472781d6b6aa6ebf9">SortingLayerName</a>: above the balloons. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#ad0619021ac6c0062a1543709385cbb2b">BalloonParty.Configuration.Balloons.INukeBlastSettings</a>.</p>
+
+</div>
+</div>
+<a id="acd536212189deba4c5b36733f7af5955" name="acd536212189deba4c5b36733f7af5955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd536212189deba4c5b36733f7af5955">&#9670;&#160;</a></span>Embers</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Configuration.Balloons.NukeBlastSettings.Embers</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#a6f16cc0a6b6f767292f614ea732fbd36">BalloonParty.Configuration.Balloons.INukeBlastSettings</a>.</p>
 
 </div>
 </div>

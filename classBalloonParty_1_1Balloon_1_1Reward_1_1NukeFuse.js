@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse =
 [
-    [ "NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a87c68c9a570a80953f49296773ac65f9", null ],
+    [ "NukeFuse", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a5dc10b6587e26944ca49fc80135dbc7c", null ],
     [ "Advance", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a932f4530dd63ad4ded80b862877e7b49", null ],
     [ "Dispose", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a58a5861cd4e2c8201f5178ecbda8dc11", null ],
     [ "GoOff", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ad939951a59c3c0d1321698958504a03c", null ],
@@ -13,6 +13,8 @@ var classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse =
     [ "Tick", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ab13ce9a4d467eeca970a6f59aedf8c8a", null ],
     [ "_armedPublisher", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ac2f7e2e53ad87c0a9b021008a56584ee", null ],
     [ "_center", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a1326a17a221c8e7f228be72319865442", null ],
+    [ "_charging", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ab0fe655799e47fd2a5ce59594e03bd63", null ],
+    [ "_cloud", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ae10a7294c62969a05986f13543d79241", null ],
     [ "_countdownPublisher", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ae5c066cf7c15437cb718cdefffdac2fa", null ],
     [ "_detonator", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a502e587807a08380dd4dcc958d7abd6e", null ],
     [ "_elapsed", "classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#afa7ee6d0ea1369a60460fff6167dd09b", null ],

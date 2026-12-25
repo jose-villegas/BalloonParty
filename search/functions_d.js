@@ -40,7 +40,7 @@ var searchData=
   ['nukebreathermessage_37',['NukeBreatherMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1NukeBreatherMessage.html#a58dab9a4e1e523b4e1c4ad31f4eb4c1f',1,'BalloonParty::Shared::Messages::NukeBreatherMessage']]],
   ['nukecountdownmessage_38',['NukeCountdownMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1NukeCountdownMessage.html#ad6db6c3d9d0b843ab5d19ae2415e8fa6',1,'BalloonParty::Shared::Messages::NukeCountdownMessage']]],
   ['nukedetonatedmessage_39',['NukeDetonatedMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1NukeDetonatedMessage.html#adfdefac655407cad85514219786b759b',1,'BalloonParty::Shared::Messages::NukeDetonatedMessage']]],
-  ['nukefuse_40',['NukeFuse',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a87c68c9a570a80953f49296773ac65f9',1,'BalloonParty::Balloon::Reward::NukeFuse']]],
+  ['nukefuse_40',['NukeFuse',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#a5dc10b6587e26944ca49fc80135dbc7c',1,'BalloonParty::Balloon::Reward::NukeFuse']]],
   ['nukeodds_41',['NukeOdds',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeOdds.html#a68df9a8c03d6dbc2c80ced9384e0d952',1,'BalloonParty::Balloon::Reward::NukeOdds']]],
   ['nukeschedule_42',['NukeSchedule',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeSchedule.html#af30492ce25624deccd144b212d7dc7b2',1,'BalloonParty::Balloon::Reward::NukeSchedule']]],
   ['nukesoundrouter_43',['NukeSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1NukeSoundRouter.html#a7944995da26d325e397d29dc3ef2abc0',1,'BalloonParty::Audio::Routing::NukeSoundRouter']]]

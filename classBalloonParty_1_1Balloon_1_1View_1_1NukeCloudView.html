@@ -119,7 +119,7 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.
 </div><!--header-->
 <div class="contents">
 
-<p>The nuke's mushroom cloud (PLAN-NukeBalloon) on the <code>BalloonParty/Sprite/NukeCloud</code> material, seen from above as the board is: one square quad centred where the nuke went off, its shader drawing the cap, its shadow and the dust ring from the progress pushed here (0 at the blast, 1 when it has eroded away) over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#a6d1b95937831534cfe93653d6443794c" title="Seconds the cloud takes to rise, cool and erode away.">INukeBlastSettings.CloudSeconds</a>.  
+<p>The nuke's mushroom cloud (PLAN-NukeBalloon) on the <code>BalloonParty/Sprite/NukeCloud</code> material, seen from above as the board is: a square quad and a spray of sparks in one mesh, its shader drawing the cap, its shadow and the dust ring from the progress pushed here (0 at the blast, 1 when it has eroded away) over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#a6d1b95937831534cfe93653d6443794c" title="Seconds the cloud takes to rise, cool and erode away.">INukeBlastSettings.CloudSeconds</a>.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Balloon.View.NukeCloudView:</div>
@@ -133,11 +133,13 @@ $(function(){initNavTree('classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView.
 <div id="dynsection-1-summary" class="dynsummary" style="display:block;">
 </div>
 <div id="dynsection-1-content" class="dyncontent" style="display:none;">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView__coll__graph.svg" width="520" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Balloon_1_1View_1_1NukeCloudView__coll__graph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 <center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
+<tr class="memitem:abeec62d3096d6037e724e91a2d734222" id="r_abeec62d3096d6037e724e91a2d734222"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abeec62d3096d6037e724e91a2d734222">Charge</a> (Vector3 center, float progress)</td></tr>
+<tr class="separator:abeec62d3096d6037e724e91a2d734222"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a1996cf68fd92acffcc6041bf2a3b6d" id="r_a1a1996cf68fd92acffcc6041bf2a3b6d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a1996cf68fd92acffcc6041bf2a3b6d">Play</a> (Vector3 center)</td></tr>
 <tr class="separator:a1a1996cf68fd92acffcc6041bf2a3b6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae37102fb1105ce664fabfe055ace0e10" id="r_ae37102fb1105ce664fabfe055ace0e10"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae37102fb1105ce664fabfe055ace0e10">Stop</a> ()</td></tr>
@@ -146,8 +148,8 @@ Public Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:a5facb3906f9e018d818dac3251b0b1e7" id="r_a5facb3906f9e018d818dac3251b0b1e7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5facb3906f9e018d818dac3251b0b1e7">Construct</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a> balloons)</td></tr>
-<tr class="separator:a5facb3906f9e018d818dac3251b0b1e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa36e59f4d0deabed71dfa24b205ba9c5" id="r_aa36e59f4d0deabed71dfa24b205ba9c5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa36e59f4d0deabed71dfa24b205ba9c5">Construct</a> (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a> balloons, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a> display, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html">SpeckField</a> specks)</td></tr>
+<tr class="separator:aa36e59f4d0deabed71dfa24b205ba9c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -160,35 +162,49 @@ Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
-<tr class="memitem:a4743f84a9494e45cb82619fc13c98753" id="r_a4743f84a9494e45cb82619fc13c98753"><td class="memItemLeft" align="right" valign="top">static Mesh&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4743f84a9494e45cb82619fc13c98753">BuildQuad</a> (float reach)</td></tr>
-<tr class="separator:a4743f84a9494e45cb82619fc13c98753"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad15ce0f62dcc1584bf53f9797bb6c6c4" id="r_ad15ce0f62dcc1584bf53f9797bb6c6c4"><td class="memItemLeft" align="right" valign="top">static Mesh&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad15ce0f62dcc1584bf53f9797bb6c6c4">BuildMesh</a> (float reach, int embers)</td></tr>
+<tr class="separator:ad15ce0f62dcc1584bf53f9797bb6c6c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
 <tr class="memitem:ac3e9e348cfae1aa7961d79064074b155" id="r_ac3e9e348cfae1aa7961d79064074b155"><td class="memItemLeft" align="right" valign="top">MaterialPropertyBlock&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3e9e348cfae1aa7961d79064074b155">_block</a></td></tr>
 <tr class="separator:ac3e9e348cfae1aa7961d79064074b155"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad9b66126b68a8f584ffcb2741e235371" id="r_ad9b66126b68a8f584ffcb2741e235371"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad9b66126b68a8f584ffcb2741e235371">_charging</a></td></tr>
+<tr class="separator:ad9b66126b68a8f584ffcb2741e235371"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa69b0b8a460b378472b7510ba14affff" id="r_aa69b0b8a460b378472b7510ba14affff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa69b0b8a460b378472b7510ba14affff">_display</a></td></tr>
+<tr class="separator:aa69b0b8a460b378472b7510ba14affff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae83a46dccc3a1ca8a93bc231a5ceb32d" id="r_ae83a46dccc3a1ca8a93bc231a5ceb32d"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae83a46dccc3a1ca8a93bc231a5ceb32d">_elapsed</a></td></tr>
 <tr class="separator:ae83a46dccc3a1ca8a93bc231a5ceb32d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa9c107b5d32a068ec2c766568446f72d" id="r_aa9c107b5d32a068ec2c766568446f72d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeFuseSettings.html">INukeFuseSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa9c107b5d32a068ec2c766568446f72d">_fuse</a></td></tr>
+<tr class="separator:aa9c107b5d32a068ec2c766568446f72d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1260ff89d2a6888e7cb8c761fa64e79" id="r_aa1260ff89d2a6888e7cb8c761fa64e79"><td class="memItemLeft" align="right" valign="top">Mesh&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa1260ff89d2a6888e7cb8c761fa64e79">_mesh</a></td></tr>
+<tr class="separator:aa1260ff89d2a6888e7cb8c761fa64e79"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5aa7940f09d767ecfcfec2bc65841612" id="r_a5aa7940f09d767ecfcfec2bc65841612"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5aa7940f09d767ecfcfec2bc65841612">_playing</a></td></tr>
 <tr class="separator:a5aa7940f09d767ecfcfec2bc65841612"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a82f7fb898b0551765cf1f081567f10aa" id="r_a82f7fb898b0551765cf1f081567f10aa"><td class="memItemLeft" align="right" valign="top">Mesh&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a82f7fb898b0551765cf1f081567f10aa">_quad</a></td></tr>
-<tr class="separator:a82f7fb898b0551765cf1f081567f10aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9bc74cf6b04d6c14207e33921133b75e" id="r_a9bc74cf6b04d6c14207e33921133b75e"><td class="memItemLeft" align="right" valign="top">MeshRenderer&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9bc74cf6b04d6c14207e33921133b75e">_renderer</a></td></tr>
 <tr class="separator:a9bc74cf6b04d6c14207e33921133b75e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76f1e8456bd2dc87f3f10cf5c7e8fb12" id="r_a76f1e8456bd2dc87f3f10cf5c7e8fb12"><td class="memItemLeft" align="right" valign="top"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html">INukeBlastSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a76f1e8456bd2dc87f3f10cf5c7e8fb12">_settings</a></td></tr>
 <tr class="separator:a76f1e8456bd2dc87f3f10cf5c7e8fb12"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae8f0dcce902968009295395e479dd760" id="r_ae8f0dcce902968009295395e479dd760"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html">SpeckField</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae8f0dcce902968009295395e479dd760">_specks</a></td></tr>
+<tr class="separator:ae8f0dcce902968009295395e479dd760"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Static Private Attributes</h2></td></tr>
+<tr class="memitem:af7f86e4e9d5f250791d6f70523eb9363" id="r_af7f86e4e9d5f250791d6f70523eb9363"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af7f86e4e9d5f250791d6f70523eb9363">ChargeId</a> = Shader.PropertyToID(&quot;_Charge&quot;)</td></tr>
+<tr class="separator:af7f86e4e9d5f250791d6f70523eb9363"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d1226f67b0dbc040c4911ed15e7a9ca" id="r_a1d1226f67b0dbc040c4911ed15e7a9ca"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1d1226f67b0dbc040c4911ed15e7a9ca">FireCoolId</a> = Shader.PropertyToID(&quot;_FireCool&quot;)</td></tr>
+<tr class="separator:a1d1226f67b0dbc040c4911ed15e7a9ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aecebebc80e5062731928be5cad1f6fba" id="r_aecebebc80e5062731928be5cad1f6fba"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aecebebc80e5062731928be5cad1f6fba">ProgressId</a> = Shader.PropertyToID(&quot;_Progress&quot;)</td></tr>
 <tr class="separator:aecebebc80e5062731928be5cad1f6fba"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb0fbeb95e3e89987e067a7ecc82278d" id="r_aeb0fbeb95e3e89987e067a7ecc82278d"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeb0fbeb95e3e89987e067a7ecc82278d">SparkSeedId</a> = Shader.PropertyToID(&quot;_SparkSeed&quot;)</td></tr>
+<tr class="separator:aeb0fbeb95e3e89987e067a7ecc82278d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The nuke's mushroom cloud (PLAN-NukeBalloon) on the <code>BalloonParty/Sprite/NukeCloud</code> material, seen from above as the board is: one square quad centred where the nuke went off, its shader drawing the cap, its shadow and the dust ring from the progress pushed here (0 at the blast, 1 when it has eroded away) over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#a6d1b95937831534cfe93653d6443794c" title="Seconds the cloud takes to rise, cool and erode away.">INukeBlastSettings.CloudSeconds</a>. </p>
+<div class="textblock"><p>The nuke's mushroom cloud (PLAN-NukeBalloon) on the <code>BalloonParty/Sprite/NukeCloud</code> material, seen from above as the board is: a square quad and a spray of sparks in one mesh, its shader drawing the cap, its shadow and the dust ring from the progress pushed here (0 at the blast, 1 when it has eroded away) over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeBlastSettings.html#a6d1b95937831534cfe93653d6443794c" title="Seconds the cloud takes to rise, cool and erode away.">INukeBlastSettings.CloudSeconds</a>. </p>
 <p>It runs on scaled time, so a pause holds it, and outlives the blast that started it. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a4743f84a9494e45cb82619fc13c98753" name="a4743f84a9494e45cb82619fc13c98753"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4743f84a9494e45cb82619fc13c98753">&#9670;&#160;</a></span>BuildQuad()</h2>
+<a id="ad15ce0f62dcc1584bf53f9797bb6c6c4" name="ad15ce0f62dcc1584bf53f9797bb6c6c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad15ce0f62dcc1584bf53f9797bb6c6c4">&#9670;&#160;</a></span>BuildMesh()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -197,10 +213,14 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static Mesh BalloonParty.Balloon.View.NukeCloudView.BuildQuad </td>
+          <td class="memname">static Mesh BalloonParty.Balloon.View.NukeCloudView.BuildMesh </td>
           <td>(</td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>reach</em></span></td><td>)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>reach</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>embers</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -212,8 +232,31 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a5facb3906f9e018d818dac3251b0b1e7" name="a5facb3906f9e018d818dac3251b0b1e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5facb3906f9e018d818dac3251b0b1e7">&#9670;&#160;</a></span>Construct()</h2>
+<a id="abeec62d3096d6037e724e91a2d734222" name="abeec62d3096d6037e724e91a2d734222"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abeec62d3096d6037e724e91a2d734222">&#9670;&#160;</a></span>Charge()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Balloon.View.NukeCloudView.Charge </td>
+          <td>(</td>
+          <td class="paramtype">Vector3</td>          <td class="paramname"><span class="paramname"><em>center</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>progress</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1INukeCloudView.html#aa5f2515936f8078ca0bde6256bc7bb1c">BalloonParty.Balloon.View.INukeCloudView</a>.</p>
+
+</div>
+</div>
+<a id="aa36e59f4d0deabed71dfa24b205ba9c5" name="aa36e59f4d0deabed71dfa24b205ba9c5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa36e59f4d0deabed71dfa24b205ba9c5">&#9670;&#160;</a></span>Construct()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -224,8 +267,17 @@ Static Private Attributes</h2></td></tr>
         <tr>
           <td class="memname">void BalloonParty.Balloon.View.NukeCloudView.Construct </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a></td>          <td class="paramname"><span class="paramname"><em>balloons</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IBalloonsConfiguration.html">IBalloonsConfiguration</a></td>          <td class="paramname"><span class="paramname"><em>balloons</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a></td>          <td class="paramname"><span class="paramname"><em>display</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html">SpeckField</a></td>          <td class="paramname"><span class="paramname"><em>specks</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -375,6 +427,50 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ad9b66126b68a8f584ffcb2741e235371" name="ad9b66126b68a8f584ffcb2741e235371"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad9b66126b68a8f584ffcb2741e235371">&#9670;&#160;</a></span>_charging</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Balloon.View.NukeCloudView._charging</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa69b0b8a460b378472b7510ba14affff" name="aa69b0b8a460b378472b7510ba14affff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa69b0b8a460b378472b7510ba14affff">&#9670;&#160;</a></span>_display</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGameDisplayConfiguration.html">IGameDisplayConfiguration</a> BalloonParty.Balloon.View.NukeCloudView._display</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ae83a46dccc3a1ca8a93bc231a5ceb32d" name="ae83a46dccc3a1ca8a93bc231a5ceb32d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae83a46dccc3a1ca8a93bc231a5ceb32d">&#9670;&#160;</a></span>_elapsed</h2>
 
@@ -397,8 +493,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a5aa7940f09d767ecfcfec2bc65841612" name="a5aa7940f09d767ecfcfec2bc65841612"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5aa7940f09d767ecfcfec2bc65841612">&#9670;&#160;</a></span>_playing</h2>
+<a id="aa9c107b5d32a068ec2c766568446f72d" name="aa9c107b5d32a068ec2c766568446f72d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa9c107b5d32a068ec2c766568446f72d">&#9670;&#160;</a></span>_fuse</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -407,7 +503,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool BalloonParty.Balloon.View.NukeCloudView._playing</td>
+          <td class="memname"><a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1INukeFuseSettings.html">INukeFuseSettings</a> BalloonParty.Balloon.View.NukeCloudView._fuse</td>
         </tr>
       </table>
   </td>
@@ -419,8 +515,8 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a82f7fb898b0551765cf1f081567f10aa" name="a82f7fb898b0551765cf1f081567f10aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82f7fb898b0551765cf1f081567f10aa">&#9670;&#160;</a></span>_quad</h2>
+<a id="aa1260ff89d2a6888e7cb8c761fa64e79" name="aa1260ff89d2a6888e7cb8c761fa64e79"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1260ff89d2a6888e7cb8c761fa64e79">&#9670;&#160;</a></span>_mesh</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,7 +525,29 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">Mesh BalloonParty.Balloon.View.NukeCloudView._quad</td>
+          <td class="memname">Mesh BalloonParty.Balloon.View.NukeCloudView._mesh</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5aa7940f09d767ecfcfec2bc65841612" name="a5aa7940f09d767ecfcfec2bc65841612"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aa7940f09d767ecfcfec2bc65841612">&#9670;&#160;</a></span>_playing</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Balloon.View.NukeCloudView._playing</td>
         </tr>
       </table>
   </td>
@@ -485,6 +603,72 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae8f0dcce902968009295395e479dd760" name="ae8f0dcce902968009295395e479dd760"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8f0dcce902968009295395e479dd760">&#9670;&#160;</a></span>_specks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1SpeckField.html">SpeckField</a> BalloonParty.Balloon.View.NukeCloudView._specks</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af7f86e4e9d5f250791d6f70523eb9363" name="af7f86e4e9d5f250791d6f70523eb9363"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af7f86e4e9d5f250791d6f70523eb9363">&#9670;&#160;</a></span>ChargeId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Balloon.View.NukeCloudView.ChargeId = Shader.PropertyToID(&quot;_Charge&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a1d1226f67b0dbc040c4911ed15e7a9ca" name="a1d1226f67b0dbc040c4911ed15e7a9ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d1226f67b0dbc040c4911ed15e7a9ca">&#9670;&#160;</a></span>FireCoolId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Balloon.View.NukeCloudView.FireCoolId = Shader.PropertyToID(&quot;_FireCool&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="aecebebc80e5062731928be5cad1f6fba" name="aecebebc80e5062731928be5cad1f6fba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aecebebc80e5062731928be5cad1f6fba">&#9670;&#160;</a></span>ProgressId</h2>
 
@@ -496,6 +680,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly int BalloonParty.Balloon.View.NukeCloudView.ProgressId = Shader.PropertyToID(&quot;_Progress&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aeb0fbeb95e3e89987e067a7ecc82278d" name="aeb0fbeb95e3e89987e067a7ecc82278d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb0fbeb95e3e89987e067a7ecc82278d">&#9670;&#160;</a></span>SparkSeedId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Balloon.View.NukeCloudView.SparkSeedId = Shader.PropertyToID(&quot;_SparkSeed&quot;)</td>
         </tr>
       </table>
   </td>
