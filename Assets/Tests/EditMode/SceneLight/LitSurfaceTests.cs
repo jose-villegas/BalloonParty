@@ -98,15 +98,15 @@ namespace BalloonParty.Tests.SceneLight
                 Shader.SetGlobalVector(Direction, Vector2.right);
                 Shader.SetGlobalColor(MainColor, Color.clear);
                 Shader.SetGlobalFloat(FieldOn, 0f);
-                GL.LoadIdentity();
-                GL.LoadProjectionMatrix(Matrix4x4.identity);
+                // Draw in the target's own coordinates even when the editor has no active camera.
+                RenderTexture.active = target;
+                GL.LoadPixelMatrix(-1f, 1f, -1f, 1f);
                 var size = sprite.bounds.size;
                 // Bring a cross section of the barrel or hexagonal shaft to the middle of the target.
                 var fit = Matrix4x4.TRS(new Vector3(0, -2f * row), Quaternion.identity,
                     new Vector3(2f / size.x, 2f / size.y, 1));
                 foreach (var angle in new[] { 0, 180 })
                 {
-                    RenderTexture.active = target;
                     GL.Clear(false, true, Color.clear);
                     Assert.That(material.SetPass(0), Is.True);
                     Graphics.DrawMeshNow(mesh, Matrix4x4.Rotate(Quaternion.Euler(0, 0, angle)) * fit);
