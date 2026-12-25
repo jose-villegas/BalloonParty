@@ -429,7 +429,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 992a7576bd5d451699151f1385ae37bc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -591,7 +591,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6064571520884259911}
-  - component: {fileID: 7867237990186701833}
   m_Layer: 9
   m_Name: Body
   m_TagString: Untagged
@@ -616,24 +615,6 @@ Transform:
   - {fileID: 3835239287489453240}
   m_Father: {fileID: 7753401817992413130}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7867237990186701833
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4904736726570332938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0045c7b0150fb477aa1a0b0f9b17302b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Shared.Rendering.SpriteLayerCombiner
-  _layers:
-  - {fileID: 469099918875453846}
-  - {fileID: 5152850113820658204}
-  _neutralizeTint: 1
-  _resolutionMultiplier: 5
-  _outputSuffix: Combined
 --- !u!1 &6726302742424803540
 GameObject:
   m_ObjectHideFlags: 0
@@ -646,7 +627,6 @@ GameObject:
   - component: {fileID: 5947983209125754954}
   - component: {fileID: 2467315418981097903}
   - component: {fileID: 7317932863533360661}
-  - component: {fileID: 5921100621901401013}
   m_Layer: 9
   m_Name: Projectile
   m_TagString: Projectile
@@ -757,26 +737,6 @@ MonoBehaviour:
   - {fileID: 9074154256480212633}
   - {fileID: 9082191346879275266}
   _pierceSpiralRenderer: {fileID: 4498254869557534879}
---- !u!114 &5921100621901401013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6726302742424803540}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 279681f4ec9aa4680a01fe0a6bec0951, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BalloonParty.Runtime::BalloonParty.Shared.Rendering.SpriteShadowBaker
-  _shadowColor: {r: 0.2, g: 0.2, b: 0.2, a: 0.75}
-  _shadowOffset: {x: 0.04, y: -0.04}
-  _blurRadius: 0.06
-  _resolutionMultiplier: 2
-  _blurPasses: 3
-  _replaceShadowMaterials: 1
-  _replacementMaterial: {fileID: 0}
-  _shadowChild: {fileID: 2467583356769714260}
 --- !u!1 &8382661189503180926
 GameObject:
   m_ObjectHideFlags: 0
@@ -926,7 +886,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: fe880ee0412c48a3ab2c19934d4df21d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -950,7 +910,7 @@ SpriteRenderer:
   m_SortingOrder: 6
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 1cdd9eb0378f44f4ca3368180b57daff, type: 3}
-  m_Color: {r: 0.7529413, g: 0.7529413, b: 0.7529413, a: 1}
+  m_Color: {r: 1, g: 0.7, b: 0.08, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

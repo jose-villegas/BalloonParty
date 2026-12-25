@@ -381,6 +381,16 @@ Tests when `ColorStreak`/`ColorStreakTracker` publish `StreakChangedMessage`, wh
 | Retiring a ball with a streak announces its end once; a ball with none stays silent | 2 | Streak-end never reaches listeners, or fires twice |
 | `HighestStreak` takes the best across balls and the shared streak, ignoring landed and retired balls | 5 | The melodic streak sticks to a dead ball's value |
 
+### `LitSurfaceTests` — 5 cases
+
+Checks that only the pencil point takes the glow colour and resets to opaque white.
+Checks the contact shadow's order, fade during reload and removal on release.
+Draws the shipped barrel, shaft and point into an HDR render texture, with a white light
+from screen right. Checks that the brighter side stays on the right after a half turn
+and only the point goes above white, with coverage unchanged. A red pickup must stay
+saturated and within the HDR range that preserves its colour through tone mapping.
+Requires a graphics device.
+
 ### `ThrowerReloadTests` — 23 cases
 
 Tests `ThrowerReload`, the reload rules (headless, no `GameObject`).

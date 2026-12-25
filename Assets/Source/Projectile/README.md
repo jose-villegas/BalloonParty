@@ -2,6 +2,25 @@
 
 The projectile is the ball fired by the thrower. It travels in a straight line, bounces off walls, and pops balloons on contact.
 
+## Pencil art
+
+`Body/Pen` and `Body/PenTip` use the same centred frame, baked from a hexagonal pencil by
+`Tools/art/cannon/bake.py`. They draw at orders 6 and 7 between the two barrel layers.
+`Sprite/LitSurface` lights the baked normals as the shot turns. `Pen` colours the lacquer
+with its golden-yellow renderer tint and the sharpened wood with `Pencil.mat`'s base colour.
+The point starts white and belongs to `ProjectileView._glowRenderers`. Its
+`SpriteColorableRenderer` keeps its own alpha, so it stays visible while loaded,
+as it fades to Sparks on launch, takes a popped balloon's colour or cycles through
+the palette with the rainbow buff. Pooling resets the tint to white. `PencilTip.mat`
+boosts the lit RGB for bloom without changing the renderer tint or the shot's field light.
+As the point takes on colour the shader increases saturation and eases from the white
+boost to a lower HDR peak so the tonemapper keeps the pickup vivid. The contact shadow
+at the base of a loaded pencil belongs to the thrower.
+
+Rebuild `Projectile_Combined` and `Projectile_Shadow` with the same Blender command.
+The shield pickup and counter need the neutral pencil and its soft silhouette. Flattening
+the gameplay sprite RGB with `SpriteLayerCombiner` would put normal data in the icon.
+
 ## Gameplay
 
 Each shot starts loaded on the thrower. When fired it moves freely across the screen, reflecting off the top, left, and right boundaries. Each bounce costs one shield. When shields are exhausted the projectile is destroyed, the grid rebalances, and the thrower reloads.
