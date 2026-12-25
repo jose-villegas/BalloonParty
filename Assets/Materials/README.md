@@ -7,7 +7,7 @@ All materials live under `Assets/Materials/`, organized by feature.
 | Folder | Contents |
 |---|---|
 | `Balloon/` | Main balloon sprite, specular blur overlays, tough balloon, balloon pop/smoke particles |
-| `Projectile/` | Projectile sprite, trail, prediction trail, shield trail |
+| `Projectile/` | `LitSurface` for the barrel, `Pencil` for the wood and lacquer, `PencilTip` for the tintable HDR point, projectile sprite, trail, prediction trail, shield trail |
 | `Grid/` | Grid actors: the puff cloud, the bush's leaves, and `Mushroom`, the meadow mushroom and its shadow, with `MushroomSpore`, the specks it lets go (both made by `Tools > BalloonParty > Meadow > Build Mushroom Prefab`) |
 | `Items/Bomb/` | Bomb explosion particles and spark trails |
 | `Items/Lightning/` | Lightning line renderers and spark particles |

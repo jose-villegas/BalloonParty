@@ -13,6 +13,7 @@ namespace BalloonParty.Thrower
     public class ThrowerView : MonoBehaviour
     {
         [SerializeField] private Transform _projectileSpawnPoint;
+        [SerializeField] private SpriteRenderer _muzzleContact;
         [SerializeField] private float _entranceDuration = 1f;
         [SerializeField] private Vector3 _entranceOffset = new(0f, 0.5f, 0f);
 
@@ -27,6 +28,7 @@ namespace BalloonParty.Thrower
         private PredictionTraceView _traceView;
         private Camera _camera;
         private Tween _recoilTween;
+        private float _contactOpacity;
 
         // A press that began on a control (the settings cog) is the control's: it neither aims nor fires.
         private bool _pressOnControl;
@@ -143,6 +145,20 @@ namespace BalloonParty.Thrower
         public void SetTraceColor(Color color)
         {
             _traceView?.SetColor(color);
+        }
+
+        internal void SetMuzzleContact(float slidePosition)
+        {
+            // The point clears the lip first. Only the wider shaft fills the baked shadow.
+            var opacity = Mathf.InverseLerp(0.78f, 1f, slidePosition);
+            if (_contactOpacity == opacity || _muzzleContact == null)
+            {
+                return;
+            }
+
+            _contactOpacity = opacity;
+            _muzzleContact.enabled = opacity > 0f;
+            _muzzleContact.color = new Color(0f, 0f, 0f, opacity);
         }
 
         private bool PressOnControl()

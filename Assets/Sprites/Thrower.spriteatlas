@@ -14,19 +14,19 @@ SpriteAtlas:
       anisoLevel: 1
       compressionQuality: 50
       maxTextureSize: 2048
-      textureCompression: 1
+      textureCompression: 0
       filterMode: 1
       generateMipMaps: 0
       readable: 0
       crunchedCompression: 0
-      sRGB: 1
+      sRGB: 0
     platformSettings:
     - serializedVersion: 3
       m_BuildTarget: DefaultTexturePlatform
       m_MaxTextureSize: 2048
       m_ResizeAlgorithm: 0
       m_TextureFormat: -1
-      m_TextureCompression: 1
+      m_TextureCompression: 0
       m_CompressionQuality: 50
       m_CrunchedCompression: 0
       m_AllowsAlphaSplitting: 0
@@ -39,19 +39,17 @@ SpriteAtlas:
       padding: 4
       blockOffset: 1
       allowAlphaSplitting: 0
-      enableRotation: 1
-      enableTightPacking: 1
+      enableRotation: 0
+      enableTightPacking: 0
       enableAlphaDilation: 0
     secondaryTextureSettings: {}
     variantMultiplier: 1
     packables:
-    - {fileID: 2800000, guid: 72676bf754f39b4449fdc5a09fbbf7f1, type: 3}
-    - {fileID: 2800000, guid: 29fd8399092ce19468fdb7f7f692a91e, type: 3}
     - {fileID: 2800000, guid: 263599a91764a5d44a00e4894d048652, type: 3}
     - {fileID: 2800000, guid: 9e03a79bdd636824c97c90a0c55c9771, type: 3}
-    - {fileID: 2800000, guid: 6b4db057122036d43b18844367a87875, type: 3}
-    - {fileID: 2800000, guid: 9530d80e21a3a9e45a65465d4096f140, type: 3}
-    - {fileID: 2800000, guid: ad49ec80eaf6bf14094b8ac73fc93dbe, type: 3}
+    - {fileID: 2800000, guid: 1cdd9eb0378f44f4ca3368180b57daff, type: 3}
+    - {fileID: 2800000, guid: 1ff32be961dde410e91613af33156210, type: 3}
+    - {fileID: 2800000, guid: 72b0b556284f4febbc948e6c63dcc848, type: 3}
     bindAsDefault: 1
     isAtlasV2: 0
     cachedData: {fileID: 0}
