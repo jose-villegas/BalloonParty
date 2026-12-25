@@ -285,25 +285,27 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void OnActorHit_SilverBalloonPop_PlaysSilverPop()
+        public void OnActorHit_LuckyWrapPlaysItsOwnOpeningSound()
         {
-            var silver = Substitute.For<IBalloonModel>();
-            silver.TypeName.Returns(BalloonType.SimpleSilver);
+            var gift = new LuckyWrapModel(new BalloonModelConfig(BalloonType.LuckyWrap));
 
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            _hitHandler.Handle(new ActorHitMessage(gift, Vector3.zero, Vector3.zero, HitOutcome.Pop));
 
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero);
+            _player.Received(1).Play(GameSoundId.BalloonPopLuckyWrap, Vector3.zero);
+            _player.DidNotReceive().Play(GameSoundId.BalloonPop, Vector3.zero);
         }
 
         [Test]
-        public void OnActorHit_GoldBalloonPop_PlaysGoldPop()
+        public void OnActorHit_LegacyMetallicTypesUseTheOrdinaryPop()
         {
-            var gold = Substitute.For<IBalloonModel>();
-            gold.TypeName.Returns(BalloonType.SimpleGold);
+            foreach (var type in new[] { BalloonType.SimpleSilver, BalloonType.SimpleGold })
+            {
+                var legacy = Substitute.For<IBalloonModel>();
+                legacy.TypeName.Returns(type);
+                _hitHandler.Handle(new ActorHitMessage(legacy, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            }
 
-            _hitHandler.Handle(new ActorHitMessage(gold, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-
-            _player.Received(1).Play(GameSoundId.BalloonPopGold, Vector3.zero);
+            _player.Received(2).Play(GameSoundId.BalloonPop, Vector3.zero);
         }
 
         [Test]
@@ -648,23 +650,33 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void OnActorHit_SilverAndGoldPops_PitchRampsAcrossConsecutivePops()
+        public void OnActorHit_WrappedAndPlainBalloonsShareTheColourRamp()
         {
-            var silver = Substitute.For<IBalloonModel>();
-            silver.TypeName.Returns(BalloonType.SimpleSilver);
-            var gold = Substitute.For<IBalloonModel>();
-            gold.TypeName.Returns(BalloonType.SimpleGold);
+            Pop("Blue", _ball);
+            foreach (var tier in new[] { WrapTier.Silver, WrapTier.Gold })
+            {
+                var wrapped = new BalloonModel();
+                wrapped.Color.Value = "Blue";
+                Assert.IsTrue(wrapped.TryWrap(tier, tier == WrapTier.Gold ? 7 : 3));
+                _hitHandler.Handle(new ActorHitMessage(wrapped, Vector3.zero, Vector3.zero, HitOutcome.Pop,
+                    new DamageContext(1, DamageFlags.Normal, "", _ball)));
+            }
 
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-            _hitHandler.Handle(new ActorHitMessage(gold, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            Pop("Blue", _ball);
+            for (var i = 0; i < 4; i++)
+            {
+                _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null,
+                    BlueRoot() + i * MusicalPitchExtensions.WholeToneSemitones, 1f);
+            }
+        }
 
-            // Silver ramps: first at 0, second at +2 semitones (whole tone).
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero, null,
-                MusicalPitchExtensions.WholeToneSemitones, 1f);
-            // Gold first pop at 0.
-            _player.Received(1).Play(GameSoundId.BalloonPopGold, Vector3.zero, null, 0, 1f);
+        [Test]
+        public void OnActorHit_WrappedRainbowKeepsItsOwnSound()
+        {
+            var rainbow = new BalloonModel(new BalloonModelConfig(BalloonType.Rainbow, 2));
+            Assert.IsTrue(rainbow.TryWrap(WrapTier.Gold, 7));
+            _hitHandler.Handle(new ActorHitMessage(rainbow, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            _player.Received(1).Play(GameSoundId.BalloonPopRainbow, Vector3.zero);
         }
 
         [Test]

@@ -104,6 +104,8 @@ lights the foil and bends it with the disturbance field. The same bake as the gi
 
 `LuckyWrapView` peels a copy of the gift after the original returns to the pool. Silver releases at
 180 ms. Gold catches, tightens, reveals the star at 390 ms and sends a second curl 160 ms later.
+Both open with the same foil snap. The release sounds once for the rolled metal. Wrapped balloons
+keep their original pop sounds, including each colour's pitch progression.
 The first front carries one `RingLight` from the gift's centre. Its radius is the same world distance
 used to convert balloons. **Lucky Wrap** sets the outcome colours. **Ring Light** sets half-width,
 intensity, falloff, speck count and impulse. Core width controls the bright line visible in the gaps.

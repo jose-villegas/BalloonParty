@@ -80,6 +80,7 @@ namespace BalloonParty.Tests.Balloon
             var later = new BalloonModel();
             _grid.Place(later, null, Vector2Int.one);
             _wave.Advance(2f);
+            _sounds.Received(1).Play(roll < 0.2f ? GameSoundId.BalloonPopGold : GameSoundId.BalloonPopSilver, Vector3.zero);
             Assert.AreEqual(2 * multiplier, rainbow.ScoreValue);
             Assert.AreEqual(WrapTier.None, later.Wrap);
             _view.Received(1).Hide();

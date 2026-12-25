@@ -2,6 +2,7 @@ using System.Reflection;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Configuration;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace BalloonParty.Tests.Audio
@@ -24,6 +25,20 @@ namespace BalloonParty.Tests.Audio
         {
             Object.DestroyImmediate(_config);
             Object.DestroyImmediate(_clip);
+        }
+
+        [Test]
+        public void LuckyWrapHasItsOwnPlayableOpeningAndBothReleases()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
+            Assert.IsTrue(bank.TryGet(GameSoundId.BalloonPopLuckyWrap, out var pop));
+            Assert.IsFalse(pop.Loop);
+            Assert.AreEqual("lucky-wrap", pop.Clips[0].name);
+            Assert.Greater(pop.Clips[0].length, 0f);
+            Assert.IsTrue(bank.TryGet(GameSoundId.BalloonPopSilver, out var silver));
+            Assert.IsTrue(bank.TryGet(GameSoundId.BalloonPopGold, out var gold));
+            Assert.IsNotNull(silver.Clips[0]);
+            Assert.IsNotNull(gold.Clips[0]);
         }
 
         [Test]

@@ -220,13 +220,10 @@ namespace BalloonParty.Audio.Routing
                 return;
             }
 
-            var popId = message.Actor switch
-            {
-                BalloonModel { Wrap: WrapTier.Gold } => GameSoundId.BalloonPopGold,
-                BalloonModel { Wrap: WrapTier.Silver } => GameSoundId.BalloonPopSilver,
-                IBalloonModel balloon => PopSoundFor(balloon.TypeName),
-                _ => GameSoundId.BalloonPop
-            };
+            // Only the gift's release announces the metal. Its targets keep their colour or type ramp.
+            var popId = message.Actor is IBalloonModel balloon
+                ? PopSoundFor(balloon.TypeName)
+                : GameSoundId.BalloonPop;
 
             if (popId == GameSoundId.BalloonPop && message.Actor is IHasColor colored)
             {
@@ -295,8 +292,7 @@ namespace BalloonParty.Audio.Routing
                 BalloonType.Disco => GameSoundId.BalloonPopDisco,
                 BalloonType.Nuke => GameSoundId.BalloonPopNuke,
                 BalloonType.Heart => GameSoundId.BalloonPopHeart,
-                BalloonType.SimpleSilver => GameSoundId.BalloonPopSilver,
-                BalloonType.SimpleGold => GameSoundId.BalloonPopGold,
+                BalloonType.LuckyWrap => GameSoundId.BalloonPopLuckyWrap,
                 _ => GameSoundId.BalloonPop,
             };
         }

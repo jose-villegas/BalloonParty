@@ -61,6 +61,7 @@ namespace BalloonParty.Audio
         BalloonPopRainbow,
         BalloonPopUnbreakable,
         BalloonDeflectUnbreakable,
+        // Reserved for the Lucky Wrap wave's release. Wrapped balloons keep their usual pop.
         BalloonPopSilver,
         BalloonPopGold,
 
@@ -138,6 +139,8 @@ namespace BalloonParty.Audio
 
         // A ball bouncing off a meadow mushroom (PLAN-MeadowMushrooms): a short, soft rubbery bump of its own,
         // which MushroomSoundRouter steps up a whole tone with each wall of caps the chain counts.
-        MushroomBounce
+        MushroomBounce,
+
+        BalloonPopLuckyWrap
     }
 }

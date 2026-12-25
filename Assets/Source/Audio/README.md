@@ -274,17 +274,12 @@ colourless — `BalloonModelFactory` builds them from `ToughBalloonModel` and
 wildcard whose `Color` holds the `__rainbow__` sentinel rather than a palette colour, so
 there is no real colour to lose in either case.
 
-**Silver and gold are the exception, and it is worth knowing about.** They are ordinary
-coloured balloons: `IsSimpleFamily()` groups them with `Simple`, they take part in colour
-streaks like any other balloon, and the only thing that sets them apart is the score they
-award. But `PopSoundFor` still gives each its own pop id — silver and gold want their own pop
-sound — and a distinct id is what routes a pop down the type path. Their falling off the
-colour ramp is a consequence of that sound choice, not a decision about pitch progression: a
-gold balloon advances the Gold counter and its colour never advances the colour ramp. Pop
-red, red, gold-that-happens-to-be-red, red, and the fourth pop sounds at the *third* step,
-not the fourth, even though the colour streak itself never broke. So the colour dictionary
-is not a record of "pops per colour this flight" — it counts plain `Simple` pops only, and
-must not be read as anything broader.
+**Lucky Wrap.** `CombatSoundRouter` plays `BalloonPopLuckyWrap` when the gift bursts.
+`Assets/Audio/Gameplay/lucky-wrap.wav` combines a short downward pressure pulse with a puff of air
+and clusters of foil crackles. `LuckyWrapWave` plays `BalloonPopSilver` or `BalloonPopGold` once
+when the wave releases. The metal changes scoring only: plain and wrapped reds climb the same
+colour ramp, and a wrapped rainbow keeps its rainbow pop. The legacy `SimpleSilver` and `SimpleGold`
+types also use the ordinary colour pop. The card-granting balloon keeps `BalloonPopGolden`.
 
 Every counter here — colour, type, deflect, pierce, bounce — shares exactly one property, and
 it is the important one: the current count is read and used to compute *this* pop's pitch step
@@ -295,7 +290,7 @@ respect — direction, cap, reset boundary — they differ, as below. The colour
 steps by a whole tone per pop (`MusicalPitchExtensions.WholeToneSemitones` = 2), capped at
 `MaxRampSemitones` = 12 semitones (one octave), and rides on top of a colour-specific root note
 from `MusicalPitchExtensions.ColorRootOffset` — so each colour climbs its own key rather than a
-shared one. The six type counters step and cap the same way. The wall-bounce counter
+shared one. The type counters step and cap the same way. The wall-bounce counter
 (`_bounceCount`) instead steps *chromatically*, one semitone down per bounce, capped at the same
 12 — this is a second offset layered on top of the shields-depth descent already described
 above, not a replacement for it. The unbreakable-deflect and pierce-discharge counters follow
@@ -316,11 +311,8 @@ knowing which is what keeps this mechanism debuggable:
   safe only because a wall hit cannot arrive before launch, which
   `FlightStatsServiceTests.WallBounces_AreZeroBetweenLoadingAndFiring` pins.
 
-This distinction matters beyond bookkeeping: the colour dictionary and the type counters are not
-interchangeable state. Merging them would break the fork above — a gold pop would start bumping
-whatever colour's entry instead of the Gold counter it's supposed to advance — and giving the
-type counters the colour dictionary's streak-break reset would make a broken streak silently undo
-type-ramp progress that today survives streak breaks.
+For example, breaking a streak resets the pitch of a wrapped red balloon while the next rainbow
+in the same flight continues its own climb.
 
 ## Channels and duck-on-pause
 
