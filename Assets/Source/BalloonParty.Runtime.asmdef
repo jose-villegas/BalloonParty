@@ -23,7 +23,8 @@
         "Shared.Ads",
         "Shared.Ads.AdMob",
         "Shared.Localization",
-        "Shared.Odometer"
+        "Shared.Odometer",
+        "Shared.Persistence"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

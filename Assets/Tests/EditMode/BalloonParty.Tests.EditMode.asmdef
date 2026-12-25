@@ -17,7 +17,8 @@
         "Shared.Localization",
         "Shared.Odometer",
         "Shared.Haptics",
-        "Shared.Ads"
+        "Shared.Ads",
+        "Shared.Persistence"
     ],
     "includePlatforms": [
         "Editor"

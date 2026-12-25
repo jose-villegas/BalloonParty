@@ -76,7 +76,7 @@ Based on [JUnit best practices](https://junit.org/junit4/faq.html#best):
   ```
 - **ScriptableObject + reflection** — for `ScriptableObject` configs with `[SerializeField] private` fields, use `ScriptableObject.CreateInstance<T>()` and set fields via reflection. Destroy in `TearDown`.
 - **Deterministic over random** — when testing weighted-selection or random-assignment logic, use single-candidate scenarios to eliminate `Random.Range` non-determinism.
-- **PlayerPrefs isolation** — tests that touch `PlayerPrefs` must clean all used keys in both `SetUp` and `TearDown`.
+- **PlayerPrefs isolation** — a test never touches a key the game uses: `PlayerPrefs` belong to whoever runs it. Give it a store in memory, or keys of its own, deleted in both `SetUp` and `TearDown`.
 - **`[InternalsVisibleTo]`** — `AssemblyInfo.cs` in `Assets/Source/` exposes internals to `BalloonParty.Tests.EditMode`. Use `internal` visibility for methods that need direct testing but should not be public API.
 
 ---
@@ -168,17 +168,21 @@ Tests the run lifecycle — loss commit/announce/transition, the suppression gat
 | `RestartRun` does not record meta | 1 | Best score inflated by a restart |
 | `ResumeRun` swaps the board once the game has shown, and leaves it alone before (any state but `Launch` counts) | 3 | Continue after Quit keeps the old run's board, or Continue at boot spawns the level twice |
 
-### `RunMetaTests` — 5 tests
+### `RunMetaTests` — 17 tests
 
-Tests the persisted cross-run record — best level / best score max-keeping and `PlayerPrefs` round-trip. Cleans `BestLevel` / `BestScore` keys in `SetUp` and `TearDown`.
+Tests the persisted cross-run record: keeping the max of best level and best score, and the two places it is saved in. Each
+launch is a new `RunMeta` over files in a temporary folder and in-memory prefs; `Build0013` reads and writes the prefs as
+0.0.13 and the builds before it do. Never touches the real record.
 
 | Area | Tests | What could break |
 |---|---|---|
-| Higher level updates best level | 1 | Comparison wrong or not persisted |
-| Lower level keeps best level | 1 | A worse run overwrites the best |
-| Level and score tracked independently | 1 | One field clobbers the other |
-| Persists across instances | 1 | Not written, or not reloaded on construct |
-| No prefs → defaults to zero | 1 | Wrong default best on a fresh install |
+| Higher level updates, lower keeps, level and score apart | 3 | A worse run overwrites the best, or one field clobbers the other |
+| Persists across launches; nothing saved is zero and writes nothing | 2 | Not written, or a fresh install begins with a save |
+| From 0.0.13, back to it, and back and forth | 3 | An update or a step back loses a best |
+| Prefs gone, or only the prefs saved before a kill | 2 | The copy that is behind wins |
+| Damaged save, with and without prefs; a newer version's save | 3 | A save that can't be read is overwritten, or hides the best |
+| Full disk, a failed load, another copy of the game | 3 | A failed save loses the best, or a lower one is saved over it |
+| The real prefs are refused | 1 | A test wipes the record of whoever runs it |
 
 ### `BalloonModelTests` — 11 tests
 
@@ -1476,6 +1480,11 @@ Most fixtures derive from **`PlayModeGameTest`** — the shared base that loads 
 | Area | Tests | What could break |
 |---|---|---|
 | Restart clears and repopulates the board | 1 | The clear → re-spawn loop leaks, throws, or leaves an empty board (caught the prewarm "await twice" regression — a stored single-await `UniTask` re-awaited when a restart re-spawn raced the initial prewarm) |
+
+### `RealProgressPlayModeTests` — 1 test
+
+The best run, the saved run and its clock, saved in the real Game scene, stay in memory: the `PlayerPrefs` of whoever runs
+the tests are unchanged. The test only reads the real ones.
 
 ### `PressureLossPlayModeTests` — 2 tests
 

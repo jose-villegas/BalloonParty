@@ -10,6 +10,10 @@
 
 ROOT="$(git rev-parse --show-toplevel)"
 
+# In a push from a linked worktree git hands the hook GIT_DIR, and everything started from here inherits it.
+# Unity's package manager runs git in its own cache, where that points it at this repository instead.
+unset $(git rev-parse --local-env-vars)
+
 if [ -f "$ROOT/Temp/UnityLockfile" ]; then
     echo "🎈 Unity editor open — skipping the pre-push test run."
     exit 0

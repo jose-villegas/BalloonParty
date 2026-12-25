@@ -133,6 +133,15 @@
       },
       "hash": "5caeb40fc05c1c82cc30e22087412f4254206ba4"
     },
+    "com.sharedkit.persistence": {
+      "version": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.persistence#persistence/v0.1.0",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.modules.jsonserialize": "1.0.0"
+      },
+      "hash": "dd6ad676e3030b5896c6da72659be38ecededebc"
+    },
     "com.unity.2d.sprite": {
       "version": "1.0.0",
       "depth": 0,
