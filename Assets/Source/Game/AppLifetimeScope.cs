@@ -145,6 +145,10 @@ namespace BalloonParty.Game
             // Object pooling — app-wide so both Launch and Game consumers resolve from the same pool root.
             builder.Register<PoolManager>(Lifetime.Singleton);
 
+            // Where progress is saved. Here, not in the Game scope: a store has one ISaves for as long as the app runs,
+            // which knows what it last saw there.
+            builder.RegisterProgressSaves();
+
             // The interrupted run's save, and the launch screen's Continue handed to the game. Here, not in the
             // Game scope, because the launch screen reads the save and makes the request.
             builder.Register<Run.IRunSave, Run.PlayerPrefsRunSave>(Lifetime.Singleton);

@@ -29,6 +29,7 @@
     "com.sharedkit.leaderboards": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.leaderboards#leaderboards/v0.2.1",
     "com.sharedkit.localization": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.localization#localization/v0.1.0",
     "com.sharedkit.odometer": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.odometer#odometer/v0.1.0",
+    "com.sharedkit.persistence": "https://github.com/jose-villegas/unity-shared.git?path=/Packages/com.sharedkit.persistence#persistence/v0.1.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.2d.tilemap": "1.0.0",
     "com.unity.ai.navigation": "2.0.14",
@@ -90,6 +91,7 @@
     "com.sharedkit.haptics",
     "com.sharedkit.introvideo",
     "com.sharedkit.leaderboards",
-    "com.sharedkit.localization"
+    "com.sharedkit.localization",
+    "com.sharedkit.persistence"
   ]
 }

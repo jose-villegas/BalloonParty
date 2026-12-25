@@ -11,10 +11,13 @@ namespace BalloonParty.Game.Run
     /// </summary>
     internal sealed class PlayerPrefsRunClockStore : IRunClockStore, IDisposable
     {
-        private const string Key = "RunClock";
+        internal const string Key = "RunClock";
 
-        public PlayerPrefsRunClockStore()
+        private readonly IDevicePrefs _prefs;
+
+        public PlayerPrefsRunClockStore(IDevicePrefs prefs)
         {
+            _prefs = prefs;
             Application.focusChanged += OnFocusChanged;
         }
 
@@ -26,7 +29,7 @@ namespace BalloonParty.Game.Run
         public bool TryLoad(int runSeed, out double seconds)
         {
             seconds = 0d;
-            var stored = PlayerPrefs.GetString(Key, string.Empty);
+            var stored = _prefs.GetString(Key);
             var split = stored.IndexOf(':');
             if (split < 0
                 || !int.TryParse(stored.Substring(0, split), NumberStyles.Integer, CultureInfo.InvariantCulture,
@@ -42,15 +45,15 @@ namespace BalloonParty.Game.Run
 
         public void Write(int runSeed, double seconds)
         {
-            PlayerPrefs.SetString(Key,
+            _prefs.SetString(Key,
                 runSeed.ToString(CultureInfo.InvariantCulture) + ":" + seconds.ToString("R", CultureInfo.InvariantCulture));
         }
 
-        private static void OnFocusChanged(bool focused)
+        private void OnFocusChanged(bool focused)
         {
             if (!focused)
             {
-                PlayerPrefs.Save();
+                _prefs.Save();
             }
         }
     }
