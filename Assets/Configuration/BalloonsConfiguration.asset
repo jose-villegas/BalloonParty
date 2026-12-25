@@ -1354,6 +1354,7 @@ MonoBehaviour:
     _impactSeconds: 1
     _cloudMaterial: {fileID: 2100000, guid: 0a530a8f2fd24668800e16d6cf2a90b4, type: 2}
     _cloudSeconds: 5
+    _embers: 160
     _cloudReach: 5.5
     _cloudSortingOrder: 40
     _cloudLayerName: Effects
@@ -1367,6 +1368,7 @@ MonoBehaviour:
     _pullSeconds: 0.8
     _implodeRadius: 3
     _implodeStrength: 3
+    _chargeSeconds: 0.5
   _idleSway:
     _source: {fileID: 9100000, guid: 8b9a9d8c586ef3249a18d0f40caaba6d, type: 2}
     _pivotPath: Ballon

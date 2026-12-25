@@ -284,8 +284,10 @@ to the last one), and hearts lost recently (each `WaveDamageMessage` adds its lo
 whole seconds left each second. `NukeFuseView` shows the digit and lamp, and `NukeSoundRouter` plays the alarm once
 and a beep for each count, each a step higher. Meanwhile the board is pulled in: `NukeBlastView.Implode` stamps an
 implosion into the disturbance field (the clouds, grass and specks lean towards the nuke), and every
-`PullInterval` the balloons within `PullRadius` get an inward `NudgeType.Wave` nudge, a longer one each time. A level
-change, a game over or a run reset stops the fuse with no blast.
+`PullInterval` the balloons within `PullRadius` get an inward `NudgeType.Wave` nudge, a longer one each time.
+During the last `ChargeSeconds` (0.5 s), `NukeCloudView` dims the board around the countdown, kicks nearby
+specks inward and draws white-hot sparks in toward the casing. The charge follows the fuse's remaining
+time, including pauses. A level change, game over, run reset or removal stops it with no blast.
 
 **The blast.** When the fuse runs out, `NukeFuse` calls `INukeDetonator.Detonate` (`NukeBlast`). In order: the nuke
 pops; `ClearShotsInFlightMessage` makes `ThrowerController` kill every shot in flight (the ball loaded to throw next
@@ -298,7 +300,15 @@ That push's impact report carries the blast (`ImpactEventBus.Blast`: `INukeBlast
 bare sand, its water piled against the sides of the board, and lets it flood back about 2 seconds after
 (`Scenario/README.md`, Water).
 `NukeCloudView` spreads a mushroom cloud seen from above (`Sprite/NukeCloud.shader`, material `NukeCloud`: a
-billowing cap that starts as fire and cools to lit smoke, its shadow on the board, and a dust ring racing out). Every balloon and grid actor gets an outward nudge `NudgeLead` ahead of the edge, and
+billowing cap that starts as fire and cools to lit smoke, its shadow on the board, and a dust ring racing out).
+Smoke rolls over the uneven rim of the cap and catches the fire underneath. Ambient specks kick outward
+in orange. The sparks from the charge fly out as embers, some lingering as ash while the cloud erodes.
+Two faster smoke trails separate from the cap: a tight wake behind the shock front and a broader
+roll along the dust ring. The `NukeBlast` material sets the shock smoke's width and strength;
+`NukeCloud` sets the dust ring smoke strength and uses the dust band's width.
+**Balloons Configuration → Nuke Blast → Embers** controls the spark count. The cloud material controls
+the rim's width, strength and heat, and how much the board dims during the charge.
+Every balloon and grid actor gets an outward nudge `NudgeLead` ahead of the edge, and
 every balloon the edge reaches pops through `IBalloonPopper` (`BalloonControllerRegistry.TryPopSingle`): its pop
 effects play and its slot is freed, but no hit is published, so nothing scores, no streak moves, no goal advances
 and no item fires. Other reward balloons and grid actors are spared. A meadow mushroom is spared too, but

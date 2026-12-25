@@ -44,6 +44,7 @@ namespace BalloonParty.Tests.Balloon
         private IPublisher<NukeCountdownMessage> _countdownPublisher;
         private INukeDetonator _detonator;
         private INukeBlastView _view;
+        private INukeCloudView _cloud;
         private ReactiveProperty<int> _level;
         private IMessageHandler<ActorHitMessage> _hitHandler;
         private IMessageHandler<GameOverMessage> _gameOverHandler;
@@ -86,6 +87,7 @@ namespace BalloonParty.Tests.Balloon
                 .Do(call => _counts.Add(call.Arg<NukeCountdownMessage>().SecondsLeft));
             _detonator = Substitute.For<INukeDetonator>();
             _view = Substitute.For<INukeBlastView>();
+            _cloud = Substitute.For<INukeCloudView>();
             _level = new ReactiveProperty<int>(1);
             var levelProgress = Substitute.For<ILevelProgress>();
             levelProgress.Level.Returns(_level);
@@ -109,7 +111,7 @@ namespace BalloonParty.Tests.Balloon
 
             _fuse = new NukeFuse(
                 hits, gameOver, levelProgress, _grid, balloons, _nudgePublisher, _armedPublisher,
-                _countdownPublisher, _detonator, _view);
+                _countdownPublisher, _detonator, _view, _cloud);
             _fuse.Start();
 
             _shot = new ProjectileModel();
@@ -119,6 +121,37 @@ namespace BalloonParty.Tests.Balloon
         public void TearDown()
         {
             _fuse.Dispose();
+        }
+
+        [Test]
+        public void ChargeOnlyUsesTheFinalHalfSecondAndCancelsWithTheFuse()
+        {
+            SetHeartSeconds(1f);
+            Hit(PlaceNuke(NukeSlot));
+            _fuse.Advance(3.5f);
+            _cloud.DidNotReceiveWithAnyArgs().Charge(default, default);
+            _fuse.Advance(0.25f);
+            _cloud.Received(1).Charge(_grid.IndexToWorldPosition(NukeSlot), 0.5f);
+            _fuse.ResetRun(2);
+            _cloud.Received(1).Stop();
+            _fuse.Advance(1f);
+            _detonator.DidNotReceiveWithAnyArgs().Detonate(default, default);
+        }
+
+        [Test]
+        public void ChargeHandsOffToBlastAtTheOriginalDeadline()
+        {
+            var nuke = PlaceNuke(NukeSlot);
+            var center = _grid.IndexToWorldPosition(NukeSlot);
+            Hit(nuke);
+            _fuse.Advance(_settings.Seconds - 0.125f);
+            _fuse.Advance(0.125f);
+            Received.InOrder(() =>
+            {
+                _cloud.Charge(center, 0.75f);
+                _cloud.Stop();
+                _detonator.Detonate(nuke, center);
+            });
         }
 
         [Test]

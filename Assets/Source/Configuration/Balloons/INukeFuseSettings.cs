@@ -35,5 +35,7 @@ namespace BalloonParty.Configuration.Balloons
 
         /// <summary>The implosion's strength: it pulls the clouds, grass and specks in.</summary>
         float ImplodeStrength { get; }
+
+        float ChargeSeconds { get; }
     }
 }

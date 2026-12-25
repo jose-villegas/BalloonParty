@@ -37,7 +37,7 @@ namespace BalloonParty.Slots.Actor
     {
         private const int ThreadGroupSize = 64;
         private const int SpeckStrideBytes = sizeof(float) * 16;
-        private const int MaxSweeps = 3;
+        private const int MaxSweeps = 4;
         private const int MaxPaletteSlots = 16;
 
         private static readonly int SpecksId = Shader.PropertyToID("_Specks");
@@ -262,7 +262,7 @@ namespace BalloonParty.Slots.Actor
 
         internal void Sweep(Vector2 center, Vector4 fronts, float impulse, Color tint, int fresh)
         {
-            // A single blast can open all three rewards. Keep each front until the same GPU dispatch.
+            // A nuke impulse can coincide with all three reward fronts.
             if (!_ready || _sweepCount >= MaxSweeps)
             {
                 return;
@@ -773,7 +773,7 @@ namespace BalloonParty.Slots.Actor
             _compute.SetVector(FieldBoundsMinId, hasField ? _disturbance.FieldBoundsMin : Vector2.zero);
             _compute.SetVector(FieldBoundsSizeId, hasField ? _disturbance.FieldBoundsSize : Vector2.one);
 
-            // Upload the count and the three records together, including one clear on the first idle frame.
+            // Upload the count and the records together, including one clear on the first idle frame.
             if (_sweepCount > 0 || _sweeping)
             {
                 _sweeps[0].Tint.w = _sweepCount;

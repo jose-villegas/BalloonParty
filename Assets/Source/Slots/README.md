@@ -8,6 +8,8 @@ The grid that holds all actors in play. Actors are anything that can occupy a sl
 dispatch in `LateUpdate`. Lucky Wrap's gold return travels in the same entry as its release. Disco
 follows the paint radius in white. A heart pop starts a shorter bright red wave at the hit position;
 **Balloons Configuration → Heart Pulse** controls its count, radius, duration, impulse and tint.
+A fourth entry lets Nuke pull the nearby specks inward at the start of its charge or kick them
+outward at detonation, even while the other waves are crossing the board.
 Births use the visible arc, recycling a moving slice at the quality ceiling. The compute pass kicks
 both new and existing specks before the speed clamp. The last three floats of the 16-float record
 hold a fading RGB tint. A spark finishes in that colour before respawning, so a hot palette tag

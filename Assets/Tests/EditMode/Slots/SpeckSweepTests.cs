@@ -17,7 +17,7 @@ namespace BalloonParty.Tests.Slots
             var shader = Object.Instantiate(AssetDatabase.LoadAssetAtPath<ComputeShader>(Path));
             try
             {
-                var particles = new SpeckField.Speck[5];
+                var particles = new SpeckField.Speck[6];
                 for (var i = 0; i < particles.Length; i++)
                 {
                     particles[i].Position = Vector2.right * (i + 0.5f);
@@ -26,7 +26,7 @@ namespace BalloonParty.Tests.Slots
                     particles[i].PaletteIndex = 1f;
                 }
 
-                var waves = new SpeckField.RewardSweep[3];
+                var waves = new SpeckField.RewardSweep[4];
                 using var specks = new ComputeBuffer(particles.Length, Marshal.SizeOf<SpeckField.Speck>());
                 using var sweeps = new ComputeBuffer(waves.Length, Marshal.SizeOf<SpeckField.RewardSweep>());
                 var kernel = shader.FindKernel("Advect");
@@ -43,8 +43,8 @@ namespace BalloonParty.Tests.Slots
                 sweeps.SetData(waves);
                 shader.Dispatch(kernel, 1, 1, 1);
 
-                // Three simultaneous fronts, then the gold return, then an untouched speck.
-                for (var i = 0; i < waves.Length; i++)
+                // Three outward fronts and the gold return can coincide with a nuke pulling specks in.
+                for (var i = 0; i < 3; i++)
                 {
                     waves[i].Origin = new Vector4(0, 0, 2, 0);
                     waves[i].Fronts = new Vector4(i, i + 1, 0, 0);
@@ -54,10 +54,13 @@ namespace BalloonParty.Tests.Slots
                 waves[1].Tint = Color.white;
                 waves[2].Tint = new Vector4(1f, 0.65f, 0.16f, 1f);
                 waves[2].Fronts = new Vector4(2, 3, 3, 4);
+                waves[3].Origin = new Vector4(4.25f, 0, -3, 0);
+                waves[3].Fronts = new Vector4(0, 0.5f, 0, 0);
+                waves[3].Tint = Color.white;
                 sweeps.SetData(waves);
                 shader.Dispatch(kernel, 1, 1, 1);
                 specks.GetData(particles);
-                for (var i = 0; i < waves.Length; i++)
+                for (var i = 0; i < 3; i++)
                 {
                     Assert.That(particles[i].RewardTint, Is.EqualTo((Vector3)waves[i].Tint));
                     Assert.That(particles[i].Velocity.x, Is.Positive);
@@ -65,8 +68,10 @@ namespace BalloonParty.Tests.Slots
 
                 Assert.That(particles[3].RewardTint, Is.EqualTo((Vector3)waves[2].Tint));
                 Assert.That(particles[3].Velocity.y, Is.Negative);
-                Assert.That(particles[4].RewardTint, Is.EqualTo(Vector3.zero));
-                Assert.That(particles[4].Velocity, Is.EqualTo(Vector2.zero));
+                Assert.That(particles[4].RewardTint, Is.EqualTo(Vector3.one));
+                Assert.That(particles[4].Velocity.x, Is.Negative);
+                Assert.That(particles[5].RewardTint, Is.EqualTo(Vector3.zero));
+                Assert.That(particles[5].Velocity, Is.EqualTo(Vector2.zero));
                 waves[0].Tint.w = 0;
                 sweeps.SetData(waves);
                 for (var i = 0; i < 21; i++)

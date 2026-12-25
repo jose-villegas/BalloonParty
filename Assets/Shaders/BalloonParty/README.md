@@ -29,10 +29,17 @@ with the disturbance field before sampling the scene light. `Sprite/DiscoWave` s
 with the accumulator so its white spiral trails illuminate the same path they draw. With Spiral off,
 the wave emits a continuous rim. The heart uses an ordinary
 red point light with an animated radius. `Scenario/SpeckField.compute` reads the three reward
-fronts together; the draw shader reads the resulting velocities and tints through `Include/Speck.cginc`.
+fronts and the Nuke impulse together; the draw shader reads the resulting velocities and tints through `Include/Speck.cginc`.
 `Sprite/GoldenSpiral` draws the golden gift's white smoke and bright tip. Birth times on the strip
 keep the wake attached to the Fibonacci arcs as the tip accelerates. Each arm carries a white point
 light for nearby surfaces. The free-card reveal draws above the smoke.
+
+`Sprite/NukeBlast` and `Sprite/NukeCloud` share `Include/NukeSmoke.cginc`. Each passes the distance
+behind its own uneven edge, so the first shock wave and the slower dust ring carry separate wakes.
+`Sprite/NukeCloud` uses the cap's signed height and erosion to roll a third band of lit smoke along its
+rim. The cloud mesh draws the cap first and then one quad per ember. Each charge seeds a few
+uneven jets and stray sparks. A spark keeps its direction through the blast while its speed, flare
+and cooling vary independently. The longest-lived embers fall as ash.
 
 | Shader | File | Used by |
 |---|---|---|

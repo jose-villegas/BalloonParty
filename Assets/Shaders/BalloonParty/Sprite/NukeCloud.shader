@@ -1,7 +1,7 @@
 Shader "BalloonParty/Sprite/NukeCloud"
 {
     // The nuke's mushroom cloud (PLAN-NukeBalloon), seen from straight above as the board is. NukeCloudView draws it
-    // on one square quad centred where the nuke went off and pushes its progress, 0 at the blast to 1 when it is
+    // on a square quad with ember quads over it and pushes its progress, 0 at the blast to 1 when it is
     // gone. It is shapes, not a texture: the cap is a height field, a dome swelling over the blast with three layers
     // of billows piled on it from the tileable noise, big to small, the biggest flowing outward from the middle as
     // the cap's top rolls over its rim. Its edge is where the heaped puffs run out, so it is ragged with them. Each
@@ -62,11 +62,20 @@ Shader "BalloonParty/Sprite/NukeCloud"
         // How high the light stands over the board: low rakes across the puffs, high lights them flat.
         _SunHeight   ("Sun Height", Range(0.1, 2)) = 0.7
 
+        [Header(Rolling Smoke)]
+        _RimSmoke ("Rim Strength", Range(0, 1)) = 0.86
+        _RimWidth ("Rim Width", Range(0.1, 1.5)) = 0.78
+        _RimHeat ("Light Under Rim", Range(0, 3)) = 1.65
+        _DustSmoke ("Dust Ring Smoke", Range(0, 1)) = 0.78
+        _Dim ("Charge Dimming", Range(0, 1)) = 0.57
+
         [Header(Fade)]
         // The progress from which the cloud erodes away.
         _FadeFrom    ("Fade From", Range(0, 1)) = 0.45
 
         [PerRendererData] _Progress ("Progress", Float) = 0
+        [PerRendererData] _Charge ("Charge, coverage, pull radius", Vector) = (0,0,0,0)
+        [PerRendererData] _SparkSeed ("Spark Seed", Float) = 0
     }
 
     SubShader
@@ -87,15 +96,18 @@ Shader "BalloonParty/Sprite/NukeCloud"
         Pass
         {
             CGPROGRAM
+            #pragma target 3.0
             #pragma vertex vert
             #pragma fragment frag
 
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
+            #include "../Include/NukeSmoke.cginc"
 
             struct appdata_t
             {
                 float4 vertex : POSITION;
+                float3 spark : TEXCOORD0;
             };
 
             struct v2f
@@ -104,6 +116,7 @@ Shader "BalloonParty/Sprite/NukeCloud"
                 // The fragment's offset from the blast, in world units, and its world position for the scene light.
                 float2 offset : TEXCOORD0;
                 float2 world  : TEXCOORD1;
+                float4 ember  : TEXCOORD2;
             };
 
             float _CapRadius;
@@ -134,10 +147,77 @@ Shader "BalloonParty/Sprite/NukeCloud"
             float _SunHeight;
             float _FadeFrom;
             float _Progress;
+            float4 _Charge;
+            float _SparkSeed;
+            float _RimSmoke, _RimWidth, _RimHeat, _DustSmoke, _Dim;
+
+            float3 SparkRandom(float id)
+            {
+                float3 v = frac((id + _SparkSeed) * float3(.1031, .11369, .13787));
+                v += dot(v, v.yzx + 19.19);
+                return frac((v.xxy + v.yzz) * v.zyx);
+            }
+
+            // Stagger the inward flight and let the slower embers settle back through the cloud.
+            float2 Spark(float3 spark, out float4 ember)
+            {
+                // A handful of jets break up into fragments; occasional strays go their own way.
+                float3 seed = SparkRandom(spark.z);
+                float3 bits = SparkRandom(spark.z + 817);
+                float3 jet = SparkRandom(floor((spark.z - 1) / 9) + 1573);
+                float angle = jet.x * 6.2831853 + (seed.x - .5) * (.13 + .52 * jet.z);
+                if (bits.y < .19)
+                {
+                    angle = seed.x * 6.2831853;
+                }
+                float size = .011 + .043 * bits.x * bits.x;
+                float brightness = .32 + .68 * bits.z;
+                float radius, stretch, lift;
+                if (_Charge.y > 0)
+                {
+                    float delay = .34 * jet.y + .26 * seed.z;
+                    float u = saturate((_Charge.x - delay) / (1 - delay));
+                    radius = .43 + (.24 + .92 * seed.y) * _Charge.z * (1 - u * u);
+                    angle += (.64 - jet.z) * (1 - u);
+                    stretch = .01 + .23 * u * seed.y;
+                    lift = 0;
+                    ember = float4(_FireHot.rgb * _FireBoost, brightness * smoothstep(0, .28, u));
+                }
+                else
+                {
+                    float t = saturate(_Progress - .04 * jet.z * seed.x);
+                    float drift = smoothstep(.08, .68, t);
+                    float speed = .22 + .93 * jet.y + .77 * seed.y;
+                    float launch = 1 - exp2(-(9 + 12 * bits.y) * t * speed);
+                    radius = .43 + _CapRadius * speed * launch + drift * .28 * sin(seed.x * 39 + t * 16);
+                    angle += drift * (.8 - 1.65 * seed.x) + .09 * launch * sin(seed.y * 45 + t * 11);
+                    lift = drift * (1.5 - 3.8 * drift + seed.z);
+                    stretch = .24 * (1 - launch) * speed + drift * .016 * seed.x;
+                    float life = t / (.14 + .21 * bits.z + .55 * pow(seed.z, 5));
+                    float heat = 1 - smoothstep(.36, .86, life);
+                    float flicker = .78 + .22 * sin(71 * t + 39 * seed.y);
+                    float3 fire = lerp(_FireCool.rgb, _FireHot.rgb, 1 - launch) * (_FireBoost * flicker);
+                    ember = float4(lerp(_SmokeDark.rgb, fire, heat), brightness * (1 - smoothstep(.7, 1, life)));
+                    size *= saturate(1.5 - life);
+                }
+                float2 dir = float2(cos(angle), sin(angle));
+                return dir * (radius + spark.x * (size + stretch)) + float2(-dir.y, dir.x) * (spark.y * size)
+                    + float2(0, lift);
+            }
 
             v2f vert(appdata_t IN)
             {
                 v2f OUT;
+                if (IN.spark.z > 0)
+                {
+                    float2 position = Spark(IN.spark, OUT.ember);
+                    OUT.offset = IN.spark.xy;
+                    OUT.world = 0;
+                    OUT.vertex = UnityObjectToClipPos(float4(position, 0, 1));
+                    return OUT;
+                }
+                OUT.ember = float4(0, 0, 0, -1);
+                IN.vertex.xy *= max(1, _Charge.y);
                 OUT.vertex = UnityObjectToClipPos(IN.vertex);
                 float2 world = mul(unity_ObjectToWorld, IN.vertex).xy;
                 OUT.world = world;
@@ -210,6 +290,23 @@ Shader "BalloonParty/Sprite/NukeCloud"
 
             fixed4 frag(v2f IN) : SV_Target
             {
+                if (IN.ember.a >= 0)
+                {
+                    float mask = saturate(1 - dot(IN.offset, IN.offset));
+                    float opacity = IN.ember.a * mask * mask;
+                    return half4(IN.ember.rgb * opacity, opacity);
+                }
+
+                if (_Charge.y > 0)
+                {
+                    float d = length(IN.offset);
+                    float u = smoothstep(0, 1, _Charge.x);
+                    float dim = _Dim * u * smoothstep(.48, 1.8, d);
+                    // The charge closes around the casing, leaving the fuse and digit exposed.
+                    float glow = saturate(1 - abs(d - .45) / (.64 - .39 * u));
+                    return half4(_FireHot.rgb * (glow * glow * u * _FireBoost), dim);
+                }
+
                 float t = saturate(_Progress);
                 // Fast at first, slowing as it tops out.
                 float rise = 1.0 - pow(1.0 - t, 3.0);
@@ -235,7 +332,8 @@ Shader "BalloonParty/Sprite/NukeCloud"
                 float spread = 1.0 - pow(1.0 - saturate(t * 1.6), 2.0);
                 float ringR = _RingRadius * spread;
                 float ringNoise = Billow(Rotate(p, -_Time.y * 0.1) * 1.4 + 5.3);
-                float ringD = abs(r - ringR) / (_RingWidth * (0.4 + 0.6 * spread)) - 1.0 + 0.6 * ringNoise;
+                float band = _RingWidth * (0.4 + 0.6 * spread);
+                float ringD = abs(r - ringR) / band - 1.0 + 0.6 * ringNoise;
                 float dust = smoothstep(0.1, -0.5, ringD) * saturate(1.0 - spread * 0.85) * saturate(r / max(capR, 1e-3) - 0.6);
 
                 // Erodes over the fade: the inside threshold climbs through the noise, edges first, so holes open
@@ -286,6 +384,33 @@ Shader "BalloonParty/Sprite/NukeCloud"
                 float dustAlpha = dust * _DustAlpha * (1.0 - smokeAlpha);
                 float3 colour = lerp(smoke, fire, saturate(heat)) * smokeAlpha + _Dust.rgb * light * dustAlpha;
                 float alpha = saturate(smokeAlpha + dustAlpha + shadow);
+
+                // The ground cloud rolls back from the ragged outer lip of the dust. Its wider
+                // wake stays outside the cap, breaking up as the dust slows and settles.
+                float outer = ringR + band * (1 - .6 * ringNoise);
+                float2 wake = NukeWake(_NoiseTex, p, ringR, outer - r, band * 2.15, t * 5);
+                float separation = smoothstep(0, band, r - capR);
+                float dustSmoke = _DustSmoke * wake.x * separation * (1 - smoothstep(.25, .6, t));
+                float3 ground = lerp(_SmokeDark.rgb, _SmokeLit.rgb, wake.y) * min(light, 1.1);
+                ground += _Dust.rgb * (.18 + .62 * burn) * wake.y;
+                colour = lerp(colour, ground, dustSmoke);
+                alpha += (1 - alpha) * dustSmoke;
+
+                // Follow the same signed surface and erosion as the cap. The crest rolls out through
+                // the folds while fire shows through the thinner smoke on the inside of the curl.
+                float rim = (capD + erode + .44) / _RimWidth;
+                float roll = Billow(Rotate(p, t * 1.7) * 2.1 + noise * .54 - t * 1.4);
+                float curl = rim + .28 * roll;
+                float ridge = 1 - smoothstep(.08, 1, abs(curl));
+                float body = saturate(.72 + .52 * roll + .35 * noise - .65 * fade);
+                float opacity = ridge * body * _RimSmoke * smoothstep(.024, .17, t) * (1 - fade);
+                float facing = dot(p / max(r, .001), sun.xy) * curl;
+                float3 rimLight = lerp(_SmokeDark.rgb, _SmokeLit.rgb, saturate(.56 + facing + .45 * roll));
+                float3 rimColor = rimLight * light * (.72 + .47 * ridge);
+                float under = saturate(.6 - curl) * (1 - smoothstep(.18, .64, t));
+                rimColor += _FireCool.rgb * (_RimHeat * under * (1.45 - body));
+                colour = lerp(colour, rimColor, opacity);
+                alpha += (1 - alpha) * opacity;
                 if (alpha <= 0.002)
                 {
                     discard;

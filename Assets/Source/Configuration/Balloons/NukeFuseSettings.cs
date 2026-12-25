@@ -37,6 +37,9 @@ namespace BalloonParty.Configuration.Balloons
         [Tooltip("The implosion's strength, pulling the clouds, grass and specks in (the bomb's profile is 5).")]
         [SerializeField] [Min(0f)] private float _implodeStrength = 3f;
 
+        [Tooltip("Final seconds of the countdown that dim the board and draw sparks in. Zero skips the buildup.")]
+        [SerializeField, Min(0f)] private float _chargeSeconds = 0.5f;
+
         public float HeartSeconds => _heartSeconds;
         public float Seconds => _seconds;
         public float PullInterval => _pullInterval;
@@ -46,5 +49,6 @@ namespace BalloonParty.Configuration.Balloons
         public float PullSeconds => _pullSeconds;
         public float ImplodeRadius => _implodeRadius;
         public float ImplodeStrength => _implodeStrength;
+        public float ChargeSeconds => _chargeSeconds;
     }
 }
