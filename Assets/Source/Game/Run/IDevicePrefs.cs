@@ -1,8 +1,8 @@
 namespace BalloonParty.Game.Run
 {
     /// <summary>
-    ///     The device's <c>PlayerPrefs</c>, for the player's progress: the saved run and its clock, and the keys
-    ///     builds up to 0.0.13 keep the best run under, read and written in step with its save. Progress reaches the
+    ///     The device's <c>PlayerPrefs</c>, for the player's progress: the run's clock, and the keys builds up
+    ///     to 0.0.13 keep the best run and the saved run under, read and written in step with their saves. Progress reaches the
     ///     prefs only through this, so tests can be kept away from the real ones.
     /// </summary>
     internal interface IDevicePrefs

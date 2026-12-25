@@ -7,7 +7,7 @@ namespace BalloonParty.Game.Run
     /// </summary>
     internal interface IRunSave
     {
-        /// <summary>The saved run, or false when there's none (a corrupt or outdated save is dropped).</summary>
+        /// <summary>The saved run, or false when there's none (one that can't be read is kept aside).</summary>
         bool TryLoad(out RunSnapshot snapshot);
 
         void Write(RunSnapshot snapshot);

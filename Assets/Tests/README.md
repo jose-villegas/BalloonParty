@@ -184,6 +184,22 @@ launch is a new `RunMeta` over files in a temporary folder and in-memory prefs; 
 | Full disk, a failed load, another copy of the game | 3 | A failed save loses the best, or a lower one is saved over it |
 | The real prefs are refused | 1 | A test wipes the record of whoever runs it |
 
+### `RunSaveTests` — 25 tests
+
+Tests where an interrupted run is kept between launches. Each launch is a new `RunSave` over files in a temporary folder
+(`SaveFolder`) and in-memory prefs; `Build0013` reads and writes the prefs as 0.0.13 does, and the texts from older builds
+follow each build's `RunSnapshot`. `FailingBackend` is a full disk or a locked file.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Nothing saved, write, clear, a snapshot of its own per load | 4 | Continue offers a finished run, or a retry is spent twice |
+| Runs from 0.0.8, 0.0.11 and 0.0.13, every field | 5 | An update loses the run under way |
+| Back to 0.0.13, back and forth, a run finished here | 3 | A step back loses the run, or an old one returns |
+| Prefs gone, or only the prefs saved before a kill | 2 | The copy that is behind wins |
+| Damaged document, with and without prefs | 2 | A damaged save hides the run or is overwritten |
+| Unreadable prefs, a newer version's document | 6 | A run this build can't read is erased |
+| Full disk, a load that fails | 3 | A run that couldn't be read just then is overwritten |
+
 ### `BalloonModelTests` — 11 tests
 
 Tests `EvaluateHit` outcomes and `IHasDurability` / `IDynamicSlotActor` / `IHitable` interface conformance.
@@ -1483,8 +1499,8 @@ Most fixtures derive from **`PlayModeGameTest`** — the shared base that loads 
 
 ### `RealProgressPlayModeTests` — 1 test
 
-The best run, the saved run and its clock, saved in the real Game scene, stay in memory: the `PlayerPrefs` of whoever runs
-the tests are unchanged. The test only reads the real ones.
+The best run, the saved run and its clock, saved in the real Game scene, stay in memory: the `PlayerPrefs` and the `saves`
+folder of whoever runs the tests are unchanged. The test only reads the real ones.
 
 ### `PressureLossPlayModeTests` — 2 tests
 

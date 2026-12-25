@@ -44,7 +44,7 @@ It is a second way to buy what the rewarded ad already buys (a bonus card for on
 | Coins drop only from level `CoinsFromLevel` (10) on | They reward getting past the opening, where average skill starts losing hearts, so most players earn some; earlier levels stay about learning the board. 15 was the first pick, but too far: average skill barely reaches it |
 | Any pop can drop one, an item's blast included | "Per pop", as decided; big combos should feel rich |
 | A coin counts only once it lands in the counter | Same as score, so a loss mid-flight can't credit coins that never arrived on screen. Lands even through the game-over pan-in |
-| The wallet is saved on game over, on app pause and on quit, not on every coin | `PlayerPrefs.Save` is slow on mobile; `RunMeta` already saves this way |
+| The wallet is saved on game over, on app pause and on quit, not on every coin | A save waits for the disk, which is slow on mobile; `RunMeta` also saves only when a run ends |
 | A bought card lasts one attempt: dropped when the level is won or on any reset | The same rule as the ad's bonus card, so spending never stacks power across levels |
 | One bonus card per attempt: buying with coins and the ad bonus exclude each other | Keeps the retry's power bounded, and the screen simple |
 | The coin card is **picked** from three; the ad's card stays random | Gives the coins a reason to exist next to the ad: you choose |
@@ -59,7 +59,7 @@ Follows the codebase's MVC split: models and controllers are plain C#, only view
 | Piece | Where | Responsibility |
 |---|---|---|
 | `ICoinSettings` | `Shared/`, authored in `RunConfig` as `Coins` | `CoinsFromLevel` (10), `DropChance` (0.01, lowered from 0.05 on 2026-11-09); phase 4 adds `CardPrice` (25) and `CardsOffered` (3) |
-| `ICoinBalance` / `ICoinWallet` / `CoinWallet` | `Game/Coins/` | `ICoinBalance` is the read-only `Balance` views read; `ICoinWallet` adds `Add(int)` and `TrySpend(int)`. Loads from and saves to `PlayerPrefs` through `ICoinStore` (key beside `RunMeta`'s); `CoinWalletSaver` saves at the save points, and a spend saves at once |
+| `ICoinBalance` / `ICoinWallet` / `CoinWallet` | `Game/Coins/` | `ICoinBalance` is the read-only `Balance` views read; `ICoinWallet` adds `Add(int)` and `TrySpend(int)`. Loads and saves through `ICoinStore`: a `PlayerPrefs` key on the branch, to become a document of `Game/Run/ProgressSaves` as `RunMeta`'s when it returns, since coins can be spent; `CoinWalletSaver` saves at the save points, and a spend saves at once |
 | `CoinDropController` | `Game/Coins/` | Subscribes `ActorHitMessage`; on a `Pop` at level ≥ `CoinsFromLevel`, rolls the drop (seeded from the level seed, so a retry of the same level drops the same way for the same pops) and publishes `CoinDroppedMessage(amount, worldPosition)`. The drop never touches the wallet |
 | `CoinTrailService` | `Game/Coins/` | Flies each dropped coin to the counter on real time (a pooled `FlyingTrail`, as score trails), publishes `CoinLandedMessage`, on which `CoinCreditor` adds it. Coins still flying when the run resets or the board changes land at once, never dropped. With no counter registered, a coin lands at once |
 | `CoinCounterView` | `UI/Coins/` | Bottom left of the screen: the coin icon and `Balance`. Hidden until coins exist (see below); punches on each landing. Built by `Editor/CoinCounterBuilder` into `GameCanvas.prefab`. Behind the game-over screen it is blurred with the rest of the HUD |
