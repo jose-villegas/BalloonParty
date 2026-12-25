@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Run.IDevicePrefs" name="BalloonParty.Game.Run.IDevicePrefs">
+<area shape="rect" id="Node000001" title="The device&#39;s PlayerPrefs, for the player&#39;s progress: the saved run and its clock, and the keys builds..." alt="" coords="5,5,232,50"/>
+<area shape="rect" id="Node000002" href="$classBalloonParty_1_1Game_1_1Run_1_1DevicePrefs.html" title="IDevicePrefs over PlayerPrefs. Refused while tests run, as the saves are." alt="" coords="7,98,230,143"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,64,121,99,116,97,117,68"/>
+</map>

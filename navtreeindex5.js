@@ -1,5 +1,10 @@
 var NAVTREEINDEX5 =
 {
+"StubThermalSource_8cs.html":[7,0,16,12,2],
+"StudioIntroBuilder_8cs.html":[7,0,6,57],
+"StudioIntroView_8cs.html":[7,0,7,42],
+"TailGrowthConfig_8cs.html":[7,0,3,9,35],
+"TailGrowthMode_8cs.html":[7,0,3,9,36],
 "TapRelay_8cs.html":[7,0,20,26],
 "TelemetryEnvelopeSerializer_8cs.html":[7,0,7,11,28],
 "TelemetryEnvelope_8cs.html":[7,0,7,11,27],
@@ -244,10 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioVolumeController.html#aea1d94032df63fb00490cd544ef333ae":[6,0,0,0,7,5],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[5,0,0,0,8],
 "classBalloonParty_1_1Audio_1_1AudioVolumes.html":[6,0,0,0,8],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[5,0,0,0,8,6],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[6,0,0,0,8,6],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2324ca77d5cf62504206fa1dbe46ac2f":[5,0,0,0,8,5],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2324ca77d5cf62504206fa1dbe46ac2f":[6,0,0,0,8,5],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2dcded810a6cded4888b20fa80dbc1b5":[5,0,0,0,8,1],
-"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a2dcded810a6cded4888b20fa80dbc1b5":[6,0,0,0,8,1]
+"classBalloonParty_1_1Audio_1_1AudioVolumes.html#a21714efdfbfe13b381dd649c02ae0268":[5,0,0,0,8,6]
 };

@@ -243,11 +243,11 @@ var NAVTREEINDEX0 =
 "DeflectChainRule_8cs.html":[7,0,16,20],
 "DeflectorActorModel_8cs.html":[7,0,17,0,0,10],
 "DevLogConsole_8cs.html":[7,0,2,9],
+"DevicePrefs_8cs.html":[7,0,7,9,3],
 "DeviceProfile_8cs.html":[7,0,16,10,0],
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
 "DiscoBalloonModel_8cs.html":[7,0,1,2,6],
 "DiscoSoundRouter_8cs.html":[7,0,0,2,2],
 "DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10],
-"DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
-"DiscoWaveSettings_8cs.html":[7,0,3,0,7]
+"DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11]
 };

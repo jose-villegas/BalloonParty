@@ -508,6 +508,9 @@ var hierarchy =
       [ "BalloonParty.Slots.Actor.Archetype.DeflectorActorModel", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html", null ],
       [ "BalloonParty.Slots.Actor.Archetype.GatekeeperActorModel", "classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GatekeeperActorModel.html", null ]
     ] ],
+    [ "BalloonParty.Game.Run.IDevicePrefs", "interfaceBalloonParty_1_1Game_1_1Run_1_1IDevicePrefs.html", [
+      [ "BalloonParty.Game.Run.DevicePrefs", "classBalloonParty_1_1Game_1_1Run_1_1DevicePrefs.html", null ]
+    ] ],
     [ "BalloonParty.Configuration.Balloons.IDiscoWaveSettings", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IDiscoWaveSettings.html", [
       [ "BalloonParty.Configuration.Balloons.DiscoWaveSettings", "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html", null ]
     ] ],
@@ -1902,6 +1905,7 @@ var hierarchy =
     [ "BalloonParty.Audio.Editor.FreesoundResponseParser.Previews", "classBalloonParty_1_1Audio_1_1Editor_1_1FreesoundResponseParser_1_1Previews.html", null ],
     [ "BalloonParty.Shared.Messages.ProgressBarCompletedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ProgressBarCompletedMessage.html", null ],
     [ "BalloonParty.UI.Score.ProgressNoticePresenter", "classBalloonParty_1_1UI_1_1Score_1_1ProgressNoticePresenter.html", null ],
+    [ "BalloonParty.Game.Run.ProgressSaves", "classBalloonParty_1_1Game_1_1Run_1_1ProgressSaves.html", null ],
     [ "BalloonParty.Shared.Messages.ProjectileBuffGainedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileBuffGainedMessage.html", null ],
     [ "BalloonParty.Shared.Messages.ProjectileCruiseEndedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseEndedMessage.html", null ],
     [ "BalloonParty.Shared.Messages.ProjectileCruiseStartedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1ProjectileCruiseStartedMessage.html", null ],
@@ -1978,6 +1982,7 @@ var hierarchy =
       [ "BalloonParty.Shared.Animation.RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", null ]
     ] ],
     [ "BalloonParty.Projectile.Controller.BumperLookahead.Run", "structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html", null ],
+    [ "BalloonParty.Game.Run.RunRecord", "classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html", null ],
     [ "BalloonParty.Shared.Messages.RunResetMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html", null ],
     [ "BalloonParty.Game.Run.RunResetOrder", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html", null ],
     [ "BalloonParty.Shared.Messages.RunRestartCompletedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html", null ],

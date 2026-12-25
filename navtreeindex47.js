@@ -1,5 +1,10 @@
 var NAVTREEINDEX47 =
 {
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#a970ca0d946ecc4dc712c240143fa585f":[6,0,0,3,32,18],
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#a9f046605f2b27e75d0011ed08ac9bee0":[5,0,0,3,32,13],
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#a9f046605f2b27e75d0011ed08ac9bee0":[6,0,0,3,32,13],
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#aa548d53b279e7aa76cce5deaa8b54037":[5,0,0,3,32,11],
+"classBalloonParty_1_1Configuration_1_1OverflowSettings.html#aa548d53b279e7aa76cce5deaa8b54037":[6,0,0,3,32,11],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[5,0,0,3,32,2],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#ab339c6a8cc0858699bcf6966bc2dbdb8":[6,0,0,3,32,2],
 "classBalloonParty_1_1Configuration_1_1OverflowSettings.html#abb412053f4af3ab8662a06b28912d784":[5,0,0,3,32,10],
@@ -244,10 +249,5 @@ var NAVTREEINDEX47 =
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#a99d8413c2e9f91ada1e4af08c667a237":[6,0,0,3,35,9],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#a9fe41ea4d84daf4b8178d5dc2c781000":[5,0,0,3,35,34],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#a9fe41ea4d84daf4b8178d5dc2c781000":[6,0,0,3,35,34],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa08170999befa50776186aeb19d30921":[5,0,0,3,35,20],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa08170999befa50776186aeb19d30921":[6,0,0,3,35,20],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa12f42883b247ee14cc0aaf555b1a834":[5,0,0,3,35,38],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa12f42883b247ee14cc0aaf555b1a834":[6,0,0,3,35,38],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[5,0,0,3,35,50],
-"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[6,0,0,3,35,50]
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa08170999befa50776186aeb19d30921":[5,0,0,3,35,20]
 };

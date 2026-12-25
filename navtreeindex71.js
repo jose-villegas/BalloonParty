@@ -1,5 +1,10 @@
 var NAVTREEINDEX71 =
 {
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#adf6e0946ad5518aac74065a8a69d23f5":[6,0,0,6,29,49],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#adf8318ef9e1fbe5a4c8cf5e8305068a5":[5,0,0,6,29,72],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#adf8318ef9e1fbe5a4c8cf5e8305068a5":[6,0,0,6,29,72],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae04dd02fa29ab77f7988a5eea036be9e":[5,0,0,6,29,2],
+"classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae04dd02fa29ab77f7988a5eea036be9e":[6,0,0,6,29,2],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae91a9ec979f1745b851b4046806b9d53":[5,0,0,6,29,23],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#ae91a9ec979f1745b851b4046806b9d53":[6,0,0,6,29,23],
 "classBalloonParty_1_1Game_1_1LaunchBalloonView.html#aeb25c40e8e38c0984e8c19c22c8c5e5e":[5,0,0,6,29,70],
@@ -244,10 +249,5 @@ var NAVTREEINDEX71 =
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#a576e3f8160f996f981f966741b056e26":[6,0,0,6,7,3,3],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adc14c3405b306478e76e7f4f1d4b0c49":[5,0,0,6,7,3,2],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adc14c3405b306478e76e7f4f1d4b0c49":[6,0,0,6,7,3,2],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adf47f03f69f21f5bb7622beb530baca5":[5,0,0,6,7,3,0],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adf47f03f69f21f5bb7622beb530baca5":[6,0,0,6,7,3,0],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html":[5,0,0,6,7,4],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html":[6,0,0,6,7,4],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a159321e8113a4e46e7799ef5f14dbff3":[5,0,0,6,7,4,7],
-"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a159321e8113a4e46e7799ef5f14dbff3":[6,0,0,6,7,4,7]
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adf47f03f69f21f5bb7622beb530baca5":[5,0,0,6,7,3,0]
 };

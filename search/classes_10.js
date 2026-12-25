@@ -58,13 +58,14 @@ var searchData=
   ['runcontroller_55',['RunController',['../classBalloonParty_1_1Game_1_1Run_1_1RunController.html',1,'BalloonParty::Game::Run']]],
   ['runmeta_56',['RunMeta',['../classBalloonParty_1_1Game_1_1Run_1_1RunMeta.html',1,'BalloonParty::Game::Run']]],
   ['runmetricssnapshot_57',['RunMetricsSnapshot',['../classBalloonParty_1_1Game_1_1Telemetry_1_1RunMetricsSnapshot.html',1,'BalloonParty::Game::Telemetry']]],
-  ['runresetmessage_58',['RunResetMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html',1,'BalloonParty::Shared::Messages']]],
-  ['runresetorder_59',['RunResetOrder',['../classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html',1,'BalloonParty::Game::Run']]],
-  ['runrestartcompletedmessage_60',['RunRestartCompletedMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html',1,'BalloonParty::Shared::Messages']]],
-  ['runresumecontroller_61',['RunResumeController',['../classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html',1,'BalloonParty::Game::Run']]],
-  ['runresumerequest_62',['RunResumeRequest',['../classBalloonParty_1_1Game_1_1Run_1_1RunResumeRequest.html',1,'BalloonParty::Game::Run']]],
-  ['runsaverecorder_63',['RunSaveRecorder',['../classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html',1,'BalloonParty::Game::Run']]],
-  ['runseed_64',['RunSeed',['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html',1,'BalloonParty::Game::Run']]],
-  ['runsnapshot_65',['RunSnapshot',['../classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html',1,'BalloonParty::Game::Run']]],
-  ['runupgrades_66',['RunUpgrades',['../classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html',1,'BalloonParty::Game::Upgrades']]]
+  ['runrecord_58',['RunRecord',['../classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html',1,'BalloonParty::Game::Run']]],
+  ['runresetmessage_59',['RunResetMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html',1,'BalloonParty::Shared::Messages']]],
+  ['runresetorder_60',['RunResetOrder',['../classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html',1,'BalloonParty::Game::Run']]],
+  ['runrestartcompletedmessage_61',['RunRestartCompletedMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html',1,'BalloonParty::Shared::Messages']]],
+  ['runresumecontroller_62',['RunResumeController',['../classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html',1,'BalloonParty::Game::Run']]],
+  ['runresumerequest_63',['RunResumeRequest',['../classBalloonParty_1_1Game_1_1Run_1_1RunResumeRequest.html',1,'BalloonParty::Game::Run']]],
+  ['runsaverecorder_64',['RunSaveRecorder',['../classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html',1,'BalloonParty::Game::Run']]],
+  ['runseed_65',['RunSeed',['../classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html',1,'BalloonParty::Game::Run']]],
+  ['runsnapshot_66',['RunSnapshot',['../classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html',1,'BalloonParty::Game::Run']]],
+  ['runupgrades_67',['RunUpgrades',['../classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html',1,'BalloonParty::Game::Upgrades']]]
 ];

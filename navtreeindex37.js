@@ -1,5 +1,10 @@
 var NAVTREEINDEX37 =
 {
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html":[6,0,0,3,3,6],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a1a4f061bf5a87ed56f46f3817e5d58ed":[5,0,0,3,3,6,1],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a1a4f061bf5a87ed56f46f3817e5d58ed":[6,0,0,3,3,6,1],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[5,0,0,3,3,6,0],
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[6,0,0,3,3,6,0],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html":[5,0,0,3,4,0],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html":[6,0,0,3,4,0],
 "classBalloonParty_1_1Configuration_1_1Editor_1_1AimFanSceneOverlay.html#a08253cb3aeb0582557c36c7e82f75ca8":[5,0,0,3,4,0,6],
@@ -244,10 +249,5 @@ var NAVTREEINDEX37 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a171fa1e318ebfe9e34bad992eea703d8":[6,0,0,3,5,1,30],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a17979d3a56d31ad521469733ca5af838":[5,0,0,3,5,1,34],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a17979d3a56d31ad521469733ca5af838":[6,0,0,3,5,1,34],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a1906e8e36aa96ad6a23273d9c255182c":[5,0,0,3,5,1,55],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a1906e8e36aa96ad6a23273d9c255182c":[6,0,0,3,5,1,55],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a195620590595e0a25be7f436f7ca3c77":[5,0,0,3,5,1,1],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a195620590595e0a25be7f436f7ca3c77":[6,0,0,3,5,1,1],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a1a0824ad52b4a0525246be3a636bc636":[5,0,0,3,5,1,10],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a1a0824ad52b4a0525246be3a636bc636":[6,0,0,3,5,1,10]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1BushSettings.html#a1906e8e36aa96ad6a23273d9c255182c":[5,0,0,3,5,1,55]
 };

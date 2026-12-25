@@ -1,5 +1,10 @@
 var NAVTREEINDEX21 =
 {
+"classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ac4801c355d0ef1ce03aaf6205b4f21f8":[6,0,0,1,3,1,18],
+"classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ac5252c16779d383ca0444aeb1fc3af6c":[5,0,0,1,3,1,29],
+"classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ac5252c16779d383ca0444aeb1fc3af6c":[6,0,0,1,3,1,29],
+"classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ac5844cff28277dcd232cfabf6304f1b1":[5,0,0,1,3,1,11],
+"classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ac5844cff28277dcd232cfabf6304f1b1":[6,0,0,1,3,1,11],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ae3143e145987904aaaae4b179057d9fd":[5,0,0,1,3,1,23],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#ae3143e145987904aaaae4b179057d9fd":[6,0,0,1,3,1,23],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1DiscoWave.html#afa864778c23951bf80bb9b2d1f8ef868":[5,0,0,1,3,1,33],
@@ -244,10 +249,5 @@ var NAVTREEINDEX21 =
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a865038994d540bffdbf72d7547100bc0":[6,0,0,1,3,11,7],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a876d8f4d17060d4d07ddc7aa7591fc2e":[5,0,0,1,3,11,0],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a876d8f4d17060d4d07ddc7aa7591fc2e":[6,0,0,1,3,11,0],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a8ea10dbd02d8b3df8104d649102f3239":[5,0,0,1,3,11,5],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a8ea10dbd02d8b3df8104d649102f3239":[6,0,0,1,3,11,5],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a9b378d21b02e7a869190225ba253d063":[5,0,0,1,3,11,8],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a9b378d21b02e7a869190225ba253d063":[6,0,0,1,3,11,8],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#aa1eb4170cbad0641db22ee0d330bc31b":[5,0,0,1,3,11,2],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#aa1eb4170cbad0641db22ee0d330bc31b":[6,0,0,1,3,11,2]
+"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a8ea10dbd02d8b3df8104d649102f3239":[5,0,0,1,3,11,5]
 };

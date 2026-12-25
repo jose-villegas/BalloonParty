@@ -1,5 +1,10 @@
 var NAVTREEINDEX36 =
 {
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a7f7d38f3b620cea8e42126b2b18f75a4":[6,0,0,3,2,0,34],
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a7fcf37c3a3a4f0a43fae6faee5a93c73":[5,0,0,3,2,0,42],
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a7fcf37c3a3a4f0a43fae6faee5a93c73":[6,0,0,3,2,0,42],
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a80b6151ca92f971135212ec49d962832":[5,0,0,3,2,0,102],
+"classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a80b6151ca92f971135212ec49d962832":[6,0,0,3,2,0,102],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83d012ff6fecff22d7fd54eb2f0f01ef":[5,0,0,3,2,0,117],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83d012ff6fecff22d7fd54eb2f0f01ef":[6,0,0,3,2,0,117],
 "classBalloonParty_1_1Configuration_1_1CardReveal_1_1CardRevealSettings.html#a83f20eab18c0bbd19eb5cd3c2eaa9569":[5,0,0,3,2,0,50],
@@ -244,10 +249,5 @@ var NAVTREEINDEX36 =
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#aefc3899a263a24d5fbe7d033c761d6d6":[6,0,0,3,3,5,7],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#afecd85de1e5ecb99fb3e94da8f518ce4":[5,0,0,3,3,5,13],
 "classBalloonParty_1_1Configuration_1_1Cinematics_1_1LevelAscendSettings.html#afecd85de1e5ecb99fb3e94da8f518ce4":[6,0,0,3,3,5,13],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html":[5,0,0,3,3,6],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html":[6,0,0,3,3,6],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a1a4f061bf5a87ed56f46f3817e5d58ed":[5,0,0,3,3,6,1],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a1a4f061bf5a87ed56f46f3817e5d58ed":[6,0,0,3,3,6,1],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[5,0,0,3,3,6,0],
-"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html#a6d1c159d64ca314b71dedaab5ed984c2":[6,0,0,3,3,6,0]
+"classBalloonParty_1_1Configuration_1_1Cinematics_1_1TrackedTrailSettings.html":[5,0,0,3,3,6]
 };

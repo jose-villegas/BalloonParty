@@ -1,5 +1,10 @@
 var NAVTREEINDEX41 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a1e96b957a9e88008b86cdb6384200ce5":[6,0,0,3,5,32,6],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a2103cd5c737242f7963dff057b9367cc":[5,0,0,3,5,32,18],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a2103cd5c737242f7963dff057b9367cc":[6,0,0,3,5,32,18],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a3097b29548537478c30285167d903500":[5,0,0,3,5,32,10],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a3097b29548537478c30285167d903500":[6,0,0,3,5,32,10],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a34cfc5a8c0ed2a2659a25f8dbacfc911":[5,0,0,3,5,32,12],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a34cfc5a8c0ed2a2659a25f8dbacfc911":[6,0,0,3,5,32,12],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#a3d3fdf86b32e9d6be209e99e95c5a92a":[5,0,0,3,5,32,1],
@@ -244,10 +249,5 @@ var NAVTREEINDEX41 =
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a0b78afa5b3e3a85fbc1db760d8ef3508":[6,0,0,3,17,17],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a0d2417906db50eb205285f49119ffc25":[5,0,0,3,17,6],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a0d2417906db50eb205285f49119ffc25":[6,0,0,3,17,6],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1284fb75fbfbf98645872dc7aa27fef5":[5,0,0,3,17,7],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1284fb75fbfbf98645872dc7aa27fef5":[6,0,0,3,17,7],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a166e9fb8f6cac86ccb8bc0fa6e429871":[5,0,0,3,17,15],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a166e9fb8f6cac86ccb8bc0fa6e429871":[6,0,0,3,17,15],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1cf81e610181387c2dc998aaac1d3e1a":[5,0,0,3,17,2],
-"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1cf81e610181387c2dc998aaac1d3e1a":[6,0,0,3,17,2]
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1284fb75fbfbf98645872dc7aa27fef5":[5,0,0,3,17,7]
 };

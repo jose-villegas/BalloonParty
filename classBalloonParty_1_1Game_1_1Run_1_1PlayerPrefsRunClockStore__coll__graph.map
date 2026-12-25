@@ -1,7 +1,9 @@
 <map id="BalloonParty.Game.Run.PlayerPrefsRunClockStore" name="BalloonParty.Game.Run.PlayerPrefsRunClockStore">
-<area shape="rect" id="Node000001" title="IRunClockStore as one PlayerPrefs string, seed:seconds." alt="" coords="87,98,306,143"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClockStore.html" title="Where the run clock is kept during a level, between the run&#39;s level&#45;boundary saves,..." alt="" coords="5,5,212,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,59,178,98,173,98,139,64"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="236,14,333,42"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="264,52,219,100,216,95,259,54"/>
+<area shape="rect" id="Node000001" title="IRunClockStore as one PlayerPrefs string, seed:seconds." alt="" coords="324,65,542,110"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunClockStore.html" title="Where the run clock is kept during a level, between the run&#39;s level&#45;boundary saves,..." alt="" coords="15,5,222,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,48,326,66,321,68,237,53"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="70,74,167,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,85,325,86,321,89,183,90"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IDevicePrefs.html" title="The device&#39;s PlayerPrefs, for the player&#39;s progress: the saved run and its clock, and the keys builds..." alt="" coords="5,125,232,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="246,121,326,108,320,109,247,126"/>
 </map>

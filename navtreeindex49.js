@@ -1,5 +1,10 @@
 var NAVTREEINDEX49 =
 {
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2fca25645ebb435b8d4734a2c2201a4e":[6,0,0,3,43,3],
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a3e9c3e275d68511f7ceaa6b8064c59eb":[5,0,0,3,43,15],
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a3e9c3e275d68511f7ceaa6b8064c59eb":[6,0,0,3,43,15],
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a404c3c2f99b05e95c9ef38db9a0080bc":[5,0,0,3,43,0],
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a404c3c2f99b05e95c9ef38db9a0080bc":[6,0,0,3,43,0],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a42bfd9ab54ab54fff98f427c0549fc29":[5,0,0,3,43,11],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a42bfd9ab54ab54fff98f427c0549fc29":[6,0,0,3,43,11],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a47c27fb7212dde51b6c8ecede9b7ffd5":[5,0,0,3,43,14],
@@ -244,10 +249,5 @@ var NAVTREEINDEX49 =
 "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#ae8cf80c4c9c7e04ab8a07e29c709c13a":[6,0,0,4,6,25],
 "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#aee2dfb0a9f042df58b6bac35f181d1b3":[5,0,0,4,6,29],
 "classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#aee2dfb0a9f042df58b6bac35f181d1b3":[6,0,0,4,6,29],
-"classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af0456f3ece47d05d96279d824ba873e1":[5,0,0,4,6,8],
-"classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af0456f3ece47d05d96279d824ba873e1":[6,0,0,4,6,8],
-"classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af82012d8392a6150c20da7366903d8c1":[5,0,0,4,6,19],
-"classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af82012d8392a6150c20da7366903d8c1":[6,0,0,4,6,19],
-"classBalloonParty_1_1Display_1_1EffectsClearingStamper.html":[5,0,0,4,7],
-"classBalloonParty_1_1Display_1_1EffectsClearingStamper.html":[6,0,0,4,7]
+"classBalloonParty_1_1Display_1_1EffectsClearingMaskView.html#af0456f3ece47d05d96279d824ba873e1":[5,0,0,4,6,8]
 };

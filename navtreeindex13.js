@@ -1,5 +1,10 @@
 var NAVTREEINDEX13 =
 {
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a7c4a1f91d03408862ffb672b16807b3d":[6,0,0,1,0,17,21],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a7f150661c0f3233a6eccd6d6bbd47913":[5,0,0,1,0,17,18],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a7f150661c0f3233a6eccd6d6bbd47913":[6,0,0,1,0,17,18],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a83f514546f366ccf37a5578f905fdd9d":[5,0,0,1,0,17,7],
+"classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a83f514546f366ccf37a5578f905fdd9d":[6,0,0,1,0,17,7],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a86f7d4ffe35ac575987e2ac1aa1cd7c7":[5,0,0,1,0,17,17],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a86f7d4ffe35ac575987e2ac1aa1cd7c7":[6,0,0,1,0,17,17],
 "classBalloonParty_1_1Balloon_1_1Controller_1_1RipeBubbleBurst.html#a8ecb484d104aa68fdfd321fa269b773b":[5,0,0,1,0,17,5],
@@ -244,10 +249,5 @@ var NAVTREEINDEX13 =
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a11f199363390bbf5e897c28b4b5febc2":[6,0,0,1,1,4,1],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a3150f155ac44b6ab152f8a9364ab5313":[5,0,0,1,1,4,0],
 "classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a3150f155ac44b6ab152f8a9364ab5313":[6,0,0,1,1,4,0],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a7f6d97689d49880913d421259a94dc25":[5,0,0,1,1,4,2],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a7f6d97689d49880913d421259a94dc25":[6,0,0,1,1,4,2],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html":[5,0,0,1,1,5],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html":[6,0,0,1,1,5],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a01b77e0e3cbbab2fcbba65831ce2e930":[5,0,0,1,1,5,59],
-"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner.html#a01b77e0e3cbbab2fcbba65831ce2e930":[6,0,0,1,1,5,59]
+"classBalloonParty_1_1Balloon_1_1Formation_1_1FormationMoves.html#a7f6d97689d49880913d421259a94dc25":[5,0,0,1,1,4,2]
 };

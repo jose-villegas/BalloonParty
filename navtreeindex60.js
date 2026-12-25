@@ -1,5 +1,10 @@
 var NAVTREEINDEX60 =
 {
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#a6cce0f79d9b88574a69cb9b6091667a2":[6,0,0,5,44,8],
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#a94cdd84b1f633b10d41717e00dfed545":[5,0,0,5,44,0],
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#a94cdd84b1f633b10d41717e00dfed545":[6,0,0,5,44,0],
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#aa2cc758c14186e7270faaaff4b6da5dc":[5,0,0,5,44,4],
+"classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#aa2cc758c14186e7270faaaff4b6da5dc":[6,0,0,5,44,4],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#acd1c7f9e7df6527c8fdc3b0eeb22a3a5":[5,0,0,5,44,6],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#acd1c7f9e7df6527c8fdc3b0eeb22a3a5":[6,0,0,5,44,6],
 "classBalloonParty_1_1Editor_1_1PencilFontBuilder.html#ad26d7b13636ec15f11da60d2e4f09e5a":[5,0,0,5,44,9],
@@ -244,10 +249,5 @@ var NAVTREEINDEX60 =
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa3714911632346251270f4c0567fb21e":[6,0,0,5,50,23],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa4eb25cded02b428828921107bd27d87":[5,0,0,5,50,25],
 "classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa4eb25cded02b428828921107bd27d87":[6,0,0,5,50,25],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa8869738240d510909004126022f45e5":[5,0,0,5,50,2],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa8869738240d510909004126022f45e5":[6,0,0,5,50,2],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ab1fb6dcdbc51fa3aa86d684b0f7f66d7":[5,0,0,5,50,21],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ab1fb6dcdbc51fa3aa86d684b0f7f66d7":[6,0,0,5,50,21],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ac145066ae0876a0a3bc3acf4edb96f44":[5,0,0,5,50,3],
-"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#ac145066ae0876a0a3bc3acf4edb96f44":[6,0,0,5,50,3]
+"classBalloonParty_1_1Editor_1_1ScoreboardBuilder.html#aa8869738240d510909004126022f45e5":[5,0,0,5,50,2]
 };

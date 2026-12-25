@@ -11,10 +11,10 @@
 <!-- Node0 -->
 <g id="Node000000" class="node">
 <title>Node0</title>
-<g id="a_Node000000"><a xlink:href="classBalloonParty_1_1Projectile_1_1Controller_1_1PierceWake.html" target="_top" xlink:title="What a piercing shot in flight (a Snipe lance, or a cruise&#45;earned pierce: the same state on the shot)...">
+<g id="a_Node000000"><a xlink:href="structBalloonParty_1_1Projectile_1_1Controller_1_1CapCut.html" target="_top" xlink:title="One cap a lance cut (a meadow mushroom&#39;s) that ProjectileMotionResolver resolved during a fixed step.">
 <polygon fill="white" stroke="#666666" points="127.75,-33.5 0,-33.5 0,0 127.75,0 127.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Projectile.</text>
-<text xml:space="preserve" text-anchor="middle" x="63.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Controller.PierceWake</text>
+<text xml:space="preserve" text-anchor="middle" x="63.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">Controller.CapCut</text>
 </a>
 </g>
 </g>

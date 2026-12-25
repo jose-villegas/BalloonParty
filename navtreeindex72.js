@@ -1,5 +1,10 @@
 var NAVTREEINDEX72 =
 {
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LeaderboardSample.html#adf47f03f69f21f5bb7622beb530baca5":[6,0,0,6,7,3,0],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html":[5,0,0,6,7,4],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html":[6,0,0,6,7,4],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a159321e8113a4e46e7799ef5f14dbff3":[5,0,0,6,7,4,7],
+"classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a159321e8113a4e46e7799ef5f14dbff3":[6,0,0,6,7,4,7],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a485003edeeb534b527624dbbaeddf6c0":[5,0,0,6,7,4,3],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a485003edeeb534b527624dbbaeddf6c0":[6,0,0,6,7,4,3],
 "classBalloonParty_1_1Game_1_1Leaderboard_1_1LevelReachedSubmitter.html#a5d6dd2184ba618efcd6503dd71456dc7":[5,0,0,6,7,4,6],
@@ -244,10 +249,5 @@ var NAVTREEINDEX72 =
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a64bdbc61147c78df68cc2a2806792f71":[6,0,0,6,8,6,2],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a6674f69ec3b1b24295bd5901a0cce34e":[5,0,0,6,8,6,25],
 "classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a6674f69ec3b1b24295bd5901a0cce34e":[6,0,0,6,8,6,25],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a69a18af018a86b7353d3649f32584953":[5,0,0,6,8,6,62],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a69a18af018a86b7353d3649f32584953":[6,0,0,6,8,6,62],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a6ab02096eed2ae996bba447129e8f725":[5,0,0,6,8,6,33],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a6ab02096eed2ae996bba447129e8f725":[6,0,0,6,8,6,33],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a72148a10018f547b54ab58f0f2c30459":[5,0,0,6,8,6,63],
-"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a72148a10018f547b54ab58f0f2c30459":[6,0,0,6,8,6,63]
+"classBalloonParty_1_1Game_1_1Level_1_1LevelController.html#a69a18af018a86b7353d3649f32584953":[5,0,0,6,8,6,62]
 };

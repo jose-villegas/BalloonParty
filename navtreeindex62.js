@@ -1,5 +1,10 @@
 var NAVTREEINDEX62 =
 {
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor.html#afc7ddadae169e4c401a2e57e5e234554":[6,0,0,5,5,2,8],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html":[5,0,0,5,5,2,0],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html":[6,0,0,5,5,2,0],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a4718555ae7b469eae14fbe868708cee4":[5,0,0,5,5,2,0,0],
+"classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a4718555ae7b469eae14fbe868708cee4":[6,0,0,5,5,2,0,0],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a99ed1d1fc4bdb4229574432dc486267d":[5,0,0,5,5,2,0,2],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#a99ed1d1fc4bdb4229574432dc486267d":[6,0,0,5,5,2,0,2],
 "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html#aae833b457d81eecd1e1d46741ed755f4":[5,0,0,5,5,2,0,1],
@@ -244,10 +249,5 @@ var NAVTREEINDEX62 =
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#a9dbe93f79d445e7b5ac3b56f929229fb":[6,0,0,5,8,0,0],
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aab7e54a09896590d40ceff0aa0d31a8c":[5,0,0,5,8,0,11],
 "classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aab7e54a09896590d40ceff0aa0d31a8c":[6,0,0,5,8,0,11],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aad25cb6da9977adca34a7abbcc5d3248":[5,0,0,5,8,0,3],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aad25cb6da9977adca34a7abbcc5d3248":[6,0,0,5,8,0,3],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#ac5fbfa0bf68cacbb7a3dc05f79ae418d":[5,0,0,5,8,0,4],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#ac5fbfa0bf68cacbb7a3dc05f79ae418d":[6,0,0,5,8,0,4],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#acdc4dfca7ebcd532b5df3f6819e1cd17":[5,0,0,5,8,0,12],
-"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#acdc4dfca7ebcd532b5df3f6819e1cd17":[6,0,0,5,8,0,12]
+"classBalloonParty_1_1Editor_1_1SpriteCombine_1_1SpriteLayerCombinerEditor.html#aad25cb6da9977adca34a7abbcc5d3248":[5,0,0,5,8,0,3]
 };

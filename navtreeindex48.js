@@ -1,5 +1,10 @@
 var NAVTREEINDEX48 =
 {
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa08170999befa50776186aeb19d30921":[6,0,0,3,35,20],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa12f42883b247ee14cc0aaf555b1a834":[5,0,0,3,35,38],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa12f42883b247ee14cc0aaf555b1a834":[6,0,0,3,35,38],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[5,0,0,3,35,50],
+"classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa23bd7f3d6c9361c919e050dc3b30eac":[6,0,0,3,35,50],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa52728e1d153c357e9b8611c675d7909":[5,0,0,3,35,46],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa52728e1d153c357e9b8611c675d7909":[6,0,0,3,35,46],
 "classBalloonParty_1_1Configuration_1_1ProjectileFlightConfig.html#aa649da7b28f6a6689b2396ec50233b62":[5,0,0,3,35,62],
@@ -244,10 +249,5 @@ var NAVTREEINDEX48 =
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a09990f79125152cc8f68ff52bbd7b3e8":[6,0,0,3,43,1],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2d6b1990189ae2d092c0034f9550785a":[5,0,0,3,43,10],
 "classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2d6b1990189ae2d092c0034f9550785a":[6,0,0,3,43,10],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2fca25645ebb435b8d4734a2c2201a4e":[5,0,0,3,43,3],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2fca25645ebb435b8d4734a2c2201a4e":[6,0,0,3,43,3],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a3e9c3e275d68511f7ceaa6b8064c59eb":[5,0,0,3,43,15],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a3e9c3e275d68511f7ceaa6b8064c59eb":[6,0,0,3,43,15],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a404c3c2f99b05e95c9ef38db9a0080bc":[5,0,0,3,43,0],
-"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a404c3c2f99b05e95c9ef38db9a0080bc":[6,0,0,3,43,0]
+"classBalloonParty_1_1Configuration_1_1UpgradeCardSettings.html#a2fca25645ebb435b8d4734a2c2201a4e":[5,0,0,3,43,3]
 };

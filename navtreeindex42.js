@@ -1,5 +1,10 @@
 var NAVTREEINDEX42 =
 {
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1284fb75fbfbf98645872dc7aa27fef5":[6,0,0,3,17,7],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a166e9fb8f6cac86ccb8bc0fa6e429871":[5,0,0,3,17,15],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a166e9fb8f6cac86ccb8bc0fa6e429871":[6,0,0,3,17,15],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1cf81e610181387c2dc998aaac1d3e1a":[5,0,0,3,17,2],
+"classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a1cf81e610181387c2dc998aaac1d3e1a":[6,0,0,3,17,2],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a2881419c278fa5ae8b58d9bc44a05b36":[5,0,0,3,17,4],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a2881419c278fa5ae8b58d9bc44a05b36":[6,0,0,3,17,4],
 "classBalloonParty_1_1Configuration_1_1GraphicsQualitySettings.html#a4196d00a8271cbecc21971525b299f03":[5,0,0,3,17,26],
@@ -244,10 +249,5 @@ var NAVTREEINDEX42 =
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ab5bbf476f364e79bc0e3d2ed425f5388":[6,0,0,3,7,4,29],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac2a591580d5d72fe52b96e900a814d55":[5,0,0,3,7,4,17],
 "classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac2a591580d5d72fe52b96e900a814d55":[6,0,0,3,7,4,17],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac6bbcf8916acf003d69db896967cd5b8":[5,0,0,3,7,4,4],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac6bbcf8916acf003d69db896967cd5b8":[6,0,0,3,7,4,4],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac7d3eb7cf46c681e9da101f08a3d2425":[5,0,0,3,7,4,2],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac7d3eb7cf46c681e9da101f08a3d2425":[6,0,0,3,7,4,2],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#accddc717a6e56836f75b11338e1f7f6d":[5,0,0,3,7,4,21],
-"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#accddc717a6e56836f75b11338e1f7f6d":[6,0,0,3,7,4,21]
+"classBalloonParty_1_1Configuration_1_1HeadsUp_1_1HeadsUpStyleSettings.html#ac6bbcf8916acf003d69db896967cd5b8":[5,0,0,3,7,4,4]
 };
