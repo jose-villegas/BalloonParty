@@ -132,21 +132,26 @@ namespace BalloonParty.Tests.ShotSolver
             Assert.AreEqual(1, result.LongestRicochetRun);
         }
 
-        [Test]
-        public void Simulate_BubbleCluster_PassesTheShotThroughAndScoresWhatItHeldEachHit()
+        [TestCase(1)]
+        [TestCase(3)]
+        [TestCase(7)]
+        public void Simulate_BubbleCluster_PassesTheShotThroughAndScoresWhatItHeldEachHit(int multiplier)
         {
             // Fired dead-centre at a 3-bubble cluster between two walls: each surviving hit lets the shot fly on
             // unbent to the far wall and back, and the third hit pops it. Every hit scores the bubbles it held,
-            // flat, as the game's cluster does: 3, then 2, then 1.
+            // as the game's cluster does: 3, then 2, then 1, each with the same foil multiplier.
             var walls = new Vector4(5f, 1000f, -1f, -1000f);
-            var board = new[] { ShotBalloonSnapshot.ForBubbleClusterTarget(new Vector2(0f, 2f), 0.3f, 3) };
+            var board = new[]
+            {
+                ShotBalloonSnapshot.ForBubbleClusterTarget(new Vector2(0f, 2f), 0.3f, 3, multiplier: multiplier)
+            };
             var workingSet = new ShotBalloonState[board.Length];
 
             var result = ShotSimulator.Simulate(
                 board, walls, Vector2.zero, Vector2.up, startingShields: 3, projectileContactRadius: 0f,
                 workingSet: workingSet, rippleDamage: 1);
 
-            Assert.AreEqual(3 + 2 + 1, result.RawScore);
+            Assert.AreEqual((3 + 2 + 1) * multiplier, result.RawScore);
             Assert.AreEqual(1, result.Pops);
             Assert.AreEqual(1, result.ToughsCleared, "only the pop clears it");
             Assert.AreEqual(5, result.Events, "pass, top wall, pass, bottom wall, pop");

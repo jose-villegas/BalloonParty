@@ -20,7 +20,7 @@ namespace BalloonParty.Shared.Extensions
         internal static string GetImpactColorId(this IBalloonModel model)
         {
             return model.TypeName is BalloonType.Unbreakable or BalloonType.Golden or BalloonType.Disco
-                or BalloonType.Nuke
+                or BalloonType.Nuke or BalloonType.LuckyWrap
                 ? GamePalette.SparksColorId
                 : GamePalette.ToughColorId;
         }
@@ -36,7 +36,7 @@ namespace BalloonParty.Shared.Extensions
             }
 
             var isHeavy = model.TypeName is BalloonType.Tough or BalloonType.Unbreakable or BalloonType.Golden
-                          or BalloonType.Disco or BalloonType.Nuke;
+                          or BalloonType.Disco or BalloonType.Nuke or BalloonType.LuckyWrap;
             return isHeavy ? model.GetImpactColorId() : color;
         }
 

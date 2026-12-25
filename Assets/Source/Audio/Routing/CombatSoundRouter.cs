@@ -220,9 +220,13 @@ namespace BalloonParty.Audio.Routing
                 return;
             }
 
-            var popId = message.Actor is IBalloonModel balloon
-                ? PopSoundFor(balloon.TypeName)
-                : GameSoundId.BalloonPop;
+            var popId = message.Actor switch
+            {
+                BalloonModel { Wrap: WrapTier.Gold } => GameSoundId.BalloonPopGold,
+                BalloonModel { Wrap: WrapTier.Silver } => GameSoundId.BalloonPopSilver,
+                IBalloonModel balloon => PopSoundFor(balloon.TypeName),
+                _ => GameSoundId.BalloonPop
+            };
 
             if (popId == GameSoundId.BalloonPop && message.Actor is IHasColor colored)
             {
@@ -308,6 +312,7 @@ namespace BalloonParty.Audio.Routing
                 BalloonType.Unbreakable => GameSoundId.BalloonDeflectUnbreakable,
                 BalloonType.Golden => GameSoundId.BalloonDeflectGolden,
                 BalloonType.Disco => GameSoundId.BalloonDeflectDisco,
+                BalloonType.LuckyWrap => GameSoundId.BalloonDeflectGolden,
                 BalloonType.Nuke => GameSoundId.BalloonDeflectNuke,
                 _ => GameSoundId.BalloonDeflect,
             };

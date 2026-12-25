@@ -10,11 +10,23 @@ using UnityEngine;
 
 namespace BalloonParty.Balloon.Model
 {
+    internal enum WrapTier
+    {
+        None,
+        Silver,
+        Gold
+    }
+
     internal abstract class BalloonModelBase :
         IWriteableBalloonModel, IPressureMovable, IBalanceInfluence, IBalanceBiasSource, IBalanceAnchor,
         IWriteableCoverHost
     {
+        private readonly int _basePoints;
+
         public BalloonType TypeName { get; }
+        public int ScoreValue => _basePoints * WrapMultiplier;
+        internal WrapTier Wrap { get; private set; }
+        internal int WrapMultiplier { get; private set; } = 1;
         public int RegistryHandle { get; set; } = -1;
         public int MaxBalanceSteps { get; }
         public float MoveSpeed { get; }
@@ -67,6 +79,7 @@ namespace BalloonParty.Balloon.Model
         protected BalloonModelBase(BalloonModelConfig config)
         {
             TypeName = config.TypeName;
+            _basePoints = config.ScoreValue;
             MaxHitPoints = config.HitsToPop;
             HitsRemaining = new ReactiveProperty<int>(config.HitsToPop);
             MaxBalanceSteps = config.MaxBalanceSteps;
@@ -74,6 +87,18 @@ namespace BalloonParty.Balloon.Model
             BalancePriority = config.BalancePriority;
             DirectBalanceMotion = config.DirectBalanceMotion;
             OmnidirectionalBalance = config.OmnidirectionalBalance;
+        }
+
+        internal bool TryWrap(WrapTier tier, int multiplier)
+        {
+            if (this is not IHasScore || tier <= Wrap)
+            {
+                return false;
+            }
+
+            Wrap = tier;
+            WrapMultiplier = multiplier;
+            return true;
         }
 
         public void SetHeldByCover(bool held)

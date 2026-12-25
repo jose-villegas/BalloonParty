@@ -26,6 +26,21 @@ namespace BalloonParty.Configuration.Balloons
                  "the wave. 0 turns it off.")]
         [SerializeField] [Min(0)] private int _rainbowLines = 3;
 
+        [SerializeField] private RingLightSettings _ringLight = new();
+
+        [Header("Spiral")]
+        [Tooltip("Switch off to use the continuous white ring.")]
+        [SerializeField] private bool _spiral = true;
+        [SerializeField, Range(3, 32)] private int _beadCount = 12;
+        [SerializeField, Min(0.01f)] private float _beadRadius = 0.095f;
+        [Tooltip("Initial turns per world unit. Negative values reverse the spiral.")]
+        [SerializeField, Range(-0.5f, 0.5f)] private float _turnsPerUnit = 0.145f;
+        [Tooltip("How quickly the rotation slows with radius. Zero keeps a constant pitch.")]
+        [SerializeField, Range(0f, 1f)] private float _periodGrowth = 0.18f;
+        [Tooltip("Seconds each light leaves behind it. The trail shortens as the wave slows. Zero disables it.")]
+        [SerializeField, Range(0f, 0.5f)] private float _trailSeconds = 0.16f;
+
+        [Header("Drawing")]
         [Tooltip("The disc's material (BalloonParty/Sprite/DiscoWave), which holds its edge and wash. Required: " +
                  "with none the wave paints the board but draws nothing.")]
         [SerializeField] private Material _discMaterial;
@@ -42,6 +57,13 @@ namespace BalloonParty.Configuration.Balloons
         public NudgeOverride[] NudgeOverrides => _nudgeOverrides;
         public float BurstScale => _burstScale;
         public int RainbowLines => _rainbowLines;
+        public RingLightSettings RingLight => _ringLight;
+        public bool Spiral => _spiral;
+        public int BeadCount => _beadCount;
+        public float BeadRadius => _beadRadius;
+        public float TurnsPerUnit => _turnsPerUnit;
+        public float PeriodGrowth => _periodGrowth;
+        public float TrailSeconds => _trailSeconds;
         public Material DiscMaterial => _discMaterial;
         public string SortingLayerName => _sortingLayerName;
         public int SortingOrder => _sortingOrder;

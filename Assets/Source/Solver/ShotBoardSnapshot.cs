@@ -215,10 +215,11 @@ namespace BalloonParty.Solver
         /// <paramref name="ripe" /> one bursts whole on any damaging hit and ripples into the balloons round it. Mirrors
         /// <c>BubbleClusterModel</c>.</summary>
         public static ShotBalloonSnapshot ForBubbleClusterTarget(
-            Vector2 position, float radius, int bubbles, BalanceProfile? balance = null, bool ripe = false)
+            Vector2 position, float radius, int bubbles, BalanceProfile? balance = null, bool ripe = false,
+            int multiplier = 1)
         {
             return new ShotBalloonSnapshot(
-                position, radius, bubbles, bubbles, new ColorProfile(null, false, true), balance,
+                position, radius, bubbles * multiplier, bubbles, new ColorProfile(null, false, true), balance,
                 ShotContactKind.PassThrough, null, null, ripe: ripe);
         }
 
@@ -287,7 +288,7 @@ namespace BalloonParty.Solver
         /// (<c>int.MaxValue</c>, so a pierce plows it and the discharge pops it), and scoreless. Item effects treat
         /// it as an unbreakable: a piercing one (a bomb's blast, a laser) pops it, plain damage never wears it
         /// down. Mirrors <c>PlatedBalloonModel</c>.</summary>
-        private static ShotBalloonSnapshot ForPlatedTarget(
+        internal static ShotBalloonSnapshot ForPlatedTarget(
             Vector2 position, float radius, BalanceProfile? balance, ShotRewardKind reward)
         {
             return new ShotBalloonSnapshot(
@@ -309,6 +310,7 @@ namespace BalloonParty.Solver
         public float Radius;
         public string ColorId;
         public int ScoreValue;
+        public int BubbleMultiplier;
         public int HitsRemaining;
         public Vector2Int SlotIndex;
         public ShotContactKind ContactKind;
@@ -338,6 +340,8 @@ namespace BalloonParty.Solver
             Radius = snapshot.Radius;
             ColorId = snapshot.ColorId;
             ScoreValue = snapshot.ScoreValue;
+            BubbleMultiplier = snapshot.ContactKind == ShotContactKind.PassThrough && snapshot.HitsRemaining > 0
+                ? System.Math.Max(1, snapshot.ScoreValue / snapshot.HitsRemaining) : 1;
             HitsRemaining = snapshot.HitsRemaining;
             SlotIndex = snapshot.Balance?.SlotIndex ?? snapshot.StaticSlotIndex ?? default;
             ContactKind = snapshot.ContactKind;

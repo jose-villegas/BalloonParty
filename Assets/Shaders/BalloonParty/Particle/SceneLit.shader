@@ -10,6 +10,7 @@ Shader "BalloonParty/Particle/SceneLit"
     {
         _MainTex ("Texture", 2D) = "white" {}
         _Color ("Tint", Color) = (1, 1, 1, 1)
+        [Toggle(_LOOSE_FOIL)] _LooseFoil ("Follow disturbance field", Float) = 0
 
         [Header(Scene Light)]
         // 0 = unlit (the authored colour), 1 = fully lit by the scene light. Match the balloon's material.
@@ -43,6 +44,7 @@ Shader "BalloonParty/Particle/SceneLit"
             #pragma fragment frag
             #pragma target 3.0
             #pragma multi_compile_instancing
+            #pragma shader_feature_local_vertex _LOOSE_FOIL
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
 
@@ -70,18 +72,31 @@ Shader "BalloonParty/Particle/SceneLit"
             float _LightInfluence;
             float _AmbientHue;
             float _AmbientDimming;
+            #if defined(_LOOSE_FOIL)
+            sampler2D _DisturbanceTex;
+            float2 _FieldBoundsMin, _FieldBoundsSize;
+            #endif
 
             v2f vert(appdata_t IN)
             {
                 v2f OUT;
                 UNITY_SETUP_INSTANCE_ID(IN);
                 UNITY_TRANSFER_INSTANCE_ID(IN, OUT);
-                OUT.vertex = UnityObjectToClipPos(IN.vertex);
                 OUT.uv = TRANSFORM_TEX(IN.uv, _MainTex);
                 OUT.color = IN.color * _Color;
-                // Sampled per vertex: a shard is small next to the field's texels, so its corners agree.
-                float2 worldPos = mul(unity_ObjectToWorld, IN.vertex).xy;
-                float3 tint = SceneLightTintAtLOD(worldPos) + SceneLightAmbientRegrade(_AmbientHue, _AmbientDimming);
+                float3 worldPos = mul(unity_ObjectToWorld, IN.vertex).xyz;
+                #if defined(_LOOSE_FOIL)
+                    // Each corner catches a different part of the wake as the strip tumbles.
+                    float2 fieldUV = (worldPos.xy - _FieldBoundsMin) / max(_FieldBoundsSize, .0001);
+                    if (all(fieldUV >= 0) && all(fieldUV <= 1))
+                    {
+                        worldPos.xy -= (tex2Dlod(_DisturbanceTex, float4(fieldUV, 0, 0)).gb - .5) * .55;
+                    }
+                    OUT.vertex = UnityWorldToClipPos(worldPos);
+                #else
+                    OUT.vertex = UnityObjectToClipPos(IN.vertex);
+                #endif
+                float3 tint = SceneLightTintAtLOD(worldPos.xy) + SceneLightAmbientRegrade(_AmbientHue, _AmbientDimming);
                 OUT.lightTint = lerp(float3(1.0, 1.0, 1.0), tint, _LightInfluence);
                 return OUT;
             }

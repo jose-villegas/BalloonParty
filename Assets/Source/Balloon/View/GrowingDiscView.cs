@@ -10,15 +10,14 @@ namespace BalloonParty.Balloon.View
     /// </summary>
     internal abstract class GrowingDiscView : MonoBehaviour, IGrowingDiscView
     {
-        // World units past the disc's front, so the antialiased edge never meets the quad's border.
-        private const float EdgeMargin = 0.05f;
-
         private static readonly int RadiusId = Shader.PropertyToID("_Radius");
         private static readonly int ProgressId = Shader.PropertyToID("_Progress");
 
         private Mesh _quad;
         private MeshRenderer _renderer;
-        private MaterialPropertyBlock _block;
+
+        protected MaterialPropertyBlock Block { get; private set; }
+        protected float EdgeMargin { get; set; } = 0.05f;
 
         protected virtual void OnDestroy()
         {
@@ -39,9 +38,9 @@ namespace BalloonParty.Balloon.View
         {
             var size = (radius + EdgeMargin) * 2f;
             transform.localScale = new Vector3(size, size, 1f);
-            _block.SetFloat(RadiusId, radius);
-            _block.SetFloat(ProgressId, progress);
-            _renderer.SetPropertyBlock(_block);
+            Block.SetFloat(RadiusId, radius);
+            Block.SetFloat(ProgressId, progress);
+            _renderer.SetPropertyBlock(Block);
         }
 
         public virtual void Hide()
@@ -66,7 +65,7 @@ namespace BalloonParty.Balloon.View
             _renderer.sortingLayerName = sortingLayerName;
             _renderer.sortingOrder = sortingOrder;
             _renderer.enabled = false;
-            _block = new MaterialPropertyBlock();
+            Block = new MaterialPropertyBlock();
         }
 
         private static Mesh BuildQuad(string owner)

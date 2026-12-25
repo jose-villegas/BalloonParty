@@ -6,7 +6,7 @@ using BalloonParty.Game.Level;
 namespace BalloonParty.Balloon.Reward
 {
     /// <summary>
-    ///     When one plated reward balloon (the golden balloon, the disco ball) is due, and whether one is on the board.
+    ///     When one plated reward balloon is due, and whether one is on the board.
     ///     <para>
     ///         On a purple level it rolls every few lines from <see cref="PlatedRewardTuning.PurpleAtCompletion" />, each
     ///         roll's chance the next entry of <see cref="PlatedRewardTuning.PurpleChances" />, so each further one is
@@ -26,7 +26,7 @@ namespace BalloonParty.Balloon.Reward
     ///         A level that lost that roll can still win one as it goes: each
     ///         <see cref="PlatedRewardTuning.PityEveryCompletion" /> more of it done rolls again, the first at
     ///         <see cref="PlatedRewardTuning.PityChancePerStep" />, each later one that much likelier, and a won one
-    ///         comes at once. Only the disco ball's tuning sets it.
+    ///         comes at once. Disco and Lucky Wrap share those settings.
     ///     </para>
     ///     A won roll stays due until the balloon is placed: a line with no room for it passes it on.
     /// </summary>

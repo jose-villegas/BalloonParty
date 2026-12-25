@@ -34,10 +34,8 @@ namespace BalloonParty.Tests.Configuration
                     new BalloonContentEntry(BalloonType.Simple, ContentRole.Threat, 1, 0, ContentWeightRamp.Flat(1f, 1f)),
                     new BalloonContentEntry(BalloonType.Tough, ContentRole.Threat, 1, 1, ContentWeightRamp.Flat(0.7f, 2f), toughCount),
                     new BalloonContentEntry(BalloonType.Rainbow, ContentRole.Aid, 2, 0, ContentWeightRamp.Flat(0.15f, 0.35f)),
-                    new BalloonContentEntry(BalloonType.SimpleSilver, ContentRole.Aid, 4, 1, new ContentWeightRamp(0.1f, 1f, 0.1f, 1f, 0, 1f)),
                     new BalloonContentEntry(BalloonType.Unbreakable, ContentRole.Threat, 5, 2, ContentWeightRamp.Flat(1f, 2f)),
                     new BalloonContentEntry(BalloonType.Tougher, ContentRole.Threat, 6, 2, ContentWeightRamp.Flat(1f, 1f)),
-                    new BalloonContentEntry(BalloonType.SimpleGold, ContentRole.Aid, 7, 1, new ContentWeightRamp(0.05f, 0.4f, 0.05f, 0.4f, 0, 0.7f)),
                     new BalloonContentEntry(BalloonType.BubbleCluster, ContentRole.Threat, 16, 2, ContentWeightRamp.Flat(0.1f, 0.1f)),
                 },
                 items: new[]

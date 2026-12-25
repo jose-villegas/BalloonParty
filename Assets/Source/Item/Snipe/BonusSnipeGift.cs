@@ -96,7 +96,7 @@ namespace BalloonParty.Item.Snipe
         private void OnHit(ActorHitMessage message)
         {
             if (RewardBalloonPop.TryGet(message, out var balloon)
-                && balloon.TypeName is BalloonType.Golden or BalloonType.Disco)
+                && balloon.TypeName is BalloonType.Golden or BalloonType.Disco or BalloonType.LuckyWrap)
             {
                 _poppedOnLevel = _level.Level;
             }

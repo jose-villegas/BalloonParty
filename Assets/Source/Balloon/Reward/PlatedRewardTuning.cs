@@ -5,7 +5,7 @@ namespace BalloonParty.Balloon.Reward
 {
     /// <summary>
     ///     One plated reward balloon's schedule, read from <see cref="IRewardBalloonSettings" /> each time it is asked,
-    ///     so a value tuned in the inspector applies on the next line. The golden balloon and the disco ball share the
+    ///     so a value tuned in the inspector applies on the next line. Golden, Disco and Lucky Wrap share the
     ///     rules (<see cref="PlatedRewardSchedule" />) and differ only in these numbers.
     /// </summary>
     internal readonly struct PlatedRewardTuning
@@ -55,6 +55,16 @@ namespace BalloonParty.Balloon.Reward
                 settings.OrdinaryDiscoEveryLevels, settings.OrdinaryDiscoChance, settings.DiscoAtCompletion,
                 settings.SureDiscoLevel, settings.SureDiscoAtCompletion, settings.PurpleDiscoAtCompletion,
                 settings.PurpleDiscoChances, settings.OrdinaryChanceHalvedAfterLevels,
+                settings.OrdinaryChanceGrowthPerLevel, settings.DiscoPityEveryCompletion,
+                settings.DiscoPityChancePerStep);
+        }
+
+        internal static PlatedRewardTuning LuckyWrap(IRewardBalloonSettings settings, ILuckyWrapSettings wrap)
+        {
+            return new PlatedRewardTuning(
+                settings.OrdinaryDiscoEveryLevels, wrap.Chance, settings.DiscoAtCompletion,
+                wrap.SureLevel, settings.SureDiscoAtCompletion, settings.PurpleDiscoAtCompletion,
+                wrap.PurpleChances, settings.OrdinaryChanceHalvedAfterLevels,
                 settings.OrdinaryChanceGrowthPerLevel, settings.DiscoPityEveryCompletion,
                 settings.DiscoPityChancePerStep);
         }

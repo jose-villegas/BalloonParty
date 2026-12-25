@@ -274,6 +274,32 @@ MonoBehaviour:
     _deflectStampScale: 1.75
     _spawnWeight: 0
     _needWeightBoost: 0
+  - _prefab: {fileID: 2456788019005336009, guid: b382950fd7904530871c5cd8a8612694, type: 3}
+    _balloonType: 12
+    _nudgeOverrides:
+    - _appliesTo: 1
+      _distance: 0.05
+      _duration: 0.5
+      _falloff: 0
+    - _appliesTo: 2
+      _distance: 0.02
+      _duration: 0.25
+      _falloff: 0
+    _hitVfxOverrides:
+    - _appliesTo: 4
+      _prefab: {fileID: 7104652671613156084, guid: 73de134db05cbaf4fab1d9dd484e6261, type: 3}
+    _hitsToPop: -1
+    _scoreValue: 0
+    _itemActivationWeight: 0
+    _balanceBias: 2
+    _maxBalanceSteps: 0
+    _moveSpeed: 2
+    _balancePriority: 0
+    _directBalanceMotion: 1
+    _omnidirectionalBalance: 0
+    _deflectStampScale: 1.75
+    _spawnWeight: 0
+    _needWeightBoost: 0
   _defaultPopVfxPrefab: {fileID: 2148469744637963286, guid: 4a7c3a51e0404c1479c70235419a474d, type: 3}
   _rainbowMaterial: {fileID: 2100000, guid: 2a0e218b129144e0ca18ebc8a64ea0c4, type: 2}
   _rainbowPopFlashRadius: 1.5
@@ -1211,6 +1237,18 @@ MonoBehaviour:
     _heartChanceMissingTwo: 0.016
     _heartCooldownSeconds: 17
     _heartChanceHalvedAfterLevels: 12
+  _goldenSpiral:
+    _tips: 3
+    _firstRadius: 0.18
+    _flightSeconds: 1.48
+    _smokeSeconds: 0.78
+    _smokeWidth: 0.32
+    _tipRadius: 0.105
+    _lightRadius: 1.1
+    _intensity: 3.4
+    _material: {fileID: 2100000, guid: 483ce5a280e14258ab9da686c1e94906, type: 2}
+    _sortingLayerName: Balloons
+    _sortingOrder: 210
   _discoWave:
     _seconds: 0.9
     _nudgeOverrides:
@@ -1220,9 +1258,63 @@ MonoBehaviour:
       _falloff: 0
     _burstScale: 0.6
     _rainbowLines: 3
+    _ringLight:
+      _halfWidth: 0.57
+      _intensity: 1.65
+      _falloff: 1.7
+      _coreWidth: 0.045
+      _speckImpulse: 2.4
+      _speckCount: 384
+    _spiral: 1
+    _beadCount: 12
+    _beadRadius: 0.095
+    _turnsPerUnit: 0.145
+    _periodGrowth: 0.18
+    _trailSeconds: 0.16
     _discMaterial: {fileID: 2100000, guid: 8a23dc21809e4ea888ad27f8fbd8c8c2, type: 2}
     _sortingLayerName: Balloons
     _sortingOrder: -1
+  _heartPulse:
+    _tint: {r: 1, g: 0.04, b: 0.075, a: 1}
+    _radius: 2.2
+    _expandSeconds: 0.24
+    _contractSeconds: 0.19
+    _intensity: 3.6
+    _falloff: 1.45
+    _speckCount: 256
+    _speckImpulse: 3.2
+  _luckyWrap:
+    _sureLevel: 7
+    _chance: 0.2
+    _purpleChances:
+    - 1
+    - 0.3
+    - 0.18
+    _goldChance: 0.2
+    _silverMultiplier: 3
+    _goldMultiplier: 7
+    _releaseSeconds: 0.18
+    _catchSeconds: 0.21
+    _sweepSeconds: 0.62
+    _returnSeconds: 0.16
+    _windSeconds: 0.13
+    _silverLight: {r: 0.69, g: 0.86, b: 1, a: 1}
+    _goldLight: {r: 1, g: 0.65, b: 0.16, a: 1}
+    _ringLight:
+      _halfWidth: 0.57
+      _intensity: 1.65
+      _falloff: 1.7
+      _coreWidth: 0.045
+      _speckImpulse: 2.4
+      _speckCount: 384
+    _foil: {fileID: 2100000, guid: d1481b2d2d244eaeb7a22c74690bc51c, type: 2}
+    _streamer: {fileID: 2100000, guid: 877f8a6016914b91b9529e5415a042eb, type: 2}
+    _giftMaterial: {fileID: 2100000, guid: 4c7761ca06784e2181538a3271651d1e, type: 2}
+    _gift: {fileID: 21300000, guid: 5f5d00da9ed844e886b754e55cb252cd, type: 3}
+    _silver: {fileID: 21300000, guid: 820b0a9c86534f3d9e62491e513b4114, type: 3}
+    _gold: {fileID: 21300000, guid: db9cb7b75c79450ca35df7c45fd36253, type: 3}
+    _silverParticles: {fileID: 8315270551288186151, guid: 54754900e64eb4cb8a18cf270c1adf04, type: 3}
+    _goldParticles: {fileID: 8315270551288186151, guid: 003e22e6af95b4bc1856dbeb7826647a, type: 3}
   _nukeOdds:
     _fromLevel: 5
     _perLevel: 1

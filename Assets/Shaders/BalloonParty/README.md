@@ -18,6 +18,22 @@ Mechanical steps, per shader:
 
 ## Shader list
 
+`Display/FieldAccumulate.shader` is the game's two-pass accumulation shader for Bounce Light 2D.
+It preserves the point and tapered beam layout. `Display/RingLight` reserves a negative end radius
+for an annulus: its width is the absolute value and its outer extent is the start radius. Both passes
+use the same distance function, keeping the colour map and brightness aligned on non-square fields.
+`Sprite/LuckyStreamer` draws the luminous rim in the gaps between balloons in the same mesh as the
+loose foil. `Sprite/LuckyGift` and `Sprite/LuckyFoil` shade the wraps from the resulting light field.
+`Particle/SceneLit` has a `_LOOSE_FOIL` variant for the gift's baked curls. It offsets each corner
+with the disturbance field before sampling the scene light. `Sprite/DiscoWave` shares `RingLight.cginc`
+with the accumulator so its white spiral trails illuminate the same path they draw. With Spiral off,
+the wave emits a continuous rim. The heart uses an ordinary
+red point light with an animated radius. `Scenario/SpeckField.compute` reads the three reward
+fronts together; the draw shader reads the resulting velocities and tints through `Include/Speck.cginc`.
+`Sprite/GoldenSpiral` draws the golden gift's white smoke and bright tip. Birth times on the strip
+keep the wake attached to the Fibonacci arcs as the tip accelerates. Each arm carries a white point
+light for nearby surfaces. The free-card reveal draws above the smoke.
+
 | Shader | File | Used by |
 |---|---|---|
 | `BalloonParty/Balloon/RainbowBalloon` | `Balloon/RainbowBalloon.shader` | `BalloonRainbow` — "rainbow star" balloon. Replaces the flat sprite tint with scrolling colour bands cycling through up to four selectable colours (`_RainbowBandColor0`.._`RainbowBandColor3`, `_RainbowBandCount`) — the level's allowed set, identical for every rainbow, so they are **global** uniforms pushed once per level by `LevelDifficultyResolver` (NOT in the `Properties` block, so a serialized material value can't shadow the global; the editor bands preview feeds the same names via MPB since edit mode has no resolver). Bands and shine axis each have per-material opt-in toggles to follow `_SceneLightDir` (bands scroll along it; shine sweeps DOWN-light, entering from the lit side). Seam swirl (`_SeamSwirlAmount/Scale/Speed`, dual-sine, shared by seams and shine) and spherical bulge (`_SphereBend`/`_SphereCenter`/`_SphereRadius`, C1-smooth dome so banding stays continuous). Adds a scattered twinkling **glitter** layer on top of the shine — grid-hash sparkle field (`Hash21`, no texture) tuned via `_GlitterDensity`/`_GlitterSize`/`_GlitterChance`/`_GlitterSpeed`/`_GlitterSharpness`/`_GlitterBrightness`. `_MaskMin`/`_MaskMax` (UV rect) + `_MaskSoftness` exclude a region from the band tint; zero-size rect (default) disables the mask. Only per-instance `_TimeOffset` (random band/swirl phase) is still pushed per-renderer via `MaterialPropertyBlock` (band colours/count are global, above); that lone MPB keeps the renderer SRP-Batcher-excluded, so GPU instancing stays **disabled** |

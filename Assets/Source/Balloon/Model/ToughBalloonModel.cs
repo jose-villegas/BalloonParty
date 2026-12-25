@@ -18,7 +18,6 @@ namespace BalloonParty.Balloon.Model
         private readonly float _balanceBias;
 
         public float DeflectStampScale { get; }
-        public int ScoreValue { get; }
         public override IReadOnlyList<NudgeOverride> NudgeOverrides { get; }
 
         // Candidates that extend the longest straight line of same-type neighbours along one of the
@@ -49,7 +48,6 @@ namespace BalloonParty.Balloon.Model
             _colorSource = new ColorSource(palette, allowedColors);
             _balanceBias = config.BalanceBias;
             DeflectStampScale = config.DeflectStampScale;
-            ScoreValue = config.ScoreValue;
             NudgeOverrides = config.NudgeOverrides;
         }
 

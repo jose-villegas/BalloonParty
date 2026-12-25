@@ -15,7 +15,6 @@ namespace BalloonParty.Balloon.Model
         private readonly FormationMembership _membership = new();
 
         public float DeflectStampScale { get; }
-        public int ScoreValue { get; }
         public override IReadOnlyList<NudgeOverride> NudgeOverrides { get; }
 
         public override PressureResponse PushResponse => PressureResponse.RelocateFarthest;
@@ -38,7 +37,6 @@ namespace BalloonParty.Balloon.Model
         {
             _colorSource = new ColorSource(palette, allowedColors);
             DeflectStampScale = config.DeflectStampScale;
-            ScoreValue = config.ScoreValue;
             NudgeOverrides = config.NudgeOverrides;
         }
 

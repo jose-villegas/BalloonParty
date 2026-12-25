@@ -1133,7 +1133,7 @@ namespace BalloonParty.Solver
             // Every hit on a cluster scores the bubbles it held (BubbleClusterModel.ResolveScoreAttribution).
             if (balloon.ContactKind == ShotContactKind.PassThrough)
             {
-                balloon.ScoreValue = balloon.HitsRemaining;
+                balloon.ScoreValue = balloon.HitsRemaining * balloon.BubbleMultiplier;
             }
 
             // A cluster survives an ordinary hit as a pass-through (BalloonModelBase's default survive outcome): the
@@ -1429,7 +1429,7 @@ namespace BalloonParty.Solver
                 var isCluster = workingSet[index].ContactKind == ShotContactKind.PassThrough;
                 if (isCluster)
                 {
-                    workingSet[index].ScoreValue = workingSet[index].HitsRemaining;
+                    workingSet[index].ScoreValue = workingSet[index].HitsRemaining * workingSet[index].BubbleMultiplier;
                 }
 
                 // A ripe cluster bursts whole on any damaging hit (BubbleClusterModel.EvaluateHit).
@@ -1636,6 +1636,9 @@ namespace BalloonParty.Solver
                     break;
                 case ShotRewardKind.Nuke:
                     state.NukePops++;
+                    break;
+                case ShotRewardKind.LuckyWrap:
+                    // Its roll is unknown until impact. Subsequent gathers see the actual multipliers.
                     break;
                 default:
                     Log.Assert(false, "ShotSimulator", $"Scoreless pop of an uncounted reward kind {balloon.Reward}.");
@@ -1892,7 +1895,7 @@ namespace BalloonParty.Solver
             var isCluster = target.ContactKind == ShotContactKind.PassThrough;
             if (isCluster)
             {
-                target.ScoreValue = target.HitsRemaining;
+                target.ScoreValue = target.HitsRemaining * target.BubbleMultiplier;
             }
 
             var pops = target.Ripe && damage > 0;

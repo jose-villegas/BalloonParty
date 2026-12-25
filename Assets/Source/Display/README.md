@@ -31,6 +31,16 @@ clear, and the rim reflects a little cool sky and more light on the sunward side
 
 ## What the game gives the light
 
+`RingLight` registers one circular light with Bounce Light 2D. The game's `Display/FieldAccumulate`
+shader reads a negative end radius as the ring's half-width and uses the start radius for the outer
+extent, so the package can cull it normally. Both accumulation passes measure distance to the rim.
+The existing gradient pass points receivers towards that rim from either side. As with a beam, the
+caller disposes the registration when the effect ends. Lucky Wrap uses an untagged tint for this light.
+Disco can split that single light into beads: the unused endpoint encodes their count in sixteenths
+of a half-width. Only one Disco wave runs at once. Its `_DiscoTrail` gives the field and the visible
+disc the same spiral pitch, period growth and trail length in half-width units. Both evaluate the
+path at the current radius for the heads and at smaller radii for the fading trails.
+
 The light is a package, [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), and knows nothing of the game. Its [documentation](https://github.com/jose-villegas/bounce-light-2d/blob/main/Documentation~/index.md) covers the lights, the
 shader functions and the hooks. The game hands it plain values:
 

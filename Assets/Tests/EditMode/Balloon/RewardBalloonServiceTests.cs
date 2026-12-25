@@ -1836,6 +1836,27 @@ namespace BalloonParty.Tests.Balloon
             _service.ResetRun(1);
         }
 
+        [Test]
+        public void LuckyWrap_FirstOrdinaryGiftIsSureAndPlated_AndOnlyOneComes()
+        {
+            _settings.SureDiscoAtCompletion.Returns(0.15f);
+            _settings.OrdinaryDiscoEveryLevels.Returns(1);
+            _service.Dispose();
+            _service = CreateService(BalloonType.LuckyWrap);
+            UseOrdinaryLevel(level: 7, roll: 1f);
+            SetCompletion(0.14f);
+            Assert.IsFalse(_service.TryTakeDue(out _));
+            SetCompletion(0.15f);
+            Assert.AreEqual(1, FirstDueLine(BalloonType.LuckyWrap, 1));
+            var left = _service.Placed(BalloonType.LuckyWrap);
+            Assert.IsTrue(_service.AnyOnBoard);
+            left();
+            Assert.IsFalse(_service.AnyOnBoard);
+            Assert.IsFalse(_service.TryTakeDue(out _));
+            UseOrdinaryLevel(level: 8, roll: 0.19f);
+            Assert.AreEqual(1, FirstDueLine(BalloonType.LuckyWrap, 1));
+        }
+
         private RewardBalloonService CreateService(params BalloonType[] catalogue)
         {
             var entries = new List<BalloonPrefabEntry>();
@@ -1846,6 +1867,7 @@ namespace BalloonParty.Tests.Balloon
 
             var balloons = Substitute.For<IBalloonsConfiguration>();
             balloons.RewardBalloons.Returns(_settings);
+            balloons.LuckyWrap.Returns(new LuckyWrapSettings());
             balloons.Entries.Returns(entries);
             balloons.NukeOdds.Returns(_nukeSettings);
 

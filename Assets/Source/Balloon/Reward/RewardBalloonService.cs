@@ -19,7 +19,7 @@ namespace BalloonParty.Balloon.Reward
     ///     Decides when the reward balloons come (PLAN-RewardBalloons, PLAN-DiscoBalloon). At most one of each on the
     ///     board, and only a type the catalogue has an entry for.
     ///     <para>
-    ///         The plated ones, the golden balloon and the disco ball, share their rules (<see cref="PlatedRewardSchedule" />)
+    ///         The golden balloon, disco ball and Lucky Wrap share their rules (<see cref="PlatedRewardSchedule" />)
     ///         and differ only in their numbers: on a purple level, rolled every
     ///         <see cref="IRewardBalloonSettings.PurpleRollEveryLines" /> lines from a share of the level done, each
     ///         further one rarer; elsewhere, now and then a single one, likelier early in the run and the longer
@@ -35,7 +35,7 @@ namespace BalloonParty.Balloon.Reward
     ///         The nuke (PLAN-NukeBalloon) rolls on every line from its first level, its chance raised by the trouble
     ///         the player is in (<see cref="NukeSchedule" />, <see cref="INukeOdds" />).
     ///     </para>
-    ///     A line brings one at most: the nuke first, then the golden balloon, the disco ball and the heart. One that
+    ///     A line brings one at most: the nuke first, then the golden balloon, Disco, Lucky Wrap and the heart. One that
     ///     loses the line stays due for the next. The Party Favors card (<see cref="IWeaponStats.RewardBalloonOdds" />)
     ///     raises every roll's chance, the nuke's too: that one still only rises with trouble.
     /// </summary>
@@ -52,6 +52,8 @@ namespace BalloonParty.Balloon.Reward
         private readonly PityRoll _heartPity;
         private readonly PlatedRewardSchedule _golden;
         private readonly PlatedRewardSchedule _disco;
+        private readonly PlatedRewardSchedule _wrap;
+        private readonly ILuckyWrapSettings _wrapSettings;
         private readonly NukeSchedule _nuke;
         private readonly bool _goldenPlaceable;
         private readonly bool _discoPlaceable;
@@ -75,7 +77,7 @@ namespace BalloonParty.Balloon.Reward
         private int _heartPlacement;
 
         public int ResetOrder => RunResetOrder.Counters;
-        public bool AnyOnBoard => _golden.OnBoard || _disco.OnBoard;
+        public bool AnyOnBoard => _golden.OnBoard || _disco.OnBoard || _wrap.OnBoard;
 
         // Party Favors' multiplier on every reward roll, read live so a card picked mid-run applies at once.
         private float Odds => 1f + Math.Max(0f, _weapon.RewardBalloonOdds);
@@ -107,6 +109,8 @@ namespace BalloonParty.Balloon.Reward
             // Through the property each draw, so a test's seam set after construction still reaches the schedules.
             _golden = new PlatedRewardSchedule(() => Random01());
             _disco = new PlatedRewardSchedule(() => Random01());
+            _wrap = new PlatedRewardSchedule(() => Random01());
+            _wrapSettings = HasEntry(balloons, BalloonType.LuckyWrap) ? balloons.LuckyWrap : null;
             _nuke = new NukeSchedule(balloons.NukeOdds, nukeOdds, () => Random01());
             _goldenPlaceable = HasEntry(balloons, BalloonType.Golden);
             _discoPlaceable = HasEntry(balloons, BalloonType.Disco);
@@ -151,6 +155,12 @@ namespace BalloonParty.Balloon.Reward
                 return true;
             }
 
+            if (_wrapSettings != null && PlatedDue(_wrap, PlatedRewardTuning.LuckyWrap(_settings, _wrapSettings)))
+            {
+                type = BalloonType.LuckyWrap;
+                return true;
+            }
+
             if (HeartDue())
             {
                 type = BalloonType.Heart;
@@ -168,6 +178,8 @@ namespace BalloonParty.Balloon.Reward
                     return _golden.Placed(_levelProgress.Level.Value);
                 case BalloonType.Disco:
                     return _disco.Placed(_levelProgress.Level.Value);
+                case BalloonType.LuckyWrap:
+                    return _wrap.Placed(_levelProgress.Level.Value);
                 case BalloonType.Nuke:
                     return _nuke.Placed();
                 case BalloonType.Heart:
@@ -189,6 +201,7 @@ namespace BalloonParty.Balloon.Reward
         {
             _golden.ResetRun(_settings.PurpleRollEveryLines);
             _disco.ResetRun(_settings.PurpleRollEveryLines);
+            _wrap.ResetRun(_settings.PurpleRollEveryLines);
             _nuke.ResetRun();
             _heartPlacement++;
             ForgetHeartsLevel();
@@ -252,6 +265,7 @@ namespace BalloonParty.Balloon.Reward
         {
             _golden.ForgetLevel(_settings.PurpleRollEveryLines);
             _disco.ForgetLevel(_settings.PurpleRollEveryLines);
+            _wrap.ForgetLevel(_settings.PurpleRollEveryLines);
             _nuke.ForgetLevel();
             ForgetHeartsLevel();
         }

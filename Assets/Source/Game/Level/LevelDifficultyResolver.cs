@@ -167,6 +167,12 @@ namespace BalloonParty.Game.Level
 
             foreach (var catalogEntry in _balloonsConfig.Entries)
             {
+                // Older level recipes can still name these skins. Only a Lucky Wrap grants foil now.
+                if (catalogEntry.BalloonType is BalloonType.SimpleSilver or BalloonType.SimpleGold)
+                {
+                    continue;
+                }
+
                 // A weighted reward balloon would skip its once-a-level and one-on-the-board rules, and the
                 // spawner tells it apart by its entry, which a level's pick must never hand out.
                 if (catalogEntry.BalloonType.IsReward())

@@ -36,10 +36,12 @@ namespace BalloonParty.Slots.Actor
     internal sealed class SpeckField : MonoBehaviour
     {
         private const int ThreadGroupSize = 64;
-        private const int SpeckStrideBytes = sizeof(float) * 13;
+        private const int SpeckStrideBytes = sizeof(float) * 16;
+        private const int MaxSweeps = 3;
         private const int MaxPaletteSlots = 16;
 
         private static readonly int SpecksId = Shader.PropertyToID("_Specks");
+        private static readonly int SweepsId = Shader.PropertyToID("_Sweeps");
         private static readonly int CountId = Shader.PropertyToID("_Count");
         private static readonly int DeltaTimeId = Shader.PropertyToID("_DeltaTime");
         private static readonly int TimeId = Shader.PropertyToID("_TimeSeconds");
@@ -99,8 +101,10 @@ namespace BalloonParty.Slots.Actor
         [Inject] private IGraphicsQuality _quality;
 
         private readonly List<PendingSpeck> _pending = new();
+        private readonly RewardSweep[] _sweeps = new RewardSweep[MaxSweeps];
 
         private ComputeBuffer _speckBuffer;
+        private ComputeBuffer _sweepBuffer;
         private Mesh _mesh;
         private int _count;
         private int _kernel;
@@ -112,6 +116,9 @@ namespace BalloonParty.Slots.Actor
         private int _ceiling;
         private float _reductionElapsed;
         private Speck[] _burst;
+        private int _sweepCount;
+        private bool _sweeping;
+        private int _recycle;
         private Vector4[] _lookA;
         private Vector4[] _lookB;
         private Vector4[] _lookC;
@@ -157,6 +164,8 @@ namespace BalloonParty.Slots.Actor
 
             _kernel = _compute.FindKernel("Advect");
             _speckBuffer = new ComputeBuffer(_count, SpeckStrideBytes);
+            _sweepBuffer = new ComputeBuffer(MaxSweeps, sizeof(float) * 12);
+            _sweepBuffer.SetData(_sweeps);
             SeedSpecks();
 
             // Render through a MeshRenderer (a dummy count*6-vertex mesh; the vertex shader repositions each
@@ -218,15 +227,21 @@ namespace BalloonParty.Slots.Actor
 
             // A burst this frame restarts the reduction curve before the ceiling is recomputed, so the spawn
             // fills toward a refreshed (full) ceiling rather than the just-drained one.
-            if (_pending.Count > 0)
+            if (_pending.Count > 0 || _sweepCount > 0)
             {
                 _reductionElapsed = 0f;
             }
 
             UpdateReduction(dt);
             FlushPops();
+            for (var i = 0; i < _sweepCount; i++)
+            {
+                SpawnOnFront(_sweeps[i]);
+            }
+
             SampleMotionDelta();
             Dispatch(dt);
+            _sweepCount = 0;
             PushRenderParams();
         }
 
@@ -236,11 +251,29 @@ namespace BalloonParty.Slots.Actor
             LifecycleHelper.DisposeAndClear(ref _requestSubscription);
             _speckBuffer?.Release();
             _speckBuffer = null;
+            _sweepBuffer?.Release();
+            _sweepBuffer = null;
             if (_mesh != null)
             {
                 Destroy(_mesh);
                 _mesh = null;
             }
+        }
+
+        internal void Sweep(Vector2 center, Vector4 fronts, float impulse, Color tint, int fresh)
+        {
+            // A single blast can open all three rewards. Keep each front until the same GPU dispatch.
+            if (!_ready || _sweepCount >= MaxSweeps)
+            {
+                return;
+            }
+
+            _sweeps[_sweepCount++] = new RewardSweep
+            {
+                Origin = new Vector4(center.x, center.y, impulse, fresh),
+                Fronts = fronts,
+                Tint = tint
+            };
         }
 
         private void BuildRenderMesh()
@@ -296,6 +329,7 @@ namespace BalloonParty.Slots.Actor
             var scale = look.ScaleRange;
 
             _compute.SetBuffer(_kernel, SpecksId, _speckBuffer);
+            _compute.SetBuffer(_kernel, SweepsId, _sweepBuffer);
             _compute.SetFloat(BrownianStrengthId, motion.BrownianStrength);
             _compute.SetFloat(DragId, motion.Drag);
             _compute.SetFloat(MaxSpeedId, motion.MaxSpeed);
@@ -549,6 +583,73 @@ namespace BalloonParty.Slots.Actor
             _pending.Clear();
         }
 
+        private void SpawnOnFront(RewardSweep wave)
+        {
+            var sweep = wave.Origin;
+            var fronts = wave.Fronts;
+            if (sweep.w <= 0 || _ceiling <= 0)
+            {
+                return;
+            }
+
+            // Scatter only on the visible arc. Off-region births would wrap onto the opposite edge.
+            var half = _settings.RegionSize * 0.5f;
+            var n = 0;
+            var limit = Mathf.Min((int)sweep.w, _ceiling);
+            for (var i = 0; i < limit; i++)
+            {
+                var angle = (i + fronts.y * 19f) * 2.399963f;
+                var radius = Mathf.Lerp(fronts.x, fronts.y, (i + 0.5f) / limit);
+                var position = (Vector2)sweep + radius * new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                if (Mathf.Abs(position.x) >= half.x || Mathf.Abs(position.y) >= half.y)
+                {
+                    continue;
+                }
+
+                _burst[n++] = new Speck
+                {
+                    Position = position,
+                    RewardTint = wave.Tint,
+                    Seed = Mathf.Repeat(angle, 1f),
+                    Lifetime = 0.65f + Mathf.Repeat(angle, 0.45f),
+                    PaletteIndex = -1f,
+                    PrevPaletteIndex = -1f,
+                    ColorBlend = 1f
+                };
+                if (n == _burst.Length || n == _ceiling - _activeCount)
+                {
+                    WriteFront(n);
+                    n = 0;
+                }
+            }
+
+            if (n > 0)
+            {
+                WriteFront(n);
+            }
+        }
+
+        private void WriteFront(int count)
+        {
+            if (_activeCount < _ceiling)
+            {
+                _speckBuffer.SetData(_burst, 0, _activeCount, count);
+                _activeCount += count;
+                return;
+            }
+
+            // At capacity recycle a moving slice, keeping the quality cap and the other specks' histories.
+            _recycle %= _ceiling;
+            var first = Mathf.Min(count, _ceiling - _recycle);
+            _speckBuffer.SetData(_burst, 0, _recycle, first);
+            if (first < count)
+            {
+                _speckBuffer.SetData(_burst, first, 0, count - first);
+            }
+
+            _recycle = (_recycle + count) % _ceiling;
+        }
+
         // Enables a burst of specks at a request point — written at the top of the active range and grown
         // into, clamped to the ceiling's remaining room (nothing when already at the ceiling). Specks are
         // world-space, so the request's world position places them directly; they pick up the colour from
@@ -672,7 +773,22 @@ namespace BalloonParty.Slots.Actor
             _compute.SetVector(FieldBoundsMinId, hasField ? _disturbance.FieldBoundsMin : Vector2.zero);
             _compute.SetVector(FieldBoundsSizeId, hasField ? _disturbance.FieldBoundsSize : Vector2.one);
 
+            // Upload the count and the three records together, including one clear on the first idle frame.
+            if (_sweepCount > 0 || _sweeping)
+            {
+                _sweeps[0].Tint.w = _sweepCount;
+                _sweepBuffer.SetData(_sweeps);
+                _sweeping = _sweepCount > 0;
+            }
+
             _compute.Dispatch(_kernel, Mathf.CeilToInt(_activeCount / (float)ThreadGroupSize), 1, 1);
+        }
+
+        internal struct RewardSweep
+        {
+            public Vector4 Origin;
+            public Vector4 Fronts;
+            public Vector4 Tint;
         }
 
         private struct PendingSpeck
@@ -682,18 +798,19 @@ namespace BalloonParty.Slots.Actor
             public float Spread;
         }
 
-        private struct Speck
+        internal struct Speck
         {
             public Vector2 Position;
             public Vector2 Velocity;
+            public Vector2 EffectiveVel;
             public float Seed;
             public float Age;
             public float Lifetime;
-            public Vector2 EffectiveVel;
             public float Heat;
             public float PaletteIndex;
             public float PrevPaletteIndex;
             public float ColorBlend;
+            public Vector3 RewardTint;
         }
     }
 }

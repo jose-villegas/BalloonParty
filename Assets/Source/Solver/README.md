@@ -7,6 +7,10 @@ data types) and its dynamic-board companions (`ShotBoardDynamics`, `ShotSimBoard
 `ShotMotionMath`), its item-carrier companions (`ShotItemLayer`, `ShotSimEffectBoard`), and
 `ShotBoardGather`, which snapshots the live board/thrower/config into a `ShotSolveContext`.
 
+The solver treats an unopened Lucky Wrap as a plated target and leaves its random payout unpriced.
+Once the expanding wave reaches a balloon, the next snapshot includes its multiplier. On a cluster,
+each simulated hit pays the remaining bubble count times the multiplier.
+
 The sweep's sample grid (`ResolveSweepSampleCount`/`ResolveSweepAngle`) and its sibling
 `ClampToReachableAngle` live in `Shared/AimAngleGrid` rather than here — that grid is a domain rule
 about which angles the thrower can reach, consumed by four independent places (the live

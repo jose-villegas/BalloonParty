@@ -22,7 +22,6 @@ namespace BalloonParty.Balloon.Model
 
         public ReactiveProperty<string> Color { get; } = new();
         public ReactiveProperty<ItemType> Item { get; } = new(ItemType.None);
-        public int ScoreValue { get; }
         public float ItemActivationWeight { get; }
         public override IReadOnlyList<NudgeOverride> NudgeOverrides { get; }
 
@@ -47,7 +46,6 @@ namespace BalloonParty.Balloon.Model
         {
             _colorSource = new ColorSource(palette, allowedColors);
             _balanceBias = config.BalanceBias;
-            ScoreValue = config.ScoreValue;
             NudgeOverrides = config.NudgeOverrides;
             ItemActivationWeight = config.ItemActivationWeight;
         }

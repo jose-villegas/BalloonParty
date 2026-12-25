@@ -10,6 +10,7 @@ namespace BalloonParty.Solver
         Golden,
         Heart,
         Disco,
-        Nuke
+        Nuke,
+        LuckyWrap
     }
 }

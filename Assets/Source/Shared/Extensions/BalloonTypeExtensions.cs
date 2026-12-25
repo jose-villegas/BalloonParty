@@ -14,7 +14,7 @@ namespace BalloonParty.Shared.Extensions
         internal static bool IsReward(this BalloonType type)
         {
             return type is BalloonType.Golden or BalloonType.Heart or BalloonType.Disco
-                or BalloonType.Nuke;
+                or BalloonType.Nuke or BalloonType.LuckyWrap;
         }
     }
 }

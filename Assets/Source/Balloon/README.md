@@ -2,6 +2,13 @@
 
 Represents balloons in the game — their state, appearance, spawning, and destruction.
 
+## Metallic rewards
+
+`LuckyWrapModel` is a plated gift. `Reward/LuckyWrapWave` remembers the scoring balloons present at impact.
+As the edge reaches each, it multiplies the points, brings in particles and winds the foil. `BalloonModelBase.Wrap` stays independent
+of colour, paint, foam and items. `SimpleSilver` and `SimpleGold` remain available for old stage recipes
+and telemetry; normal levels no longer spawn them. See [Reward](Reward/README.md#lucky-wrap).
+
 ## Folder structure
 
 | Folder | What it owns |

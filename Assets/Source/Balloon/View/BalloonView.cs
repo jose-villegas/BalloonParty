@@ -89,6 +89,7 @@ namespace BalloonParty.Balloon.View
 
         // Created the first time this view's balloon wears foam; most balloons never do.
         private FoamCoatOverlay _foamCoat;
+        private LuckyWrapOverlay _wrap;
 
         // A first coat waits out of sight while the foam that brings it hops over (RipeBubbleBurstView).
         private bool _coatHeld;
@@ -202,6 +203,7 @@ namespace BalloonParty.Balloon.View
             _paintDrip?.Stop();
             _coatHeld = false;
             HideCoat();
+            _wrap?.Hide();
             Model = null;
             _hitVfxOverrides = null;
         }
@@ -253,6 +255,11 @@ namespace BalloonParty.Balloon.View
         {
             _bindDisposables.Clear();
             Model = model;
+            _wrap?.Hide();
+            if (model is BalloonModelBase { Wrap: not WrapTier.None } wrapped)
+            {
+                ShowWrap(wrapped, Vector2.zero);
+            }
 
             if (model is IHasColor colorable)
             {
@@ -299,7 +306,8 @@ namespace BalloonParty.Balloon.View
                     _itemConfig,
                     _palette,
                     _baseSortingLayer,
-                    _spriteLayerRenderers.Length,
+                    // Leave a slot under the item for flecks even if the wave arrives after the item.
+                    _spriteLayerRenderers.Length + 1,
                     _poolManager,
                     _lightField,
                     _projectileFacing,
@@ -372,6 +380,7 @@ namespace BalloonParty.Balloon.View
 
             // A pop that never went through the balloon's own hit (a cheat, the stage tool) can leave a coat on.
             HideCoat();
+            _wrap?.Hide();
             _itemService?.Unbind();
             transform.DOKill();
             DOTween.Sequence()
@@ -396,6 +405,7 @@ namespace BalloonParty.Balloon.View
             }
 
             HideCoat();
+            _wrap?.Hide();
             _itemService?.Unbind();
         }
 
@@ -569,6 +579,24 @@ namespace BalloonParty.Balloon.View
             }
         }
 
+        internal void ShowWrap(BalloonModelBase model, Vector2 travel)
+        {
+            if (!ReferenceEquals(Model, model))
+            {
+                return;
+            }
+
+            if (_wrap == null)
+            {
+                _wrap = LuckyWrapOverlay.Create(RotationPivot, _collider, _balloonsConfig.LuckyWrap,
+                    _spriteLayerRenderers[0].sortingLayerID);
+            }
+
+            _wrap.Show(model.Wrap, travel);
+            ApplyWrapSorting(model.SlotIndex.Value);
+            ApplyWrapColor(model.GetColorId());
+        }
+
         private void ApplySortingOrder(Vector2Int slotIndex)
         {
             var baseOrder = SortingHelper.SlotBaseSortingOrder(slotIndex, _config.SlotsSize, _baseSortingLayer);
@@ -583,7 +611,17 @@ namespace BalloonParty.Balloon.View
         {
             ApplyAboveItemSorting(slotIndex);
             ApplyFoamCoatSorting(slotIndex);
+            ApplyWrapSorting(slotIndex);
             ApplyPaintDripSorting(slotIndex);
+        }
+
+        private void ApplyWrapSorting(Vector2Int slotIndex)
+        {
+            if (_wrap != null)
+            {
+                var baseOrder = SortingHelper.SlotBaseSortingOrder(slotIndex, _config.SlotsSize, _baseSortingLayer);
+                _wrap.Sort(baseOrder + _spriteLayerRenderers.Length + 1, CoatOrder(slotIndex) - 1);
+            }
         }
 
         // Orders the above-item renderers over the hosted item's top slot (or just above the body when
@@ -597,7 +635,7 @@ namespace BalloonParty.Balloon.View
 
             var baseOrder = SortingHelper.SlotBaseSortingOrder(slotIndex, _config.SlotsSize, _baseSortingLayer);
             var itemCount = _itemService != null ? _itemService.ActiveItemSortingCount : 0;
-            SortingHelper.ApplySortingOrder(_aboveItemRenderers, baseOrder + _spriteLayerRenderers.Length + itemCount);
+            SortingHelper.ApplySortingOrder(_aboveItemRenderers, baseOrder + _spriteLayerRenderers.Length + 1 + itemCount);
         }
 
         // The paint drip sits above everything the balloon owns — body, hosted item, the above-item layer and
@@ -610,10 +648,7 @@ namespace BalloonParty.Balloon.View
                 return;
             }
 
-            var baseOrder = SortingHelper.SlotBaseSortingOrder(slotIndex, _config.SlotsSize, _baseSortingLayer);
-            var itemCount = _itemService != null ? _itemService.ActiveItemSortingCount : 0;
-            var aboveCount = _aboveItemRenderers?.Length ?? 0;
-            _paintDrip.ApplySortingOrder(baseOrder + _spriteLayerRenderers.Length + itemCount + aboveCount + 2);
+            _paintDrip.ApplySortingOrder(CoatOrder(slotIndex) + 1);
         }
 
         // The coat wraps the whole balloon, item included, so it sorts over everything the balloon owns, one below
@@ -633,7 +668,7 @@ namespace BalloonParty.Balloon.View
             var baseOrder = SortingHelper.SlotBaseSortingOrder(slotIndex, _config.SlotsSize, _baseSortingLayer);
             var itemCount = _itemService != null ? _itemService.ActiveItemSortingCount : 0;
             var aboveCount = _aboveItemRenderers?.Length ?? 0;
-            return baseOrder + _spriteLayerRenderers.Length + itemCount + aboveCount + 1;
+            return baseOrder + _spriteLayerRenderers.Length + itemCount + aboveCount + 3;
         }
 
         // A coat that drops while it shows was taken off by a hit, so it puffs away; bind, pop and despawn hide it
@@ -677,6 +712,7 @@ namespace BalloonParty.Balloon.View
         // otherwise multiply into the shader's band colour (see RainbowBalloon.shader).
         private void ApplyColorMode(string colorId)
         {
+            ApplyWrapColor(colorId);
             if (_palette.IsRainbow(colorId))
             {
                 SetBodyMaterial(_balloonsConfig.RainbowMaterial);
@@ -701,6 +737,15 @@ namespace BalloonParty.Balloon.View
             foreach (var renderer in _colorableRenderers)
             {
                 renderer.SetColor(color);
+            }
+        }
+
+        private void ApplyWrapColor(string colorId)
+        {
+            if (_wrap != null)
+            {
+                _wrap.Tint(string.IsNullOrEmpty(colorId) || _palette.IsRainbow(colorId)
+                    ? Color.white : _palette.GetColor(colorId));
             }
         }
 

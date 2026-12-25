@@ -25,7 +25,6 @@ namespace BalloonParty.Balloon.Model
         private int _heldAtHit;
 
         public override IReadOnlyList<NudgeOverride> NudgeOverrides { get; }
-        public int ScoreValue { get; }
 
         /// <summary>At the merge cap with its fuse running: any hit bursts it whole.</summary>
         public IReadOnlyReactiveProperty<bool> Ripe => _ripe;
@@ -50,7 +49,6 @@ namespace BalloonParty.Balloon.Model
         {
             _colorSource = new ColorSource(palette, allowedColors);
             _balanceBias = config.BalanceBias;
-            ScoreValue = config.ScoreValue;
             NudgeOverrides = config.NudgeOverrides;
         }
 
@@ -73,7 +71,7 @@ namespace BalloonParty.Balloon.Model
             // Every hit scores the count it found, whatever its damage: a pop (the last bubble, a pierce, a ripe
             // burst) pays as much as chipping the cluster down would have. At least 1, for a hit dispatched without
             // being evaluated here (a cheat's), which leaves the count from an earlier hit or none.
-            var points = System.Math.Max(1, _heldAtHit);
+            var points = System.Math.Max(1, _heldAtHit) * WrapMultiplier;
 
             // Aggregated per colour (the attribution contract): one N-point entry per colour keeps the
             // pop as per-colour score GROUPS downstream, so a cluster pop can decompose into shapes
