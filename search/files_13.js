@@ -66,7 +66,8 @@ var searchData=
   ['transformtrailendpoint_2ecs_63',['TransformTrailEndpoint.cs',['../TransformTrailEndpoint_8cs.html',1,'']]],
   ['triggerlevelupcheat_2ecs_64',['TriggerLevelUpCheat.cs',['../TriggerLevelUpCheat_8cs.html',1,'']]],
   ['truereflectrule_2ecs_65',['TrueReflectRule.cs',['../TrueReflectRule_8cs.html',1,'']]],
-  ['turnarc_2ecs_66',['TurnArc.cs',['../TurnArc_8cs.html',1,'']]],
-  ['tweenoscillator_2ecs_67',['TweenOscillator.cs',['../TweenOscillator_8cs.html',1,'']]],
-  ['tweentracker_2ecs_68',['TweenTracker.cs',['../TweenTracker_8cs.html',1,'']]]
+  ['tubewalls_2ecs_66',['TubeWalls.cs',['../TubeWalls_8cs.html',1,'']]],
+  ['turnarc_2ecs_67',['TurnArc.cs',['../TurnArc_8cs.html',1,'']]],
+  ['tweenoscillator_2ecs_68',['TweenOscillator.cs',['../TweenOscillator_8cs.html',1,'']]],
+  ['tweentracker_2ecs_69',['TweenTracker.cs',['../TweenTracker_8cs.html',1,'']]]
 ];

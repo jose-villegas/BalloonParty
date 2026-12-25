@@ -66,7 +66,8 @@ var searchData=
   ['transformsnapshot_63',['TransformSnapshot',['../structBalloonParty_1_1Item_1_1TransformSnapshot.html',1,'BalloonParty::Item']]],
   ['transformtrailendpoint_64',['TransformTrailEndpoint',['../classBalloonParty_1_1Shared_1_1Pool_1_1TransformTrailEndpoint.html',1,'BalloonParty::Shared::Pool']]],
   ['truereflectrule_65',['TrueReflectRule',['../classBalloonParty_1_1Shared_1_1TrueReflectRule.html',1,'BalloonParty::Shared']]],
-  ['turnarc_66',['TurnArc',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html',1,'BalloonParty::Balloon::Formation']]],
-  ['tweenoscillator_67',['TweenOscillator',['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator.html',1,'BalloonParty::Shared::Animation']]],
-  ['tweentracker_68',['TweenTracker',['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html',1,'BalloonParty::Shared::Animation']]]
+  ['tubewalls_66',['TubeWalls',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TubeWalls.html',1,'BalloonParty::Balloon::Formation']]],
+  ['turnarc_67',['TurnArc',['../classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html',1,'BalloonParty::Balloon::Formation']]],
+  ['tweenoscillator_68',['TweenOscillator',['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenOscillator.html',1,'BalloonParty::Shared::Animation']]],
+  ['tweentracker_69',['TweenTracker',['../classBalloonParty_1_1Shared_1_1Animation_1_1TweenTracker.html',1,'BalloonParty::Shared::Animation']]]
 ];

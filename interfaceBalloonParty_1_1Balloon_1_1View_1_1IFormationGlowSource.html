@@ -130,8 +130,11 @@ Properties</h2></td></tr>
 <tr class="memdesc:ae6b657d1e597a090b8643a0b7e19b644"><td class="mdescLeft">&#160;</td><td class="mdescRight">World centre of the balloon.  <br /></td></tr>
 <tr class="separator:ae6b657d1e597a090b8643a0b7e19b644"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:abff704917b50cd426f76b958748795fa" id="r_abff704917b50cd426f76b958748795fa"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abff704917b50cd426f76b958748795fa">GlowFormation</a><code> [get]</code></td></tr>
-<tr class="memdesc:abff704917b50cd426f76b958748795fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which formation it is in, or was last: rings join only with the rings of their own formation (<code>IFormationMember.FormationId</code>).  <br /></td></tr>
+<tr class="memdesc:abff704917b50cd426f76b958748795fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which formation it is in, or was last (<code>IFormationMember.FormationId</code>): its fellows light it as it glides in, and it casts its light with theirs.  <br /></td></tr>
 <tr class="separator:abff704917b50cd426f76b958748795fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af2bea8a4da4c523c456bb0eaac96b39d" id="r_af2bea8a4da4c523c456bb0eaac96b39d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af2bea8a4da4c523c456bb0eaac96b39d">GlowOutline</a><code> [get]</code></td></tr>
+<tr class="memdesc:af2bea8a4da4c523c456bb0eaac96b39d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which outline its ring is part of, or was last (<code>IFormationMember.OutlineId</code>): rings join only with the rings of their own outline.  <br /></td></tr>
+<tr class="separator:af2bea8a4da4c523c456bb0eaac96b39d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aba83a3be36abc51e855825bd50387175" id="r_aba83a3be36abc51e855825bd50387175"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aba83a3be36abc51e855825bd50387175">GlowsInFormation</a><code> [get]</code></td></tr>
 <tr class="memdesc:aba83a3be36abc51e855825bd50387175"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether it is in a formation now, gliding to its slot or there.  <br /></td></tr>
 <tr class="separator:aba83a3be36abc51e855825bd50387175"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -188,9 +191,35 @@ Properties</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Which formation it is in, or was last: rings join only with the rings of their own formation (<code>IFormationMember.FormationId</code>). </p>
+<p>Which formation it is in, or was last (<code>IFormationMember.FormationId</code>): its fellows light it as it glides in, and it casts its light with theirs. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a7a6b7fded154a5648445430b96c27b92">BalloonParty.Balloon.Type.UnbreakableFormationLook</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#a2a2044c5c472f0244093a7cee32d0ecf">BalloonParty.Balloon.View.FormationGlowHosts.HostRing</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources_1_1Registration.html#a1cf398104117ef516c79985a26b7847c">BalloonParty.Balloon.View.FormationGlowSources.Registration</a>.</p>
+
+</div>
+</div>
+<a id="af2bea8a4da4c523c456bb0eaac96b39d" name="af2bea8a4da4c523c456bb0eaac96b39d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2bea8a4da4c523c456bb0eaac96b39d">&#9670;&#160;</a></span>GlowOutline</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.View.IFormationGlowSource.GlowOutline</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which outline its ring is part of, or was last (<code>IFormationMember.OutlineId</code>): rings join only with the rings of their own outline. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a7cc1985b24af34945f10222cc4ba6e6e">BalloonParty.Balloon.Type.UnbreakableFormationLook</a>, <a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowHosts_1_1HostRing.html#ab35cef63cb71aab665d98a92e1e18e11">BalloonParty.Balloon.View.FormationGlowHosts.HostRing</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowSources_1_1Registration.html#a71da5fe93005786a61f9b1c42bdb8f3e">BalloonParty.Balloon.View.FormationGlowSources.Registration</a>.</p>
 
 </div>
 </div>

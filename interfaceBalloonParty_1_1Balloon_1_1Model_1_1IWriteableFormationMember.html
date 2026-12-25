@@ -137,9 +137,13 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1b65bd96eb2870c75f6bf2ddab416aa9" id="r_a1b65bd96eb2870c75f6bf2ddab416aa9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1b65bd96eb2870c75f6bf2ddab416aa9">SetFormationHeading</a> (Vector2 heading)</td></tr>
 <tr class="separator:a1b65bd96eb2870c75f6bf2ddab416aa9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a65c0ac4132ef902bbfd0c1201f1b52fe" id="r_a65c0ac4132ef902bbfd0c1201f1b52fe"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a65c0ac4132ef902bbfd0c1201f1b52fe">SetFormationId</a> (int id)</td></tr>
+<tr class="memdesc:a65c0ac4132ef902bbfd0c1201f1b52fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts it in a formation, and its ring in that formation's outline.  <br /></td></tr>
 <tr class="separator:a65c0ac4132ef902bbfd0c1201f1b52fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a880154b36d9898d371ad7ae2cc5bb850" id="r_a880154b36d9898d371ad7ae2cc5bb850"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a880154b36d9898d371ad7ae2cc5bb850">SetInFormation</a> (bool inFormation)</td></tr>
 <tr class="separator:a880154b36d9898d371ad7ae2cc5bb850"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa55723839ec5107f7e503505438c9334" id="r_aa55723839ec5107f7e503505438c9334"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa55723839ec5107f7e503505438c9334">SetOutlineId</a> (int id)</td></tr>
+<tr class="memdesc:aa55723839ec5107f7e503505438c9334"><td class="mdescLeft">&#160;</td><td class="mdescRight">Puts its ring in another outline than its formation's; the next formation takes it back.  <br /></td></tr>
+<tr class="separator:aa55723839ec5107f7e503505438c9334"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ad4c9c118fd31a0313c49643afd51ee24" id="r_ad4c9c118fd31a0313c49643afd51ee24"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad4c9c118fd31a0313c49643afd51ee24">SetWalking</a> (bool walking)</td></tr>
 <tr class="separator:ad4c9c118fd31a0313c49643afd51ee24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -157,6 +161,9 @@ Properties</h2></td></tr>
 <tr class="separator:adb6f47d0cdc46121366eff80c4a6f0ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a76294bf735ba1535932a393b29e045c4" id="r_a76294bf735ba1535932a393b29e045c4"><td class="memItemLeft" align="right" valign="top">SlotActorKind&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html#a76294bf735ba1535932a393b29e045c4">Kind</a><code> [get]</code></td></tr>
 <tr class="separator:a76294bf735ba1535932a393b29e045c4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adef9118a17ac6f25756f282b1dda17e7" id="r_adef9118a17ac6f25756f282b1dda17e7"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IFormationMember.html#adef9118a17ac6f25756f282b1dda17e7">OutlineId</a><code> [get]</code></td></tr>
+<tr class="memdesc:adef9118a17ac6f25756f282b1dda17e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which outline its ring of light joins: its formation's, or in a tube its wall's, which every tube joined to that one shares.  <br /></td></tr>
+<tr class="separator:adef9118a17ac6f25756f282b1dda17e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79f895784526050bfcff55519d8bc44a" id="r_a79f895784526050bfcff55519d8bc44a"><td class="memItemLeft" align="right" valign="top">new ReactiveProperty&lt; Vector2Int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableDynamicSlotActor.html#a79f895784526050bfcff55519d8bc44a">SlotIndex</a><code> [get]</code></td></tr>
 <tr class="separator:a79f895784526050bfcff55519d8bc44a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a843a3af2b56fadf7fdcd7d43859ab9d9" id="r_a843a3af2b56fadf7fdcd7d43859ab9d9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IFormationMember.html#a843a3af2b56fadf7fdcd7d43859ab9d9">Walking</a><code> [get]</code></td></tr>
@@ -200,6 +207,8 @@ Properties</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Puts it in a formation, and its ring in that formation's outline. </p>
+
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#ad35817f6132ee95339cce3fa09b60ce7">BalloonParty.Balloon.Model.ToughBalloonModel</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html#a2ad60695593c2e15bcf28eee456b06d4">BalloonParty.Balloon.Model.UnbreakableBalloonModel</a>.</p>
 
 </div>
@@ -220,6 +229,27 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a9d36e6bb97b32ba0491c6cb3f002dceb">BalloonParty.Balloon.Model.ToughBalloonModel</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html#ab2d15a8db16d1d7126a4903913c07c68">BalloonParty.Balloon.Model.UnbreakableBalloonModel</a>.</p>
+
+</div>
+</div>
+<a id="aa55723839ec5107f7e503505438c9334" name="aa55723839ec5107f7e503505438c9334"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa55723839ec5107f7e503505438c9334">&#9670;&#160;</a></span>SetOutlineId()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Balloon.Model.IWriteableFormationMember.SetOutlineId </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>id</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Puts its ring in another outline than its formation's; the next formation takes it back. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a161090f5c44f93ee07533e36838db5e4">BalloonParty.Balloon.Model.ToughBalloonModel</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html#a5d39fb95151b185b4fd4bff7a71a5040">BalloonParty.Balloon.Model.UnbreakableBalloonModel</a>.</p>
 
 </div>
 </div>
@@ -368,6 +398,33 @@ Properties</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelBase.html#a62c9013b13683f11b5fdbcf41755e20d">BalloonParty.Balloon.Model.BalloonModelBase</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1AbsorberActorModel.html#a4be6f5c4f032894851fb850d2fa0bfab">BalloonParty.Slots.Actor.Archetype.AbsorberActorModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushObstacleModel.html#aa0b8dd15fc557eb52e7f002652b1c5e0">BalloonParty.Slots.Actor.Archetype.BushObstacleModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1DeflectorActorModel.html#af3958d57e31b4c266403a7987c3d02db">BalloonParty.Slots.Actor.Archetype.DeflectorActorModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1GatekeeperActorModel.html#ab2a20ab25e7cbc610948b6191a7c4e5e">BalloonParty.Slots.Actor.Archetype.GatekeeperActorModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomBumperModel.html#a9d07beb60ffbdeeb6c80288ddb417f59">BalloonParty.Slots.Actor.Archetype.MushroomBumperModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffObstacleModel.html#a4e83b79d2c573dceded7187fead65fc8">BalloonParty.Slots.Actor.Archetype.PuffObstacleModel</a>, <a class="el" href="classBalloonParty_1_1Slots_1_1Actor_1_1StaticActorModel.html#a5712d074a9e8f35e3db494236f0e9d41">BalloonParty.Slots.Actor.StaticActorModel</a>, <a class="el" href="classBalloonParty_1_1Solver_1_1ShotSimDynamicActor.html#ad852e12f9bc2f9917d939e3642ffde2b">BalloonParty.Solver.ShotSimDynamicActor</a>, and <a class="el" href="classBalloonParty_1_1Solver_1_1ShotSimStaticActor.html#a4f6144bf7910b960e3df235b98f78715">BalloonParty.Solver.ShotSimStaticActor</a>.</p>
+
+</div>
+</div>
+<a id="adef9118a17ac6f25756f282b1dda17e7" name="adef9118a17ac6f25756f282b1dda17e7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adef9118a17ac6f25756f282b1dda17e7">&#9670;&#160;</a></span>OutlineId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Model.IFormationMember.OutlineId</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel inherited">inherited</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which outline its ring of light joins: its formation's, or in a tube its wall's, which every tube joined to that one shares. </p>
+<p>It keeps its last value as <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Model_1_1IFormationMember.html#a3ce670557f6017a2a9f4c6b845e63361" title="Which formation it is in: the same for every member of one, and unlike any other formation&#39;s.">FormationId</a> does. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a2d5f08362dfd768a3fce55fc1a798121">BalloonParty.Balloon.Model.ToughBalloonModel</a>, and <a class="el" href="classBalloonParty_1_1Balloon_1_1Model_1_1UnbreakableBalloonModel.html#a53c45c2e7e1eb60747ecf9c63a610dcd">BalloonParty.Balloon.Model.UnbreakableBalloonModel</a>.</p>
 
 </div>
 </div>

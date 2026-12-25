@@ -16,6 +16,7 @@ var classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView =
     [ "_lightTint", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a4d2b63d3780eb6b7043273a3b993cfde", null ],
     [ "_lit", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a23b26e846592d48e821432c403c20fe7", null ],
     [ "_material", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a371278458171739e051ff002c6587b4e", null ],
+    [ "_outlines", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#ae67a06167bf834d211ad34f4383b67a9", null ],
     [ "_points", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#ac01e59beb59ba5c358822367d3ceb84e", null ],
     [ "_quad", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a7e51fcb7c62b2bf17adc51e5a27032e1", null ],
     [ "_renderer", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a13dde4c1d491b860ef5dad8ddfc27383", null ],
@@ -26,7 +27,7 @@ var classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView =
     [ "DissolveId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a949f1b89273c89ea6b27fb2764658bd6", null ],
     [ "EffectsLayer", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a720d3f55cd05d173e4604c32a20ef378", null ],
     [ "FieldId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a331a21dd555579a02830d696d133132f", null ],
-    [ "FormationsId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a0e00bd8d4a26fca53df419c8a15cbc32", null ],
     [ "HdrBoostId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#a438491aaee76768e625882ad092d56da", null ],
+    [ "OutlinesId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#acf70bb0ed663767945f562b3118c6132", null ],
     [ "PointsId", "classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowView.html#aadea0302cac7d6f14f43089453748523", null ]
 ];

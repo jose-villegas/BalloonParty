@@ -117,6 +117,7 @@ var annotated_dup =
           [ "TemplateQuery", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery.html", "structBalloonParty_1_1Balloon_1_1Formation_1_1TemplateQuery" ],
           [ "TemplateSelector", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateSelector" ],
           [ "ToughSnakeKeeper", "classBalloonParty_1_1Balloon_1_1Formation_1_1ToughSnakeKeeper.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1ToughSnakeKeeper" ],
+          [ "TubeWalls", "classBalloonParty_1_1Balloon_1_1Formation_1_1TubeWalls.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TubeWalls" ],
           [ "TurnArc", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1TurnArc" ],
           [ "UnbreakableFormationService", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService.html", "classBalloonParty_1_1Balloon_1_1Formation_1_1UnbreakableFormationService" ]
         ] ],

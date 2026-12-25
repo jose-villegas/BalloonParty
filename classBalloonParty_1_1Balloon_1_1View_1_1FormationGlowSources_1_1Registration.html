@@ -147,8 +147,11 @@ Properties</h2></td></tr>
 <tr class="memdesc:a81652d837d9110640327798b9a93cec2"><td class="mdescLeft">&#160;</td><td class="mdescRight">World centre of the balloon.  <br /></td></tr>
 <tr class="separator:a81652d837d9110640327798b9a93cec2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1cf398104117ef516c79985a26b7847c" id="r_a1cf398104117ef516c79985a26b7847c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1cf398104117ef516c79985a26b7847c">GlowFormation</a><code> [get]</code></td></tr>
-<tr class="memdesc:a1cf398104117ef516c79985a26b7847c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which formation it is in, or was last: rings join only with the rings of their own formation (<code>IFormationMember.FormationId</code>).  <br /></td></tr>
+<tr class="memdesc:a1cf398104117ef516c79985a26b7847c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which formation it is in, or was last (<code>IFormationMember.FormationId</code>): its fellows light it as it glides in, and it casts its light with theirs.  <br /></td></tr>
 <tr class="separator:a1cf398104117ef516c79985a26b7847c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71da5fe93005786a61f9b1c42bdb8f3e" id="r_a71da5fe93005786a61f9b1c42bdb8f3e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a71da5fe93005786a61f9b1c42bdb8f3e">GlowOutline</a><code> [get]</code></td></tr>
+<tr class="memdesc:a71da5fe93005786a61f9b1c42bdb8f3e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Which outline its ring is part of, or was last (<code>IFormationMember.OutlineId</code>): rings join only with the rings of their own outline.  <br /></td></tr>
+<tr class="separator:a71da5fe93005786a61f9b1c42bdb8f3e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a347bbe8aa9679a51a20d72a354bf4d77" id="r_a347bbe8aa9679a51a20d72a354bf4d77"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a347bbe8aa9679a51a20d72a354bf4d77">GlowsInFormation</a><code> [get]</code></td></tr>
 <tr class="memdesc:a347bbe8aa9679a51a20d72a354bf4d77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether it is in a formation now, gliding to its slot or there.  <br /></td></tr>
 <tr class="separator:a347bbe8aa9679a51a20d72a354bf4d77"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -303,9 +306,35 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Which formation it is in, or was last: rings join only with the rings of their own formation (<code>IFormationMember.FormationId</code>). </p>
+<p>Which formation it is in, or was last (<code>IFormationMember.FormationId</code>): its fellows light it as it glides in, and it casts its light with theirs. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html#abff704917b50cd426f76b958748795fa">BalloonParty.Balloon.View.IFormationGlowSource</a>.</p>
+
+</div>
+</div>
+<a id="a71da5fe93005786a61f9b1c42bdb8f3e" name="a71da5fe93005786a61f9b1c42bdb8f3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71da5fe93005786a61f9b1c42bdb8f3e">&#9670;&#160;</a></span>GlowOutline</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.View.FormationGlowSources.Registration.GlowOutline</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Which outline its ring is part of, or was last (<code>IFormationMember.OutlineId</code>): rings join only with the rings of their own outline. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html#af2bea8a4da4c523c456bb0eaac96b39d">BalloonParty.Balloon.View.IFormationGlowSource</a>.</p>
 
 </div>
 </div>

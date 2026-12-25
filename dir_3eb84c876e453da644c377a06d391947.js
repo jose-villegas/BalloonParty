@@ -29,6 +29,7 @@ var dir_3eb84c876e453da644c377a06d391947 =
     [ "TemplateQuery.cs", "TemplateQuery_8cs.html", "TemplateQuery_8cs" ],
     [ "TemplateSelector.cs", "TemplateSelector_8cs.html", "TemplateSelector_8cs" ],
     [ "ToughSnakeKeeper.cs", "ToughSnakeKeeper_8cs.html", "ToughSnakeKeeper_8cs" ],
+    [ "TubeWalls.cs", "TubeWalls_8cs.html", "TubeWalls_8cs" ],
     [ "TurnArc.cs", "TurnArc_8cs.html", "TurnArc_8cs" ],
     [ "UnbreakableFormationService.cs", "UnbreakableFormationService_8cs.html", "UnbreakableFormationService_8cs" ]
 ];

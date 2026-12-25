@@ -129,15 +129,15 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-methods" name="pac-methods"></a>
 Package Functions</h2></td></tr>
-<tr class="memitem:af723805d848d8c2524d4700f7b52b2f5" id="r_af723805d848d8c2524d4700f7b52b2f5"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af723805d848d8c2524d4700f7b52b2f5">Step</a> (IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a> &gt; sources, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings, float deltaTime, Vector4[] points, float[] formations, out Rect bounds)</td></tr>
-<tr class="memdesc:af723805d848d8c2524d4700f7b52b2f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the rings on by <em>deltaTime</em>  and writes the ones to draw into <em>points</em>  (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves) and each one's formation into <em>formations</em> , returning how many; <em>bounds</em>  covers their light.  <br /></td></tr>
-<tr class="separator:af723805d848d8c2524d4700f7b52b2f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0e905ee862804d2e50a919310f47dd1" id="r_ae0e905ee862804d2e50a919310f47dd1"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae0e905ee862804d2e50a919310f47dd1">Step</a> (IReadOnlyList&lt; <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a> &gt; sources, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings, float deltaTime, Vector4[] points, float[] outlines, float[] formations, out Rect bounds)</td></tr>
+<tr class="memdesc:ae0e905ee862804d2e50a919310f47dd1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Moves the rings on by <em>deltaTime</em>  and writes the ones to draw into <em>points</em>  (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves) and each one's outline and formation into <em>outlines</em>  and <em>formations</em> , returning how many; <em>bounds</em>  covers their light.  <br /></td></tr>
+<tr class="separator:ae0e905ee862804d2e50a919310f47dd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-methods" name="pac-static-methods"></a>
 Static Package Functions</h2></td></tr>
-<tr class="memitem:a66f728f9c38268ef4e19edf1463ef3c7" id="r_a66f728f9c38268ef4e19edf1463ef3c7"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a66f728f9c38268ef4e19edf1463ef3c7">FieldAt</a> (IReadOnlyList&lt; Vector4 &gt; points, int count, Vector2 point, float reach, float threshold, IReadOnlyList&lt; float &gt; formations=null, float formation=0f)</td></tr>
-<tr class="memdesc:a66f728f9c38268ef4e19edf1463ef3c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the shader sums at <em>point</em>  for one formation: the rings whose entry in <em>formations</em>  is <em>formation</em> , or every ring when no formations are given.  <br /></td></tr>
-<tr class="separator:a66f728f9c38268ef4e19edf1463ef3c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa7f1a9780c04e380e282b7c34126617" id="r_aaa7f1a9780c04e380e282b7c34126617"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa7f1a9780c04e380e282b7c34126617">FieldAt</a> (IReadOnlyList&lt; Vector4 &gt; points, int count, Vector2 point, float reach, float threshold, IReadOnlyList&lt; float &gt; outlines=null, float outline=0f)</td></tr>
+<tr class="memdesc:aaa7f1a9780c04e380e282b7c34126617"><td class="mdescLeft">&#160;</td><td class="mdescRight">The field the shader sums at <em>point</em>  for one outline: the rings whose entry in <em>outlines</em>  is <em>outline</em> , or every ring when no outlines are given.  <br /></td></tr>
+<tr class="separator:aaa7f1a9780c04e380e282b7c34126617"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa583ff51768db75355e5beb7ee3d7a86" id="r_aa583ff51768db75355e5beb7ee3d7a86"><td class="memItemLeft" align="right" valign="top">static float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa583ff51768db75355e5beb7ee3d7a86">JoinDistance</a> (float ringRadius, float reach)</td></tr>
 <tr class="memdesc:aa583ff51768db75355e5beb7ee3d7a86"><td class="mdescLeft">&#160;</td><td class="mdescRight">How far apart two whole members' rings stop joining into one outline: where their two fields, summed halfway between them, fall to the threshold.  <br /></td></tr>
 <tr class="separator:aa583ff51768db75355e5beb7ee3d7a86"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -168,8 +168,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:ac0be3676983b07adff2dc3cf5f6bd5d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a966794775a8cfa582f4e0eb9104c5d07" id="r_a966794775a8cfa582f4e0eb9104c5d07"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a966794775a8cfa582f4e0eb9104c5d07">Target</a> (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html">IFormationGlowSource</a> source, int index, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings)</td></tr>
 <tr class="separator:a966794775a8cfa582f4e0eb9104c5d07"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7956bdda0cb1fe9bbdaee5e88f41a2ed" id="r_a7956bdda0cb1fe9bbdaee5e88f41a2ed"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7956bdda0cb1fe9bbdaee5e88f41a2ed">Write</a> (Vector4[] points, float[] formations, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings, out Rect bounds)</td></tr>
-<tr class="separator:a7956bdda0cb1fe9bbdaee5e88f41a2ed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5ce85355ece3ca97fa2f62ece149a6bf" id="r_a5ce85355ece3ca97fa2f62ece149a6bf"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5ce85355ece3ca97fa2f62ece149a6bf">Write</a> (Vector4[] points, float[] outlines, float[] formations, <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html">IFormationGlowSettings</a> settings, out Rect bounds)</td></tr>
+<tr class="separator:a5ce85355ece3ca97fa2f62ece149a6bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -184,7 +184,7 @@ Private Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Which rings the formation glow draws (<code>FormationGlow</code> shader), how brightly, and how far each has dissolved. </p>
-<p>A member standing in a formation, or stepping or turning with it, glows fully, whatever the formation and however few or far its fellows. One still gliding in is connected once a fellow member is within <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#afd284355139d437f85a549f661378a98" title="A member gliding in, this far from every other of its formation, glows not at all.">IFormationGlowSettings.FadeDistance</a>: its brightness follows how close the nearest is, full at <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#ac912e5acfaa578540e3768cb4cfb4c61" title="A member gliding in, this close to another (world units), glows fully, as one standing does.">IFormationGlowSettings.FullDistance</a>. Rings join into one outline only with the rings of their own formation; two formations standing side by side keep an outline each. Disconnected for any reason (out of formation, popped, cleared with the board), the ring stays where its member was last and dissolves over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#a957ef19397b8683a5c8951ca90d98ac0" title="Seconds a ring takes to dissolve once its member is disconnected (out of formation,...">IFormationGlowSettings.DissolveSeconds</a> at the brightness it had, instead of vanishing. A ring connecting dissolves in the same way, over the same time. </p>
+<p>A member standing in a formation, or stepping or turning with it, glows fully, whatever the formation and however few or far its fellows. One still gliding in is connected once a fellow member is within <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#afd284355139d437f85a549f661378a98" title="A member gliding in, this far from every other of its formation, glows not at all.">IFormationGlowSettings.FadeDistance</a>: its brightness follows how close the nearest is, full at <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#ac912e5acfaa578540e3768cb4cfb4c61" title="A member gliding in, this close to another (world units), glows fully, as one standing does.">IFormationGlowSettings.FullDistance</a>. Rings join only with the rings of their own outline (<a class="el" href="interfaceBalloonParty_1_1Balloon_1_1View_1_1IFormationGlowSource.html#af2bea8a4da4c523c456bb0eaac96b39d" title="Which outline its ring is part of, or was last (IFormationMember.OutlineId): rings join only with the...">IFormationGlowSource.GlowOutline</a>): two formations standing side by side keep one each, and a tunnel one for each of its walls, however many tubes it is made of. Disconnected for any reason (out of formation, popped, cleared with the board), the ring stays where its member was last and dissolves over <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IFormationGlowSettings.html#a957ef19397b8683a5c8951ca90d98ac0" title="Seconds a ring takes to dissolve once its member is disconnected (out of formation,...">IFormationGlowSettings.DissolveSeconds</a> at the brightness it had, instead of vanishing. A ring connecting dissolves in the same way, over the same time. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a35ed52ad8a5dd2daa279dbdf2f087d02" name="a35ed52ad8a5dd2daa279dbdf2f087d02"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a35ed52ad8a5dd2daa279dbdf2f087d02">&#9670;&#160;</a></span>Advance()</h2>
@@ -240,8 +240,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a66f728f9c38268ef4e19edf1463ef3c7" name="a66f728f9c38268ef4e19edf1463ef3c7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a66f728f9c38268ef4e19edf1463ef3c7">&#9670;&#160;</a></span>FieldAt()</h2>
+<a id="aaa7f1a9780c04e380e282b7c34126617" name="aaa7f1a9780c04e380e282b7c34126617"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa7f1a9780c04e380e282b7c34126617">&#9670;&#160;</a></span>FieldAt()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -277,12 +277,12 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">IReadOnlyList&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>formations</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
+          <td class="paramtype">IReadOnlyList&lt; float &gt;</td>          <td class="paramname"><span class="paramname"><em>outlines</em></span><span class="paramdefsep"> = </span><span class="paramdefval">null</span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>formation</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>outline</em></span><span class="paramdefsep"> = </span><span class="paramdefval">0f</span>&#160;)</td>
         </tr>
       </table>
   </td>
@@ -292,7 +292,7 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>The field the shader sums at <em>point</em>  for one formation: the rings whose entry in <em>formations</em>  is <em>formation</em> , or every ring when no formations are given. </p>
+<p>The field the shader sums at <em>point</em>  for one outline: the rings whose entry in <em>outlines</em>  is <em>outline</em> , or every ring when no outlines are given. </p>
 <p>The view doesn't need it; it pins the shader's sum, so the tests can tell where rings join. </p>
 
 </div>
@@ -442,8 +442,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="af723805d848d8c2524d4700f7b52b2f5" name="af723805d848d8c2524d4700f7b52b2f5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af723805d848d8c2524d4700f7b52b2f5">&#9670;&#160;</a></span>Step()</h2>
+<a id="ae0e905ee862804d2e50a919310f47dd1" name="ae0e905ee862804d2e50a919310f47dd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0e905ee862804d2e50a919310f47dd1">&#9670;&#160;</a></span>Step()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -474,6 +474,11 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">float[]</td>          <td class="paramname"><span class="paramname"><em>outlines</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype">float[]</td>          <td class="paramname"><span class="paramname"><em>formations</em></span>, </td>
         </tr>
         <tr>
@@ -489,8 +494,8 @@ Private Attributes</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Moves the rings on by <em>deltaTime</em>  and writes the ones to draw into <em>points</em>  (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves) and each one's formation into <em>formations</em> , returning how many; <em>bounds</em>  covers their light. </p>
-<p>The rings of one formation are written next to each other, which is how the shader tells where one formation's outline ends. Past <a class="el" href="#a3b651dd216dbd80e4fa32ea8ae0de038" title="The shader&#39;s fixed array size (MAX_POINTS).">MaxPoints</a>, the rest are left out. </p>
+<p>Moves the rings on by <em>deltaTime</em>  and writes the ones to draw into <em>points</em>  (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves) and each one's outline and formation into <em>outlines</em>  and <em>formations</em> , returning how many; <em>bounds</em>  covers their light. </p>
+<p>The rings of one outline are written next to each other, which is how the shader tells where it ends. Past <a class="el" href="#a3b651dd216dbd80e4fa32ea8ae0de038" title="The shader&#39;s fixed array size (MAX_POINTS).">MaxPoints</a>, the rest are left out. </p>
 
 </div>
 </div>
@@ -559,8 +564,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a7956bdda0cb1fe9bbdaee5e88f41a2ed" name="a7956bdda0cb1fe9bbdaee5e88f41a2ed"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7956bdda0cb1fe9bbdaee5e88f41a2ed">&#9670;&#160;</a></span>Write()</h2>
+<a id="a5ce85355ece3ca97fa2f62ece149a6bf" name="a5ce85355ece3ca97fa2f62ece149a6bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ce85355ece3ca97fa2f62ece149a6bf">&#9670;&#160;</a></span>Write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -572,6 +577,11 @@ Private Attributes</h2></td></tr>
           <td class="memname">int BalloonParty.Balloon.View.FormationGlowField.Write </td>
           <td>(</td>
           <td class="paramtype">Vector4[]</td>          <td class="paramname"><span class="paramname"><em>points</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float[]</td>          <td class="paramname"><span class="paramname"><em>outlines</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>

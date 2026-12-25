@@ -174,6 +174,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a23b26e846592d48e821432c403c20fe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a371278458171739e051ff002c6587b4e" id="r_a371278458171739e051ff002c6587b4e"><td class="memItemLeft" align="right" valign="top">Material&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a371278458171739e051ff002c6587b4e">_material</a></td></tr>
 <tr class="separator:a371278458171739e051ff002c6587b4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae67a06167bf834d211ad34f4383b67a9" id="r_ae67a06167bf834d211ad34f4383b67a9"><td class="memItemLeft" align="right" valign="top">readonly float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae67a06167bf834d211ad34f4383b67a9">_outlines</a> = new float[<a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html#a3b651dd216dbd80e4fa32ea8ae0de038">FormationGlowField.MaxPoints</a>]</td></tr>
+<tr class="separator:ae67a06167bf834d211ad34f4383b67a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac01e59beb59ba5c358822367d3ceb84e" id="r_ac01e59beb59ba5c358822367d3ceb84e"><td class="memItemLeft" align="right" valign="top">readonly Vector4[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac01e59beb59ba5c358822367d3ceb84e">_points</a> = new Vector4[<a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html#a3b651dd216dbd80e4fa32ea8ae0de038">FormationGlowField.MaxPoints</a>]</td></tr>
 <tr class="separator:ac01e59beb59ba5c358822367d3ceb84e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7e51fcb7c62b2bf17adc51e5a27032e1" id="r_a7e51fcb7c62b2bf17adc51e5a27032e1"><td class="memItemLeft" align="right" valign="top">Transform&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7e51fcb7c62b2bf17adc51e5a27032e1">_quad</a></td></tr>
@@ -197,10 +199,10 @@ Static Private Attributes</h2></td></tr>
 <tr class="separator:a720d3f55cd05d173e4604c32a20ef378"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a331a21dd555579a02830d696d133132f" id="r_a331a21dd555579a02830d696d133132f"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a331a21dd555579a02830d696d133132f">FieldId</a> = Shader.PropertyToID(&quot;_GlowField&quot;)</td></tr>
 <tr class="separator:a331a21dd555579a02830d696d133132f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0e00bd8d4a26fca53df419c8a15cbc32" id="r_a0e00bd8d4a26fca53df419c8a15cbc32"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0e00bd8d4a26fca53df419c8a15cbc32">FormationsId</a> = Shader.PropertyToID(&quot;_GlowFormations&quot;)</td></tr>
-<tr class="separator:a0e00bd8d4a26fca53df419c8a15cbc32"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a438491aaee76768e625882ad092d56da" id="r_a438491aaee76768e625882ad092d56da"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a438491aaee76768e625882ad092d56da">HdrBoostId</a> = Shader.PropertyToID(&quot;_HdrBoost&quot;)</td></tr>
 <tr class="separator:a438491aaee76768e625882ad092d56da"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf70bb0ed663767945f562b3118c6132" id="r_acf70bb0ed663767945f562b3118c6132"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf70bb0ed663767945f562b3118c6132">OutlinesId</a> = Shader.PropertyToID(&quot;_GlowOutlines&quot;)</td></tr>
+<tr class="separator:acf70bb0ed663767945f562b3118c6132"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aadea0302cac7d6f14f43089453748523" id="r_aadea0302cac7d6f14f43089453748523"><td class="memItemLeft" align="right" valign="top">static readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aadea0302cac7d6f14f43089453748523">PointsId</a> = Shader.PropertyToID(&quot;_GlowPoints&quot;)</td></tr>
 <tr class="separator:aadea0302cac7d6f14f43089453748523"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -592,6 +594,28 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ae67a06167bf834d211ad34f4383b67a9" name="ae67a06167bf834d211ad34f4383b67a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae67a06167bf834d211ad34f4383b67a9">&#9670;&#160;</a></span>_outlines</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly float [] BalloonParty.Balloon.View.FormationGlowView._outlines = new float[<a class="el" href="classBalloonParty_1_1Balloon_1_1View_1_1FormationGlowField.html#a3b651dd216dbd80e4fa32ea8ae0de038">FormationGlowField.MaxPoints</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="ac01e59beb59ba5c358822367d3ceb84e" name="ac01e59beb59ba5c358822367d3ceb84e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac01e59beb59ba5c358822367d3ceb84e">&#9670;&#160;</a></span>_points</h2>
 
@@ -812,28 +836,6 @@ Static Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a0e00bd8d4a26fca53df419c8a15cbc32" name="a0e00bd8d4a26fca53df419c8a15cbc32"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0e00bd8d4a26fca53df419c8a15cbc32">&#9670;&#160;</a></span>FormationsId</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">readonly int BalloonParty.Balloon.View.FormationGlowView.FormationsId = Shader.PropertyToID(&quot;_GlowFormations&quot;)</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a438491aaee76768e625882ad092d56da" name="a438491aaee76768e625882ad092d56da"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a438491aaee76768e625882ad092d56da">&#9670;&#160;</a></span>HdrBoostId</h2>
 
@@ -845,6 +847,28 @@ Static Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly int BalloonParty.Balloon.View.FormationGlowView.HdrBoostId = Shader.PropertyToID(&quot;_HdrBoost&quot;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf70bb0ed663767945f562b3118c6132" name="acf70bb0ed663767945f562b3118c6132"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf70bb0ed663767945f562b3118c6132">&#9670;&#160;</a></span>OutlinesId</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly int BalloonParty.Balloon.View.FormationGlowView.OutlinesId = Shader.PropertyToID(&quot;_GlowOutlines&quot;)</td>
         </tr>
       </table>
   </td>

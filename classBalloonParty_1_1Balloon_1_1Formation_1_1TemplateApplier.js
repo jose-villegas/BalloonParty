@@ -15,6 +15,7 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier =
     [ "LineUpSnake", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a73b775940d6c27a6ba242da34f7167ec", null ],
     [ "MoveBalloonsOutOfTheWay", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a0b06f651db53dedaf882bb0c9bba0bfb", null ],
     [ "OrderSnake", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a7304245c69621025256ab629ecf8a367", null ],
+    [ "OutlineTheTubes", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#add21c92c2c3ae626c97975f53f2308b2", null ],
     [ "PickIndex", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a3d241ad2916e4e27ee69214613c1445d", null ],
     [ "Query", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a18289ad7e87813895b406183b2eb13fe", null ],
     [ "ResetRun", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a6ef2c11c2e994de6fbdcad148e85a340", null ],
@@ -48,5 +49,6 @@ var classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier =
     [ "_standing", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a0d2d484ef18f7524a27a2a716a2e1eff", null ],
     [ "_stepper", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ac0e692feeb975ae5829d406badfcc691", null ],
     [ "_vacated", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#ac5c9ea95d8082ff73c385124a2c50529", null ],
+    [ "_walls", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#a521a88e92e43b0162dc4cdbb0d7be866", null ],
     [ "ByColumn", "classBalloonParty_1_1Balloon_1_1Formation_1_1TemplateApplier.html#aa4c1d16e75948c8343a92c1858d29f7c", null ]
 ];

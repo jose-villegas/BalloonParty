@@ -33,6 +33,7 @@ var classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook =
     [ "TrailTailWhiten", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a83abcf7976828fa036d2cff32c14c95d", null ],
     [ "GlowCentre", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a89d30d06e1d89569a1505e950dc0103d", null ],
     [ "GlowFormation", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a7a6b7fded154a5648445430b96c27b92", null ],
+    [ "GlowOutline", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a7cc1985b24af34945f10222cc4ba6e6e", null ],
     [ "GlowsInFormation", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a0ece311e12ae5395968c2340bc24d87f", null ],
     [ "StandsInFormation", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html#a3c3f0b0a96cb7ad3ede268678baa71f4", null ]
 ];
