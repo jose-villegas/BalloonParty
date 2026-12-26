@@ -36,6 +36,7 @@ var NAVTREEINDEX4 =
 "RewardBalloonPop_8cs.html":[7,0,1,3,19],
 "RewardBalloonService_8cs.html":[7,0,1,3,20],
 "RewardBalloonSettings_8cs.html":[7,0,3,0,33],
+"RewardPopSlowMotion_8cs.html":[7,0,1,3,21],
 "RibbonClothSettings_8cs.html":[7,0,20,2,7],
 "RibbonCloth_8cs.html":[7,0,20,2,6],
 "RibbonGraphic_8cs.html":[7,0,20,1,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX4 =
 "SpringLineGraphic_8cs.html":[7,0,20,2,8],
 "SpriteAssetAtlas_8cs.html":[7,0,6,56],
 "SpriteColorableRenderer_8cs.html":[7,0,1,6,31],
-"SpriteLayerCombinerEditor_8cs.html":[7,0,6,8,0],
-"SpriteLayerCombiner_8cs.html":[7,0,16,11,15]
+"SpriteLayerCombinerEditor_8cs.html":[7,0,6,8,0]
 };

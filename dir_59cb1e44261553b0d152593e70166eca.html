@@ -137,7 +137,7 @@ Files</h2></td></tr>
 <p>Represents balloons in the game — their state, appearance, spawning, and destruction.</p>
 <h1><a class="anchor" id="autotoc_md44"></a>
 Metallic rewards</h1>
-<p><code>LuckyWrapModel</code> is a plated gift. <code>Reward/LuckyWrapWave</code> remembers the scoring balloons present at impact. As the edge reaches each, it multiplies the points, brings in particles and winds the foil. <code>BalloonModelBase.Wrap</code> stays independent of colour, paint, foam and items. <code>SimpleSilver</code> and <code>SimpleGold</code> remain available for old stage recipes and telemetry; normal levels no longer spawn them. See <a href="Reward/README.md#lucky-wrap">Reward</a>.</p>
+<p><code>LuckyWrapModel</code> is a plated gift. <code>Reward/LuckyWrapWave</code> remembers the scoring balloons present at impact. Each wave adds its ribbon value to <code>WrapMultiplier</code> as the edge arrives. <code>BalloonModelBase.Wrap</code> shows the strongest metal collected and stays independent of colour, paint, foam and items. <code>SimpleSilver</code> and <code>SimpleGold</code> remain available for old stage recipes and telemetry; normal levels no longer spawn them. See <a href="Reward/README.md#lucky-wrap">Reward</a>.</p>
 <h1><a class="anchor" id="autotoc_md45"></a>
 Folder structure</h1>
 <table class="markdownTable">

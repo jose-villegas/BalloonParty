@@ -190,7 +190,7 @@ Scoring flow</h2>
 <li><b><code>ScoreTrailService</code></b> → resolves the group to a trail behaviour by its point total. Below the <code>BigScore</code> floor, <code>DefaultScoreTrailBehaviour</code> spawns one pooled trail orb per point, from the balloon's world position toward the bar. At or above the floor, <code>BigScoreTrailBehaviour</code> decomposes the total into a handful of tumbling 3D shapes (see <code><a class="el" href="Game_2Score_2README_8md.html">Game/Score/README.md</a></code>) that travel toward the bar together</li>
 <li><b>Trail arrives</b> → each <code>ScoreTrailArrivedMessage</code> carries <code>msg.Points</code>: <code>1</code> for a default trail, or a shape's whole denomination for a BigScore formation arriving in one go</li>
 <li><b><code>ScoreController.OnTrailArrived</code></b> → adds <code>msg.Points</code> to <code>_persistentScore</code> and <code>_totalScore</code>; <code>LevelController</code> confirms progress and checks for level-up</li>
-<li><b><code>ColorProgressBar.OnTrailArrived</code></b> → advances the slider by <code>msg.Points</code>, spawns a <b>point notice</b> (showing <code>msg.Points</code>) at the trail's arrival world position (converted to local anchored space via <code>WorldToAnchoredPosition</code>) using the <code>_pointNoticePrefab</code>, triggers "TrailHit" animator feedback</li>
+<li><b><code>ColorProgressBar.OnTrailArrived</code></b> → shows <code>msg.Points</code> in a point notice at the arrival position and triggers "TrailHit". The slider stops at its maximum and emits completion only on crossing it. Further hits still show their full points.</li>
 </ol>
 <h2><a class="anchor" id="autotoc_md1391"></a>
 Level-up reset flow</h2>

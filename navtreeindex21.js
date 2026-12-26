@@ -1,5 +1,6 @@
 var NAVTREEINDEX21 =
 {
+"classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a518f0728c0680fa5010be4631a2a963e":[5,0,0,1,2,20,51],
 "classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a518f0728c0680fa5010be4631a2a963e":[6,0,0,1,2,20,51],
 "classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a52c0eb9ef520404acfbc4c01d83e1b04":[5,0,0,1,2,20,13],
 "classBalloonParty_1_1Balloon_1_1Model_1_1ToughBalloonModel.html#a52c0eb9ef520404acfbc4c01d83e1b04":[6,0,0,1,2,20,13],
@@ -248,6 +249,5 @@ var NAVTREEINDEX21 =
 "classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html#aeed6808ab7df6936bc25b68020d2232e":[5,0,0,1,3,2,5],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html#aeed6808ab7df6936bc25b68020d2232e":[6,0,0,1,3,2,5],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html#afa96d4570e799d9934840644c38e3a8e":[5,0,0,1,3,2,3],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html#afa96d4570e799d9934840644c38e3a8e":[6,0,0,1,3,2,3],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html":[5,0,0,1,3,3]
+"classBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral.html#afa96d4570e799d9934840644c38e3a8e":[6,0,0,1,3,2,3]
 };

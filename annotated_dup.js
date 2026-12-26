@@ -166,7 +166,8 @@ var annotated_dup =
           [ "RainbowLines", "classBalloonParty_1_1Balloon_1_1Reward_1_1RainbowLines.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RainbowLines" ],
           [ "RewardBalloonPayout", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout" ],
           [ "RewardBalloonPop", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop" ],
-          [ "RewardBalloonService", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService" ]
+          [ "RewardBalloonService", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService" ],
+          [ "RewardPopSlowMotion", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion" ]
         ] ],
         [ "Spawner", "namespaceBalloonParty_1_1Balloon_1_1Spawner.html", [
           [ "BalloonFactory", "classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory.html", "classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory" ],

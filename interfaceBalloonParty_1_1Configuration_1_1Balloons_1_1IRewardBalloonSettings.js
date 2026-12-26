@@ -14,6 +14,8 @@ var interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings
     [ "OrdinaryDiscoEveryLevels", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a6247442c27e12ddc1639d3776ebc23dc", null ],
     [ "OrdinaryGoldenChance", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#ac9ba86798c8a075e34b54ade964f7751", null ],
     [ "OrdinaryGoldenEveryLevels", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#acb82f6a9feb081f72dc8fb1138df44e3", null ],
+    [ "PopSlowMoSeconds", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#af3a6986eda458bca5ecb1f8d8152ff07", null ],
+    [ "PopSlowMoTimeScale", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a3d6ba27920b1d1a98a8b2429d3440a02", null ],
     [ "PurpleDiscoAtCompletion", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a711906511fd5e71450fcd394f968cf51", null ],
     [ "PurpleDiscoChances", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#a1c63788ec3529552fed2b71c54d7d28f", null ],
     [ "PurpleGoldenAtCompletion", "interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IRewardBalloonSettings.html#ae7ba1e9c382f752b6a2e7cae8d4f4fc5", null ],

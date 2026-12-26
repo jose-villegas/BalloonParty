@@ -83,7 +83,7 @@ var searchData=
   ['golden_80',['Golden',['../structBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardTuning.html#aff14631bc786c52ac92e00d9d78ba8d7',1,'BalloonParty::Balloon::Reward::PlatedRewardTuning']]],
   ['goldenballoonmodel_81',['GoldenBalloonModel',['../classBalloonParty_1_1Balloon_1_1Model_1_1GoldenBalloonModel.html#a22bc3342bfb222ff0220fa75f670bbfd',1,'BalloonParty::Balloon::Model::GoldenBalloonModel']]],
   ['goldensnipegift_82',['GoldenSnipeGift',['../classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html#ae2e4743772181a76994d50db37fb6d5b',1,'BalloonParty::Item::Snipe::GoldenSnipeGift']]],
-  ['goldenspiral_83',['GoldenSpiral',['../classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html#a91e5f83d097749444cac61ab3f22b238',1,'BalloonParty::Balloon::Reward::GoldenSpiral']]],
+  ['goldenspiral_83',['GoldenSpiral',['../classBalloonParty_1_1Balloon_1_1Reward_1_1GoldenSpiral.html#a6bc9a1ce3488813bf4f45b604a043a88',1,'BalloonParty::Balloon::Reward::GoldenSpiral']]],
   ['gooff_84',['GoOff',['../classBalloonParty_1_1Balloon_1_1Reward_1_1NukeFuse.html#ad939951a59c3c0d1321698958504a03c',1,'BalloonParty::Balloon::Reward::NukeFuse']]],
   ['gpuqualityrule_85',['GpuQualityRule',['../classBalloonParty_1_1Configuration_1_1GpuQualityRule.html#a9171a7dd46b210e4bfb6aa12309976a1',1,'BalloonParty.Configuration.GpuQualityRule.GpuQualityRule()'],['../classBalloonParty_1_1Configuration_1_1GpuQualityRule.html#a4041a168b9b5a8d1b640a3565c4aaeb7',1,'BalloonParty.Configuration.GpuQualityRule.GpuQualityRule(string family, int from, int to, GraphicsQuality quality)']]],
   ['gradientdot_86',['GradientDot',['../classBalloonParty_1_1Editor_1_1CloudNoiseTextureGenerator.html#ac7f04bc3819f829c1f82d5f714ccd2b5',1,'BalloonParty::Editor::CloudNoiseTextureGenerator']]],

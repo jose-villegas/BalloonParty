@@ -235,7 +235,7 @@ var searchData=
   ['publishattributiongroup_232',['PublishAttributionGroup',['../classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#adddd0d9a32159cb45d217519881623af',1,'BalloonParty::Game::Score::ScoreController']]],
   ['publishchanged_233',['PublishChanged',['../classBalloonParty_1_1Game_1_1Score_1_1ColorStreak.html#aed74a9c1d9665b3b0a90b392260c29a1',1,'BalloonParty::Game::Score::ColorStreak']]],
   ['publishitemcheck_234',['PublishItemCheck',['../classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonSpawner.html#a7deb314bf4d2e888e51e749e18d5d23c',1,'BalloonParty::Balloon::Spawner::BalloonSpawner']]],
-  ['publishpoints_235',['PublishPoints',['../classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#ae2b5be3fa274acaa4945ba237ba6d379',1,'BalloonParty::Game::Score::ScoreController']]],
+  ['publishpoints_235',['PublishPoints',['../classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html#a31e72521df70cec0fa156a7f73f7b245',1,'BalloonParty::Game::Score::ScoreController']]],
   ['puffandhide_236',['PuffAndHide',['../classBalloonParty_1_1Balloon_1_1View_1_1FoamCoatOverlay.html#a2d56889ff42b6565ca43b60904572ce4',1,'BalloonParty::Balloon::View::FoamCoatOverlay']]],
   ['puffcloudviewcontroller_237',['PuffCloudViewController',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffCloudViewController.html#af9cf286a9f16465222bcb97af26c9291',1,'BalloonParty::Slots::Actor::Archetype::PuffCloudViewController']]],
   ['puffclusterregistry_238',['PuffClusterRegistry',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1PuffClusterRegistry.html#a5b22218786361289e0e0bb2cdc1b3e77',1,'BalloonParty::Slots::Actor::Archetype::PuffClusterRegistry']]],

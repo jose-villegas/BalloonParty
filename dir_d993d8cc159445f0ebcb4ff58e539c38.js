@@ -20,5 +20,6 @@ var dir_d993d8cc159445f0ebcb4ff58e539c38 =
     [ "RainbowLines.cs", "RainbowLines_8cs.html", "RainbowLines_8cs" ],
     [ "RewardBalloonPayout.cs", "RewardBalloonPayout_8cs.html", "RewardBalloonPayout_8cs" ],
     [ "RewardBalloonPop.cs", "RewardBalloonPop_8cs.html", "RewardBalloonPop_8cs" ],
-    [ "RewardBalloonService.cs", "RewardBalloonService_8cs.html", "RewardBalloonService_8cs" ]
+    [ "RewardBalloonService.cs", "RewardBalloonService_8cs.html", "RewardBalloonService_8cs" ],
+    [ "RewardPopSlowMotion.cs", "RewardPopSlowMotion_8cs.html", "RewardPopSlowMotion_8cs" ]
 ];

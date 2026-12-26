@@ -1,5 +1,6 @@
 var NAVTREEINDEX5 =
 {
+"SpriteLayerCombiner_8cs.html":[7,0,16,11,15],
 "SpriteRendererExtensions_8cs.html":[7,0,16,4,19],
 "SpriteShadowBakerEditor_8cs.html":[7,0,6,5,2],
 "SpriteShadowBaker_8cs.html":[7,0,16,11,16],
@@ -248,6 +249,5 @@ var NAVTREEINDEX5 =
 "classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715":[5,0,0,0,6,0],
 "classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715":[6,0,0,0,6,0],
 "classBalloonParty_1_1Audio_1_1AudioVolumeController.html":[5,0,0,0,7],
-"classBalloonParty_1_1Audio_1_1AudioVolumeController.html":[6,0,0,0,7],
-"classBalloonParty_1_1Audio_1_1AudioVolumeController.html#a14f9c8dc52f30ace7fe14e45a18185cb":[5,0,0,0,7,4]
+"classBalloonParty_1_1Audio_1_1AudioVolumeController.html":[6,0,0,0,7]
 };
