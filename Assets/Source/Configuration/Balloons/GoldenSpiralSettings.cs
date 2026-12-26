@@ -10,7 +10,7 @@ namespace BalloonParty.Configuration.Balloons
         [SerializeField, Range(3, 8)] private int _tips = 3;
         [Tooltip("Radius of the first two quarter circles. Each subsequent radius is the sum of the previous two.")]
         [SerializeField, Min(0.05f)] private float _firstRadius = 0.18f;
-        [Tooltip("Seconds to spiral out by one screen diagonal. Each tip retires once its glow is offscreen.")]
+        [Tooltip("Seconds to spiral out by one screen diagonal. Each tip retires after its glow leaves the screen for the last time.")]
         [SerializeField, Min(0.1f)] private float _flightSeconds = 1.48f;
         [SerializeField, Min(0.05f)] private float _smokeSeconds = 0.78f;
         [SerializeField, Min(0.01f)] private float _smokeWidth = 0.32f;

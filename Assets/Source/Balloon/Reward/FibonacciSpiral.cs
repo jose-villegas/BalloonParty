@@ -50,6 +50,29 @@ namespace BalloonParty.Balloon.Reward
             }
         }
 
+        internal float LastExitTime(in Matrix4x4 localToWorld, Vector2 halfBounds)
+        {
+            // Work back from the end: a wide turn can bring an offscreen tip back across the board.
+            // Clip the same straight segments PositionAt follows, including corner crossings where
+            // neither endpoint is inside.
+            Vector2 end = localToWorld.MultiplyPoint3x4(_points[^1].Position);
+            for (var i = _points.Count - 2; i >= 0; i--)
+            {
+                Vector2 start = localToWorld.MultiplyPoint3x4(_points[i].Position);
+                var enter = 0f;
+                var exit = 1f;
+                if (ClipAxis(start.x, end.x, halfBounds.x, ref enter, ref exit)
+                    && ClipAxis(start.y, end.y, halfBounds.y, ref enter, ref exit))
+                {
+                    return Mathf.Lerp(_points[i].Time, _points[i + 1].Time, exit);
+                }
+
+                end = start;
+            }
+
+            return 0f;
+        }
+
         internal Vector2 PositionAt(float time, ref int segment)
         {
             while (segment < _points.Count - 2 && _points[segment + 1].Time < time)
@@ -60,6 +83,21 @@ namespace BalloonParty.Balloon.Reward
             var a = _points[segment];
             var b = _points[segment + 1];
             return Vector2.Lerp(a.Position, b.Position, Mathf.InverseLerp(a.Time, b.Time, time));
+        }
+
+        private static bool ClipAxis(float start, float end, float halfSize, ref float enter, ref float exit)
+        {
+            var delta = end - start;
+            if (delta == 0f)
+            {
+                return Mathf.Abs(start) <= halfSize;
+            }
+
+            var a = (-halfSize - start) / delta;
+            var b = (halfSize - start) / delta;
+            enter = Mathf.Max(enter, Mathf.Min(a, b));
+            exit = Mathf.Min(exit, Mathf.Max(a, b));
+            return enter <= exit;
         }
 
         internal readonly struct Sample

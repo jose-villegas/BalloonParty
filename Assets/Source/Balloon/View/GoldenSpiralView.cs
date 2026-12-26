@@ -56,10 +56,11 @@ namespace BalloonParty.Balloon.View
             Prepare();
             transform.position = center;
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
+            var halfBounds = _viewSize * 0.5f + Vector2.one * Margin();
             foreach (var arm in _arms)
             {
                 arm.Renderer.enabled = true;
-                arm.ExitTime = ExitTime(arm.Renderer.transform);
+                arm.ExitTime = _path.LastExitTime(arm.Renderer.transform.localToWorldMatrix, halfBounds);
                 arm.Registration = _field.RegisterLight(arm.Light);
             }
 
@@ -153,24 +154,6 @@ namespace BalloonParty.Balloon.View
         private float Margin()
         {
             return Mathf.Max(_settings.LightRadius, _settings.TipRadius * 5f);
-        }
-
-        private float ExitTime(Transform arm)
-        {
-            // Retire each tip independently on its first exit. An off-centre spiral could
-            // otherwise swing back into view from a different side of the screen.
-            var bounds = _viewSize * 0.5f + Vector2.one * Margin();
-            var points = _path.Points;
-            for (var i = 0; i < points.Count; i++)
-            {
-                var world = arm.TransformPoint(points[i].Position);
-                if (Mathf.Abs(world.x) > bounds.x || Mathf.Abs(world.y) > bounds.y)
-                {
-                    return points[i].Time;
-                }
-            }
-
-            return _settings.FlightSeconds;
         }
 
         private void BuildMesh(IReadOnlyList<FibonacciSpiral.Sample> points)

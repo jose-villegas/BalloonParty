@@ -67,8 +67,10 @@ keep moving even when the reveal holds the board.
 On a golden balloon pop, `GoldenSpiralView` sends three white lights out from the impact. The entire
 spiral gets one random rotation per pop, independent of gameplay randomness. The arms stay 120° apart.
 One mesh holds the path and the luminous tip, shared across the arms. The tip accelerates along the
-same samples that timestamp the smoke. Each light retires once its glow is outside the viewport;
-the smoke left behind expands, rises and disperses. **Balloons Configuration → Golden Gift** sets
+same samples that timestamp the smoke. At launch, each arm checks its path backwards for the last
+crossing of the viewport padded by its glow. A tip can swing offscreen and back in with its smoke
+still following. After the final exit the light retires and the smoke disperses.
+**Balloons Configuration → Golden Gift** sets
 the number of tips, initial radius, flight time, smoke lifetime, width and light. The gold plates
 and free card still play independently. Lucky Wrap's gold result has its own effect.
 
