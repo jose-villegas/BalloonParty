@@ -100,6 +100,7 @@ var NAVTREEINDEX0 =
 "BoardFill_8cs.html":[7,0,1,4,4],
 "BoardFloatAwayEffect_8cs.html":[7,0,7,2,0],
 "BoardFloatAwaySettings_8cs.html":[7,0,3,3,0],
+"BoardMix_8cs.html":[7,0,0,9],
 "BoardPopWave_8cs.html":[7,0,7,2,1],
 "BombBlast_8cs.html":[7,0,9,0,0],
 "BombItemHandler_8cs.html":[7,0,9,0,1],
@@ -248,6 +249,5 @@ var NAVTREEINDEX0 =
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
 "DiscoBalloonModel_8cs.html":[7,0,1,2,6],
 "DiscoSoundRouter_8cs.html":[7,0,0,2,2],
-"DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10],
-"DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11]
+"DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10]
 };

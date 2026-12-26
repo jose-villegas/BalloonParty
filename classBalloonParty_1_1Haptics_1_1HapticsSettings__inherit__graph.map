@@ -1,5 +1,5 @@
 <map id="BalloonParty.Haptics.HapticsSettings" name="BalloonParty.Haptics.HapticsSettings">
-<area shape="rect" id="Node000001" title="The game&#39;s pulses: each sound cue listed plays its pulse whenever it is asked to sound,..." alt="" coords="62,98,269,143"/>
+<area shape="rect" id="Node000001" title="Durations match the primitives on a Pixel 9 Pro so lighter contacts can wait out a reward." alt="" coords="62,98,269,143"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,14,134,42"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,50,145,97,140,98,93,55"/>
 <area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,..." alt="" coords="157,5,368,50"/>

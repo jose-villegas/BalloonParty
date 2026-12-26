@@ -118,7 +118,7 @@ $(function(){initNavTree('classBalloonParty_1_1Haptics_1_1HapticsSettings.html',
 </div><!--header-->
 <div class="contents">
 
-<p>The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates where it is heard, with an effect that feels like what it does.  
+<p>Durations match the primitives on a Pixel 9 Pro so lighter contacts can wait out a reward.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Haptics.HapticsSettings:</div>
@@ -150,6 +150,8 @@ Properties</h2></td></tr>
 <tr class="memitem:a208a5974da6a8e98bee15cc6302326a7" id="r_a208a5974da6a8e98bee15cc6302326a7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a208a5974da6a8e98bee15cc6302326a7">ChainPopIntervalSeconds</a><code> [get]</code></td></tr>
 <tr class="memdesc:a208a5974da6a8e98bee15cc6302326a7"><td class="mdescLeft">&#160;</td><td class="mdescRight">The least time between two of a chain's pulses, in real seconds.  <br /></td></tr>
 <tr class="separator:a208a5974da6a8e98bee15cc6302326a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0406ba2f024bd514dce55e01095e3ac8" id="r_a0406ba2f024bd514dce55e01095e3ac8"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0406ba2f024bd514dce55e01095e3ac8">ContactIntervalSeconds</a><code> [get]</code></td></tr>
+<tr class="separator:a0406ba2f024bd514dce55e01095e3ac8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac7e0f7357fd59e7da8f3e5fb66974661" id="r_ac7e0f7357fd59e7da8f3e5fb66974661"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac7e0f7357fd59e7da8f3e5fb66974661">HeartLoss</a><code> [get]</code></td></tr>
 <tr class="memdesc:ac7e0f7357fd59e7da8f3e5fb66974661"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pulse of a line that costs hearts.  <br /></td></tr>
 <tr class="separator:ac7e0f7357fd59e7da8f3e5fb66974661"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -175,10 +177,12 @@ Static Private Member Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
-<tr class="memitem:a999cef6eb06df05160b17bbf2b6a5171" id="r_a999cef6eb06df05160b17bbf2b6a5171"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a999cef6eb06df05160b17bbf2b6a5171">_chainPop</a> = new(HapticPrimitive.Click, 0.4f, 30)</td></tr>
+<tr class="memitem:a999cef6eb06df05160b17bbf2b6a5171" id="r_a999cef6eb06df05160b17bbf2b6a5171"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a999cef6eb06df05160b17bbf2b6a5171">_chainPop</a> = new(HapticPrimitive.LowTick, 0.25f, 12)</td></tr>
 <tr class="separator:a999cef6eb06df05160b17bbf2b6a5171"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae4759674e0fd622a23b98b7e3ec23524" id="r_ae4759674e0fd622a23b98b7e3ec23524"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae4759674e0fd622a23b98b7e3ec23524">_chainPopIntervalSeconds</a> = 0.08f</td></tr>
 <tr class="separator:ae4759674e0fd622a23b98b7e3ec23524"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a255c096d13f0ca282b6d68dbba0f1fb6" id="r_a255c096d13f0ca282b6d68dbba0f1fb6"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a255c096d13f0ca282b6d68dbba0f1fb6">_contactIntervalSeconds</a> = 0.135f</td></tr>
+<tr class="separator:a255c096d13f0ca282b6d68dbba0f1fb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3957046a38b3cbdc1abf83a20db4cdd2" id="r_a3957046a38b3cbdc1abf83a20db4cdd2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Haptics_1_1HapticCue.html">HapticCue</a>[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3957046a38b3cbdc1abf83a20db4cdd2">_cues</a></td></tr>
 <tr class="separator:a3957046a38b3cbdc1abf83a20db4cdd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac2bf795b7797b1735c7caa4d612bdbef" id="r_ac2bf795b7797b1735c7caa4d612bdbef"><td class="memItemLeft" align="right" valign="top">HapticPulse&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac2bf795b7797b1735c7caa4d612bdbef">_heartLoss</a> = new(HapticPrimitive.Thud, 0.5f, 300)</td></tr>
@@ -193,8 +197,7 @@ Private Attributes</h2></td></tr>
 <tr class="separator:aeb5fb14d1bf3351b1e65df35a2fd0632"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The game's pulses: each sound cue listed plays its pulse whenever it is asked to sound, so an event vibrates where it is heard, with an effect that feels like what it does. </p>
-<p>In play only events have one: what happens on every shot (ordinary pops and bounces, the shot's end) has none, so a vibration always means something. A press in the <a class="el" href="namespaceBalloonParty_1_1UI.html">UI</a> ticks, lighter than any of them. Each pulse's length is its primitive's on a Pixel 9 Pro, the time a weaker pulse waits for it. </p>
+<div class="textblock"><p>Durations match the primitives on a Pixel 9 Pro so lighter contacts can wait out a reward. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
 <a id="a269fb7a86aef803cb4b2cde735e05f4d" name="a269fb7a86aef803cb4b2cde735e05f4d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a269fb7a86aef803cb4b2cde735e05f4d">&#9670;&#160;</a></span>IndexBySound()</h2>
@@ -283,7 +286,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">HapticPulse BalloonParty.Haptics.HapticsSettings._chainPop = new(HapticPrimitive.Click, 0.4f, 30)</td>
+          <td class="memname">HapticPulse BalloonParty.Haptics.HapticsSettings._chainPop = new(HapticPrimitive.LowTick, 0.25f, 12)</td>
         </tr>
       </table>
   </td>
@@ -306,6 +309,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">float BalloonParty.Haptics.HapticsSettings._chainPopIntervalSeconds = 0.08f</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a255c096d13f0ca282b6d68dbba0f1fb6" name="a255c096d13f0ca282b6d68dbba0f1fb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a255c096d13f0ca282b6d68dbba0f1fb6">&#9670;&#160;</a></span>_contactIntervalSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Haptics.HapticsSettings._contactIntervalSeconds = 0.135f</td>
         </tr>
       </table>
   </td>
@@ -499,6 +524,30 @@ Private Attributes</h2></td></tr>
 <p>The least time between two of a chain's pulses, in real seconds. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html#aa24625480af17f9ee3422f483fca7c69">BalloonParty.Haptics.IHapticsSettings</a>.</p>
+
+</div>
+</div>
+<a id="a0406ba2f024bd514dce55e01095e3ac8" name="a0406ba2f024bd514dce55e01095e3ac8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0406ba2f024bd514dce55e01095e3ac8">&#9670;&#160;</a></span>ContactIntervalSeconds</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Haptics.HapticsSettings.ContactIntervalSeconds</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html#aab5518fd511866488a97467fafb2e5c1">BalloonParty.Haptics.IHapticsSettings</a>.</p>
 
 </div>
 </div>

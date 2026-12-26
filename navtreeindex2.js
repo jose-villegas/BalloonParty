@@ -1,5 +1,7 @@
 var NAVTREEINDEX2 =
 {
+"IFlightStatsWriter_8cs.html":[7,0,7,4,4],
+"IFlightStats_8cs.html":[7,0,7,4,2],
 "IFormationGlowSettings_8cs.html":[7,0,3,0,20],
 "IFormationMember_8cs.html":[7,0,1,2,12],
 "IFreeCardGrant_8cs.html":[7,0,7,12,0],
@@ -50,7 +52,7 @@ var NAVTREEINDEX2 =
 "ILevelStep_8cs.html":[7,0,3,9,12],
 "ILevelThresholds_8cs.html":[7,0,7,8,4],
 "ILossForecast_8cs.html":[7,0,7,6,1],
-"IMelodicContext_8cs.html":[7,0,0,13],
+"IMelodicContext_8cs.html":[7,0,0,14],
 "IMushroomBlast_8cs.html":[7,0,16,29],
 "IMushroomPlacementSource_8cs.html":[7,0,17,0,9],
 "IMushroomRegrowth_8cs.html":[7,0,16,30],
@@ -140,7 +142,7 @@ var NAVTREEINDEX2 =
 "ISnipeGuarantee_8cs.html":[7,0,9,7,3],
 "ISnipeLanceArming_8cs.html":[7,0,9,7,4],
 "ISoundBankConfiguration_8cs.html":[7,0,0,0,5],
-"ISoundPlayer_8cs.html":[7,0,0,14],
+"ISoundPlayer_8cs.html":[7,0,0,15],
 "ISpawnClockSettings_8cs.html":[7,0,3,9,14],
 "ISpawnClock_8cs.html":[7,0,1,4,9],
 "ISpeckFieldSettings_8cs.html":[7,0,3,5,18],
@@ -206,9 +208,9 @@ var NAVTREEINDEX2 =
 "ItemSettingsDrawer_8cs.html":[7,0,3,4,4],
 "ItemSettings_8cs.html":[7,0,3,8,2],
 "ItemSightQuery_8cs.html":[7,0,9,23],
-"ItemSightSoundRouter_8cs.html":[7,0,0,2,3],
+"ItemSightSoundRouter_8cs.html":[7,0,0,2,4],
 "ItemSightTracker_8cs.html":[7,0,9,24],
-"ItemSoundRouter_8cs.html":[7,0,0,2,4],
+"ItemSoundRouter_8cs.html":[7,0,0,2,5],
 "ItemTypeWeight_8cs.html":[7,0,3,8,4],
 "ItemType_8cs.html":[7,0,3,8,3],
 "ItemVisualView_8cs.html":[7,0,9,25],
@@ -247,7 +249,5 @@ var NAVTREEINDEX2 =
 "LevelAscendSettings_8cs.html":[7,0,3,3,5],
 "LevelAscendStartedMessage_8cs.html":[7,0,16,7,20],
 "LevelBackdrop_8cs.html":[7,0,3,9,17],
-"LevelCompletion_8cs.html":[7,0,7,8,5],
-"LevelController_8cs.html":[7,0,7,8,6],
-"LevelDescendStartedMessage_8cs.html":[7,0,16,7,21]
+"LevelCompletion_8cs.html":[7,0,7,8,5]
 };

@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter =
 [
-    [ "MushroomSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aa202d828d9d16211994904f17de5ac83", null ],
+    [ "MushroomSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aca42eb58684428c900da0267419af175", null ],
     [ "Dispose", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a38c82d8fa771c23d22477e1c92760ed6", null ],
     [ "OnBounced", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a12a8354c69fd9a78c42ba3d8523d6adc", null ],
     [ "OnCut", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#ad8c45749465e52e7d3438788f09ec994", null ],
@@ -8,6 +8,7 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter =
     [ "Start", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a5b9f2fdf24f59f71649028534882916c", null ],
     [ "_bouncedSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#ac7ce1743acb007a1c35fe81f2c551ae5", null ],
     [ "_cutSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a2b8df384a7e071290abf5078e03ae253", null ],
+    [ "_focus", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a00b21ddd91a8ebdcc92ea860a5355695", null ],
     [ "_lanceSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aaa225ff1659bad3760cec0a0e00a6b7e", null ],
     [ "_player", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aa6f57835ea223e48fc3033818a98b13e", null ],
     [ "_subscriptions", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#a3fd178b2ee875d82759f7970692dea28", null ],

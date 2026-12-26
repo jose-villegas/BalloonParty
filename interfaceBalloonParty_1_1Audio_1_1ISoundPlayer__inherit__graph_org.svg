@@ -39,7 +39,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html" target="_top" xlink:title="The game&#39;s ISoundPlayer: hands every call to the sound service, and plays a sound cue&#39;s pulse (IHapti...">
+<g id="a_Node000003"><a xlink:href="classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html" target="_top" xlink:title="Only admitted voices can pulse.">
 <polygon fill="white" stroke="#666666" points="329.88,-33.5 179.62,-33.5 179.62,0 329.88,0 329.88,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="187.62" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Haptics.Haptic</text>
 <text xml:space="preserve" text-anchor="middle" x="254.75" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">SoundPlayer</text>

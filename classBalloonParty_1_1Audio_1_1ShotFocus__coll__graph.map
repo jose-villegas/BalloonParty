@@ -1,0 +1,5 @@
+<map id="BalloonParty.Audio.ShotFocus" name="BalloonParty.Audio.ShotFocus">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,115,218,143"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Projectile_1_1Model_1_1IProjectileModel.html" title=" " alt="" coords="26,5,197,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,64,114,116,109,114,109,67"/>
+</map>

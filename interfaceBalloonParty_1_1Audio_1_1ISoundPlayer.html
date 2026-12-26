@@ -125,8 +125,8 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html','
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a2b5fc6f4907bd258c8e529da787ba2bd" id="r_a2b5fc6f4907bd258c8e529da787ba2bd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2b5fc6f4907bd258c8e529da787ba2bd">IsAlive</a> (<a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a> handle)</td></tr>
 <tr class="separator:a2b5fc6f4907bd258c8e529da787ba2bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad8f8f069093621f863d64a95755e0c5c" id="r_ad8f8f069093621f863d64a95755e0c5c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad8f8f069093621f863d64a95755e0c5c">Play</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, Vector3? position, int? melodicStreak=null, int semitoneOffset=0, float volumeScale=1f)</td></tr>
-<tr class="separator:ad8f8f069093621f863d64a95755e0c5c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac5f3bb158fa1242825ce672e1c0083f9" id="r_ac5f3bb158fa1242825ce672e1c0083f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac5f3bb158fa1242825ce672e1c0083f9">Play</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, Vector3? position, int? melodicStreak=null, int semitoneOffset=0, float volumeScale=1f, bool background=false)</td></tr>
+<tr class="separator:ac5f3bb158fa1242825ce672e1c0083f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aaf4ec365b454e43213e57d18511790df" id="r_aaf4ec365b454e43213e57d18511790df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaf4ec365b454e43213e57d18511790df">SetPitch</a> (<a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a> handle, float pitch, float seconds=0f)</td></tr>
 <tr class="memdesc:aaf4ec365b454e43213e57d18511790df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lerps the pitch multiplier on a playing voice (1 = normal). No-op on stale handles.  <br /></td></tr>
 <tr class="separator:aaf4ec365b454e43213e57d18511790df"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -155,8 +155,8 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="ad8f8f069093621f863d64a95755e0c5c" name="ad8f8f069093621f863d64a95755e0c5c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad8f8f069093621f863d64a95755e0c5c">&#9670;&#160;</a></span>Play()</h2>
+<a id="ac5f3bb158fa1242825ce672e1c0083f9" name="ac5f3bb158fa1242825ce672e1c0083f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5f3bb158fa1242825ce672e1c0083f9">&#9670;&#160;</a></span>Play()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -184,12 +184,17 @@ Public Member Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volumeScale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volumeScale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>background</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Audio_1_1SfxService.html#a4083eaae2a5f3b640ac9dd9d9766f989">BalloonParty.Audio.SfxService</a>, and <a class="el" href="classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html#a50c72a81bcf3d859f84e8bb31314e838">BalloonParty.Haptics.HapticSoundPlayer</a>.</p>
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Audio_1_1SfxService.html#a3a6fd63ea8efb9f09ce4e6db6a604adc">BalloonParty.Audio.SfxService</a>, and <a class="el" href="classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html#a9008b3b0a79f233e8ba44eba6c639715">BalloonParty.Haptics.HapticSoundPlayer</a>.</p>
 
 </div>
 </div>

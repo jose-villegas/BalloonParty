@@ -47,7 +47,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 1078;
+var viewWidth = 1098;
 var viewHeight = 597;
 var sectionId = 'dynsection-1';
 </script>
@@ -59,9 +59,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="1069.5,-532.5 932,-532.5 932,-499 1069.5,-499 1069.5,-532.5"/>
-<text xml:space="preserve" text-anchor="start" x="940" y="-519" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Audio</text>
-<text xml:space="preserve" text-anchor="middle" x="1000.75" y="-506.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChannelController</text>
+<polygon fill="#999999" stroke="#666666" points="1089.75,-532.5 952.25,-532.5 952.25,-499 1089.75,-499 1089.75,-532.5"/>
+<text xml:space="preserve" text-anchor="start" x="960.25" y="-519" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Audio</text>
+<text xml:space="preserve" text-anchor="middle" x="1021" y="-506.25" font-family="Helvetica,sans-Serif" font-size="10.00">ChannelController</text>
 </a>
 </g>
 </g>
@@ -69,8 +69,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="787.62,-589.12 724.38,-589.12 724.38,-568.38 787.62,-568.38 787.62,-589.12"/>
-<text xml:space="preserve" text-anchor="middle" x="756" y="-575.62" font-family="Helvetica,sans-Serif" font-size="10.00">IStartable</text>
+<polygon fill="white" stroke="#666666" points="807.88,-589.12 744.62,-589.12 744.62,-568.38 807.88,-568.38 807.88,-589.12"/>
+<text xml:space="preserve" text-anchor="middle" x="776.25" y="-575.62" font-family="Helvetica,sans-Serif" font-size="10.00">IStartable</text>
 </a>
 </g>
 </g>
@@ -78,8 +78,8 @@ var sectionId = 'dynsection-1';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node2&#45;&gt;Node1</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M799.11,-575.48C831.13,-572.24 875.99,-566.06 914,-554.75 932.34,-549.29 951.83,-540.68 967.58,-532.93"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="799.07,-571.97 789.45,-576.4 799.73,-578.94 799.07,-571.97"/>
+<path fill="none" stroke="#63b8ff" d="M819.36,-575.48C851.38,-572.24 896.24,-566.06 934.25,-554.75 952.59,-549.29 972.08,-540.68 987.83,-532.93"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="819.32,-571.97 809.7,-576.4 819.98,-578.94 819.32,-571.97"/>
 </a>
 </g>
 </g>
@@ -87,8 +87,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000003" class="node">
 <title>Node3</title>
 <g id="a_Node000003"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="510.25,-550.12 437.25,-550.12 437.25,-529.38 510.25,-529.38 510.25,-550.12"/>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-536.62" font-family="Helvetica,sans-Serif" font-size="10.00">IDisposable</text>
+<polygon fill="white" stroke="#666666" points="530.5,-550.12 457.5,-550.12 457.5,-529.38 530.5,-529.38 530.5,-550.12"/>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-536.62" font-family="Helvetica,sans-Serif" font-size="10.00">IDisposable</text>
 </a>
 </g>
 </g>
@@ -96,8 +96,8 @@ var sectionId = 'dynsection-1';
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node3&#45;&gt;Node1</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M521.88,-539.23C602.37,-538.09 771.44,-534.65 914,-524.75 919.82,-524.35 925.86,-523.86 931.92,-523.31"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="522.13,-535.72 512.18,-539.36 522.22,-542.72 522.13,-535.72"/>
+<path fill="none" stroke="#63b8ff" d="M542.13,-539.23C622.62,-538.09 791.69,-534.65 934.25,-524.75 940.07,-524.35 946.11,-523.86 952.17,-523.31"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="542.38,-535.72 532.43,-539.36 542.47,-542.72 542.38,-535.72"/>
 </a>
 </g>
 </g>
@@ -105,8 +105,8 @@ var sectionId = 'dynsection-1';
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="classBalloonParty_1_1Audio_1_1SfxService.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="836.75,-321.12 675.25,-321.12 675.25,-300.38 836.75,-300.38 836.75,-321.12"/>
-<text xml:space="preserve" text-anchor="middle" x="756" y="-307.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxService</text>
+<polygon fill="white" stroke="#666666" points="857,-321.12 695.5,-321.12 695.5,-300.38 857,-300.38 857,-321.12"/>
+<text xml:space="preserve" text-anchor="middle" x="776.25" y="-307.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxService</text>
 </a>
 </g>
 </g>
@@ -114,8 +114,8 @@ var sectionId = 'dynsection-1';
 <g id="edge8_Node000005_Node000003" class="edge">
 <title>Node3&#45;&gt;Node5</title>
 <g id="a_edge8_Node000005_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M521.84,-532.38C562.24,-523.85 619.72,-506.15 657.25,-470.75 706.03,-424.74 739.6,-349.17 750.85,-321.41"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="521.28,-528.93 512.15,-534.31 522.64,-535.79 521.28,-528.93"/>
+<path fill="none" stroke="#63b8ff" d="M542.09,-532.38C582.49,-523.85 639.97,-506.15 677.5,-470.75 726.28,-424.74 759.85,-349.17 771.1,-321.41"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="541.53,-528.93 532.4,-534.31 542.89,-535.79 541.53,-528.93"/>
 </a>
 </g>
 </g>
@@ -123,9 +123,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000004" class="node">
 <title>Node4</title>
 <g id="a_Node000004"><a xlink:href="interfaceBalloonParty_1_1Audio_1_1IAudioMixerRouter.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="544,-509.5 403.5,-509.5 403.5,-476 544,-476 544,-509.5"/>
-<text xml:space="preserve" text-anchor="start" x="411.5" y="-496" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.IAudio</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-483.25" font-family="Helvetica,sans-Serif" font-size="10.00">MixerRouter</text>
+<polygon fill="white" stroke="#666666" points="564.25,-509.5 423.75,-509.5 423.75,-476 564.25,-476 564.25,-509.5"/>
+<text xml:space="preserve" text-anchor="start" x="431.75" y="-496" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.IAudio</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-483.25" font-family="Helvetica,sans-Serif" font-size="10.00">MixerRouter</text>
 </a>
 </g>
 </g>
@@ -133,39 +133,39 @@ var sectionId = 'dynsection-1';
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node4&#45;&gt;Node1</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M555.75,-496.3C658.92,-500.82 835.35,-508.55 931.83,-512.77"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="556.12,-492.81 545.98,-495.87 555.82,-499.8 556.12,-492.81"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M576,-496.3C679.17,-500.82 855.6,-508.55 952.08,-512.77"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="576.37,-492.81 566.23,-495.87 576.07,-499.8 576.37,-492.81"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="756" y="-511.63" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _mixerRouter</text>
+<text xml:space="preserve" text-anchor="middle" x="776.25" y="-511.63" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _mixerRouter</text>
 </g>
 <!-- Node4&#45;&gt;Node5 -->
 <g id="edge11_Node000005_Node000004" class="edge">
 <title>Node4&#45;&gt;Node5</title>
 <g id="a_edge11_Node000005_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M555,-472.11C559.2,-470.44 563.31,-468.65 567.25,-466.75 646.25,-428.61 720.25,-350.15 745.68,-321.52"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="554.01,-468.75 545.85,-475.52 556.44,-475.31 554.01,-468.75"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M575.25,-472.11C579.45,-470.44 583.56,-468.65 587.5,-466.75 666.5,-428.61 740.5,-350.15 765.93,-321.52"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="574.26,-468.75 566.1,-475.52 576.69,-475.31 574.26,-468.75"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-457.58" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _mixerRouter</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-457.58" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _mixerRouter</text>
 </g>
 <!-- Node5&#45;&gt;Node1 -->
 <g id="edge4_Node000001_Node000005" class="edge">
 <title>Node5&#45;&gt;Node1</title>
 <g id="a_edge4_Node000001_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M778.35,-328.78C824.67,-367.9 933.89,-460.13 979.35,-498.52"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="780.76,-326.24 770.87,-322.46 776.25,-331.59 780.76,-326.24"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M798.6,-328.78C844.92,-367.9 954.14,-460.13 999.6,-498.52"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="801.01,-326.24 791.12,-322.46 796.5,-331.59 801.01,-326.24"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="884.38" y="-440.89" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _sfxService</text>
+<text xml:space="preserve" text-anchor="middle" x="904.62" y="-440.89" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _sfxService</text>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="545.12,-457.5 402.38,-457.5 402.38,-424 545.12,-424 545.12,-457.5"/>
-<text xml:space="preserve" text-anchor="start" x="410.38" y="-444" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.ISound</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-431.25" font-family="Helvetica,sans-Serif" font-size="10.00">Player</text>
+<polygon fill="white" stroke="#666666" points="565.38,-457.5 422.62,-457.5 422.62,-424 565.38,-424 565.38,-457.5"/>
+<text xml:space="preserve" text-anchor="start" x="430.62" y="-444" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.ISound</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-431.25" font-family="Helvetica,sans-Serif" font-size="10.00">Player</text>
 </a>
 </g>
 </g>
@@ -173,8 +173,8 @@ var sectionId = 'dynsection-1';
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node6&#45;&gt;Node5</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M553.17,-420.1C557.97,-418.4 562.7,-416.62 567.25,-414.75 633.77,-387.41 706.7,-342.18 738.57,-321.58"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="552.36,-416.67 544,-423.17 554.59,-423.31 552.36,-416.67"/>
+<path fill="none" stroke="#63b8ff" d="M573.42,-420.1C578.22,-418.4 582.95,-416.62 587.5,-414.75 654.02,-387.41 726.95,-342.18 758.82,-321.58"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="572.61,-416.67 564.25,-423.17 574.84,-423.31 572.61,-416.67"/>
 </a>
 </g>
 </g>
@@ -182,9 +182,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000007" class="node">
 <title>Node7</title>
 <g id="a_Node000007"><a xlink:href="interfaceBalloonParty_1_1Audio_1_1IMelodicContext.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="549.25,-405.5 398.25,-405.5 398.25,-372 549.25,-372 549.25,-405.5"/>
-<text xml:space="preserve" text-anchor="start" x="406.25" y="-392" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.IMelodic</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-379.25" font-family="Helvetica,sans-Serif" font-size="10.00">Context</text>
+<polygon fill="white" stroke="#666666" points="569.5,-405.5 418.5,-405.5 418.5,-372 569.5,-372 569.5,-405.5"/>
+<text xml:space="preserve" text-anchor="start" x="426.5" y="-392" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.IMelodic</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-379.25" font-family="Helvetica,sans-Serif" font-size="10.00">Context</text>
 </a>
 </g>
 </g>
@@ -192,8 +192,8 @@ var sectionId = 'dynsection-1';
 <g id="edge6_Node000005_Node000007" class="edge">
 <title>Node7&#45;&gt;Node5</title>
 <g id="a_edge6_Node000005_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M547.47,-368.51C601.37,-353.51 672.72,-333.65 716.17,-321.56"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="546.75,-365.08 538.06,-371.13 548.63,-371.82 546.75,-365.08"/>
+<path fill="none" stroke="#63b8ff" d="M567.72,-368.51C621.62,-353.51 692.97,-333.65 736.42,-321.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="567,-365.08 558.31,-371.13 568.88,-371.82 567,-365.08"/>
 </a>
 </g>
 </g>
@@ -201,9 +201,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000008" class="node">
 <title>Node8</title>
 <g id="a_Node000008"><a xlink:href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" target="_top" xlink:title="RunController invokes implementations in ascending ResetOrder, lower first.">
-<polygon fill="white" stroke="#666666" points="551.12,-353.5 396.38,-353.5 396.38,-320 551.12,-320 551.12,-353.5"/>
-<text xml:space="preserve" text-anchor="start" x="404.38" y="-340" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Run.IRun</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-327.25" font-family="Helvetica,sans-Serif" font-size="10.00">Resettable</text>
+<polygon fill="white" stroke="#666666" points="571.38,-353.5 416.62,-353.5 416.62,-320 571.38,-320 571.38,-353.5"/>
+<text xml:space="preserve" text-anchor="start" x="424.62" y="-340" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Game.Run.IRun</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-327.25" font-family="Helvetica,sans-Serif" font-size="10.00">Resettable</text>
 </a>
 </g>
 </g>
@@ -211,8 +211,8 @@ var sectionId = 'dynsection-1';
 <g id="edge7_Node000005_Node000008" class="edge">
 <title>Node8&#45;&gt;Node5</title>
 <g id="a_edge7_Node000005_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M562.33,-328.62C598.39,-325.28 639.87,-321.43 675.09,-318.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="562.47,-325.1 552.84,-329.51 563.12,-332.07 562.47,-325.1"/>
+<path fill="none" stroke="#63b8ff" d="M582.58,-328.62C618.64,-325.28 660.12,-321.43 695.34,-318.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="582.72,-325.1 573.09,-329.51 583.37,-332.07 582.72,-325.1"/>
 </a>
 </g>
 </g>
@@ -220,9 +220,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="interfaceBalloonParty_1_1Audio_1_1Configuration_1_1ISoundBankConfiguration.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="562.75,-301.5 384.75,-301.5 384.75,-268 562.75,-268 562.75,-301.5"/>
-<text xml:space="preserve" text-anchor="start" x="392.75" y="-288" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Configuration.</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-275.25" font-family="Helvetica,sans-Serif" font-size="10.00">ISoundBankConfiguration</text>
+<polygon fill="white" stroke="#666666" points="583,-301.5 405,-301.5 405,-268 583,-268 583,-301.5"/>
+<text xml:space="preserve" text-anchor="start" x="413" y="-288" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Configuration.</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-275.25" font-family="Helvetica,sans-Serif" font-size="10.00">ISoundBankConfiguration</text>
 </a>
 </g>
 </g>
@@ -230,19 +230,19 @@ var sectionId = 'dynsection-1';
 <g id="edge9_Node000005_Node000009" class="edge">
 <title>Node9&#45;&gt;Node5</title>
 <g id="a_edge9_Node000005_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M574.09,-293.97C607.09,-297.03 643.39,-300.4 674.76,-303.31"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="574.83,-290.52 564.55,-293.08 574.18,-297.49 574.83,-290.52"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M594.34,-293.97C627.34,-297.03 663.64,-300.4 695.01,-303.31"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="595.08,-290.52 584.8,-293.08 594.43,-297.49 595.08,-290.52"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-304.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _bank</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-304.85" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _bank</text>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
 <g id="a_Node000010"><a xlink:href="classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="543.62,-249.5 403.88,-249.5 403.88,-216 543.62,-216 543.62,-249.5"/>
-<text xml:space="preserve" text-anchor="start" x="411.88" y="-236" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Pool.</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-223.25" font-family="Helvetica,sans-Serif" font-size="10.00">PoolManager</text>
+<polygon fill="white" stroke="#666666" points="563.88,-249.5 424.12,-249.5 424.12,-216 563.88,-216 563.88,-249.5"/>
+<text xml:space="preserve" text-anchor="start" x="432.12" y="-236" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Pool.</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-223.25" font-family="Helvetica,sans-Serif" font-size="10.00">PoolManager</text>
 </a>
 </g>
 </g>
@@ -250,19 +250,19 @@ var sectionId = 'dynsection-1';
 <g id="edge10_Node000005_Node000010" class="edge">
 <title>Node10&#45;&gt;Node5</title>
 <g id="a_edge10_Node000005_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M555.01,-251.88C586.95,-259.81 623.96,-269.39 657.25,-279 679.54,-285.44 704.39,-293.52 723.47,-299.92"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="555.95,-248.51 545.4,-249.51 554.27,-255.3 555.95,-248.51"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M575.26,-251.88C607.2,-259.81 644.21,-269.39 677.5,-279 699.79,-285.44 724.64,-293.52 743.72,-299.92"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="576.2,-248.51 565.65,-249.51 574.52,-255.3 576.2,-248.51"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-282.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-282.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _poolManager</text>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
 <g id="a_Node000011"><a xlink:href="classBalloonParty_1_1Audio_1_1VoiceLimiter.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="541.75,-197.5 405.75,-197.5 405.75,-164 541.75,-164 541.75,-197.5"/>
-<text xml:space="preserve" text-anchor="start" x="413.75" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Voice</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00">Limiter</text>
+<polygon fill="white" stroke="#666666" points="562,-197.5 426,-197.5 426,-164 562,-164 562,-197.5"/>
+<text xml:space="preserve" text-anchor="start" x="434" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Voice</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00">Limiter</text>
 </a>
 </g>
 </g>
@@ -270,19 +270,19 @@ var sectionId = 'dynsection-1';
 <g id="edge12_Node000005_Node000011" class="edge">
 <title>Node11&#45;&gt;Node5</title>
 <g id="a_edge12_Node000005_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M549.87,-201.12C555.77,-202.95 561.62,-204.83 567.25,-206.75 608.07,-220.66 619.29,-222.53 657.25,-243 689.24,-260.25 723.44,-285.8 741.7,-300.09"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="551.25,-197.88 540.67,-198.34 549.23,-204.58 551.25,-197.88"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M570.12,-201.12C576.02,-202.95 581.87,-204.83 587.5,-206.75 628.32,-220.66 639.54,-222.53 677.5,-243 709.49,-260.25 743.69,-285.8 761.95,-300.09"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="571.5,-197.88 560.92,-198.34 569.48,-204.58 571.5,-197.88"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-246.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _limiter</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-246.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _limiter</text>
 </g>
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
 <g id="a_Node000012"><a xlink:href="structBalloonParty_1_1Audio_1_1VoiceLimiter_1_1Slot.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="312.75,-197.5 176.75,-197.5 176.75,-164 312.75,-164 312.75,-197.5"/>
-<text xml:space="preserve" text-anchor="start" x="184.75" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Voice</text>
-<text xml:space="preserve" text-anchor="middle" x="244.75" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00">Limiter.Slot</text>
+<polygon fill="white" stroke="#666666" points="322.88,-197.5 186.88,-197.5 186.88,-164 322.88,-164 322.88,-197.5"/>
+<text xml:space="preserve" text-anchor="start" x="194.88" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Voice</text>
+<text xml:space="preserve" text-anchor="middle" x="254.88" y="-171.25" font-family="Helvetica,sans-Serif" font-size="10.00">Limiter.Slot</text>
 </a>
 </g>
 </g>
@@ -290,18 +290,18 @@ var sectionId = 'dynsection-1';
 <g id="edge13_Node000011_Node000012" class="edge">
 <title>Node12&#45;&gt;Node11</title>
 <g id="a_edge13_Node000011_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M324.74,-180.75C351.08,-180.75 380.16,-180.75 405.52,-180.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="324.76,-177.25 314.76,-180.75 324.76,-184.25 324.76,-177.25"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M334.69,-180.75C364.11,-180.75 397.21,-180.75 425.52,-180.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="334.7,-177.25 324.7,-180.75 334.7,-184.25 334.7,-177.25"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="346.5" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _slots</text>
+<text xml:space="preserve" text-anchor="middle" x="366.75" y="-184" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _slots</text>
 </g>
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
 <g id="a_Node000013"><a xlink:href="classBalloonParty_1_1Audio_1_1SfxThrottleGate.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="567.25,-146.12 380.25,-146.12 380.25,-125.38 567.25,-125.38 567.25,-146.12"/>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-132.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxThrottleGate</text>
+<polygon fill="white" stroke="#666666" points="587.5,-146.12 400.5,-146.12 400.5,-125.38 587.5,-125.38 587.5,-146.12"/>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-132.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxThrottleGate</text>
 </a>
 </g>
 </g>
@@ -309,39 +309,38 @@ var sectionId = 'dynsection-1';
 <g id="edge14_Node000005_Node000013" class="edge">
 <title>Node13&#45;&gt;Node5</title>
 <g id="a_edge14_Node000005_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M549.47,-149.2C584.76,-158.31 625.9,-173.17 657.25,-197 697.88,-227.88 733.6,-278.15 748.1,-300.02"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="550.74,-145.91 540.19,-146.91 549.07,-152.7 550.74,-145.91"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M569.72,-149.2C605.01,-158.31 646.15,-173.17 677.5,-197 718.13,-227.88 753.85,-278.15 768.35,-300.02"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="570.99,-145.91 560.44,-146.91 569.32,-152.7 570.99,-145.91"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-200.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _throttle</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-200.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _throttle</text>
 </g>
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="classBalloonParty_1_1Audio_1_1VariationPicker.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="550.38,-107.5 397.12,-107.5 397.12,-74 550.38,-74 550.38,-107.5"/>
-<text xml:space="preserve" text-anchor="start" x="405.12" y="-94" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Variation</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-81.25" font-family="Helvetica,sans-Serif" font-size="10.00">Picker</text>
+<g id="a_Node000014"><a xlink:href="classBalloonParty_1_1Audio_1_1BoardMix.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="333,-146.12 176.75,-146.12 176.75,-125.38 333,-125.38 333,-146.12"/>
+<text xml:space="preserve" text-anchor="middle" x="254.88" y="-132.62" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.BoardMix</text>
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node5 -->
-<g id="edge15_Node000005_Node000014" class="edge">
-<title>Node14&#45;&gt;Node5</title>
-<g id="a_edge15_Node000005_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M561.39,-101.97C594.05,-109.6 629.88,-122.44 657.25,-144 712.08,-187.2 742.34,-270.28 751.76,-299.92"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="562.45,-98.61 551.93,-99.89 560.95,-105.45 562.45,-98.61"/>
+<!-- Node14&#45;&gt;Node13 -->
+<g id="edge15_Node000013_Node000014" class="edge">
+<title>Node14&#45;&gt;Node13</title>
+<g id="a_edge15_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M344.62,-135.75C362.73,-135.75 381.83,-135.75 400.08,-135.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="344.7,-132.25 334.7,-135.75 344.7,-139.25 344.7,-132.25"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-147.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _picker</text>
+<text xml:space="preserve" text-anchor="middle" x="366.75" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _mix</text>
 </g>
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="556,-55.5 391.5,-55.5 391.5,-22 556,-22 556,-55.5"/>
-<text xml:space="preserve" text-anchor="start" x="399.5" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxService.</text>
-<text xml:space="preserve" text-anchor="middle" x="473.75" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">VoiceSlot</text>
+<g id="a_Node000015"><a xlink:href="classBalloonParty_1_1Audio_1_1VariationPicker.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="570.62,-107.5 417.38,-107.5 417.38,-74 570.62,-74 570.62,-107.5"/>
+<text xml:space="preserve" text-anchor="start" x="425.38" y="-94" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.Variation</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-81.25" font-family="Helvetica,sans-Serif" font-size="10.00">Picker</text>
 </a>
 </g>
 </g>
@@ -349,38 +348,39 @@ var sectionId = 'dynsection-1';
 <g id="edge16_Node000005_Node000015" class="edge">
 <title>Node15&#45;&gt;Node5</title>
 <g id="a_edge16_Node000005_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M567.34,-50.03C598.87,-57.8 632.38,-70.9 657.25,-93 723.85,-152.18 747.53,-265.54 753.41,-300.34"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="568.3,-46.65 557.77,-47.83 566.73,-53.48 568.3,-46.65"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M581.64,-101.97C614.3,-109.6 650.13,-122.44 677.5,-144 732.33,-187.2 762.59,-270.28 772.01,-299.92"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="582.7,-98.61 572.18,-99.89 581.2,-105.45 582.7,-98.61"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="621.25" y="-96.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _slots</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-147.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _picker</text>
 </g>
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="classBalloonParty_1_1Audio_1_1View_1_1AudioSourceVoice.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="312.75,-55.5 176.75,-55.5 176.75,-22 312.75,-22 312.75,-55.5"/>
-<text xml:space="preserve" text-anchor="start" x="184.75" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.View.</text>
-<text xml:space="preserve" text-anchor="middle" x="244.75" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">AudioSourceVoice</text>
+<g id="a_Node000016"><a xlink:href="structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="576.25,-55.5 411.75,-55.5 411.75,-22 576.25,-22 576.25,-55.5"/>
+<text xml:space="preserve" text-anchor="start" x="419.75" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.SfxService.</text>
+<text xml:space="preserve" text-anchor="middle" x="494" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">VoiceSlot</text>
 </a>
 </g>
 </g>
-<!-- Node16&#45;&gt;Node15 -->
-<g id="edge17_Node000015_Node000016" class="edge">
-<title>Node16&#45;&gt;Node15</title>
-<g id="a_edge17_Node000015_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M324.63,-38.75C346.12,-38.75 369.44,-38.75 391.07,-38.75"/>
-<polygon fill="#9a32cd" stroke="#9a32cd" points="324.76,-35.25 314.76,-38.75 324.76,-42.25 324.76,-35.25"/>
+<!-- Node16&#45;&gt;Node5 -->
+<g id="edge17_Node000005_Node000016" class="edge">
+<title>Node16&#45;&gt;Node5</title>
+<g id="a_edge17_Node000005_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M587.59,-50.03C619.12,-57.8 652.63,-70.9 677.5,-93 744.1,-152.18 767.78,-265.54 773.66,-300.34"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="588.55,-46.65 578.02,-47.83 586.98,-53.48 588.55,-46.65"/>
 </a>
 </g>
-<text xml:space="preserve" text-anchor="middle" x="346.5" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> Voice</text>
+<text xml:space="preserve" text-anchor="middle" x="641.5" y="-96.25" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> _slots</text>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="116.12,-72.12 23.62,-72.12 23.62,-51.38 116.12,-51.38 116.12,-72.12"/>
-<text xml:space="preserve" text-anchor="middle" x="69.88" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">MonoBehaviour</text>
+<g id="a_Node000017"><a xlink:href="classBalloonParty_1_1Audio_1_1View_1_1AudioSourceVoice.html" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="322.88,-55.5 186.88,-55.5 186.88,-22 322.88,-22 322.88,-55.5"/>
+<text xml:space="preserve" text-anchor="start" x="194.88" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Audio.View.</text>
+<text xml:space="preserve" text-anchor="middle" x="254.88" y="-29.25" font-family="Helvetica,sans-Serif" font-size="10.00">AudioSourceVoice</text>
 </a>
 </g>
 </g>
@@ -388,27 +388,46 @@ var sectionId = 'dynsection-1';
 <g id="edge18_Node000016_Node000017" class="edge">
 <title>Node17&#45;&gt;Node16</title>
 <g id="a_edge18_Node000016_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M127.42,-54.23C143.1,-52.14 160.28,-49.86 176.51,-47.7"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="127.25,-50.72 117.8,-55.51 128.17,-57.66 127.25,-50.72"/>
+<path fill="none" stroke="#9a32cd" stroke-dasharray="5,2" d="M334.38,-38.75C359.18,-38.75 386.62,-38.75 411.62,-38.75"/>
+<polygon fill="#9a32cd" stroke="#9a32cd" points="334.7,-35.25 324.7,-38.75 334.7,-42.25 334.7,-35.25"/>
 </a>
 </g>
+<text xml:space="preserve" text-anchor="middle" x="366.75" y="-42" font-family="Helvetica,sans-Serif" font-size="10.00" fill="grey"> Voice</text>
 </g>
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" target="_top" xlink:title=" ">
+<g id="a_Node000018"><a xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="116.12,-72.12 23.62,-72.12 23.62,-51.38 116.12,-51.38 116.12,-72.12"/>
+<text xml:space="preserve" text-anchor="middle" x="69.88" y="-58.62" font-family="Helvetica,sans-Serif" font-size="10.00">MonoBehaviour</text>
+</a>
+</g>
+</g>
+<!-- Node18&#45;&gt;Node17 -->
+<g id="edge19_Node000017_Node000018" class="edge">
+<title>Node18&#45;&gt;Node17</title>
+<g id="a_edge19_Node000017_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M127.86,-54.59C146.48,-52.25 167.34,-49.63 186.65,-47.2"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="127.57,-51.1 118.08,-55.82 128.44,-58.04 127.57,-51.1"/>
+</a>
+</g>
+</g>
+<!-- Node19 -->
+<g id="Node000019" class="node">
+<title>Node19</title>
+<g id="a_Node000019"><a xlink:href="interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="139.75,-33.5 0,-33.5 0,0 139.75,0 139.75,-33.5"/>
 <text xml:space="preserve" text-anchor="start" x="8" y="-20" font-family="Helvetica,sans-Serif" font-size="10.00">BalloonParty.Shared.Pool.</text>
 <text xml:space="preserve" text-anchor="middle" x="69.88" y="-7.25" font-family="Helvetica,sans-Serif" font-size="10.00">IPoolable</text>
 </a>
 </g>
 </g>
-<!-- Node18&#45;&gt;Node16 -->
-<g id="edge19_Node000016_Node000018" class="edge">
-<title>Node18&#45;&gt;Node16</title>
-<g id="a_edge19_Node000016_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M151.48,-27.01C159.81,-28.07 168.22,-29.14 176.38,-30.18"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="152.06,-23.55 141.7,-25.76 151.17,-30.5 152.06,-23.55"/>
+<!-- Node19&#45;&gt;Node17 -->
+<g id="edge20_Node000017_Node000019" class="edge">
+<title>Node19&#45;&gt;Node17</title>
+<g id="a_edge20_Node000017_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M151.22,-26.41C162.96,-27.82 174.96,-29.26 186.41,-30.64"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="151.91,-22.97 141.56,-25.25 151.07,-29.92 151.91,-22.97"/>
 </a>
 </g>
 </g>

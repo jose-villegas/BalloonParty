@@ -92,7 +92,7 @@ var searchData=
   ['mushroomplacementsource_89',['MushroomPlacementSource',['../classBalloonParty_1_1Slots_1_1Actor_1_1MushroomPlacementSource.html#adc0b7847776f51ef03ab5f4060fef390',1,'BalloonParty::Slots::Actor::MushroomPlacementSource']]],
   ['mushroomregrowcontroller_90',['MushroomRegrowController',['../classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html#a11c3a75dbfbb6ca02f3e701b7ffec669',1,'BalloonParty::Item::Snipe::MushroomRegrowController']]],
   ['mushroomregrownmessage_91',['MushroomRegrownMessage',['../structBalloonParty_1_1Shared_1_1Messages_1_1MushroomRegrownMessage.html#a0d5638ec3b9733df514515ef9579f78c',1,'BalloonParty::Shared::Messages::MushroomRegrownMessage']]],
-  ['mushroomsoundrouter_92',['MushroomSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aa202d828d9d16211994904f17de5ac83',1,'BalloonParty::Audio::Routing::MushroomSoundRouter']]],
+  ['mushroomsoundrouter_92',['MushroomSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html#aca42eb58684428c900da0267419af175',1,'BalloonParty::Audio::Routing::MushroomSoundRouter']]],
   ['mushroomsporeburst_93',['MushroomSporeBurst',['../structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeBurst.html#af734c82e17574f8d9574a822470166f3',1,'BalloonParty::Slots::Actor::Archetype::MushroomSporeBurst']]],
   ['mushroomsporehit_94',['MushroomSporeHit',['../structBalloonParty_1_1Slots_1_1Actor_1_1MushroomSporeHit.html#a170414e806d646240d7d269e166c6eb8',1,'BalloonParty::Slots::Actor::MushroomSporeHit']]],
   ['mushroomsporerouter_95',['MushroomSporeRouter',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter.html#a0434a68490d4f5daeccdccbbe2477960',1,'BalloonParty::Slots::Actor::Archetype::MushroomSporeRouter']]],
@@ -106,5 +106,5 @@ var searchData=
   ['mushroomwallsfor_103',['MushroomWallsFor',['../classBalloonParty_1_1Configuration_1_1Level_1_1LevelGenerator.html#aa2ae4cca29b35bd8138b777afdcafc4d',1,'BalloonParty::Configuration::Level::LevelGenerator']]],
   ['musicalnoteattribute_104',['MusicalNoteAttribute',['../classBalloonParty_1_1Shared_1_1MusicalNoteAttribute.html#ad09b56f710ab5f2d453dc508d6c9dfba',1,'BalloonParty::Shared::MusicalNoteAttribute']]],
   ['musicchanged_105',['MusicChanged',['../classBalloonParty_1_1Game_1_1SettingsMenuView.html#a208f488f7a30b4968fe213dae20006b6',1,'BalloonParty::Game::SettingsMenuView']]],
-  ['musicsoundrouter_106',['MusicSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1MusicSoundRouter.html#aa9d5056c237a49d00daefe2687857e97',1,'BalloonParty::Audio::Routing::MusicSoundRouter']]]
+  ['musicsoundrouter_106',['MusicSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1MusicSoundRouter.html#a68a7e5395d25507240567131fc1f91bd',1,'BalloonParty::Audio::Routing::MusicSoundRouter']]]
 ];

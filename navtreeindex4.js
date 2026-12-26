@@ -1,5 +1,7 @@
 var NAVTREEINDEX4 =
 {
+"PropertyDrawerHelper_8cs.html":[7,0,6,45],
+"PuffCloudSettings_8cs.html":[7,0,3,5,21],
 "PuffCloudViewController_8cs.html":[7,0,17,0,0,24],
 "PuffCloudView_8cs.html":[7,0,17,0,0,23],
 "PuffClusterRegistry_8cs.html":[7,0,17,0,0,25],
@@ -126,9 +128,9 @@ var NAVTREEINDEX4 =
 "SfxLayerEntry_8cs.html":[7,0,0,0,8],
 "SfxLicense_8cs.html":[7,0,0,1,10],
 "SfxPreviewAuditioner_8cs.html":[7,0,0,1,11],
-"SfxService_8cs.html":[7,0,0,18],
-"SfxThrottleGate_8cs.html":[7,0,0,19],
-"SfxVoicePoolBootstrap_8cs.html":[7,0,0,20],
+"SfxService_8cs.html":[7,0,0,19],
+"SfxThrottleGate_8cs.html":[7,0,0,20],
+"SfxVoicePoolBootstrap_8cs.html":[7,0,0,21],
 "ShaderTimeService_8cs.html":[7,0,16,11,13],
 "ShadowBakeUtility_8cs.html":[7,0,6,5,1],
 "ShapeCatalog_8cs.html":[7,0,7,10,0,10],
@@ -160,6 +162,7 @@ var NAVTREEINDEX4 =
 "ShotBoardSnapshot_8cs.html":[7,0,18,2],
 "ShotBumperLayer_8cs.html":[7,0,18,3],
 "ShotFlightState_8cs.html":[7,0,18,4],
+"ShotFocus_8cs.html":[7,0,0,22],
 "ShotItemLayer_8cs.html":[7,0,18,5],
 "ShotMotionMath_8cs.html":[7,0,18,6],
 "ShotPaintLedger_8cs.html":[7,0,14,1,14],
@@ -225,8 +228,8 @@ var NAVTREEINDEX4 =
 "SoundBankClipAssigner_8cs.html":[7,0,0,1,12],
 "SoundBankConfigurationEditor_8cs.html":[7,0,0,1,13],
 "SoundBankConfiguration_8cs.html":[7,0,0,0,9],
-"SoundHandle_8cs.html":[7,0,0,21],
-"SoundIds_8cs.html":[7,0,0,22],
+"SoundHandle_8cs.html":[7,0,0,23],
+"SoundIds_8cs.html":[7,0,0,24],
 "SpaceDanger_8cs.html":[7,0,7,3,1],
 "SpawnBalloonCheat_8cs.html":[7,0,2,22],
 "SpawnBalloonLineCheat_8cs.html":[7,0,2,23],
@@ -246,8 +249,5 @@ var NAVTREEINDEX4 =
 "SpeedTapMintedMessage_8cs.html":[7,0,16,7,61],
 "SpinSpace_8cs.html":[7,0,9,37],
 "SpringChain_8cs.html":[7,0,16,6,2],
-"SpringLineGraphic_8cs.html":[7,0,20,2,8],
-"SpriteAssetAtlas_8cs.html":[7,0,6,56],
-"SpriteColorableRenderer_8cs.html":[7,0,1,6,31],
-"SpriteLayerCombinerEditor_8cs.html":[7,0,6,8,0]
+"SpringLineGraphic_8cs.html":[7,0,20,2,8]
 };

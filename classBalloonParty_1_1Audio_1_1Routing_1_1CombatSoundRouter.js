@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter =
 [
-    [ "CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a905dfd2abe71273d61515001c579cf37", null ],
+    [ "CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a70fedfa9de7ed4b0af43d4fe46ec7c69", null ],
     [ "ColorPopsOf", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a6ec6e877b49e79ac0c9bd9703cfeda65", null ],
     [ "DeflectSoundFor", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a20b5aa91783e49f3b5e52a89689e7cee", null ],
     [ "Dispose", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a3994946f4836829d573659a39293cb9a", null ],
@@ -22,7 +22,7 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter =
     [ "OnSpeedTapMinted", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a30c934332088bd2691be593d3e0b50cd", null ],
     [ "OnStreakChanged", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ab6d94dfe374e45a09f29f6971c01ac00", null ],
     [ "OnWallHit", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a1467053f46fe387af71f67b066f7da4b", null ],
-    [ "PlayPop", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a2a973928d07bce823f20ba8551fc7421", null ],
+    [ "PlayPop", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a35d460d9c14f50b6c3ffd3c3fbe5b259", null ],
     [ "PopSemitoneOffset", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a7ad07516de268af66cf936298ee02e76", null ],
     [ "PopSoundFor", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af5dd0038b4e023887ff9885ff89ab02d", null ],
     [ "Start", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a8ed623c02dd669f8fe8b16138335f48b", null ],
@@ -37,6 +37,7 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter =
     [ "_firedSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a4df7dc31c429aa70f3081c0ada2e7474", null ],
     [ "_flightConfig", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#adb465909492f100327f019456b2cd9be", null ],
     [ "_flightStats", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a4f9913cdaf215125f63f6be32eb639d1", null ],
+    [ "_focus", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#afa1f29cfac24fafc189bb76ace5323d7", null ],
     [ "_fuseBeatSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a865bf172d7557d9ff98c7bd1983fc6e2", null ],
     [ "_hitSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a8b238fe2e81bd19eb8ac6fe9f0d99c05", null ],
     [ "_loadedSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ac5d13ab9a8bb3d64b8303a5fea791c5c", null ],
@@ -58,13 +59,10 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter =
     [ "_wallHitSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a1f5e37323f7ce1f77e44e557e389b872", null ],
     [ "CoatOffSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ab2044dd89ff59754cba29fd1e7245a41", null ],
     [ "CoatOffVolume", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a7f2f58656db75a8945b796aaf7210d1f", null ],
-    [ "FoamSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ad95eaa1fb573ec7e7f10a4c06e7f3346", null ],
     [ "FoamVolume", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#ac9d6c7692432b77e6a73c2f01f1fa6de", null ],
     [ "FoldSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#acae53db638a7af95e62c99a1054b0bf2", null ],
     [ "FoldVolume", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af00bfecbfa3aa3598cea78407719bbe2", null ],
     [ "MaxRampSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#af1442ee0d9d920823c2c4ec789548310", null ],
-    [ "RipenSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a28f4f34dca6b3d5833e3e327cb14a20c", null ],
     [ "RipenVolume", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a5ac22d96e86d868c3874a0ecdee45fef", null ],
-    [ "RippleBurstSemitones", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a6d595b26ed9544d2af975db1e7c3c016", null ],
     [ "RippleBurstVolume", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html#a7f57799404a5212ae6d37361aa50ad51", null ]
 ];

@@ -1,33 +1,35 @@
 <map id="BalloonParty.Audio.SfxService" name="BalloonParty.Audio.SfxService">
-<area shape="rect" id="Node000001" title=" " alt="" coords="906,342,1121,370"/>
-<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="542,5,732,50"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="746,53,763,60,801,81,829,100,884,155,924,206,960,258,1007,342,1002,341,956,261,920,209,880,159,825,104,798,85,760,65,747,58"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Audio_1_1IMelodicContext.html" title=" " alt="" coords="536,75,738,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="746,122,763,129,804,152,843,179,913,239,968,297,1004,342,999,341,964,301,909,243,840,183,801,156,760,134,747,128"/>
-<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="534,144,740,189"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="741,191,763,198,825,223,883,255,948,299,998,342,993,341,944,304,880,259,822,228,761,204,741,196"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="588,212,686,240"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="700,235,762,249,823,267,883,291,987,341,982,341,881,295,822,272,761,254,701,240"/>
-<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Audio_1_1Configuration_1_1ISoundBankConfiguration.html" title=" " alt="" coords="518,264,756,309"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="771,308,937,341,932,342,771,314"/>
-<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" title=" " alt="" coords="544,333,730,378"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="745,353,908,355,903,356,746,358"/>
-<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Audio_1_1IAudioMixerRouter.html" title=" " alt="" coords="543,403,731,447"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="745,402,937,369,932,371,747,408"/>
-<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Audio_1_1VoiceLimiter.html" title=" " alt="" coords="546,472,728,517"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="736,465,761,457,821,439,881,417,983,371,987,369,883,422,823,444,762,462,737,470"/>
-<area shape="rect" id="Node000010" href="$structBalloonParty_1_1Audio_1_1VoiceLimiter_1_1Slot.html" title=" " alt="" coords="241,472,422,517"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="438,492,549,493,543,495,439,497"/>
-<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Audio_1_1SfxThrottleGate.html" title=" " alt="" coords="512,540,762,568"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="736,534,761,526,823,504,880,472,948,417,997,371,1001,369,952,421,883,476,825,509,762,532,737,539"/>
-<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Audio_1_1VariationPicker.html" title=" " alt="" coords="535,592,739,637"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="753,594,819,573,851,558,880,540,924,498,960,450,987,403,1004,371,1008,368,992,406,965,452,928,502,883,544,853,563,821,578,755,600"/>
-<area shape="rect" id="Node000013" href="$structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html" title=" " alt="" coords="527,661,747,706"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="761,664,824,643,853,627,880,608,908,580,932,548,969,479,993,415,1007,371,1011,368,998,416,974,481,936,551,912,584,883,612,856,632,826,648,762,669"/>
-<area shape="rect" id="Node000014" href="$classBalloonParty_1_1Audio_1_1View_1_1AudioSourceVoice.html" title=" " alt="" coords="241,661,422,706"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="438,681,529,683,524,684,438,686"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="37,639,160,667"/>
-<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="175,660,243,671,238,672,175,666"/>
-<area shape="rect" id="Node000016" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" title=" " alt="" coords="5,691,192,735"/>
-<area shape="poly" id="edge15_Node000014_Node000016" title=" " alt="" coords="207,697,243,695,238,696,208,702"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="933,342,1148,370"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html" title=" " alt="" coords="569,5,759,50"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="773,53,790,60,828,81,856,100,911,155,951,206,987,258,1034,342,1029,341,983,261,947,209,907,159,852,104,825,85,787,65,774,58"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Audio_1_1IMelodicContext.html" title=" " alt="" coords="563,75,765,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="773,122,790,129,831,152,870,179,940,239,995,297,1031,342,1026,341,991,301,936,243,867,183,828,156,787,134,774,128"/>
+<area shape="rect" id="Node000004" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="561,144,767,189"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="768,191,790,198,852,223,910,255,975,299,1025,342,1020,341,971,304,907,259,849,228,788,204,768,196"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="615,212,713,240"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="727,235,789,249,850,267,910,291,1014,341,1009,341,908,295,849,272,788,254,728,240"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Audio_1_1Configuration_1_1ISoundBankConfiguration.html" title=" " alt="" coords="545,264,783,309"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="798,308,964,341,959,342,798,314"/>
+<area shape="rect" id="Node000007" href="$classBalloonParty_1_1Shared_1_1Pool_1_1PoolManager.html" title=" " alt="" coords="571,333,757,378"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="772,353,935,355,930,356,773,358"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Audio_1_1IAudioMixerRouter.html" title=" " alt="" coords="570,403,758,447"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="772,402,964,369,959,371,774,408"/>
+<area shape="rect" id="Node000009" href="$classBalloonParty_1_1Audio_1_1VoiceLimiter.html" title=" " alt="" coords="573,472,755,517"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="763,465,788,457,848,439,908,417,1010,371,1014,369,910,422,850,444,789,462,764,470"/>
+<area shape="rect" id="Node000010" href="$structBalloonParty_1_1Audio_1_1VoiceLimiter_1_1Slot.html" title=" " alt="" coords="254,472,436,517"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="451,492,575,493,570,495,452,497"/>
+<area shape="rect" id="Node000011" href="$classBalloonParty_1_1Audio_1_1SfxThrottleGate.html" title=" " alt="" coords="539,540,789,568"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="763,534,788,526,850,504,907,472,975,417,1024,371,1028,369,979,421,910,476,852,509,789,532,764,539"/>
+<area shape="rect" id="Node000012" href="$classBalloonParty_1_1Audio_1_1BoardMix.html" title=" " alt="" coords="241,540,449,568"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="464,552,541,554,536,555,465,557"/>
+<area shape="rect" id="Node000013" href="$classBalloonParty_1_1Audio_1_1VariationPicker.html" title=" " alt="" coords="562,592,766,637"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="780,594,846,573,878,558,907,540,951,498,987,450,1014,403,1031,371,1035,368,1019,406,992,452,955,502,910,544,880,563,848,578,782,600"/>
+<area shape="rect" id="Node000014" href="$structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html" title=" " alt="" coords="554,661,774,706"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="788,664,851,643,880,627,907,608,935,580,959,548,996,479,1020,415,1034,371,1038,368,1025,416,1001,481,963,551,939,584,910,612,883,632,853,648,789,669"/>
+<area shape="rect" id="Node000015" href="$classBalloonParty_1_1Audio_1_1View_1_1AudioSourceVoice.html" title=" " alt="" coords="254,661,436,706"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="451,681,557,683,551,684,451,686"/>
+<area shape="rect" id="Node000016" title=" " alt="" coords="37,639,160,667"/>
+<area shape="poly" id="edge15_Node000015_Node000016" title=" " alt="" coords="176,660,257,672,252,673,176,665"/>
+<area shape="rect" id="Node000017" href="$interfaceBalloonParty_1_1Shared_1_1Pool_1_1IPoolable.html" title=" " alt="" coords="5,691,192,735"/>
+<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="207,697,257,694,251,695,207,703"/>
 </map>

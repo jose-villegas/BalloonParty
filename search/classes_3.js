@@ -31,5 +31,6 @@ var searchData=
   ['disturbancefieldservice_28',['DisturbanceFieldService',['../classBalloonParty_1_1Shared_1_1Disturbance_1_1DisturbanceFieldService.html',1,'BalloonParty::Shared::Disturbance']]],
   ['disturbancefieldsettings_29',['DisturbanceFieldSettings',['../classBalloonParty_1_1Configuration_1_1Effects_1_1DisturbanceFieldSettings.html',1,'BalloonParty::Configuration::Effects']]],
   ['disturbancepulseextensions_30',['DisturbancePulseExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1DisturbancePulseExtensions.html',1,'BalloonParty::Shared::Extensions']]],
-  ['disturbancetweenextensions_31',['DisturbanceTweenExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1DisturbanceTweenExtensions.html',1,'BalloonParty::Shared::Extensions']]]
+  ['disturbancesoundrouter_31',['DisturbanceSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1DisturbanceSoundRouter.html',1,'BalloonParty::Audio::Routing']]],
+  ['disturbancetweenextensions_32',['DisturbanceTweenExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1DisturbanceTweenExtensions.html',1,'BalloonParty::Shared::Extensions']]]
 ];

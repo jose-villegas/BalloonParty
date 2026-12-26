@@ -114,6 +114,13 @@ $(function(){initNavTree('classBalloonParty_1_1Audio_1_1SfxThrottleGate.html',''
   <div class="headertitle"><div class="title">BalloonParty.Audio.SfxThrottleGate Class Reference<span class="mlabels"><span class="mlabel sealed">sealed</span></span></div></div>
 </div><!--header-->
 <div class="contents">
+<div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
+  <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Collaboration diagram for BalloonParty.Audio.SfxThrottleGate:</div>
+<div id="dynsection-0-summary" class="dynsummary" style="display:block;">
+</div>
+<div id="dynsection-0-content" class="dyncontent" style="display:none;">
+<div class="center"><iframe scrolling="no" frameborder="0" src="classBalloonParty_1_1Audio_1_1SfxThrottleGate__coll__graph.svg" width="260" height="131"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<center><span class="legend">[<a target="top" href="graph_legend.html">legend</a>]</span></center></div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
@@ -121,8 +128,10 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:af79be2bb9b5e25ecb1c7e5f343c65658"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8822e98c640881080f5e9a5df78a7d90" id="r_a8822e98c640881080f5e9a5df78a7d90"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8822e98c640881080f5e9a5df78a7d90">Reset</a> ()</td></tr>
 <tr class="separator:a8822e98c640881080f5e9a5df78a7d90"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3ac3ee0bf2456850d4e4c53193523dae" id="r_a3ac3ee0bf2456850d4e4c53193523dae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3ac3ee0bf2456850d4e4c53193523dae">TryPass</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, float cooldownSeconds, out int burstIndex)</td></tr>
-<tr class="separator:a3ac3ee0bf2456850d4e4c53193523dae"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d404fe33b13dd5947323a663f4d29b1" id="r_a9d404fe33b13dd5947323a663f4d29b1"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9d404fe33b13dd5947323a663f4d29b1">TryPass</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, float cooldownSeconds, out int burstIndex, out float gain)</td></tr>
+<tr class="separator:a9d404fe33b13dd5947323a663f4d29b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a304586d9b0d786ca82ba12b4d25ceeb0" id="r_a304586d9b0d786ca82ba12b4d25ceeb0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a304586d9b0d786ca82ba12b4d25ceeb0">TryPass</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, float cooldownSeconds, out int burstIndex, out float gain, out bool materialOnly, bool background=false)</td></tr>
+<tr class="separator:a304586d9b0d786ca82ba12b4d25ceeb0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -130,10 +139,12 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a772dd79f0ed31585b48c51e45101ec10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a2efcf768d8ddf7af4e8cde955b0aa3eb" id="r_a2efcf768d8ddf7af4e8cde955b0aa3eb"><td class="memItemLeft" align="right" valign="top">readonly Func&lt; float &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2efcf768d8ddf7af4e8cde955b0aa3eb">_clock</a></td></tr>
 <tr class="separator:a2efcf768d8ddf7af4e8cde955b0aa3eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3bac6f95f95a01fbfa47877b594346ff" id="r_a3bac6f95f95a01fbfa47877b594346ff"><td class="memItemLeft" align="right" valign="top">readonly float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3bac6f95f95a01fbfa47877b594346ff">_lastPass</a></td></tr>
-<tr class="separator:a3bac6f95f95a01fbfa47877b594346ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2deb9189fe507a232cd9c546834407bb" id="r_a2deb9189fe507a232cd9c546834407bb"><td class="memItemLeft" align="right" valign="top">readonly float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2deb9189fe507a232cd9c546834407bb">_cooldownStart</a></td></tr>
+<tr class="separator:a2deb9189fe507a232cd9c546834407bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7dab61bbe42c1737a60483b48fe1a9f2" id="r_a7dab61bbe42c1737a60483b48fe1a9f2"><td class="memItemLeft" align="right" valign="top">readonly int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7dab61bbe42c1737a60483b48fe1a9f2">_maxBurst</a></td></tr>
 <tr class="separator:a7dab61bbe42c1737a60483b48fe1a9f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa213a21ac3636b246178b405afed1829" id="r_aa213a21ac3636b246178b405afed1829"><td class="memItemLeft" align="right" valign="top">readonly <a class="el" href="classBalloonParty_1_1Audio_1_1BoardMix.html">BoardMix</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa213a21ac3636b246178b405afed1829">_mix</a> = new()</td></tr>
+<tr class="separator:aa213a21ac3636b246178b405afed1829"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a84e2dd97d8eb5fae676097abcbbf8239" id="r_a84e2dd97d8eb5fae676097abcbbf8239"><td class="memItemLeft" align="right" valign="top">readonly float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a84e2dd97d8eb5fae676097abcbbf8239">_windowSeconds</a></td></tr>
 <tr class="separator:a84e2dd97d8eb5fae676097abcbbf8239"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a39fa14af311a171cf387be7f8cda2d2b" id="r_a39fa14af311a171cf387be7f8cda2d2b"><td class="memItemLeft" align="right" valign="top">readonly float[]&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a39fa14af311a171cf387be7f8cda2d2b">_windowStart</a></td></tr>
@@ -184,8 +195,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a3ac3ee0bf2456850d4e4c53193523dae" name="a3ac3ee0bf2456850d4e4c53193523dae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3ac3ee0bf2456850d4e4c53193523dae">&#9670;&#160;</a></span>TryPass()</h2>
+<a id="a9d404fe33b13dd5947323a663f4d29b1" name="a9d404fe33b13dd5947323a663f4d29b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d404fe33b13dd5947323a663f4d29b1">&#9670;&#160;</a></span>TryPass() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -203,7 +214,53 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">out int</td>          <td class="paramname"><span class="paramname"><em>burstIndex</em></span>&#160;)</td>
+          <td class="paramtype">out int</td>          <td class="paramname"><span class="paramname"><em>burstIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out float</td>          <td class="paramname"><span class="paramname"><em>gain</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a304586d9b0d786ca82ba12b4d25ceeb0" name="a304586d9b0d786ca82ba12b4d25ceeb0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a304586d9b0d786ca82ba12b4d25ceeb0">&#9670;&#160;</a></span>TryPass() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Audio.SfxThrottleGate.TryPass </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a></td>          <td class="paramname"><span class="paramname"><em>id</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>cooldownSeconds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out int</td>          <td class="paramname"><span class="paramname"><em>burstIndex</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out float</td>          <td class="paramname"><span class="paramname"><em>gain</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">out bool</td>          <td class="paramname"><span class="paramname"><em>materialOnly</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>background</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -255,8 +312,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a3bac6f95f95a01fbfa47877b594346ff" name="a3bac6f95f95a01fbfa47877b594346ff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3bac6f95f95a01fbfa47877b594346ff">&#9670;&#160;</a></span>_lastPass</h2>
+<a id="a2deb9189fe507a232cd9c546834407bb" name="a2deb9189fe507a232cd9c546834407bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2deb9189fe507a232cd9c546834407bb">&#9670;&#160;</a></span>_cooldownStart</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -265,7 +322,7 @@ Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly float [] BalloonParty.Audio.SfxThrottleGate._lastPass</td>
+          <td class="memname">readonly float [] BalloonParty.Audio.SfxThrottleGate._cooldownStart</td>
         </tr>
       </table>
   </td>
@@ -288,6 +345,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname">readonly int BalloonParty.Audio.SfxThrottleGate._maxBurst</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aa213a21ac3636b246178b405afed1829" name="aa213a21ac3636b246178b405afed1829"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa213a21ac3636b246178b405afed1829">&#9670;&#160;</a></span>_mix</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly <a class="el" href="classBalloonParty_1_1Audio_1_1BoardMix.html">BoardMix</a> BalloonParty.Audio.SfxThrottleGate._mix = new()</td>
         </tr>
       </table>
   </td>

@@ -138,51 +138,14 @@ Files</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <p>Short vibrations for what happens in play, at a strength the player sets in the settings menu. The device side (Android's haptic primitives, the plain vibrator where a phone has none, the browser's on the web) is the shared package <code>com.sharedkit.haptics</code>; this folder decides what vibrates, and keeps the player's strength.</p>
-<p><b>What vibrates is what sounds.</b> Every sound cue passes through <code>HapticSoundPlayer</code>, the game's <code>ISoundPlayer</code>, on its way to <code>Audio/SfxService</code>; a cue listed in <code>HapticsSettings</code> plays its pulse as it is asked for. So every sound router's events vibrate without knowing of haptics, and the pulse plays even where the sound itself is throttled or the effects are muted.</p>
-<p><b>In play only events vibrate, each with an effect that feels like what it does.</b> What happens on every shot has no pulse (ordinary pops, silver and gold ones too, coats coming off, bounces but those off a golden balloon or a disco ball, the shot's end), so a vibration always means something happened.</p>
-<p><b>A press in the UI ticks</b>, lighter than anything in play: every button through its press sound (<code>UiConfirm</code>), and a volume slider at each tenth it passes.</p>
-<table class="markdownTable">
-<tr class="markdownTableHead">
-<th class="markdownTableHeadNone">Outcome   </th><th class="markdownTableHeadNone">Effect    </th></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A tough or tougher balloon broken   </td><td class="markdownTableBodyNone">A crack (<code>Click</code>), stronger for the tougher    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">An unbreakable broken   </td><td class="markdownTableBodyNone">A heavy knock (<code>Thud</code>)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A heart gift   </td><td class="markdownTableBodyNone">A long, warm swell (<code>SlowRise</code>)    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A golden gift   </td><td class="markdownTableBodyNone">A bright swell (<code>QuickRise</code>)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A disco ball   </td><td class="markdownTableBodyNone">A whirl (<code>Spin</code>) at full strength    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">The ball bouncing off a golden balloon's plates or a disco ball's mirrors   </td><td class="markdownTableBodyNone">A click (<code>Click</code>) at half strength for the gold, a lighter <code>Tick</code> for the mirrors    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A rainbow   </td><td class="markdownTableBodyNone">Barely felt: the lightest tick (<code>LowTick</code>), as rainbows are common    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A bomb   </td><td class="markdownTableBodyNone">A strong punch that fades away over half a second (<code>Blast</code>)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">The nuke's blast   </td><td class="markdownTableBodyNone">The heaviest knock (<code>Thud</code>); its fuse clicks as it is armed and on each count    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A laser   </td><td class="markdownTableBodyNone">A surge (<code>QuickRise</code>) at full strength    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A lance (Snipe)   </td><td class="markdownTableBodyNone">The laser's surge, softer, once as it is armed; its flight and its hit have none    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A shield   </td><td class="markdownTableBodyNone">The laser's surge, barely felt    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">Lightning   </td><td class="markdownTableBodyNone">The sharpest crack (<code>Click</code>) at full strength, then softer clicks along the chain as it pops, about one for every two balloons    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">Paint   </td><td class="markdownTableBodyNone">A splash that dies away (<code>QuickFall</code>)    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A line that costs hearts   </td><td class="markdownTableBodyNone">One knock (<code>Thud</code>) at half strength, however many balloons it turns away    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">The game over   </td><td class="markdownTableBodyNone">A knock (<code>Thud</code>) at full strength    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">A button pressed, on any screen   </td><td class="markdownTableBodyNone">A tick (<code>Tick</code>)    </td></tr>
-<tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone">A volume slider passing a tenth   </td><td class="markdownTableBodyNone">The same tick at half the strength    </td></tr>
-<tr class="markdownTableRowOdd">
-<td class="markdownTableBodyNone">The level's last point, a board clear   </td><td class="markdownTableBodyNone">A click, a full swell; the level-up and the ascent after it have none   </td></tr>
-</table>
+<p><code>HapticSoundPlayer</code> asks <code>SfxService</code> for a voice first. A valid handle allows the matching pulse; the effects volume acts downstream in the mixer, so silent play still supports vibration. <code>ShotFocus</code> gives the newest launch 1.25 seconds of tactile feedback for ordinary direct impacts, pickups and lightning. Older balls and indirect pops play in the background without using up the next shot's pulses. Major rewards keep their own feedback. Score arrivals, streak notes, ambient loops and the pencil settling are quiet in the hand.</p>
+<p><code>GameHaptics</code> spaces light contacts (authored strength below 0.5) by <code>ContactIntervalSeconds</code> after a successful pulse. The 135 ms window is shared by all shots, including lightning's separate chain feedback. A rejected pulse does not extend it. Rewards can interrupt the light contacts; the device package keeps a weaker request from interrupting a stronger pulse in progress. The player's intensity is applied after this decision, so lowering it preserves the rhythm.</p>
+<ul>
+<li>A cannon click leads into low ticks for stretched latex and yielding mushroom caps. A wooden rail taps briefly. Harder shells break with progressively stronger clicks.</li>
+<li>A mirror ticks and brass clicks. Golden rises, Disco spins and Heart swells. Lucky Wrap opens with a short fall, followed on release by a silver tick or a heavier gold click.</li>
+<li>A fuse clicks before the Nuke's thud. Lightning opens with a click, paint falls away, and a bomb has a longer tail. The level's last point and a board clear have their own accents.</li>
+<li>Button presses use <code>UiConfirm</code>. Slider notches and previews go directly to the device.</li>
+</ul>
 <table class="markdownTable">
 <tr class="markdownTableHead">
 <th class="markdownTableHeadNone">File   </th><th class="markdownTableHeadNone">What it owns    </th></tr>
@@ -197,7 +160,7 @@ Files</h2></td></tr>
 <tr class="markdownTableRowOdd">
 <td class="markdownTableBodyNone"><code>IVibrationStore</code> / <code>PlayerPrefsVibrationStore</code>   </td><td class="markdownTableBodyNone">Where the strength lasts between launches: one <code>PlayerPrefs</code> float, <code>Haptics.Intensity</code>    </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyNone"><code>HapticSoundPlayer</code>   </td><td class="markdownTableBodyNone">The game's <code>ISoundPlayer</code>: plays a cue's pulse, then hands every call to the sound service   </td></tr>
+<td class="markdownTableBodyNone"><code>HapticSoundPlayer</code>   </td><td class="markdownTableBodyNone">The game's <code>ISoundPlayer</code>: routes playback, then requests pulses for admitted voices   </td></tr>
 </table>
 <p><code>GameScopeRegistration.RegisterHaptics</code> registers the settings, the store and <code>GameHaptics</code> in <code>AppLifetimeScope</code>, so the launch screen's settings menu and the game's share one strength; <code>RegisterAudioCore</code> puts <code>HapticSoundPlayer</code> in front of <code>SfxService</code>.</p>
 <p>The settings menu's Vibration slider sits under Music (<code>Game/SettingsMenu</code>, <code>Game/SettingsMenuView</code>): moving it sets the strength and plays a pulse at it, closing the menu keeps it, and on a device that can't vibrate the slider and its caption are hidden. </p>

@@ -1,6 +1,6 @@
 var classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter =
 [
-    [ "ProgressionSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a7b49e51e5ea9ef9875cb002815edc551", null ],
+    [ "ProgressionSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a44477c4652aaacb598649ac448bdc8ca", null ],
     [ "Dispose", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#ad3266168fdc405081b7b453293a284cd", null ],
     [ "OnAscendStarted", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#adae276bee5b87c9ea73c5b3942112b51", null ],
     [ "OnBoardClear", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a76bed499d0c459f98a3de71691fbb273", null ],
@@ -19,6 +19,7 @@ var classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter =
     [ "_boardClearSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a4bbf89d8ef055757aa2d2802dbf4335b", null ],
     [ "_colorStreak", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a400df6c55296a41082040cbad06e4b25", null ],
     [ "_descendStartedSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#ac5afd4f98513f851ca9835118135a69f", null ],
+    [ "_focus", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a65ba1eac72dc386e677734efbb6125cd", null ],
     [ "_gameOverSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#aa98e109aa7f23bf65c50bc4818e42b71", null ],
     [ "_levelProgress", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a7726b83212b74994fc7c48f5afd20561", null ],
     [ "_levelTransitionSubscriber", "classBalloonParty_1_1Audio_1_1Routing_1_1ProgressionSoundRouter.html#a16a6de8188b6972b7f71be390fcbdb42", null ],

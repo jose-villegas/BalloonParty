@@ -1,5 +1,6 @@
 var NAVTREEINDEX1 =
 {
+"DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
 "DiscoWaveSettings_8cs.html":[7,0,3,0,7],
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
 "DiscoWave_8cs.html":[7,0,1,3,1],
@@ -8,6 +9,7 @@ var NAVTREEINDEX1 =
 "DisturbanceFieldService_8cs.html":[7,0,16,3,2],
 "DisturbanceFieldSettings_8cs.html":[7,0,3,5,3],
 "DisturbancePulseExtensions_8cs.html":[7,0,16,4,7],
+"DisturbanceSoundRouter_8cs.html":[7,0,0,2,3],
 "DisturbanceStampCheat_8cs.html":[7,0,2,10],
 "DisturbanceTweenExtensions_8cs.html":[7,0,16,4,8],
 "EditModeTestRunner_8cs.html":[7,0,6,10,0],
@@ -100,7 +102,7 @@ var NAVTREEINDEX1 =
 "GameScopeRegistration_8cs.html":[7,0,7,20],
 "GameSettingsBuilder_8cs.html":[7,0,6,26],
 "GameSettingsController_8cs.html":[7,0,7,21],
-"GameSoundId_8cs.html":[7,0,0,9],
+"GameSoundId_8cs.html":[7,0,0,10],
 "GameplayMetricsService_8cs.html":[7,0,7,11,8],
 "GatekeeperActorModel_8cs.html":[7,0,17,0,0,11],
 "GizmoDrawingHelper_8cs.html":[7,0,16,11,5],
@@ -181,10 +183,10 @@ var NAVTREEINDEX1 =
 "IArmourNeed_8cs.html":[7,0,7,0,2],
 "IArmouredFormationMember_8cs.html":[7,0,1,2,10],
 "IAssistSettings_8cs.html":[7,0,16,23],
-"IAudioMixerRouter_8cs.html":[7,0,0,10],
+"IAudioMixerRouter_8cs.html":[7,0,0,11],
 "IAudioMixerSettings_8cs.html":[7,0,0,0,4],
-"IAudioVolumeStore_8cs.html":[7,0,0,12],
-"IAudioVolumes_8cs.html":[7,0,0,11],
+"IAudioVolumeStore_8cs.html":[7,0,0,13],
+"IAudioVolumes_8cs.html":[7,0,0,12],
 "IBackgroundFieldSettings_8cs.html":[7,0,3,5,6],
 "IBalanceAnchor_8cs.html":[7,0,17,0,5],
 "IBalanceBiasSource_8cs.html":[7,0,17,0,6],
@@ -247,7 +249,5 @@ var NAVTREEINDEX1 =
 "IEffectsClearingSource_8cs.html":[7,0,5,11],
 "IFailureOffers_8cs.html":[7,0,7,9,10],
 "IFlightScope_8cs.html":[7,0,7,4,1],
-"IFlightStatsSource_8cs.html":[7,0,7,4,3],
-"IFlightStatsWriter_8cs.html":[7,0,7,4,4],
-"IFlightStats_8cs.html":[7,0,7,4,2]
+"IFlightStatsSource_8cs.html":[7,0,7,4,3]
 };

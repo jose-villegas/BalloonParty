@@ -116,7 +116,7 @@ $(function(){initNavTree('classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html
 </div><!--header-->
 <div class="contents">
 
-<p>The game's <a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html">ISoundPlayer</a>: hands every call to the sound service, and plays a sound cue's pulse (<a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,...">IHapticsSettings</a>) whenever it is asked to sound, so every router's events vibrate without knowing of haptics.  
+<p>Only admitted voices can pulse.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Haptics.HapticSoundPlayer:</div>
@@ -137,8 +137,8 @@ $(function(){initNavTree('classBalloonParty_1_1Haptics_1_1HapticSoundPlayer.html
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a4b1bd3c61e525e0d4b464cbd0dbf1667" id="r_a4b1bd3c61e525e0d4b464cbd0dbf1667"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4b1bd3c61e525e0d4b464cbd0dbf1667">IsAlive</a> (<a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a> handle)</td></tr>
 <tr class="separator:a4b1bd3c61e525e0d4b464cbd0dbf1667"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a50c72a81bcf3d859f84e8bb31314e838" id="r_a50c72a81bcf3d859f84e8bb31314e838"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a50c72a81bcf3d859f84e8bb31314e838">Play</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, Vector3? position, int? melodicStreak=null, int semitoneOffset=0, float volumeScale=1f)</td></tr>
-<tr class="separator:a50c72a81bcf3d859f84e8bb31314e838"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9008b3b0a79f233e8ba44eba6c639715" id="r_a9008b3b0a79f233e8ba44eba6c639715"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9008b3b0a79f233e8ba44eba6c639715">Play</a> (<a class="el" href="namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13">GameSoundId</a> id, Vector3? position, int? melodicStreak=null, int semitoneOffset=0, float volumeScale=1f, bool background=false)</td></tr>
+<tr class="separator:a9008b3b0a79f233e8ba44eba6c639715"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a44f5142aa2cc050752c2efe3b9ae8056" id="r_a44f5142aa2cc050752c2efe3b9ae8056"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a44f5142aa2cc050752c2efe3b9ae8056">SetPitch</a> (<a class="el" href="structBalloonParty_1_1Audio_1_1SoundHandle.html">SoundHandle</a> handle, float pitch, float seconds=0f)</td></tr>
 <tr class="memdesc:a44f5142aa2cc050752c2efe3b9ae8056"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lerps the pitch multiplier on a playing voice (1 = normal). No-op on stale handles.  <br /></td></tr>
 <tr class="separator:a44f5142aa2cc050752c2efe3b9ae8056"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -162,8 +162,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a587d16cab608fdf8fcc2437491687400"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The game's <a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html">ISoundPlayer</a>: hands every call to the sound service, and plays a sound cue's pulse (<a class="el" href="interfaceBalloonParty_1_1Haptics_1_1IHapticsSettings.html" title="The pulses the game plays: one for each sound cue that has one, the pops&#39; of a lightning chain,...">IHapticsSettings</a>) whenever it is asked to sound, so every router's events vibrate without knowing of haptics. </p>
-<p>The pulse plays even where the sound itself is throttled or muted. </p>
+<div class="textblock"><p>Only admitted voices can pulse. </p>
+<p>Muting the mixer leaves the player's vibration setting independent. </p>
 </div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a13db498a46fc3da88bdf2b8857d4e910" name="a13db498a46fc3da88bdf2b8857d4e910"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a13db498a46fc3da88bdf2b8857d4e910">&#9670;&#160;</a></span>HapticSoundPlayer()</h2>
@@ -219,8 +219,8 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
-<a id="a50c72a81bcf3d859f84e8bb31314e838" name="a50c72a81bcf3d859f84e8bb31314e838"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a50c72a81bcf3d859f84e8bb31314e838">&#9670;&#160;</a></span>Play()</h2>
+<a id="a9008b3b0a79f233e8ba44eba6c639715" name="a9008b3b0a79f233e8ba44eba6c639715"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9008b3b0a79f233e8ba44eba6c639715">&#9670;&#160;</a></span>Play()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -248,12 +248,17 @@ Private Attributes</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volumeScale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1f</span>&#160;)</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>volumeScale</em></span><span class="paramdefsep"> = </span><span class="paramdefval">1f</span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">bool</td>          <td class="paramname"><span class="paramname"><em>background</em></span><span class="paramdefsep"> = </span><span class="paramdefval">false</span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Implements <a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html#ad8f8f069093621f863d64a95755e0c5c">BalloonParty.Audio.ISoundPlayer</a>.</p>
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Audio_1_1ISoundPlayer.html#ac5f3bb158fa1242825ce672e1c0083f9">BalloonParty.Audio.ISoundPlayer</a>.</p>
 
 </div>
 </div>

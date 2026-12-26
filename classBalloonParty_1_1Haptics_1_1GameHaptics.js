@@ -10,6 +10,7 @@ var classBalloonParty_1_1Haptics_1_1GameHaptics =
     [ "Set", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#ae30d9a846a4182a2c495793234211baf", null ],
     [ "_clock", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a4301af12a74cc69a7748b5a2d2719669", null ],
     [ "_haptics", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a864acfd33690b40e51b22cfcbafe6732", null ],
+    [ "_lastContact", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a56219165dad63ba58ddd08fe18431385", null ],
     [ "_lastPreview", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a4a57dc7a6f802064b04616293b825723", null ],
     [ "_level", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#a936e4739e679e1f346799cddd656d7c8", null ],
     [ "_settings", "classBalloonParty_1_1Haptics_1_1GameHaptics.html#add55b6658b039c84f2384b383ece71dc", null ],

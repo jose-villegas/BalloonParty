@@ -67,6 +67,15 @@ var GameSoundId_8cs =
       [ "BalloonParty.Audio.GameSoundId.NukeCountdownBeep", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13aedf7bc9af90fcd9072222b9702c382ee", null ],
       [ "BalloonParty.Audio.GameSoundId.NukeBreatherWind", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13ab74917b5b60e2219272312eb2fe7ca00", null ],
       [ "BalloonParty.Audio.GameSoundId.MushroomBounce", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13acbf683fd6bb9724f4a8f22a0e80fdd67", null ],
-      [ "BalloonParty.Audio.GameSoundId.BalloonPopLuckyWrap", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13ae47dbfac92ed608de66a6034d8ed39f0", null ]
+      [ "BalloonParty.Audio.GameSoundId.BalloonPopLuckyWrap", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13ae47dbfac92ed608de66a6034d8ed39f0", null ],
+      [ "BalloonParty.Audio.GameSoundId.MeadowDay", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a0247e739e33b4c42c5fedf2bd72b21f2", null ],
+      [ "BalloonParty.Audio.GameSoundId.MeadowNight", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a5d97c220e291013c3f80f9bb785c3986", null ],
+      [ "BalloonParty.Audio.GameSoundId.WaterDay", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13aa1eaf172d99cb07334cf3403ee0881b3", null ],
+      [ "BalloonParty.Audio.GameSoundId.WaterNight", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a60cc678a1e034727cdbf595b00c0dce8", null ],
+      [ "BalloonParty.Audio.GameSoundId.PaperDay", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13aba3576efb47527770677b675fa17fbb2", null ],
+      [ "BalloonParty.Audio.GameSoundId.PaperNight", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a4c610af92b67b995f73ff732276bb5b7", null ],
+      [ "BalloonParty.Audio.GameSoundId.WaterSurge", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a1fb25c851bc36b2c0c95af4df6fdda2c", null ],
+      [ "BalloonParty.Audio.GameSoundId.GrassRustle", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13a0eb23bb115e6a9d36b67195f082f3ce7", null ],
+      [ "BalloonParty.Audio.GameSoundId.SkyGust", "namespaceBalloonParty_1_1Audio.html#a34d84681cf5add3207ad00ef8bfa0a13aa0c33a3d9f79abba62a3239744cd33ef", null ]
     ] ]
 ];

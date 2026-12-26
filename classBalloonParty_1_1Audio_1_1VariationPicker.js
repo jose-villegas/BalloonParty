@@ -3,6 +3,8 @@ var classBalloonParty_1_1Audio_1_1VariationPicker =
     [ "VariationPicker", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a936861279e0b55428c950497a9f61ff8", null ],
     [ "AdvanceSequence", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a4f04b0c202775c8392843344f35e9f15", null ],
     [ "BuildPlayback", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a3bb9ec1b896af9d5e742358b01ecff14", null ],
+    [ "ForSource", "classBalloonParty_1_1Audio_1_1VariationPicker.html#af819e455311cb2a6431de8bb94787dd0", null ],
+    [ "NearestDegree", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a4a6f3a9efd51cfeaf76186b48c5cb821", null ],
     [ "Pick", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a985db6b5c4cc4cf01742062f76779711", null ],
     [ "PickLayer", "classBalloonParty_1_1Audio_1_1VariationPicker.html#a2e963aab087ff320ca79056c756abb01", null ],
     [ "RandomRange", "classBalloonParty_1_1Audio_1_1VariationPicker.html#aaf1cbcddc719ac9a31a4e0e7061b0e2e", null ],

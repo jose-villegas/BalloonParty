@@ -65,6 +65,7 @@ var hierarchy =
     [ "BalloonParty.Shared.Messages.BoardDepletedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1BoardDepletedMessage.html", null ],
     [ "BalloonParty.Balloon.Reward.BoardDisc", "classBalloonParty_1_1Balloon_1_1Reward_1_1BoardDisc.html", null ],
     [ "BalloonParty.Configuration.Cinematics.BoardFloatAwaySettings", "classBalloonParty_1_1Configuration_1_1Cinematics_1_1BoardFloatAwaySettings.html", null ],
+    [ "BalloonParty.Audio.BoardMix", "classBalloonParty_1_1Audio_1_1BoardMix.html", null ],
     [ "BalloonParty.Item.Lightning.ChainLightningView.BoltPlayback", "structBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningView_1_1BoltPlayback.html", null ],
     [ "BalloonParty.Item.Bomb.BombBlast", "classBalloonParty_1_1Item_1_1Bomb_1_1BombBlast.html", null ],
     [ "BalloonParty.Item.Bomb.BombBlastParams", "structBalloonParty_1_1Item_1_1Bomb_1_1BombBlastParams.html", null ],
@@ -526,6 +527,7 @@ var hierarchy =
       [ "BalloonParty.Audio.Routing.CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DangerSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DangerSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DiscoSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DiscoSoundRouter.html", null ],
+      [ "BalloonParty.Audio.Routing.DisturbanceSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DisturbanceSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.ItemSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ItemSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.MushroomSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.MusicSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MusicSoundRouter.html", null ],
@@ -1042,6 +1044,7 @@ var hierarchy =
       ] ]
     ] ],
     [ "IPostTickable", null, [
+      [ "BalloonParty.Audio.Routing.DisturbanceSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DisturbanceSoundRouter.html", null ],
       [ "BalloonParty.Scenario.WaterImpactCollector", "classBalloonParty_1_1Scenario_1_1WaterImpactCollector.html", null ]
     ] ],
     [ "BalloonParty.Shared.IPredictionTraceConfig", "interfaceBalloonParty_1_1Shared_1_1IPredictionTraceConfig.html", [
@@ -1369,6 +1372,7 @@ var hierarchy =
       [ "BalloonParty.Audio.Routing.CombatSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1CombatSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DangerSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DangerSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.DiscoSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DiscoSoundRouter.html", null ],
+      [ "BalloonParty.Audio.Routing.DisturbanceSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1DisturbanceSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.ItemSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1ItemSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.MushroomSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MushroomSoundRouter.html", null ],
       [ "BalloonParty.Audio.Routing.MusicSoundRouter", "classBalloonParty_1_1Audio_1_1Routing_1_1MusicSoundRouter.html", null ],
@@ -2126,6 +2130,7 @@ var hierarchy =
     [ "BalloonParty.Solver.ShotDynamicActorSnapshot", "structBalloonParty_1_1Solver_1_1ShotDynamicActorSnapshot.html", null ],
     [ "BalloonParty.Solver.ShotFlightSeed", "structBalloonParty_1_1Solver_1_1ShotFlightSeed.html", null ],
     [ "BalloonParty.Solver.ShotFlightState", "structBalloonParty_1_1Solver_1_1ShotFlightState.html", null ],
+    [ "BalloonParty.Audio.ShotFocus", "classBalloonParty_1_1Audio_1_1ShotFocus.html", null ],
     [ "BalloonParty.Solver.ShotItemActivation", "structBalloonParty_1_1Solver_1_1ShotItemActivation.html", null ],
     [ "BalloonParty.Solver.ShotItemLayer", "classBalloonParty_1_1Solver_1_1ShotItemLayer.html", null ],
     [ "BalloonParty.Solver.ShotItemOutcome", "structBalloonParty_1_1Solver_1_1ShotItemOutcome.html", null ],

@@ -4,7 +4,6 @@ var classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView =
     [ "Advance", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a64de65483abdb5a85e317787174472c8", null ],
     [ "BuildMesh", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a06546040242afa375bff9b6705b72684", null ],
     [ "Construct", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#ac6b96ff20656a342ff68ec2d17b37443", null ],
-    [ "ExitTime", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a273187b72e26c41340c483528cccac0e", null ],
     [ "Margin", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a726bc4640d9b980a25689fb976b3a94d", null ],
     [ "OnDestroy", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a9aba5e7ebcff9106fb27630f2ee171ab", null ],
     [ "Prepare", "classBalloonParty_1_1Balloon_1_1View_1_1GoldenSpiralView.html#a050a13d085a2541e9ce3a09827d3965c", null ],
