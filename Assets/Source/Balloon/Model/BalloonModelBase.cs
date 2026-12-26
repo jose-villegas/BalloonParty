@@ -91,13 +91,18 @@ namespace BalloonParty.Balloon.Model
 
         internal bool TryWrap(WrapTier tier, int multiplier)
         {
-            if (this is not IHasScore || tier <= Wrap)
+            if (this is not IHasScore || tier == WrapTier.None)
             {
                 return false;
             }
 
-            Wrap = tier;
-            WrapMultiplier = multiplier;
+            // The unwrapped ×1 is a fallback. Only actual ribbons contribute to the sum.
+            WrapMultiplier = Wrap == WrapTier.None ? multiplier : WrapMultiplier + multiplier;
+            if (tier > Wrap)
+            {
+                Wrap = tier;
+            }
+
             return true;
         }
 

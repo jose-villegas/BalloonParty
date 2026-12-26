@@ -90,7 +90,7 @@ namespace BalloonParty.Balloon.Reward
             // Remember identities only. A replacement in the same slot must not inherit the wave.
             foreach (var slot in _grid.AllOccupiedSlots())
             {
-                if (_grid.At(slot) is BalloonModelBase model && model is IHasScore && model.Wrap < _tier)
+                if (_grid.At(slot) is BalloonModelBase model && model is IHasScore)
                 {
                     _waiting.Add(model);
                 }

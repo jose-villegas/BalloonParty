@@ -15,6 +15,7 @@ namespace BalloonParty.Balloon.Reward
         private readonly ISubscriber<ActorHitMessage> _hits;
         private readonly ISubscriber<GameOverMessage> _gameOver;
         private readonly IGoldenSpiralView _view;
+        private readonly RewardPopSlowMotion _slowMotion;
         private readonly CompositeDisposable _subscriptions = new();
         private readonly Random _random = new();
 
@@ -24,11 +25,12 @@ namespace BalloonParty.Balloon.Reward
         public int ResetOrder => RunResetOrder.Quiesce;
 
         public GoldenSpiral(ISubscriber<ActorHitMessage> hits, ISubscriber<GameOverMessage> gameOver,
-            IGoldenSpiralView view)
+            IGoldenSpiralView view, RewardPopSlowMotion slowMotion)
         {
             _hits = hits;
             _gameOver = gameOver;
             _view = view;
+            _slowMotion = slowMotion;
         }
 
         public void Start()
@@ -39,10 +41,10 @@ namespace BalloonParty.Balloon.Reward
 
         public void Tick()
         {
-            // The card reveal can hold the board. Follow its clock, including the settings pause.
+            // The card reveal can freeze the board. Apply only the pop dip to the reveal clock.
             if (_playing && UnscaledClock.DeltaTime > 0f)
             {
-                _playing = _view.Advance(UnscaledClock.DeltaTime);
+                _playing = _view.Advance(UnscaledClock.DeltaTime * _slowMotion.Scale);
             }
         }
 

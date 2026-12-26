@@ -219,7 +219,8 @@ namespace BalloonParty.Tests.Game
             FirePopFrom(ball, Red);
             FirePopFrom(ball, Red);
 
-            _scoredPublisher.DidNotReceive().Publish(Arg.Any<ScorePointsGroupMessage>());
+            _scoredPublisher.Received(1).Publish(Arg.Is<ScorePointsGroupMessage>(m => m.FirstScore == 11 && m.Points == 1));
+            _scoredPublisher.Received(1).Publish(Arg.Is<ScorePointsGroupMessage>(m => m.FirstScore == 12 && m.Points == 2));
             _streakGrewPublisher.Received(1).Publish(Arg.Is<StreakGrewMessage>(m => m.Streak == 2));
         }
 
@@ -734,15 +735,41 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
-        public void ScorePoint_PublishesOnlyGrantedPoints()
+        public void ScorePoint_PaysEntirePopWhenOnlyPartFits()
         {
-            // The level caps a scoreValue-4 pop at 3; the group carries only the granted 3.
             _levelProgress.ClaimProgress(Red, 4).Returns((0, 3));
 
             FireHit(CreateModel(Red, 1, 4), 1);
 
             _scoredPublisher.Received(1).Publish(
-                Arg.Is<ScorePointsGroupMessage>(m => m.ColorName == Red && m.Points == 3 && m.LastScore == 3));
+                Arg.Is<ScorePointsGroupMessage>(m => m.ColorName == Red && m.Points == 4 && m.LastScore == 4));
+            FireTrailArrived(Red, 4, 4);
+            Assert.AreEqual(4, _controller.TotalScore.Value);
+        }
+
+        [Test]
+        public void StackedRibbons_FullBarPaysStreakAndNightOnceAcrossLevelUp()
+        {
+            _levelProgress.ClaimProgress(Red, Arg.Any<int>()).Returns((10, 0));
+            FirePop(Red);
+            FireTrailArrived(Red, 11);
+            _timeOfDayNight.IsNight.Returns(true);
+            var wrapped = (BalloonModel)CreateModel(Red, 1);
+            wrapped.TryWrap(WrapTier.Gold, 7);
+            wrapped.TryWrap(WrapTier.Silver, 3);
+            FireHit(wrapped, 1);
+
+            _levelProgress.Received(1).ClaimProgress(Red, 40);
+            _scoredPublisher.Received(1).Publish(Arg.Is<ScorePointsGroupMessage>(m =>
+                m.ColorName == Red && m.Points == 40 && m.FirstScore == 12 && m.LastScore == 51));
+            _scoreLevelUpHandler.Handle(new ScoreLevelUpMessage(2));
+            Assert.AreEqual(41, _controller.LevelStartScore);
+            FireTrailArrived(Red, 51, 40);
+            Assert.AreEqual(41, _controller.TotalScore.Value);
+
+            _levelProgress.ClaimProgress(Red, Arg.Any<int>()).Returns((0, 1));
+            FirePop(Red);
+            _scoredPublisher.Received(1).Publish(Arg.Is<ScorePointsGroupMessage>(m => m.FirstScore == 1));
         }
 
         [Test]
@@ -751,7 +778,7 @@ namespace BalloonParty.Tests.Game
             // The group is numbered from the base progress the level reports, not from 1.
             _levelProgress.ClaimProgress(Red, Arg.Any<int>()).Returns((5, 2));
 
-            FirePop(Red);
+            FirePop(Red, 2);
 
             _scoredPublisher.Received(1).Publish(
                 Arg.Is<ScorePointsGroupMessage>(m => m.FirstScore == 6 && m.LastScore == 7));

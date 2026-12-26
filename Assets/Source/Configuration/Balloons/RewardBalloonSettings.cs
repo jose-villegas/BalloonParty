@@ -108,6 +108,14 @@ namespace BalloonParty.Configuration.Balloons
                  "levels in, a third at twice that. 0 is never.")]
         [SerializeField] [Min(0)] private int _heartChanceHalvedAfterLevels = 12;
 
+        [Tooltip("Real seconds to return to full speed after a Disco, Golden or Lucky Wrap pop. Zero disables it.")]
+        [SerializeField, Min(0f)] private float _popSlowMoSeconds = 0.26f;
+
+        [Tooltip("Starting speed of the board and golden spiral on a reward pop.")]
+        [SerializeField, Range(0.05f, 1f)] private float _popSlowMoTimeScale = 0.25f;
+
+        public float PopSlowMoSeconds => _popSlowMoSeconds;
+        public float PopSlowMoTimeScale => _popSlowMoTimeScale;
         public float GoldenAtCompletion => _goldenAtCompletion;
         public int OrdinaryGoldenEveryLevels => _ordinaryGoldenEveryLevels;
         public float OrdinaryGoldenChance => _ordinaryGoldenChance;

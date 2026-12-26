@@ -28,6 +28,7 @@ ball's pop paints the board rainbow (see The disco ball's wave).
 | `PlatedRewardSchedule` | When a plated balloon is due, and whether one is on the board: the purple rolls, ordinary rolls and sure level. The service runs one for each; `RollPurple` is shared with the heart |
 | `PlatedRewardTuning` | Each plated balloon's numbers, read from `IRewardBalloonSettings` and `ILuckyWrapSettings` each line |
 | `LuckyWrapWave` | Rolls once per gift, then applies the multiplier, particles and foil as the edge advances |
+| `RewardPopSlowMotion` | Slows play briefly on Disco, Golden and Lucky Wrap pops; overlapping pops restart the same dip |
 | `HeartPulse` | Grows and shrinks a red point light at the heart pop. Sends the outward motion to `SpeckField` |
 | `GoldenSpiral` | Runs one white spiral per golden balloon on the card reveal clock, before the scene light field draws |
 | `FibonacciSpiral` | Samples tangent quarter circles for the golden balloon's three smoke trails. Each radius is the sum of the previous two |
@@ -58,6 +59,11 @@ the gold pop's chime (`Chime 0010`) a fifth above the board's key with a high go
 each further bounce of the same shot; and `BalloonPopGolden` when it breaks, the gold-band balloon's pop with
 a balloon's burst under it and the chime an octave up as a coin ring. Both are layered from clips already in
 the sound bank (`SoundBankConfiguration`), so they can be retuned there.
+
+Disco, Golden and Lucky Wrap pops start at 25% speed and ease back to full speed over 0.26 real seconds.
+`RewardBalloons` in Balloons Configuration sets both values. Deflections, hearts and balloons wearing
+ribbons leave time alone. The golden spirals apply the same dip to the card reveal clock, so they
+keep moving even when the reveal holds the board.
 
 On a golden balloon pop, `GoldenSpiralView` sends three white lights out from the impact. The entire
 spiral gets one random rotation per pop, independent of gameplay randomness. The arms stay 120° apart.
@@ -91,8 +97,10 @@ Lucky Wrap` holds the odds, multipliers, timing and art. The separate golden bal
 On the first pop notification the gift rolls once: silver ×3 (80%) or gold ×7 (20%). It remembers the
 scoring balloons on the grid. Each survivor changes when the front crosses its centre. A balloon popped
 ahead of the front scores at its old value. The multiplier belongs to the model.
-A second gift can upgrade silver to gold; repeats never stack and
-silver leaves gold alone. Later spawns and scoreless gifts stay plain. Tough and unbreakable balloons
+Each gift adds its ribbon value once. Two silvers give ×6, one of each gives ×10 in either order,
+and two golds give ×14. The foil stays gold after the first gold ribbon. Streak and night bonuses
+multiply the sum, and the full score counts even on a completed colour bar.
+Later spawns and scoreless gifts stay plain. Tough and unbreakable balloons
 scatter their multiplied points; each cluster hit multiplies the number held before that hit. A rainbow
 pays its multiplied value per colour and keeps the same primary colour and streak rules. Disco and Paint
 change the body independently. The solver reads existing multipliers and leaves unopened gifts unpriced.

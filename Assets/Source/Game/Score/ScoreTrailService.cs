@@ -147,8 +147,8 @@ namespace BalloonParty.Game.Score
 
 #if UNITY_ENABLE_CHECKS || CHEATS_IN_RELEASE
             // Bulk cheat fill (ScoreCheatHelper): confirm the whole group at once instead of spawning one
-            // flying pen per point. This is the exact arrival a landed trail would publish (LastScore is the
-            // colour's cumulative progress the LevelController watermark reads), so score, bars and progress
+            // flying pen per point. This is the exact arrival a landed trail would publish (LevelController
+            // caps LastScore at the colour's projected progress), so score, bars and progress
             // all update through their normal handlers — just with no visual.
             if (BalloonParty.Cheats.CheatState.InstantScoreTrails)
             {

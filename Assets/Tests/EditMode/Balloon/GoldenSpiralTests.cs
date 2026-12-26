@@ -18,7 +18,7 @@ namespace BalloonParty.Tests.Balloon
         public void OnlyAGoldenPopLaunchesOneFanAndResetStopsIt()
         {
             var view = Substitute.For<IGoldenSpiralView>();
-            using var spiral = new GoldenSpiral(null, null, view);
+            using var spiral = new GoldenSpiral(null, null, view, null);
             var gift = new GoldenBalloonModel(new BalloonModelConfig(BalloonType.Golden));
             var wrap = new LuckyWrapModel(new BalloonModelConfig(BalloonType.LuckyWrap));
             var pop = new ActorHitMessage(gift, Vector3.left, Vector3.up, HitOutcome.Pop);

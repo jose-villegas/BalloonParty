@@ -95,6 +95,8 @@ Current claimants:
   particles at 0 while visible; releases on dismiss *after* publishing
   `LevelUpDismissedMessage`, so the restore cinematic's claim is already in place and the
   hand-back never flashes full speed.
+- **`RewardPopSlowMotion`** (`TimeScaleSource.RewardPop`, `Balloon/Reward/`) — Disco, Golden
+  and Lucky Wrap pops share a single dip. It recovers on `UnscaledClock` and releases on game over or reset.
 - **`PierceDischargeEffects`** (`TimeScaleSource.PierceDischarge`, `Projectile/Controller/`) —
   a brief real-time dip when a piercing shot discharges the toughs it plowed through. A fresh
   discharge cancels and restarts the dip rather than layering; see

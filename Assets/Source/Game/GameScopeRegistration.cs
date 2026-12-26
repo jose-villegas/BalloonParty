@@ -305,6 +305,7 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<RewardBalloonService>().As<IRewardBalloonRequests>().As<IPlatedRewardsOnBoard>()
                 .As<IRunResettable>();
             builder.RegisterEntryPoint<RewardBalloonPayout>();
+            builder.RegisterEntryPoint<RewardPopSlowMotion>().AsSelf().As<IRunResettable>();
             builder.RegisterEntryPoint<GoldenSpiral>().As<IRunResettable>();
             builder.RegisterComponentOnNewGameObject<GoldenSpiralView>(Lifetime.Singleton, "GoldenSpiral").As<IGoldenSpiralView>();
             builder.RegisterEntryPoint<HeartPulse>().As<IRunResettable>();

@@ -1237,6 +1237,8 @@ MonoBehaviour:
     _heartChanceMissingTwo: 0.016
     _heartCooldownSeconds: 17
     _heartChanceHalvedAfterLevels: 12
+    _popSlowMoSeconds: 0.26
+    _popSlowMoTimeScale: 0.25
   _goldenSpiral:
     _tips: 3
     _firstRadius: 0.18

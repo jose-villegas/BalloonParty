@@ -86,9 +86,31 @@ namespace BalloonParty.Tests.Balloon
             _view.Received(1).Hide();
         }
 
+        [TestCase(1f, 1f, 6)]
+        [TestCase(1f, 0f, 10)]
+        [TestCase(0f, 1f, 10)]
+        [TestCase(0f, 0f, 14)]
+        public void TwoGiftsAddOnceEachWhenTheirFrontsArrive(float first, float second, int expected)
+        {
+            var target = new BalloonModel(new BalloonModelConfig(BalloonType.Simple, scoreValue: 2));
+            _grid.Place(target, null, Vector2Int.one);
+            _wave.Random01 = () => first;
+            _wave.OnHit(Pop());
+            _wave.Advance(2f);
+            _wave.Random01 = () => second;
+            var gift = Pop();
+            _wave.OnHit(gift);
+            _wave.OnHit(gift);
+            _wave.Advance(0.1f);
+            Assert.AreEqual(first == 0f ? 14 : 6, target.ScoreValue);
+            _wave.Advance(2f);
+            Assert.AreEqual(2 * expected, target.ScoreValue);
+            Assert.AreEqual(first == 0f || second == 0f ? WrapTier.Gold : WrapTier.Silver, target.Wrap);
+        }
+
         [TestCase(true)]
         [TestCase(false)]
-        public void RainbowPaintAndFoilCommute_AndGoldNeverStacksOrDowngrades(bool paintFirst)
+        public void RainbowPaintAndFoilCommute_AndEveryRibbonPaysPerColour(bool paintFirst)
         {
             var target = new BalloonModel(new BalloonModelConfig(BalloonType.Simple), allowedColors: Colors);
             target.Color.Value = paintFirst ? GamePalette.RainbowColorId : "Blue";
@@ -117,8 +139,8 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(2, scores.Count);
             Assert.AreEqual("Blue", scores[0].ColorId);
             Assert.IsTrue(scores[0].IsPrimary);
-            Assert.AreEqual(7, scores[0].Points);
-            Assert.AreEqual(7, scores[1].Points);
+            Assert.AreEqual(20, scores[0].Points);
+            Assert.AreEqual(20, scores[1].Points);
             Assert.IsFalse(scores[0].BreaksStreak);
         }
 
