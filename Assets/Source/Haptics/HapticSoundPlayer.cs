@@ -4,9 +4,7 @@ using UnityEngine;
 namespace BalloonParty.Haptics
 {
     /// <summary>
-    ///     The game's <see cref="ISoundPlayer" />: hands every call to the sound service, and plays a sound cue's pulse
-    ///     (<see cref="IHapticsSettings" />) whenever it is asked to sound, so every router's events vibrate without
-    ///     knowing of haptics. The pulse plays even where the sound itself is throttled or muted.
+    ///     Only admitted voices can pulse. Muting the mixer leaves the player's vibration setting independent.
     /// </summary>
     internal sealed class HapticSoundPlayer : ISoundPlayer
     {
@@ -22,14 +20,15 @@ namespace BalloonParty.Haptics
         }
 
         public SoundHandle Play(GameSoundId id, Vector3? position, int? melodicStreak = null, int semitoneOffset = 0,
-            float volumeScale = 1f)
+            float volumeScale = 1f, bool background = false)
         {
-            if (_settings.TryGetCue(id, out var pulse))
+            var handle = _sounds.Play(id, position, melodicStreak, semitoneOffset, volumeScale, background);
+            if (!background && handle.IsValid && _settings.TryGetCue(id, out var pulse))
             {
                 _haptics.Play(pulse);
             }
 
-            return _sounds.Play(id, position, melodicStreak, semitoneOffset, volumeScale);
+            return handle;
         }
 
         public void SetVolumeFactor(SoundHandle handle, float factor)

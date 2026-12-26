@@ -1,4 +1,5 @@
 using System;
+using BalloonParty.Audio;
 using BalloonParty.Shared.Extensions;
 using BalloonParty.Shared.Messages;
 using MessagePipe;
@@ -17,6 +18,7 @@ namespace BalloonParty.Haptics
     {
         private readonly ISubscriber<ActorHitMessage> _hitSubscriber;
         private readonly IHapticPlayer _haptics;
+        private readonly ShotFocus _focus;
         private readonly IHapticsSettings _settings;
         private readonly Func<double> _clock;
 
@@ -25,17 +27,18 @@ namespace BalloonParty.Haptics
 
         [Inject]
         public ChainPopHaptics(ISubscriber<ActorHitMessage> hitSubscriber, IHapticPlayer haptics,
-            IHapticsSettings settings)
-            : this(hitSubscriber, haptics, settings, () => Time.realtimeSinceStartupAsDouble)
+            IHapticsSettings settings, ShotFocus focus)
+            : this(hitSubscriber, haptics, settings, focus, () => Time.realtimeSinceStartupAsDouble)
         {
         }
 
         /// <param name="clock">Real seconds.</param>
         internal ChainPopHaptics(ISubscriber<ActorHitMessage> hitSubscriber, IHapticPlayer haptics,
-            IHapticsSettings settings, Func<double> clock)
+            IHapticsSettings settings, ShotFocus focus, Func<double> clock)
         {
             _hitSubscriber = hitSubscriber;
             _haptics = haptics;
+            _focus = focus;
             _settings = settings;
             _clock = clock;
         }
@@ -52,7 +55,7 @@ namespace BalloonParty.Haptics
 
         private void OnActorHit(ActorHitMessage message)
         {
-            if (!message.IsChainPop())
+            if (!message.IsChainPop() || !_focus.IsOpening(message.Context.Projectile))
             {
                 return;
             }

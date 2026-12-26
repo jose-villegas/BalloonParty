@@ -12,6 +12,8 @@ namespace BalloonParty.Haptics
         /// <summary>The pulse of the balloons a lightning chain pops.</summary>
         HapticPulse ChainPop { get; }
 
+        float ContactIntervalSeconds { get; }
+
         /// <summary>The least time between two of a chain's pulses, in real seconds.</summary>
         float ChainPopIntervalSeconds { get; }
 

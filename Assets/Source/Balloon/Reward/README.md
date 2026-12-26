@@ -55,10 +55,9 @@ Their colour and strength are the palette's `GoldenRays` entry; their shape and 
 balloon's variant, which only draws cracks for a balloon with durability, so on the golden one it
 does nothing. Its pop shatters it into gold plates (`PSVFX_GoldenPop`, the unbreakable's shatter drawing the
 `Sprites/Balloons/Golden/golden_parts` sheet, cut from a capture of the balloon by `Tools/art/shatter`), lit by the time of day like the balloon (`Particle/SceneLit`). It has its own cues (`CombatSoundRouter`): `BalloonDeflectGolden` when the shot bounces off,
-the gold pop's chime (`Chime 0010`) a fifth above the board's key with a high gold glint over it, climbing on
-each further bounce of the same shot; and `BalloonPopGolden` when it breaks, the gold-band balloon's pop with
-a balloon's burst under it and the chime an octave up as a coin ring. Both are layered from clips already in
-the sound bank (`SoundBankConfiguration`), so they can be retuned there.
+a short brass knock climbing on each further bounce of the same shot; and `BalloonPopGolden` when
+it breaks, a pressure drop under a ringing fifth. The break gets a rising haptic pulse and
+leaves space in the mix by softening new board hits.
 
 Disco, Golden and Lucky Wrap pops start at 25% speed and ease back to full speed over 0.26 real seconds.
 `RewardBalloons` in Balloons Configuration sets both values. Deflections, hearts and balloons wearing
@@ -81,7 +80,7 @@ being played when it pops, so one popped after a purple level ends heals as on t
 heart body and bandages drawn by `Tools/art/make_heart_balloon.py`, and its own highlight
 (`Shaders/BalloonParty/Balloon/HeartShine.shader`, lit from the heart's baked normals), because the
 round balloons' shine is drawn for a circle. Fainter god rays than the golden's turn behind it, white and
-shorter (`GodRaysLook` again, on the `HeartRays` material and palette entry). Its pop is a beat: its catalogue entry's `PopPulse` swells it to 1.25 and shrinks it away, while `PSVFX_HeartPop` throws a burst of hearts on along the shot, drawn with the HUD heart's own sprite (`HeartTrail_Combined`: its shine and its soft baked shadow), spinning only in the board's plane so the shadow keeps falling to the lower right (the override's `AlongHit`; a board clear throws them up). Its pop cue is `BalloonPopHeart`, a harp pluck (`harp005` by t1mp, CC BY) the sound bank pitches to the board's key.
+shorter (`GodRaysLook` again, on the `HeartRays` material and palette entry). Its pop is a beat: its catalogue entry's `PopPulse` swells it to 1.25 and shrinks it away, while `PSVFX_HeartPop` throws a burst of hearts on along the shot, drawn with the HUD heart's own sprite (`HeartTrail_Combined`: its shine and its soft baked shadow), spinning only in the board's plane so the shadow keeps falling to the lower right (the override's `AlongHit`; a board clear throws them up). Its pop cue is `BalloonPopHeart`, a warm double pulse with a slow haptic swell.
 
 Alongside the flying hearts, `HeartPulse` grows a soft red point light from zero to its full radius
 in 240 ms, then shrinks it back to zero in 190 ms. The centre stays the brightest part throughout.
@@ -253,10 +252,10 @@ sized to the disco ball's wider body.
 The wave's sound follows two messages it publishes: `DiscoWaveAdvancedMessage`, the share of its time gone
 (0 as it starts), each frame; and `DiscoWaveReachedMessage` for each balloon it paints, the immune ones
 included, with how far from the pop it sits over the disc's full radius. `Audio/Routing/DiscoSoundRouter`
-plays them as a rising harp glissando through the board's key and a quiet pluck for each balloon, higher the
-farther out it is. The ball's own cues are `CombatSoundRouter`'s: `BalloonDeflectDisco`, a glassy tick (a
-ping-pong bump under a glassy chime an octave over the board's key), and `BalloonPopDisco`, the golden
-balloon's pop with the item-sighted wind chime shimmering over it.
+plays a two-octave glissando through the board's key. A quieter pluck tracks the distance
+of painted balloons, with a shared cooldown to keep the wave clear on a full board.
+`CombatSoundRouter` plays a glassy `BalloonDeflectDisco` and a shimmering `BalloonPopDisco`
+with a spinning haptic pulse.
 
 ## The nuke
 

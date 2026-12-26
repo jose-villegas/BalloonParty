@@ -19,6 +19,8 @@ namespace BalloonParty.Tests.Audio
     public class ProgressionSoundRouterTests
     {
         private ISoundPlayer _player;
+        private ProjectileModel _ball;
+        private float _now;
         private IMelodicContext _melodic;
         private IColorStreak _colorStreak;
         private IMessageHandler<StreakChangedMessage> _streakHandler;
@@ -31,6 +33,10 @@ namespace BalloonParty.Tests.Audio
         public void SetUp()
         {
             _player = Substitute.For<ISoundPlayer>();
+            _now = 0f;
+            _ball = new ProjectileModel();
+            var focus = new ShotFocus(() => _now);
+            focus.Fire(_ball);
             _melodic = Substitute.For<IMelodicContext>();
 
             var streakSubscriber = CaptureSubscriber<StreakChangedMessage>(h => _streakHandler = h);
@@ -60,7 +66,7 @@ namespace BalloonParty.Tests.Audio
                 levelUpFillSubscriber, levelUpDismissedSubscriber, levelTransitionSubscriber,
                 boardClearSubscriber, gameOverSubscriber,
                 ascendStartedSubscriber, descendStartedSubscriber, progressBarCompletedSubscriber,
-                new ProjectileRegistry(), _colorStreak, _navigation);
+                new ProjectileRegistry(), _colorStreak, _navigation, focus);
             router.Start();
         }
 
@@ -87,10 +93,38 @@ namespace BalloonParty.Tests.Audio
         public void OnStreakChanged_SetsMelodicStreakAndPlaysStreakStep()
         {
             _colorStreak.HighestStreak.Returns(4);
-            _streakHandler.Handle(new StreakChangedMessage(null, "Red", 1));
+            _streakHandler.Handle(new StreakChangedMessage(_ball, "Red", 4));
 
             _melodic.Received(1).SetStreak(4);
             _player.Received(1).Play(GameSoundId.StreakStep, null);
+        }
+
+        [Test]
+        public void StreakResetsAndIntermediateSteps_StaySilent()
+        {
+            for (var i = 0; i < 4; i++)
+            {
+                _streakHandler.Handle(new StreakChangedMessage(_ball, "Red", i));
+            }
+
+            _player.DidNotReceive().Play(GameSoundId.StreakStep, null);
+        }
+
+        [Test]
+        public void LongFlight_OnlyNewHighMilestonesOnLatestBallRemainAudible()
+        {
+            _now = 3f;
+            _streakHandler.Handle(new StreakChangedMessage(new ProjectileModel(), "Red", 16));
+            _streakHandler.Handle(new StreakChangedMessage(null, "Red", 16));
+            for (var i = 4; i <= 24; i++)
+            {
+                _streakHandler.Handle(new StreakChangedMessage(_ball, "Red", i));
+            }
+
+            _streakHandler.Handle(new StreakChangedMessage(_ball, "Blue", 8));
+            _player.Received(2).Play(GameSoundId.StreakStep, null, volumeScale: Arg.Any<float>());
+            _player.Received(1).Play(GameSoundId.StreakStep, null, volumeScale: 1.25f);
+            _player.Received(1).Play(GameSoundId.StreakStep, null, volumeScale: 1.5f);
         }
 
         [Test]

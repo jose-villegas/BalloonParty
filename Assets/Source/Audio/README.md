@@ -5,9 +5,40 @@ fires, a shield breaks, you level up or lose — this system decides what sound 
 plays it. It is a pure **listener**: it never triggers gameplay, only reacts to it. Native
 Unity audio only (`AudioSource` + `AudioMixer`), no middleware.
 
+## The sound of the board
+
+The launch recording keeps its original entry, timing and mixer path. `MusicSoundRouter`
+listens to `IActiveScenario.Current`, including the paper override on bonus levels. Each
+backdrop has two seamless textures: air moving through open sky, distant meadow calls
+and insects, a quiet current with small ripples, or a quiet room with rustling paper and
+graphite. Both voices use the Music slider. At sunset the inactive voice fades to silence
+and its partner rises. Changing scenery fades out the old pair while the new pair starts.
+Airborne play leaves 55% of the active bed; a popup leaves 28%. Danger slows the air.
+
+`DisturbanceSoundRouter` plays a `SkyGust`, `GrassRustle` or `WaterSurge` through Effects
+on the active backdrop. Paper has no extra cue. Two signals drive the response:
+
+- Bombs and nukes report round blasts on `ImpactEventBus`. Radius squared times strength
+  estimates displacement. A nuke moves more air, grass or water than a bomb.
+- A Snipe or cruise-earned pierce sends `PierceDischargedMessage` when it shatters a
+  line of balloons. The sound follows the centre of that line and scales with the
+  number shattered. Arming, passing through the board and empty bounces add no gust.
+
+Only the strongest visible disturbance in a frame plays. Each backdrop has three takes
+sharing one voice and a two-second cooldown, leaving quiet between groups of impacts.
+The separate flight wind still follows cruise speed at a lower level.
+
+The cannon has a short pressure release, the pencil a wooden contact and a rolling stop.
+Balloon skins lose tension quickly; heavier shells gain a second, lower knock. The first
+direct pop of a new shot can carry a tuned resonance. A second layer with `IgnoreShotOffset` plays a
+different take of the material at nearly its original speed, even at the top of a streak. Metal and
+glass have short, unevenly spaced overtones. Most frequent contacts have multiple takes;
+the picker avoids immediate repeats. A little stereo width locates an impact without
+losing the board edge on one earbud. See `Haptics/README.md` for the tactile counterpart.
+
 ## Folder structure
 
-| File | What it owns |
+| File | Responsibility |
 |---|---|
 | `GameSoundId` | Enum — the semantic identity of a sound moment (`BalloonPop`, `LevelUp`, …), decoupled from any message type. Append-only: entries are indexed by ordinal into the sound bank |
 | `SoundHandle` | Readonly struct returned by `Play()` for loops — the only way to `Stop()` a specific playing voice. See *The `SoundHandle` generation guard* below |
@@ -29,7 +60,8 @@ Unity audio only (`AudioSource` + `AudioMixer`), no middleware.
 | `SfxVoicePoolBootstrap` | `IStartable` — registers and pre-warms the `AudioSourceVoice` pool before any router can play a sound |
 | `View/UiSfxEmitter` | **View** — a button's press sound, one on each button: plays its cue as the sibling `ScaleDownButton` (a `TapRelay`'s taps too), or else `Button`, is pressed. The launch and the game's scopes inject the ones their scenes hold, hidden menus' included; the menu builders add them (`UiTheme.PressSound`). The level-up popup has none: its dismissal plays the confirm |
 | `View/AudioSourceVoice` | **View** — the only type that touches `AudioSource` directly. Wraps one `AudioSource`; pooled; schedules its own real-time return |
-| `Routing/CombatSoundRouter` | Hits (the nuke's deflect, `BalloonDeflectNuke`, steps a semitone lower for each dent through the durability branch; its pop is `BalloonPopNuke`), shots, reload (on `ThrowerReadyMessage`), cruise loop (one handle per ball, stopped when that ball's cruise ends or the registry retires it), doomed warning, pierce, shield gained/lost. The ripe bubble cluster's cues are all the plain `BalloonPop`, pitched and scaled, with a melodic streak of 0 so none moves the ambient key: ripening an octave up and quiet (`BubbleRipenedMessage`), the hit on a ripe cluster a fifth up at half volume in place of its usual pop, as its view starts folding into one bubble; the player's burst a fourth down and loud when that bubble pops and the ripple goes out, `BurstSeconds` later, and foam an octave down and soft as the fuse runs out (both `RipeBubbleBurstMessage`), and a coat taken off a light pop a fourth up. A coat hit (`ActorHitMessageExtensions.TookCoat`: a damaging hit that passed through a coatable balloon) plays that instead of the resist any other pass-through or absorb plays. Each fast throb at the end of a fuse plays `DiscoWaveTick` (`RipeFuseBeatMessage`) |
+| `ShotFocus` | Tracks the newest firing, its first 1.25 seconds and its highest audible streak milestone. Shared by the combat, item, mushroom, progression and lightning feedback paths |
+| `Routing/CombatSoundRouter` | Hits, shots, reload (`ThrowerReadyMessage`), per-ball cruise, doomed warning, pierce and shield sounds. A direct coat loss or ripe cluster fold uses a lighter `BalloonPop`; ripening, burst and foam use the material layer at different strengths. Fast fuse beats use `DiscoWaveTick` |
 | `Routing/ProgressionSoundRouter` | Streak, score chime (the level-complete pop is pitched by the latest ball's colour, via `IProjectileRegistry.ShotOrCurrent`), level-up (+ fill, dismiss), level transition, board clear, game-over |
 | `Routing/ItemSoundRouter` | Per-item activation, overflow heart, the Sharpshooter sky light's gust when a ball loads piercing |
 | `Routing/DangerSoundRouter` | Starts/stops the `DangerWarn` loop as `IDangerLevel` crosses `DangerLevelThreshold` |
@@ -37,8 +69,8 @@ Unity audio only (`AudioSource` + `AudioMixer`), no middleware.
 | `Routing/MusicSoundRouter` | Navigation-driven music: plays `LaunchMusic` in the Launch state, stops it (fading) on the move to Game. In `Game`, crossfades a day/night gameplay-loop pair (the current time-of-day loop at full volume, the other ducked, swapping smoothly as `IsNight` flips); both loops duck while a shot is in flight — the window opens on `ProjectileFiredMessage`, not on `ProjectileLoadedMessage` — and pitch down together as danger level rises, toward a tritone at max danger |
 | `Routing/ItemSightSoundRouter` | Plays `ItemSighted` as an ascending run whenever the settled chain of item-hosting balloons the aim's prediction line crosses changes — see *The item-sighted cue* below. Detection itself lives in `Item/ItemSightTracker`, not here |
 | `Routing/NukeSoundRouter` | The nuke's fuse and wind: the armed alarm (`NukeArmed`, on `NukeArmedMessage`), a beep per count rising a step each (`NukeCountdownBeep`, on `NukeCountdownMessage`), the boom (`BalloonPopNuke`, on `NukeDetonatedMessage`) and the gust after the blast (`NukeBreatherWind`, on `NukeBreatherMessage`). The dents' clank is `CombatSoundRouter`'s |
-| `Routing/MushroomSoundRouter` | The meadow's mushrooms (`Plans/PLAN-MeadowMushrooms.md`): the mushrooms' own bump on every bounce (`MushroomBouncedMessage`: `MushroomBounce`, at 0.6 of its volume, named in `BounceSound`), a whole tone higher with each wall of caps the chain counts, up to four steps, so a chain is heard climbing toward the lance; the Snipe's own cue (`ItemSnipe`) when a chain arms the ball (`MushroomLanceMessage`); and a stroke at each cap a lance cuts (`MushroomCutMessage` whose `Cause` is `Lance`: `Strikethrough`, the heart's strikethrough stroke, at 0.8 of its volume, named in `CutSound`; a lance cuts a handful of caps a flight, each once). **The bank is heard in the cut:** every cap a flight cuts banks it a lance charge, and the stroke climbs a whole tone with each cap the flight has cut (`MushroomCutMessage.Charges`, up to `MaxCutSteps`, 6, so a board's seven caps span an octave); the Snipe's cue (`BankSound`, `ItemSnipe`) rings once a flight, on its first charge, a whole tone above the pitch the arming plays it at, which is what a banked charge rang before the bank was first dropped. It is not played for every charge: a lance through a wall of three caps banks three within a few frames. **A cap a bomb or a nuke blew off (`Cause` `Blast`) plays nothing here:** it is heard in the blast, and a bomb that takes two caps would otherwise play two strokes on top of its bang. A sway (`MushroomSwayedMessage`) is silent too. The bump is the mushrooms' own clip, the owner's pick of five made for it (*A clip made here: the mushroom's bump*, below), with an entry of its own in the bank: that entry's limits are the bump's and nobody else's (four voices, the fifth ending the oldest bump; priority 120, a little under a deflect's 128), so the router keeps no voices of its own. The cut's stroke is still a stand-in. The pierce loop that follows an arming is `CombatSoundRouter`'s, off the ball's piercing state |
-| `Routing/DiscoSoundRouter` | The disco ball's wave: a harp glissando climbing two octaves of the key over the wave's time (`DiscoWaveAdvancedMessage`), and a quiet tick for each balloon it paints, pitched by its distance from the pop (`DiscoWaveReachedMessage`). Both pass the degree as `melodicStreak` to a `ScaleWalkUp` entry, so every note is in the key; the tick's cooldown keeps a full board from stacking clips. The ball's own deflect and pop are `CombatSoundRouter`'s |
+| `Routing/MushroomSoundRouter` | Rubber cap bumps rise with the wall count. A cut shares the graphite stroke; the first banked charge plays the Snipe cue. |
+| `Routing/DiscoSoundRouter` | The wave plays a plucked glissando; distance sets the pitch of the quieter ticks. |
 | `Configuration/GameSoundId`, `SfxChannel`, `SfxEntry`, `ISoundBankConfiguration`, `SoundBankConfiguration` | The data side — see *Configuration* below |
 
 **Namespace:** `BalloonParty.Audio` (`.Routing`, `.View`, `.Configuration` for their folders).
@@ -50,7 +82,7 @@ publishes for other reasons:
 
 ```
 gameplay event (MessagePipe) → Router → ISoundPlayer.Play(id, position) → SfxService
-    → throttle gate (cooldown/burst) → voice limiter (cap/priority) → variation picker
+    → throttle gate (cooldown, burst, BoardMix) → variation picker → voice limiter (cap/priority)
     → PoolManager.Get<AudioSourceVoice>() → voice.Play(clip, pitch, volume, pan)
 ```
 
@@ -192,17 +224,28 @@ that should cut a still-playing loop — e.g. a warning loop silenced once the d
 
 ## Melodic pops (streak-driven scale)
 
-The pop sound for an ordinary balloon is not one fixed clip — it climbs a musical scale as
-your streak of same-color pops grows. Consecutive pops step up a **pentatonic** scale (a
-scale with no adjacent semitones, so any order of notes still sounds pleasant, never
-clashing), so a hot streak sounds like a rising musical phrase instead of the same click
-repeated. Breaking the streak resets the phrase back to the root note.
+The bank uses a major pentatonic scale for ordinary pops, harder breaks and progression.
+`ProjectileFiredMessage` puts a shot in the foreground for 1.25 seconds. Loading the
+next ball, waiting through a gap or retiring a newer ball never restores an old shot.
+Only a direct hit from that opening can spend the shot's one ordinary pop note.
+Rewards, warnings and completion cues have their own rules throughout the flight.
 
-The flip side is deliberate: a *bad* outcome — deflecting off a tough balloon, or the shot
-hitting a wall — plays a distinct, intentionally sour note (a semitone rub against the
-current pop pitch) instead of a generic buzz. So the two failure sounds are audibly
-different from each other, and different from every pop, and you register "that went wrong"
-before you've even seen why.
+`ProgressionSoundRouter` updates the shared melodic context on every streak change.
+The newest shot can earn a wooden accent at 4 during its opening. Streaks of 8 and
+16 earn stronger accents even later in that shot. Each threshold is offered once per
+shot, with a 750 ms cooldown; switching colour never restarts the phrase.
+
+`ScoreChime` is a short, unpitched shuffle of paper. An arrival can sound after
+180 ms without a foreground pop, provided a reward or sweep isn't leading. Once one
+shape has sounded, the rest of the group across all colours stays quiet. Every arrival
+extends the group's cooldown, so the next sound needs 550 ms without an arrival.
+Skipped arrivals don't queue up or affect the payout.
+
+`VariationPicker.ForSource` resolves ascending notes after combining the walk with the
+router's colour or type offset. It picks the nearest scale tone and folds pitches above
++19 semitones down by octaves so the source stays within Unity's 3× limit. This also keeps
+the timed voice return consistent with playback. Plain impacts retain small variations;
+the melodic walk never adds random detuning to a burst.
 
 Mechanically: `SfxEntry.MelodicMode` selects between `None` (plain random pitch — most
 sounds), `ScaleWalkUp` (the simple-balloon pop; a net-climbing yoyo — `VariationPicker` maps
@@ -210,7 +253,7 @@ the current streak to a scale degree read from `SoundBankConfiguration.MelodicSc
 `MelodicRootSemitone`, each cycle rising one scale octave then dipping back the entry's own
 `MelodicSkipSteps`, so the pitch trends up without a jarring reset, ceilinged at the entry's
 own `MelodicMaxOctaves`), `ScaleWalkDown` (the same yoyo mirrored below the root — dips down
-first, then works up), and `Tension` (deflect/wall-hit; offsets `SfxEntry.TensionSemitones`
+first, then works up), and the optional `Tension` mode (offsets `SfxEntry.TensionSemitones`
 against whatever semitone the pop system is currently on). `MelodicMaxOctaves` and
 `MelodicSkipSteps` are per-`SfxEntry` fields, so each `ScaleWalkUp`/`ScaleWalkDown` sound
 tunes its own climb independently. `ProgressionSoundRouter` feeds the pop streak in via
@@ -224,22 +267,14 @@ config (`IProjectileFlightConfig.ShieldToneThreshold`, the "shields config", def
 while shields are at or above the threshold the tone stays on the root, and each shield below
 steps it one degree down. Because the depth is a pure function of the live count, regaining
 shields lifts the tone back toward the root on the next hit — no counter, nothing to reset on
-reload. `ShieldLost` and `ShieldGained` play plain. A play with an explicit `melodicStreak`
-never updates the ambient pop key, so it can't disturb the `Tension` cues. **The melodic pop
-entries ship dormant** — see *Deferred*.
+reload. The last shield spent during the opening can add a dry crack. A shield pickup
+plays the item's spring click once. The first speed tap during the opening gives a
+short rush of air; the wind loop tracks cruise speed. The pencil settles once at shot end.
 
 ### A second, independent ramp: `CombatSoundRouter`'s own pitch counters
 
-The player-facing effect is simple: keep popping without a break and each pop sounds a little
-higher than the one before — a rising run of notes that rewards staying on one thing. What
-counts as "one thing" is either a colour or a balloon type, and crucially **never both at
-once**; which of the two applies to a given pop is decided per pop, as described below.
-
-This is a different mechanism from the *Melodic pops* scale above. That one is
-`SfxEntry.MelodicMode`/`SetStreak`, a shared facility gated behind authored entries and
-**currently dormant**. `CombatSoundRouter` runs its own pitch system from plain counters, and
-it is **live today**: it passes an explicit `semitoneOffset` into `Play`, added on top of
-whatever pitch the entry would otherwise use, dormant `MelodicMode` or not.
+`CombatSoundRouter` supplies the per-flight offsets to `Play`. The counters advance even
+when the mix drops a sound; the next audible event still reflects the current shot.
 
 One word of warning before the detail: **"streak" means two different things here.** The
 rising run of notes is informal — just consecutive pops of the same thing. The game's *combo
@@ -277,26 +312,17 @@ there is no real colour to lose in either case.
 **Lucky Wrap.** `CombatSoundRouter` plays `BalloonPopLuckyWrap` when the gift bursts.
 `Assets/Audio/Gameplay/lucky-wrap.wav` combines a short downward pressure pulse with a puff of air
 and clusters of foil crackles. `LuckyWrapWave` plays `BalloonPopSilver` or `BalloonPopGold` once
-when the wave releases. The metal changes scoring only: plain and wrapped reds climb the same
+when the wave releases. The crackle is quieter than the metal in the bank and leaves
+the other impacts at their usual volume. Silver briefly softens the board; gold rings
+into a longer gap after the catch. Plain and wrapped reds climb the same
 colour ramp, and a wrapped rainbow keeps its rainbow pop. The legacy `SimpleSilver` and `SimpleGold`
 types also use the ordinary colour pop. The card-granting balloon keeps `BalloonPopGolden`.
 
-Every counter here — colour, type, deflect, pierce, bounce — shares exactly one property, and
-it is the important one: the current count is read and used to compute *this* pop's pitch step
-**before** it is incremented. The order is load-bearing, not incidental. The first pop of a
-colour or type has to land on the root (the colour's or type's base note, with no step added),
-which only works if the value read for pitch is the pre-increment count. In every other
-respect — direction, cap, reset boundary — they differ, as below. The colour ramp
-steps by a whole tone per pop (`MusicalPitchExtensions.WholeToneSemitones` = 2), capped at
-`MaxRampSemitones` = 12 semitones (one octave), and rides on top of a colour-specific root note
-from `MusicalPitchExtensions.ColorRootOffset` — so each colour climbs its own key rather than a
-shared one. The type counters step and cap the same way. The wall-bounce counter
-(`_bounceCount`) instead steps *chromatically*, one semitone down per bounce, capped at the same
-12 — this is a second offset layered on top of the shields-depth descent already described
-above, not a replacement for it. The unbreakable-deflect and pierce-discharge counters follow
-the same read-then-increment order but are uncapped: deflect steps chromatically, pierce steps
-by a whole tone, and either can in principle drift arbitrarily far from the root over a very
-long unbroken run.
+The colour and type ramps add two semitones per step up to an octave. Each colour
+starts from `MusicalPitchExtensions.ColorRootOffset`. A wall bounce subtracts one semitone
+per bounce up to an octave, in addition to the shield descent. The unbreakable's deflects
+rise chromatically and pierce discharges rise by whole tones. Plain playback limits
+router offsets to an octave either way.
 
 The two main families also don't share a reset schedule — each has its own boundary, and
 knowing which is what keeps this mechanism debuggable:
@@ -317,7 +343,7 @@ in the same flight continues its own climb.
 ## Channels and duck-on-pause
 
 Every `SfxEntry` names an `SfxChannel`: `Gameplay` (pops, shots, items — most sounds),
-`UI` (button taps/confirms), or `Stinger` (level-up fanfare, game-over sting). `SfxService`
+`UI` (buttons), `Music` (intro and scenery), or `Stinger` (completion and game over). `SfxService`
 asks `IAudioMixerRouter.GroupFor(channel)` for the `AudioMixerGroup` to route a voice's
 output to, so mixing/ducking is entirely the mixer router's decision — `SfxService` itself
 never inspects pause state.
@@ -354,19 +380,27 @@ sound.
 
 ## Voice limiting, throttling, and coalescing
 
-Three independent guards keep a burst of simultaneous pops from either sounding like a wall
-of noise or exceeding the platform's real concurrent-voice budget:
+`SfxThrottleGate` checks each cue's cooldown and the 60 ms burst window. It then asks
+`BoardMix` about other recently accepted sounds, using unscaled time so slow motion keeps
+the same spacing. Only admitted sounds start cooldowns. The mix resets with the run.
 
-- **`SfxThrottleGate`** — a wall-clock cooldown per id (never frame-based: a frame-based
-  window would fire twice as often at 120 Hz as at 60 Hz). Within a short coalescing window
-  it also counts a "burst index" instead of hard-dropping every extra request.
-- **`VariationPicker`** — spends that burst index as a pitch spread and a volume falloff, so
-  a burst reads as a quick pitched "chord" rather than N identical clicks.
-- **`VoiceLimiter`** — enforces a per-id cap (e.g. only 3–4 concurrent pops) and a global cap
-  (`SoundBankConfiguration.GlobalVoiceCap`, comfortably under a phone's real-voice budget).
-  Over cap, it steals the oldest same-id voice, or — if every slot belongs to a different id —
-  the lowest-*priority* voice, so `LevelUp`/`GameOver` (high priority) can never be starved by
-  pop spam, and an equal-or-lower-priority newcomer is dropped rather than stealing a peer.
+- In the foreground, pops share a 58–106 ms interval, contacts 58 ms, items 76 ms and
+  details 105 ms. A ricochet can coexist with a pop; many simultaneous pops share one attack.
+- Each foreground impact adds to a decaying load (230 ms time constant). As it rises,
+  subsequent hits soften and the gap between material attacks grows. Follow-up pops
+  play just the material layer. A streak accent or Disco sweep takes over the melody
+  while it sounds; a displaced note never queues.
+- Older shots, indirect damage and late hits share a separate budget. Impacts play at
+  40% gain at least 160 ms apart, items at 55% at least 240 ms apart. They leave the
+  new shot's cooldown and note available, even when both hit in the same frame.
+- A silver release or colour bar halves incoming board impacts for 160 ms; gold,
+  heart and Disco take 280 ms. A nuke, level completion, board clear, level-up or
+  game over fades active backing notes over 35 ms, leaves 24% of incoming impacts
+  for 400 ms and restores them over 160 ms. Material hits already sounding ring out.
+  Button presses, ambience and warnings stay independent.
+- `VariationPicker` reduces the volume of later voices in a burst. `VoiceLimiter` enforces
+  per-entry limits and the bank's global cap of 28 voices. It steals the oldest same-ID
+  voice first; at global capacity a higher or equal priority can replace the lowest one.
 
 ## The `SoundHandle` generation guard
 
@@ -387,8 +421,6 @@ not by playing a separate "stop" cue; the enum value exists so a distinct stop *
 
 ## Configuration (in-editor authoring requirements)
 
-None of this feature makes a sound until it is wired in the Unity Editor:
-
 - **`SoundBankConfiguration` asset** (`Configuration/Sound Bank Configuration` menu) — one
   `SfxEntry` per `GameSoundId` (each with its own `MelodicMaxOctaves`/`MelodicSkipSteps` when
   its mode is `ScaleWalkUp`/`ScaleWalkDown`), plus the shared `MelodicScale`/
@@ -399,100 +431,42 @@ None of this feature makes a sound until it is wired in the Unity Editor:
   code on every `Play()`), spatial blend 0 (2D — `AudioSourceVoice` also forces this at
   runtime).
 - **`AudioMixerSettings` asset** (`Configuration/Audio Mixer Settings` menu) — the `AudioMixer`
-  reference, one `AudioMixerGroup` per `SfxChannel` (`Gameplay`/`UI`/`Stinger`), the matching
+  reference, one `AudioMixerGroup` per `SfxChannel` (`Gameplay`/`UI`/`Stinger`/`Music`), the matching
   exposed volume param name per channel (must match the name exposed on the `AudioMixer`
   itself), `DuckVolumeDb` (default -12), and the exposed volume param name per `AudioVolume`
   (`_volumeParams`: `EffectsVolume`, `MusicVolume`). `OnValidate` auto-resizes the arrays when a
   new `SfxChannel` or `AudioVolume` is appended. The shipped asset sends the `Gameplay`, `UI` and
   `Stinger` channels to the `Effects` group and `Music` to the `Music` group.
-- **Scene wiring** — `GameLifetimeScope` needs the `SoundBankConfiguration` asset, the
+- **Scene wiring** — `AppLifetimeScope` needs the `SoundBankConfiguration` asset, the
   `SfxVoice` prefab, and the `AudioMixerSettings` asset dragged into its
   `_soundBank`/`_sfxVoicePrefab`/`_audioMixerSettings` fields. Any of the three left
-  unassigned degrades gracefully (`RegisterAudio` logs a warning and skips registration if
+  unassigned degrades gracefully (`RegisterAudioCore` logs a warning and skips registration if
   the voice prefab is missing; a missing bank falls back to an empty in-memory one; a missing
   mixer settings asset falls back to master output with ducking as a no-op), but no sound
   plays until the prefab and bank are set, and ducking stays inert until the mixer asset is.
 - **Project Settings → Audio** — set **Max Real Voices** deliberately, comfortably above
   `GlobalVoiceCap` (Android budgets are tight, ~32 real voices); DSP buffer size should bias
   toward **Good/Best Latency** on target devices.
-- **Clip import settings** — short SFX: **ADPCM + Decompress On Load** (near-zero decode
-  cost, no per-play hitch). Very short stingers: PCM. Long music/ambience (future): Vorbis +
-  Streaming. Downsample to ~22 kHz where it stays transparent. Keep clips out of
-  `Resources/`.
 
-### A clip made here: the mushroom's bump
+## Rendering and tuning
 
-`Assets/Audio/Gameplay/mushroom-bop.wav` (`GameSoundId.MushroomBounce`) was not fetched. It was made for the
-game by arithmetic alone, so it has no licence and no attribution to record. The owner asked for a short
-sound for a ball hitting a mushroom and chose this one, the "bop", of five made for him.
+`python Tools/audio/foley.py` regenerates `Assets/Audio/Foley/` with NumPy and SciPy.
+The files are mono 24 kHz PCM. Each name seeds its own performance; existing `.meta`
+files keep their importer settings and GUIDs. A half-second overlap makes the ambient
+loop seam continuous. The bank holds the mix, voice limits and cooldowns. The original
+launch MP3 and the `Gameplay/lucky-wrap.wav` opening are separate from this renderer.
 
-The recipe, should it need making again or a sibling made beside it: a sine that falls from 280 Hz to 150 Hz
-with a time constant of 20 ms and dies away with one of 35 ms, a faint 3 ms noise click at its start, 130 ms
-long with a 3 ms fade at its end, normalized to a peak of 0.89, mono, 44.1 kHz, 16 bit. The script that made
-it is not in the project.
+For a listening pass, keep the same device volume and run seed. Compare level 1 with
+Start From Level 60, which deals the intervening cards. At each level fire once and
+leave the cannon alone for eight seconds. Listen for a single tuned pop, quieter
+material hits as the flight continues, and paper settling at the score bar. Then fire
+as soon as the cannon is ready for six shots. A new shot should be easy to pick out
+through earlier ricochets. Check that streak milestones, Disco, the nuke warning and
+the level-winning accent still cut through. Repeat with Effects muted to check that
+old shots leave space for the cannon click and the Music slider works independently.
 
-It is imported as the other short one-shots are (ADPCM, decompressed on load; its own 44.1 kHz, like `bubble-pop.wav`). Its entry is the last of the bank and was written into the asset by hand: the one clip, four voices,
-priority 120, no loop, no pitch or volume range of its own (`MushroomSoundRouter` sets the note and the
-volume). `ShippedMushroomSoundsTests` pins it.
+## Editor sourcing
 
-### A clip made here: the unbreakable's deflect
-
-`Assets/Audio/Gameplay/agogo-deflect.wav` (`GameSoundId.BalloonDeflectUnbreakable`) is a struck agogo bell: a
-short, hard two-tone clank, so a shot glancing off an unbreakable balloon sounds like metal and like an
-instrument. It was made for the game by arithmetic alone, so it has no licence and no attribution to record.
-The owner chose it of three made for it; a gamelan kettle gong and a gamelan bronze bar were the others.
-
-The recipe: four decaying sines on D5 (587.33 Hz) at 1, 1.49, 2.43 and 3.62 times that pitch, with amplitudes
-1, 0.65, 0.25 and 0.12 and time constants of 110, 80, 50 and 25 ms, each starting at a random phase, under a
-1.5 ms raised-cosine onset; a mallet click over them, 8 ms of white noise through a second-order band-pass of
-2.5 to 7 kHz, dying away with a time constant of 1.8 ms, peaking at 0.4 (on the scale where the first sine starts at 1). It is 350 ms long with a
-20 ms fade at its end, normalized to a peak of 0.89, mono, 44.1 kHz, 16 bit. The script that made it is not in
-the project.
-
-It is imported as the mushroom's bump is. Its entry plays it at 0.2 to 0.3 of full volume, with eight
-voices, priority 150, and the climb (`CombatSoundRouter` steps it a semitone up for each unbreakable the ball
-has deflected off this flight).
-
-### A clip made here: the unbreakable's pop
-
-`Assets/Audio/Gameplay/kempul-pop.wav` (`GameSoundId.BalloonPopUnbreakable`) is a kempul, a gamelan hanging
-gong, struck once on G3: deep, slowly beating, ringing for about a second. An unbreakable balloon going is a
-rare and heavy moment, and the gong sits a fifth under the agogo's D5, so a flight that clanks off unbreakables
-and then breaks one is heard in one key. Like the deflect it was made for the game by arithmetic alone, so it
-has no licence and no attribution to record. The owner chose it of four gamelan sounds made for it; a pair of
-kettle gongs, a falling run of bronze bars, and this gong struck with a kettle gong were the others.
-
-The recipe: six decaying sines on G3 (196 Hz) at 1, 1.006, 2.02, 2.87, 4.13 and 5.6 times that pitch, with
-amplitudes 1, 0.7, 0.3, 0.28, 0.15 and 0.08 and time constants of 550, 550, 250, 120, 50 and 25 ms, each
-starting at a random phase; the first two are a doublet a little over a hertz apart, which is the gong's slow
-beat. Every partial starts 1.2% sharp and settles onto its pitch with a time constant of 30 ms, as a bossed
-gong sags under the strike. A 3 ms raised-cosine onset, and a mallet thud under it: 30 ms of white noise
-through a second-order band-pass of 80 to 600 Hz, dying away with a time constant of 10 ms, peaking at 0.35
-(on the scale where the first sine starts at 1). It is 1 s long with a 40 ms fade at its end, normalized to
-a peak of 0.89, mono, 44.1 kHz, 16 bit. The script that made it is not in the project.
-
-It is imported as the mushroom's bump is. Its entry plays it at 0.6 of full volume, the level the owner
-picked it at, with four voices, priority 150, and the type climb
-(`CombatSoundRouter` steps it a whole tone up for each unbreakable the ball has popped this flight, up to an
-octave).
-
-## Deferred / not yet live
-
-- **The `AudioMixer` asset itself is not yet authored.** The router and its config type
-  (`AudioMixerRouter`/`AudioMixerSettings`) are shipped and registered — routing and ducking
-  work end-to-end once someone builds the `AudioMixer` asset (Gameplay/UI/Stinger groups,
-  matching exposed volume params) and assigns it and an `AudioMixerSettings` asset to
-  `GameLifetimeScope`. Until then it degrades to master output with a no-op duck; no code
-  change is needed to activate it, only in-editor authoring. A smooth snapshot-transition
-  duck (instead of the instant `SetFloat` shipped now) is a possible later refinement behind
-  the same `IAudioMixerRouter` seam, not a commitment.
-- **Melodic pops are dormant.** The `ScaleWalkUp`/`ScaleWalkDown`/`Tension` machinery is code-complete and
-  tested, but ships live only once a sound designer authors `SfxEntry`s with those modes set
-  and the scale/tension semitones tuned by ear — until then every pop plays with plain random
-  pitch.
-- **Coalesce window/burst cap are `const`s** on `GameScopeRegistration`
-  (`CoalesceWindowSeconds`, `MaxBurstPerWindow`) rather than fields on the sound bank SO —
-  they were frozen at Step-1 authoring time; migrating them onto the SO is a Phase-2 task.
 - **Automated SFX fetching — SHIPPED (editor-only).** On the `SoundBankConfiguration`
   inspector (custom editor in `Audio/Editor/`, never ships), each sound with a fetch prompt and
   no clip yet grows an inline **"Fetch clips (Freesound)"** foldout: fetch candidates, audition
@@ -502,5 +476,3 @@ octave).
   var, or paste it into the inspector — stored per-machine, never committed). Before shipping any
   fetched CC-BY audio: clear Freesound's API TOS and confirm a credits screen shows the recorded
   TASL attribution.
-- **Full spatial 3D, a Launcher-scene voice, and a dedicated music/ambience bus** are all
-  out of scope for now — see `Assets/Source/Plans/PLAN-Audio.md` for the fuller reasoning.

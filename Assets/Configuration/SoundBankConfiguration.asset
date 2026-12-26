@@ -38,82 +38,131 @@ MonoBehaviour:
     _fetchPrompt: 
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 7c17adf0654b347e8928bd8e442f1daa, type: 3}
+    - {fileID: 8300000, guid: 13682f453b5852998b36e2bde6a923f4, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
+    _volumeRange: {x: 0.1092, y: 0.12}
+    _cooldownSeconds: 0.042
+    _maxConcurrentVoices: 10
     _priority: 150
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
     _delaySeconds: 0
     _fadeInSeconds: 0
-    _fadeOutSeconds: 1
-    _maxPlaySeconds: 0.5
-    _stopsOnPlay: 
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
     _melodicMode: 1
-    _melodicMaxOctaves: 4
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: pop ball
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 3
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
+    _layers:
+    - _clips:
+      - {fileID: 8300000, guid: e74168a480ad55da8a2205d0f24e42fa, type: 3}
+      - {fileID: 8300000, guid: 3e2f16e458d35ddb9edfaa5d5063b329, type: 3}
+      - {fileID: 8300000, guid: ba31b747d3de5f23bdd5b26ef219ad0e, type: 3}
+      - {fileID: 8300000, guid: 9f6e50fc9a1a558c83439f271d527ddc, type: 3}
+      - {fileID: 8300000, guid: fa30debe2be359058821a741f746086b, type: 3}
+      - {fileID: 8300000, guid: 0e9260b2068f54e084b4821b8720e3cf, type: 3}
+      _clipPickMode: 0
+      _clipWrapMode: 0
+      _pitchRange: {x: 0.966, y: 1.034}
+      _volumeRange: {x: 0.337, y: 0.37}
+      _melodicMode: 0
+      _melodicMaxOctaves: 2
+      _melodicSkipSteps: 1
+      _tensionSemitones: 0
+      _ignoreShotOffset: 1
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: a0637fe114e2e49a0b82c5aac4dd482d, type: 3}
+    - {fileID: 8300000, guid: 0e673ea733125c7ba22a318fbdd66e06, type: 3}
+    - {fileID: 8300000, guid: 3a4719b51ca05db78438ce92359beae3, type: 3}
+    - {fileID: 8300000, guid: b9bb8c5481b950019151c46f5ceff7f9, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 0.7, y: 1.2}
-    _volumeRange: {x: 0.6, y: 0.8}
-    _cooldownSeconds: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2639, y: 0.29}
+    _cooldownSeconds: 0.061
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: b64aece3952c537180437da1a13a9ca2, type: 3}
+    - {fileID: 8300000, guid: b4600fccc27a5f819021a9cdf6681d14, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.1638, y: 0.18}
+    _cooldownSeconds: 0.09
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 721db05a2d4e5311991b764471168aae, type: 3}
+    - {fileID: 8300000, guid: 9939ea02e4675d0aa279c20224cfddb4, type: 3}
+    - {fileID: 8300000, guid: 6be10c1faf305b319e8756b80c3f6222, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.4459, y: 0.49}
+    _cooldownSeconds: 0.045
+    _maxConcurrentVoices: 2
+    _priority: 185
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 92d2fc77c5915d2ba9f8135cd53c2831, type: 3}
+    - {fileID: 8300000, guid: 4a9c2b0bcffa51379914c66b0e396df2, type: 3}
+    - {fileID: 8300000, guid: b15936045c355cc38abf2ff1f85cc290, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2457, y: 0.27}
+    _cooldownSeconds: 0.1
     _maxConcurrentVoices: 2
     _priority: 128
     _loop: 0
@@ -123,63 +172,37 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 636dae6f091904028a843ea4a5317125, type: 3}
-    - {fileID: 8300000, guid: 5fe87858d5942483b96359fdb06297a8, type: 3}
-    - {fileID: 8300000, guid: 48f3f0eaed6744e05a96320c7720196f, type: 3}
-    - {fileID: 8300000, guid: 0928551e19e7148099a7aa81e2755d2c, type: 3}
+    - {fileID: 8300000, guid: 78970c4285c955339414896d8cacf9c4, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.6, y: 0.8}
+    _volumeRange: {x: 0.018, y: 0.018}
     _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: sharpener
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _maxConcurrentVoices: 3
+    _priority: 121
     _loop: 1
-    _singleInstance: 1
-    _pan2D: 1
+    _singleInstance: 0
+    _pan2D: 0
     _delaySeconds: 0
-    _fadeInSeconds: 3
-    _fadeOutSeconds: 1
+    _fadeInSeconds: 0.18
+    _fadeOutSeconds: 0.2
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: loop wind
+    _fetchPrompt:
   - _channel: 0
     _clips: []
     _clipPickMode: 0
@@ -204,37 +227,14 @@ MonoBehaviour:
     _layers: []
     _fetchPrompt: wind down
   - _channel: 0
-    _clips: []
+    _clips:
+    - {fileID: 8300000, guid: ef93a501c39a58998fa1ac21d75a2967, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 1
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: f32c3389157e649b0a2948af8b400cbe, type: 3}
-    _clipPickMode: 1
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 2, y: 2}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.1365, y: 0.15}
+    _cooldownSeconds: 0.45
+    _maxConcurrentVoices: 1
     _priority: 128
     _loop: 0
     _singleInstance: 0
@@ -243,22 +243,265 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 731d6400c46d5b4da2b60f3939edd9e6, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2821, y: 0.31}
+    _cooldownSeconds: 0.07
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 1fc7eb1d12f65a228cf7469fa52870a0, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.96, y: 1.04}
+    _volumeRange: {x: 0.1638, y: 0.18}
+    _cooldownSeconds: 0.19
+    _maxConcurrentVoices: 2
+    _priority: 130
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: a5ff613d26af52aeb00c04a77661bb94, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.1183, y: 0.13}
+    _cooldownSeconds: 0.14
+    _maxConcurrentVoices: 2
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 698cae7533a05627b8ac6a99e4c941d1, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3913, y: 0.43}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: e25b3bc0d0af591080402f5437fb3244, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3913, y: 0.43}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: a633d6404a5459cda186729569666c92, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3913, y: 0.43}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: ee08847ab74453ff905a7a4ba9034ba7, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3913, y: 0.43}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: f6c4ed5a05085645ab517e805dcdc3d2, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3913, y: 0.43}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 6eedf2961c0359549a7c74447661fa2f, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.96, y: 1.04}
+    _volumeRange: {x: 0.2457, y: 0.27}
+    _cooldownSeconds: 0.115
+    _maxConcurrentVoices: 2
+    _priority: 169
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: f90a54f753ff51879015b36cedf061c7, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.2184, y: 0.24}
+    _cooldownSeconds: 0.75
+    _maxConcurrentVoices: 2
+    _priority: 148
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
     _melodicMode: 1
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: pencil stroke
+    _fetchPrompt:
   - _channel: 0
-    _clips: []
+    _clips:
+    - {fileID: 8300000, guid: 1d3f8e6c022b5fcaa93a7f7f789acd67, type: 3}
+    - {fileID: 8300000, guid: f1ea0792242f51edadca73175995d264, type: 3}
+    - {fileID: 8300000, guid: 6fcb9f0589cf52349f60b003b8647712, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _pitchRange: {x: 0.93, y: 1.07}
+    _volumeRange: {x: 0.115, y: 0.14}
+    _cooldownSeconds: 0.55
+    _maxConcurrentVoices: 1
+    _priority: 95
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
@@ -266,22 +509,47 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 
+    _fetchPrompt:
+  - _channel: 2
+    _clips:
+    - {fileID: 8300000, guid: d9600b081af85905891b5895e439fbb8, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.4732, y: 0.52}
+    _cooldownSeconds: 0.42
+    _maxConcurrentVoices: 1
+    _priority: 218
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
   - _channel: 0
-    _clips: []
+    _clips:
+    - {fileID: 8300000, guid: 5eca8967e2e55658980983a2480f2884, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _volumeRange: {x: 0.1365, y: 0.15}
+    _cooldownSeconds: 0.2
+    _maxConcurrentVoices: 2
+    _priority: 110
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
@@ -289,47 +557,22 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 3
-    _melodicSkipSteps: 1
-    _tensionSemitones: 1
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 3fc1997488ca94ea5a9cc3f9e56413a5, type: 3}
-    - {fileID: 8300000, guid: a98a83929735c4bf4b745b81d32f634e, type: 3}
-    _clipPickMode: 1
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 1
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: tam tam
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 8e637bea94c694bcfac0ad7803fb1c8c, type: 3}
+    - {fileID: 8300000, guid: 52bf97486e5f5ea08a8d0aa0a7336484, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.1638, y: 0.18}
+    _cooldownSeconds: 0.42
+    _maxConcurrentVoices: 1
     _priority: 128
     _loop: 0
     _singleInstance: 0
@@ -338,23 +581,184 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 2
+    _clips:
+    - {fileID: 8300000, guid: 3a661887a8255e11909a5db135eebc2e, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.455, y: 0.5}
+    _cooldownSeconds: 0.55
+    _maxConcurrentVoices: 1
+    _priority: 207
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 2
+    _clips:
+    - {fileID: 8300000, guid: 8c027836675c5299af9f64e0d9126586, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3731, y: 0.41}
+    _cooldownSeconds: 0.7
+    _maxConcurrentVoices: 1
+    _priority: 224
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: e917d4fe98c45c6aac8007fe78ce200a, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2912, y: 0.32}
+    _cooldownSeconds: 0.37
+    _maxConcurrentVoices: 1
+    _priority: 173
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 1c85f8349d5b5b4fb0f602a47971e53a, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.273, y: 0.3}
+    _cooldownSeconds: 0.35
+    _maxConcurrentVoices: 1
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 1
+    _clips:
+    - {fileID: 8300000, guid: 017ef4e8a3fe5d0eb7f2c36f322f0d50, type: 3}
+    - {fileID: 8300000, guid: eb65943d84a453e790ad0ba5db00bf18, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2912, y: 0.32}
+    _cooldownSeconds: 0.052
+    _maxConcurrentVoices: 3
+    _priority: 190
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 46e58d1ef954562abecc39c639cc17b5, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.1183, y: 0.13}
+    _cooldownSeconds: 0.055
+    _maxConcurrentVoices: 8
+    _priority: 150
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
     _melodicMode: 1
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: theremin c3
+    _layers:
+    - _clips:
+      - {fileID: 8300000, guid: 3674e7d2e7ed5e179fd708c6c21eb8a7, type: 3}
+      - {fileID: 8300000, guid: 7bdf60d26ecd56fd9cfd0405ca707e7a, type: 3}
+      - {fileID: 8300000, guid: a631298b806552cdbbf8a3b9e6eeb289, type: 3}
+      _clipPickMode: 0
+      _clipWrapMode: 0
+      _pitchRange: {x: 0.966, y: 1.034}
+      _volumeRange: {x: 0.355, y: 0.39}
+      _melodicMode: 0
+      _melodicMaxOctaves: 2
+      _melodicSkipSteps: 1
+      _tensionSemitones: 0
+      _ignoreShotOffset: 1
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: fc3fda448bf214688b577d1b33ee1e25, type: 3}
+    - {fileID: 8300000, guid: 5b46129535345d89af47fc0af7b026c8, type: 3}
+    - {fileID: 8300000, guid: bc9482b49e26503684d314e06cc410c1, type: 3}
+    - {fileID: 8300000, guid: 6e654064eaba5111bdd6788d76cd052b, type: 3}
+    - {fileID: 8300000, guid: 179aae0c08265fa1af7204c27dd1ec3b, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _volumeRange: {x: 0.2821, y: 0.31}
+    _cooldownSeconds: 0.06
+    _maxConcurrentVoices: 3
+    _priority: 126
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
@@ -362,401 +766,48 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: lightning
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: c52205d533c874e2ab65406e4d8a1857, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: painting
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 70b491e4c228342a5843d24aff184b00, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.8, y: 0.8}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.65
-    _maxPlaySeconds: 0.5
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: Harmonic_d4
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: cd4352eca4afd45a8960e4bf06fadf56, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.6, y: 0.6}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.5
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: kalimba
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: c1b98df8144434d99a0447fefcb662d0, type: 3}
-    - {fileID: 8300000, guid: 0b3136cfdf026443a92900a026f30994, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: heart
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: squeeze
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: b8eab586b084d41cb8277a1d498694da, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: button
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 297a299cdc6ba4fb68f02c3bebf8e8b0, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: bass air
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: c1486b83bd3e3422db22f1283185dd83, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 2
-    _melodicMaxOctaves: 3
-    _melodicSkipSteps: 5
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 698ca1e7283a646a09ff4861516d6c67, type: 3}
+    - {fileID: 8300000, guid: 91f6353ce3a252839e574704049a3929, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 3, y: 3}
+    _volumeRange: {x: 0.097, y: 0.097}
     _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _maxConcurrentVoices: 1
+    _priority: 191
     _loop: 1
-    _singleInstance: 1
-    _pan2D: 1
+    _singleInstance: 0
+    _pan2D: 0
     _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
+    _fadeInSeconds: 0.55
+    _fadeOutSeconds: 0.47
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: heart beat
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 8fda2fb79fa2e432087283cb636e11e2, type: 3}
-    - {fileID: 8300000, guid: cf194629e09b44c0083f5c903a6635bc, type: 3}
-    - {fileID: 8300000, guid: 36499a96347194d11b6c8e7355126f26, type: 3}
+    - {fileID: 8300000, guid: 4eae67a631eb5156be306335d0a9271e, type: 3}
+    - {fileID: 8300000, guid: c4d60d78b2b2543b910f5c95727d43d2, type: 3}
+    - {fileID: 8300000, guid: bba0200cf6a450e491f08aa560e2437c, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 0.7, y: 1.3}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2639, y: 0.29}
+    _cooldownSeconds: 0.095
+    _maxConcurrentVoices: 2
     _priority: 128
     _loop: 0
     _singleInstance: 0
@@ -765,37 +816,37 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: pencil drop
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 94cbad81a817e4eb4b00ca38a810bb56, type: 3}
+    - {fileID: 8300000, guid: 4115bef1e8f45c3b956a799fe7fd02c5, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0, y: 0.35}
+    _volumeRange: {x: 0, y: 0.047}
     _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
+    _maxConcurrentVoices: 1
+    _priority: 134
     _loop: 1
-    _singleInstance: 1
-    _pan2D: 1
+    _singleInstance: 0
+    _pan2D: 0
     _delaySeconds: 0
-    _fadeInSeconds: 7
-    _fadeOutSeconds: 1
+    _fadeInSeconds: 0.16
+    _fadeOutSeconds: 0.26
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: 
+    _fetchPrompt:
   - _channel: 3
     _clips:
     - {fileID: 8300000, guid: 67c7bcef3c2284286be1c2de611de45b, type: 3}
@@ -822,62 +873,14 @@ MonoBehaviour:
     _fetchPrompt: 
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 96c2dd557c0b243658d7c65302e324e1, type: 3}
+    - {fileID: 8300000, guid: 7a1a45f3c3835cbf93fbe9359b2117f5, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 3dc46b9a0eea413584f22bf0fc091795, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.6, y: 0.6}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: A deep gamelan hanging gong (kempul) struck once on G3, slowly beating, ringing about a second.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: c1304791ec9c4af6ba0bbb5adbf6672d, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.2, y: 0.3}
-    _cooldownSeconds: 0
+    _volumeRange: {x: 0.1092, y: 0.12}
+    _cooldownSeconds: 0.064
     _maxConcurrentVoices: 8
-    _priority: 150
+    _priority: 152
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
@@ -885,850 +888,74 @@ MonoBehaviour:
     _fadeInSeconds: 0
     _fadeOutSeconds: 0
     _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 2
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: A short hard agogo-bell knock, a clipped two-tone clank around D5.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: d5456b01d9667446c8f9818a7d6fa348, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 100, y: 100}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: cello pizz
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: a8be14a2d166e4967af5241db0524b8c, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.7, y: 0.7}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: string harp
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 83477bc1046c542209f158aa18e12627, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 'flight '
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 7ba78a0dff9d94cf18f67115f729b616, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: fast wind
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 04d52de72545f463cab6a72b8f8f120e, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.01, y: 0.01}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0.01
-    _fadeInSeconds: 60
-    _fadeOutSeconds: 0.25
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: bd0186159f3724640a66cca038bf1579, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1.2, y: 1.2}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 2
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: basket
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 5891122117dcf4d0380a9699075bd97b, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 6
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: low boom
-  - _channel: 0
-    _clips: []
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 3e7107170b7024546939c85c33228b2c, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 3, y: 3}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: piano c
-  - _channel: 3
-    _clips:
-    - {fileID: 8300000, guid: 0f1f53d29fb3843fb98fdaf582aa8560, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 0.5, y: 0.5}
-    _volumeRange: {x: 0.00125, y: 0.05}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 256
-    _loop: 1
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 3
-    _fadeOutSeconds: 3
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: gamelan loop
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 486e9fb8f5eea42f19c03736246711cc, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.00125, y: 0.05}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 256
-    _loop: 1
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 3
-    _fadeOutSeconds: 3
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 69891ea74c16c4a00bfe6742a2943c4b, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1.2, y: 1.2}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.7
-    _maxPlaySeconds: 1
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: low e bass
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: c1ad86570c491441486dc69979a91eab, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.5, y: 0.5}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: bump ball
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 1ed9e862564bd403687097408a729ab4, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.6, y: 0.6}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0.8
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 2
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: chalk
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 4d7ee98f9531dd04baebfe7d06802cc6, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 'wind chime
-
-'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 8781a1418c410044c90981f31b48027f, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.6, y: 0.6}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 128
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.5
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 'A short, warm chime with a soft balloon pop under it: a heart-shaped balloon bursts and gives the player a life back.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 9a776ab9d54fe459ba91c52b2b93b44f, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.2, y: 0.3}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 8
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 3
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 2
-    _tensionSemitones: 7
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: a8be14a2d166e4967af5241db0524b8c, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1, y: 1}
-      _volumeRange: {x: 0.35, y: 0.35}
-      _melodicMode: 3
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 19
-    _fetchPrompt: A short bright metallic clink, like a ball bouncing off a gold plate, with a small high glint.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: a8be14a2d166e4967af5241db0524b8c, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.7, y: 0.7}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
+    _stopsOnPlay:
     _melodicMode: 1
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers:
     - _clips:
-      - {fileID: 8300000, guid: 7c17adf0654b347e8928bd8e442f1daa, type: 3}
+      - {fileID: 8300000, guid: 93533902a2a95b58b649a3852be0c056, type: 3}
+      - {fileID: 8300000, guid: 3cd762bc2e585de08ca47d9574a61bb8, type: 3}
+      - {fileID: 8300000, guid: 8c7da44a7a1753b1843aff6c94860daa, type: 3}
       _clipPickMode: 0
       _clipWrapMode: 0
-      _pitchRange: {x: 1.15, y: 1.15}
-      _volumeRange: {x: 0.6, y: 0.6}
+      _pitchRange: {x: 0.966, y: 1.034}
+      _volumeRange: {x: 0.3, y: 0.33}
       _melodicMode: 0
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    - _clips:
-      - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1, y: 1}
-      _volumeRange: {x: 0.5, y: 0.5}
-      _melodicMode: 3
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 12
-    _fetchPrompt: 'A bright balloon pop with a coin-like chime ringing over it: a gold-plated balloon breaks and pays a reward.'
+      _ignoreShotOffset: 1
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: eaa63d4c805fd4c27976a46fd84f3610, type: 3}
+    - {fileID: 8300000, guid: f758d77b9cfa5948afda319742a485f8, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
     _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.7, y: 0.7}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 1
-    _priority: 128
-    _loop: 0
-    _singleInstance: 1
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.4
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 'A short gust of wind that swells in and fades: a light falls from the sky onto the cannon and a whirlwind spins up around it.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.3, y: 0.3}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 8
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.12
-    _maxPlaySeconds: 0.3
-    _stopsOnPlay: 
-    _melodicMode: 3
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 12
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: c1ad86570c491441486dc69979a91eab, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1.6, y: 1.6}
-      _volumeRange: {x: 0.3, y: 0.3}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: A short glassy tick, like a ball glancing off a mirror ball.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: a8be14a2d166e4967af5241db0524b8c, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.7, y: 0.7}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: 7c17adf0654b347e8928bd8e442f1daa, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1.15, y: 1.15}
-      _volumeRange: {x: 0.6, y: 0.6}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    - _clips:
-      - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1, y: 1}
-      _volumeRange: {x: 0.5, y: 0.5}
-      _melodicMode: 3
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 12
-    - _clips:
-      - {fileID: 8300000, guid: 4d7ee98f7531dd04baebfe7d06802cc6, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1, y: 1}
-      _volumeRange: {x: 0.45, y: 0.45}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: 'A bright balloon pop with a chime and a glassy shimmer: a mirror ball breaks and paints the board.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 8781a1418c410044c90981f31b48027f, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.35, y: 0.35}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 6
-    _priority: 140
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 0
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.3
-    _maxPlaySeconds: 0.6
-    _stopsOnPlay: 
-    _melodicMode: 1
-    _melodicMaxOctaves: 4
-    _melodicSkipSteps: 5
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: A harp glissando sweeping upward as colour washes across the board.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 8781a1418c410044c90981f31b48027f, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.15, y: 0.15}
+    _volumeRange: {x: 0.1365, y: 0.15}
     _cooldownSeconds: 0.07
-    _maxConcurrentVoices: 4
-    _priority: 100
+    _maxConcurrentVoices: 8
+    _priority: 153
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
     _delaySeconds: 0
     _fadeInSeconds: 0
-    _fadeOutSeconds: 0.08
-    _maxPlaySeconds: 0.15
-    _stopsOnPlay: 
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
     _melodicMode: 1
-    _melodicMaxOctaves: 4
-    _melodicSkipSteps: 5
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: A tiny quiet pluck as one balloon turns rainbow.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: bd0186159f3724640a66cca038bf1579, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 0.7, y: 0.7}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 150
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
     _melodicMaxOctaves: 2
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers:
     - _clips:
-      - {fileID: 8300000, guid: c1ad86570c491441486dc69979a91eab, type: 3}
+      - {fileID: 8300000, guid: 8d7e44991a0058eba5f0e982a6f6ac43, type: 3}
+      - {fileID: 8300000, guid: 4a37f75b0aab5503a068b8b156f503df, type: 3}
       _clipPickMode: 0
       _clipWrapMode: 0
-      _pitchRange: {x: 0.55, y: 0.55}
-      _volumeRange: {x: 0.5, y: 0.5}
+      _pitchRange: {x: 0.966, y: 1.034}
+      _volumeRange: {x: 0.364, y: 0.4}
       _melodicMode: 0
       _melodicMaxOctaves: 2
       _melodicSkipSteps: 1
       _tensionSemitones: 0
-    _fetchPrompt: A dull heavy clank, like a ball denting a lead plate bolted over something dangerous.
+      _ignoreShotOffset: 1
+    _fetchPrompt:
   - _channel: 0
     _clips:
-    - {fileID: 8300000, guid: 5891122117dcf4d0380a9699075bd97b, type: 3}
+    - {fileID: 8300000, guid: 9d1744cd209e550290a4d53b3cfb8eb5, type: 3}
+    - {fileID: 8300000, guid: ddb6995d51385f3695bf599288293488, type: 3}
+    - {fileID: 8300000, guid: 95ba25ba25345a35af01c75895457b00, type: 3}
     _clipPickMode: 0
     _clipWrapMode: 0
-    _pitchRange: {x: 0.7, y: 0.7}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 2
-    _priority: 200
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.6
-    _maxPlaySeconds: 1.6
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: 3fc1997488ca94ea5a9cc3f9e56413a5, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 0.6, y: 0.6}
-      _volumeRange: {x: 0.9, y: 0.9}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    - _clips:
-      - {fileID: 8300000, guid: 69891ea74c16c4a00bfe6742a2943c4b, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 0.8, y: 0.8}
-      _volumeRange: {x: 1, y: 1}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: 'A deep boom with a rolling tam-tam over it: a bomb goes off and clears the whole board.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: bd0186159f3724640a66cca038bf1579, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1.3, y: 1.3}
-    _volumeRange: {x: 0.9, y: 0.9}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 2
-    _priority: 200
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.3
-    _maxPlaySeconds: 0.9
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: 8e637bea94c694bcfac0ad7803fb1c8c, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 0.7, y: 0.7}
-      _volumeRange: {x: 0.45, y: 0.45}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: 'A hard metallic click with a low electronic alarm under it: a bomb is armed.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 8e637bea94c694bcfac0ad7803fb1c8c, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 2, y: 2}
-    _volumeRange: {x: 0.7, y: 0.7}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 2
-    _priority: 200
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0.05
-    _maxPlaySeconds: 0.16
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: 0370e279dcf51485896dad01ce536809, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 1.6, y: 1.6}
-      _volumeRange: {x: 0.3, y: 0.3}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: A short clean electronic beep, like a countdown timer ticking down a second.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: 7ba78a0dff9d94cf18f67115f729b616, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 0.8, y: 0.8}
-    _volumeRange: {x: 0.8, y: 0.8}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 1
-    _priority: 160
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 0
-    _delaySeconds: 0
-    _fadeInSeconds: 0.3
-    _fadeOutSeconds: 1
-    _maxPlaySeconds: 3.5
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers:
-    - _clips:
-      - {fileID: 8300000, guid: 0716c6332088142299121f5b0466ad01, type: 3}
-      _clipPickMode: 0
-      _clipWrapMode: 0
-      _pitchRange: {x: 0.7, y: 0.7}
-      _volumeRange: {x: 0.5, y: 0.5}
-      _melodicMode: 0
-      _melodicMaxOctaves: 2
-      _melodicSkipSteps: 1
-      _tensionSemitones: 0
-    _fetchPrompt: A long gust of wind swelling in and fading as the dust settles after a blast.
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: cbf61eb38f3c44e39d2e42d94aea690e, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 1, y: 1}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 4
-    _priority: 120
-    _loop: 0
-    _singleInstance: 0
-    _pan2D: 1
-    _delaySeconds: 0
-    _fadeInSeconds: 0
-    _fadeOutSeconds: 0
-    _maxPlaySeconds: 0
-    _stopsOnPlay: 
-    _melodicMode: 0
-    _melodicMaxOctaves: 2
-    _melodicSkipSteps: 1
-    _tensionSemitones: 0
-    _layers: []
-    _fetchPrompt: 'A short, soft rubbery bump: a ball bouncing off a mushroom cap. Synthesized, not fetched.'
-  - _channel: 0
-    _clips:
-    - {fileID: 8300000, guid: af4258a022534efd87064818c32371b7, type: 3}
-    _clipPickMode: 0
-    _clipWrapMode: 0
-    _pitchRange: {x: 1, y: 1}
-    _volumeRange: {x: 0.9, y: 0.9}
-    _cooldownSeconds: 0
-    _maxConcurrentVoices: 2
-    _priority: 170
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2548, y: 0.28}
+    _cooldownSeconds: 0.074
+    _maxConcurrentVoices: 3
+    _priority: 128
     _loop: 0
     _singleInstance: 0
     _pan2D: 1
@@ -1742,8 +969,976 @@ MonoBehaviour:
     _melodicSkipSteps: 1
     _tensionSemitones: 0
     _layers: []
-    _fetchPrompt: A gift bursting open with a snap and a short flutter of crinkled foil.
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 16cc7648ed985a1587a1db28658722b7, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.273, y: 0.3}
+    _cooldownSeconds: 0.13
+    _maxConcurrentVoices: 2
+    _priority: 182
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 5369b5c612585774b67fd3cffa5096f5, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3185, y: 0.35}
+    _cooldownSeconds: 0.13
+    _maxConcurrentVoices: 2
+    _priority: 182
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 2d9ed8ffba5854d9981999f7a156f454, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2366, y: 0.26}
+    _cooldownSeconds: 0.55
+    _maxConcurrentVoices: 1
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 2cd64e1168bb5005ba5a0ce30262d831, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2184, y: 0.24}
+    _cooldownSeconds: 0.55
+    _maxConcurrentVoices: 1
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 1ba071efa16557d087051b022b2c543a, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.059, y: 0.059}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 1
+    _priority: 140
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0.28
+    _fadeOutSeconds: 0.21
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 2f112ca776125b8298f976080702c8cd, type: 3}
+    - {fileID: 8300000, guid: aeffecf36cb15ec0951f68ea9e0cc88b, type: 3}
+    - {fileID: 8300000, guid: 5bb982a3af9d5aec886e17ba12aa144f, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2912, y: 0.32}
+    _cooldownSeconds: 0.063
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 91f845e321125cb18ece6dc88532fe4c, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.96, y: 1.04}
+    _volumeRange: {x: 0.1274, y: 0.14}
+    _cooldownSeconds: 0.45
+    _maxConcurrentVoices: 3
+    _priority: 135
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 5cd514311b705dc397b7af1e3d7868d4, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.2366, y: 0.26}
+    _cooldownSeconds: 0.18
+    _maxConcurrentVoices: 2
+    _priority: 174
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 2
+    _clips:
+    - {fileID: 8300000, guid: b402763077da56bab88278f7addb95df, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.546, y: 0.6}
+    _cooldownSeconds: 0.44
+    _maxConcurrentVoices: 1
+    _priority: 218
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: a60919fae0f252e5833ed1ff97bd4cf1, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0476}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 08e8679342415e0b8c139d1ab5b672da, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0412}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 46e58d1ef954562abecc39c639cc17b5, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.1274, y: 0.14}
+    _cooldownSeconds: 0.056
+    _maxConcurrentVoices: 8
+    _priority: 151
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers:
+    - _clips:
+      - {fileID: 8300000, guid: 46af7e14d34e5df3adbc6b31d295b7ee, type: 3}
+      - {fileID: 8300000, guid: 07f3bdfbf0f356dea5c45d19057e5971, type: 3}
+      - {fileID: 8300000, guid: 86018e81bed35aaaac904ddda83ceb2c, type: 3}
+      _clipPickMode: 0
+      _clipWrapMode: 0
+      _pitchRange: {x: 0.966, y: 1.034}
+      _volumeRange: {x: 0.373, y: 0.41}
+      _melodicMode: 0
+      _melodicMaxOctaves: 2
+      _melodicSkipSteps: 1
+      _tensionSemitones: 0
+      _ignoreShotOffset: 1
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 19ec3683d5db536eb188764c5a9b7aea, type: 3}
+    - {fileID: 8300000, guid: e0bfefc054dc51a4b4546806aac6f8e2, type: 3}
+    - {fileID: 8300000, guid: 7cccf9abe4d55674b68717086deee566, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2912, y: 0.32}
+    _cooldownSeconds: 0.067
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 0bce78afee4f5702b5d8bc01df106d4a, type: 3}
+    - {fileID: 8300000, guid: f8c5f942d1d455e5be4e82f48cbf3e6a, type: 3}
+    - {fileID: 8300000, guid: 2dd2d96b90e4513ba0fe12ebdc7d48e2, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2366, y: 0.26}
+    _cooldownSeconds: 0.069
+    _maxConcurrentVoices: 3
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: f698cbda779159118bddf4d9f0d8a31d, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.1456, y: 0.16}
+    _cooldownSeconds: 0.044
+    _maxConcurrentVoices: 4
+    _priority: 135
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0.04
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 49058405ad8d5425909a4218959b15a3, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.4277, y: 0.47}
+    _cooldownSeconds: 0.139
+    _maxConcurrentVoices: 2
+    _priority: 182
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 3bdd3bbd72245e6b93c28cab07f9372b, type: 3}
+    - {fileID: 8300000, guid: a0baf496e68b51e88a97aafa10910e62, type: 3}
+    - {fileID: 8300000, guid: 83cc8a061568585f809b2b8c081e3ac5, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2821, y: 0.31}
+    _cooldownSeconds: 0.075
+    _maxConcurrentVoices: 3
+    _priority: 147
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 49c0e67a65115c3bbdb922d850ecc5c0, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.5005, y: 0.55}
+    _cooldownSeconds: 0.163
+    _maxConcurrentVoices: 2
+    _priority: 194
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 928e33a392d853f999a6c7a9ff0944d8, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2184, y: 0.24}
+    _cooldownSeconds: 0.25
+    _maxConcurrentVoices: 1
+    _priority: 128
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 693b832a6df157068f08746970944180, type: 3}
+    - {fileID: 8300000, guid: 477079af1714522396e69e9a40d9621e, type: 3}
+    - {fileID: 8300000, guid: 0b662729f3a3556dab9145662001a846, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2548, y: 0.28}
+    _cooldownSeconds: 0.079
+    _maxConcurrentVoices: 3
+    _priority: 148
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 6a5b25239c5958008b7bdef63057a17e, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.455, y: 0.5}
+    _cooldownSeconds: 0.162
+    _maxConcurrentVoices: 2
+    _priority: 194
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 65a5e5c08ec6513ebb3d560d9bff773f, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.1693, y: 0.186}
+    _cooldownSeconds: 0.0
+    _maxConcurrentVoices: 6
+    _priority: 155
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 4
+    _melodicSkipSteps: 5
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 58b291ae37015a81bffa864faf6673cf, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.0774, y: 0.085}
+    _cooldownSeconds: 0.17
+    _maxConcurrentVoices: 3
+    _priority: 95
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 1
+    _melodicMaxOctaves: 4
+    _melodicSkipSteps: 5
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 5a4b5569178352bdb8483c12351d15a7, type: 3}
+    - {fileID: 8300000, guid: 802af1960bd052ba82849ca84291a6c2, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.3549, y: 0.39}
+    _cooldownSeconds: 0.07
+    _maxConcurrentVoices: 3
+    _priority: 156
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: fd57ee8dd4a45bbfbfceb8ccc75ccfb7, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.5733, y: 0.63}
+    _cooldownSeconds: 0.32
+    _maxConcurrentVoices: 2
+    _priority: 221
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 756c1e1e51bb5eb3866ec4993ce06d14, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.4186, y: 0.46}
+    _cooldownSeconds: 0.16
+    _maxConcurrentVoices: 2
+    _priority: 198
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 681378abcb9d5eaa9def494623863106, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0.3094, y: 0.34}
+    _cooldownSeconds: 0.08
+    _maxConcurrentVoices: 2
+    _priority: 202
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 9bd4dd1f3dbe53989faf0c48c5691b1a, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.2821, y: 0.31}
+    _cooldownSeconds: 0.53
+    _maxConcurrentVoices: 1
+    _priority: 156
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: 149b01f578ca5fe8ad1e9a76fcbeda74, type: 3}
+    - {fileID: 8300000, guid: bc99739ce70054b3837c5ba83839c649, type: 3}
+    - {fileID: 8300000, guid: 32272ecbdbc852f8bc375e3edc4e8b23, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.4095, y: 0.45}
+    _cooldownSeconds: 0.056
+    _maxConcurrentVoices: 4
+    _priority: 120
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: af4258a022534efd87064818c32371b7, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.97, y: 1.03}
+    _volumeRange: {x: 0.141, y: 0.155}
+    _cooldownSeconds: 0.13
+    _maxConcurrentVoices: 2
+    _priority: 185
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 0e3495eb0f0a5160ba9f33c27239eb04, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0476}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 40e1c6ef1f4c52119c7c2190961fa16a, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0412}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 9460185359f852babb54c4da5667bcf6, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0595}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 0169271ed74254309529e051f29ba3f3, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.0515}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: 6a3b620dfb7754d7b13521a16ada1985, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.119}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 3
+    _clips:
+    - {fileID: 8300000, guid: cc3a7f485dd45e3b8bf8f6e935c167eb, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 1, y: 1}
+    _volumeRange: {x: 0, y: 0.103}
+    _cooldownSeconds: 0
+    _maxConcurrentVoices: 2
+    _priority: 256
+    _loop: 1
+    _singleInstance: 0
+    _pan2D: 0
+    _delaySeconds: 0
+    _fadeInSeconds: 1.18
+    _fadeOutSeconds: 1.28
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: c03464047b7954f9ac20c90eaef4ed2e, type: 3}
+    - {fileID: 8300000, guid: ddd2aa31202c538486c3d7bc6de20788, type: 3}
+    - {fileID: 8300000, guid: 890a7f180a96562a95cdb27090db2761, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.94, y: 1.04}
+    _volumeRange: {x: 0.165, y: 0.18}
+    _cooldownSeconds: 2
+    _maxConcurrentVoices: 1
+    _priority: 75
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: f3fef162d03e51b5a1b2cd57e9445fff, type: 3}
+    - {fileID: 8300000, guid: 972e085963355ff3a144057c41a443e1, type: 3}
+    - {fileID: 8300000, guid: 8be9345549315d9da3df0cb92a1ca5c8, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.94, y: 1.04}
+    _volumeRange: {x: 0.14, y: 0.155}
+    _cooldownSeconds: 2
+    _maxConcurrentVoices: 1
+    _priority: 75
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
+  - _channel: 0
+    _clips:
+    - {fileID: 8300000, guid: f2690e0d0f685d9c93c67db67960736b, type: 3}
+    - {fileID: 8300000, guid: c90a6dcf83995a3a9ed242378ccc1d0f, type: 3}
+    - {fileID: 8300000, guid: 8d4b70a4c22a5ababc884b3abb9bd56f, type: 3}
+    _clipPickMode: 0
+    _clipWrapMode: 0
+    _pitchRange: {x: 0.94, y: 1.04}
+    _volumeRange: {x: 0.12, y: 0.135}
+    _cooldownSeconds: 2
+    _maxConcurrentVoices: 1
+    _priority: 75
+    _loop: 0
+    _singleInstance: 0
+    _pan2D: 1
+    _delaySeconds: 0
+    _fadeInSeconds: 0
+    _fadeOutSeconds: 0
+    _maxPlaySeconds: 0
+    _stopsOnPlay:
+    _melodicMode: 0
+    _melodicMaxOctaves: 2
+    _melodicSkipSteps: 1
+    _tensionSemitones: 0
+    _layers: []
+    _fetchPrompt:
   _melodicScale: 0000000002000000040000000700000009000000i
   _melodicRootSemitone: 0
-  _globalVoiceCap: 64
+  _globalVoiceCap: 28
   _dangerLevelThreshold: 0.6

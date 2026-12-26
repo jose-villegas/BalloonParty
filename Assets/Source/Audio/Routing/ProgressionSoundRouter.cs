@@ -16,6 +16,7 @@ namespace BalloonParty.Audio.Routing
     internal sealed class ProgressionSoundRouter : IStartable, IDisposable
     {
         private readonly ISoundPlayer _player;
+        private readonly ShotFocus _focus;
         private readonly IMelodicContext _melodic;
         private readonly IGamePalette _palette;
         private readonly ILevelProgress _levelProgress;
@@ -51,9 +52,10 @@ namespace BalloonParty.Audio.Routing
             ISubscriber<ProgressBarCompletedMessage> progressBarCompletedSubscriber,
             IProjectileRegistry projectiles,
             IColorStreak colorStreak,
-            INavigation navigation)
+            INavigation navigation, ShotFocus focus)
         {
             _navigation = navigation;
+            _focus = focus;
             _player = player;
             _melodic = melodic;
             _palette = palette;
@@ -103,7 +105,12 @@ namespace BalloonParty.Audio.Routing
         private void OnStreakChanged(StreakChangedMessage message)
         {
             _melodic.SetStreak(_colorStreak.HighestStreak);
-            _player.Play(GameSoundId.StreakStep, null);
+            var streak = message.Streak;
+            if (_focus.TryMarkStreak(message.Projectile, streak))
+            {
+                var strength = streak >= 16 ? 1.5f : streak >= 8 ? 1.25f : 1f;
+                _player.Play(GameSoundId.StreakStep, null, volumeScale: strength);
+            }
         }
 
         private void OnScoreTrailArrived(ScoreTrailArrivedMessage message)

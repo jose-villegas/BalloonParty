@@ -110,23 +110,29 @@ namespace BalloonParty.Tests.Haptics
         }
 
         [Test]
-        public void TheSoundCuesListed_HaveTheirPulse_AndAStreamHasNone()
+        public void LightContactsShareAnInterval_AndRewardsBreakThrough()
         {
-            Assert.That(_settings.TryGetCue(GameSoundId.ItemBomb, out var bomb), Is.True);
-            Assert.That(bomb.Strength, Is.GreaterThan(0f));
-            Assert.That(_settings.TryGetCue(GameSoundId.ShotFired, out _), Is.False);
-            Assert.That(_settings.TryGetCue(GameSoundId.WallHit, out _), Is.False);
+            var haptics = Make();
+            Assert.IsTrue(_settings.TryGetCue(GameSoundId.BalloonPop, out var pop));
+            Assert.IsTrue(_settings.TryGetCue(GameSoundId.WallHit, out var rail));
+            Assert.IsTrue(_settings.TryGetCue(GameSoundId.BalloonPopGolden, out var gold));
+            haptics.Play(pop);
+            _now += 0.06;
+            haptics.Play(rail);
+            haptics.Play(_settings.ChainPop);
+            haptics.Play(gold);
+            _now += 0.25;
+            haptics.Play(rail);
+            Assert.That(_output.Scales, Is.EqualTo(new[] { pop.Strength, gold.Strength, rail.Strength }));
             Assert.That(_settings.TryGetCue((GameSoundId)9999, out _), Is.False);
         }
 
         [Test]
-        public void WhatEveryShotDoes_VibratesNothing_AndHardKillsGiftsAndItemsDo()
+        public void PhysicalContactsAndRewardsPulse_ScoreAndAmbientCuesStayQuiet()
         {
             foreach (var often in new[]
                      {
-                         GameSoundId.BalloonPop, GameSoundId.BalloonPopSilver, GameSoundId.BalloonPopGold,
-                         GameSoundId.BalloonDeflect, GameSoundId.BalloonDeflectTough,
-                         GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.ProjectileDeath,
+                         GameSoundId.ScoreChime, GameSoundId.StreakStep, GameSoundId.ProjectileDeath,
                          GameSoundId.LevelUp, GameSoundId.LevelAscend,
                          GameSoundId.HeartDrain, GameSoundId.DangerWarn
                      })
@@ -136,6 +142,9 @@ namespace BalloonParty.Tests.Haptics
 
             foreach (var moment in new[]
                      {
+                         GameSoundId.BalloonPop, GameSoundId.BalloonPopSilver, GameSoundId.BalloonPopGold,
+                         GameSoundId.BalloonPopLuckyWrap, GameSoundId.BalloonDeflectTough, GameSoundId.ShotFired,
+                         GameSoundId.BalloonDeflectUnbreakable, GameSoundId.MushroomBounce, GameSoundId.WallHit,
                          GameSoundId.BalloonPopTough, GameSoundId.BalloonPopTougher, GameSoundId.BalloonPopUnbreakable,
                          GameSoundId.BalloonPopRainbow, GameSoundId.BalloonPopGolden,
                          GameSoundId.BalloonDeflectGolden, GameSoundId.BalloonDeflectDisco, GameSoundId.ItemBomb,

@@ -23,10 +23,7 @@ namespace BalloonParty.Audio.Routing
     {
         private const int MaxRampSemitones = 12;
 
-        // The ripe cluster's cues are the plain pop moved about, so they sit in the colour pops' key. Each passes
-        // a melodic streak of 0, so none of them moves the ambient key either.
-        // Ripening: a high, quiet blip, an octave up.
-        private const int RipenSemitones = 12;
+        // Automatic cluster sounds use the skin alone so they leave the shot's note free.
         private const float RipenVolume = 0.6f;
 
         // The hit that pops a ripe cluster: a soft blip a fifth up, the cluster folding in on itself. Its pop is the
@@ -34,13 +31,7 @@ namespace BalloonParty.Audio.Routing
         private const int FoldSemitones = 7;
         private const float FoldVolume = 0.5f;
 
-        // The player's burst: a fourth down and loud, the ripple's own pops following it at their colours.
-        private const int RippleBurstSemitones = -5;
         private const float RippleBurstVolume = 1.5f;
-
-        // A cluster's fuse running out, as it starts handing its bubbles out: an octave down, soft, a fizzle rather
-        // than a pop.
-        private const int FoamSemitones = -12;
         private const float FoamVolume = 0.8f;
 
         // A coat taken off: a light pop a fourth up, so it reads apart from the balloon's own pop.
@@ -48,6 +39,7 @@ namespace BalloonParty.Audio.Routing
         private const float CoatOffVolume = 0.5f;
 
         private readonly ISoundPlayer _player;
+        private readonly ShotFocus _focus;
         private readonly ISubscriber<ActorHitMessage> _hitSubscriber;
         private readonly ISubscriber<ProjectileFiredMessage> _firedSubscriber;
         private readonly ISubscriber<ProjectileLoadedMessage> _loadedSubscriber;
@@ -81,7 +73,7 @@ namespace BalloonParty.Audio.Routing
         private SoundHandle _pierceLoopHandle = SoundHandle.None;
 
         [Inject]
-        public CombatSoundRouter(ISoundPlayer player,
+        public CombatSoundRouter(ISoundPlayer player, ShotFocus focus,
             ISubscriber<ActorHitMessage> hitSubscriber,
             ISubscriber<ProjectileFiredMessage> firedSubscriber,
             ISubscriber<ProjectileLoadedMessage> loadedSubscriber,
@@ -106,6 +98,7 @@ namespace BalloonParty.Audio.Routing
             IGamePalette palette)
         {
             _player = player;
+            _focus = focus;
             _hitSubscriber = hitSubscriber;
             _firedSubscriber = firedSubscriber;
             _loadedSubscriber = loadedSubscriber;
@@ -165,10 +158,12 @@ namespace BalloonParty.Audio.Routing
 
         private void OnActorHit(ActorHitMessage message)
         {
+            var background = (message.Context.Flags & DamageFlags.DirectHit) == 0
+                || !_focus.IsOpening(message.Context.Projectile);
             var outcome = message.Outcome;
             if ((outcome & HitOutcome.Pop) != 0)
             {
-                PlayPop(message);
+                PlayPop(message, background);
             }
             else if ((outcome & HitOutcome.Deflect) != 0)
             {
@@ -180,7 +175,7 @@ namespace BalloonParty.Audio.Routing
                 {
                     var hitsLost = durability.MaxHitPoints - durability.HitsRemaining.Value;
                     var offset = -(hitsLost - 1);
-                    _player.Play(deflectId, message.WorldPosition, semitoneOffset: offset);
+                    _player.Play(deflectId, message.WorldPosition, semitoneOffset: offset, background: background);
                 }
                 else if (deflectId is GameSoundId.BalloonDeflectUnbreakable or GameSoundId.BalloonDeflectGolden
                          or GameSoundId.BalloonDeflectDisco)
@@ -191,32 +186,32 @@ namespace BalloonParty.Audio.Routing
                         ? deflected.TypeName
                         : BalloonType.Unbreakable;
                     var step = Math.Max(0, _flightStats.Of(message.Context.Projectile).DeflectsOf(type) - 1);
-                    _player.Play(deflectId, message.WorldPosition, semitoneOffset: step);
+                    _player.Play(deflectId, message.WorldPosition, semitoneOffset: step, background: background);
                 }
                 else
                 {
-                    _player.Play(deflectId, message.WorldPosition);
+                    _player.Play(deflectId, message.WorldPosition, background: background);
                 }
             }
             else if (message.TookCoat())
             {
                 _player.Play(GameSoundId.BalloonPop, message.WorldPosition, melodicStreak: 0,
-                    semitoneOffset: CoatOffSemitones, volumeScale: CoatOffVolume);
+                    semitoneOffset: CoatOffSemitones, volumeScale: CoatOffVolume, background: background);
             }
             else if ((outcome & (HitOutcome.Absorb | HitOutcome.PassThrough)) != 0)
             {
-                _player.Play(GameSoundId.BalloonResist, message.WorldPosition);
+                _player.Play(GameSoundId.BalloonResist, message.WorldPosition, background: background);
             }
         }
 
         // A ripe cluster's hit plays its fold; its pop is the burst, heard when the big bubble bursts. Any other pop
         // plays its own.
-        private void PlayPop(ActorHitMessage message)
+        private void PlayPop(ActorHitMessage message, bool background)
         {
             if (message.Actor is BubbleClusterModel { Ripe: { Value: true } })
             {
                 _player.Play(GameSoundId.BalloonPop, message.WorldPosition, melodicStreak: 0,
-                    semitoneOffset: FoldSemitones, volumeScale: FoldVolume);
+                    semitoneOffset: FoldSemitones, volumeScale: FoldVolume, background: background);
                 return;
             }
 
@@ -232,7 +227,7 @@ namespace BalloonParty.Audio.Routing
                 colorPops.TryGetValue(color, out var count);
                 var rootOffset = MusicalPitchExtensions.ColorRootOffset(_palette.ProgressColorNames, color);
                 var ramp = Math.Min(count * MusicalPitchExtensions.WholeToneSemitones, MaxRampSemitones);
-                _player.Play(popId, message.WorldPosition, semitoneOffset: rootOffset + ramp);
+                _player.Play(popId, message.WorldPosition, semitoneOffset: rootOffset + ramp, background: background);
                 // A ripple's pops sound where the shot's ramp stands without climbing it: the cluster burst for
                 // the shot, and a ring of neighbours would otherwise run its colour up the scale at once.
                 if (!message.IsRipple())
@@ -243,14 +238,13 @@ namespace BalloonParty.Audio.Routing
             else
             {
                 var offset = PopSemitoneOffset(popId, message.Actor, message.Context.Projectile);
-                _player.Play(popId, message.WorldPosition, semitoneOffset: offset);
+                _player.Play(popId, message.WorldPosition, semitoneOffset: offset, background: background && BoardMix.IsPop(popId));
             }
         }
 
         private void OnRipened(BubbleRipenedMessage message)
         {
-            _player.Play(GameSoundId.BalloonPop, message.Position, melodicStreak: 0,
-                semitoneOffset: RipenSemitones, volumeScale: RipenVolume);
+            _player.Play(GameSoundId.BalloonPop, message.Position, volumeScale: RipenVolume, background: true);
         }
 
         // Only the fast beats at the end of a fuse are heard; the slow ones are only seen.
@@ -266,16 +260,8 @@ namespace BalloonParty.Audio.Routing
 
         private void OnRipeBurst(RipeBubbleBurstMessage message)
         {
-            if (message.Kind == RipeBurstKind.Ripple)
-            {
-                _player.Play(GameSoundId.BalloonPop, message.Position, melodicStreak: 0,
-                    semitoneOffset: RippleBurstSemitones, volumeScale: RippleBurstVolume);
-            }
-            else
-            {
-                _player.Play(GameSoundId.BalloonPop, message.Position, melodicStreak: 0,
-                    semitoneOffset: FoamSemitones, volumeScale: FoamVolume);
-            }
+            var volume = message.Kind == RipeBurstKind.Ripple ? RippleBurstVolume : FoamVolume;
+            _player.Play(GameSoundId.BalloonPop, message.Position, volumeScale: volume, background: true);
         }
 
         // Simple balloons use the melodic BalloonPop; specific kinds get their own pop id (with their
@@ -316,6 +302,7 @@ namespace BalloonParty.Audio.Routing
 
         private void OnFired(ProjectileFiredMessage message)
         {
+            _focus.Fire(message.Projectile);
             _player.Play(GameSoundId.ShotFired, message.WorldPosition);
         }
 
@@ -349,8 +336,6 @@ namespace BalloonParty.Audio.Routing
         {
             StopCruise(message.Projectile);
             _player.Play(GameSoundId.ProjectileDeath, null);
-            var depth = _flightConfig.ShieldToneThreshold;
-            _player.Play(GameSoundId.WallHit, null, melodicStreak: depth, semitoneOffset: -MusicalPitchExtensions.TritoneSemitones, volumeScale: 5f);
         }
 
         private void OnPierceDischarged(PierceDischargedMessage message)
@@ -362,21 +347,28 @@ namespace BalloonParty.Audio.Routing
 
         private void OnShieldGained(ShieldGainedMessage message)
         {
-            _player.Play(GameSoundId.ShieldGained, null);
+            // Pickups already have the item's spring click.
+            if (message.Source != ShieldGainSource.Item && _focus.IsOpening(message.Projectile))
+            {
+                _player.Play(GameSoundId.ShieldGained, null);
+            }
         }
 
         private void OnShieldLost(ShieldLostMessage message)
         {
-            _player.Play(GameSoundId.ShieldLost, message.Position);
+            if (_focus.IsOpening(message.Projectile) && message.Projectile.ShieldsRemaining.Value == 0)
+            {
+                _player.Play(GameSoundId.ShieldLost, message.Position);
+            }
         }
 
-        // Each earned tap is one rung of the speed ladder, so the cue climbs with the tap count: authored
-        // as MelodicMode.ScaleWalkUp, the count IS the melodic step (VariationPicker walks the scale from
-        // it). Every rung sounds a degree higher than the last, and a fresh shot starts from the root
-        // because the count resets with the projectile.
+        // The wind loop carries acceleration after the first rush of air.
         private void OnSpeedTapMinted(SpeedTapMintedMessage message)
         {
-            _player.Play(GameSoundId.SpeedTap, message.Position, message.TotalTaps);
+            if (message.TotalTaps == 1 && _focus.IsOpening(message.Projectile))
+            {
+                _player.Play(GameSoundId.SpeedTap, message.Position);
+            }
         }
 
         // A break clears only the ramp of the ball whose streak broke. A ball-less reset is the shared
@@ -407,7 +399,8 @@ namespace BalloonParty.Audio.Routing
             var depth = Math.Max(0, _flightConfig.ShieldToneThreshold - message.ShieldsRemaining);
             var offset = -Math.Min(_flightStats.Of(message.Projectile).WallBounces - 1, MaxRampSemitones);
 
-            _player.Play(GameSoundId.WallHit, message.Position, depth, semitoneOffset: offset);
+            _player.Play(GameSoundId.WallHit, message.Position, depth, semitoneOffset: offset,
+                background: !_focus.IsOpening(message.Projectile));
         }
 
         private void OnPierceStateChanged(bool piercing)
@@ -443,6 +436,7 @@ namespace BalloonParty.Audio.Routing
 
         private void OnRetired(IProjectileModel projectile)
         {
+            _focus.Retire(projectile);
             StopCruise(projectile);
             if (_colorPopsByBall.Remove(projectile, out var colorPops))
             {

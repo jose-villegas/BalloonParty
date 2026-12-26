@@ -39,6 +39,11 @@ covers it (see the next section).
 
 ## Sky and ground scenarios
 
+`Audio/Routing/DisturbanceSoundRouter` adds a gust on sky, rustling blades on meadow
+and a surge on water when a bomb or nuke blasts the board or a piercing shot discharges.
+The ambient loops leave room for these sounds. Continuous flight and ordinary ripples
+add no environmental impact sound.
+
 Each level is set either in the **sky** (the backdrop above) or on the **ground**, a meadow the board rests
 on, so actors that need ground under them (bushes) don't look like they float. Which one is a per-level,
 seeded choice: `ILevelPacingConfiguration.ScenarioForLevel` (see `Configuration/README.md`) opens the same way
@@ -238,6 +243,8 @@ bounce reference to `WaterBounceReference`.
   whenever water appears. `WaterImpactCollector` (Game scope, `IPostTickable`) copies the bus after Update,
   because the bus clears in VContainer's LateTick, which runs before `GroundView`'s LateUpdate. The tuning
   (wave speed, tension, fade, push, drag, break slope, foam) is on the ripple material.
+  The audio router reads the same frame's impacts for large round craters. A piercing wake
+  moves water throughout flight, but the sound comes from the discharge at the shattered line.
   **Blasts dig craters.** A press only leans on the water for a moment, and a bomb's is too wide and brief
   to move it. So the bomb and the nuke report a blast with their impact
   (`ImpactEventBus.Blast`: a radius, a strength, seconds), and the water answers it by moving a volume

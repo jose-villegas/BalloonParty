@@ -71,18 +71,20 @@ namespace BalloonParty.Audio.Routing
         internal const int MaxBounceSteps = 4;
 
         private readonly ISoundPlayer _player;
+        private readonly ShotFocus _focus;
         private readonly ISubscriber<MushroomBouncedMessage> _bouncedSubscriber;
         private readonly ISubscriber<MushroomLanceMessage> _lanceSubscriber;
         private readonly ISubscriber<MushroomCutMessage> _cutSubscriber;
         private readonly CompositeDisposable _subscriptions = new();
 
         [Inject]
-        public MushroomSoundRouter(ISoundPlayer player,
+        public MushroomSoundRouter(ISoundPlayer player, ShotFocus focus,
             ISubscriber<MushroomBouncedMessage> bouncedSubscriber,
             ISubscriber<MushroomLanceMessage> lanceSubscriber,
             ISubscriber<MushroomCutMessage> cutSubscriber)
         {
             _player = player;
+            _focus = focus;
             _bouncedSubscriber = bouncedSubscriber;
             _lanceSubscriber = lanceSubscriber;
             _cutSubscriber = cutSubscriber;
@@ -107,7 +109,8 @@ namespace BalloonParty.Audio.Routing
         {
             var steps = Mathf.Clamp(message.Count - 1, 0, MaxBounceSteps);
             _player.Play(BounceSound, message.Point,
-                semitoneOffset: steps * MusicalPitchExtensions.WholeToneSemitones, volumeScale: BounceVolume);
+                semitoneOffset: steps * MusicalPitchExtensions.WholeToneSemitones, volumeScale: BounceVolume,
+                background: !_focus.IsOpening(message.Projectile));
         }
 
         private void OnLance(MushroomLanceMessage message)

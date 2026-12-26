@@ -1,8 +1,10 @@
 using System;
 using BalloonParty.Audio;
 using BalloonParty.Audio.Routing;
+using BalloonParty.Configuration.Level;
 using BalloonParty.Game.Danger;
 using BalloonParty.Game.Flight;
+using BalloonParty.Scenario;
 using BalloonParty.Shared.GameState;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Shared.TimeOfDay;
@@ -22,6 +24,7 @@ namespace BalloonParty.Tests.Audio
         private ReactiveProperty<float> _dangerLevel;
         private ITimeOfDayNight _timeOfDayNight;
         private MusicSoundRouter _router;
+        private ActiveScenario _scenario;
         private SoundHandle _launchHandle;
         private SoundHandle _dayHandle;
         private SoundHandle _nightHandle;
@@ -69,8 +72,9 @@ namespace BalloonParty.Tests.Audio
             _destroyedHandler = new Relay<ProjectileDestroyedMessage>(() => flightScope.Airborne.Value = false);
             _firedHandler = new Relay<ProjectileFiredMessage>(() => flightScope.Airborne.Value = true);
 
+            _scenario = new ActiveScenario();
             _router = new MusicSoundRouter(
-                _player, navigation, danger, _timeOfDayNight, flightScope);
+                _player, navigation, danger, _timeOfDayNight, flightScope, _scenario);
             _router.Start();
         }
 
@@ -124,6 +128,42 @@ namespace BalloonParty.Tests.Audio
 
             _player.Received(1).Play(GameSoundId.GameplayLoopDay, null);
             _player.Received(1).Play(GameSoundId.GameplayLoopNight, null);
+        }
+
+        [TestCase("Ground", "MeadowDay", "MeadowNight")]
+        [TestCase("Paper", "PaperDay", "PaperNight")]
+        [TestCase("Water", "WaterDay", "WaterNight")]
+        public void MistReveal_ChangesPairAndPreservesNightFlight(string scene, string day, string night)
+        {
+            EnterGame();
+            _timeOfDayNight.IsNight.Returns(true);
+            _firedHandler.Handle(new ProjectileFiredMessage(null, Vector3.zero, Vector3.up));
+            var nextDay = new SoundHandle(3, 1);
+            var nextNight = new SoundHandle(4, 1);
+            var dayId = Enum.Parse<GameSoundId>(day);
+            var nightId = Enum.Parse<GameSoundId>(night);
+            _player.Play(dayId, null).Returns(nextDay);
+            _player.Play(nightId, null).Returns(nextNight);
+            var kind = Enum.Parse<ScenarioKind>(scene);
+            _scenario.Reveal(kind, 1f);
+            _scenario.Cut(kind);
+
+            _player.Received(1).Stop(_nightHandle);
+            _player.Received(1).Stop(_dayHandle);
+            _player.Received(1).Play(dayId, null);
+            _player.Received(1).Play(nightId, null);
+            _player.Received().SetVolumeFactor(nextDay, 0f);
+            _player.Received().SetVolumeFactor(nextNight, 0.55f);
+        }
+
+        [Test]
+        public void BackdropChangedAtLaunch_OnlyStartsAfterPlay()
+        {
+            _scenario.Cut(ScenarioKind.Water);
+            _player.DidNotReceive().Play(GameSoundId.WaterDay, null);
+            EnterGame();
+            _player.Received(1).Play(GameSoundId.WaterDay, null);
+            _player.DidNotReceive().Play(GameSoundId.GameplayLoopDay, null);
         }
 
         [Test]
@@ -205,14 +245,14 @@ namespace BalloonParty.Tests.Audio
         // -------------------------------------------------------------------
 
         [Test]
-        public void ProjectileFired_DucksBothLoops()
+        public void ProjectileFired_KeepsDayAudibleUnderShot()
         {
             EnterGame();
             _player.ClearReceivedCalls();
 
             _firedHandler.Handle(new ProjectileFiredMessage(null, Vector3.zero, Vector3.up));
 
-            _player.Received().SetVolumeFactor(_dayHandle, 0f);
+            _player.Received().SetVolumeFactor(_dayHandle, 0.55f);
             _player.Received().SetVolumeFactor(_nightHandle, 0f);
         }
 
@@ -253,9 +293,8 @@ namespace BalloonParty.Tests.Audio
 
             _firedHandler.Handle(new ProjectileFiredMessage(null, Vector3.zero, Vector3.up));
 
-            // Both loops duck, even though night is the active one.
             _player.Received().SetVolumeFactor(_dayHandle, 0f);
-            _player.Received().SetVolumeFactor(_nightHandle, 0f);
+            _player.Received().SetVolumeFactor(_nightHandle, 0.55f);
         }
 
         [Test]
@@ -285,7 +324,7 @@ namespace BalloonParty.Tests.Audio
 
             _state.Value = NavigationState.LevelUp;
 
-            _player.Received().SetVolumeFactor(_dayHandle, 0f);
+            _player.Received().SetVolumeFactor(_dayHandle, 0.28f);
             _player.Received().SetVolumeFactor(_nightHandle, 0f);
         }
 
@@ -297,7 +336,7 @@ namespace BalloonParty.Tests.Audio
 
             _state.Value = NavigationState.GameOver;
 
-            _player.Received().SetVolumeFactor(_dayHandle, 0f);
+            _player.Received().SetVolumeFactor(_dayHandle, 0.28f);
             _player.Received().SetVolumeFactor(_nightHandle, 0f);
         }
 
@@ -385,7 +424,7 @@ namespace BalloonParty.Tests.Audio
             _router.Tick();
 
             _player.Received().SetVolumeFactor(_dayHandle, 0f);
-            _player.Received().SetVolumeFactor(_nightHandle, 0f);
+            _player.Received().SetVolumeFactor(_nightHandle, 0.55f);
         }
 
         // -------------------------------------------------------------------

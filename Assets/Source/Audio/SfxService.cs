@@ -53,7 +53,8 @@ namespace BalloonParty.Audio
             _panRight = walls.Right;
         }
 
-        public SoundHandle Play(GameSoundId id, Vector3? position, int? melodicStreak = null, int semitoneOffset = 0, float volumeScale = 1f)
+        public SoundHandle Play(GameSoundId id, Vector3? position, int? melodicStreak = null, int semitoneOffset = 0,
+            float volumeScale = 1f, bool background = false)
         {
             if (!_bank.TryGet(id, out var entry))
             {
@@ -67,12 +68,19 @@ namespace BalloonParty.Audio
                 return active;
             }
 
-            if (!_throttle.TryPass(id, entry.CooldownSeconds, out var burstIndex))
+            if (!_throttle.TryPass(id, entry.CooldownSeconds, out var burstIndex, out var gain, out var materialOnly, background))
             {
                 return SoundHandle.None;
             }
 
+            volumeScale *= gain;
             Log.Assert(entry.HasClips, "Audio", $"SfxEntry '{id}' resolved with no clips.");
+
+            if (materialOnly && entry.Layers is { Count: > 0 } && entry.Layers[0] is { HasClips: true, IgnoreShotOffset: true })
+            {
+                // The live material handle also admits the contact's haptic pulse.
+                return PlayLayers(id, entry, position, semitoneOffset, volumeScale, melodicStreak);
+            }
 
             // Unison mode: fire all clips as layered voices in a single Play call.
             if (entry.ClipPickMode == ClipPickMode.Unison && entry.Clips.Count > 1)
@@ -86,16 +94,7 @@ namespace BalloonParty.Audio
             var context = new PickContext(melodicStreak ?? _currentStreak, _currentSemitone, burstIndex, pan);
             var playback = _picker.Pick(id, entry, in context);
 
-            if (semitoneOffset != 0)
-            {
-                var offsetPitch = (playback.MelodicSemitone + semitoneOffset).SemitonesToPitchMultiplier();
-                playback = new VoicePlayback(playback.Clip, offsetPitch, playback.Volume, playback.Pan, playback.MelodicSemitone);
-            }
-
-            if (volumeScale != 1f)
-            {
-                playback = new VoicePlayback(playback.Clip, playback.Pitch, playback.Volume * volumeScale, playback.Pan, playback.MelodicSemitone);
-            }
+            playback = _picker.ForSource(playback, entry.MelodicMode, semitoneOffset, volumeScale);
 
             // Only the ambient pop walk establishes the key that Tension entries rub against. A caller
             // that overrides the streak (the shield-loss walk) plays its note without hijacking that key.
@@ -106,6 +105,11 @@ namespace BalloonParty.Audio
             }
 
             var primaryHandle = AllocateAndPlay(id, entry, in playback);
+            if (primaryHandle.IsValid && BoardMix.IsMajor(id))
+            {
+                FadeBoardNotes();
+            }
+
             PlayLayers(id, entry, position, semitoneOffset, volumeScale, melodicStreak);
             return primaryHandle;
         }
@@ -271,15 +275,16 @@ namespace BalloonParty.Audio
             return primaryHandle;
         }
 
-        private void PlayLayers(GameSoundId id, SfxEntry entry, Vector3? position,
+        private SoundHandle PlayLayers(GameSoundId id, SfxEntry entry, Vector3? position,
             int semitoneOffset, float volumeScale, int? melodicStreak)
         {
             var layers = entry.Layers;
             if (layers == null || layers.Count == 0)
             {
-                return;
+                return SoundHandle.None;
             }
 
+            var handle = SoundHandle.None;
             for (var i = 0; i < layers.Count; i++)
             {
                 var layer = layers[i];
@@ -292,22 +297,32 @@ namespace BalloonParty.Audio
                 var ctx = new PickContext(melodicStreak ?? _currentStreak, _currentSemitone, 0, pan);
                 var layerPlayback = _picker.PickLayer(id, layer, in ctx);
 
-                if (semitoneOffset != 0)
-                {
-                    var offsetPitch = (layerPlayback.MelodicSemitone + semitoneOffset).SemitonesToPitchMultiplier();
-                    layerPlayback = new VoicePlayback(layerPlayback.Clip, offsetPitch, layerPlayback.Volume, layerPlayback.Pan, layerPlayback.MelodicSemitone);
-                }
+                var offset = layer.IgnoreShotOffset ? 0 : semitoneOffset;
+                layerPlayback = _picker.ForSource(layerPlayback, layer.MelodicMode, offset, volumeScale);
 
-                if (volumeScale != 1f)
+                var current = AllocateAndPlay(id, entry, in layerPlayback, isLayer: true);
+                if (current.IsValid)
                 {
-                    layerPlayback = new VoicePlayback(layerPlayback.Clip, layerPlayback.Pitch, layerPlayback.Volume * volumeScale, layerPlayback.Pan, layerPlayback.MelodicSemitone);
+                    handle = current;
                 }
+            }
 
-                AllocateAndPlay(id, entry, in layerPlayback);
+            return handle;
+        }
+
+        private void FadeBoardNotes()
+        {
+            for (var i = 0; i < _slots.Length; i++)
+            {
+                ref var slot = ref _slots[i];
+                if (slot.Voice != null && slot.IsBackingNote)
+                {
+                    slot.Voice.FadeOutAndComplete(0.035f);
+                }
             }
         }
 
-        private SoundHandle AllocateAndPlay(GameSoundId id, SfxEntry entry, in VoicePlayback playback)
+        private SoundHandle AllocateAndPlay(GameSoundId id, SfxEntry entry, in VoicePlayback playback, bool isLayer = false)
         {
             if (!_limiter.TryAcquire(id, entry.MaxConcurrentVoices, entry.Priority, out var voiceId, out var stolenVoiceId))
             {
@@ -328,6 +343,7 @@ namespace BalloonParty.Audio
             _slots[voiceId].Voice = voice;
             _slots[voiceId].Channel = entry.Channel;
             _slots[voiceId].Id = id;
+            _slots[voiceId].IsBackingNote = !isLayer && BoardMix.IsBackingNote(id);
 
             voice.SetOutputGroup(_mixerRouter.GroupFor(entry.Channel));
             voice.Play(in playback, entry.Loop, entry.DelaySeconds, entry.FadeInSeconds,
@@ -401,7 +417,7 @@ namespace BalloonParty.Audio
             }
 
             var t = Mathf.InverseLerp(_panLeft, _panRight, position.Value.x);
-            return Mathf.Clamp(t * 2f - 1f, -1f, 1f);
+            return Mathf.Clamp(t * 2f - 1f, -1f, 1f) * 0.48f;
         }
 
         private float RandomRange(Vector2 range)
@@ -488,6 +504,7 @@ namespace BalloonParty.Audio
             public uint Generation;
             public SfxChannel Channel;
             public GameSoundId Id;
+            public bool IsBackingNote;
         }
     }
 }

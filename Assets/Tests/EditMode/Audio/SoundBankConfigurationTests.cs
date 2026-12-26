@@ -28,6 +28,100 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
+        public void ShippedBank_HasPlayableEffectsAndSeparateMusicLoops()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
+            var loops = new System.Collections.Generic.HashSet<AudioClip>();
+            foreach (GameSoundId id in System.Enum.GetValues(typeof(GameSoundId)))
+            {
+                if (id is GameSoundId.None or GameSoundId.CruiseLoopStop)
+                {
+                    continue;
+                }
+
+                Assert.IsTrue(bank.TryGet(id, out var entry), id.ToString());
+                Assert.That(entry.Clips, Has.None.Null, id.ToString());
+                Assert.That(entry.VolumeRange.y, Is.InRange(0.01f, 1f), id.ToString());
+                if (id == GameSoundId.LaunchMusic)
+                {
+                    var path = AssetDatabase.GetAssetPath(entry.Clips[0]);
+                    Assert.AreEqual("67c7bcef3c2284286be1c2de611de45b", AssetDatabase.AssetPathToGUID(path));
+                }
+                else if (entry.Channel == SfxChannel.Music)
+                {
+                    Assert.IsTrue(entry.Loop);
+                    Assert.AreEqual(0f, entry.VolumeRange.x);
+                    Assert.Greater(entry.FadeOutSeconds, 0f);
+                    Assert.Greater(entry.Clips[0].length, 20f);
+                    Assert.IsTrue(loops.Add(entry.Clips[0]));
+                }
+            }
+
+            Assert.AreEqual(8, loops.Count);
+        }
+
+        [TestCase("WaterSurge")]
+        [TestCase("GrassRustle")]
+        [TestCase("SkyGust")]
+        public void Disturbance_PlaysOneUntunedEffectWithTimeToSettle(string cue)
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
+            Assert.IsTrue(bank.TryGet(System.Enum.Parse<GameSoundId>(cue), out var surge));
+            Assert.AreEqual(SfxChannel.Gameplay, surge.Channel);
+            Assert.AreEqual(MelodicMode.None, surge.MelodicMode);
+            Assert.IsFalse(surge.Loop);
+            Assert.AreEqual(1, surge.MaxConcurrentVoices);
+            Assert.AreEqual(ClipPickMode.Random, surge.ClipPickMode);
+            Assert.Greater(surge.Clips.Count, 1);
+            foreach (var clip in surge.Clips)
+            {
+                Assert.Greater(surge.CooldownSeconds, clip.length / surge.PitchRange.x);
+            }
+        }
+
+        [Test]
+        public void FrequentPops_KeepMaterialVariationsIndependentOfTheMelody()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
+            var picker = new VariationPicker(new System.Random(5), bank.MelodicScale, bank.MelodicRootSemitone);
+            foreach (var id in new[] { GameSoundId.BalloonPop, GameSoundId.BalloonPopTough, GameSoundId.BalloonPopTougher,
+                         GameSoundId.BalloonPopUnbreakable, GameSoundId.BalloonPopRainbow })
+            {
+                Assert.IsTrue(bank.TryGet(id, out var entry));
+                Assert.AreEqual(MelodicMode.ScaleWalkUp, entry.MelodicMode);
+                var skin = entry.Layers[0];
+                Assert.IsTrue(skin.IgnoreShotOffset);
+                Assert.AreEqual(MelodicMode.None, skin.MelodicMode);
+                Assert.That(skin.Clips, Has.None.Null);
+                AudioClip previous = null;
+                for (var i = 0; i < 16; i++)
+                {
+                    var context = new PickContext(i, 0, 0, 0f);
+                    picker.Pick(id, entry, context);
+                    var hit = picker.PickLayer(id, skin, context);
+                    Assert.AreNotSame(previous, hit.Clip);
+                    Assert.That(hit.Pitch, Is.InRange(0.95f, 1.05f));
+                    previous = hit.Clip;
+                }
+            }
+        }
+
+        [Test]
+        public void ScoreArrival_UsesOneShortUntunedSoundPerGroup()
+        {
+            var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
+            Assert.IsTrue(bank.TryGet(GameSoundId.ScoreChime, out var entry));
+            Assert.AreEqual(MelodicMode.None, entry.MelodicMode);
+            Assert.AreEqual(1, entry.MaxConcurrentVoices);
+            Assert.GreaterOrEqual(entry.CooldownSeconds, 0.5f);
+            Assert.IsEmpty(entry.Layers);
+            foreach (var clip in entry.Clips)
+            {
+                Assert.Less(clip.length, 0.15f);
+            }
+        }
+
+        [Test]
         public void LuckyWrapHasItsOwnPlayableOpeningAndBothReleases()
         {
             var bank = AssetDatabase.LoadAssetAtPath<SoundBankConfiguration>("Assets/Configuration/SoundBankConfiguration.asset");
@@ -39,6 +133,8 @@ namespace BalloonParty.Tests.Audio
             Assert.IsTrue(bank.TryGet(GameSoundId.BalloonPopGold, out var gold));
             Assert.IsNotNull(silver.Clips[0]);
             Assert.IsNotNull(gold.Clips[0]);
+            Assert.Less(pop.VolumeRange.y, silver.VolumeRange.x);
+            Assert.Less(silver.VolumeRange.y, gold.VolumeRange.x);
         }
 
         [Test]

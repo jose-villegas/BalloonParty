@@ -22,6 +22,7 @@ namespace BalloonParty.Haptics
         private readonly ReactiveProperty<float> _level;
 
         private double _lastPreview = double.NegativeInfinity;
+        private double _lastContact = double.NegativeInfinity;
 
         public IReadOnlyReactiveProperty<float> Level => _level;
 
@@ -77,7 +78,16 @@ namespace BalloonParty.Haptics
 
         public void Play(in HapticPulse pulse)
         {
-            _haptics.Play(pulse);
+            var now = _clock();
+            if (pulse.Strength < 0.5f && now - _lastContact < _settings.ContactIntervalSeconds)
+            {
+                return;
+            }
+
+            if (_haptics.Play(pulse))
+            {
+                _lastContact = now;
+            }
         }
 
         public void Dispose()

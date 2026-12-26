@@ -106,7 +106,7 @@ namespace BalloonParty.Tests.Audio
 
             _reached.Handle(new DiscoWaveReachedMessage(position, reach));
 
-            _player.Received(1).Play(GameSoundId.DiscoWaveTick, position, degree, 0, 1f);
+            _player.Received(1).Play(GameSoundId.DiscoWaveTick, position, degree, -12, 1f);
         }
 
         private void PlayGlissando(int degree, int times = 1)

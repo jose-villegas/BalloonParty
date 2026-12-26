@@ -77,9 +77,7 @@ namespace BalloonParty.Audio
 
         BalloonDeflectTough,
 
-        // One rung of the speed ladder: played whenever a wall hit mints a speed tap, whichever rule
-        // earned it (a cruise bounce or a clean sweep). Author with MelodicMode.ScaleWalkUp — the router
-        // passes the running tap count as the melodic step, so each tap climbs a degree.
+        // A short rush of air on the first speed tap in a fresh shot.
         SpeedTap,
 
         // UI cue when a color progress bar fills completely (before the level-up sequence fires).
@@ -141,6 +139,17 @@ namespace BalloonParty.Audio
         // which MushroomSoundRouter steps up a whole tone with each wall of caps the chain counts.
         MushroomBounce,
 
-        BalloonPopLuckyWrap
+        BalloonPopLuckyWrap,
+
+        // GameplayLoopDay/Night are the sky pair.
+        MeadowDay,
+        MeadowNight,
+        WaterDay,
+        WaterNight,
+        PaperDay,
+        PaperNight,
+        WaterSurge,
+        GrassRustle,
+        SkyGust
     }
 }

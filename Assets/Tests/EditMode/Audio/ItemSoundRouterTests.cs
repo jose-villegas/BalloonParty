@@ -17,6 +17,7 @@ namespace BalloonParty.Tests.Audio
     public class ItemSoundRouterTests
     {
         private ISoundPlayer _player;
+        private ShotFocus _focus;
         private ProjectileRegistry _registry;
         private IMessageHandler<ItemActivatedMessage> _itemActivatedHandler;
         private IMessageHandler<OverflowHeartRequestedMessage> _overflowHeartHandler;
@@ -26,6 +27,7 @@ namespace BalloonParty.Tests.Audio
         public void SetUp()
         {
             _player = Substitute.For<ISoundPlayer>();
+            _focus = new ShotFocus(() => 0f);
             _registry = new ProjectileRegistry();
 
             var itemActivatedSubscriber = CaptureSubscriber<ItemActivatedMessage>(h => _itemActivatedHandler = h);
@@ -33,7 +35,7 @@ namespace BalloonParty.Tests.Audio
             var loadedSubscriber = CaptureSubscriber<ProjectileLoadedMessage>(h => _loadedHandler = h);
 
             var router = new ItemSoundRouter(
-                _player, itemActivatedSubscriber, overflowHeartSubscriber, loadedSubscriber, _registry);
+                _player, itemActivatedSubscriber, overflowHeartSubscriber, loadedSubscriber, _registry, _focus);
             router.Start();
         }
 
@@ -64,7 +66,7 @@ namespace BalloonParty.Tests.Audio
 
                 _itemActivatedHandler.Handle(new ItemActivatedMessage(balloon));
 
-                _player.Received().Play(expected, null, null, 0, 1f);
+                _player.Received().Play(expected, null, null, 0, 1f, background: true);
             }
         }
 
@@ -76,7 +78,7 @@ namespace BalloonParty.Tests.Audio
 
             _itemActivatedHandler.Handle(new ItemActivatedMessage(balloon));
 
-            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f);
+            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f, background: true);
         }
 
         [Test]
@@ -90,7 +92,7 @@ namespace BalloonParty.Tests.Audio
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b1));
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b2));
 
-            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f);
+            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f, background: true);
         }
 
         [Test]
@@ -107,7 +109,7 @@ namespace BalloonParty.Tests.Audio
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b2));
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b3));
 
-            _player.Received(1).Play(GameSoundId.ItemLightning, null, null, 4, 1f);
+            _player.Received(1).Play(GameSoundId.ItemLightning, null, null, 4, 1f, background: true);
         }
 
         [Test]
@@ -128,7 +130,7 @@ namespace BalloonParty.Tests.Audio
             b3.Item.Value = ItemType.Paint;
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b3));
 
-            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 0, 1f);
+            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 0, 1f, background: true);
         }
 
         [Test]
@@ -143,8 +145,8 @@ namespace BalloonParty.Tests.Audio
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b1));
             _itemActivatedHandler.Handle(new ItemActivatedMessage(b2));
 
-            _player.Received(1).Play(GameSoundId.ItemShield, null, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 2, 1f);
+            _player.Received(1).Play(GameSoundId.ItemShield, null, null, 0, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 2, 1f, background: true);
         }
 
         [Test]
@@ -157,8 +159,8 @@ namespace BalloonParty.Tests.Audio
             Pickup(ItemType.Laser, ballA);
             Pickup(ItemType.Paint, ballB);
 
-            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f);
+            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f, background: true);
             _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 0, 1f);
         }
 
@@ -174,7 +176,7 @@ namespace BalloonParty.Tests.Audio
             Pickup(ItemType.Paint, null);
 
             _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f);
-            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 0, 1f);
+            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 0, 1f, background: true);
         }
 
         [Test]
@@ -202,9 +204,9 @@ namespace BalloonParty.Tests.Audio
             Pickup(ItemType.Laser, retired);
             Pickup(ItemType.Paint, null);
 
-            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f);
-            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 4, 1f);
+            _player.Received(1).Play(GameSoundId.ItemBomb, null, null, 0, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.ItemLaser, null, null, 2, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.ItemPaint, null, null, 4, 1f, background: true);
         }
 
         [Test]
@@ -279,6 +281,7 @@ namespace BalloonParty.Tests.Audio
             var ball = new ProjectileModel();
             _registry.Load(ball, null);
             _registry.Launch(ball);
+            _focus.Fire(ball);
             return ball;
         }
 

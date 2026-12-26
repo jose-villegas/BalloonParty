@@ -8,7 +8,6 @@ using UnityEngine;
 
 namespace BalloonParty.Tests.Haptics
 {
-    /// <summary>Every sound cue goes on to the sound service, and the ones with a pulse vibrate as they are asked for.</summary>
     [TestFixture]
     public class HapticSoundPlayerTests
     {
@@ -36,6 +35,7 @@ namespace BalloonParty.Tests.Haptics
         public void ACueWithAPulse_Sounds_AndVibrates()
         {
             _settings.TryGetCue(GameSoundId.ItemBomb, out var pulse);
+            _sounds.Play(GameSoundId.ItemBomb, Vector3.one, 2, 3, 0.5f).Returns(new SoundHandle(1, 1));
 
             _player.Play(GameSoundId.ItemBomb, Vector3.one, 2, 3, 0.5f);
 
@@ -46,9 +46,25 @@ namespace BalloonParty.Tests.Haptics
         [Test]
         public void ACueWithoutAPulse_OnlySounds()
         {
-            _player.Play(GameSoundId.ShotFired, null);
+            _sounds.Play(GameSoundId.ScoreChime, null).Returns(new SoundHandle(1, 1));
+            _player.Play(GameSoundId.ScoreChime, null);
 
-            _sounds.Received(1).Play(GameSoundId.ShotFired, null, null, 0, 1f);
+            _sounds.Received(1).Play(GameSoundId.ScoreChime, null, null, 0, 1f);
+            Assert.That(_haptics.Played, Is.Empty);
+        }
+
+        [Test]
+        public void BackgroundHit_PlaysWithoutPulsing()
+        {
+            _sounds.Play(GameSoundId.BalloonPop, null, background: true).Returns(new SoundHandle(1, 1));
+            Assert.IsTrue(_player.Play(GameSoundId.BalloonPop, null, background: true).IsValid);
+            Assert.IsEmpty(_haptics.Played);
+        }
+
+        [Test]
+        public void ThrottledImpact_HasNoExtraPulse()
+        {
+            _player.Play(GameSoundId.BalloonPop, null);
             Assert.That(_haptics.Played, Is.Empty);
         }
 

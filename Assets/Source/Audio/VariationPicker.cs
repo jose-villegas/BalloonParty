@@ -42,6 +42,56 @@ namespace BalloonParty.Audio
                 layer.TensionSemitones, layer.PitchRange, layer.VolumeRange, true, in ctx);
         }
 
+        // The streak, colour and flight ramps can add up to several octaves. Unity clamps
+        // pitch at 3x: fold high notes by octaves before scheduling the voice's return.
+        public VoicePlayback ForSource(in VoicePlayback pick, MelodicMode mode, int offset, float gain)
+        {
+            var note = pick.MelodicSemitone + offset;
+            float pitch;
+            if (mode == MelodicMode.ScaleWalkUp && _scale.Count > 0)
+            {
+                note = NearestDegree(note);
+                if (note > 19)
+                {
+                    note = 8 + (note - 8) % 12;
+                }
+
+                pitch = note.SemitonesToPitchMultiplier();
+            }
+            else
+            {
+                pitch = pick.Pitch * Mathf.Clamp(offset, -12, 12).SemitonesToPitchMultiplier();
+            }
+
+            return new VoicePlayback(pick.Clip, Mathf.Clamp(pitch, 0.5f, 3f), pick.Volume * gain, pick.Pan, note);
+        }
+
+        public void Reset()
+        {
+            for (var i = 0; i < _lastClipIndex.Length; i++)
+            {
+                _lastClipIndex[i] = -1;
+                _sequencePosition[i] = -1;
+                _sequenceForward[i] = true;
+            }
+        }
+
+        private int NearestDegree(int note)
+        {
+            var octave = _root + 12 * Mathf.FloorToInt((note - _root) / 12f);
+            var nearest = octave + 12;
+            for (var i = 0; i < _scale.Count; i++)
+            {
+                var candidate = octave + _scale[i];
+                if (Mathf.Abs(note - candidate) < Mathf.Abs(note - nearest))
+                {
+                    nearest = candidate;
+                }
+            }
+
+            return nearest;
+        }
+
         private VoicePlayback BuildPlayback(AudioClip clip, MelodicMode melodicMode, int maxOctaves,
             int skipSteps, int tensionSemitones, Vector2 pitchRange, Vector2 volumeRange, bool pan2D,
             in PickContext ctx)
@@ -71,22 +121,15 @@ namespace BalloonParty.Audio
 
             if (ctx.BurstIndex > 0)
             {
-                pitch *= (ctx.BurstIndex * BurstSpreadSemitones).SemitonesToPitchMultiplier();
+                if (melodicMode == MelodicMode.None)
+                {
+                    pitch *= (ctx.BurstIndex * BurstSpreadSemitones).SemitonesToPitchMultiplier();
+                }
                 volume *= 1f / (1f + ctx.BurstIndex * BurstVolumeFalloff);
             }
 
             var pan = pan2D ? ctx.NormalizedPan : 0f;
             return new VoicePlayback(clip, pitch, volume, pan, melodicSemitone);
-        }
-
-        public void Reset()
-        {
-            for (var i = 0; i < _lastClipIndex.Length; i++)
-            {
-                _lastClipIndex[i] = -1;
-                _sequencePosition[i] = -1;
-                _sequenceForward[i] = true;
-            }
         }
 
         private int ResolveWalkOffset(int streak, int maxOctaves, int skipSteps)

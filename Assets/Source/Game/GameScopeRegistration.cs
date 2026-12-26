@@ -602,6 +602,7 @@ namespace BalloonParty.Game
 
         internal static void RegisterAudioRouters(this IContainerBuilder builder)
         {
+            builder.RegisterInstance(new ShotFocus(UnscaledClock));
             builder.RegisterEntryPoint<CombatSoundRouter>();
             builder.RegisterEntryPoint<ChainPopHaptics>();
             builder.RegisterEntryPoint<HeartLossHaptics>();
@@ -609,6 +610,7 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<ItemSoundRouter>();
             builder.RegisterEntryPoint<DangerSoundRouter>();
             builder.RegisterEntryPoint<WindSoundRouter>();
+            builder.RegisterEntryPoint<DisturbanceSoundRouter>();
             builder.RegisterEntryPoint<MusicSoundRouter>();
             builder.RegisterEntryPoint<AudioChannelController>();
             builder.RegisterEntryPoint<ItemSightSoundRouter>();
