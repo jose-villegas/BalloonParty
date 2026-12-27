@@ -188,6 +188,42 @@ namespace BalloonParty.Tests.Game
             Assert.AreEqual(2, run.Level);
         }
 
+        [Test]
+        public void NothingCanBeReadOrWrittenForAWhile_TheRunPlayedStaysAndIsSavedLater()
+        {
+            var backend = new FailingBackend();
+            new RunSave(new Saves(backend)).Write(Run(5));
+            backend.IsLocked = true;
+            var save = new RunSave(new Saves(backend));
+            save.Write(Run(2));
+            backend.IsLocked = false;
+
+            Assert.IsTrue(save.TryLoad(out var played));
+            Assert.AreEqual(2, played.Level);
+
+            save.Write(Run(3));
+            Assert.IsTrue(new RunSave(new Saves(backend)).TryLoad(out var saved));
+            Assert.AreEqual(3, saved.Level);
+        }
+
+        [Test]
+        public void ASaveThatMakesNoSenseCannotBeReadForAWhile_TheRunPlayedIsSavedLater()
+        {
+            var backend = new FailingBackend();
+            var saves = new Saves(backend);
+            saves.SaveNow(saves.Open(new SaveType<SavedRun>("run", ProgressSaves.Run.Version)),
+                new SavedRun { Json = "not a run" });
+            backend.IsLocked = true;
+            var save = new RunSave(new Saves(backend));
+            save.Write(Run(2));
+            backend.IsLocked = false;
+
+            save.Write(Run(3));
+
+            Assert.IsTrue(new RunSave(new Saves(backend)).TryLoad(out var saved));
+            Assert.AreEqual(3, saved.Level);
+        }
+
         private static RunSnapshot Run(int level)
         {
             return new RunSnapshot { Level = level, Hearts = 3, Seed = level * 11, RunSeconds = 12.5d, Clocked = true };
@@ -209,11 +245,11 @@ namespace BalloonParty.Tests.Game
         {
             var save = Launch();
             Assert.IsFalse(save.TryLoad(out _));
-            Assert.That(Kept(), Is.Not.Empty);
 
             save.Write(Run(2));
 
             AssertOffers(2);
+            Assert.That(Kept(), Is.Not.Empty);
         }
 
         private IReadOnlyList<string> Kept()

@@ -10,14 +10,15 @@ namespace BalloonParty.Tests.Game
 
         internal bool IsFull { get; set; }
         internal int FailReads { get; set; }
+        internal bool IsLocked { get; set; }
 
         public BackendTraits Traits => BackendTraits.Inline;
 
         public Task<BackendAnswer> ReadAsync(string name, bool older)
         {
-            if (FailReads > 0)
+            if (IsLocked || FailReads > 0)
             {
-                FailReads--;
+                FailReads = System.Math.Max(0, FailReads - 1);
                 return Task.FromResult(new BackendAnswer(SaveStatus.Failed, detail: "locked"));
             }
 
@@ -26,7 +27,7 @@ namespace BalloonParty.Tests.Game
 
         public Task<BackendAnswer> WriteAsync(string name, byte[] bytes, string expected)
         {
-            return IsFull
+            return IsFull || IsLocked
                 ? Task.FromResult(new BackendAnswer(SaveStatus.Failed, detail: "disk full"))
                 : _stored.WriteAsync(name, bytes, expected);
         }

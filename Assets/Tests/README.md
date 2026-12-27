@@ -184,7 +184,7 @@ launch is a new `RunMeta` over files in a temporary folder and in-memory prefs; 
 | Full disk, a failed load, another copy of the game | 3 | A failed save loses the best, or a lower one is saved over it |
 | The real prefs are refused | 1 | A test wipes the record of whoever runs it |
 
-### `RunSaveTests` — 15 tests
+### `RunSaveTests` — 17 tests
 
 Tests where an interrupted run is kept between launches. Each launch is a new `RunSave` over files in a temporary folder
 (`SaveFolder`). `FailingBackend` is a full disk or a locked file.
@@ -194,7 +194,7 @@ Tests where an interrupted run is kept between launches. Each launch is a new `R
 | Nothing saved, every field, clear, a run after it, a snapshot of its own per load | 5 | Continue loses part of a run or offers a finished one, or a retry is spent twice |
 | Newest save damaged | 1 | One damaged file costs the whole run |
 | Everything damaged, a run that makes no sense, a newer version's save | 5 | A save that can't be read stops the game, or every later save |
-| Full disk, a load that fails | 4 | Play stops, a finished run is offered again, or one that wasn't seen is deleted |
+| Full disk, a load that fails, a while without reads and writes | 6 | Play stops, a finished run is offered again, one that wasn't seen is deleted, or an older one replaces the run being played |
 
 ### `BalloonModelTests` — 11 tests
 

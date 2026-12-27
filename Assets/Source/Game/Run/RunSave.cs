@@ -34,6 +34,9 @@ namespace BalloonParty.Game.Run
         {
             Load();
             _json = snapshot.ToJson();
+
+            // From here on this is the run, even if what is stored couldn't be read: a later load must not replace it.
+            _loaded = true;
             SaveDocument();
         }
 
@@ -54,7 +57,7 @@ namespace BalloonParty.Game.Run
             }
         }
 
-        // Once, unless the save couldn't be reached: then each use asks again.
+        // Once, unless the save couldn't be reached: then each use asks again, until a run is played here.
         private void Load()
         {
             if (_loaded)
@@ -63,8 +66,7 @@ namespace BalloonParty.Game.Run
             }
 
             var answer = ProgressSaves.Answer(_document.LoadAsync());
-            var isUnreadable = answer.Status is SaveStatus.Unreadable or SaveStatus.NewerVersion;
-            _loaded = isUnreadable || answer.Status is SaveStatus.Done or SaveStatus.Missing;
+            _loaded = answer.Status is SaveStatus.Done or SaveStatus.Missing || IsUnreadable(answer);
             if (answer.TryGetCurrent(out var state))
             {
                 _json = state.Value.Json;
@@ -73,18 +75,6 @@ namespace BalloonParty.Game.Run
             if (answer.Status != SaveStatus.Done && answer.Status != SaveStatus.Missing)
             {
                 Log.Warn(LogTag, $"The saved run gave {answer.Status}: {answer.Detail}");
-            }
-
-            if (!isUnreadable)
-            {
-                return;
-            }
-
-            // It would stand in the way of every later save.
-            ProgressSaves.Answer(_document.SetAsideAsync());
-            if (_json.Length > 0)
-            {
-                SaveDocument();
             }
         }
 
@@ -99,6 +89,12 @@ namespace BalloonParty.Game.Run
                 _document.Rebase(answer);
                 answer = SaveJson();
             }
+            else if (IsUnreadable(answer))
+            {
+                // It would stand in the way of every save. Only now, as until then the level before is offered from it.
+                ProgressSaves.Answer(_document.SetAsideAsync());
+                answer = SaveJson();
+            }
 
             if (answer.Status != SaveStatus.Done)
             {
@@ -109,6 +105,11 @@ namespace BalloonParty.Game.Run
         private SaveAnswer<SavedRun> SaveJson()
         {
             return _saves.SaveNow(_document, new SavedRun { Json = _json });
+        }
+
+        private static bool IsUnreadable(SaveAnswer<SavedRun> answer)
+        {
+            return answer.Status is SaveStatus.Unreadable or SaveStatus.NewerVersion;
         }
     }
 }
