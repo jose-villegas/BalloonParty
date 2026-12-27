@@ -101,6 +101,23 @@ namespace BalloonParty.Tests.Game
         }
 
         [Test]
+        public void NewestSaveDamaged_TheRunEnds_TheNextLaunchOffersNothing()
+        {
+            var save = Launch();
+            save.Write(Run(5));
+            save.Write(Run(6));
+            _folder.Damage("save.run.b");
+
+            var next = Launch();
+            Assert.IsTrue(next.TryLoad(out var run));
+            Assert.AreEqual(5, run.Level);
+            next.Clear();
+
+            Assert.IsFalse(next.TryLoad(out _));
+            Assert.IsFalse(Launch().TryLoad(out _));
+        }
+
+        [Test]
         public void EverythingDamaged_StartsCleanAndSavesAgain()
         {
             var save = Launch();
