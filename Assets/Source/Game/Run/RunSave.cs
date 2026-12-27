@@ -7,8 +7,9 @@ namespace BalloonParty.Game.Run
 {
     /// <summary>
     ///     <see cref="IRunSave" /> kept twice, as the same text: in a document of <see cref="ISaves" />, and under the
-    ///     key builds up to 0.0.13 use. Every write goes to the key first, so a key that differs from the document was
-    ///     written later, by such a build or right before a kill, and wins. An empty key never takes a run away.
+    ///     key builds up to 0.0.13 use. A run goes to the key first, so a key that differs from the document was
+    ///     written later, by such a build or right before a kill, and wins, unless it is the run the document says was
+    ///     finished. An empty key never takes a run away.
     ///     What can't be read is kept under a name of its own and never offered.
     /// </summary>
     internal sealed class RunSave : IRunSave
@@ -22,6 +23,7 @@ namespace BalloonParty.Game.Run
         private readonly IDevicePrefs _prefs;
 
         private string _json = string.Empty;
+        private string _finished = string.Empty;
         private bool _loaded;
 
         // The document couldn't be reached, and there was no other word of a run.
@@ -45,11 +47,13 @@ namespace BalloonParty.Game.Run
         {
             Load();
             _json = snapshot.ToJson();
+            _finished = string.Empty;
             SavePrefs();
             SaveDocument();
         }
 
         // The document says that there is no run, rather than being deleted: deleting takes the state before along.
+        // It goes first and names the run, so that after a kill in between neither copy brings it back.
         public void Clear()
         {
             Load();
@@ -58,9 +62,10 @@ namespace BalloonParty.Game.Run
                 return;
             }
 
+            _finished = _json;
             _json = string.Empty;
-            SavePrefs();
             SaveDocument();
+            SavePrefs();
         }
 
         // Once, unless the document couldn't be reached: then each use asks again.
@@ -86,7 +91,8 @@ namespace BalloonParty.Game.Run
                 ProgressSaves.Answer(_document.SetAsideAsync());
             }
 
-            Reconcile(answer.TryGetCurrent(out var state) ? state.Value.Json : string.Empty);
+            var isStored = answer.TryGetCurrent(out var state);
+            Reconcile(isStored ? state.Value.Json : string.Empty, isStored ? state.Value.Finished : string.Empty);
             _mayHoldUnseen = !_loaded && _json.Length == 0;
             if (answer.Status == SaveStatus.NewerVersion)
             {
@@ -100,10 +106,13 @@ namespace BalloonParty.Game.Run
             }
         }
 
-        private void Reconcile(string stored)
+        // A key that differs is taken as the later one; nothing tells which is. Should a write reach the document and not
+        // the prefs' own file, the older key wins, and the run goes back to the level saved before: at most that is lost.
+        private void Reconcile(string stored, string finished)
         {
             var old = _prefs.GetString(Key);
-            if (old.Length > 0 && RunSnapshot.TryParse(old, out _))
+            var isFinished = old.Length > 0 && old == finished;
+            if (old.Length > 0 && !isFinished && RunSnapshot.TryParse(old, out _))
             {
                 _json = old;
                 return;
@@ -111,7 +120,7 @@ namespace BalloonParty.Game.Run
 
             // An unreadable key stays where it is if it can't be kept elsewhere.
             _json = stored;
-            if (old.Length > 0 ? KeepAside(old) : stored.Length > 0)
+            if (isFinished || (old.Length > 0 ? KeepAside(old) : stored.Length > 0))
             {
                 SavePrefs();
             }
@@ -160,7 +169,7 @@ namespace BalloonParty.Game.Run
 
         private SaveAnswer<SavedRun> SaveJson()
         {
-            return _saves.SaveNow(_document, new SavedRun { Json = _json });
+            return _saves.SaveNow(_document, new SavedRun { Json = _json, Finished = _finished });
         }
 
         private bool KeepAside(string json)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BalloonParty.Game.Run;
@@ -164,6 +165,31 @@ namespace BalloonParty.Tests.Game
 
             Assert.IsFalse(new Build0013(_prefs).TryLoad(out _));
             Assert.IsFalse(Launch().TryLoad(out _));
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void KilledWhileClearing_TheFinishedRunIsNotOfferedAgain(bool isKeyGone)
+        {
+            Launch().Write(Run(5));
+            var save = new RunSave(_folder.Open(), new KilledPrefs(_prefs, isKeyGone));
+
+            Assert.Throws<OperationCanceledException>(() => save.Clear());
+
+            Assert.IsFalse(Launch().TryLoad(out _));
+            Assert.IsFalse(_prefs.HasKey(RunSave.Key));
+        }
+
+        [Test]
+        public void KilledWhileClearing_ALaterRunOf0013IsOffered()
+        {
+            Launch().Write(Run(5));
+            var save = new RunSave(_folder.Open(), new KilledPrefs(_prefs, false));
+            Assert.Throws<OperationCanceledException>(() => save.Clear());
+
+            new Build0013(_prefs).Write(Run(2));
+
+            AssertOffers(2);
         }
 
         [Test]
@@ -350,6 +376,59 @@ namespace BalloonParty.Tests.Game
         {
             var answer = ProgressSaves.Answer(_folder.Open().Open(type).LoadAsync());
             return answer.TryGetCurrent(out var stored) ? stored.Value.Json : null;
+        }
+
+        /// <summary>The prefs of an app that is killed when it deletes a key: right before or right after.</summary>
+        private sealed class KilledPrefs : IDevicePrefs
+        {
+            private readonly IDevicePrefs _prefs;
+            private readonly bool _isKeyGone;
+
+            internal KilledPrefs(IDevicePrefs prefs, bool isKeyGone)
+            {
+                _prefs = prefs;
+                _isKeyGone = isKeyGone;
+            }
+
+            public bool HasKey(string key)
+            {
+                return _prefs.HasKey(key);
+            }
+
+            public int GetInt(string key)
+            {
+                return _prefs.GetInt(key);
+            }
+
+            public void SetInt(string key, int value)
+            {
+                _prefs.SetInt(key, value);
+            }
+
+            public string GetString(string key)
+            {
+                return _prefs.GetString(key);
+            }
+
+            public void SetString(string key, string value)
+            {
+                _prefs.SetString(key, value);
+            }
+
+            public void DeleteKey(string key)
+            {
+                if (_isKeyGone)
+                {
+                    _prefs.DeleteKey(key);
+                }
+
+                throw new OperationCanceledException("killed");
+            }
+
+            public void Save()
+            {
+                _prefs.Save();
+            }
         }
 
         /// <summary>The saved run as 0.0.13, and every build since 0.0.8, reads and writes it.</summary>

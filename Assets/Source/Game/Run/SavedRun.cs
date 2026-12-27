@@ -10,5 +10,8 @@ namespace BalloonParty.Game.Run
     internal sealed class SavedRun
     {
         public string Json;
+
+        /// <summary>The text of the run that was finished last, until another is saved.</summary>
+        public string Finished;
     }
 }
