@@ -18,7 +18,6 @@ namespace BalloonParty.Balloon.Model
         private readonly float _balanceBias;
 
         public float DeflectStampScale { get; }
-        public int ScoreValue { get; }
         public override IReadOnlyList<NudgeOverride> NudgeOverrides { get; }
 
         // Candidates that extend the longest straight line of same-type neighbours along one of the
@@ -39,6 +38,7 @@ namespace BalloonParty.Balloon.Model
         public IReadOnlyReactiveProperty<bool> InFormation => _membership.InFormation;
         public Vector2 FormationHeading => _membership.Heading;
         public int FormationId => _membership.FormationId;
+        public int OutlineId => _membership.OutlineId;
         public bool Walking => _membership.Walking;
 
         internal ToughBalloonModel(
@@ -48,7 +48,6 @@ namespace BalloonParty.Balloon.Model
             _colorSource = new ColorSource(palette, allowedColors);
             _balanceBias = config.BalanceBias;
             DeflectStampScale = config.DeflectStampScale;
-            ScoreValue = config.ScoreValue;
             NudgeOverrides = config.NudgeOverrides;
         }
 
@@ -70,6 +69,11 @@ namespace BalloonParty.Balloon.Model
         public void SetFormationId(int id)
         {
             _membership.SetFormationId(id);
+        }
+
+        public void SetOutlineId(int id)
+        {
+            _membership.SetOutlineId(id);
         }
 
         public void ResolveScoreAttribution(

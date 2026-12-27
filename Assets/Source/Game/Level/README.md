@@ -73,7 +73,7 @@ progress stay on the pre-level-up state.
 
 `ClaimProgress` caps `granted` at one level's worth per colour — a pop landing a colour past its
 threshold still only grants the remaining room, and progress still resets to zero at level-up. The
-excess past the cap doesn't feed back into progress, but it isn't discarded either: it's banked
+run score receives the full award through score trails. The excess is also tracked separately
 per colour (`_bankedExcess`, exposed as `ExcessPoints`/`TotalExcessPoints`) as a run-scoped running
 total that accumulates across levels and is logged (editor/dev builds) as it accrues. The bank is
 cleared only on a run reset (`ClearRunState`), never at level-up, and the dev cheat

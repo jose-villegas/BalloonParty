@@ -94,8 +94,17 @@ namespace BalloonParty.Configuration.Balloons
         [Header("Reward Balloons")]
         [SerializeField] private RewardBalloonSettings _rewardBalloons = new();
 
+        [Header("Golden Gift")]
+        [SerializeField] private GoldenSpiralSettings _goldenSpiral = new();
+
         [Header("Disco Ball Wave")]
         [SerializeField] private DiscoWaveSettings _discoWave = new();
+
+        [Header("Heart Pulse")]
+        [SerializeField] private HeartPulseSettings _heartPulse = new();
+
+        [Header("Lucky Wrap")]
+        [SerializeField] private LuckyWrapSettings _luckyWrap = new();
 
         [Header("Nuke Odds")]
         [SerializeField] private NukeOddsSettings _nukeOdds = new();
@@ -134,7 +143,10 @@ namespace BalloonParty.Configuration.Balloons
         public IToughSnakeSpringSettings ToughSnakeSprings => _toughSnakeSprings;
         public IFormationGlowSettings FormationGlow => _formationGlow;
         public IRewardBalloonSettings RewardBalloons => _rewardBalloons;
+        public GoldenSpiralSettings GoldenSpiral => _goldenSpiral;
         public IDiscoWaveSettings DiscoWave => _discoWave;
+        public HeartPulseSettings HeartPulse => _heartPulse;
+        public ILuckyWrapSettings LuckyWrap => _luckyWrap;
         public INukeOddsSettings NukeOdds => _nukeOdds;
         public INukeBlastSettings NukeBlast => _nukeBlast;
         public INukeFuseSettings NukeFuse => _nukeFuse;

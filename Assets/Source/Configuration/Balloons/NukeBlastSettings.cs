@@ -74,6 +74,9 @@ namespace BalloonParty.Configuration.Balloons
         [Tooltip("Seconds the cloud takes to rise, cool and erode away.")]
         [SerializeField] [Min(0.1f)] private float _cloudSeconds = 5f;
 
+        [Tooltip("Sparks drawn into the fuse and thrown out over the mushroom cloud. Some drift down as ash.")]
+        [SerializeField, Range(0, 512)] private int _embers = 160;
+
         [Tooltip("Half the side of the cloud's square quad around the blast, in world units. It should hold the " +
                  "material's dust ring and the cap's shadow.")]
         [SerializeField] [Min(0.5f)] private float _cloudReach = 5.5f;
@@ -102,6 +105,7 @@ namespace BalloonParty.Configuration.Balloons
         public float ImpactSeconds => _impactSeconds;
         public Material CloudMaterial => _cloudMaterial;
         public float CloudSeconds => _cloudSeconds;
+        public int Embers => _embers;
         public float CloudReach => _cloudReach;
         public int CloudSortingOrder => _cloudSortingOrder;
         public string CloudLayerName => _cloudLayerName;

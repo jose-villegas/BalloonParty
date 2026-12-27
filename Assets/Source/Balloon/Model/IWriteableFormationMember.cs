@@ -10,7 +10,11 @@ namespace BalloonParty.Balloon.Model
 
         void SetFormationHeading(Vector2 heading);
 
+        /// <summary>Puts it in a formation, and its ring in that formation's outline.</summary>
         void SetFormationId(int id);
+
+        /// <summary>Puts its ring in another outline than its formation's; the next formation takes it back.</summary>
+        void SetOutlineId(int id);
 
         void SetWalking(bool walking);
     }

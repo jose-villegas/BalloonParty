@@ -9,6 +9,9 @@ namespace BalloonParty.Configuration.Balloons
     /// </summary>
     public interface IRewardBalloonSettings
     {
+        float PopSlowMoSeconds { get; }
+        float PopSlowMoTimeScale { get; }
+
         /// <summary>
         ///     The level's completion, 0 to 1, from which an ordinary level that won its golden balloon brings it
         ///     (<see cref="OrdinaryGoldenEveryLevels" />).

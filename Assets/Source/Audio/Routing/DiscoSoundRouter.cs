@@ -19,7 +19,7 @@ namespace BalloonParty.Audio.Routing
         // Two octaves of the pentatonic key, root to root: the glissando's notes, and the ticks' range of pitch.
         internal const int ScaleDegrees = 10;
 
-        // The glissando starts an octave under the root and ends an octave over it, so the ticks sparkle above it.
+        // Both samples travel from half to double speed. The tick was rendered an octave above the glissando.
         internal const int GlissandoSemitoneOffset = -12;
 
         private readonly ISoundPlayer _player;
@@ -53,8 +53,7 @@ namespace BalloonParty.Audio.Routing
 
         // A wave's time only grows, so a step back is a new wave, whether the last one ended or was cut short; a frame
         // with no time (a pause right after the pop) repeats a progress and replays nothing. A slow frame that crosses
-        // several notes plays only the last: two notes in one frame would fall in the sound service's burst window,
-        // which detunes the second off the key.
+        // several notes plays only the last to keep the attack clear.
         private void OnAdvanced(DiscoWaveAdvancedMessage message)
         {
             if (message.Progress < _lastProgress)
@@ -78,7 +77,8 @@ namespace BalloonParty.Audio.Routing
         private void OnReached(DiscoWaveReachedMessage message)
         {
             var degree = Mathf.RoundToInt(Mathf.Clamp01(message.Reach) * ScaleDegrees);
-            _player.Play(GameSoundId.DiscoWaveTick, message.Position, melodicStreak: degree);
+            _player.Play(GameSoundId.DiscoWaveTick, message.Position, melodicStreak: degree,
+                semitoneOffset: GlissandoSemitoneOffset);
         }
     }
 }

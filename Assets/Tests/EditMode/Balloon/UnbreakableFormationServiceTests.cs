@@ -641,6 +641,69 @@ namespace BalloonParty.Tests.Balloon
             Assert.IsEmpty(first.Members.Intersect(second.Members), "no member in two formations");
         }
 
+        [TestCase(0)]
+        [TestCase(5)]
+        public void EachWallOfAJoinedTunnel_IsOneOutline_WhileItsTubesStayAFormationEach(int called)
+        {
+            _settings.Catalog(Template("Bent tube", Part(FormationShape.Tube, 2),
+                new FormationPart(FormationShape.SlantedTube, 1, joined: true)));
+            _caller.ArriveOnCall();
+            AddUnbreakables(Enumerable.Range(0, 8 - called).Select(i => new Vector2Int(i % 7, i / 7)).ToArray());
+
+            Arrange();
+
+            Assert.AreEqual(called, _caller.Calls.Count, "control: where the members came from");
+            Assert.AreEqual(2, _service.Formations.Count);
+            var members = _service.Formations.SelectMany(f => f.Members).ToList();
+            Assert.AreEqual(8, members.Count);
+            Assert.AreEqual(2, members.Select(m => m.FormationId).Distinct().Count());
+            Assert.AreEqual(2, members.Select(m => m.OutlineId).Distinct().Count(), "a wall each");
+            foreach (var wall in members.GroupBy(m => m.OutlineId))
+            {
+                Assert.AreEqual(2, wall.Select(m => m.FormationId).Distinct().Count(), "it runs through both tubes");
+            }
+
+            foreach (var member in members)
+            {
+                foreach (var next in members.Where(m =>
+                             HexCoordinates.Distance(m.SlotIndex.Value, member.SlotIndex.Value) == 1))
+                {
+                    Assert.AreEqual(member.OutlineId, next.OutlineId, "neighbours along a wall glow as one");
+                }
+            }
+        }
+
+        [Test]
+        public void TwoTubesThatAreNotJoined_ShareNoOutline()
+        {
+            _settings.Catalog(Template("Twin tubes", Part(FormationShape.Tube, 2), Part(FormationShape.Tube, 2)));
+            AddUnbreakables(Enumerable.Range(0, 8).Select(i => new Vector2Int(i % 7, i / 7)).ToArray());
+
+            Arrange();
+
+            Assert.AreEqual(2, _service.Formations.Count);
+            var outlines = _service.Formations.Select(f => f.Members.Select(m => m.OutlineId).Distinct().ToList()).ToList();
+            Assert.IsTrue(outlines.All(o => o.Count == 2), "two walls each");
+            Assert.IsEmpty(outlines[0].Intersect(outlines[1]));
+        }
+
+        [Test]
+        public void MembersThatLeaveATunnelForARow_GlowInTheRowsOutline()
+        {
+            _settings.Catalog(Template("Tube", Part(FormationShape.Tube, 2)));
+            AddUnbreakables(new Vector2Int(0, 0), new Vector2Int(6, 0), new Vector2Int(0, 5), new Vector2Int(6, 5));
+            Arrange();
+            Assert.AreEqual(2, _unbreakables.Select(u => u.OutlineId).Distinct().Count(), "control: two walls");
+
+            _settings.Catalog(Template("Row", Part(FormationShape.Horizontal, 4)));
+            Arrange();
+            Arrange();
+            Arrange();
+
+            Assert.AreEqual(FormationShape.Horizontal, _service.CurrentShape, "control: the row stands");
+            Assert.IsTrue(_unbreakables.All(u => u.OutlineId == _service.Formations[0].Id));
+        }
+
         [Test]
         public void ABalloonOnAFormationSlot_GoesToASlotAMemberLeft()
         {

@@ -9,8 +9,9 @@ namespace BalloonParty.Balloon.View
     ///     dissolved. A member standing in a formation, or stepping or turning with it, glows fully, whatever the
     ///     formation and however few or far its fellows. One still gliding in is connected once a fellow member
     ///     is within <see cref="IFormationGlowSettings.FadeDistance" />: its brightness follows how close the
-    ///     nearest is, full at <see cref="IFormationGlowSettings.FullDistance" />. Rings join into one outline only
-    ///     with the rings of their own formation; two formations standing side by side keep an outline each.
+    ///     nearest is, full at <see cref="IFormationGlowSettings.FullDistance" />. Rings join only with the
+    ///     rings of their own outline (<see cref="IFormationGlowSource.GlowOutline" />): two formations standing side
+    ///     by side keep one each, and a tunnel one for each of its walls, however many tubes it is made of.
     ///     Disconnected for any reason (out of formation,
     ///     popped, cleared with the board), the ring stays where its member was last and dissolves over
     ///     <see cref="IFormationGlowSettings.DissolveSeconds" /> at the brightness it had, instead of vanishing. A
@@ -53,19 +54,19 @@ namespace BalloonParty.Balloon.View
         }
 
         /// <summary>
-        ///     The field the shader sums at <paramref name="point" /> for one formation: the rings whose entry in
-        ///     <paramref name="formations" /> is <paramref name="formation" />, or every ring when no formations are
+        ///     The field the shader sums at <paramref name="point" /> for one outline: the rings whose entry in
+        ///     <paramref name="outlines" /> is <paramref name="outline" />, or every ring when no outlines are
         ///     given. The view doesn't need it; it pins the shader's sum, so the tests can tell where rings join.
         /// </summary>
         internal static float FieldAt(
             IReadOnlyList<Vector4> points, int count, Vector2 point, float reach, float threshold,
-            IReadOnlyList<float> formations = null, float formation = 0f)
+            IReadOnlyList<float> outlines = null, float outline = 0f)
         {
             var reach2 = reach * reach;
             var field = 0f;
             for (var i = 0; i < count; i++)
             {
-                if (formations != null && formations[i] != formation)
+                if (outlines != null && outlines[i] != outline)
                 {
                     continue;
                 }
@@ -84,18 +85,18 @@ namespace BalloonParty.Balloon.View
         /// <summary>
         ///     Moves the rings on by <paramref name="deltaTime" /> and writes the ones to draw into
         ///     <paramref name="points" /> (xy centre, z brightness, w presence: 1 whole, falling to 0 as it dissolves)
-        ///     and each one's formation into <paramref name="formations" />, returning how many;
-        ///     <paramref name="bounds" /> covers their light. The rings of one formation are written next to each
-        ///     other, which is how the shader tells where one formation's outline ends. Past
+        ///     and each one's outline and formation into <paramref name="outlines" /> and
+        ///     <paramref name="formations" />, returning how many; <paramref name="bounds" /> covers their light. The
+        ///     rings of one outline are written next to each other, which is how the shader tells where it ends. Past
         ///     <see cref="MaxPoints" />, the rest are left out.
         /// </summary>
         internal int Step(
             IReadOnlyList<IFormationGlowSource> sources, IFormationGlowSettings settings, float deltaTime,
-            Vector4[] points, float[] formations, out Rect bounds)
+            Vector4[] points, float[] outlines, float[] formations, out Rect bounds)
         {
             Match(sources, settings);
             Advance(deltaTime / settings.DissolveSeconds);
-            return Write(points, formations, settings, out bounds);
+            return Write(points, outlines, formations, settings, out bounds);
         }
 
         // Pairs each source with its ring, opening one for a source that has just connected, and sets what each
@@ -141,6 +142,7 @@ namespace BalloonParty.Balloon.View
                 // Kept once the member has left or gone, so its ring dissolves with its fellows' and not into a
                 // neighbouring formation's.
                 ring.Formation = source.GlowFormation;
+                ring.Outline = source.GlowOutline;
             }
         }
 
@@ -177,7 +179,8 @@ namespace BalloonParty.Balloon.View
             }
         }
 
-        private int Write(Vector4[] points, float[] formations, IFormationGlowSettings settings, out Rect bounds)
+        private int Write(
+            Vector4[] points, float[] outlines, float[] formations, IFormationGlowSettings settings, out Rect bounds)
         {
             var count = 0;
             var min = Vector2.positiveInfinity;
@@ -190,17 +193,19 @@ namespace BalloonParty.Balloon.View
                     continue;
                 }
 
-                // Slid in after the last ring of its own formation written so far: a handful of rings, and each
-                // formation's stay together.
+                // Slid in after the last ring of its own outline written so far: a handful of rings, and each
+                // outline's stay together.
                 var at = count++;
-                while (at > 0 && formations[at - 1] > ring.Formation)
+                while (at > 0 && outlines[at - 1] > ring.Outline)
                 {
                     points[at] = points[at - 1];
+                    outlines[at] = outlines[at - 1];
                     formations[at] = formations[at - 1];
                     at--;
                 }
 
                 points[at] = new Vector4(ring.Centre.x, ring.Centre.y, ring.Brightness, ring.Presence);
+                outlines[at] = ring.Outline;
                 formations[at] = ring.Formation;
                 min = Vector2.Min(min, ring.Centre);
                 max = Vector2.Max(max, ring.Centre);
@@ -277,6 +282,7 @@ namespace BalloonParty.Balloon.View
             internal IFormationGlowSource Source;
             internal Vector2 Centre;
             internal int Formation;
+            internal int Outline;
             internal float Target;
             internal float Brightness;
             internal float Presence;

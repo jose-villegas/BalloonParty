@@ -27,6 +27,22 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
+        public void StackedRamps_KeepTheirKeyAndFitTheAudioSource()
+        {
+            var scale = new[] { 0, 2, 4, 7, 9 };
+            var picker = new VariationPicker(new System.Random(5), scale, 0);
+            var entry = CreateEntry(Vector2.one, Vector2.one, new[] { CreateClip() }, MelodicMode.ScaleWalkUp);
+            for (var i = 0; i < 64; i++)
+            {
+                var pick = picker.Pick(GameSoundId.BalloonPop, entry, new PickContext(i, 0, 2, 0f));
+                var voice = picker.ForSource(pick, entry.MelodicMode, i, 1f);
+                Assert.That(voice.Pitch, Is.InRange(1f, 3f));
+                Assert.That(scale, Does.Contain(voice.MelodicSemitone % 12));
+                Assert.That(voice.Pitch, Is.EqualTo(Mathf.Pow(2f, voice.MelodicSemitone / 12f)).Within(0.0001f));
+            }
+        }
+
+        [Test]
         public void Pick_PlainMode_PitchAndVolumeLandWithinConfiguredRanges()
         {
             var pitchRange = new Vector2(0.8f, 1.2f);

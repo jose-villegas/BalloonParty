@@ -24,7 +24,7 @@ namespace BalloonParty.Balloon.View
     {
         private static readonly int PointsId = Shader.PropertyToID("_GlowPoints");
         private static readonly int CountId = Shader.PropertyToID("_GlowCount");
-        private static readonly int FormationsId = Shader.PropertyToID("_GlowFormations");
+        private static readonly int OutlinesId = Shader.PropertyToID("_GlowOutlines");
         private static readonly int FieldId = Shader.PropertyToID("_GlowField");
         private static readonly int ColorId = Shader.PropertyToID("_Color");
         private static readonly int HdrBoostId = Shader.PropertyToID("_HdrBoost");
@@ -34,6 +34,7 @@ namespace BalloonParty.Balloon.View
         private static int EffectsLayer = -1;
 
         private readonly Vector4[] _points = new Vector4[FormationGlowField.MaxPoints];
+        private readonly float[] _outlines = new float[FormationGlowField.MaxPoints];
         private readonly float[] _formations = new float[FormationGlowField.MaxPoints];
         private readonly FormationGlowField _field = new();
         private readonly FormationGlowHosts _hosts = new();
@@ -65,7 +66,8 @@ namespace BalloonParty.Balloon.View
             if (_settings.Enabled)
             {
                 _hosts.Sync(_coveredHosts.CoveredHosts, _sources);
-                count = _field.Step(_sources.All, _settings, Time.deltaTime, _points, _formations, out bounds);
+                count = _field.Step(
+                    _sources.All, _settings, Time.deltaTime, _points, _outlines, _formations, out bounds);
             }
 
             CastLight(count);
@@ -78,7 +80,7 @@ namespace BalloonParty.Balloon.View
             _quad.position = new Vector3(bounds.center.x, bounds.center.y, 0f);
             _quad.localScale = new Vector3(bounds.width, bounds.height, 1f);
             _material.SetVectorArray(PointsId, _points);
-            _material.SetFloatArray(FormationsId, _formations);
+            _material.SetFloatArray(OutlinesId, _outlines);
             _material.SetFloat(CountId, count);
             _renderer.enabled = true;
         }

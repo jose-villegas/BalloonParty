@@ -2,6 +2,23 @@
 
 The thrower is the player-controlled launcher at the bottom of the screen. It aims at the balloon grid and fires projectiles.
 
+## Barrel and muzzle
+
+`Thrower.prefab` draws two layers of one pitched barrel baked by `Tools/art/cannon/bake.py`.
+Under `Body`, `CaparaceBack` (order 5) holds the far lip and the bore. `CaparaceFront` (10)
+holds the near lip, barrel and breech. The pencil (6 and 7) slides between them. The
+pitch is in the bake only: the pivot stays at the origin and `ProjectileSpawnPoint` is
+half a unit along local +Y. The shadow is a separate soft mask at order 0.
+
+Both surfaces share the trim's blue tint. Their textures carry normals, value and coverage;
+`Sprite/LitSurface` turns the scene light into the barrel's space as `RotateTo` aims it.
+Keep the layers aligned and centred on the same transform when changing the model.
+
+`MuzzleContact` (order 8) shades the pencil just inside the near lip. The bake measures
+how much ambient light the bore blocks on the shaft. `ThrowerView.SetMuzzleContact`
+fades the mask in over the last part of the slide, after the point emerges. Clearing
+the held shot disables the renderer, so recoil and shots in flight carry no shadow.
+
 ## Contents
 
 | File | What it does |

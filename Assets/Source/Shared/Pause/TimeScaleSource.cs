@@ -31,6 +31,8 @@ namespace BalloonParty.Shared.Pause
         CardReveal,
 
         /// <summary>The settings menu holds the world still (0) while it is open in play.</summary>
-        Menu
+        Menu,
+
+        RewardPop
     }
 }

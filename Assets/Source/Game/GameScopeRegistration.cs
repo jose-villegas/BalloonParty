@@ -305,7 +305,13 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<RewardBalloonService>().As<IRewardBalloonRequests>().As<IPlatedRewardsOnBoard>()
                 .As<IRunResettable>();
             builder.RegisterEntryPoint<RewardBalloonPayout>();
+            builder.RegisterEntryPoint<RewardPopSlowMotion>().AsSelf().As<IRunResettable>();
+            builder.RegisterEntryPoint<GoldenSpiral>().As<IRunResettable>();
+            builder.RegisterComponentOnNewGameObject<GoldenSpiralView>(Lifetime.Singleton, "GoldenSpiral").As<IGoldenSpiralView>();
+            builder.RegisterEntryPoint<HeartPulse>().As<IRunResettable>();
             builder.RegisterEntryPoint<DiscoWave>().As<IRunResettable>();
+            builder.RegisterEntryPoint<LuckyWrapWave>().As<IRunResettable>();
+            builder.RegisterComponentOnNewGameObject<LuckyWrapView>(Lifetime.Singleton, "LuckyWrap").As<ILuckyWrapView>();
             builder.RegisterEntryPoint<RainbowLines>().As<IRainbowLines>().As<IRunResettable>().AsSelf();
             builder.RegisterComponentOnNewGameObject<DiscoWaveView>(Lifetime.Singleton, "DiscoWave").As<IDiscoWaveView>();
             builder.RegisterEntryPoint<NukeBlast>().As<INukeDetonator>().As<IRunResettable>();
@@ -596,6 +602,7 @@ namespace BalloonParty.Game
 
         internal static void RegisterAudioRouters(this IContainerBuilder builder)
         {
+            builder.RegisterInstance(new ShotFocus(UnscaledClock));
             builder.RegisterEntryPoint<CombatSoundRouter>();
             builder.RegisterEntryPoint<ChainPopHaptics>();
             builder.RegisterEntryPoint<HeartLossHaptics>();
@@ -603,6 +610,7 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<ItemSoundRouter>();
             builder.RegisterEntryPoint<DangerSoundRouter>();
             builder.RegisterEntryPoint<WindSoundRouter>();
+            builder.RegisterEntryPoint<DisturbanceSoundRouter>();
             builder.RegisterEntryPoint<MusicSoundRouter>();
             builder.RegisterEntryPoint<AudioChannelController>();
             builder.RegisterEntryPoint<ItemSightSoundRouter>();

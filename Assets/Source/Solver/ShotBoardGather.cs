@@ -359,7 +359,7 @@ namespace BalloonParty.Solver
             if (actor is BubbleClusterModel cluster)
             {
                 snapshot = ShotBalloonSnapshot.ForBubbleClusterTarget(
-                    position, radius, hitsRemaining, balance, cluster.Ripe.Value);
+                    position, radius, hitsRemaining, balance, cluster.Ripe.Value, cluster.WrapMultiplier);
                 return true;
             }
 
@@ -407,6 +407,9 @@ namespace BalloonParty.Solver
                     return true;
                 case BalloonType.Disco:
                     snapshot = ShotBalloonSnapshot.ForDiscoTarget(position, radius, balance);
+                    return true;
+                case BalloonType.LuckyWrap:
+                    snapshot = ShotBalloonSnapshot.ForPlatedTarget(position, radius, balance, ShotRewardKind.LuckyWrap);
                     return true;
                 case BalloonType.Nuke:
                     snapshot = ShotBalloonSnapshot.ForNukeTarget(position, radius, hitsRemaining, balance);

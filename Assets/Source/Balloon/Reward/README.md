@@ -1,12 +1,12 @@
 # Balloon/Reward
 
-Four balloons are not threats, and no level's mix brings them. Three are rewards; the fourth, the nuke, is a
-rescue (see The nuke). On a purple level all three rewards
+The spawn clock places four rewards and a rescue (the nuke) independently of a level's balloon mix.
+On a purple level all four rewards
 are rolled every few lines, each further one rarer: the **heart balloon** from the level's start, up to three,
 even at full hearts, where its pop gives an extra heart past the maximum; the **golden balloon** from 15% done,
-up to three; the **disco ball** from 25% done, the first one sure, up to three. Level 5 always gets a single
-golden one early on, the player's first, and level 8 a single disco ball; after that, any ordinary level may
-get one or the other, about every 3 or 4 levels each: a little likelier early in the run, and likelier the longer
+up to three; the **disco ball** and **Lucky Wrap** from 25% done, the first of each sure, up to three each.
+The ordinary sure levels are 5 for golden, 7 for Lucky Wrap and 8 for Disco. Later ordinary levels roll for
+each separately: a little likelier early in the run, and likelier the longer
 since the last. Off a purple level the heart comes to a player who is missing hearts, more often the more are
 missing. The Party Favors card raises every one of these rolls' chances by 25% a stack (`IWeaponStats.RewardBalloonOdds`,
 `Game/Upgrades/README.md`), the nuke's too. At most one of each is on the board. The plans are
@@ -19,14 +19,19 @@ ball's pop paints the board rainbow (see The disco ball's wave).
 |---|---|
 | `IRewardBalloonRequests` | What `BalloonSpawner` asks. `TryTakeDue` once per clock line: whether this line brings one, and which. `Placed` once it is on the board: returns the callback to call when it leaves |
 | `RewardBalloonService` | The rules behind the answer. Registered as `IRewardBalloonRequests`, `IPlatedRewardsOnBoard` and `IRunResettable` |
-| `IPlatedRewardsOnBoard` | Whether a golden balloon or disco ball stands on the board (`AnyOnBoard`, from each `PlatedRewardSchedule`'s `OnBoard`). `Item/Snipe/BonusSnipeGift` reads it |
+| `IPlatedRewardsOnBoard` | Whether a golden balloon, disco ball or Lucky Wrap stands on the board (`AnyOnBoard`, from each `PlatedRewardSchedule`'s `OnBoard`). `Item/Snipe/BonusSnipeGift` reads it |
 | `NukeSchedule` | When the nuke is due, and whether one is on the board: its gates (`FromLevel`, `PerLevel`, `CooldownLines`), the sure level (`SureLevel`) and the roll against `INukeOdds.Chance`. The service asks it first on a line |
 | `INukeOdds`, `NukeOdds` | The nuke's chance on a line: a tiny base raised by the trouble the player is in (board fill, spawn-clock pressure, low hearts, hearts lost in succession, read from `WaveDamageMessage` and fading each line). Registered as an entry point and `IRunResettable` |
 | `NukeFuse` | The armed nuke's fuse: a second while the counter's heart flashes (`HeartSeconds`), then the three-second countdown. Publishes `NukeArmedMessage` at the arming hit and a `NukeCountdownMessage` each second of the count, pulls the nearby balloons in, then calls `INukeDetonator.Detonate`. Stops with no blast on a level change, game over or run reset. Registered as an entry point and `IRunResettable` |
 | `INukeDetonator`, `NukeBlast` | `Detonate` is the blast itself: pops the nuke, kills the shots in flight, then grows a disc from it that pops every balloon it reaches but the other rewards, scoring nothing, blows the cap off every meadow mushroom it reaches (`IMushroomBlast.BlowOff`; the mushroom stays), and finally asks the spawn clock for a breather. `NukeBlast` implements it, as an entry point and `IRunResettable`; drawn by `Balloon/View/NukeBlastView` and `NukeCloudView` |
 | `BoardDisc` | The disc's shape and the last sweep, shared by `DiscoWave` and `NukeBlast`: the radius at a share of the time, which slots the edge has reached |
-| `PlatedRewardSchedule` | When one plated balloon (the golden one, the disco ball) is due, and whether one is on the board: the purple rolls, the ordinary level's single roll, the sure level. The service runs one for each; `RollPurple` is shared with the heart |
-| `PlatedRewardTuning` | One plated balloon's numbers, read from `IRewardBalloonSettings` each line (`Golden(settings)`, `Disco(settings)`), so the two share the rules and differ only in these |
+| `PlatedRewardSchedule` | When a plated balloon is due, and whether one is on the board: the purple rolls, ordinary rolls and sure level. The service runs one for each; `RollPurple` is shared with the heart |
+| `PlatedRewardTuning` | Each plated balloon's numbers, read from `IRewardBalloonSettings` and `ILuckyWrapSettings` each line |
+| `LuckyWrapWave` | Rolls once per gift, then applies the multiplier, particles and foil as the edge advances |
+| `RewardPopSlowMotion` | Slows play briefly on Disco, Golden and Lucky Wrap pops; overlapping pops restart the same dip |
+| `HeartPulse` | Grows and shrinks a red point light at the heart pop. Sends the outward motion to `SpeckField` |
+| `GoldenSpiral` | Runs one white spiral per golden balloon on the card reveal clock, before the scene light field draws |
+| `FibonacciSpiral` | Samples tangent quarter circles for the golden balloon's three smoke trails. Each radius is the sum of the previous two |
 | `RewardBalloonPayout` | Pays a reward balloon's pop, read from `ActorHitMessage`. The golden balloon: a free card (`IFreeCardGrant`), or a heart (`IPlayerHealing.Heal`) when the deck can deal none (a full deck still deals Raise the Bar, so only a deck without it comes to that). The heart balloon: a heart, or on a purple level an extra one past the maximum (`HealPastMax`). Pays each balloon once |
 | `RewardBalloonPop` | `TryGet(hit, out balloon)`: a reward balloon's pop. The payout and the service both read pops through it, so what one pays the other counts |
 | `DiscoWave` | The disco ball's pop: a disc that grows from it across the board and paints every paintable balloon rainbow. Registered as an entry point and `IRunResettable`; drawn by `Balloon/View/DiscoWaveView` |
@@ -50,10 +55,24 @@ Their colour and strength are the palette's `GoldenRays` entry; their shape and 
 balloon's variant, which only draws cracks for a balloon with durability, so on the golden one it
 does nothing. Its pop shatters it into gold plates (`PSVFX_GoldenPop`, the unbreakable's shatter drawing the
 `Sprites/Balloons/Golden/golden_parts` sheet, cut from a capture of the balloon by `Tools/art/shatter`), lit by the time of day like the balloon (`Particle/SceneLit`). It has its own cues (`CombatSoundRouter`): `BalloonDeflectGolden` when the shot bounces off,
-the gold pop's chime (`Chime 0010`) a fifth above the board's key with a high gold glint over it, climbing on
-each further bounce of the same shot; and `BalloonPopGolden` when it breaks, the gold-band balloon's pop with
-a balloon's burst under it and the chime an octave up as a coin ring. Both are layered from clips already in
-the sound bank (`SoundBankConfiguration`), so they can be retuned there.
+a short brass knock climbing on each further bounce of the same shot; and `BalloonPopGolden` when
+it breaks, a pressure drop under a ringing fifth. The break gets a rising haptic pulse and
+leaves space in the mix by softening new board hits.
+
+Disco, Golden and Lucky Wrap pops start at 25% speed and ease back to full speed over 0.26 real seconds.
+`RewardBalloons` in Balloons Configuration sets both values. Deflections, hearts and balloons wearing
+ribbons leave time alone. The golden spirals apply the same dip to the card reveal clock, so they
+keep moving even when the reveal holds the board.
+
+On a golden balloon pop, `GoldenSpiralView` sends three white lights out from the impact. The entire
+spiral gets one random rotation per pop, independent of gameplay randomness. The arms stay 120° apart.
+One mesh holds the path and the luminous tip, shared across the arms. The tip accelerates along the
+same samples that timestamp the smoke. At launch, each arm checks its path backwards for the last
+crossing of the viewport padded by its glow. A tip can swing offscreen and back in with its smoke
+still following. After the final exit the light retires and the smoke disperses.
+**Balloons Configuration → Golden Gift** sets
+the number of tips, initial radius, flight time, smoke lifetime, width and light. The gold plates
+and free card still play independently. Lucky Wrap's gold result has its own effect.
 
 The heart balloon is `Balloon/Model/HeartBalloonModel`: any hit pops it, the shot's or an item's,
 whatever its catalogue entry's hit count says. It is colourless and scoreless, resists paint, and
@@ -63,7 +82,52 @@ being played when it pops, so one popped after a purple level ends heals as on t
 heart body and bandages drawn by `Tools/art/make_heart_balloon.py`, and its own highlight
 (`Shaders/BalloonParty/Balloon/HeartShine.shader`, lit from the heart's baked normals), because the
 round balloons' shine is drawn for a circle. Fainter god rays than the golden's turn behind it, white and
-shorter (`GodRaysLook` again, on the `HeartRays` material and palette entry). Its pop is a beat: its catalogue entry's `PopPulse` swells it to 1.25 and shrinks it away, while `PSVFX_HeartPop` throws a burst of hearts on along the shot, drawn with the HUD heart's own sprite (`HeartTrail_Combined`: its shine and its soft baked shadow), spinning only in the board's plane so the shadow keeps falling to the lower right (the override's `AlongHit`; a board clear throws them up). Its pop cue is `BalloonPopHeart`, a harp pluck (`harp005` by t1mp, CC BY) the sound bank pitches to the board's key.
+shorter (`GodRaysLook` again, on the `HeartRays` material and palette entry). Its pop is a beat: its catalogue entry's `PopPulse` swells it to 1.25 and shrinks it away, while `PSVFX_HeartPop` throws a burst of hearts on along the shot, drawn with the HUD heart's own sprite (`HeartTrail_Combined`: its shine and its soft baked shadow), spinning only in the board's plane so the shadow keeps falling to the lower right (the override's `AlongHit`; a board clear throws them up). Its pop cue is `BalloonPopHeart`, a warm double pulse with a slow haptic swell.
+
+Alongside the flying hearts, `HeartPulse` grows a soft red point light from zero to its full radius
+in 240 ms, then shrinks it back to zero in 190 ms. The centre stays the brightest part throughout.
+On the way out it pushes and colours nearby specks and scatters fresh ones. The light contracts
+on its own so the sparks keep flying. Tune both in **Balloons Configuration → Heart Pulse**.
+
+## Lucky Wrap
+
+`LuckyWrapModel` uses the plated hit rules. The gift shares Disco's completion gates and pity, with a
+20% initial ordinary chance (Disco: 17%) and purple rolls of 100%, 30%, 18%. `BalloonsConfiguration →
+Lucky Wrap` holds the odds, multipliers, timing and art. The separate golden balloon still awards a card.
+
+On the first pop notification the gift rolls once: silver ×3 (80%) or gold ×7 (20%). It remembers the
+scoring balloons on the grid. Each survivor changes when the front crosses its centre. A balloon popped
+ahead of the front scores at its old value. The multiplier belongs to the model.
+Each gift adds its ribbon value once. Two silvers give ×6, one of each gives ×10 in either order,
+and two golds give ×14. The foil stays gold after the first gold ribbon. Streak and night bonuses
+multiply the sum, and the full score counts even on a completed colour bar.
+Later spawns and scoreless gifts stay plain. Tough and unbreakable balloons
+scatter their multiplied points; each cluster hit multiplies the number held before that hit. A rainbow
+pays its multiplied value per colour and keeps the same primary colour and streak rules. Disco and Paint
+change the body independently. The solver reads existing multipliers and leaves unopened gifts unpriced.
+
+The gift's pop override, `PSVFX_LuckyWrapPop`, scatters loose ends from a 4×4 sheet of curled
+silver and gold strips (`LuckyWrap/ribbons.png`). Both metals are on the unopened gift, so this
+first burst uses both for either outcome. Each piece keeps one tile as it tumbles. `Particle/SceneLit`
+lights the foil and bends it with the disturbance field. The same bake as the gift generates the sheet.
+
+`LuckyWrapView` peels a copy of the gift after the original returns to the pool. Silver releases at
+180 ms. Gold catches, tightens, reveals the star at 390 ms and sends a second curl 160 ms later.
+Both open with the same foil snap. The release sounds once for the rolled metal. Wrapped balloons
+keep their original pop sounds, including each colour's pitch progression.
+The first front carries one `RingLight` from the gift's centre. Its radius is the same world distance
+used to convert balloons. **Lucky Wrap** sets the outcome colours. **Ring Light** sets half-width,
+intensity, falloff, speck count and impulse. Core width controls the bright line visible in the gaps.
+The light fades over its last half-width. The later gold curl leaves the lighting and scores alone.
+
+The two fronts drive `SpeckField` and a single mesh of strips behind the board. The loose ends sample
+the disturbance field. `LuckyWrapOverlay` pulls a small group of flecks in from the side facing the pop
+and lets them orbit in the original `Balloon5` or `Balloon10` particle system, behind any hosted item.
+The foil winds in from the same side and follows the sway pivot. The overlay clears on reuse.
+`Tools/art/lucky_wrap/bake.py` rebuilds
+the gift, its relief (normal XY and peel order) and the two linear winding textures (RG and BA each
+hold coverage and position across the strip) with NumPy and Pillow. The shaders use scene light to shade
+the rolled edges and project the shadow of each layer onto the next.
 
 ## Under a formation's cover
 
@@ -100,7 +164,7 @@ has an entry for.
   roll stays due until it is placed (a line with no room for it passes it on). A new level starts both counts
   over and drops anything owed. The disco ball rolls like the golden one, from `PurpleDiscoAtCompletion`
   (0.25), on `PurpleDiscoChances` (100%, 25%, 15%): the first is sure, so every purple level gets one. A line
-  brings one balloon at most: the nuke first (see The nuke), then the golden, then the disco ball, then the heart; the
+  brings one balloon at most: the nuke first (see The nuke), then the golden, Disco, Lucky Wrap and the heart; the
   others stay due.
 - **Golden, on another level.** A single one. Every `OrdinaryGoldenEveryLevels` (1: every) level that
   isn't purple rolls once, on its first line, against `OrdinaryGoldenChance` (10%). The chance eases off
@@ -173,8 +237,12 @@ while it still flies, so it can't climb on them either.
 
 `DiscoWaveView` draws the disc (the quad-sizing part is `GrowingDiscView`, which `NukeBlastView` shares): a quad centred on the pop and sized to the disc each frame, on
 `IDiscoWaveSettings.DiscMaterial` (`BalloonParty/Sprite/DiscoWave`), which must be assigned or nothing is
-drawn. The shader draws a bright edge in the level's own colours, turning by angle, and a soft wash behind it
-that thins as the disc grows. It fades out over the last stretch, so it's gone when the view hides it. It
+drawn. A pure white `RingLight` and white specks travel with the paint radius. With **Disco Wave →
+Spiral** enabled, the light splits into evenly spaced beads. Each turns with the expanding radius,
+slowing according to **Period Growth**. The tapered white trail follows the same spiral for **Trail
+Seconds** (zero turns it off), so it shortens as the wave slows. Turn off **Spiral** for a continuous
+white rim over the rainbow band. Either way the full circle paints the board and pushes the specks.
+The light and wash fade together over the last stretch. The disc
 sorts below the balloons, so it sweeps through the gaps, and the balloons show the edge as they turn
 rainbow. Each painted balloon's drip is a rainbow one (`IPaintReactive.PlayPaintDrip`'s `rainbow`). The pop
 itself takes the rainbow balloon's key-light flash (`BalloonPopPresenter`).
@@ -186,10 +254,10 @@ sized to the disco ball's wider body.
 The wave's sound follows two messages it publishes: `DiscoWaveAdvancedMessage`, the share of its time gone
 (0 as it starts), each frame; and `DiscoWaveReachedMessage` for each balloon it paints, the immune ones
 included, with how far from the pop it sits over the disc's full radius. `Audio/Routing/DiscoSoundRouter`
-plays them as a rising harp glissando through the board's key and a quiet pluck for each balloon, higher the
-farther out it is. The ball's own cues are `CombatSoundRouter`'s: `BalloonDeflectDisco`, a glassy tick (a
-ping-pong bump under a glassy chime an octave over the board's key), and `BalloonPopDisco`, the golden
-balloon's pop with the item-sighted wind chime shimmering over it.
+plays a two-octave glissando through the board's key. A quieter pluck tracks the distance
+of painted balloons, with a shared cooldown to keep the wave clear on a full board.
+`CombatSoundRouter` plays a glassy `BalloonDeflectDisco` and a shimmering `BalloonPopDisco`
+with a spinning haptic pulse.
 
 ## The nuke
 
@@ -227,8 +295,10 @@ to the last one), and hearts lost recently (each `WaveDamageMessage` adds its lo
 whole seconds left each second. `NukeFuseView` shows the digit and lamp, and `NukeSoundRouter` plays the alarm once
 and a beep for each count, each a step higher. Meanwhile the board is pulled in: `NukeBlastView.Implode` stamps an
 implosion into the disturbance field (the clouds, grass and specks lean towards the nuke), and every
-`PullInterval` the balloons within `PullRadius` get an inward `NudgeType.Wave` nudge, a longer one each time. A level
-change, a game over or a run reset stops the fuse with no blast.
+`PullInterval` the balloons within `PullRadius` get an inward `NudgeType.Wave` nudge, a longer one each time.
+During the last `ChargeSeconds` (0.5 s), `NukeCloudView` dims the board around the countdown, kicks nearby
+specks inward and draws white-hot sparks in toward the casing. The charge follows the fuse's remaining
+time, including pauses. A level change, game over, run reset or removal stops it with no blast.
 
 **The blast.** When the fuse runs out, `NukeFuse` calls `INukeDetonator.Detonate` (`NukeBlast`). In order: the nuke
 pops; `ClearShotsInFlightMessage` makes `ThrowerController` kill every shot in flight (the ball loaded to throw next
@@ -241,7 +311,15 @@ That push's impact report carries the blast (`ImpactEventBus.Blast`: `INukeBlast
 bare sand, its water piled against the sides of the board, and lets it flood back about 2 seconds after
 (`Scenario/README.md`, Water).
 `NukeCloudView` spreads a mushroom cloud seen from above (`Sprite/NukeCloud.shader`, material `NukeCloud`: a
-billowing cap that starts as fire and cools to lit smoke, its shadow on the board, and a dust ring racing out). Every balloon and grid actor gets an outward nudge `NudgeLead` ahead of the edge, and
+billowing cap that starts as fire and cools to lit smoke, its shadow on the board, and a dust ring racing out).
+Smoke rolls over the uneven rim of the cap and catches the fire underneath. Ambient specks kick outward
+in orange. The sparks from the charge fly out as embers, some lingering as ash while the cloud erodes.
+Two faster smoke trails separate from the cap: a tight wake behind the shock front and a broader
+roll along the dust ring. The `NukeBlast` material sets the shock smoke's width and strength;
+`NukeCloud` sets the dust ring smoke strength and uses the dust band's width.
+**Balloons Configuration → Nuke Blast → Embers** controls the spark count. The cloud material controls
+the rim's width, strength and heat, and how much the board dims during the charge.
+Every balloon and grid actor gets an outward nudge `NudgeLead` ahead of the edge, and
 every balloon the edge reaches pops through `IBalloonPopper` (`BalloonControllerRegistry.TryPopSingle`): its pop
 effects play and its slot is freed, but no hit is published, so nothing scores, no streak moves, no goal advances
 and no item fires. Other reward balloons and grid actors are spared. A meadow mushroom is spared too, but

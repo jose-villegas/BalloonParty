@@ -20,10 +20,16 @@ namespace BalloonParty.Balloon.View
         bool StandsInFormation { get; }
 
         /// <summary>
-        ///     Which formation it is in, or was last: rings join only with the rings of their own formation
-        ///     (<c>IFormationMember.FormationId</c>).
+        ///     Which formation it is in, or was last (<c>IFormationMember.FormationId</c>): its fellows light it as
+        ///     it glides in, and it casts its light with theirs.
         /// </summary>
         int GlowFormation { get; }
+
+        /// <summary>
+        ///     Which outline its ring is part of, or was last (<c>IFormationMember.OutlineId</c>): rings join only
+        ///     with the rings of their own outline.
+        /// </summary>
+        int GlowOutline { get; }
     }
 
     /// <summary>
@@ -53,6 +59,7 @@ namespace BalloonParty.Balloon.View
             public bool GlowsInFormation => _source.GlowsInFormation;
             public bool StandsInFormation => _source.StandsInFormation;
             public int GlowFormation => _source.GlowFormation;
+            public int GlowOutline => _source.GlowOutline;
 
             internal Registration(IFormationGlowSource source, List<IFormationGlowSource> sources)
             {

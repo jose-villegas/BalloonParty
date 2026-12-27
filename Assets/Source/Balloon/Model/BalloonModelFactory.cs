@@ -33,6 +33,7 @@ namespace BalloonParty.Balloon.Model
                 BalloonType.Heart => new HeartBalloonModel(config),
                 BalloonType.Disco => new DiscoBalloonModel(config),
                 BalloonType.Nuke => new NukeBalloonModel(config),
+                BalloonType.LuckyWrap => new LuckyWrapModel(config),
                 _ => throw new ArgumentOutOfRangeException(nameof(entry), entry.BalloonType, null)
             };
         }

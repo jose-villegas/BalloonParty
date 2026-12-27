@@ -38,6 +38,7 @@ namespace BalloonParty.Tests.Balloon
         private List<Member> _members;
         private ISlotActor _host;
         private Vector4[] _points;
+        private float[] _outlines;
         private float[] _formations;
         private float _threshold;
         private int _count;
@@ -53,6 +54,7 @@ namespace BalloonParty.Tests.Balloon
             _members = new List<Member>();
             _host = Substitute.For<ISlotActor>();
             _points = new Vector4[FormationGlowField.MaxPoints];
+            _outlines = new float[FormationGlowField.MaxPoints];
             _formations = new float[FormationGlowField.MaxPoints];
             _threshold = FormationGlowField.Threshold(_settings.RingRadius, _settings.Reach);
         }
@@ -280,7 +282,7 @@ namespace BalloonParty.Tests.Balloon
         private void Frame(float seconds)
         {
             _hosts.Sync(_covered, _sources);
-            _count = _field.Step(_sources.All, _settings, seconds, _points, _formations, out _);
+            _count = _field.Step(_sources.All, _settings, seconds, _points, _outlines, _formations, out _);
         }
 
         private void Cover(ISlotActor host)
@@ -322,7 +324,7 @@ namespace BalloonParty.Tests.Balloon
         private float FieldAtTheHost()
         {
             return FormationGlowField.FieldAt(
-                _points, _count, HostCentre, _settings.Reach, _threshold, _formations, Formation);
+                _points, _count, HostCentre, _settings.Reach, _threshold, _outlines, Formation);
         }
 
         private bool Has(Vector2 centre)
@@ -367,6 +369,7 @@ namespace BalloonParty.Tests.Balloon
             public bool GlowsInFormation => InFormation;
             public bool StandsInFormation => false;
             public int GlowFormation => Formation;
+            public int GlowOutline => Formation;
         }
     }
 }

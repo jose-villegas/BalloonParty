@@ -148,4 +148,5 @@ def main():
     print(f"  Pin Lean    {LEAN:g}", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

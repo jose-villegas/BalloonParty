@@ -39,6 +39,7 @@ namespace BalloonParty.Balloon.Reward
         private readonly IPublisher<NukeCountdownMessage> _countdownPublisher;
         private readonly INukeDetonator _detonator;
         private readonly INukeBlastView _view;
+        private readonly INukeCloudView _cloud;
         private readonly List<Vector2Int> _slots = new();
         private readonly HashSet<ISlotActor> _none = new();
         private readonly NudgeOverride[] _pull = { new(NudgeType.Wave, 0f) };
@@ -49,6 +50,7 @@ namespace BalloonParty.Balloon.Reward
         private Vector3 _center;
         private float _elapsed;
         private float _sincePull;
+        private bool _charging;
 
         public int ResetOrder => RunResetOrder.Quiesce;
 
@@ -82,7 +84,8 @@ namespace BalloonParty.Balloon.Reward
             IPublisher<NukeArmedMessage> armedPublisher,
             IPublisher<NukeCountdownMessage> countdownPublisher,
             INukeDetonator detonator,
-            INukeBlastView view)
+            INukeBlastView view,
+            INukeCloudView cloud)
         {
             _hitSubscriber = hitSubscriber;
             _gameOverSubscriber = gameOverSubscriber;
@@ -94,6 +97,7 @@ namespace BalloonParty.Balloon.Reward
             _countdownPublisher = countdownPublisher;
             _detonator = detonator;
             _view = view;
+            _cloud = cloud;
         }
 
         public void Start()
@@ -116,6 +120,7 @@ namespace BalloonParty.Balloon.Reward
 
         public void Dispose()
         {
+            Stop();
             _subscriptions.Dispose();
         }
 
@@ -173,6 +178,14 @@ namespace BalloonParty.Balloon.Reward
                 return;
             }
 
+            var charge = Mathf.Min(CountSeconds, _settings.ChargeSeconds);
+            var remaining = TotalSeconds - _elapsed;
+            if (remaining < charge)
+            {
+                _charging = true;
+                _cloud.Charge(_center, 1f - remaining / charge);
+            }
+
             ShowSecondsLeft();
             _sincePull += deltaTime;
             if (_sincePull >= _settings.PullInterval)
@@ -227,6 +240,12 @@ namespace BalloonParty.Balloon.Reward
 
         private void Stop()
         {
+            if (_charging)
+            {
+                _cloud.Stop();
+                _charging = false;
+            }
+
             _nuke = null;
         }
     }

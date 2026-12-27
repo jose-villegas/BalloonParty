@@ -24,7 +24,8 @@ namespace BalloonParty.Balloon.View
     ///     the scene-light field). A light per ring would spend the field's few lights on one long formation, so the
     ///     rings of one formation that stand close enough to join are one group, and a group casts one beam: a capsule from its two
     ///     members furthest apart, which is exact for a line or a diagonal and close for a ring round an item or a
-    ///     bent snake.
+    ///     bent snake. Tubes joined into one tunnel share their walls' outlines but are a formation each, so a wall
+    ///     casts a beam for each straight run and its light follows the bend.
     /// </summary>
     internal static class FormationGlowBeams
     {
@@ -39,8 +40,8 @@ namespace BalloonParty.Balloon.View
         ///     presence, as <c>FormationGlowField.Step</c> writes them, with each one's formation in
         ///     <paramref name="formations" />) and writes one beam per group into <paramref name="beams" />,
         ///     returning how many. Two rings of one formation within <paramref name="joinDistance" /> of each other
-        ///     are in one group, and so is any chain of them; rings of different formations never are, as their
-        ///     outlines never join. <paramref name="groups" /> is scratch, at least <paramref name="count" /> long.
+        ///     are in one group, and so is any chain of them; rings of different formations never are.
+        ///     <paramref name="groups" /> is scratch, at least <paramref name="count" /> long.
         /// </summary>
         internal static int Group(
             Vector4[] points, float[] formations, int count, float joinDistance, int[] groups,

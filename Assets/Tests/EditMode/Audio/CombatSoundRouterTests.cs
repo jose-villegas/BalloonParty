@@ -25,6 +25,7 @@ namespace BalloonParty.Tests.Audio
     public class CombatSoundRouterTests
     {
         private ISoundPlayer _player;
+        private float _now;
         private ProjectileModel _ball;
         private ProjectileRegistry _registry;
         private IMessageHandler<ActorHitMessage> _hitHandler;
@@ -49,6 +50,7 @@ namespace BalloonParty.Tests.Audio
         public void SetUp()
         {
             _player = Substitute.For<ISoundPlayer>();
+            _now = 0f;
             _ball = new ProjectileModel();
             _registry = new ProjectileRegistry();
 
@@ -95,7 +97,7 @@ namespace BalloonParty.Tests.Audio
             flightStats.Start();
 
             var router = new CombatSoundRouter(
-                _player, hitSubscriber, firedSubscriber, loadedSubscriber, readySubscriber,
+                _player, new ShotFocus(() => _now), hitSubscriber, firedSubscriber, loadedSubscriber, readySubscriber,
                 cruiseStartedSubscriber, cruiseEndedSubscriber, doomedSubscriber, destroyedSubscriber,
                 pierceSubscriber, shieldGainedSubscriber, shieldLostSubscriber, wallHitSubscriber,
                 speedTapSubscriber, streakChangedSubscriber, ripenedSubscriber, fuseBeatSubscriber, ripeBurstSubscriber,
@@ -121,15 +123,38 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void SpeedTapMinted_PlaysTheLadderCueWithTheTapCountAsItsMelodicStep()
+        public void SpeedTapMinted_OnlyFirstTapInOpeningGetsARushOfAir()
         {
-            // Authored as MelodicMode.ScaleWalkUp, so the tap count IS the scale degree — each rung of the
-            // speed ladder sounds a degree higher than the last.
             _speedTapHandler.Handle(new SpeedTapMintedMessage(_ball, Vector3.zero, 1));
             _speedTapHandler.Handle(new SpeedTapMintedMessage(_ball, Vector3.zero, 2));
+            _now = 2f;
+            _speedTapHandler.Handle(new SpeedTapMintedMessage(_ball, Vector3.zero, 1));
 
-            _player.Received(1).Play(GameSoundId.SpeedTap, Arg.Any<Vector3?>(), 1, 0, 1f);
-            _player.Received(1).Play(GameSoundId.SpeedTap, Arg.Any<Vector3?>(), 2, 0, 1f);
+            _player.Received(1).Play(GameSoundId.SpeedTap, Vector3.zero);
+            _player.ReceivedWithAnyArgs(1).Play(default, default);
+        }
+
+        [Test]
+        public void OlderBallNeverTakesOverAfterNewerBallLands()
+        {
+            var other = LaunchSecondBall();
+            _registry.Land(other);
+            _registry.Retire(other);
+            Pop("Red", _ball);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, background: true);
+        }
+
+        [Test]
+        public void LongFlight_AndIndirectHits_RecedeWithoutHidingAReward()
+        {
+            Pop("Red", _ball, DamageFlags.Chain);
+            _now = 1.26f;
+            Pop("Blue", _ball);
+            var nuke = Substitute.For<IBalloonModel>();
+            nuke.TypeName.Returns(BalloonType.Nuke);
+            _hitHandler.Handle(new ActorHitMessage(nuke, Vector3.zero, Vector3.up, HitOutcome.Pop));
+            _player.Received(2).Play(GameSoundId.BalloonPop, Vector3.zero, semitoneOffset: Arg.Any<int>(), background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPopNuke, Vector3.zero);
         }
 
         [Test]
@@ -285,25 +310,27 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void OnActorHit_SilverBalloonPop_PlaysSilverPop()
+        public void OnActorHit_LuckyWrapPlaysItsOwnOpeningSound()
         {
-            var silver = Substitute.For<IBalloonModel>();
-            silver.TypeName.Returns(BalloonType.SimpleSilver);
+            var gift = new LuckyWrapModel(new BalloonModelConfig(BalloonType.LuckyWrap));
 
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            _hitHandler.Handle(new ActorHitMessage(gift, Vector3.zero, Vector3.zero, HitOutcome.Pop));
 
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero);
+            _player.Received(1).Play(GameSoundId.BalloonPopLuckyWrap, Vector3.zero);
+            _player.DidNotReceive().Play(GameSoundId.BalloonPop, Vector3.zero);
         }
 
         [Test]
-        public void OnActorHit_GoldBalloonPop_PlaysGoldPop()
+        public void OnActorHit_LegacyMetallicTypesUseTheOrdinaryPop()
         {
-            var gold = Substitute.For<IBalloonModel>();
-            gold.TypeName.Returns(BalloonType.SimpleGold);
+            foreach (var type in new[] { BalloonType.SimpleSilver, BalloonType.SimpleGold })
+            {
+                var legacy = Substitute.For<IBalloonModel>();
+                legacy.TypeName.Returns(type);
+                _hitHandler.Handle(new ActorHitMessage(legacy, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            }
 
-            _hitHandler.Handle(new ActorHitMessage(gold, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-
-            _player.Received(1).Play(GameSoundId.BalloonPopGold, Vector3.zero);
+            _player.Received(2).Play(GameSoundId.BalloonPop, Vector3.zero);
         }
 
         [Test]
@@ -363,7 +390,7 @@ namespace BalloonParty.Tests.Audio
             var balloon = new BalloonModel(new BalloonModelConfig(hitsToPop: 1));
             balloon.TryCoat(1);
             var hit = ActorHitMessage.From(balloon, Vector3.one, Vector3.zero,
-                new DamageContext(1, DamageFlags.Normal, "", _ball));
+                new DamageContext(1, DamageFlags.DirectHit, "", _ball));
 
             _hitHandler.Handle(hit);
 
@@ -380,7 +407,7 @@ namespace BalloonParty.Tests.Audio
             balloon.TryCoat(1);
 
             _hitHandler.Handle(ActorHitMessage.From(balloon, Vector3.zero, Vector3.zero,
-                new DamageContext(0, DamageFlags.Normal, "", _ball)));
+                new DamageContext(0, DamageFlags.DirectHit, "", _ball)));
 
             _player.Received(1).Play(GameSoundId.BalloonResist, Vector3.zero);
             Assert.AreEqual(1, balloon.Coat.Value);
@@ -397,7 +424,8 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", _ball);
 
             _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
-            _player.Received(3).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f);
+            _player.Received(2).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f);
         }
 
         [Test]
@@ -411,10 +439,10 @@ namespace BalloonParty.Tests.Audio
             _ripeBurstHandler.Handle(RipeBubbleBurstMessage.Ripple(slot, at, 1.35f, 2));
             _ripeBurstHandler.Handle(RipeBubbleBurstMessage.Foam(slot, at, 0));
 
-            _player.Received(1).Play(GameSoundId.BalloonPop, at, 0, 12, 0.6f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, at, volumeScale: 0.6f, background: true);
             _player.Received(1).Play(GameSoundId.DiscoWaveTick, at);
-            _player.Received(1).Play(GameSoundId.BalloonPop, at, 0, -5, 1.5f);
-            _player.Received(1).Play(GameSoundId.BalloonPop, at, 0, -12, 0.8f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, at, volumeScale: 1.5f, background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPop, at, volumeScale: 0.8f, background: true);
         }
 
         [Test]
@@ -515,20 +543,25 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void OnShieldLost_PlaysPlainWithoutAMelodicOverride()
+        public void OnShieldLost_OnlyTheLastShieldInTheOpeningCracks()
         {
             var position = new Vector3(1f, 2f, 0f);
 
+            _ball.ShieldsRemaining.Value = 2;
             _shieldLostHandler.Handle(new ShieldLostMessage(_ball, position));
-
-            // The melodic descent lives on WallHit now, so ShieldLost just plays (no streak override).
+            _ball.ShieldsRemaining.Value = 0;
+            _shieldLostHandler.Handle(new ShieldLostMessage(_ball, position));
+            _now = 2f;
+            _shieldLostHandler.Handle(new ShieldLostMessage(_ball, position));
             _player.Received(1).Play(GameSoundId.ShieldLost, position);
         }
 
         [Test]
-        public void OnShieldGained_PlaysPlain()
+        public void OnShieldGained_LeavesThePickupToTheItemRouter()
         {
             _shieldGainedHandler.Handle(new ShieldGainedMessage(_ball, Vector2Int.zero));
+            _player.DidNotReceive().Play(GameSoundId.ShieldGained, null);
+            _shieldGainedHandler.Handle(new ShieldGainedMessage(_ball, Vector2Int.zero, ShieldGainSource.Ricochet));
 
             _player.Received(1).Play(GameSoundId.ShieldGained, null);
         }
@@ -648,23 +681,33 @@ namespace BalloonParty.Tests.Audio
         }
 
         [Test]
-        public void OnActorHit_SilverAndGoldPops_PitchRampsAcrossConsecutivePops()
+        public void OnActorHit_WrappedAndPlainBalloonsShareTheColourRamp()
         {
-            var silver = Substitute.For<IBalloonModel>();
-            silver.TypeName.Returns(BalloonType.SimpleSilver);
-            var gold = Substitute.For<IBalloonModel>();
-            gold.TypeName.Returns(BalloonType.SimpleGold);
+            Pop("Blue", _ball);
+            foreach (var tier in new[] { WrapTier.Silver, WrapTier.Gold })
+            {
+                var wrapped = new BalloonModel();
+                wrapped.Color.Value = "Blue";
+                Assert.IsTrue(wrapped.TryWrap(tier, tier == WrapTier.Gold ? 7 : 3));
+                _hitHandler.Handle(new ActorHitMessage(wrapped, Vector3.zero, Vector3.zero, HitOutcome.Pop,
+                    new DamageContext(1, DamageFlags.DirectHit, "", _ball)));
+            }
 
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-            _hitHandler.Handle(new ActorHitMessage(silver, Vector3.zero, Vector3.zero, HitOutcome.Pop));
-            _hitHandler.Handle(new ActorHitMessage(gold, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            Pop("Blue", _ball);
+            for (var i = 0; i < 4; i++)
+            {
+                _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null,
+                    BlueRoot() + i * MusicalPitchExtensions.WholeToneSemitones, 1f);
+            }
+        }
 
-            // Silver ramps: first at 0, second at +2 semitones (whole tone).
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.BalloonPopSilver, Vector3.zero, null,
-                MusicalPitchExtensions.WholeToneSemitones, 1f);
-            // Gold first pop at 0.
-            _player.Received(1).Play(GameSoundId.BalloonPopGold, Vector3.zero, null, 0, 1f);
+        [Test]
+        public void OnActorHit_WrappedRainbowKeepsItsOwnSound()
+        {
+            var rainbow = new BalloonModel(new BalloonModelConfig(BalloonType.Rainbow, 2));
+            Assert.IsTrue(rainbow.TryWrap(WrapTier.Gold, 7));
+            _hitHandler.Handle(new ActorHitMessage(rainbow, Vector3.zero, Vector3.zero, HitOutcome.Pop));
+            _player.Received(1).Play(GameSoundId.BalloonPopRainbow, Vector3.zero);
         }
 
         [Test]
@@ -707,11 +750,12 @@ namespace BalloonParty.Tests.Audio
             _hitHandler.Handle(new ActorHitMessage(tough, Vector3.zero, Vector3.zero, HitOutcome.Pop));
             _hitHandler.Handle(new ActorHitMessage(tough, Vector3.zero, Vector3.zero, HitOutcome.Pop));
             _hitHandler.Handle(new ActorHitMessage(
-                tough, Vector3.zero, Vector3.zero, HitOutcome.Pop, new DamageContext(1, DamageFlags.Normal, "", other)));
+                tough, Vector3.zero, Vector3.zero, HitOutcome.Pop, new DamageContext(1, DamageFlags.DirectHit, "", other)));
 
             // The second ball's first Tough pop sounds at the root, not as the third rung of the first ball's ramp.
-            _player.Received(2).Play(GameSoundId.BalloonPopTough, Vector3.zero, null, 0, 1f);
-            _player.Received(1).Play(GameSoundId.BalloonPopTough, Vector3.zero, null, 2, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPopTough, Vector3.zero, null, 0, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPopTough, Vector3.zero, null, 0, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPopTough, Vector3.zero, null, 2, 1f, background: true);
         }
 
         [Test]
@@ -724,8 +768,9 @@ namespace BalloonParty.Tests.Audio
             _wallHitHandler.Handle(new WallHitMessage(_ball, position, 9));
             _wallHitHandler.Handle(new WallHitMessage(other, position, 9));
 
-            _player.Received(2).Play(GameSoundId.WallHit, position, 0);
-            _player.Received(1).Play(GameSoundId.WallHit, position, 0, -1);
+            _player.Received(1).Play(GameSoundId.WallHit, position, 0);
+            _player.Received(1).Play(GameSoundId.WallHit, position, 0, background: true);
+            _player.Received(1).Play(GameSoundId.WallHit, position, 0, -1, background: true);
         }
 
         [Test]
@@ -785,8 +830,9 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", other);
 
             // The second ball's first Blue pop sounds at the colour root, not as the third rung of the first ball's ramp.
-            _player.Received(2).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f, background: true);
         }
 
         [Test]
@@ -804,7 +850,7 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", _ball);
             Pop("Blue", other);
 
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f, background: true);
             _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 4, 1f);
         }
 
@@ -836,7 +882,7 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", untracked);
             Pop("Blue", _ball);
 
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f, background: true);
             _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f);
         }
 
@@ -854,8 +900,8 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", untracked);
             Pop("Blue", _ball);
 
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f, background: true);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root + 2, 1f, background: true);
         }
 
         [Test]
@@ -893,7 +939,7 @@ namespace BalloonParty.Tests.Audio
             Pop("Blue", first);
 
             // Had the late pops created an entry for the retired ball, re-registering it would resume at +4.
-            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f);
+            _player.Received(1).Play(GameSoundId.BalloonPop, Vector3.zero, null, root, 1f, background: true);
         }
 
 
@@ -930,7 +976,7 @@ namespace BalloonParty.Tests.Audio
         }
 
         // A plain colour pop credited to the given ball, as the hit pipeline would stamp it.
-        private void Pop(string color, IProjectileModel ball, DamageFlags flags = DamageFlags.Normal)
+        private void Pop(string color, IProjectileModel ball, DamageFlags flags = DamageFlags.DirectHit)
         {
             var balloon = new BalloonModel(new BalloonModelConfig(hitsToPop: 1));
             balloon.Color.Value = color;
@@ -1015,7 +1061,7 @@ namespace BalloonParty.Tests.Audio
                 {
                     message = new ActorHitMessage(
                         message.Actor, message.WorldPosition, message.ProjectileDirection, message.Outcome,
-                        new DamageContext(1, DamageFlags.Normal, "", _currentBall()));
+                        new DamageContext(1, DamageFlags.DirectHit, "", _currentBall()));
                 }
 
                 _flightStats.Record(message);

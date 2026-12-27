@@ -35,7 +35,7 @@ Scoring is deferred to trail arrival — points, persistent score, and level pro
 3. **`ScoreTrailService`** → resolves the group to a trail behaviour by its point total. Below the `BigScore` floor, `DefaultScoreTrailBehaviour` spawns one pooled trail orb per point, from the balloon's world position toward the bar. At or above the floor, `BigScoreTrailBehaviour` decomposes the total into a handful of tumbling 3D shapes (see `Game/Score/README.md`) that travel toward the bar together
 4. **Trail arrives** → each `ScoreTrailArrivedMessage` carries `msg.Points`: `1` for a default trail, or a shape's whole denomination for a BigScore formation arriving in one go
 5. **`ScoreController.OnTrailArrived`** → adds `msg.Points` to `_persistentScore` and `_totalScore`; `LevelController` confirms progress and checks for level-up
-6. **`ColorProgressBar.OnTrailArrived`** → advances the slider by `msg.Points`, spawns a **point notice** (showing `msg.Points`) at the trail's arrival world position (converted to local anchored space via `WorldToAnchoredPosition`) using the `_pointNoticePrefab`, triggers "TrailHit" animator feedback
+6. **`ColorProgressBar.OnTrailArrived`** → shows `msg.Points` in a point notice at the arrival position and triggers "TrailHit". The slider stops at its maximum and emits completion only on crossing it. Further hits still show their full points.
 
 ### Level-up reset flow
 

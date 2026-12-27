@@ -21,6 +21,8 @@ namespace BalloonParty.Audio.Configuration
         [SerializeField] [Min(1)] private int _melodicMaxOctaves = 2;
         [SerializeField] [Min(0)] private int _melodicSkipSteps = 1;
         [SerializeField] private int _tensionSemitones;
+        [Tooltip("Keep the material's own tuning while the main note follows the shot.")]
+        [SerializeField] private bool _ignoreShotOffset;
 
         public IReadOnlyList<AudioClip> Clips => _clips;
         public ClipPickMode ClipPickMode => _clipPickMode;
@@ -31,6 +33,7 @@ namespace BalloonParty.Audio.Configuration
         public int MelodicMaxOctaves => _melodicMaxOctaves;
         public int MelodicSkipSteps => _melodicSkipSteps;
         public int TensionSemitones => _tensionSemitones;
+        public bool IgnoreShotOffset => _ignoreShotOffset;
         public bool HasClips => _clips is { Length: > 0 };
     }
 }

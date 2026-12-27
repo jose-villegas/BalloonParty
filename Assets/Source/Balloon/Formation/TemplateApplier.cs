@@ -40,6 +40,7 @@ namespace BalloonParty.Balloon.Formation
         private readonly TemplatePlan _plan = new();
         private readonly List<StandingFormation> _retiring = new();
         private readonly List<StandingFormation> _partFormations = new();
+        private readonly TubeWalls _walls = new();
         private readonly List<FormationTemplate> _cheatCatalog = new();
 
         // The template the formations stand in now; null before the run's first.
@@ -290,6 +291,8 @@ namespace BalloonParty.Balloon.Formation
                 TakeUp(formation, _plan.Part(p));
             }
 
+            OutlineTheTubes();
+
             for (var i = 0; i < _retiring.Count; i++)
             {
                 _roster.Release(_retiring[i]);
@@ -318,6 +321,24 @@ namespace BalloonParty.Balloon.Formation
 
             // Within the same arrangement, so nothing (the toughs' line least of all) takes a called slot first.
             CallUnbreakables();
+        }
+
+        // Each wall of a tunnel glows as one, along every tube joined into it; the members called later find theirs
+        // by their slot (TakeCalled).
+        private void OutlineTheTubes()
+        {
+            _walls.Find(_plan, _partFormations, _roster);
+            for (var p = 0; p < _plan.PartCount; p++)
+            {
+                var assignments = _plan.Part(p).Assignments;
+                for (var i = 0; i < assignments.Count; i++)
+                {
+                    if (_walls.TryGetOutline(assignments[i].Target, out var outline))
+                    {
+                        assignments[i].Member.SetOutlineId(outline);
+                    }
+                }
+            }
         }
 
         private StandingFormation TakeFirstRetiring()
@@ -563,6 +584,11 @@ namespace BalloonParty.Balloon.Formation
             member.SetInFormation(true);
             member.SetWalking(false);
             member.SetFormationId(formation.Id);
+            if (_walls.TryGetOutline(member.SlotIndex.Value, out var outline))
+            {
+                member.SetOutlineId(outline);
+            }
+
             member.SetFormationHeading(part.Heading.HasValue
                 ? _stepper.DirectionHeading(formation.Heading)
                 : HeadingFor(formation.Shape));

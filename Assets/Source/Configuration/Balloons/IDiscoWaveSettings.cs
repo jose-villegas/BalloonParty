@@ -24,6 +24,14 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>How many clock lines after the pop arrive rainbow, counting only lines that bring a balloon.</summary>
         int RainbowLines { get; }
 
+        RingLightSettings RingLight { get; }
+        bool Spiral { get; }
+        int BeadCount { get; }
+        float BeadRadius { get; }
+        float TurnsPerUnit { get; }
+        float PeriodGrowth { get; }
+        float TrailSeconds { get; }
+
         /// <summary>The disc's material, which holds its edge and wash. Required: with none the disc isn't drawn.</summary>
         Material DiscMaterial { get; }
 

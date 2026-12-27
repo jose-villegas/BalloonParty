@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using BalloonParty.Audio;
 using BalloonParty.Haptics;
+using BalloonParty.Projectile.Model;
 using BalloonParty.Shared.Messages;
 using BalloonParty.Slots.Capabilities;
 using MessagePipe;
@@ -19,6 +21,7 @@ namespace BalloonParty.Tests.Haptics
         private FakePlayer _player;
         private IMessageHandler<ActorHitMessage> _hits;
         private ChainPopHaptics _haptics;
+        private ProjectileModel _ball;
         private double _now;
 
         [SetUp]
@@ -31,7 +34,10 @@ namespace BalloonParty.Tests.Haptics
             hits.Subscribe(Arg.Do<IMessageHandler<ActorHitMessage>>(handler => _hits = handler),
                     Arg.Any<MessageHandlerFilter<ActorHitMessage>[]>())
                 .Returns(Substitute.For<IDisposable>());
-            _haptics = new ChainPopHaptics(hits, _player, _settings, () => _now);
+            _ball = new ProjectileModel();
+            var focus = new ShotFocus(() => (float)_now);
+            focus.Fire(_ball);
+            _haptics = new ChainPopHaptics(hits, _player, _settings, focus, () => _now);
             _haptics.Start();
         }
 
@@ -73,6 +79,8 @@ namespace BalloonParty.Tests.Haptics
             Hit(DamageFlags.DirectHit, HitOutcome.Pop);
             Hit(DamageFlags.Ripple, HitOutcome.Pop);
             Hit(DamageFlags.Chain, HitOutcome.PassThrough);
+            _now += 2;
+            Hit(DamageFlags.Chain, HitOutcome.Pop);
 
             Assert.That(_player.Played, Is.Empty);
         }
@@ -87,7 +95,7 @@ namespace BalloonParty.Tests.Haptics
 
         private void Hit(DamageFlags flags, HitOutcome outcome)
         {
-            _hits.Handle(new ActorHitMessage(null, Vector3.zero, Vector3.zero, outcome, new DamageContext(1, flags)));
+            _hits.Handle(new ActorHitMessage(null, Vector3.zero, Vector3.zero, outcome, new DamageContext(1, flags, projectile: _ball)));
         }
 
         private sealed class FakePlayer : IHapticPlayer

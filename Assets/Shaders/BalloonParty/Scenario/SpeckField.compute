@@ -1,23 +1,7 @@
 // Advects an ambient speck field each frame: Brownian drift + a global motion vector + the disturbance
 // field, wrapped toroidally within a world region. Driven by SpeckField.cs.
-// STARTER — validate + tune in-editor (Built-in RP compute). Speck layout must match the C# struct:
-// the C# struct: position, velocity, seed, age, lifetime, effectiveVel, heat, paletteIndex,
-// prevPaletteIndex, colorBlend (13 floats).
 #pragma kernel Advect
-
-struct Speck
-{
-    float2 position;
-    float2 velocity;
-    float seed;
-    float age;
-    float lifetime;
-    float2 effectiveVel;
-    float heat;
-    float paletteIndex;
-    float prevPaletteIndex; // the tag colour we're easing away from
-    float colorBlend;       // 0 = fully prev, 1 = fully current
-};
+#include "../Include/Speck.cginc"
 
 RWStructuredBuffer<Speck> _Specks;
 Texture2D<float4> _DisturbanceTex;
@@ -29,6 +13,13 @@ SamplerState sampler_point_clamp;
 
 uint _Count;
 float _DeltaTime;
+struct RewardSweep
+{
+    float4 origin; // origin, impulse, CPU birth count
+    float4 fronts; // previous/current radius of the release and the gold return
+    float4 tint;   // RGB; the first record's w holds the number of active sweeps
+};
+StructuredBuffer<RewardSweep> _Sweeps;
 float _TimeSeconds;
 float2 _MotionDelta;
 float _BrownianStrength;
@@ -80,7 +71,12 @@ void Advect(uint3 id : SV_DispatchThreadID)
 
     // Lifecycle: age, and respawn at a fresh spot/size/lifetime once spent (random appear/disappear).
     s.age += _DeltaTime;
-    if (s.age >= s.lifetime)
+    // Let a spark finish in its reward colour. Exposing its old heat mid-fade would flash
+    // a much larger speck in the last balloon's colour just as the pulse contracts.
+    float3 reward = float3(s.rewardR, s.rewardGB);
+    float strength = RewardStrength(reward);
+    float decay = _DeltaTime * 2.65;
+    if (strength > 0 ? strength <= decay : s.age >= s.lifetime)
     {
         float r = hash11(s.seed + _TimeSeconds + id.x * 0.0017);
         s.position = _RegionMin + float2(hash11(r + 1.3), hash11(r + 5.7)) * _RegionSize;
@@ -89,6 +85,7 @@ void Advect(uint3 id : SV_DispatchThreadID)
         s.lifetime = lerp(_MinLifetime, _MaxLifetime, hash11(r + 9.1));
         s.age = 0.0;
         s.heat = 0.0;
+        reward = 0;
         s.paletteIndex = -1.0;
         s.prevPaletteIndex = -1.0;
         s.colorBlend = 1.0;
@@ -183,6 +180,31 @@ void Advect(uint3 id : SV_DispatchThreadID)
     // (specks part, then ease back) instead of carrying momentum out of the wake.
     float disturbed = step(1e-8, dot(disturbance, disturbance));
     s.velocity *= saturate(1.0 - (drag + disturbanceDamping * disturbed) * _DeltaTime);
+
+    // Fade all channels together so the hue stays fixed and the palette tag survives underneath.
+    reward *= saturate(1 - decay / max(strength, 1e-5));
+    int sweepCount = (int)_Sweeps[0].tint.w;
+    for (int k = 0; k < sweepCount; k++)
+    {
+        RewardSweep wave = _Sweeps[k];
+        float4 fronts = wave.fronts;
+        float2 offset = s.position - wave.origin.xy;
+        float distance = length(offset);
+        float2 dir = offset / max(distance, 1e-5);
+        float2 curl = float2(-dir.y, dir.x);
+        if (distance >= fronts.x && distance < fronts.y)
+        {
+            reward = wave.tint.rgb;
+            s.velocity += (dir + curl * 0.24) * wave.origin.z * (0.65 + s.seed * 0.5);
+        }
+        if (distance >= fronts.z && distance < fronts.w)
+        {
+            reward = wave.tint.rgb;
+            s.velocity += (dir * 0.16 - curl * 0.88) * wave.origin.z;
+        }
+    }
+    s.rewardR = reward.r;
+    s.rewardGB = reward.gb;
 
     // Hard speed cap: a fresh (HDR/unbounded) disturbance stamp can produce a steep gradient that flings a
     // speck past what drag can settle in one frame — it then coasts as a streak once it leaves the stamp's

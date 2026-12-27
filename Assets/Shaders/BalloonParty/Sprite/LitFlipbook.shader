@@ -115,6 +115,7 @@ Shader "BalloonParty/Sprite/LitFlipbook"
             #pragma target 3.5
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
+            #include "../Include/BakedSurface.cginc"
 
             struct appdata_t
             {
@@ -164,14 +165,6 @@ Shader "BalloonParty/Sprite/LitFlipbook"
             float _AmbientHue;
             float _AmbientDimming;
             float _AmbientDesaturation;
-
-            // A step from 0 to 1 as x passes edge: at least softness wide, and never narrower than a screen pixel,
-            // so a hard cel edge doesn't stair-step when the sheet is drawn larger than it was baked.
-            float Step(float x, float edge, float softness)
-            {
-                float width = max(softness, fwidth(x));
-                return smoothstep(edge - width, edge + width, x);
-            }
 
             // Both layers' coverage at uv, 0 to 2, and none outside this fragment's frame (cellMin to cellMax): the
             // frames sit edge to edge, and the rubber of the next one must not cast or glow here.
@@ -236,15 +229,13 @@ Shader "BalloonParty/Sprite/LitFlipbook"
                 // Frames are square, so a frame width each way is the same distance on screen.
                 float2 towardLight = normalize(IN.toLight.xy) * cell;
                 half4 surface = tex2D(_MainTex, uv);
-                float2 nxy = surface.rg * 2.0 - 1.0;
-                float3 normal = float3(nxy, sqrt(saturate(1.0 - dot(nxy, nxy))));
+                float3 normal = BakedNormal(surface.rg);
                 float facing = dot(normal, IN.toLight);
 
-                float tone = lerp(_ShadowTone, lerp(_MidTone, 1.0, Step(facing, _LitEdge, _BandSoftness)),
-                    Step(facing, _ShadowEdge, _BandSoftness));
-                float crease = 1.0 - Step(surface.b, _CreaseEdge, _BandSoftness);
+                float tone = CelTone(facing, _LitEdge, _ShadowEdge, _MidTone, _ShadowTone, _BandSoftness);
+                float crease = 1.0 - CelStep(surface.b, _CreaseEdge, _BandSoftness);
                 tone *= lerp(1.0, _CreaseTone, crease);
-                float highlight = Step(dot(normal, IN.halfway), _HighlightSize, _HighlightSoftness)
+                float highlight = CelStep(dot(normal, IN.halfway), _HighlightSize, _HighlightSoftness)
                     * _Specular * (1.0 - crease);
 
                 // How much rubber lies toward the light (three taps through both layers, 0 to 1), and how much is
@@ -261,7 +252,7 @@ Shader "BalloonParty/Sprite/LitFlipbook"
                 float scatter = (1.0 - toward) * _ScatterRim + lone * _ScatterThin + saturate(-facing) * _Transmission;
                 // Softer than the tone steps: the taps' coverage is the sheet's, filtered up, so a sharp contour of
                 // it shows the texels' kinks as stairs.
-                float glow = Step(scatter, _ScatterEdge, _GlowSoftness) * _Scatter * (1.0 - crease);
+                float glow = CelStep(scatter, _ScatterEdge, _GlowSoftness) * _Scatter * (1.0 - crease);
                 float3 glowColor = saturate(albedo * (albedo + _GlowLift) * (1.0 + _GlowLift));
 
                 // The highlight replaces the colour rather than adding to it, so it reads white, not a paler red.

@@ -27,6 +27,7 @@ namespace BalloonParty.Game.Score
         private readonly IGamePalette _palette;
         private readonly IRetryState _retryState;
         private readonly Dictionary<string, int> _persistentScore = new();
+        private readonly Dictionary<string, int> _lastTrailScore = new();
         private readonly IPublisher<ScorePointsGroupMessage> _scoredPublisher;
         private readonly IPublisher<StreakGrewMessage> _streakGrewPublisher;
         private readonly ColorStreakTracker _streakTracker;
@@ -119,6 +120,7 @@ namespace BalloonParty.Game.Score
             }
 
             _snapCredit = 0;
+            _lastTrailScore.Clear();
 
             foreach (var key in _colorKeys)
             {
@@ -172,7 +174,7 @@ namespace BalloonParty.Game.Score
             }
 
             using var resolvedPool =
-                UnityEngine.Pool.ListPool<(string Color, int Points, int BaseProgress)>.Get(out var resolved);
+                UnityEngine.Pool.ListPool<(string Color, int Points, int LastScore)>.Get(out var resolved);
 
             var streakBefore = streak.CurrentStreak;
             var multiplier = RecordStreakMultiplier(attributions, flags, streak);
@@ -279,9 +281,7 @@ namespace BalloonParty.Game.Score
             return 1;
         }
 
-        // Read off the streak, not the multiplier: night doubles that, and a full colour bar grants no
-        // points while the streak still climbs. Only the shot's own pop can grow it; a colour change that
-        // restarts it lower is not growth.
+        // Night doubles the multiplier without growing the streak. Only the shot's own pop can grow it.
         private void AnnounceStreakGrowth(ColorStreak streak, int before, DamageFlags flags, Vector3 worldPosition)
         {
             var after = streak.CurrentStreak;
@@ -293,13 +293,12 @@ namespace BalloonParty.Game.Score
             _streakGrewPublisher.Publish(new StreakGrewMessage(streak.Owner, streak.LastColor, after, worldPosition));
         }
 
-        // Keeps only what was granted (capped at the level threshold) plus its base for numbering.
         // The attribution contract is ONE entry per colour (see ScoreAttribution's doc): duplicates fan
         // a single pop into multiple same-colour score groups, which starves the shape decomposition —
         // aggregate at the source (ScoreAttributions.AddRandomPerColor) instead.
         private void ResolveAttributions(
             IReadOnlyList<ScoreAttribution> attributions, int multiplier,
-            List<(string Color, int Points, int BaseProgress)> resolved)
+            List<(string Color, int Points, int LastScore)> resolved)
         {
             for (var i = 0; i < attributions.Count; i++)
             {
@@ -312,28 +311,33 @@ namespace BalloonParty.Game.Score
             }
             foreach (var attribution in attributions)
             {
-                var (baseProgress, granted) = _levelProgress.ClaimProgress(attribution.ColorId, attribution.Points * multiplier);
-                if (granted <= 0)
+                var color = attribution.ColorId;
+                var points = attribution.Points * multiplier;
+                if (points <= 0 || string.IsNullOrEmpty(color) || !_persistentScore.ContainsKey(color))
                 {
                     continue;
                 }
 
-                resolved.Add((attribution.ColorId, granted, baseProgress));
+                // Trail IDs must keep advancing even when the colour bar stops. LevelController
+                // clamps the arrival watermark to its own projected progress.
+                var (baseProgress, _) = _levelProgress.ClaimProgress(color, points);
+                var lastScore = Math.Max(baseProgress, _lastTrailScore.GetValueOrDefault(color)) + points;
+                _lastTrailScore[color] = lastScore;
+                resolved.Add((color, points, lastScore));
             }
         }
 
-        // Points are capped at the level threshold, so every point belongs to the current level.
         private void PublishPoints(
-            IReadOnlyList<(string Color, int Points, int BaseProgress)> resolved, int multiplier, Vector3 worldPosition,
+            IReadOnlyList<(string Color, int Points, int LastScore)> resolved, int multiplier, Vector3 worldPosition,
             Vector3 hitDirection)
         {
-            foreach (var (color, points, baseProgress) in resolved)
+            foreach (var (color, points, lastScore) in resolved)
             {
                 _scoredPublisher.Publish(new ScorePointsGroupMessage(
                     color,
                     worldPosition,
                     points,
-                    baseProgress + points,
+                    lastScore,
                     multiplier,
                     hitDirection));
 
@@ -384,6 +388,7 @@ namespace BalloonParty.Game.Score
         // credit the gap so the survivors' arrivals at CompleteAll are absorbed instead of counted twice.
         private void OnLevelUp(ScoreLevelUpMessage msg)
         {
+            _lastTrailScore.Clear();
             _snapCredit += _projectedTotal - _totalScore.Value;
             _totalScore.Value = _projectedTotal;
             _levelStartScore = _projectedTotal;

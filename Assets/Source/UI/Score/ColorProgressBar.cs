@@ -550,11 +550,17 @@ namespace BalloonParty.UI.Score
             }
 
             _animator.SetTrigger(TrailHitTrigger);
-            _targetFill = Mathf.Min(_targetFill + msg.Points, _progressSlider.maxValue);
-            LerpFillTo(_targetFill);
-
             var anchored = RectAnchorMath.WorldToAnchoredPosition((RectTransform)transform, msg.WorldPosition);
             _notices.SpawnPointNotice(anchored, msg.Points);
+
+            // Extra points still get a notice, but only the crossing completes the bar.
+            if (_targetFill >= _progressSlider.maxValue)
+            {
+                return;
+            }
+
+            _targetFill = Mathf.Min(_targetFill + msg.Points, _progressSlider.maxValue);
+            LerpFillTo(_targetFill);
 
             if (_targetFill >= _progressSlider.maxValue)
             {

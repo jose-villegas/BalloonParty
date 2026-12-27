@@ -20,6 +20,13 @@ Shader "BalloonParty/Sprite/NukeBlast"
         _Ragged     ("Ragged", Range(0, 0.5)) = 0.12
         [IntRange] _Flames ("Flames", Range(3, 48)) = 22
 
+        [Header(Shock Smoke)]
+        [NoScaleOffset] _NoiseTex ("Noise (tileable)", 2D) = "grey" {}
+        _WakeWidth ("Smoke Width", Range(0.1, 2)) = 0.94
+        _WakeAlpha ("Smoke Strength", Range(0, 1)) = 0.88
+        _WakeDark ("Shadowed", Color) = (.28,.22,.21,1)
+        _WakeLit ("Lit", Color) = (.99,.93,.84,1)
+
         [Header(Core)]
         // World radius of the white-hot core at the pop, and how fast it fades with the progress.
         _CoreRadius ("Radius", Range(0.1, 4)) = 1.4
@@ -64,11 +71,13 @@ Shader "BalloonParty/Sprite/NukeBlast"
         Pass
         {
             CGPROGRAM
+            #pragma target 3.0
             #pragma vertex vert
             #pragma fragment frag
 
             #include "UnityCG.cginc"
             #include "../Include/MathConst.cginc"
+            #include "../Include/NukeSmoke.cginc"
 
             struct appdata_t
             {
@@ -89,6 +98,9 @@ Shader "BalloonParty/Sprite/NukeBlast"
             float  _RingAlpha;
             float  _Ragged;
             float  _Flames;
+            sampler2D _NoiseTex;
+            float _WakeWidth, _WakeAlpha;
+            half4 _WakeDark, _WakeLit;
             float  _CoreRadius;
             fixed4 _CoreColour;
             float  _CoreFade;
@@ -154,6 +166,13 @@ Shader "BalloonParty/Sprite/NukeBlast"
                 fixed3 colour = ringColour * ringAlpha + _CoreColour.rgb * core + _Scorch.rgb * scorch * (1.0 - ringAlpha)
                               + _FloodColour.rgb * _FloodBoost * flood;
                 float alpha = saturate(ringAlpha + core + scorch + flood);
+                // Composite over the HDR flood so the wake has depth even during the white flash.
+                float2 wake = NukeWake(_NoiseTex, IN.offset, radius, behind,
+                    min(_WakeWidth, radius * .5), _Progress * 2.4);
+                float opacity = wake.x * _WakeAlpha * smoothstep(.2, 1.2, radius);
+                float3 smoke = lerp(_WakeDark.rgb, _WakeLit.rgb, wake.y) + _RingCool.rgb * ring;
+                colour = lerp(colour, smoke, opacity);
+                alpha += (1 - alpha) * opacity;
                 return fixed4(colour * inside * fade, alpha * inside * fade);
             }
             ENDCG

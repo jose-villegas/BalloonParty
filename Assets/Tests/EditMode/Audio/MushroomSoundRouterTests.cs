@@ -22,6 +22,7 @@ namespace BalloonParty.Tests.Audio
         private static readonly Vector3 Point = new(1f, 2f, 0f);
 
         private ISoundPlayer _player;
+        private IProjectileModel _ball;
         private IMessageHandler<MushroomBouncedMessage> _bounced;
         private IMessageHandler<MushroomLanceMessage> _lance;
         private IMessageHandler<MushroomCutMessage> _cut;
@@ -31,7 +32,10 @@ namespace BalloonParty.Tests.Audio
         public void SetUp()
         {
             _player = Substitute.For<ISoundPlayer>();
-            _router = new MushroomSoundRouter(_player,
+            _ball = Substitute.For<IProjectileModel>();
+            var focus = new ShotFocus(() => 0f);
+            focus.Fire(_ball);
+            _router = new MushroomSoundRouter(_player, focus,
                 CaptureSubscriber<MushroomBouncedMessage>(h => _bounced = h),
                 CaptureSubscriber<MushroomLanceMessage>(h => _lance = h),
                 CaptureSubscriber<MushroomCutMessage>(h => _cut = h));
@@ -205,7 +209,7 @@ namespace BalloonParty.Tests.Audio
         private void Bounce(int count)
         {
             _bounced.Handle(new MushroomBouncedMessage(
-                Substitute.For<IProjectileModel>(), new Vector2Int(2, 4), 0, Point, Vector2.up, 9.87f, count,
+                _ball, new Vector2Int(2, 4), 0, Point, Vector2.up, 9.87f, count,
                 MushroomReward.None));
         }
 

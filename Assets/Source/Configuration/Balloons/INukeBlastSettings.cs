@@ -68,6 +68,8 @@ namespace BalloonParty.Configuration.Balloons
         /// <summary>Seconds the cloud takes to rise, cool and erode away.</summary>
         float CloudSeconds { get; }
 
+        int Embers { get; }
+
         /// <summary>Half the side of the cloud's square quad around the blast, in world units.</summary>
         float CloudReach { get; }
 

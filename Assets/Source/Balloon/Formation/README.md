@@ -36,6 +36,7 @@ biggest group, every other tough falls in behind its tail, and it walks through 
 | `TurnArc` | The glide of a move that turns round a pivot, pure: the points of its arc, and how long the arc is |
 | `FormationPlanner` | Pure planning. For one shape it lists every spot on the board where the shape fits, works out how far the members would travel to fill it, and picks at random among the few cheapest spots. It then says which member goes to which slot. It reads the grid but never changes it. `TryPlanPart` plans one part of a template this way, for exactly the part's count: clear of what the parts before it hold (`TemplateLayout`), with the slots its unbreakables can't fill left to be called. |
 | `FormationTube` | A tube's geometry, pure: its two lines from an anchor along a direction, and its middle line. For a spinning tube: the anchor that puts the middle line's middle slot on a centre (`AnchorAbout`), whether it can turn all the way round that centre (`TurnsAbout`), the longest length (`MostSpinningLength`, 4) and how far out its walls stand (`SpinReach`, 2) |
+| `TubeWalls` | Which outline each slot of a planned template's tubes glows in: a wall is a chain of neighbouring slots, followed through every tube joined to the first and the corners where they bend. `TemplateApplier` gives it to the members (`IWriteableFormationMember.SetOutlineId`) |
 | `SnakeDealer` | Pure: deals a snakes-only template (the meadow's) from the snakes walking, longest to longest, a long snake's tail left behind turned round, a short one grown on from its tail by leftovers and then calls; `TemplateSelector` uses it for every such template |
 | `TemplateSelector` | Picks the next template from the catalog (`IUnbreakableFormationSettings.Templates`) for a `TemplateQuery`, and plans each of its parts into a `TemplatePlan` (one `PartPlan` each). A tunnel whose joins find no room is retried with its first tube on the next spot, up to 16 spots past the cheapest. See "Templates" below |
 | `TemplateLayout` | What the parts planned so far hold and keep clear, for the next part. It remembers the direction of the last tube (`LastTubeDirection`), so a joined tube is never one that runs straight on |
@@ -529,7 +530,8 @@ item, and a ring's members, and a spinner's outer members, head along their arcs
 match. All the blue comes from the palette's `UnbreakableFormation` entry. See `Balloon/Type/README.md`.
 
 Under the members, on the ground, a blue ring of light circles each one, and neighbouring rings join into
-one outline the way metaballs do. A member standing in its formation, or stepping or turning with it, has its
+one outline the way metaballs do. A tube has an outline for each of its two walls, and in a tunnel made of
+several tubes each wall is still one outline from end to end, round every bend. A member standing in its formation, or stepping or turning with it, has its
 whole ring, whatever the formation and however few or far its fellows: the last one left of a wide spinner
 glows like any other. While a member is still gliding in, its ring lights as it draws close to a fellow member: none
 while the nearest is past `FadeDistance` (2.2 world units), full at `FullDistance` (0.8, about one slot
@@ -550,13 +552,15 @@ each frame round the glowing members, so the shader only runs where the light ca
 member glows. Each `UnbreakableFormationLook` registers in `FormationGlowSources` from its bind to its
 despawn, each spawn its own entry, so a pooled look spawning again never takes over its old ring.
 `FormationGlowField` keeps the rings from frame to frame: which are connected, how brightly they glow and
-how far each has dissolved (at most 24 drawn, the shader's array), and which formation each belongs to
-(`IFormationMember.FormationId`, which `UnbreakableFormationService` gives every member of a formation and
-which a ring keeps after its member has left or popped). The shader sums a smooth falloff round the members
-of one formation at a time and draws the ring where that sum crosses the
+how far each has dissolved (at most 24 drawn, the shader's array), and which formation and which outline each
+belongs to (`IFormationMember.FormationId` and `OutlineId`, which `UnbreakableFormationService` gives every
+member of a formation and which a ring keeps after its member has left or popped). The two are the same but in
+a tube, where `TubeWalls` gives each wall an outline of its own and runs it on through the tubes joined to it.
+The shader sums a smooth falloff round the members
+of one outline at a time and draws the ring where that sum crosses the
 level a lone member's would at `RingRadius`, at a constant width, with a faint fill inside. The field
-writes a formation's rings next to each other, which is how the shader knows where one formation's sum ends
-and the next begins; where two formations' light overlaps, the brighter shows. A dissolving
+writes an outline's rings next to each other, which is how the shader knows where one outline's sum ends
+and the next begins; where two outlines' light overlaps, the brighter shows. A dissolving
 ring adds less to that sum as it goes, down to only the threshold, which is what draws it back into its
 member, and the noise eats its light as far as the dissolving rings' share of the sum. The light is
 additive and HDR (`HdrBoost`, 2.5 over the palette blue), so it blooms. It sorts under the balloons
@@ -564,9 +568,11 @@ additive and HDR (`HdrBoost`, 2.5 over the palette blue), so it blooms. It sorts
 The GI capture (`SceneCapture`) draws it too, so the rings are in the colour the GI smear
 bounces and their light spreads over the ground beside them. The shader writes colour only, so a ring
 adds no coverage to the capture and casts no shadow. The capture is 8 bits, so the ring's HDR blue clamps
-there toward cyan. Rings join only with the rings of their own formation: two formations standing side by
+there toward cyan. Rings join only with the rings of their own outline: two formations standing side by
 side keep an outline each, crossing where they overlap, so each reads as the unit it moves as (the owner's
-ask, 2026-11-19; before it, every ring in reach joined and a stack of formations read as one wall). A
+ask, 2026-11-19; before it, every ring in reach joined and a stack of formations read as one wall). The tubes
+of a joined tunnel are a formation each, but a wall of it reads as one unit (the owner's ask, 2026-12-25), so
+its rings share an outline across them; the two walls never join, not even while a spinning tube turns. A
 member gliding in is likewise lit by its nearest fellow of its own formation. The
 settings are `IFormationGlowSettings`, `BalloonsConfiguration`'s "Formation Glow".
 
@@ -599,7 +605,8 @@ long formation, so `FormationGlowBeams` puts the rings of one formation that joi
 closer than `FormationGlowField.JoinDistance`, about 1.1) in one group, chains included, so two formations
 light apart, as their outlines stay apart. Each group casts one capsule light between its two members furthest
 apart: exact for a line or a diagonal, close for a ring round an item or a bent snake. At most 8 groups
-cast one. A covered balloon's ring is in its cover's group: it stands in the middle, so the capsule's ends
+cast one. A tunnel's tubes light apart too, though their walls share outlines: each straight run casts its own
+capsule, so the light follows the bend. A covered balloon's ring is in its cover's group: it stands in the middle, so the capsule's ends
 are still two members, and a cover down to two members either side of it stays one group through it. The light's strength is `LightIntensity` (0.6) times the group's average of brightness times
 presence, so it rises as members draw close and falls away with a dissolving ring. It reaches
 `LightRadius` (1.43) from that line and falls off by `LightFalloffPower` (2). A light is registered only

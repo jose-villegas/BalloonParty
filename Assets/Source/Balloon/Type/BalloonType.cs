@@ -12,7 +12,7 @@ namespace BalloonParty.Balloon.Type
         Unbreakable,
         BubbleCluster,
 
-        // Same as Simple — distinct IDs so the level-range type gate can withhold each skin independently.
+        // Retired spawn types. Keep their telemetry IDs and old stage recipes readable.
         SimpleSilver,
         SimpleGold,
 
@@ -29,6 +29,7 @@ namespace BalloonParty.Balloon.Type
         Disco,
 
         // PLAN-NukeBalloon: a lead-plated reward balloon whose pop clears the board.
-        Nuke
+        Nuke,
+        LuckyWrap
     }
 }

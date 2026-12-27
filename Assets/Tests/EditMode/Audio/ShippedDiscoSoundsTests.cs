@@ -49,7 +49,10 @@ namespace BalloonParty.Tests.Audio
             for (var degree = 0; degree <= DiscoSoundRouter.ScaleDegrees; degree++)
             {
                 var context = new PickContext(degree, currentSemitone: 0, burstIndex: 0, normalizedPan: 0f);
-                var semitone = picker.Pick(id, entry, in context).MelodicSemitone;
+                var pick = picker.Pick(id, entry, in context);
+                var playback = picker.ForSource(pick, entry.MelodicMode, DiscoSoundRouter.GlissandoSemitoneOffset, 1f);
+                var semitone = playback.MelodicSemitone;
+                Assert.That(playback.Pitch, Is.InRange(0.5f, 2f));
                 Assert.Greater(semitone, previous, $"{id} degree {degree} should sit above degree {degree - 1}");
                 if (degree == 0)
                 {

@@ -20,7 +20,26 @@ Camera and screen-adaptation logic.
 | `EffectsClearingStamper` / `ClearingView` | Pure: one stamp per ball in flight, in mask UV (`ClearingView` maps world to the main camera's viewport and world lengths to fractions of its height). A capsule from last frame's position, a disc for a ball not stamped last frame. At most `MaxStamps` (8, the shader's array), the ones nearest the centre winning. Covered by `Tests/EditMode/Display/EffectsClearingStamperTests` |
 | `CameraBackgroundTint` | `[ExecuteAlways]` MonoBehaviour on the persistent camera — the scene light's diffuse term for the camera's solid clear colour (the `Sprite/Diffuse` response applied to the background). Owns the AUTHORED base colour so the multiply can never compound (`camera.backgroundColor` becomes derived state; `Reset()` adopts the camera's current colour, so adding it is visually a no-op). `Light Influence` eases unlit↔fully lit. Reads colour/intensity from `ISceneLightRuntime` (injected by VContainer) — the live ambient value, which a later night-mode phase can animate at runtime, not just static config. Applied once in `OnEnable` in play mode; the editor additionally keeps re-applying every `Update` (guarded to edit mode, i.e. `!Application.isPlaying`), so inspector tweaks to the base colour, light influence, or the light settings asset still preview live; in edit mode (no DI) falls back to neutral white |
 
+### Lens reflection
+
+`EffectsMapComposite` treats the flying shot's lens as a shallow paraboloid, 45% of its radius
+high. The sun sets the glint's direction and colour. A low elevation moves it away from the pencil,
+and a narrow falloff along the light direction keeps it thin as it moves around the dome.
+The Fresnel falloff uses the range of view angles on this shallow cap. The centre stays
+clear, and the rim reflects a little cool sky and more light on the sunward side.
+`LensHighlight` scales both reflections. Refraction and dispersion use the original mask slope.
+
 ## What the game gives the light
+
+`RingLight` registers one circular light with Bounce Light 2D. The game's `Display/FieldAccumulate`
+shader reads a negative end radius as the ring's half-width and uses the start radius for the outer
+extent, so the package can cull it normally. Both accumulation passes measure distance to the rim.
+The existing gradient pass points receivers towards that rim from either side. As with a beam, the
+caller disposes the registration when the effect ends. Lucky Wrap uses an untagged tint for this light.
+Disco can split that single light into beads: the unused endpoint encodes their count in sixteenths
+of a half-width. Only one Disco wave runs at once. Its `_DiscoTrail` gives the field and the visible
+disc the same spiral pitch, period growth and trail length in half-width units. Both evaluate the
+path at the current radius for the heads and at smaller radii for the fading trails.
 
 The light is a package, [Bounce Light 2D](https://github.com/jose-villegas/bounce-light-2d), and knows nothing of the game. Its [documentation](https://github.com/jose-villegas/bounce-light-2d/blob/main/Documentation~/index.md) covers the lights, the
 shader functions and the hooks. The game hands it plain values:

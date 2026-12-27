@@ -69,7 +69,10 @@ namespace BalloonParty.Configuration.Balloons
 
         IRewardBalloonSettings RewardBalloons { get; }
 
+        GoldenSpiralSettings GoldenSpiral { get; }
         IDiscoWaveSettings DiscoWave { get; }
+        HeartPulseSettings HeartPulse { get; }
+        ILuckyWrapSettings LuckyWrap { get; }
 
         INukeOddsSettings NukeOdds { get; }
 

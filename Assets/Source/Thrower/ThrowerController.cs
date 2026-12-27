@@ -485,6 +485,7 @@ namespace BalloonParty.Thrower
                     view.Model.IsFree = false;
                     _loadedView = view;
                     _loadedProjectile = view.Model;
+                    _view.SetMuzzleContact(_reload.SlidePosition);
                     _registry.Unlaunch(view.Model);
                 }
                 else
@@ -616,6 +617,7 @@ namespace BalloonParty.Thrower
         {
             _loadedProjectile = null;
             _loadedView = null;
+            _view.SetMuzzleContact(0f);
         }
 
         private int IndexOfInFlight(IProjectileModel projectile)
@@ -770,8 +772,10 @@ namespace BalloonParty.Thrower
             // Only a lance waits for the light: an ordinary ball loaded while one still falls isn't the one it announces.
             var lightSeconds = _loadedProjectile.IsPiercing.Value ? _view.SnipeLightSecondsLeft : 0f;
             _reload.Advance(Time.deltaTime, _inFlight.Count, lightSeconds);
+            var slide = _reload.SlidePosition;
+            _view.SetMuzzleContact(slide);
             _loadedView.transform.position =
-                Vector3.Lerp(_view.Position, _view.SpawnPointPosition, _reload.SlidePosition);
+                Vector3.Lerp(_view.Position, _view.SpawnPointPosition, slide);
             _loadedView.transform.rotation = _view.Rotation;
             _loadedProjectile.Direction = _direction;
         }

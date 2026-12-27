@@ -16,6 +16,7 @@ namespace BalloonParty.Audio.Routing
     internal sealed class ItemSoundRouter : IStartable, IDisposable
     {
         private readonly ISoundPlayer _player;
+        private readonly ShotFocus _focus;
         private readonly ISubscriber<ItemActivatedMessage> _itemActivatedSubscriber;
         private readonly ISubscriber<OverflowHeartRequestedMessage> _overflowHeartSubscriber;
         private readonly ISubscriber<ProjectileLoadedMessage> _loadedSubscriber;
@@ -34,9 +35,10 @@ namespace BalloonParty.Audio.Routing
             ISubscriber<ItemActivatedMessage> itemActivatedSubscriber,
             ISubscriber<OverflowHeartRequestedMessage> overflowHeartSubscriber,
             ISubscriber<ProjectileLoadedMessage> loadedSubscriber,
-            IProjectileRegistry projectiles)
+            IProjectileRegistry projectiles, ShotFocus focus)
         {
             _player = player;
+            _focus = focus;
             _itemActivatedSubscriber = itemActivatedSubscriber;
             _overflowHeartSubscriber = overflowHeartSubscriber;
             _loadedSubscriber = loadedSubscriber;
@@ -92,7 +94,8 @@ namespace BalloonParty.Audio.Routing
             }
 
             var pickups = NextPickupIndex(message.Projectile);
-            _player.Play(id, null, semitoneOffset: pickups * MusicalPitchExtensions.WholeToneSemitones);
+            _player.Play(id, null, semitoneOffset: pickups * MusicalPitchExtensions.WholeToneSemitones,
+                background: !_focus.IsOpening(message.Projectile));
         }
 
         // A ball the registry no longer tracks (retired before its item fired a frame later) shares the

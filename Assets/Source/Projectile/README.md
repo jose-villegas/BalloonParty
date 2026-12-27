@@ -2,6 +2,25 @@
 
 The projectile is the ball fired by the thrower. It travels in a straight line, bounces off walls, and pops balloons on contact.
 
+## Pencil art
+
+`Body/Pen` and `Body/PenTip` use the same centred frame, baked from a hexagonal pencil by
+`Tools/art/cannon/bake.py`. They draw at orders 6 and 7 between the two barrel layers.
+`Sprite/LitSurface` lights the baked normals as the shot turns. `Pen` colours the lacquer
+with its golden-yellow renderer tint and the sharpened wood with `Pencil.mat`'s base colour.
+The point starts white and belongs to `ProjectileView._glowRenderers`. Its
+`SpriteColorableRenderer` keeps its own alpha, so it stays visible while loaded,
+as it fades to Sparks on launch, takes a popped balloon's colour or cycles through
+the palette with the rainbow buff. Pooling resets the tint to white. `PencilTip.mat`
+boosts the lit RGB for bloom without changing the renderer tint or the shot's field light.
+As the point takes on colour the shader increases saturation and eases from the white
+boost to a lower HDR peak so the tonemapper keeps the pickup vivid. The contact shadow
+at the base of a loaded pencil belongs to the thrower.
+
+Rebuild `Projectile_Combined` and `Projectile_Shadow` with the same Blender command.
+The shield pickup and counter need the neutral pencil and its soft silhouette. Flattening
+the gameplay sprite RGB with `SpriteLayerCombiner` would put normal data in the icon.
+
 ## Gameplay
 
 Each shot starts loaded on the thrower. When fired it moves freely across the screen, reflecting off the top, left, and right boundaries. Each bounce costs one shield. When shields are exhausted the projectile is destroyed, the grid rebalances, and the thrower reloads.
@@ -24,7 +43,7 @@ Sweep reuses Cruise's `SpeedGainPerTap` value, the same tap-beat easing, and the
 - **Unarmed** taps play the **beat**: the shot dips to a standstill and winds back up to the new target (`CruiseTapCurve` / `CruiseTapEaseDuration`). That dip is how earning a tap reads, and it's deliberate.
 - **Armed** taps play the **ramp** instead (`PierceArmRampCurve` / `PierceArmRampDuration`): the shot accelerates into the new target from the speed it is already travelling, no dip. The arming tap is the first of these; each later one simply re-anchors the ramp. Dipping an armed lance to a standstill every bounce reads as a hitch, not as power.
 
-Each earned rung also fires `SpeedTapMintedMessage` (wall contact + the running tap count), which `CombatSoundRouter` plays as `GameSoundId.SpeedTap`. Authored as `MelodicMode.ScaleWalkUp`, the tap count *is* the scale degree, so the ladder is audible as a rising figure that restarts at the root with each new shot. The view publishes it by comparing the tap count across the whole wall-hit resolution, since the cruise tap is minted inside `Step` and the sweep tap after it returns — one message per rung either way, guaranteed by the per-wall mint guard.
+Each earned rung fires `SpeedTapMintedMessage` (wall contact + the running tap count). The first tap during a new shot's opening can play `GameSoundId.SpeedTap`, a short rush of air. The wind loop tracks cruise speed after that. The view compares the tap count across the whole wall-hit resolution, since the cruise tap is minted inside `Step` and the sweep tap after it returns. The per-wall mint guard guarantees one message per rung.
 
 Both are the same transition with different anchors (see the unified model below). On the solver's event timeline a ramp is a pure time cost, scaled by the speed gap it still has to close (`ShotCruiseConfig.ArmRampLagSeconds`).
 

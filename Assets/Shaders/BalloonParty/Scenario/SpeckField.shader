@@ -44,19 +44,7 @@ Shader "BalloonParty/Scenario/SpeckField"
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
 
-            struct Speck
-            {
-                float2 position;
-                float2 velocity;
-                float seed;
-                float age;
-                float lifetime;
-                float2 effectiveVel;
-                float heat;
-                float paletteIndex;
-                float prevPaletteIndex;
-                float colorBlend;
-            };
+            #include "../Include/Speck.cginc"
 
             StructuredBuffer<Speck> _Specks;
             sampler2D _MainTex;
@@ -97,7 +85,7 @@ Shader "BalloonParty/Scenario/SpeckField"
                 float  prevPaletteIndex : TEXCOORD4;
                 float  colorBlend : TEXCOORD5;
                 float4 lightData : TEXCOORD6;   // .rgb = light color, .a = brightness
-                float  lightInfluence : TEXCOORD7;
+                float4 lightAndReward : TEXCOORD7;
             };
 
             // Two triangles → a unit quad centered on the origin, in [-0.5, 0.5].
@@ -185,7 +173,9 @@ Shader "BalloonParty/Scenario/SpeckField"
                 float lifeT = s.lifetime > 0.0 ? saturate(s.age / s.lifetime) : 1.0;
                 float fadeIn = lFadeIn > 0.0 ? saturate(lifeT / lFadeIn) : 1.0;
                 float fadeOut = lFadeOut > 0.0 ? saturate((1.0 - lifeT) / lFadeOut) : 1.0;
-                float fade = fadeIn * fadeOut;
+                float3 reward = float3(s.rewardR, s.rewardGB);
+                float strength = RewardStrength(reward);
+                float fade = strength > 0 ? smoothstep(0, .8, strength) : fadeIn * fadeOut;
 
                 // Scale pulse over the speck's OWN life (age/lifetime), not global time — so nudging the rate
                 // via the per-colour heat blend can't swing a huge phase (the old sin(bigTime*speed) flicker),
@@ -206,7 +196,9 @@ Shader "BalloonParty/Scenario/SpeckField"
                     scaleT = u < hold ? 1.0 : 0.5 + 0.5 * cos(6.2831853 * (u - hold) / max(1.0 - hold, 1e-4));
                 }
                 float baseScale = lerp(lMinScale, lMaxScale, scaleT);
-                float size = lSize * baseScale * fade;
+                // A hot spark profile can be as wide as the balloon. Keep the wave a fine spray.
+                float rewardWeight = strength > 0 ? 1 : 0;
+                float size = lerp(lSize * baseScale, .036 + .049 * s.seed, rewardWeight) * fade;
 
                 // Trail: stretch the quad along the speck's motion, scaled by speed (capped by trailMax).
                 // Below a tiny speed it stays a round dot (velocity direction is undefined there).
@@ -217,6 +209,7 @@ Shader "BalloonParty/Scenario/SpeckField"
                 {
                     along = s.effectiveVel / speed;
                     length2 = size + min(speed * lTrailLength, lTrailMax);
+                    length2 = lerp(length2, size + min(speed * .055, .15), rewardWeight);
                 }
                 float2 across = float2(along.y, -along.x);
 
@@ -233,7 +226,7 @@ Shader "BalloonParty/Scenario/SpeckField"
                 o.prevPaletteIndex = s.prevPaletteIndex;
                 o.colorBlend = s.colorBlend;
                 o.lightData = float4(lightColor, localBoost);
-                o.lightInfluence = lightInfluence;
+                o.lightAndReward = float4(lightInfluence, reward);
                 return o;
             }
 
@@ -263,7 +256,7 @@ Shader "BalloonParty/Scenario/SpeckField"
                 // Local light suppresses heat's color — when a nearby light is present, the
                 // light's palette color takes priority over the disturbance tint. Opacity still
                 // tracks raw heat so the speck remains visible while disturbed.
-                float effectiveHeat = heat * saturate(1.0 - local * i.lightInfluence);
+                float effectiveHeat = heat * saturate(1.0 - local * i.lightAndReward.x);
                 col.rgb = lerp(col.rgb, target.rgb, effectiveHeat);
                 col.a = lerp(col.a, tex.a * target.a, heat);
 
@@ -274,8 +267,15 @@ Shader "BalloonParty/Scenario/SpeckField"
                 // palette's authored hue is preserved without over-exposure clipping to white.
                 float3 lightColor = i.lightData.rgb;
                 float ambient = SceneLightAmbientMagnitude();
-                float3 litColor = lerp(col.rgb * ambient, lightColor, saturate(local * i.lightInfluence));
-                col.rgb = lerp(col.rgb, litColor, saturate(i.lightInfluence));
+                float3 litColor = lerp(col.rgb * ambient, lightColor, saturate(local * i.lightAndReward.x));
+                col.rgb = lerp(col.rgb, litColor, saturate(i.lightAndReward.x));
+                float3 reward = i.lightAndReward.yzw;
+                float strength = RewardStrength(reward);
+                float3 spark = reward * (1.47 / max(strength, 1e-5));
+                if (strength > 0)
+                {
+                    col = float4(spark, tex.a);
+                }
 
                 col.a *= i.alpha;
                 return col;

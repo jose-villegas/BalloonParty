@@ -30,6 +30,7 @@ namespace BalloonParty.Tests.PlayMode
         private PoolManager _poolManager;
         private SoundBankConfiguration _bank;
         private SfxService _service;
+        private float _now;
 
         [SetUp]
         public void SetUp()
@@ -60,7 +61,8 @@ namespace BalloonParty.Tests.PlayMode
             var flightConfig = new StubFlightConfig(new Vector4(5f, 5f, -5f, -5f));
 
             var limiter = new VoiceLimiter(_bank.GlobalVoiceCap);
-            var throttle = new SfxThrottleGate(() => 0f, coalesceWindowSeconds: 1f, maxBurstPerWindow: 10);
+            _now = 0f;
+            var throttle = new SfxThrottleGate(() => _now, coalesceWindowSeconds: 1f, maxBurstPerWindow: 10);
             var picker = new VariationPicker(new System.Random(1), Array.Empty<int>(), melodicRootSemitone: 0);
 
             _service = new SfxService(_bank, _poolManager, new NullAudioMixerRouter(), flightConfig, limiter,
@@ -84,7 +86,10 @@ namespace BalloonParty.Tests.PlayMode
         {
             var staleHandle = _service.Play(GameSoundId.BalloonPop, null);
             // GlobalVoiceCap=1 and MaxConcurrentVoices=1 force this second Play to steal slot 0 in place.
+            _now = 0.06f;
             var currentHandle = _service.Play(GameSoundId.BalloonPop, null);
+            Assert.IsTrue(currentHandle.IsValid);
+            Assert.AreNotEqual(staleHandle.Generation, currentHandle.Generation);
 
             _service.Stop(staleHandle);
 
@@ -99,13 +104,33 @@ namespace BalloonParty.Tests.PlayMode
         public void Stop_CurrentHandleAfterSlotSteal_StillStopsIt()
         {
             _service.Play(GameSoundId.BalloonPop, null);
+            _now = 0.06f;
             var currentHandle = _service.Play(GameSoundId.BalloonPop, null);
+            Assert.IsTrue(currentHandle.IsValid);
 
             _service.Stop(currentHandle);
 
             var slot = GetSlot(currentHandle.VoiceId);
             Assert.IsNull(GetSlotField(slot, "Voice"),
                 "Stop(current handle) should still release the voice it legitimately owns.");
+        }
+
+        [Test]
+        public void RapidPop_ReturnsTheMaterialVoiceWithoutAllocatingAnotherNote()
+        {
+            Assert.IsTrue(_bank.TryGet(GameSoundId.BalloonPop, out var entry));
+            var first = _service.Play(GameSoundId.BalloonPop, null);
+            var layer = new SfxLayerEntry();
+            SetField(layer, "_clips", new[] { _clip });
+            SetField(layer, "_ignoreShotOffset", true);
+            SetField(entry, "_layers", new[] { layer });
+
+            _now = 0.06f;
+            var second = _service.Play(GameSoundId.BalloonPop, null, semitoneOffset: 12);
+
+            Assert.IsTrue(_service.IsAlive(second));
+            Assert.AreEqual(first.Generation + 1, second.Generation);
+            Assert.AreEqual(false, GetSlotField(GetSlot(second.VoiceId), "IsBackingNote"));
         }
 
         private object GetSlot(int voiceId)

@@ -10,8 +10,8 @@ Shader "BalloonParty/Display/EffectsMapComposite"
     // split a little by colour at the steep rim, and fade under the glass by the clearing strength. A glint on
     // the dome is added light, so it shows over the board too. Its highlight is the scene's light on the
     // glass (SceneLight.cginc): it sits on the side of the dome the light comes from, and takes the light's
-    // colour and strength, so it dims and tints with the time of day. The rim stays as bright as it is
-    // authored: it is what shows where the glass is, at night too.
+    // colour and strength, so it dims and tints with the time of day. The glass also reflects a little
+    // sky at grazing angles so its edge is still visible at night.
     Properties
     {
         [NoScaleOffset] _EffectsMapTex ("Effects Map", 2D) = "black" {}
@@ -40,9 +40,12 @@ Shader "BalloonParty/Display/EffectsMapComposite"
             #include "UnityCG.cginc"
             #include "../Include/SceneLight.cginc"
 
-            // How far the glint's light leans along the screen (toward the scene's light) and toward the viewer.
-            #define GLINT_LIGHT_PLANAR 0.75
-            #define GLINT_LIGHT_TOWARD_VIEWER 0.66
+            // The mask is a paraboloid, with slope measured in radii. A shallow cap keeps
+            // the sides facing the viewer and puts the reflection out toward the rim.
+            #define DOME_HEIGHT_OVER_RADIUS 0.45
+            // A low light, about 24 degrees above the board.
+            #define GLINT_LIGHT_PLANAR 0.916515
+            #define GLINT_LIGHT_TOWARD_VIEWER 0.4
 
             sampler2D _EffectsMapTex;
 
@@ -129,14 +132,28 @@ Shader "BalloonParty/Display/EffectsMapComposite"
                 // plus a thin bright rim where the glass is steepest. The highlight's light is the scene's: from
                 // its direction on the screen, leaning toward the viewer.
                 float glass = smoothstep(0.0, 0.04, mask);
-                float3 normal = normalize(float3(-slope, 0.7));
-                float3 light = float3(SceneLightDirection() * GLINT_LIGHT_PLANAR, GLINT_LIGHT_TOWARD_VIEWER);
-                float mirror = pow(saturate(dot(reflect(float3(0, 0, -1), normal), light)), 24.0);
-                float rim = pow(saturate(length(slope)), 4.0) * 0.35;
-
-                // The reflected highlight has the light's colour and no more than its strength; the rim keeps
-                // its own, so the dome's outline doesn't fade with the day.
-                half3 glint = (mirror * SceneLightTint() + rim) * (_EffectsClearLens.w * glass);
+                float3 normal = normalize(float3(-slope * (2.0 * DOME_HEIGHT_OVER_RADIUS), 1.0));
+                float2 direction = SceneLightDirection();
+                float3 light = float3(direction * GLINT_LIGHT_PLANAR, GLINT_LIGHT_TOWARD_VIEWER);
+                // A short glint tangent to the dome. Keep it especially narrow along the
+                // light direction so the reflection stays clear of the pencil point.
+                float3 reflected = reflect(float3(0, 0, -1), normal);
+                float3 delta = reflected - light;
+                float radial = dot(delta.xy, direction);
+                float mirror = exp2(-128.0 * dot(delta, delta) - 2048.0 * (radial * radial + delta.z * delta.z));
+                // Where a slope tap leaves the mask the normal turns back, which would
+                // produce a second reflection at the edge of the glass.
+                float inside = min(min(right.x, left.x), min(up.x, down.x));
+                mirror *= smoothstep(0.0, 0.1, inside);
+                // This shallow lens never reaches a grazing angle. Fit Schlick's falloff to
+                // the cap's range of view angles, leaving the centre clear over the shot.
+                const float edgeCos = rsqrt(1.0 + 4.0 * DOME_HEIGHT_OVER_RADIUS * DOME_HEIGHT_OVER_RADIUS);
+                float grazing = saturate((1.0 - normal.z) / (1.0 - edgeCos));
+                float fresnel = pow(grazing, 5.0);
+                float sunward = saturate(dot(reflected.xy, direction));
+                half3 sun = SceneLightTint();
+                half3 sky = half3(0.10, 0.13, 0.16) + sun * (0.25 * sunward);
+                half3 glint = (mirror * sun + fresnel * sky) * (_EffectsClearLens.w * glass);
 
                 half4 result = effects * fade;
                 result.rgb += glint;
