@@ -18,11 +18,11 @@ namespace BalloonParty.Game.Run
         internal static readonly SaveType<RunRecord> Best = BestNamed("best");
 
         /// <summary>
-        ///     Of the snapshot's version, so a run saved by a newer game is left for that game. Raising it needs a
-        ///     step (<c>Upgrade</c>), or every run saved before is unreadable.
+        ///     Of the snapshot's version: a run of another one can't be played on, and the game starts clean.
         /// </summary>
         internal static readonly SaveType<SavedRun> Run =
-            new SaveType<SavedRun>("run", RunSnapshot.CurrentVersion).Check(FindProblem);
+            new SaveType<SavedRun>("run", RunSnapshot.CurrentVersion)
+                .Check(run => RunSnapshot.TryParse(run.Json, out _) ? null : "It holds no run that can be played");
 
         /// <summary>
         ///     Files on the device. While the editor runs tests nothing outlives the game, so one that loads the real
@@ -65,13 +65,6 @@ namespace BalloonParty.Game.Run
         {
             Answer((Task)asked);
             return asked.Result;
-        }
-
-        private static string FindProblem(SavedRun run)
-        {
-            return run.Json == null || (run.Json.Length > 0 && !RunSnapshot.TryParse(run.Json, out _))
-                ? "It holds no run that can be played"
-                : null;
         }
 
         // Waiting here for a store that answers later would hang the game for good.

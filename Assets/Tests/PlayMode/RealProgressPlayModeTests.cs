@@ -21,7 +21,6 @@ namespace BalloonParty.Tests.PlayMode
         {
             var level = PlayerPrefs.GetInt(RunMeta.BestLevelKey, -1);
             var score = PlayerPrefs.GetInt(RunMeta.BestScoreKey, -1);
-            var run = PlayerPrefs.GetString(RunSave.Key, null);
             var clock = PlayerPrefs.GetString(PlayerPrefsRunClockStore.Key, null);
             var saves = ReadRealSaves();
             yield return LoadGameScene();
@@ -38,13 +37,12 @@ namespace BalloonParty.Tests.PlayMode
             Resolve<IRunClockStore>().Write(1, 2d);
 
             Assert.AreEqual(newLevel, prefs.GetInt(RunMeta.BestLevelKey));
-            Assert.IsTrue(prefs.HasKey(RunSave.Key));
+            Assert.IsTrue(Resolve<IRunSave>().TryLoad(out _));
             Assert.AreEqual("1:2", prefs.GetString(PlayerPrefsRunClockStore.Key));
             Resolve<IRunSave>().Clear();
 
             Assert.AreEqual(level, PlayerPrefs.GetInt(RunMeta.BestLevelKey, -1));
             Assert.AreEqual(score, PlayerPrefs.GetInt(RunMeta.BestScoreKey, -1));
-            Assert.AreEqual(run, PlayerPrefs.GetString(RunSave.Key, null));
             Assert.AreEqual(clock, PlayerPrefs.GetString(PlayerPrefsRunClockStore.Key, null));
             CollectionAssert.AreEqual(saves, ReadRealSaves());
         }

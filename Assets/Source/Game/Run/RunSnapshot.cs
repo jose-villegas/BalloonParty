@@ -14,7 +14,7 @@ namespace BalloonParty.Game.Run
     [Serializable]
     internal sealed class RunSnapshot
     {
-        // Bump when a field changes meaning or goes; a save of another version isn't offered.
+        // Bump when a field changes meaning or goes; a save of another version is discarded.
         internal const int CurrentVersion = 1;
 
         public int Version = CurrentVersion;
@@ -35,7 +35,7 @@ namespace BalloonParty.Game.Run
 
         /// <summary>
         ///     Reads a save written by <see cref="ToJson" />. A corrupt save, or one of another version, gives
-        ///     false with a warning: it's not offered rather than half-restored.
+        ///     false with a warning: it's dropped rather than half-restored.
         /// </summary>
         internal static bool TryParse(string json, out RunSnapshot snapshot)
         {
@@ -52,19 +52,19 @@ namespace BalloonParty.Game.Run
             }
             catch (ArgumentException e)
             {
-                Log.Warn("RunSave", $"Saved run is unreadable, not offered: {e.Message}");
+                Log.Warn("RunSave", $"Saved run is unreadable, discarded: {e.Message}");
                 return false;
             }
 
             if (parsed == null || parsed.Version != CurrentVersion)
             {
-                Log.Warn("RunSave", $"Saved run has version {parsed?.Version}, not {CurrentVersion}; not offered");
+                Log.Warn("RunSave", $"Saved run has version {parsed?.Version}, not {CurrentVersion}; discarded");
                 return false;
             }
 
             if (!parsed.IsValid())
             {
-                Log.Warn("RunSave", "Saved run holds impossible values, not offered");
+                Log.Warn("RunSave", "Saved run holds impossible values, discarded");
                 return false;
             }
 

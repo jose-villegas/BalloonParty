@@ -28,18 +28,13 @@ namespace BalloonParty.Game.Run
             _values[key] = value;
         }
 
-        public bool HasKey(string key)
-        {
-            return _values.ContainsKey(key);
-        }
-
-        public void DeleteKey(string key)
-        {
-            _values.Remove(key);
-        }
-
         public void Save()
         {
+        }
+
+        internal bool HasKey(string key)
+        {
+            return _values.ContainsKey(key);
         }
 
         internal void Clear()
