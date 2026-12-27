@@ -2,5 +2,6 @@
   <!-- JsonUtility fills a save's document at run time, where the linker doesn't see its fields being used. -->
   <assembly fullname="BalloonParty.Runtime">
     <type fullname="BalloonParty.Game.Run.RunRecord" preserve="all" />
+    <type fullname="BalloonParty.Game.Run.SavedRun" preserve="all" />
   </assembly>
 </linker>

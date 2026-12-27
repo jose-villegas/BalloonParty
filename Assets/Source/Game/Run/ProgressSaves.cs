@@ -13,10 +13,16 @@ namespace BalloonParty.Game.Run
     /// </summary>
     internal static class ProgressSaves
     {
-        private const string Folder = "saves";
+        internal const string Folder = "saves";
 
-        internal static readonly SaveType<RunRecord> Best = new SaveType<RunRecord>("best", version: 1)
-            .Check(record => record.BestLevel < 0 || record.BestScore < 0 ? "A best below zero" : null);
+        internal static readonly SaveType<RunRecord> Best = BestNamed("best");
+
+        /// <summary>
+        ///     Of the snapshot's version: a run of another one can't be played on, and the game starts clean.
+        /// </summary>
+        internal static readonly SaveType<SavedRun> Run =
+            new SaveType<SavedRun>("run", RunSnapshot.CurrentVersion)
+                .Check(run => RunSnapshot.TryParse(run.Json, out _) ? null : "It holds no run that can be played");
 
         /// <summary>
         ///     Files on the device. While the editor runs tests nothing outlives the game, so one that loads the real
@@ -37,6 +43,13 @@ namespace BalloonParty.Game.Run
             builder.RegisterInstance<ISaves>(
                 new Saves(new FileBackend(Path.Combine(Application.persistentDataPath, Folder))));
             builder.RegisterInstance<IDevicePrefs>(new DevicePrefs());
+        }
+
+        /// <summary>The best run's document under another name, as one that was set aside has.</summary>
+        internal static SaveType<RunRecord> BestNamed(string name)
+        {
+            return new SaveType<RunRecord>(name, version: 1)
+                .Check(record => record.BestLevel < 0 || record.BestScore < 0 ? "A best below zero" : null);
         }
 
         /// <summary>Saves and has the answer when it returns, so a kill right after it loses nothing.</summary>

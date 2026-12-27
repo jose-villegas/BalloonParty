@@ -32,18 +32,6 @@ namespace BalloonParty.Game.Run
             PlayerPrefs.SetString(key, value);
         }
 
-        public bool HasKey(string key)
-        {
-            RealStore.Check(Store);
-            return PlayerPrefs.HasKey(key);
-        }
-
-        public void DeleteKey(string key)
-        {
-            RealStore.Check(Store);
-            PlayerPrefs.DeleteKey(key);
-        }
-
         public void Save()
         {
             RealStore.Check(Store);

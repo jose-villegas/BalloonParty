@@ -1,8 +1,5 @@
 using System;
-using System.IO;
-using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using BalloonParty.Game.Run;
 using NUnit.Framework;
 using Shared.Persistence;
@@ -14,23 +11,20 @@ namespace BalloonParty.Tests.Game
     [TestFixture]
     public class RunMetaTests
     {
-        private string _folder;
+        private SaveFolder _folder;
         private MemoryPrefs _prefs;
 
         [SetUp]
         public void SetUp()
         {
-            _folder = Path.Combine(Path.GetTempPath(), "BalloonPartyTests-" + Guid.NewGuid().ToString("N"));
+            _folder = new SaveFolder();
             _prefs = new MemoryPrefs();
         }
 
         [TearDown]
         public void TearDown()
         {
-            if (Directory.Exists(_folder))
-            {
-                Directory.Delete(_folder, true);
-            }
+            _folder.Dispose();
         }
 
         [Test]
@@ -151,13 +145,13 @@ namespace BalloonParty.Tests.Game
         public void Launch_DamagedSave_TakesThePrefsAndKeepsTheDamagedOne()
         {
             Launch().RecordRun(9, 900);
-            DamageFiles("save.best.a", "save.best.b");
+            _folder.Damage("save.best.a", "save.best.b");
             ExpectWarning("Unreadable");
 
             AssertBest(Launch(), 9, 900);
 
             AssertStored(9, 900);
-            Assert.That(ProgressSaves.Answer(OpenSaves().ListAsync("best.kept-")).Names, Is.Not.Empty);
+            Assert.That(ProgressSaves.Answer(_folder.Open().ListAsync("best.kept-")).Names, Is.Not.Empty);
         }
 
         [Test]
@@ -166,7 +160,7 @@ namespace BalloonParty.Tests.Game
             var meta = Launch();
             meta.RecordRun(9, 900);
             meta.RecordRun(10, 1000);
-            DamageFiles("save.best.b");
+            _folder.Damage("save.best.b");
             _prefs.Clear();
             ExpectWarning("Unreadable");
 
@@ -174,13 +168,48 @@ namespace BalloonParty.Tests.Game
             AssertStored(9, 900);
         }
 
+        // The newest save was damaged, the prefs were gone, and the app was killed right after setting it aside.
+        [Test]
+        public void Launch_TheBestIsOnlyInWhatWasSetAside_FindsIt()
+        {
+            var meta = Launch();
+            meta.RecordRun(9, 900);
+            meta.RecordRun(10, 1000);
+            _folder.Damage("save.best.b");
+            _prefs.Clear();
+            var document = _folder.Open().Open(ProgressSaves.Best);
+            Assert.AreEqual(SaveStatus.Done, ProgressSaves.Answer(document.SetAsideAsync()).Status);
+            Assert.That(Stored(), Is.Null);
+            ExpectWarning("only left in");
+
+            AssertBest(Launch(), 9, 900);
+
+            AssertStored(9, 900);
+            Assert.AreEqual(9, new Build0013(_prefs).BestLevel);
+        }
+
+        [Test]
+        public void Launch_NothingSetAsideCanBeRead_IsZeroAndSavesNothing()
+        {
+            Launch().RecordRun(9, 900);
+            _folder.Damage("save.best.a", "save.best.b");
+            _prefs.Clear();
+            ExpectWarning("Unreadable");
+
+            AssertBest(Launch(), 0, 0);
+            AssertBest(Launch(), 0, 0);
+
+            Assert.That(Stored(), Is.Null);
+            Assert.That(_prefs.HasKey(RunMeta.BestLevelKey), Is.False);
+        }
+
         [Test]
         public void NewerSave_IsLeftAlone()
         {
-            var saves = OpenSaves();
+            var saves = _folder.Open();
             saves.SaveNow(saves.Open(new SaveType<RunRecord>("best", version: 2)),
                 new RunRecord { BestLevel = 30, BestScore = 3 });
-            var before = ReadFiles();
+            var before = _folder.ReadFiles();
             _prefs.SetInt(RunMeta.BestLevelKey, 9);
             ExpectWarning("NewerVersion");
             ExpectWarning("NewerVersion");
@@ -190,13 +219,13 @@ namespace BalloonParty.Tests.Game
 
             AssertBest(meta, 11, 1100);
             Assert.AreEqual(11, _prefs.GetInt(RunMeta.BestLevelKey));
-            CollectionAssert.AreEqual(before, ReadFiles());
+            CollectionAssert.AreEqual(before, _folder.ReadFiles());
         }
 
         [Test]
         public void RecordRun_TheSaveFails_ThePrefsKeepItAndTheNextLaunchSavesIt()
         {
-            var backend = new FullDisk { IsFull = true };
+            var backend = new FailingBackend { IsFull = true };
             var meta = new RunMeta(new Saves(backend), _prefs);
             ExpectWarning("Failed");
 
@@ -212,7 +241,7 @@ namespace BalloonParty.Tests.Game
         [Test]
         public void Launch_TheLoadFails_NeverSavesALowerBestOverIt()
         {
-            var backend = new FullDisk();
+            var backend = new FailingBackend();
             new RunMeta(new Saves(backend), _prefs).RecordRun(20, 200);
             _prefs.Clear();
             backend.FailReads = 1;
@@ -229,7 +258,7 @@ namespace BalloonParty.Tests.Game
         public void RecordRun_AnotherCopySavedMeanwhile_KeepsTheBestOfBoth()
         {
             var first = Launch();
-            var second = new RunMeta(OpenSaves(), new MemoryPrefs());
+            var second = new RunMeta(_folder.Open(), new MemoryPrefs());
             second.RecordRun(20, 200);
 
             first.RecordRun(3, 900);
@@ -243,23 +272,19 @@ namespace BalloonParty.Tests.Game
         {
             LogAssert.Expect(LogType.Error, new Regex("A test reached the real PlayerPrefs"));
 
-            Assert.Throws<InvalidOperationException>(() => new DevicePrefs().SetInt(RunMeta.BestLevelKey, 1));
+            // A read: should the guard ever fail, this test must not be what changes the real record.
+            Assert.Throws<InvalidOperationException>(() => new DevicePrefs().GetInt(RunMeta.BestLevelKey));
         }
 
         // A launch of the game: everything it knows comes from the files and the prefs.
         private RunMeta Launch()
         {
-            return new RunMeta(OpenSaves(), _prefs);
-        }
-
-        private Saves OpenSaves()
-        {
-            return new Saves(new FileBackend(_folder));
+            return new RunMeta(_folder.Open(), _prefs);
         }
 
         private RunRecord Stored()
         {
-            var answer = ProgressSaves.Answer(OpenSaves().Open(ProgressSaves.Best).LoadAsync());
+            var answer = ProgressSaves.Answer(_folder.Open().Open(ProgressSaves.Best).LoadAsync());
             return answer.TryGetCurrent(out var stored) ? stored.Value : null;
         }
 
@@ -280,22 +305,6 @@ namespace BalloonParty.Tests.Game
         private static void ExpectWarning(string status)
         {
             LogAssert.Expect(LogType.Warning, new Regex("RunMeta.*" + status));
-        }
-
-        private void DamageFiles(params string[] names)
-        {
-            foreach (var path in names.Select(name => Path.Combine(_folder, name)).Where(File.Exists))
-            {
-                var bytes = File.ReadAllBytes(path);
-                bytes[bytes.Length - 1] ^= 0xff;
-                File.WriteAllBytes(path, bytes);
-            }
-        }
-
-        private string[] ReadFiles()
-        {
-            return Directory.GetFiles(_folder, "save.*").OrderBy(path => path, StringComparer.Ordinal)
-                .Select(path => Path.GetFileName(path) + Convert.ToBase64String(File.ReadAllBytes(path))).ToArray();
         }
 
         /// <summary>The record as 0.0.13, and every build before it, reads and writes it.</summary>
@@ -326,45 +335,6 @@ namespace BalloonParty.Tests.Game
                     BestScore = score;
                     _prefs.SetInt("BestScore", score);
                 }
-            }
-        }
-
-        /// <summary>A store on the device that can fail.</summary>
-        private sealed class FullDisk : ISaveBackend
-        {
-            private readonly MemoryBackend _stored = new();
-
-            internal bool IsFull { get; set; }
-            internal int FailReads { get; set; }
-
-            public BackendTraits Traits => BackendTraits.Inline;
-
-            public Task<BackendAnswer> ReadAsync(string name, bool older)
-            {
-                if (FailReads > 0)
-                {
-                    FailReads--;
-                    return Task.FromResult(new BackendAnswer(SaveStatus.Failed, detail: "locked"));
-                }
-
-                return _stored.ReadAsync(name, older);
-            }
-
-            public Task<BackendAnswer> WriteAsync(string name, byte[] bytes, string expected)
-            {
-                return IsFull
-                    ? Task.FromResult(new BackendAnswer(SaveStatus.Failed, detail: "disk full"))
-                    : _stored.WriteAsync(name, bytes, expected);
-            }
-
-            public Task<BackendAnswer> DeleteAsync(string name, string expected)
-            {
-                return _stored.DeleteAsync(name, expected);
-            }
-
-            public Task<SaveList> ListAsync(string prefix)
-            {
-                return _stored.ListAsync(prefix);
             }
         }
     }

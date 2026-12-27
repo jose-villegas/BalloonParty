@@ -151,7 +151,7 @@ namespace BalloonParty.Game
 
             // The interrupted run's save, and the launch screen's Continue handed to the game. Here, not in the
             // Game scope, because the launch screen reads the save and makes the request.
-            builder.Register<Run.IRunSave, Run.PlayerPrefsRunSave>(Lifetime.Singleton);
+            builder.Register<Run.IRunSave, Run.RunSave>(Lifetime.Singleton);
             builder.Register<Run.IRunResumeRequest, Run.RunResumeRequest>(Lifetime.Singleton);
 
             // The run's rules and its ads: the game-over screen and the launch screen's Continue both ask for one, and

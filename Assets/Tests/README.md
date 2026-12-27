@@ -168,7 +168,7 @@ Tests the run lifecycle — loss commit/announce/transition, the suppression gat
 | `RestartRun` does not record meta | 1 | Best score inflated by a restart |
 | `ResumeRun` swaps the board once the game has shown, and leaves it alone before (any state but `Launch` counts) | 3 | Continue after Quit keeps the old run's board, or Continue at boot spawns the level twice |
 
-### `RunMetaTests` — 17 tests
+### `RunMetaTests` — 19 tests
 
 Tests the persisted cross-run record: keeping the max of best level and best score, and the two places it is saved in. Each
 launch is a new `RunMeta` over files in a temporary folder and in-memory prefs; `Build0013` reads and writes the prefs as
@@ -180,9 +180,21 @@ launch is a new `RunMeta` over files in a temporary folder and in-memory prefs; 
 | Persists across launches; nothing saved is zero and writes nothing | 2 | Not written, or a fresh install begins with a save |
 | From 0.0.13, back to it, and back and forth | 3 | An update or a step back loses a best |
 | Prefs gone, or only the prefs saved before a kill | 2 | The copy that is behind wins |
-| Damaged save, with and without prefs; a newer version's save | 3 | A save that can't be read is overwritten, or hides the best |
+| Damaged save, with and without prefs; a best only in what was set aside; a newer version's save | 5 | A save that can't be read is overwritten, or hides the best |
 | Full disk, a failed load, another copy of the game | 3 | A failed save loses the best, or a lower one is saved over it |
 | The real prefs are refused | 1 | A test wipes the record of whoever runs it |
+
+### `RunSaveTests` — 18 tests
+
+Tests where an interrupted run is kept between launches. Each launch is a new `RunSave` over files in a temporary folder
+(`SaveFolder`). `FailingBackend` is a full disk or a locked file.
+
+| Area | Tests | What could break |
+|---|---|---|
+| Nothing saved, every field, clear, a run after it, a snapshot of its own per load | 5 | Continue loses part of a run or offers a finished one, or a retry is spent twice |
+| Newest save damaged, also when the run then ends | 2 | One damaged file costs the whole run, or a finished run is offered again |
+| Everything damaged, a run that makes no sense, a newer version's save | 5 | A save that can't be read stops the game, or every later save |
+| Full disk, a load that fails, a while without reads and writes | 6 | Play stops, a finished run is offered again, one that wasn't seen is deleted, or an older one replaces the run being played |
 
 ### `BalloonModelTests` — 11 tests
 
@@ -1495,8 +1507,8 @@ Most fixtures derive from **`PlayModeGameTest`** — the shared base that loads 
 
 ### `RealProgressPlayModeTests` — 1 test
 
-The best run, the saved run and its clock, saved in the real Game scene, stay in memory: the `PlayerPrefs` of whoever runs
-the tests are unchanged. The test only reads the real ones.
+The best run, the saved run and its clock, saved in the real Game scene, stay in memory: the `PlayerPrefs` and the `saves`
+folder of whoever runs the tests are unchanged. The test only reads the real ones.
 
 ### `PressureLossPlayModeTests` — 2 tests
 

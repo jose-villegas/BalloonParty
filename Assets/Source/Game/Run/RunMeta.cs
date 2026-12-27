@@ -23,6 +23,8 @@ namespace BalloonParty.Game.Run
         private readonly ReactiveProperty<int> _bestLevel = new();
         private readonly ReactiveProperty<int> _bestScore = new();
 
+        private bool HasBest => _bestLevel.Value > 0 || _bestScore.Value > 0;
+
         public IReadOnlyReactiveProperty<int> BestLevel => _bestLevel;
         public IReadOnlyReactiveProperty<int> BestScore => _bestScore;
 
@@ -65,16 +67,33 @@ namespace BalloonParty.Game.Run
             var prefsScore = _prefs.GetInt(BestScoreKey);
             Raise(stored.BestLevel, stored.BestScore);
             Raise(prefsLevel, prefsScore);
+            if (!HasBest)
+            {
+                RaiseFromKept();
+            }
 
             if (prefsLevel != _bestLevel.Value || prefsScore != _bestScore.Value)
             {
                 SavePrefs();
             }
 
-            var hasBest = _bestLevel.Value > 0 || _bestScore.Value > 0;
-            if (!isNewer && hasBest && (!isStored || !IsBest(stored)))
+            if (!isNewer && HasBest && (!isStored || !IsBest(stored)))
             {
                 SaveDocument();
+            }
+        }
+
+        // A kill right after a damaged save was set aside leaves its best, or the one before it, only there.
+        private void RaiseFromKept()
+        {
+            var kept = ProgressSaves.Answer(_saves.ListAsync(ProgressSaves.Best.Name + ".kept-"));
+            foreach (var name in kept.Names)
+            {
+                var answer = ProgressSaves.Answer(_saves.Open(ProgressSaves.BestNamed(name)).LoadAsync());
+                if (answer.TryGetCurrent(out var state) && Raise(state.Value.BestLevel, state.Value.BestScore))
+                {
+                    Log.Warn(LogTag, $"The best run was only left in {name}");
+                }
             }
         }
 
