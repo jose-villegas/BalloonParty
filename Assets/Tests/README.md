@@ -196,6 +196,11 @@ Tests where an interrupted run is kept between launches. Each launch is a new `R
 | Everything damaged, a run that makes no sense, a newer version's save | 5 | A save that can't be read stops the game, or every later save |
 | Full disk, a load that fails, a while without reads and writes | 6 | Play stops, a finished run is offered again, one that wasn't seen is deleted, or an older one replaces the run being played |
 
+### `AppIconTests` — 2 tests
+
+Tests that the player settings point at `Assets/Art/AppIcon`: the icon every platform falls back to, and both layers of each
+adaptive size on Android.
+
 ### `BalloonModelTests` — 11 tests
 
 Tests `EvaluateHit` outcomes and `IHasDurability` / `IDynamicSlotActor` / `IHitable` interface conformance.
