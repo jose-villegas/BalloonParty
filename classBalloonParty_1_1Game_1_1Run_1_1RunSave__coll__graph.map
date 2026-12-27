@@ -1,0 +1,5 @@
+<map id="BalloonParty.Game.Run.RunSave" name="BalloonParty.Game.Run.RunSave">
+<area shape="rect" id="Node000001" title="IRunSave as a document of ISaves." alt="" coords="7,81,242,109"/>
+<area shape="rect" id="Node000002" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSave.html" title="Where the interrupted run is kept between launches: one save at most, overwritten at each level bound..." alt="" coords="5,5,244,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,47,127,82,122,79,123,51"/>
+</map>

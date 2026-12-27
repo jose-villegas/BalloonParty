@@ -1,5 +1,6 @@
 var NAVTREEINDEX23 =
 {
+"classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html#aa1f2c95ee7458ca073a0a4c0a3979357":[5,0,0,1,3,10,19],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html#aa1f2c95ee7458ca073a0a4c0a3979357":[6,0,0,1,3,10,19],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html#aa871ba24fad27d79a18feb6787c86558":[5,0,0,1,3,10,14],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1LuckyWrapWave.html#aa871ba24fad27d79a18feb6787c86558":[6,0,0,1,3,10,14],
@@ -248,6 +249,5 @@ var NAVTREEINDEX23 =
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a0be8eb0725645355ba4ca1a115d9ee48":[5,0,0,1,3,15,22],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a0be8eb0725645355ba4ca1a115d9ee48":[6,0,0,1,3,15,22],
 "classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a3910986bf90c1a2fd1b91fb2cc632661":[5,0,0,1,3,15,14],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a3910986bf90c1a2fd1b91fb2cc632661":[6,0,0,1,3,15,14],
-"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a4770e8b3998b306afcaa21e85c74f8f9":[5,0,0,1,3,15,9]
+"classBalloonParty_1_1Balloon_1_1Reward_1_1PlatedRewardSchedule.html#a3910986bf90c1a2fd1b91fb2cc632661":[6,0,0,1,3,15,14]
 };

@@ -1,5 +1,6 @@
 var NAVTREEINDEX6 =
 {
+"classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715":[5,0,0,0,6,0],
 "classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715":[6,0,0,0,6,0],
 "classBalloonParty_1_1Audio_1_1AudioVolumeController.html":[5,0,0,0,7],
 "classBalloonParty_1_1Audio_1_1AudioVolumeController.html":[6,0,0,0,7],
@@ -248,6 +249,5 @@ var NAVTREEINDEX6 =
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#abb075c1fe08798ba53dd91348973239d":[5,0,0,0,0,4,9],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#abb075c1fe08798ba53dd91348973239d":[6,0,0,0,0,4,9],
 "classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#ad2f837c6a8e6607b8e91534b11b58668":[5,0,0,0,0,4,12],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#ad2f837c6a8e6607b8e91534b11b58668":[6,0,0,0,0,4,12],
-"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#ad5299bbf9ef515a4d71f42fee7449e16":[5,0,0,0,0,4,2]
+"classBalloonParty_1_1Audio_1_1Configuration_1_1SfxLayerEntry.html#ad2f837c6a8e6607b8e91534b11b58668":[6,0,0,0,0,4,12]
 };

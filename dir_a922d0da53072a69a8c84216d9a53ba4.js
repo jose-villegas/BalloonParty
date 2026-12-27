@@ -25,7 +25,6 @@ var dir_a922d0da53072a69a8c84216d9a53ba4 =
     [ "IRunSeed.cs", "IRunSeed_8cs.html", "IRunSeed_8cs" ],
     [ "MemoryPrefs.cs", "MemoryPrefs_8cs.html", null ],
     [ "PlayerPrefsRunClockStore.cs", "PlayerPrefsRunClockStore_8cs.html", "PlayerPrefsRunClockStore_8cs" ],
-    [ "PlayerPrefsRunSave.cs", "PlayerPrefsRunSave_8cs.html", "PlayerPrefsRunSave_8cs" ],
     [ "ProgressSaves.cs", "ProgressSaves_8cs.html", "ProgressSaves_8cs" ],
     [ "RetryAds.cs", "RetryAds_8cs.html", "RetryAds_8cs" ],
     [ "RetryTracker.cs", "RetryTracker_8cs.html", "RetryTracker_8cs" ],
@@ -36,7 +35,9 @@ var dir_a922d0da53072a69a8c84216d9a53ba4 =
     [ "RunResetOrder.cs", "RunResetOrder_8cs.html", "RunResetOrder_8cs" ],
     [ "RunResumeController.cs", "RunResumeController_8cs.html", "RunResumeController_8cs" ],
     [ "RunResumeRequest.cs", "RunResumeRequest_8cs.html", "RunResumeRequest_8cs" ],
+    [ "RunSave.cs", "RunSave_8cs.html", "RunSave_8cs" ],
     [ "RunSaveRecorder.cs", "RunSaveRecorder_8cs.html", "RunSaveRecorder_8cs" ],
     [ "RunSeed.cs", "RunSeed_8cs.html", "RunSeed_8cs" ],
-    [ "RunSnapshot.cs", "RunSnapshot_8cs.html", "RunSnapshot_8cs" ]
+    [ "RunSnapshot.cs", "RunSnapshot_8cs.html", "RunSnapshot_8cs" ],
+    [ "SavedRun.cs", "SavedRun_8cs.html", "SavedRun_8cs" ]
 ];

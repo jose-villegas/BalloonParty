@@ -111,7 +111,6 @@ $(function(){initNavTree('classBalloonParty_1_1Game_1_1Run_1_1ProgressSaves.html
 <a href="#pac-static-methods">Static Package Functions</a> &#124;
 <a href="#pac-static-attribs">Static Package Attributes</a> &#124;
 <a href="#pri-static-methods">Static Private Member Functions</a> &#124;
-<a href="#pri-static-attribs">Static Private Attributes</a> &#124;
 <a href="classBalloonParty_1_1Game_1_1Run_1_1ProgressSaves-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">BalloonParty.Game.Run.ProgressSaves Class Reference</div></div>
 </div><!--header-->
@@ -125,6 +124,9 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:a5d133bd08a9dd68511eee8e96f066623" id="r_a5d133bd08a9dd68511eee8e96f066623"><td class="memItemLeft" align="right" valign="top">static T&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5d133bd08a9dd68511eee8e96f066623">Answer&lt; T &gt;</a> (Task&lt; T &gt; asked)</td></tr>
 <tr class="memdesc:a5d133bd08a9dd68511eee8e96f066623"><td class="mdescLeft">&#160;</td><td class="mdescRight">The answer of a store on the device, which is there when the call returns.  <br /></td></tr>
 <tr class="separator:a5d133bd08a9dd68511eee8e96f066623"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab8490b5aa7081647e9e38ae842a07b44" id="r_ab8490b5aa7081647e9e38ae842a07b44"><td class="memItemLeft" align="right" valign="top">static SaveType&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8490b5aa7081647e9e38ae842a07b44">BestNamed</a> (string name)</td></tr>
+<tr class="memdesc:ab8490b5aa7081647e9e38ae842a07b44"><td class="mdescLeft">&#160;</td><td class="mdescRight">The best run's document under another name, as one that was set aside has.  <br /></td></tr>
+<tr class="separator:ab8490b5aa7081647e9e38ae842a07b44"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa02044bb9f99817b38a0d14ce7f41d2e" id="r_aa02044bb9f99817b38a0d14ce7f41d2e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa02044bb9f99817b38a0d14ce7f41d2e">RegisterProgressSaves</a> (this IContainerBuilder builder)</td></tr>
 <tr class="memdesc:aa02044bb9f99817b38a0d14ce7f41d2e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Files on the device.  <br /></td></tr>
 <tr class="separator:aa02044bb9f99817b38a0d14ce7f41d2e"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -134,18 +136,18 @@ Static Package Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pac-static-attribs" name="pac-static-attribs"></a>
 Static Package Attributes</h2></td></tr>
-<tr class="memitem:aafaf819f4e44132244a061fc4f8b0033" id="r_aafaf819f4e44132244a061fc4f8b0033"><td class="memItemLeft" align="right" valign="top">static readonly SaveType&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafaf819f4e44132244a061fc4f8b0033">Best</a></td></tr>
+<tr class="memitem:aafaf819f4e44132244a061fc4f8b0033" id="r_aafaf819f4e44132244a061fc4f8b0033"><td class="memItemLeft" align="right" valign="top">static readonly SaveType&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aafaf819f4e44132244a061fc4f8b0033">Best</a> = <a class="el" href="#ab8490b5aa7081647e9e38ae842a07b44">BestNamed</a>(&quot;best&quot;)</td></tr>
 <tr class="separator:aafaf819f4e44132244a061fc4f8b0033"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f553daa7c62ee247d912c76e1ea7e38" id="r_a1f553daa7c62ee247d912c76e1ea7e38"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f553daa7c62ee247d912c76e1ea7e38">Folder</a> = &quot;saves&quot;</td></tr>
+<tr class="separator:a1f553daa7c62ee247d912c76e1ea7e38"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a216680e51ebabf371dfdf527fb345aea" id="r_a216680e51ebabf371dfdf527fb345aea"><td class="memItemLeft" align="right" valign="top">static readonly SaveType&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1SavedRun.html">SavedRun</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a216680e51ebabf371dfdf527fb345aea">Run</a></td></tr>
+<tr class="memdesc:a216680e51ebabf371dfdf527fb345aea"><td class="mdescLeft">&#160;</td><td class="mdescRight">Of the snapshot's version: a run of another one can't be played on, and the game starts clean.  <br /></td></tr>
+<tr class="separator:a216680e51ebabf371dfdf527fb345aea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-methods" name="pri-static-methods"></a>
 Static Private Member Functions</h2></td></tr>
 <tr class="memitem:a828ae4e4df1dd9fe98fce708e4105837" id="r_a828ae4e4df1dd9fe98fce708e4105837"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a828ae4e4df1dd9fe98fce708e4105837">Answer</a> (Task asked)</td></tr>
 <tr class="separator:a828ae4e4df1dd9fe98fce708e4105837"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
-Static Private Attributes</h2></td></tr>
-<tr class="memitem:a1f553daa7c62ee247d912c76e1ea7e38" id="r_a1f553daa7c62ee247d912c76e1ea7e38"><td class="memItemLeft" align="right" valign="top">const string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1f553daa7c62ee247d912c76e1ea7e38">Folder</a> = &quot;saves&quot;</td></tr>
-<tr class="separator:a1f553daa7c62ee247d912c76e1ea7e38"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The player's progress on the device: which documents there are, and the one place that knows where they are kept. </p>
@@ -199,6 +201,33 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>The answer of a store on the device, which is there when the call returns. </p>
+
+</div>
+</div>
+<a id="ab8490b5aa7081647e9e38ae842a07b44" name="ab8490b5aa7081647e9e38ae842a07b44"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab8490b5aa7081647e9e38ae842a07b44">&#9670;&#160;</a></span>BestNamed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static SaveType&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a> &gt; BalloonParty.Game.Run.ProgressSaves.BestNamed </td>
+          <td>(</td>
+          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>name</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The best run's document under another name, as one that was set aside has. </p>
 
 </div>
 </div>
@@ -285,7 +314,7 @@ Static Private Attributes</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">readonly SaveType&lt;<a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a>&gt; BalloonParty.Game.Run.ProgressSaves.Best</td>
+          <td class="memname">readonly SaveType&lt;<a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a>&gt; BalloonParty.Game.Run.ProgressSaves.Best = <a class="el" href="#ab8490b5aa7081647e9e38ae842a07b44">BestNamed</a>(&quot;best&quot;)</td>
         </tr>
       </table>
   </td>
@@ -294,9 +323,7 @@ Static Private Attributes</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line">= <span class="keyword">new</span> SaveType&lt;RunRecord&gt;(<span class="stringliteral">&quot;best&quot;</span>, version: 1)</div>
-<div class="line">            .Check(record =&gt; record.BestLevel &lt; 0 || record.BestScore &lt; 0 ? <span class="stringliteral">&quot;A best below zero&quot;</span> : <span class="keyword">null</span>)</div>
-</div><!-- fragment -->
+
 </div>
 </div>
 <a id="a1f553daa7c62ee247d912c76e1ea7e38" name="a1f553daa7c62ee247d912c76e1ea7e38"></a>
@@ -314,10 +341,40 @@ Static Private Attributes</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a216680e51ebabf371dfdf527fb345aea" name="a216680e51ebabf371dfdf527fb345aea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a216680e51ebabf371dfdf527fb345aea">&#9670;&#160;</a></span>Run</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">readonly SaveType&lt;<a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1SavedRun.html">SavedRun</a>&gt; BalloonParty.Game.Run.ProgressSaves.Run</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">=</div>
+<div class="line">            <span class="keyword">new</span> SaveType&lt;SavedRun&gt;(<span class="stringliteral">&quot;run&quot;</span>, <a class="code hl_class" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html">RunSnapshot</a>.<a class="code hl_variable" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#a5ec3a57e0a13fec975c1f964036f00ad">CurrentVersion</a>)</div>
+<div class="line">                .Check(run =&gt; <a class="code hl_class" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html">RunSnapshot</a>.<a class="code hl_function" href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#aae9cd9b1dfadf6c7fda158beb64b23fa">TryParse</a>(run.Json, out _) ? <span class="keyword">null</span> : <span class="stringliteral">&quot;It holds no run that can be played&quot;</span>)</div>
+<div class="ttc" id="aclassBalloonParty_1_1Game_1_1Run_1_1RunSnapshot_html"><div class="ttname"><a href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html">BalloonParty.Game.Run.RunSnapshot</a></div><div class="ttdoc">A run saved at a level boundary, so a run the OS killed can be picked up on the next launch.</div><div class="ttdef"><b>Definition</b> RunSnapshot.cs:16</div></div>
+<div class="ttc" id="aclassBalloonParty_1_1Game_1_1Run_1_1RunSnapshot_html_a5ec3a57e0a13fec975c1f964036f00ad"><div class="ttname"><a href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#a5ec3a57e0a13fec975c1f964036f00ad">BalloonParty.Game.Run.RunSnapshot.CurrentVersion</a></div><div class="ttdeci">const int CurrentVersion</div><div class="ttdef"><b>Definition</b> RunSnapshot.cs:18</div></div>
+<div class="ttc" id="aclassBalloonParty_1_1Game_1_1Run_1_1RunSnapshot_html_aae9cd9b1dfadf6c7fda158beb64b23fa"><div class="ttname"><a href="classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html#aae9cd9b1dfadf6c7fda158beb64b23fa">BalloonParty.Game.Run.RunSnapshot.TryParse</a></div><div class="ttdeci">static bool TryParse(string json, out RunSnapshot snapshot)</div><div class="ttdoc">Reads a save written by ToJson.</div><div class="ttdef"><b>Definition</b> RunSnapshot.cs:40</div></div>
+</div><!-- fragment -->
+<p>Of the snapshot's version: a run of another one can't be played on, and the game starts clean. </p>
 
 </div>
 </div>

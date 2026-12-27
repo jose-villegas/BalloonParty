@@ -114,7 +114,7 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Run_1_1IDevicePrefs.h
 </div><!--header-->
 <div class="contents">
 
-<p>The device's <code>PlayerPrefs</code>, for the player's progress: the saved run and its clock, and the keys builds up to 0.0.13 keep the best run under, read and written in step with its save.  
+<p>The device's <code>PlayerPrefs</code>, for the player's progress: the run's clock, and the keys builds up to 0.0.13 keep the best run under, read and written in step with its save.  
  <a href="#details">More...</a></p>
 <div id="dynsection-0" onclick="return dynsection.toggleVisibility(this)" class="dynheader closed" style="cursor:pointer;">
   <img id="dynsection-0-trigger" src="closed.png" alt="+"/> Inheritance diagram for BalloonParty.Game.Run.IDevicePrefs:</div>
@@ -126,16 +126,12 @@ $(function(){initNavTree('interfaceBalloonParty_1_1Game_1_1Run_1_1IDevicePrefs.h
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a20e5f4eca779893a6c1666c772bb79bd" id="r_a20e5f4eca779893a6c1666c772bb79bd"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a20e5f4eca779893a6c1666c772bb79bd">DeleteKey</a> (string key)</td></tr>
-<tr class="separator:a20e5f4eca779893a6c1666c772bb79bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a023cdf495991e1cae2a153aece41ec4f" id="r_a023cdf495991e1cae2a153aece41ec4f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a023cdf495991e1cae2a153aece41ec4f">GetInt</a> (string key)</td></tr>
 <tr class="memdesc:a023cdf495991e1cae2a153aece41ec4f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The number under the key, or 0 when there is none.  <br /></td></tr>
 <tr class="separator:a023cdf495991e1cae2a153aece41ec4f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a92a74f828af9e18a38d30df93ba657eb" id="r_a92a74f828af9e18a38d30df93ba657eb"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a92a74f828af9e18a38d30df93ba657eb">GetString</a> (string key)</td></tr>
 <tr class="memdesc:a92a74f828af9e18a38d30df93ba657eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">The text under the key, or an empty one when there is none.  <br /></td></tr>
 <tr class="separator:a92a74f828af9e18a38d30df93ba657eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9a341fffeceafa89e24cbf2aada0b9b9" id="r_a9a341fffeceafa89e24cbf2aada0b9b9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a341fffeceafa89e24cbf2aada0b9b9">HasKey</a> (string key)</td></tr>
-<tr class="separator:a9a341fffeceafa89e24cbf2aada0b9b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06053d0e778ff694ddae7dc43d3b243c" id="r_a06053d0e778ff694ddae7dc43d3b243c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06053d0e778ff694ddae7dc43d3b243c">Save</a> ()</td></tr>
 <tr class="separator:a06053d0e778ff694ddae7dc43d3b243c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a365cddb9167658de31ed69ded538b196" id="r_a365cddb9167658de31ed69ded538b196"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a365cddb9167658de31ed69ded538b196">SetInt</a> (string key, int value)</td></tr>
@@ -144,28 +140,9 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:abfc7fd29caba8dbac5ca2208e4775475"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>The device's <code>PlayerPrefs</code>, for the player's progress: the saved run and its clock, and the keys builds up to 0.0.13 keep the best run under, read and written in step with its save. </p>
+<div class="textblock"><p>The device's <code>PlayerPrefs</code>, for the player's progress: the run's clock, and the keys builds up to 0.0.13 keep the best run under, read and written in step with its save. </p>
 <p>Progress reaches the prefs only through this, so tests can be kept away from the real ones. </p>
 </div><h2 class="groupheader">Member Function Documentation</h2>
-<a id="a20e5f4eca779893a6c1666c772bb79bd" name="a20e5f4eca779893a6c1666c772bb79bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20e5f4eca779893a6c1666c772bb79bd">&#9670;&#160;</a></span>DeleteKey()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void BalloonParty.Game.Run.IDevicePrefs.DeleteKey </td>
-          <td>(</td>
-          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1DevicePrefs.html#a711d48ed4235e1c859e99a86bc6a61a3">BalloonParty.Game.Run.DevicePrefs</a>.</p>
-
-</div>
-</div>
 <a id="a023cdf495991e1cae2a153aece41ec4f" name="a023cdf495991e1cae2a153aece41ec4f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a023cdf495991e1cae2a153aece41ec4f">&#9670;&#160;</a></span>GetInt()</h2>
 
@@ -205,25 +182,6 @@ Public Member Functions</h2></td></tr>
 <p>The text under the key, or an empty one when there is none. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1DevicePrefs.html#a56eeca12efb2d4e1095fc17e8652fe0e">BalloonParty.Game.Run.DevicePrefs</a>.</p>
-
-</div>
-</div>
-<a id="a9a341fffeceafa89e24cbf2aada0b9b9" name="a9a341fffeceafa89e24cbf2aada0b9b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9a341fffeceafa89e24cbf2aada0b9b9">&#9670;&#160;</a></span>HasKey()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">bool BalloonParty.Game.Run.IDevicePrefs.HasKey </td>
-          <td>(</td>
-          <td class="paramtype">string</td>          <td class="paramname"><span class="paramname"><em>key</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Implemented in <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1DevicePrefs.html#a4b066819337d7d7dd1609f202ee4224b">BalloonParty.Game.Run.DevicePrefs</a>.</p>
 
 </div>
 </div>

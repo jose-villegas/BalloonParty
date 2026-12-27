@@ -1,5 +1,6 @@
 var NAVTREEINDEX10 =
 {
+"classBalloonParty_1_1Audio_1_1SfxService.html#a1c23ace5b8342de8f8fd61e1290da82e":[5,0,0,0,18,21],
 "classBalloonParty_1_1Audio_1_1SfxService.html#a1c23ace5b8342de8f8fd61e1290da82e":[6,0,0,0,18,21],
 "classBalloonParty_1_1Audio_1_1SfxService.html#a29ec9ba9fbd0432f03c9dbbef93add7f":[5,0,0,0,18,2],
 "classBalloonParty_1_1Audio_1_1SfxService.html#a29ec9ba9fbd0432f03c9dbbef93add7f":[6,0,0,0,18,2],
@@ -248,6 +249,5 @@ var NAVTREEINDEX10 =
 "classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ac29d2a738df44b980f3aab92be5e9306":[5,0,0,0,25,13],
 "classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ac29d2a738df44b980f3aab92be5e9306":[6,0,0,0,25,13],
 "classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ad19fd5a090eac312ad4a6dd43ea65557":[5,0,0,0,25,12],
-"classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ad19fd5a090eac312ad4a6dd43ea65557":[6,0,0,0,25,12],
-"classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ad6ef8717302cba3218a10f41e11f08d7":[5,0,0,0,25,15]
+"classBalloonParty_1_1Audio_1_1VoiceLimiter.html#ad19fd5a090eac312ad4a6dd43ea65557":[6,0,0,0,25,12]
 };

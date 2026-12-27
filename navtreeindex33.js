@@ -1,5 +1,6 @@
 var NAVTREEINDEX33 =
 {
+"classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#ac24439dcc051fb2f69b272e3509e8140":[5,0,0,1,6,32,19],
 "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#ac24439dcc051fb2f69b272e3509e8140":[6,0,0,1,6,32,19],
 "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#ac4e8b3aaa2f10aefb57a6f7ec4690fb8":[5,0,0,1,6,32,6],
 "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html#ac4e8b3aaa2f10aefb57a6f7ec4690fb8":[6,0,0,1,6,32,6],
@@ -248,6 +249,5 @@ var NAVTREEINDEX33 =
 "classBalloonParty_1_1Cheats_1_1DevLogConsole.html":[5,0,0,2,0],
 "classBalloonParty_1_1Cheats_1_1DevLogConsole.html":[6,0,0,2,0],
 "classBalloonParty_1_1Cheats_1_1DevLogConsole.html#ac208ffe803544ccaf27d528454c7d4d8":[5,0,0,2,0,0],
-"classBalloonParty_1_1Cheats_1_1DevLogConsole.html#ac208ffe803544ccaf27d528454c7d4d8":[6,0,0,2,0,0],
-"classBalloonParty_1_1Configuration_1_1AssistSettings.html":[5,0,0,3,12]
+"classBalloonParty_1_1Cheats_1_1DevLogConsole.html#ac208ffe803544ccaf27d528454c7d4d8":[6,0,0,2,0,0]
 };

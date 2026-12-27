@@ -1203,7 +1203,7 @@ var hierarchy =
       [ "BalloonParty.Game.Run.RetryTracker", "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html", null ]
     ] ],
     [ "BalloonParty.Game.Run.IRunSave", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSave.html", [
-      [ "BalloonParty.Game.Run.PlayerPrefsRunSave", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave.html", null ]
+      [ "BalloonParty.Game.Run.RunSave", "classBalloonParty_1_1Game_1_1Run_1_1RunSave.html", null ]
     ] ],
     [ "BalloonParty.Game.Run.IRunScore", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunScore.html", [
       [ "BalloonParty.Game.Score.ScoreController", "classBalloonParty_1_1Game_1_1Score_1_1ScoreController.html", null ]
@@ -2028,6 +2028,7 @@ var hierarchy =
     [ "BalloonParty.Shared.Messages.RunRestartCompletedMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunRestartCompletedMessage.html", null ],
     [ "BalloonParty.Game.Run.RunSnapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html", null ],
     [ "BalloonParty.Balloon.Reward.FibonacciSpiral.Sample", "structBalloonParty_1_1Balloon_1_1Reward_1_1FibonacciSpiral_1_1Sample.html", null ],
+    [ "BalloonParty.Game.Run.SavedRun", "classBalloonParty_1_1Game_1_1Run_1_1SavedRun.html", null ],
     [ "BalloonParty.Editor.ShadowBake.SpriteShadowBakerEditor.ScaleCompensation", "classBalloonParty_1_1Editor_1_1ShadowBake_1_1SpriteShadowBakerEditor_1_1ScaleCompensation.html", null ],
     [ "BalloonParty.Configuration.Effects.ScenarioGrade", "structBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGrade.html", null ],
     [ "BalloonParty.Configuration.Level.ScenarioSchedule", "classBalloonParty_1_1Configuration_1_1Level_1_1ScenarioSchedule.html", null ],

@@ -156,6 +156,8 @@ Properties</h2></td></tr>
 <tr class="separator:a88e35505fe5227581624f1d0ea596e43"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8751b9c9c1316ec1eb61492a34512c73" id="r_a8751b9c9c1316ec1eb61492a34512c73"><td class="memItemLeft" align="right" valign="top">IReadOnlyReactiveProperty&lt; int &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8751b9c9c1316ec1eb61492a34512c73">BestScore</a><code> [get]</code></td></tr>
 <tr class="separator:a8751b9c9c1316ec1eb61492a34512c73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ab0e97ee13f1b18a9e499d429851f51" id="r_a1ab0e97ee13f1b18a9e499d429851f51"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1ab0e97ee13f1b18a9e499d429851f51">HasBest</a><code> [get]</code></td></tr>
+<tr class="separator:a1ab0e97ee13f1b18a9e499d429851f51"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Private Member Functions</h2></td></tr>
@@ -165,6 +167,8 @@ Private Member Functions</h2></td></tr>
 <tr class="separator:abae5ba131bd93a7588712eb8ef6b53fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac3d59401d1caff1ee23d7e23a3035434" id="r_ac3d59401d1caff1ee23d7e23a3035434"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac3d59401d1caff1ee23d7e23a3035434">Raise</a> (int level, int score)</td></tr>
 <tr class="separator:ac3d59401d1caff1ee23d7e23a3035434"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aae5064e86001d7a09f3ae6b2ab4e0fb4" id="r_aae5064e86001d7a09f3ae6b2ab4e0fb4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aae5064e86001d7a09f3ae6b2ab4e0fb4">RaiseFromKept</a> ()</td></tr>
+<tr class="separator:aae5064e86001d7a09f3ae6b2ab4e0fb4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a94b3cca52483e93dc752f9a0b08fb325" id="r_a94b3cca52483e93dc752f9a0b08fb325"><td class="memItemLeft" align="right" valign="top">SaveAnswer&lt; <a class="el" href="classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html">RunRecord</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a94b3cca52483e93dc752f9a0b08fb325">SaveBest</a> ()</td></tr>
 <tr class="separator:a94b3cca52483e93dc752f9a0b08fb325"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a06c0507cf8d68876f9b37d1fc67a67c6" id="r_a06c0507cf8d68876f9b37d1fc67a67c6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a06c0507cf8d68876f9b37d1fc67a67c6">SaveDocument</a> ()</td></tr>
@@ -284,6 +288,31 @@ Static Private Attributes</h2></td></tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>score</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aae5064e86001d7a09f3ae6b2ab4e0fb4" name="aae5064e86001d7a09f3ae6b2ab4e0fb4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aae5064e86001d7a09f3ae6b2ab4e0fb4">&#9670;&#160;</a></span>RaiseFromKept()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void BalloonParty.Game.Run.RunMeta.RaiseFromKept </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
         </tr>
       </table>
   </td>
@@ -616,6 +645,28 @@ Static Private Attributes</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Game_1_1Run_1_1IRunMeta.html#acb9a4b4d14930a687cd021f0c50827e4">BalloonParty.Game.Run.IRunMeta</a>.</p>
+
+</div>
+</div>
+<a id="a1ab0e97ee13f1b18a9e499d429851f51" name="a1ab0e97ee13f1b18a9e499d429851f51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ab0e97ee13f1b18a9e499d429851f51">&#9670;&#160;</a></span>HasBest</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool BalloonParty.Game.Run.RunMeta.HasBest</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

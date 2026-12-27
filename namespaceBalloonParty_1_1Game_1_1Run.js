@@ -26,7 +26,6 @@ var namespaceBalloonParty_1_1Game_1_1Run =
     [ "IRunScore", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunScore.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunScore" ],
     [ "IRunSeed", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed.html", "interfaceBalloonParty_1_1Game_1_1Run_1_1IRunSeed" ],
     [ "PlayerPrefsRunClockStore", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore.html", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunClockStore" ],
-    [ "PlayerPrefsRunSave", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave.html", "classBalloonParty_1_1Game_1_1Run_1_1PlayerPrefsRunSave" ],
     [ "ProgressSaves", "classBalloonParty_1_1Game_1_1Run_1_1ProgressSaves.html", "classBalloonParty_1_1Game_1_1Run_1_1ProgressSaves" ],
     [ "RetryAds", "classBalloonParty_1_1Game_1_1Run_1_1RetryAds.html", "classBalloonParty_1_1Game_1_1Run_1_1RetryAds" ],
     [ "RetryTracker", "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker.html", "classBalloonParty_1_1Game_1_1Run_1_1RetryTracker" ],
@@ -37,7 +36,9 @@ var namespaceBalloonParty_1_1Game_1_1Run =
     [ "RunResetOrder", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder.html", "classBalloonParty_1_1Game_1_1Run_1_1RunResetOrder" ],
     [ "RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController" ],
     [ "RunResumeRequest", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeRequest.html", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeRequest" ],
+    [ "RunSave", "classBalloonParty_1_1Game_1_1Run_1_1RunSave.html", "classBalloonParty_1_1Game_1_1Run_1_1RunSave" ],
     [ "RunSaveRecorder", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder.html", "classBalloonParty_1_1Game_1_1Run_1_1RunSaveRecorder" ],
     [ "RunSeed", "classBalloonParty_1_1Game_1_1Run_1_1RunSeed.html", "classBalloonParty_1_1Game_1_1Run_1_1RunSeed" ],
-    [ "RunSnapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot" ]
+    [ "RunSnapshot", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot.html", "classBalloonParty_1_1Game_1_1Run_1_1RunSnapshot" ],
+    [ "SavedRun", "classBalloonParty_1_1Game_1_1Run_1_1SavedRun.html", "classBalloonParty_1_1Game_1_1Run_1_1SavedRun" ]
 ];
