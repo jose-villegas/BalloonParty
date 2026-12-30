@@ -20,7 +20,7 @@ var searchData=
   ['onlatetick_17',['OnLateTick',['../classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicScene.html#a4ca72c2edb63668da498e79d52cb932a',1,'BalloonParty::Game::Cinematics::CinematicScene']]],
   ['onpanintick_18',['OnPanInTick',['../classBalloonParty_1_1Game_1_1Cinematics_1_1CameraRigCinematicConfig.html#a8ae00afc9f6d49f79fcfa0e590df4448',1,'BalloonParty::Game::Cinematics::CameraRigCinematicConfig']]],
   ['ontick_19',['OnTick',['../classBalloonParty_1_1Game_1_1Cinematics_1_1CinematicScene.html#ad4a0b1e36b38bddab5242bd1967d3766',1,'BalloonParty::Game::Cinematics::CinematicScene']]],
-  ['opacity_20',['Opacity',['../structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#a26b97afabd0a22c4cbbd9aec25df9a9a',1,'BalloonParty::Configuration::Effects::PaintProfile']]],
+  ['opacity_20',['Opacity',['../structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Sliver.html#aab54b1f4f1a7c8f54fea1ea77fd544cb',1,'BalloonParty.Balloon.Reward.WrapOrbits.Sliver.Opacity'],['../structBalloonParty_1_1Configuration_1_1Effects_1_1PaintProfile.html#a26b97afabd0a22c4cbbd9aec25df9a9a',1,'BalloonParty.Configuration.Effects.PaintProfile.Opacity']]],
   ['opaquedstblend_21',['OpaqueDstBlend',['../classBalloonParty_1_1Scenario_1_1View_1_1GroundView.html#ae28ac103f27c572031f6170a847efcf4',1,'BalloonParty::Scenario::View::GroundView']]],
   ['opaquesrcblend_22',['OpaqueSrcBlend',['../classBalloonParty_1_1Scenario_1_1View_1_1GroundView.html#a81f7f2a7a0a2eb14b7db2769de912b7c',1,'BalloonParty::Scenario::View::GroundView']]],
   ['openingseconds_23',['OpeningSeconds',['../classBalloonParty_1_1Audio_1_1ShotFocus.html#ac31f5ba6c0ea448a7744329dc8d47a89',1,'BalloonParty::Audio::ShotFocus']]],

@@ -36,5 +36,6 @@ var namespaceBalloonParty_1_1Balloon_1_1View =
     [ "SoapBubbleHop", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleHop.html", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleHop" ],
     [ "SoapBubbleSprites", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleSprites.html", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleSprites" ],
     [ "SpriteColorableRenderer", "classBalloonParty_1_1Balloon_1_1View_1_1SpriteColorableRenderer.html", "classBalloonParty_1_1Balloon_1_1View_1_1SpriteColorableRenderer" ],
-    [ "ToughSnakeSpringView", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView" ]
+    [ "ToughSnakeSpringView", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView" ],
+    [ "WrapOrbitView", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView.html", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView" ]
 ];

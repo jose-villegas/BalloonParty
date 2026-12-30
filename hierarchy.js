@@ -50,6 +50,7 @@ var hierarchy =
     [ "BalloonParty.Configuration.Balloons.BalloonTypeWeight", "structBalloonParty_1_1Configuration_1_1Balloons_1_1BalloonTypeWeight.html", null ],
     [ "BalloonParty.Game.BalloonWander", "classBalloonParty_1_1Game_1_1BalloonWander.html", null ],
     [ "BalloonParty.Game.BalloonWanderSettings", "classBalloonParty_1_1Game_1_1BalloonWanderSettings.html", null ],
+    [ "BalloonParty.Balloon.View.WrapOrbitView.Batch", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView_1_1Batch.html", null ],
     [ "BalloonParty.Shared.BumperKick.BearingLine", "structBalloonParty_1_1Shared_1_1BumperKick_1_1BearingLine.html", null ],
     [ "BalloonParty.Game.LaunchBalloonView.Berth", "structBalloonParty_1_1Game_1_1LaunchBalloonView_1_1Berth.html", null ],
     [ "BalloonParty.Game.Score.Behaviours.BigScoreFormationRequest", "structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreFormationRequest.html", null ],
@@ -110,6 +111,7 @@ var hierarchy =
     [ "BalloonParty.Editor.CardRevealBuilder", "classBalloonParty_1_1Editor_1_1CardRevealBuilder.html", null ],
     [ "BalloonParty.Editor.CardRevealShredsBuilder", "classBalloonParty_1_1Editor_1_1CardRevealShredsBuilder.html", null ],
     [ "BalloonParty.Localization.LocalizationKeys.Cards", "classBalloonParty_1_1Localization_1_1LocalizationKeys_1_1Cards.html", null ],
+    [ "BalloonParty.Balloon.Reward.WrapOrbits.Cell", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Cell.html", null ],
     [ "BalloonParty.Editor.ShieldChains.ShieldChainWindow.ChainContext", "structBalloonParty_1_1Editor_1_1ShieldChains_1_1ShieldChainWindow_1_1ChainContext.html", null ],
     [ "BalloonParty.Item.Lightning.ChainLightningGeometry", "classBalloonParty_1_1Item_1_1Lightning_1_1ChainLightningGeometry.html", null ],
     [ "BalloonParty.Editor.CheatsInReleaseToggle", "classBalloonParty_1_1Editor_1_1CheatsInReleaseToggle.html", null ],
@@ -1718,6 +1720,7 @@ var hierarchy =
       [ "BalloonParty.Balloon.View.PaintDripOverlay", "classBalloonParty_1_1Balloon_1_1View_1_1PaintDripOverlay.html", null ],
       [ "BalloonParty.Balloon.View.RipeBubbleBurstView", "classBalloonParty_1_1Balloon_1_1View_1_1RipeBubbleBurstView.html", null ],
       [ "BalloonParty.Balloon.View.ToughSnakeSpringView", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html", null ],
+      [ "BalloonParty.Balloon.View.WrapOrbitView", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView.html", null ],
       [ "BalloonParty.Cheats.DevLogConsole", "classBalloonParty_1_1Cheats_1_1DevLogConsole.html", null ],
       [ "BalloonParty.Display.CameraBackgroundTint", "classBalloonParty_1_1Display_1_1CameraBackgroundTint.html", null ],
       [ "BalloonParty.Display.CameraCullingMask", "classBalloonParty_1_1Display_1_1CameraCullingMask.html", null ],
@@ -2021,6 +2024,7 @@ var hierarchy =
     [ "RollingCounter", null, [
       [ "BalloonParty.Shared.Animation.RollingTextAnimator", "classBalloonParty_1_1Shared_1_1Animation_1_1RollingTextAnimator.html", null ]
     ] ],
+    [ "BalloonParty.Balloon.Reward.WrapOrbits.Route", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Route.html", null ],
     [ "BalloonParty.Projectile.Controller.BumperLookahead.Run", "structBalloonParty_1_1Projectile_1_1Controller_1_1BumperLookahead_1_1Run.html", null ],
     [ "BalloonParty.Game.Run.RunRecord", "classBalloonParty_1_1Game_1_1Run_1_1RunRecord.html", null ],
     [ "BalloonParty.Shared.Messages.RunResetMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1RunResetMessage.html", null ],
@@ -2152,6 +2156,7 @@ var hierarchy =
     [ "BalloonParty.Slots.Grid.ShoveVector", "structBalloonParty_1_1Slots_1_1Grid_1_1ShoveVector.html", null ],
     [ "BalloonParty.Item.ItemSightTracker.SightedItem", "structBalloonParty_1_1Item_1_1ItemSightTracker_1_1SightedItem.html", null ],
     [ "BalloonParty.Editor.Bush.LeafVenationSimulator.SimulationSettings", "structBalloonParty_1_1Editor_1_1Bush_1_1LeafVenationSimulator_1_1SimulationSettings.html", null ],
+    [ "BalloonParty.Balloon.Reward.WrapOrbits.Sliver", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Sliver.html", null ],
     [ "BalloonParty.Audio.VoiceLimiter.Slot", "structBalloonParty_1_1Audio_1_1VoiceLimiter_1_1Slot.html", null ],
     [ "BalloonParty.Game.HeadsUp.HeadsUpQueue.Slot", "structBalloonParty_1_1Game_1_1HeadsUp_1_1HeadsUpQueue_1_1Slot.html", null ],
     [ "BalloonParty.Shared.Extensions.SlotActorExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1SlotActorExtensions.html", null ],
@@ -2268,6 +2273,8 @@ var hierarchy =
     [ "BalloonParty.Game.Health.WaveDeficit", "structBalloonParty_1_1Game_1_1Health_1_1WaveDeficit.html", null ],
     [ "BalloonParty.Game.Health.WaveDeficitCalculator", "classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html", null ],
     [ "BalloonParty.Shared.Extensions.WeightedPickExtensions", "classBalloonParty_1_1Shared_1_1Extensions_1_1WeightedPickExtensions.html", null ],
+    [ "BalloonParty.Balloon.Reward.WrapIntersection", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection.html", null ],
+    [ "BalloonParty.Balloon.Reward.WrapOrbits", "classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits.html", null ],
     [ "BalloonParty.UI.HeadsUp.WriteOnMath", "classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnMath.html", null ],
     [ "BalloonParty.Shared.XorShift32", "structBalloonParty_1_1Shared_1_1XorShift32.html", null ]
 ];

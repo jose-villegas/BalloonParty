@@ -21,5 +21,7 @@ var namespaceBalloonParty_1_1Balloon_1_1Reward =
     [ "RewardBalloonPayout", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout" ],
     [ "RewardBalloonPop", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop" ],
     [ "RewardBalloonService", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService" ],
-    [ "RewardPopSlowMotion", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion" ]
+    [ "RewardPopSlowMotion", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion" ],
+    [ "WrapIntersection", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection.html", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection" ],
+    [ "WrapOrbits", "classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits" ]
 ];

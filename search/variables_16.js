@@ -1,7 +1,7 @@
 var searchData=
 [
   ['value_0',['Value',['../structBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1BigScoreFormationRequest.html#a5dfa3a709ceef7221f90fb74734fb858',1,'BalloonParty.Game.Score.Behaviours.BigScoreFormationRequest.Value'],['../classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeFormationTicker_1_1FormationState.html#a452e5819a44ced4300afd778a233a162',1,'BalloonParty.Game.Score.Behaviours.ShapeFormationTicker.FormationState.Value']]],
-  ['variant_1',['Variant',['../structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html#aab7334ccb50a47bd88fd218c639a09cd',1,'BalloonParty::Balloon::Formation::FormationPlanner::Spot']]],
+  ['variant_1',['Variant',['../structBalloonParty_1_1Balloon_1_1Formation_1_1FormationPlanner_1_1Spot.html#aab7334ccb50a47bd88fd218c639a09cd',1,'BalloonParty.Balloon.Formation.FormationPlanner.Spot.Variant'],['../structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Sliver.html#a4140e3ba220fc0d5e9eb8382e41a8be4',1,'BalloonParty.Balloon.Reward.WrapOrbits.Sliver.Variant']]],
   ['variant_2',['variant',['../classBalloonParty_1_1Editor_1_1Release_1_1ReleaseUploadWindow_1_1BuildInfoData.html#a12bd6969b6483f4b60bf6516dc30a817',1,'BalloonParty.Editor.Release.ReleaseUploadWindow.BuildInfoData.variant'],['../classBalloonParty_1_1Shared_1_1Diagnostics_1_1BuildInfo_1_1Data.html#af14e9f64010cc8079af9d49cefc640f2',1,'BalloonParty.Shared.Diagnostics.BuildInfo.Data.variant']]],
   ['variants_3',['Variants',['../classBalloonParty_1_1Balloon_1_1Formation_1_1FormationSlider.html#a8f1423d1015dfe40d30a4093afa7a051',1,'BalloonParty.Balloon.Formation.FormationSlider.Variants'],['../classBalloonParty_1_1Editor_1_1Bush_1_1BushBranchBakeSettings.html#ac167e6c95391f777ce09f5480be34095',1,'BalloonParty.Editor.Bush.BushBranchBakeSettings.Variants']]],
   ['vector2int_4',['Vector2Int',['../classBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1BushViewController.html#a093688fedee5848e632b33dec1dae427',1,'BalloonParty::Slots::Actor::Archetype::BushViewController']]],
@@ -19,9 +19,10 @@ var searchData=
   ['viewport_16',['Viewport',['../structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewContext.html#a72d5601e2f2c06e0e59d3071e73d3d84',1,'BalloonParty::Item::Preview::ItemPreviewContext']]],
   ['views_17',['Views',['../classBalloonParty_1_1Editor_1_1MushroomBakeCount.html#ae00087c9b31a99b70c4fd333efbfcbf7',1,'BalloonParty::Editor::MushroomBakeCount']]],
   ['viewsizeid_18',['ViewSizeId',['../classBalloonParty_1_1Scenario_1_1BackgroundFieldService.html#a20d3e14956a9a17b50a64fbed493433e',1,'BalloonParty::Scenario::BackgroundFieldService']]],
-  ['voice_19',['Voice',['../structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html#a9d4ae1543683041d3fee04cc6d4e77ef',1,'BalloonParty::Audio::SfxService::VoiceSlot']]],
-  ['voicepoolkey_20',['VoicePoolKey',['../classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715',1,'BalloonParty::Audio::AudioPoolKeys']]],
-  ['volume_21',['Volume',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#a50ca1a96aadcd857d431c2f319ae9c44',1,'BalloonParty::Audio::VoicePlayback']]],
-  ['volumepriority_22',['VolumePriority',['../classBalloonParty_1_1Scenario_1_1View_1_1ScenarioGradeView.html#a6cc4b73b69d966ae8b3094c8fd3852e9',1,'BalloonParty::Scenario::View::ScenarioGradeView']]],
-  ['voronoiseedid_23',['VoronoiSeedId',['../classBalloonParty_1_1Balloon_1_1Type_1_1ToughBalloonVariant.html#a364515ecc55af24da827938ab4871fec',1,'BalloonParty::Balloon::Type::ToughBalloonVariant']]]
+  ['visited_19',['Visited',['../structBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits_1_1Cell.html#a24a24ac1287e6c50187c4e23320e8298',1,'BalloonParty::Balloon::Reward::WrapOrbits::Cell']]],
+  ['voice_20',['Voice',['../structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html#a9d4ae1543683041d3fee04cc6d4e77ef',1,'BalloonParty::Audio::SfxService::VoiceSlot']]],
+  ['voicepoolkey_21',['VoicePoolKey',['../classBalloonParty_1_1Audio_1_1AudioPoolKeys.html#a5e3eb05ee32b10a2d20b2aa79e2ff715',1,'BalloonParty::Audio::AudioPoolKeys']]],
+  ['volume_22',['Volume',['../structBalloonParty_1_1Audio_1_1VoicePlayback.html#a50ca1a96aadcd857d431c2f319ae9c44',1,'BalloonParty::Audio::VoicePlayback']]],
+  ['volumepriority_23',['VolumePriority',['../classBalloonParty_1_1Scenario_1_1View_1_1ScenarioGradeView.html#a6cc4b73b69d966ae8b3094c8fd3852e9',1,'BalloonParty::Scenario::View::ScenarioGradeView']]],
+  ['voronoiseedid_24',['VoronoiSeedId',['../classBalloonParty_1_1Balloon_1_1Type_1_1ToughBalloonVariant.html#a364515ecc55af24da827938ab4871fec',1,'BalloonParty::Balloon::Type::ToughBalloonVariant']]]
 ];

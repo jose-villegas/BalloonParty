@@ -16,6 +16,9 @@ var searchData=
   ['wavedeficitcalculator_13',['WaveDeficitCalculator',['../classBalloonParty_1_1Game_1_1Health_1_1WaveDeficitCalculator.html',1,'BalloonParty::Game::Health']]],
   ['weightedpickextensions_14',['WeightedPickExtensions',['../classBalloonParty_1_1Shared_1_1Extensions_1_1WeightedPickExtensions.html',1,'BalloonParty::Shared::Extensions']]],
   ['windsoundrouter_15',['WindSoundRouter',['../classBalloonParty_1_1Audio_1_1Routing_1_1WindSoundRouter.html',1,'BalloonParty::Audio::Routing']]],
-  ['writeonmath_16',['WriteOnMath',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnMath.html',1,'BalloonParty::UI::HeadsUp']]],
-  ['writeontext_17',['WriteOnText',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnText.html',1,'BalloonParty::UI::HeadsUp']]]
+  ['wrapintersection_16',['WrapIntersection',['../structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection.html',1,'BalloonParty::Balloon::Reward']]],
+  ['wraporbits_17',['WrapOrbits',['../classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits.html',1,'BalloonParty::Balloon::Reward']]],
+  ['wraporbitview_18',['WrapOrbitView',['../classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView.html',1,'BalloonParty::Balloon::View']]],
+  ['writeonmath_19',['WriteOnMath',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnMath.html',1,'BalloonParty::UI::HeadsUp']]],
+  ['writeontext_20',['WriteOnText',['../classBalloonParty_1_1UI_1_1HeadsUp_1_1WriteOnText.html',1,'BalloonParty::UI::HeadsUp']]]
 ];

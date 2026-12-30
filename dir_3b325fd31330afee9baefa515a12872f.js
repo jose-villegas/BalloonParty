@@ -32,5 +32,6 @@ var dir_3b325fd31330afee9baefa515a12872f =
     [ "SoapBubbleHop.cs", "SoapBubbleHop_8cs.html", "SoapBubbleHop_8cs" ],
     [ "SoapBubbleSprites.cs", "SoapBubbleSprites_8cs.html", "SoapBubbleSprites_8cs" ],
     [ "SpriteColorableRenderer.cs", "SpriteColorableRenderer_8cs.html", "SpriteColorableRenderer_8cs" ],
-    [ "ToughSnakeSpringView.cs", "ToughSnakeSpringView_8cs.html", "ToughSnakeSpringView_8cs" ]
+    [ "ToughSnakeSpringView.cs", "ToughSnakeSpringView_8cs.html", "ToughSnakeSpringView_8cs" ],
+    [ "WrapOrbitView.cs", "WrapOrbitView_8cs.html", "WrapOrbitView_8cs" ]
 ];

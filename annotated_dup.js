@@ -170,7 +170,9 @@ var annotated_dup =
           [ "RewardBalloonPayout", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPayout" ],
           [ "RewardBalloonPop", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonPop" ],
           [ "RewardBalloonService", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardBalloonService" ],
-          [ "RewardPopSlowMotion", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion" ]
+          [ "RewardPopSlowMotion", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1RewardPopSlowMotion" ],
+          [ "WrapIntersection", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection.html", "structBalloonParty_1_1Balloon_1_1Reward_1_1WrapIntersection" ],
+          [ "WrapOrbits", "classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits.html", "classBalloonParty_1_1Balloon_1_1Reward_1_1WrapOrbits" ]
         ] ],
         [ "Spawner", "namespaceBalloonParty_1_1Balloon_1_1Spawner.html", [
           [ "BalloonFactory", "classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory.html", "classBalloonParty_1_1Balloon_1_1Spawner_1_1BalloonFactory" ],
@@ -239,7 +241,8 @@ var annotated_dup =
           [ "SoapBubbleHop", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleHop.html", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleHop" ],
           [ "SoapBubbleSprites", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleSprites.html", "classBalloonParty_1_1Balloon_1_1View_1_1SoapBubbleSprites" ],
           [ "SpriteColorableRenderer", "classBalloonParty_1_1Balloon_1_1View_1_1SpriteColorableRenderer.html", "classBalloonParty_1_1Balloon_1_1View_1_1SpriteColorableRenderer" ],
-          [ "ToughSnakeSpringView", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView" ]
+          [ "ToughSnakeSpringView", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView.html", "classBalloonParty_1_1Balloon_1_1View_1_1ToughSnakeSpringView" ],
+          [ "WrapOrbitView", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView.html", "classBalloonParty_1_1Balloon_1_1View_1_1WrapOrbitView" ]
         ] ],
         [ "BalloonContactRadii", "classBalloonParty_1_1Balloon_1_1BalloonContactRadii.html", "classBalloonParty_1_1Balloon_1_1BalloonContactRadii" ]
       ] ],
