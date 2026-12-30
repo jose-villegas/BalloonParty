@@ -129,6 +129,61 @@ the gift, its relief (normal XY and peel order) and the two linear winding textu
 hold coverage and position across the strip) with NumPy and Pillow. The shaders use scene light to shade
 the rolled edges and project the shadow of each layer onto the next.
 
+### Foil around wrapped groups
+
+Two or more settled, wrapped neighbours of the same body colour share an orbit. `WrapOrbits`
+follows all six hex directions. Rainbow joins rainbow; colourless balloons and bare ones leave
+a break. The visible foil on each member counts once, including members inside the group. A mixed
+group carries both metals, roughly in proportion to their numbers.
+Paint, another gift, a pop or a move can change the group without changing the scoring rules.
+
+The paths are invisible. One loop follows the whole outer rim, skipping enclosed holes.
+A second loop crosses every balloon face.
+It follows connected neighbours in long sweeps, rounds each branch tip and returns on the other
+side of the joins. A smooth blend of spherical heights lifts the foil over each crown and dips it
+into the folds. A small shadow separates the moving foil from the fixed ribbons.
+
+The perimeter sets the number of scraps on the outer loop. Front passes scale with the
+number of balloons, with at least two curls staggered along the route. Their spacing varies
+slightly without drifting out of step over time. Each scrap curls around the local path tangent
+without consuming gameplay randomness.
+
+Fine currents follow a pair of continuous curves around the rim. Each curve makes a whole number
+of turns around the path axis so the two ends meet. Moving windows reveal short lengths of the
+curves with equal tapers at both ends. The fainter strand is shorter and slightly offset from the
+first.
+
+Creases follow live positions, even while the grid already holds a moving balloon's destination.
+**Shell Padding** adds a fraction of a slot width to the contact radius for the foil surface alone.
+At normal spacing, the intersection reaches the outer rim on both sides of a pair. When the
+centres move farther apart than one slot, the crease fades quickly to avoid bridging open space.
+`WrapIntersection` finds the circle where two wrapped, same-colour shells meet at equal height.
+Small curls and wisp windows share this path, alternating metals on mixed pairs. A slight oblique
+projection makes its curve visible from the front. The back half and any section buried in a
+third shell are hidden. The crease fades away as the shells separate or their centres coincide.
+Only the rim and face sweeps require settled neighbours.
+
+`WrapOrbitView` draws these strips in the same two meshes as the foil, using a slice through
+the silver or gold pollen tile for soft edges. A wider, offset copy underneath keeps the bright
+strands legible against daylight. **Wisp Shadow** controls its strength relative to the strand.
+**Wisp Speed** and **Wisp Length** are in slot
+widths per second and slot widths respectively; setting **Wisp Opacity** to zero hides the currents.
+
+A few soft grains of each scrap's metal follow its route, drifting and twinkling like the night
+score bars. They share the foil's meshes and the last two tiles of the top row of `slivers.png`.
+Each grain uses the reward specks' speed-based stretch from `SpeckField.shader`. The rear half of
+its sprite tapers and fades behind the bright centre. The projected path speed shortens the streak
+on tight bends, and the length cap keeps fast passes from covering adjacent balloons.
+**Lucky Wrap → Wrapped groups** sets speed, perimeter spacing, balloons per front sliver, size,
+orbit radius and pitch (distance per turn), grain size and count, and speck trail length and maximum.
+Set **Speck Trail Length** to zero for round grains.
+
+`WrapOrbitView` draws two meshes shared by all groups. The far side stays behind the balloons;
+the near side passes over their rims and through the projectile lens on the Effects layer. Both
+use `LuckySlivers` (`Particle/SceneLit`), so the scraps catch local light, bend in the disturbance
+field and contribute colour and coverage to the scene capture. The gift bake cuts these curls
+wider (`slivers.png`) and their material keeps more of the foil colour at night.
+
 ## Under a formation's cover
 
 The unbreakables' cover formation (`FormationShape.ItemCover`, `Balloon/Formation/README.md`) stands round a

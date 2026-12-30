@@ -1309,6 +1309,23 @@ MonoBehaviour:
       _coreWidth: 0.045
       _speckImpulse: 2.4
       _speckCount: 384
+    _slivers: {fileID: 2100000, guid: 64cd3ec0d1c942deb0430e531a3653a0, type: 2}
+    _sliverSpeed: 7.5
+    _sliverSpacing: 2.3
+    _balloonsPerSliver: 1.5
+    _sliverSize: 0.34
+    _orbitRadius: 0.085
+    _orbitPitch: 2.4
+    _shellPadding: 0.31
+    _specksPerGap: 4
+    _speckSize: 0.072
+    _speckTrailLength: 0.055
+    _speckTrailMax: 0.15
+    _wispSpeed: 4.5
+    _wispLength: 1.9
+    _wispWidth: 0.034
+    _wispOpacity: 0.78
+    _wispShadow: 0.46
     _foil: {fileID: 2100000, guid: d1481b2d2d244eaeb7a22c74690bc51c, type: 2}
     _streamer: {fileID: 2100000, guid: 877f8a6016914b91b9529e5415a042eb, type: 2}
     _giftMaterial: {fileID: 2100000, guid: 4c7761ca06784e2181538a3271651d1e, type: 2}

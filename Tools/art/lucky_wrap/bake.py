@@ -109,7 +109,7 @@ def wrap(gold):
     Image.merge("RGBA", packed).save(DEST / ("gold.png" if gold else "silver.png"))
 
 
-def ribbon(index):
+def ribbon(index, orbit=False):
     """Project a loose coil of foil. Paint the far turns first so it can fold over itself."""
     rng = np.random.default_rng(128 + index)
     gold = index % 2 == 0
@@ -132,6 +132,10 @@ def ribbon(index):
 
     twist = phase * .82 + rng.uniform(0, np.pi)
     width = rng.uniform(.021, .034) * (.18 + .82 * np.abs(np.cos(twist)))
+    if orbit:
+        # A quick moving curl loses its narrow edge at phone size. Keep the same
+        # silhouette and folds, but leave more foil showing even on the twists.
+        width = .009 + width * 1.8
     width *= np.minimum(1, .2 + np.minimum(t, 1 - t) * 32)
     side = normal * width[:, None]
     # A bias cut and a small notch leave two uneven points at each torn end.
@@ -147,14 +151,28 @@ def ribbon(index):
             color = tuple(np.uint8(np.clip(face[i] * light * 255, 0, 255)))
             a, b = paths[j:j + 2]
             draw.polygon([tuple(p) for p in (a[i], b[i], b[i+1], a[i+1])], color)
-    return tile.resize((128, 128), Image.Resampling.LANCZOS)
+    pixels = 64 if orbit else 128
+    return tile.resize((pixels, pixels), Image.Resampling.LANCZOS)
 
 
-def pop():
-    sheet = Image.new("RGBA", (512, 512))
+def pollen(gold, pixels):
+    # Keep a bright centre and a soft, metal-coloured fringe at only a few screen pixels.
+    y, x = np.mgrid[:pixels, :pixels]
+    d = np.hypot(x + .5 - pixels / 2, y + .5 - pixels / 2) / (pixels / 2)
+    tint = colour("ffb537" if gold else "91c9ff")
+    rgb = mix(tint, np.ones(3), bell(d, .32))
+    alpha = np.clip(1.05 * bell(d, .48) + .16 * bell(d, .73) - .035, 0, 1)
+    return Image.fromarray(np.uint8(np.dstack((rgb, alpha)) * 255 + .5))
+
+
+def pop(orbit=False):
+    pixels = 64 if orbit else 128
+    sheet = Image.new("RGBA", (4 * pixels, 4 * pixels))
     for i in range(16):
-        sheet.paste(ribbon(i), (128 * (i % 4), 128 * (i // 4)))
-    sheet.save(DEST / "ribbons.png")
+        # UV row 3, columns 2 and 3: a grain of each metal, drawn with the same mesh as the curls.
+        tile = pollen(i == 2, pixels) if orbit and i in (2, 3) else ribbon(i, orbit)
+        sheet.paste(tile, (pixels * (i % 4), pixels * (i // 4)))
+    sheet.save(DEST / ("slivers.png" if orbit else "ribbons.png"))
 
 
 if __name__ == "__main__":
@@ -163,3 +181,4 @@ if __name__ == "__main__":
     wrap(False)
     wrap(True)
     pop()
+    pop(orbit=True)

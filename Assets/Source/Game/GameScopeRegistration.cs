@@ -312,6 +312,8 @@ namespace BalloonParty.Game
             builder.RegisterEntryPoint<DiscoWave>().As<IRunResettable>();
             builder.RegisterEntryPoint<LuckyWrapWave>().As<IRunResettable>();
             builder.RegisterComponentOnNewGameObject<LuckyWrapView>(Lifetime.Singleton, "LuckyWrap").As<ILuckyWrapView>();
+            builder.RegisterComponentOnNewGameObject<WrapOrbitView>(Lifetime.Singleton, "WrapOrbits");
+            builder.RegisterBuildCallback(resolver => resolver.Resolve<WrapOrbitView>());
             builder.RegisterEntryPoint<RainbowLines>().As<IRainbowLines>().As<IRunResettable>().AsSelf();
             builder.RegisterComponentOnNewGameObject<DiscoWaveView>(Lifetime.Singleton, "DiscoWave").As<IDiscoWaveView>();
             builder.RegisterEntryPoint<NukeBlast>().As<INukeDetonator>().As<IRunResettable>();
