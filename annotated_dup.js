@@ -384,7 +384,9 @@ var annotated_dup =
           [ "IHeadsUpSettings", "interfaceBalloonParty_1_1Configuration_1_1HeadsUp_1_1IHeadsUpSettings.html", "interfaceBalloonParty_1_1Configuration_1_1HeadsUp_1_1IHeadsUpSettings" ]
         ] ],
         [ "Items", "namespaceBalloonParty_1_1Configuration_1_1Items.html", [
+          [ "BigItemPacingSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings" ],
           [ "BombSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1BombSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1BombSettings" ],
+          [ "IBigItemPacingSettings", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings" ],
           [ "IItemConfiguration", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration" ],
           [ "ItemConfiguration", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemConfiguration.html", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemConfiguration" ],
           [ "ItemSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings" ],
@@ -955,6 +957,7 @@ var annotated_dup =
           [ "SnipeLanceTrace", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace.html", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceTrace" ]
         ] ],
         [ "BalloonOverlapQuery", "classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html", "classBalloonParty_1_1Item_1_1BalloonOverlapQuery" ],
+        [ "BigItemPacer", "classBalloonParty_1_1Item_1_1BigItemPacer.html", "classBalloonParty_1_1Item_1_1BigItemPacer" ],
         [ "IBalloonItem", "interfaceBalloonParty_1_1Item_1_1IBalloonItem.html", "interfaceBalloonParty_1_1Item_1_1IBalloonItem" ],
         [ "IHostsSpinningItem", "interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem.html", "interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem" ],
         [ "IItem", "interfaceBalloonParty_1_1Item_1_1IItem.html", "interfaceBalloonParty_1_1Item_1_1IItem" ],

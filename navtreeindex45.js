@@ -1,5 +1,12 @@
 var NAVTREEINDEX45 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html":[5,0,0,3,5,28],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html":[6,0,0,3,5,28],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1ba519aa1d131a9db2eb487f98ef114b":[5,0,0,3,5,28,2],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1ba519aa1d131a9db2eb487f98ef114b":[6,0,0,3,5,28,2],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1c33f51cfc7fc973ef895c5825f3ee03":[5,0,0,3,5,28,4],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1c33f51cfc7fc973ef895c5825f3ee03":[6,0,0,3,5,28,4],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a527f62873160c57e5dab1144c5f3da69":[5,0,0,3,5,28,1],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a527f62873160c57e5dab1144c5f3da69":[6,0,0,3,5,28,1],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a569a60e68b8b80ea86f31a8098b3d502":[5,0,0,3,5,28,3],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a569a60e68b8b80ea86f31a8098b3d502":[6,0,0,3,5,28,3],
@@ -242,12 +249,5 @@ var NAVTREEINDEX45 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aeca4c4079af293acae06bdd33f6b4e02":[5,0,0,3,5,32,3],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aeca4c4079af293acae06bdd33f6b4e02":[6,0,0,3,5,32,3],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aeeddcea7882c42c79dec4bcaf276ae3f":[5,0,0,3,5,32,24],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aeeddcea7882c42c79dec4bcaf276ae3f":[6,0,0,3,5,32,24],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#af5a91a191624a80fec989063d1f5e6e0":[5,0,0,3,5,32,7],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#af5a91a191624a80fec989063d1f5e6e0":[6,0,0,3,5,32,7],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#af9e4aad8b613fd3a308e52ef583173a9":[5,0,0,3,5,32,19],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#af9e4aad8b613fd3a308e52ef583173a9":[6,0,0,3,5,32,19],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html":[5,0,0,3,5,33],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html":[6,0,0,3,5,33],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1SpeckAppearanceSettings.html#a07c13f332d14c4a93068d93f9d0cf721":[5,0,0,3,5,33,16]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1SmokeFieldSettings.html#aeeddcea7882c42c79dec4bcaf276ae3f":[6,0,0,3,5,32,24]
 };

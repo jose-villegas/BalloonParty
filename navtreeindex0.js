@@ -90,6 +90,8 @@ var NAVTREEINDEX0 =
 "BalloonWanderSettings_8cs.html":[7,0,7,17],
 "BalloonWander_8cs.html":[7,0,7,16],
 "BalloonsConfiguration_8cs.html":[7,0,3,0,3],
+"BigItemPacer_8cs.html":[7,0,9,11],
+"BigItemPacingSettings_8cs.html":[7,0,3,8,0],
 "BigScoreFormationGizmos_8cs.html":[7,0,7,10,0,0],
 "BigScoreTrailBehaviour_8cs.html":[7,0,7,10,0,1],
 "BlockLevelUpCheat_8cs.html":[7,0,2,4],
@@ -247,7 +249,5 @@ var NAVTREEINDEX0 =
 "DevicePrefs_8cs.html":[7,0,7,9,3],
 "DeviceProfile_8cs.html":[7,0,16,10,0],
 "DiscoBallLook_8cs.html":[7,0,1,5,2],
-"DiscoBalloonModel_8cs.html":[7,0,1,2,6],
-"DiscoSoundRouter_8cs.html":[7,0,0,2,2],
-"DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10]
+"DiscoBalloonModel_8cs.html":[7,0,1,2,6]
 };

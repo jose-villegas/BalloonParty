@@ -1,5 +1,7 @@
 var NAVTREEINDEX1 =
 {
+"DiscoSoundRouter_8cs.html":[7,0,0,2,2],
+"DiscoWaveAdvancedMessage_8cs.html":[7,0,16,7,10],
 "DiscoWaveReachedMessage_8cs.html":[7,0,16,7,11],
 "DiscoWaveSettings_8cs.html":[7,0,3,0,7],
 "DiscoWaveView_8cs.html":[7,0,1,6,3],
@@ -36,7 +38,7 @@ var NAVTREEINDEX1 =
 "FibonacciSpiral_8cs.html":[7,0,1,3,2],
 "FireBestShotCheat_8cs.html":[7,0,2,11],
 "FlightMetricsSnapshot_8cs.html":[7,0,7,11,6],
-"FlightMode_8cs.html":[7,0,9,11],
+"FlightMode_8cs.html":[7,0,9,12],
 "FlightPhase_8cs.html":[7,0,16,9,2],
 "FlightStatsService_8cs.html":[7,0,7,4,0],
 "FlyingTrail_8cs.html":[7,0,20,8,1],
@@ -192,7 +194,7 @@ var NAVTREEINDEX1 =
 "IBalanceBiasSource_8cs.html":[7,0,17,0,6],
 "IBalanceInfluence_8cs.html":[7,0,17,0,7],
 "IBalloonIdleSwaySettings_8cs.html":[7,0,3,0,15],
-"IBalloonItem_8cs.html":[7,0,9,12],
+"IBalloonItem_8cs.html":[7,0,9,13],
 "IBalloonModel_8cs.html":[7,0,1,2,11],
 "IBalloonMotionView_8cs.html":[7,0,1,6,12],
 "IBalloonPopPrelude_8cs.html":[7,0,1,6,13],
@@ -202,6 +204,7 @@ var NAVTREEINDEX1 =
 "IBalloonVariant_8cs.html":[7,0,1,5,4],
 "IBalloonViewBinding_8cs.html":[7,0,1,6,15],
 "IBalloonsConfiguration_8cs.html":[7,0,3,0,16],
+"IBigItemPacingSettings_8cs.html":[7,0,3,8,1],
 "IBoardBeat_8cs.html":[7,0,1,0,13],
 "IBoardEffect_8cs.html":[7,0,7,2,12],
 "IBoardFill_8cs.html":[7,0,1,4,6],
@@ -246,8 +249,5 @@ var NAVTREEINDEX1 =
 "IEffectPreviewModule_8cs.html":[7,0,6,1,4],
 "IEffect_8cs.html":[7,0,16,27],
 "IEffectsClearingSettings_8cs.html":[7,0,3,5,9],
-"IEffectsClearingSource_8cs.html":[7,0,5,11],
-"IFailureOffers_8cs.html":[7,0,7,9,10],
-"IFlightScope_8cs.html":[7,0,7,4,1],
-"IFlightStatsSource_8cs.html":[7,0,7,4,3]
+"IEffectsClearingSource_8cs.html":[7,0,5,11]
 };

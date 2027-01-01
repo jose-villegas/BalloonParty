@@ -11,6 +11,7 @@ var dir_a2ee3c219a349d2fa420a04c54f658ee =
     [ "AimMode.cs", "AimMode_8cs.html", "AimMode_8cs" ],
     [ "AlignTiming.cs", "AlignTiming_8cs.html", "AlignTiming_8cs" ],
     [ "BalloonOverlapQuery.cs", "BalloonOverlapQuery_8cs.html", "BalloonOverlapQuery_8cs" ],
+    [ "BigItemPacer.cs", "BigItemPacer_8cs.html", "BigItemPacer_8cs" ],
     [ "FlightMode.cs", "FlightMode_8cs.html", "FlightMode_8cs" ],
     [ "IBalloonItem.cs", "IBalloonItem_8cs.html", "IBalloonItem_8cs" ],
     [ "IdleMode.cs", "IdleMode_8cs.html", "IdleMode_8cs" ],

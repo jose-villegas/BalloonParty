@@ -17,6 +17,8 @@ var classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer =
     [ "MoveSpeed", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#adbafe7dcb1251af3001836e2deec0327", null ],
     [ "OffBeats", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a2950da4b2af61d63142df9e3f896c2d6", null ],
     [ "OffBeatsAt", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a835df6225349e154723d724c7c44390f", null ],
+    [ "OffCycles", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a470af5bd8c2fdaa0cf62b80653a54ef6", null ],
+    [ "OffCyclesAt", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a54e2f29ea9305c0e166b196b17656589", null ],
     [ "PolylineSqrLength", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#aa741bdd232c05b3082979e2f4dbc89f7", null ],
     [ "RecordPath", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#ad33e052b37f7847538c00c4ed2079143", null ],
     [ "ReleasePaths", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a48af30113fbf4ccd811f9c48fb358f4d", null ],

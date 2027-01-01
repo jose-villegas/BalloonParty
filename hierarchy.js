@@ -375,6 +375,9 @@ var hierarchy =
       [ "BalloonParty.Balloon.Type.UnbreakableBalloonVariant", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableBalloonVariant.html", null ],
       [ "BalloonParty.Balloon.Type.UnbreakableFormationLook", "classBalloonParty_1_1Balloon_1_1Type_1_1UnbreakableFormationLook.html", null ]
     ] ],
+    [ "BalloonParty.Configuration.Items.IBigItemPacingSettings", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings.html", [
+      [ "BalloonParty.Configuration.Items.BigItemPacingSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings.html", null ]
+    ] ],
     [ "BalloonParty.Balloon.Controller.IBoardBeat", "interfaceBalloonParty_1_1Balloon_1_1Controller_1_1IBoardBeat.html", [
       [ "BalloonParty.Balloon.Controller.BalloonBalancer", "classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html", null ]
     ] ],
@@ -1187,6 +1190,7 @@ var hierarchy =
       [ "BalloonParty.Game.Score.ScoreTrailService", "classBalloonParty_1_1Game_1_1Score_1_1ScoreTrailService.html", null ],
       [ "BalloonParty.Game.Telemetry.GameplayMetricsService", "classBalloonParty_1_1Game_1_1Telemetry_1_1GameplayMetricsService.html", null ],
       [ "BalloonParty.Game.Upgrades.RunUpgrades", "classBalloonParty_1_1Game_1_1Upgrades_1_1RunUpgrades.html", null ],
+      [ "BalloonParty.Item.BigItemPacer", "classBalloonParty_1_1Item_1_1BigItemPacer.html", null ],
       [ "BalloonParty.Item.ItemAssigner", "classBalloonParty_1_1Item_1_1ItemAssigner.html", null ],
       [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.GoldenSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1GoldenSnipeGift.html", null ],
@@ -1526,6 +1530,7 @@ var hierarchy =
       [ "BalloonParty.Game.Level.TimeOfDayCycle", "classBalloonParty_1_1Game_1_1Level_1_1TimeOfDayCycle.html", null ],
       [ "BalloonParty.Game.Run.RunClock", "classBalloonParty_1_1Game_1_1Run_1_1RunClock.html", null ],
       [ "BalloonParty.Game.Run.RunResumeController", "classBalloonParty_1_1Game_1_1Run_1_1RunResumeController.html", null ],
+      [ "BalloonParty.Item.BigItemPacer", "classBalloonParty_1_1Item_1_1BigItemPacer.html", null ],
       [ "BalloonParty.Item.Snipe.BonusSnipeGift", "classBalloonParty_1_1Item_1_1Snipe_1_1BonusSnipeGift.html", null ],
       [ "BalloonParty.Item.Snipe.MushroomRegrowController", "classBalloonParty_1_1Item_1_1Snipe_1_1MushroomRegrowController.html", null ],
       [ "BalloonParty.Item.Snipe.SnipeLanceLines", "classBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceLines.html", null ],
@@ -2265,6 +2270,7 @@ var hierarchy =
     [ "BalloonParty.Audio.VoicePlayback", "structBalloonParty_1_1Audio_1_1VoicePlayback.html", null ],
     [ "BalloonParty.Audio.SfxService.VoiceSlot", "structBalloonParty_1_1Audio_1_1SfxService_1_1VoiceSlot.html", null ],
     [ "BalloonParty.Slots.Actor.Archetype.MushroomSporeRouter.Waiting", "structBalloonParty_1_1Slots_1_1Actor_1_1Archetype_1_1MushroomSporeRouter_1_1Waiting.html", null ],
+    [ "BalloonParty.Item.BigItemPacer.WaitingItem", "structBalloonParty_1_1Item_1_1BigItemPacer_1_1WaitingItem.html", null ],
     [ "BalloonParty.Game.Score.Behaviours.ShapeInkMeshBuilder.Walk", "classBalloonParty_1_1Game_1_1Score_1_1Behaviours_1_1ShapeInkMeshBuilder_1_1Walk.html", null ],
     [ "BalloonParty.Shared.Messages.WallHitMessage", "structBalloonParty_1_1Shared_1_1Messages_1_1WallHitMessage.html", null ],
     [ "BalloonParty.Shared.WallLimits", "structBalloonParty_1_1Shared_1_1WallLimits.html", null ],

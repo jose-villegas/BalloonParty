@@ -6,6 +6,7 @@ var interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings =
     [ "HighFromMemoryMb", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#ab7d90c94be2479be224a6b60e66e13ff", null ],
     [ "HitchSeconds", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#ae5ef40af9ac91d07b87410353945c69b", null ],
     [ "LowBelowMemoryMb", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#a2d6fda8db0a78ab3553861070c09350b", null ],
+    [ "MinStepGain", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#a658cf3260d824788dc935d441032bac3", null ],
     [ "MissedTargetFactor", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#a605ac568bbea9bce239a6ecae49b278e", null ],
     [ "SettleSeconds", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#af54952efd72e3101c5e8fd297fa1ac3d", null ],
     [ "SlowBelowFps", "interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualitySettings.html#a46c19e9c58bc776180b234e9cd004cd9", null ],

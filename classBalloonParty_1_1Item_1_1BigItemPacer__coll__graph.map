@@ -1,0 +1,24 @@
+<map id="BalloonParty.Item.BigItemPacer" name="BalloonParty.Item.BigItemPacer">
+<area shape="rect" id="Node000001" title="Spreads the items whose effects fill the screen (ItemSettings.BigEffect) over the board&#39;s cycles." alt="" coords="981,148,1171,192"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="698,5,778,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="793,15,873,22,917,33,958,49,990,70,1019,95,1062,148,1057,146,1015,99,987,74,955,54,915,38,873,28,794,20"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Game_1_1Run_1_1IRunResettable.html" title="RunController invokes implementations in ascending ResetOrder, lower first." alt="" coords="5,77,212,122"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="227,93,261,93,353,91,444,93,559,100,648,109,851,133,957,145,983,151,977,151,956,150,850,138,648,114,559,105,444,98,353,96,261,98,229,98"/>
+<area shape="rect" id="Node000005" href="$classBalloonParty_1_1Slots_1_1Grid_1_1BalancePathHolder.html" title="Tracks slots in&#45;transit from balance animations so spawn paths avoid them." alt="" coords="266,108,439,152"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="227,112,268,118,263,120,228,117"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Slots_1_1Grid_1_1SlotGrid.html" title=" " alt="" coords="652,148,824,192"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="839,167,983,169,978,170,840,172"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="454,138,654,160,649,162,455,143"/>
+<area shape="rect" id="Node000006" href="$interfaceBalloonParty_1_1Shared_1_1ISlotGridConfig.html" title="Slot grid layout: size, spacing, and origin offset." alt="" coords="261,177,444,222"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="459,193,601,184,654,181,649,182,602,189,460,198"/>
+<area shape="rect" id="Node000007" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1IWriteableSlotActor.html" title=" " alt="" coords="264,246,442,291"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="457,252,528,237,600,215,624,202,654,194,659,192,626,207,602,220,530,242,458,257"/>
+<area shape="rect" id="Node000008" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActor.html" title=" " alt="" coords="19,246,198,291"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="213,266,266,268,260,269,214,271"/>
+<area shape="rect" id="Node000009" href="$interfaceBalloonParty_1_1Slots_1_1Actor_1_1ISlotActorView.html" title=" " alt="" coords="264,316,442,360"/>
+<area shape="poly" id="edge9_Node000004_Node000009" title=" " alt="" coords="457,331,494,324,532,313,568,296,599,273,609,257,611,240,612,221,623,203,649,188,654,186,627,206,618,223,616,240,615,258,603,277,571,300,534,318,496,329,458,336"/>
+<area shape="rect" id="Node000010" href="$interfaceBalloonParty_1_1Balloon_1_1Controller_1_1IBoardBeat.html" title="The board&#39;s rhythm, for whatever else on the board keeps time with it: the unbreakables&#39; beat (IUnbre..." alt="" coords="625,217,851,262"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="865,210,978,190,983,189,866,216"/>
+<area shape="rect" id="Node000011" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="640,286,836,331"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="829,278,850,271,903,253,956,231,1033,193,1038,192,958,236,905,258,852,276,830,284"/>
+</map>

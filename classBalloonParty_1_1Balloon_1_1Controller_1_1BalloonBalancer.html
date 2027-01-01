@@ -142,6 +142,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a2950da4b2af61d63142df9e3f896c2d6" id="r_a2950da4b2af61d63142df9e3f896c2d6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2950da4b2af61d63142df9e3f896c2d6">OffBeats</a> (float share)</td></tr>
 <tr class="memdesc:a2950da4b2af61d63142df9e3f896c2d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many off-beats have passed in this run.  <br /></td></tr>
 <tr class="separator:a2950da4b2af61d63142df9e3f896c2d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a470af5bd8c2fdaa0cf62b80653a54ef6" id="r_a470af5bd8c2fdaa0cf62b80653a54ef6"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a470af5bd8c2fdaa0cf62b80653a54ef6">OffCycles</a> (float share)</td></tr>
+<tr class="memdesc:a470af5bd8c2fdaa0cf62b80653a54ef6"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many off-cycles have passed in this run, counted as the off-beats are but over the cycles (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">IUnbreakableFormationSettings.BeatsPerCycle</a> beats each): one falls <em>share</em>  of a cycle after the run starts and after each cycle.  <br /></td></tr>
+<tr class="separator:a470af5bd8c2fdaa0cf62b80653a54ef6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1a346054885258462660eb4cc8b3d862" id="r_a1a346054885258462660eb4cc8b3d862"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1a346054885258462660eb4cc8b3d862">ResetRun</a> (int generation)</td></tr>
 <tr class="memdesc:a1a346054885258462660eb4cc8b3d862"><td class="mdescLeft">&#160;</td><td class="mdescRight"><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -178,6 +181,9 @@ Static Package Functions</h2></td></tr>
 <tr class="memitem:a835df6225349e154723d724c7c44390f" id="r_a835df6225349e154723d724c7c44390f"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a835df6225349e154723d724c7c44390f">OffBeatsAt</a> (int beats, float phase, float share)</td></tr>
 <tr class="memdesc:a835df6225349e154723d724c7c44390f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The off-beats passed once <em>beats</em>  beats have fallen and the clock stands <em>phase</em>  (0 to 1) of the way to the next: one <em>share</em>  of a beat after the run's start and after each beat.  <br /></td></tr>
 <tr class="separator:a835df6225349e154723d724c7c44390f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a54e2f29ea9305c0e166b196b17656589" id="r_a54e2f29ea9305c0e166b196b17656589"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a54e2f29ea9305c0e166b196b17656589">OffCyclesAt</a> (int beats, float phase, int beatsPerCycle, float share)</td></tr>
+<tr class="memdesc:a54e2f29ea9305c0e166b196b17656589"><td class="mdescLeft">&#160;</td><td class="mdescRight">The same count over cycles of <em>beatsPerCycle</em>  beats.  <br /></td></tr>
+<tr class="separator:a54e2f29ea9305c0e166b196b17656589"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab99565165f76c01a61fccf6ccbc19d93" id="r_ab99565165f76c01a61fccf6ccbc19d93"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab99565165f76c01a61fccf6ccbc19d93">TickStepClock</a> (ref float elapsed, float interval, bool walking, bool ready, float deltaTime)</td></tr>
 <tr class="separator:ab99565165f76c01a61fccf6ccbc19d93"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -794,6 +800,68 @@ Static Private Attributes</h2></td></tr>
 
 <p>The off-beats passed once <em>beats</em>  beats have fallen and the clock stands <em>phase</em>  (0 to 1) of the way to the next: one <em>share</em>  of a beat after the run's start and after each beat. </p>
 <p>A share of 0 puts the off-beat on the beat itself. </p>
+
+</div>
+</div>
+<a id="a470af5bd8c2fdaa0cf62b80653a54ef6" name="a470af5bd8c2fdaa0cf62b80653a54ef6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a470af5bd8c2fdaa0cf62b80653a54ef6">&#9670;&#160;</a></span>OffCycles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Controller.BalloonBalancer.OffCycles </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>share</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How many off-cycles have passed in this run, counted as the off-beats are but over the cycles (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">IUnbreakableFormationSettings.BeatsPerCycle</a> beats each): one falls <em>share</em>  of a cycle after the run starts and after each cycle. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Balloon_1_1Controller_1_1IBoardBeat.html#a9af996467b518ceb27e87a401db54c6c">BalloonParty.Balloon.Controller.IBoardBeat</a>.</p>
+
+</div>
+</div>
+<a id="a54e2f29ea9305c0e166b196b17656589" name="a54e2f29ea9305c0e166b196b17656589"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a54e2f29ea9305c0e166b196b17656589">&#9670;&#160;</a></span>OffCyclesAt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static int BalloonParty.Balloon.Controller.BalloonBalancer.OffCyclesAt </td>
+          <td>(</td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>beats</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>phase</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>beatsPerCycle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>share</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel package">package</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The same count over cycles of <em>beatsPerCycle</em>  beats. </p>
 
 </div>
 </div>

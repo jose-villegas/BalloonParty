@@ -1,6 +1,8 @@
 var namespaceBalloonParty_1_1Configuration_1_1Items =
 [
+    [ "BigItemPacingSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings" ],
     [ "BombSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1BombSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1BombSettings" ],
+    [ "IBigItemPacingSettings", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings.html", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings" ],
     [ "IItemConfiguration", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html", "interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration" ],
     [ "ItemConfiguration", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemConfiguration.html", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemConfiguration" ],
     [ "ItemSettings", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings" ],

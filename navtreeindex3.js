@@ -1,5 +1,8 @@
 var NAVTREEINDEX3 =
 {
+"LevelAscendStartedMessage_8cs.html":[7,0,16,7,20],
+"LevelBackdrop_8cs.html":[7,0,3,9,17],
+"LevelCompletion_8cs.html":[7,0,7,8,5],
 "LevelController_8cs.html":[7,0,7,8,6],
 "LevelDescendStartedMessage_8cs.html":[7,0,16,7,21],
 "LevelDifficultyResolver_8cs.html":[7,0,7,8,7],
@@ -202,7 +205,7 @@ var NAVTREEINDEX3 =
 "PopupFloatTuning_8cs.html":[7,0,20,21],
 "PopupFloat_8cs.html":[7,0,20,20],
 "PredictionSightProbe_8cs.html":[7,0,13,0],
-"PredictionSightSpiral_8cs.html":[7,0,9,28],
+"PredictionSightSpiral_8cs.html":[7,0,9,29],
 "PredictionTraceCalculator_8cs.html":[7,0,13,1],
 "PredictionTraceConfig_8cs.html":[7,0,3,30],
 "PredictionTraceEnd_8cs.html":[7,0,13,2],
@@ -227,7 +230,7 @@ var NAVTREEINDEX3 =
 "ProjectileDoomedEndedMessage_8cs.html":[7,0,16,7,44],
 "ProjectileDoomedStartedMessage_8cs.html":[7,0,16,7,45],
 "ProjectileDoomedTimeScaleController_8cs.html":[7,0,14,1,8],
-"ProjectileFacingRotator_8cs.html":[7,0,9,29],
+"ProjectileFacingRotator_8cs.html":[7,0,9,30],
 "ProjectileFacingSource_8cs.html":[7,0,14,7],
 "ProjectileFiredMessage_8cs.html":[7,0,16,7,46],
 "ProjectileFlightConfigEditor_8cs.html":[7,0,3,4,9],
@@ -246,8 +249,5 @@ var NAVTREEINDEX3 =
 "ProjectileStep_8cs.html":[7,0,14,1,12],
 "ProjectileTally_8cs.html":[7,0,14,11],
 "ProjectileTapResolver_8cs.html":[7,0,14,1,13],
-"ProjectileTrail_8cs.html":[7,0,14,3,1],
-"ProjectileView_8cs.html":[7,0,14,3,2],
-"ProjectileVisualConfig_8cs.html":[7,0,3,5,20],
-"PropertyDrawerHelper_8cs.html":[7,0,6,45]
+"ProjectileTrail_8cs.html":[7,0,14,3,1]
 };

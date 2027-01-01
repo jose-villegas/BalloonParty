@@ -1,7 +1,11 @@
 <map id="BalloonParty.Configuration.Items.ItemConfiguration" name="BalloonParty.Configuration.Items.ItemConfiguration">
-<area shape="rect" id="Node000001" title=" " alt="" coords="65,98,261,143"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,14,134,42"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,50,143,97,138,98,93,55"/>
-<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="158,5,354,50"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="226,60,186,100,183,96,221,62"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="626,57,823,102"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="307,5,435,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="451,30,628,62,623,63,450,35"/>
+<area shape="rect" id="Node000003" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IItemConfiguration.html" title=" " alt="" coords="273,57,469,102"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="485,77,628,79,623,80,485,82"/>
+<area shape="rect" id="Node000004" href="$classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings.html" title=" " alt="" coords="267,126,475,171"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="490,123,623,99,629,98,491,128"/>
+<area shape="rect" id="Node000005" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings.html" title="How the items whose effects fill the screen (ItemSettings.BigEffect) are spread over the board&#39;s cycl..." alt="" coords="5,126,218,171"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="233,146,269,148,264,149,233,151"/>
 </map>

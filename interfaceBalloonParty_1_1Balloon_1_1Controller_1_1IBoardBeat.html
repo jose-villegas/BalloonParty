@@ -129,6 +129,9 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a93e1f3dfd825c6d6e747d9724e90b67e" id="r_a93e1f3dfd825c6d6e747d9724e90b67e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a93e1f3dfd825c6d6e747d9724e90b67e">OffBeats</a> (float share)</td></tr>
 <tr class="memdesc:a93e1f3dfd825c6d6e747d9724e90b67e"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many off-beats have passed in this run.  <br /></td></tr>
 <tr class="separator:a93e1f3dfd825c6d6e747d9724e90b67e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9af996467b518ceb27e87a401db54c6c" id="r_a9af996467b518ceb27e87a401db54c6c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9af996467b518ceb27e87a401db54c6c">OffCycles</a> (float share)</td></tr>
+<tr class="memdesc:a9af996467b518ceb27e87a401db54c6c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How many off-cycles have passed in this run, counted as the off-beats are but over the cycles (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">IUnbreakableFormationSettings.BeatsPerCycle</a> beats each): one falls <em>share</em>  of a cycle after the run starts and after each cycle.  <br /></td></tr>
+<tr class="separator:a9af996467b518ceb27e87a401db54c6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>The board's rhythm, for whatever else on the board keeps time with it: the unbreakables' beat (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#af878da69efc6cff720ede5832a9b476a" title="Seconds of play between the unbreakables&#39; beats.">IUnbreakableFormationSettings.BeatSeconds</a>), which <a class="el" href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html">BalloonBalancer</a> counts in seconds of play. </p>
@@ -153,6 +156,27 @@ Public Member Functions</h2></td></tr>
 <p>An off-beat falls <em>share</em>  of a beat (0 to 1) after each beat, the first one that far into the run. The count never rises by more than one between two reads a frame apart, and falls only when a run starts over, back to 0. </p>
 
 <p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a2950da4b2af61d63142df9e3f896c2d6">BalloonParty.Balloon.Controller.BalloonBalancer</a>.</p>
+
+</div>
+</div>
+<a id="a9af996467b518ceb27e87a401db54c6c" name="a9af996467b518ceb27e87a401db54c6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9af996467b518ceb27e87a401db54c6c">&#9670;&#160;</a></span>OffCycles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int BalloonParty.Balloon.Controller.IBoardBeat.OffCycles </td>
+          <td>(</td>
+          <td class="paramtype">float</td>          <td class="paramname"><span class="paramname"><em>share</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>How many off-cycles have passed in this run, counted as the off-beats are but over the cycles (<a class="el" href="interfaceBalloonParty_1_1Configuration_1_1Balloons_1_1IUnbreakableFormationSettings.html#a02cca91833529db2620546083d03cf68" title="Beats in one cycle.">IUnbreakableFormationSettings.BeatsPerCycle</a> beats each): one falls <em>share</em>  of a cycle after the run starts and after each cycle. </p>
+
+<p>Implemented in <a class="el" href="classBalloonParty_1_1Balloon_1_1Controller_1_1BalloonBalancer.html#a470af5bd8c2fdaa0cf62b80653a54ef6">BalloonParty.Balloon.Controller.BalloonBalancer</a>.</p>
 
 </div>
 </div>

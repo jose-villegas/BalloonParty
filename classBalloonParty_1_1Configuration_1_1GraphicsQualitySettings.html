@@ -152,6 +152,9 @@ Properties</h2></td></tr>
 <tr class="memitem:af409fc7a49efa2fd2d51bf9c03bf21dc" id="r_af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af409fc7a49efa2fd2d51bf9c03bf21dc">LowBelowMemoryMb</a><code> [get]</code></td></tr>
 <tr class="memdesc:af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">A phone with less memory than this is Low, whatever its GPU.  <br /></td></tr>
 <tr class="separator:af409fc7a49efa2fd2d51bf9c03bf21dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5fecef4acc9be87a23de57e5915d202c" id="r_a5fecef4acc9be87a23de57e5915d202c"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5fecef4acc9be87a23de57e5915d202c">MinStepGain</a><code> [get]</code></td></tr>
+<tr class="memdesc:a5fecef4acc9be87a23de57e5915d202c"><td class="mdescLeft">&#160;</td><td class="mdescRight">How much shorter the mean frame has to get under a lower quality, as a share, for the step to be kept.  <br /></td></tr>
+<tr class="separator:a5fecef4acc9be87a23de57e5915d202c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4d8f366c219e4a9bc01cbad61017f5c7" id="r_a4d8f366c219e4a9bc01cbad61017f5c7"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4d8f366c219e4a9bc01cbad61017f5c7">MissedTargetFactor</a><code> [get]</code></td></tr>
 <tr class="memdesc:a4d8f366c219e4a9bc01cbad61017f5c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Under a target below <a class="el" href="#afa2c4f8ab91ae3ca10b69361cf840b83" title="A frame slower than this rate is slow, whatever the game asks for.">SlowBelowFps</a> (a run pinned at 30), a frame is slow only past this many times the target's length.  <br /></td></tr>
 <tr class="separator:a4d8f366c219e4a9bc01cbad61017f5c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -192,6 +195,8 @@ Private Attributes</h2></td></tr>
 <tr class="separator:a1284fb75fbfbf98645872dc7aa27fef5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac83c58c1d6f130e87c7553093706b61e" id="r_ac83c58c1d6f130e87c7553093706b61e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html">GraphicsQualityTierSettings</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac83c58c1d6f130e87c7553093706b61e">_medium</a> = new(0.85f, 60, 0.75f, 1f, 0.5f)</td></tr>
 <tr class="separator:ac83c58c1d6f130e87c7553093706b61e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a886f57c9fe27be585a41744a67ad247e" id="r_a886f57c9fe27be585a41744a67ad247e"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a886f57c9fe27be585a41744a67ad247e">_minStepGain</a> = 0.1f</td></tr>
+<tr class="separator:a886f57c9fe27be585a41744a67ad247e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ae55c6b57320b0ff75c1b05aa6d075588" id="r_ae55c6b57320b0ff75c1b05aa6d075588"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae55c6b57320b0ff75c1b05aa6d075588">_missedTargetFactor</a> = 1.5f</td></tr>
 <tr class="separator:ae55c6b57320b0ff75c1b05aa6d075588"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab8be23e7a3b34ebd9866870833806c53" id="r_ab8be23e7a3b34ebd9866870833806c53"><td class="memItemLeft" align="right" valign="top">float&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab8be23e7a3b34ebd9866870833806c53">_settleSeconds</a> = 3f</td></tr>
@@ -414,6 +419,28 @@ Private Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="classBalloonParty_1_1Configuration_1_1GraphicsQualityTierSettings.html">GraphicsQualityTierSettings</a> BalloonParty.Configuration.GraphicsQualitySettings._medium = new(0.85f, 60, 0.75f, 1f, 0.5f)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a886f57c9fe27be585a41744a67ad247e" name="a886f57c9fe27be585a41744a67ad247e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a886f57c9fe27be585a41744a67ad247e">&#9670;&#160;</a></span>_minStepGain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings._minStepGain = 0.1f</td>
         </tr>
       </table>
   </td>
@@ -707,6 +734,33 @@ Private Attributes</h2></td></tr>
 <p>A phone with less memory than this is Low, whatever its GPU. </p>
 
 <p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityDetectionSettings.html#a2d6fda8db0a78ab3553861070c09350b">BalloonParty.Configuration.IGraphicsQualityDetectionSettings</a>.</p>
+
+</div>
+</div>
+<a id="a5fecef4acc9be87a23de57e5915d202c" name="a5fecef4acc9be87a23de57e5915d202c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5fecef4acc9be87a23de57e5915d202c">&#9670;&#160;</a></span>MinStepGain</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">float BalloonParty.Configuration.GraphicsQualitySettings.MinStepGain</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel get">get</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>How much shorter the mean frame has to get under a lower quality, as a share, for the step to be kept. </p>
+<p>A smaller gain means quality isn't what was slow. </p>
+
+<p>Implements <a class="el" href="interfaceBalloonParty_1_1Configuration_1_1IGraphicsQualityWatchSettings.html#a658cf3260d824788dc935d441032bac3">BalloonParty.Configuration.IGraphicsQualityWatchSettings</a>.</p>
 
 </div>
 </div>

@@ -1,3 +1,5 @@
 <map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
-<area shape="rect" id="Node000000" href="$classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html" title=" " alt="" coords="5,5,202,50"/>
+<area shape="rect" id="Node000000" href="$interfaceBalloonParty_1_1Configuration_1_1Items_1_1IBigItemPacingSettings.html" title="How the items whose effects fill the screen (ItemSettings.BigEffect) are spread over the board&#39;s cycl..." alt="" coords="5,5,218,50"/>
+<area shape="rect" id="Node000001" href="$classBalloonParty_1_1Configuration_1_1Items_1_1BigItemPacingSettings.html" title=" " alt="" coords="266,5,474,50"/>
+<area shape="poly" id="edge107_Node000000_Node000001" title=" " alt="" coords="233,25,268,28,263,28,233,30"/>
 </map>

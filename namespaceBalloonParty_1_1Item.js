@@ -9,6 +9,7 @@ var namespaceBalloonParty_1_1Item =
     [ "Shield", "namespaceBalloonParty_1_1Item_1_1Shield.html", "namespaceBalloonParty_1_1Item_1_1Shield" ],
     [ "Snipe", "namespaceBalloonParty_1_1Item_1_1Snipe.html", "namespaceBalloonParty_1_1Item_1_1Snipe" ],
     [ "BalloonOverlapQuery", "classBalloonParty_1_1Item_1_1BalloonOverlapQuery.html", "classBalloonParty_1_1Item_1_1BalloonOverlapQuery" ],
+    [ "BigItemPacer", "classBalloonParty_1_1Item_1_1BigItemPacer.html", "classBalloonParty_1_1Item_1_1BigItemPacer" ],
     [ "IBalloonItem", "interfaceBalloonParty_1_1Item_1_1IBalloonItem.html", "interfaceBalloonParty_1_1Item_1_1IBalloonItem" ],
     [ "IHostsSpinningItem", "interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem.html", "interfaceBalloonParty_1_1Item_1_1IHostsSpinningItem" ],
     [ "IItem", "interfaceBalloonParty_1_1Item_1_1IItem.html", "interfaceBalloonParty_1_1Item_1_1IItem" ],

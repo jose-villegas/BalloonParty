@@ -1,5 +1,12 @@
 var NAVTREEINDEX44 =
 {
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#ae80f0cb4df65013533b18e72d7390461":[5,0,0,3,5,4,31],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#ae80f0cb4df65013533b18e72d7390461":[6,0,0,3,5,4,31],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#ae87dc91c90241d42fa1c01f85a87e81e":[5,0,0,3,5,4,11],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#ae87dc91c90241d42fa1c01f85a87e81e":[6,0,0,3,5,4,11],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#aeab976381e012927fba1eb2c26a7f033":[5,0,0,3,5,4,7],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#aeab976381e012927fba1eb2c26a7f033":[6,0,0,3,5,4,7],
+"classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#aee4bfab04c9b6c528f855e477454f4b2":[5,0,0,3,5,4,5],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1EffectsClearingSettings.html#aee4bfab04c9b6c528f855e477454f4b2":[6,0,0,3,5,4,5],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1GroundSettings.html":[5,0,0,3,5,5],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1GroundSettings.html":[6,0,0,3,5,5],
@@ -242,12 +249,5 @@ var NAVTREEINDEX44 =
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#aee9507e8d0427c56b8e3fa317c19b847":[5,0,0,3,5,26,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#aee9507e8d0427c56b8e3fa317c19b847":[6,0,0,3,5,26,9],
 "classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#af575b57a39b80e673596127566f5454c":[5,0,0,3,5,26,0],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#af575b57a39b80e673596127566f5454c":[6,0,0,3,5,26,0],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html":[5,0,0,3,5,28],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html":[6,0,0,3,5,28],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1ba519aa1d131a9db2eb487f98ef114b":[5,0,0,3,5,28,2],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1ba519aa1d131a9db2eb487f98ef114b":[6,0,0,3,5,28,2],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1c33f51cfc7fc973ef895c5825f3ee03":[5,0,0,3,5,28,4],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a1c33f51cfc7fc973ef895c5825f3ee03":[6,0,0,3,5,28,4],
-"classBalloonParty_1_1Configuration_1_1Effects_1_1ScenarioGradeSettings.html#a527f62873160c57e5dab1144c5f3da69":[5,0,0,3,5,28,1]
+"classBalloonParty_1_1Configuration_1_1Effects_1_1PuffCloudSettings.html#af575b57a39b80e673596127566f5454c":[6,0,0,3,5,26,0]
 };

@@ -41,10 +41,11 @@ var searchData=
   ['hitstopop_38',['HitsToPop',['../structBalloonParty_1_1Balloon_1_1Model_1_1BalloonModelConfig.html#a52801eccd8fd9941a056d5c0715f2b7b',1,'BalloonParty::Balloon::Model::BalloonModelConfig']]],
   ['holdseconds_39',['HoldSeconds',['../structBalloonParty_1_1Item_1_1Snipe_1_1SnipeLanceStrokeTiming.html#abc9dd99060b523908811d880dc35b12f',1,'BalloonParty::Item::Snipe::SnipeLanceStrokeTiming']]],
   ['hopsleft_40',['HopsLeft',['../classBalloonParty_1_1Balloon_1_1View_1_1BubbleMergeView_1_1MergeEnds.html#a09e150136067b79c7474bc35812c98f8',1,'BalloonParty::Balloon::View::BubbleMergeView::MergeEnds']]],
-  ['hostballoontype_41',['HostBalloonType',['../structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewContext.html#aa34ca83563aeb9255a3453ceda106e7b',1,'BalloonParty::Item::Preview::ItemPreviewContext']]],
-  ['hostcolorid_42',['HostColorId',['../structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewContext.html#a4cf5904b25c859a76232f67c87dc2624',1,'BalloonParty::Item::Preview::ItemPreviewContext']]],
-  ['hostprefabpath_43',['HostPrefabPath',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#ae463d1dd4990c6bbec80775512c418a0',1,'BalloonParty.Editor.GameOverLayoutBuilder.HostPrefabPath'],['../classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a3281b2c9ca2155587bbbac535ef4b32c',1,'BalloonParty.Editor.GameSettingsBuilder.HostPrefabPath']]],
-  ['huejitter_44',['HueJitter',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBakeSettings.html#a75b9751553a9a8c455527ed600d4be74',1,'BalloonParty::Editor::Bush::BushLeafBakeSettings']]],
-  ['hueshiftid_45',['HueShiftId',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBaker.html#abca2837543a88b0ab7cf03591ef3cb72',1,'BalloonParty::Editor::Bush::BushLeafBaker']]],
-  ['hundredthsunit_46',['HundredthsUnit',['../classBalloonParty_1_1UI_1_1Telemetry_1_1MetricValueResolver.html#a85f74470f5edcd35116d0b4204fe9807',1,'BalloonParty::UI::Telemetry::MetricValueResolver']]]
+  ['host_41',['Host',['../structBalloonParty_1_1Item_1_1BigItemPacer_1_1WaitingItem.html#a2443deffc435644e24118ec7778f9910',1,'BalloonParty::Item::BigItemPacer::WaitingItem']]],
+  ['hostballoontype_42',['HostBalloonType',['../structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewContext.html#aa34ca83563aeb9255a3453ceda106e7b',1,'BalloonParty::Item::Preview::ItemPreviewContext']]],
+  ['hostcolorid_43',['HostColorId',['../structBalloonParty_1_1Item_1_1Preview_1_1ItemPreviewContext.html#a4cf5904b25c859a76232f67c87dc2624',1,'BalloonParty::Item::Preview::ItemPreviewContext']]],
+  ['hostprefabpath_44',['HostPrefabPath',['../classBalloonParty_1_1Editor_1_1GameOverLayoutBuilder.html#ae463d1dd4990c6bbec80775512c418a0',1,'BalloonParty.Editor.GameOverLayoutBuilder.HostPrefabPath'],['../classBalloonParty_1_1Editor_1_1GameSettingsBuilder.html#a3281b2c9ca2155587bbbac535ef4b32c',1,'BalloonParty.Editor.GameSettingsBuilder.HostPrefabPath']]],
+  ['huejitter_45',['HueJitter',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBakeSettings.html#a75b9751553a9a8c455527ed600d4be74',1,'BalloonParty::Editor::Bush::BushLeafBakeSettings']]],
+  ['hueshiftid_46',['HueShiftId',['../classBalloonParty_1_1Editor_1_1Bush_1_1BushLeafBaker.html#abca2837543a88b0ab7cf03591ef3cb72',1,'BalloonParty::Editor::Bush::BushLeafBaker']]],
+  ['hundredthsunit_47',['HundredthsUnit',['../classBalloonParty_1_1UI_1_1Telemetry_1_1MetricValueResolver.html#a85f74470f5edcd35116d0b4204fe9807',1,'BalloonParty::UI::Telemetry::MetricValueResolver']]]
 ];

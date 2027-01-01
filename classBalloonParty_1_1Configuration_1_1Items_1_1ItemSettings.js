@@ -1,6 +1,7 @@
 var classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings =
 [
     [ "_activationEffectPrefab", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a6ff111aa485585075852487c29660202", null ],
+    [ "_bigEffect", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a59df5bd693df92ebd9b1ca8805672d33", null ],
     [ "_bomb", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#ac23c6ecb62ca8db77db0839dd259268f", null ],
     [ "_damage", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#aaa720de1fb6912f0cfee2fe1cd5a1304", null ],
     [ "_damageFlags", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a7454ffffc3392ac56da727d2620d9585", null ],
@@ -14,6 +15,7 @@ var classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings =
     [ "_type", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a9a3e18b3c9302d864e922b3dfd956795", null ],
     [ "_visualPrefab", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a347ce3021d852020d97d696dfdc8ee72", null ],
     [ "ActivationEffectPrefab", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a6cc8525b4ca99e8cc83ef702e36a178c", null ],
+    [ "BigEffect", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a7fc38062f16028fca1bdfcb7aedae57d", null ],
     [ "Bomb", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#ab133f98f0072c93f96f9cb5545377afd", null ],
     [ "Damage", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a5d79ec1537fbcd479a39c3ecc032768a", null ],
     [ "ExtraItemShare", "classBalloonParty_1_1Configuration_1_1Items_1_1ItemSettings.html#a5a8f58e576ee23b958d4a02a3b8d8bf1", null ],

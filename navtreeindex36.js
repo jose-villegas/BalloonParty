@@ -1,5 +1,12 @@
 var NAVTREEINDEX36 =
 {
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings.html#aedb3a3354eece18b291e461bf89ca3cb":[5,0,0,3,0,6,4],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings.html#aedb3a3354eece18b291e461bf89ca3cb":[6,0,0,3,0,6,4],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings.html#aeff439a9ba9a5bc8a111a5fda7c30e48":[5,0,0,3,0,6,12],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1BubbleMergeCueSettings.html#aeff439a9ba9a5bc8a111a5fda7c30e48":[6,0,0,3,0,6,12],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html":[5,0,0,3,0,7],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html":[6,0,0,3,0,7],
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a005d6cdeb2840334aef07d7a0b7198af":[5,0,0,3,0,7,9],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a005d6cdeb2840334aef07d7a0b7198af":[6,0,0,3,0,7,9],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a05c97fcfd319989402550978ae1e26f6":[5,0,0,3,0,7,8],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1DiscoWaveSettings.html#a05c97fcfd319989402550978ae1e26f6":[6,0,0,3,0,7,8],
@@ -242,12 +249,5 @@ var NAVTREEINDEX36 =
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1HeartPulseSettings.html#aefdae673bfb13f841d9b25fa08acff80":[5,0,0,3,0,13,13],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1HeartPulseSettings.html#aefdae673bfb13f841d9b25fa08acff80":[6,0,0,3,0,13,13],
 "classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html":[5,0,0,3,0,14],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html":[6,0,0,3,0,14],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a11c37860d808d41459dbcf5e27d76323":[5,0,0,3,0,14,1],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a11c37860d808d41459dbcf5e27d76323":[6,0,0,3,0,14,1],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a13592909d111755097ed1ea46be09cbe":[5,0,0,3,0,14,4],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a13592909d111755097ed1ea46be09cbe":[6,0,0,3,0,14,4],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a49753b83d66674699d59994539868bca":[5,0,0,3,0,14,0],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a49753b83d66674699d59994539868bca":[6,0,0,3,0,14,0],
-"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html#a6c0ce0fd7761390ab2a8ef20f0dfbd70":[5,0,0,3,0,14,3]
+"classBalloonParty_1_1Configuration_1_1Balloons_1_1HitVfxOverride.html":[6,0,0,3,0,14]
 };
