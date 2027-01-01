@@ -23,6 +23,10 @@ namespace BalloonParty.Configuration.Items
                  "0 = need never changes its odds.")]
         [SerializeField] [Min(0f)] private float _needWeightBoost;
 
+        [Tooltip("Its effect fills the screen. Rolled with its wave, but it lands on the board's off-cycle, a few " +
+                 "a cycle (Big Item Pacing), so a high item rate doesn't bury the board in effects.")]
+        [SerializeField] private bool _bigEffect;
+
         [SerializeField] private GameObject _visualPrefab;
         [SerializeField] private EffectView _activationEffectPrefab;
 
@@ -41,6 +45,7 @@ namespace BalloonParty.Configuration.Items
         public int MaximumAllowed => _maximumAllowed;
         public float ExtraItemShare => _extraItemShare;
         public float NeedWeightBoost => _needWeightBoost;
+        public bool BigEffect => _bigEffect;
         public GameObject VisualPrefab => _visualPrefab;
         public EffectView ActivationEffectPrefab => _activationEffectPrefab;
         public int Damage => _damage;

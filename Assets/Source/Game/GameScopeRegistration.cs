@@ -393,6 +393,7 @@ namespace BalloonParty.Game
             builder.Register<BigScoreTrailBehaviour>(Lifetime.Singleton).AsSelf();
             builder.Register(BuildScoreTrailResolver, Lifetime.Singleton);
             builder.RegisterEntryPoint<ScoreTrailService>().AsSelf().As<IRunResettable>().As<ITransitionOutgoingContent>();
+            builder.RegisterEntryPoint<BigItemPacer>().AsSelf().As<IRunResettable>();
             builder.RegisterEntryPoint<ItemAssigner>().As<IRunResettable>();
             builder.RegisterEntryPoint<ItemActivator>();
             builder.RegisterEntryPoint<ProjectileBuffService>().As<IProjectileBuffs>();

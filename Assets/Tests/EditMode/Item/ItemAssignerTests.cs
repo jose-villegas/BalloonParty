@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using BalloonParty.Balloon.Controller;
 using BalloonParty.Balloon.Model;
 using BalloonParty.Configuration;
 using BalloonParty.Game.Assist;
@@ -32,6 +33,9 @@ namespace BalloonParty.Tests.Item
         private IWeaponStats _weapon;
         private IPlayerNeed _need;
         private IAssistSettings _assist;
+        private IBigItemPacingSettings _pacing;
+        private IBoardBeat _beat;
+        private BigItemPacer _pacer;
         private ItemAssigner _assigner;
 
         [SetUp]
@@ -70,11 +74,19 @@ namespace BalloonParty.Tests.Item
             itemPity.GrowthPerMiss.Returns(1f);
             itemPity.MaxChance.Returns(0.9f);
             _assist.ItemPity.Returns(itemPity);
+
+            _pacing = Substitute.For<IBigItemPacingSettings>();
+            _pacing.PerCycle.Returns(1);
+            _pacing.MaxWaiting.Returns(3);
+            var itemConfig = Substitute.For<IItemConfiguration>();
+            itemConfig.BigItemPacing.Returns(_pacing);
+            _beat = Substitute.For<IBoardBeat>();
+            _pacer = new BigItemPacer(_grid, _beat, itemConfig);
             _assigner = new ItemAssigner(
                 _levelParams, _grid, Substitute.For<ISlotGridConfig>(),
                 new BalloonContactRadii(null, 0.375f),
                 Substitute.For<IProjectileFlightConfig>(), runConfig, _weapon,
-                new ThrowerOriginProvider(), null, subscriber, _need, _assist);
+                new ThrowerOriginProvider(), null, subscriber, _need, _assist, _pacer);
             _assigner.Start();
         }
 
@@ -424,6 +436,93 @@ namespace BalloonParty.Tests.Item
         }
 
         [Test]
+        public void OnItemCheck_BigItem_LandsOnItsWavesBalloonOnTheOffCycle()
+        {
+            GiveDraw(CreateBigItem(ItemType.Bomb));
+            var model = PlaceBalloon(0);
+
+            FireItemCheck(new IBalloonModel[] { model }, wave: 1);
+            _pacer.Tick();
+            Assert.AreEqual(ItemType.None, model.Item.Value, "it waits for the off-cycle");
+
+            _beat.OffCycles(Arg.Any<float>()).Returns(1);
+            _pacer.Tick();
+            Assert.AreEqual(ItemType.Bomb, model.Item.Value);
+        }
+
+        [Test]
+        public void OnItemCheck_SmallItem_LandsWithItsWave()
+        {
+            GiveDraw(CreateItemSettings(ItemType.Shield));
+            var model = PlaceBalloon(0);
+
+            FireItemCheck(new IBalloonModel[] { model }, wave: 1);
+
+            Assert.AreEqual(ItemType.Shield, model.Item.Value);
+        }
+
+        [Test]
+        public void OnItemCheck_BigItem_PacingOff_LandsWithItsWave()
+        {
+            _pacing.PerCycle.Returns(0);
+            GiveDraw(CreateBigItem(ItemType.Bomb));
+            var model = PlaceBalloon(0);
+
+            FireItemCheck(new IBalloonModel[] { model }, wave: 1);
+
+            Assert.AreEqual(ItemType.Bomb, model.Item.Value);
+        }
+
+        [Test]
+        public void OnItemCheck_InitialSpawn_BigItemsLandAtOnce_AndTheLastBoardsWaitingOnesAreDropped()
+        {
+            GiveDraw(CreateBigItem(ItemType.Bomb));
+            _current.InitialItemCountWeights.Returns(WeightsForCount(1));
+            FireItemCheck(new IBalloonModel[] { PlaceBalloon(0) }, wave: 1);
+            Assert.AreEqual(1, _pacer.CountWaiting(ItemType.Bomb));
+
+            var model = PlaceBalloon(1);
+            FireItemCheck(new IBalloonModel[] { model }, wave: 0, isInitial: true);
+
+            Assert.AreEqual(ItemType.Bomb, model.Item.Value);
+            Assert.AreEqual(0, _pacer.CountWaiting(ItemType.Bomb));
+        }
+
+        [Test]
+        public void OnItemCheck_LuckyFind_ABurstOfBigItemsWaits_AndTheSurplusIsLost()
+        {
+            _current.ItemCountWeights.Returns(WeightsForCount(0));
+            var bomb = CreateBigItem(ItemType.Bomb);
+            _current.Items.Returns(new List<ItemSettings> { bomb });
+            GiveExtras(bomb, bomb, bomb, bomb, bomb);
+            var models = new BalloonModel[6];
+            for (var i = 0; i < models.Length; i++)
+            {
+                models[i] = PlaceBalloon(i);
+            }
+
+            FireItemCheck(models, wave: 1);
+
+            Assert.AreEqual(0, CountBombs(models));
+            Assert.AreEqual(3, _pacer.CountWaiting(ItemType.Bomb));
+        }
+
+        [Test]
+        public void OnItemCheck_WaitingItems_CountTowardTheCap()
+        {
+            var bomb = CreateBigItem(ItemType.Bomb);
+            var counted = new List<int>();
+            _current.Items.Returns(new List<ItemSettings> { bomb });
+            _current.PickItemEntry(Arg.Do<IReadOnlyDictionary<string, int>>(
+                counts => counted.Add(counts[ItemType.Bomb.ToString()]))).Returns(bomb);
+
+            FireItemCheck(new IBalloonModel[] { PlaceBalloon(0) }, wave: 1);
+            FireItemCheck(new IBalloonModel[] { PlaceBalloon(1) }, wave: 2);
+
+            CollectionAssert.AreEqual(new[] { 0, 1 }, counted);
+        }
+
+        [Test]
         public void SampleCount_EmptyCurve_ReturnsZero()
         {
             Assert.AreEqual(0, ItemAssigner.SampleCount(new AnimationCurve(), 0.5f));
@@ -487,6 +586,19 @@ namespace BalloonParty.Tests.Item
             Assert.AreEqual(1, ItemAssigner.PickWeightedIndex(candidates, 0.999f));
         }
 
+        private void GiveDraw(ItemSettings item)
+        {
+            _current.Items.Returns(new List<ItemSettings> { item });
+            _current.PickItemEntry(Arg.Any<IReadOnlyDictionary<string, int>>()).Returns(item);
+        }
+
+        private BalloonModel PlaceBalloon(int column)
+        {
+            var model = new BalloonModel();
+            _grid.Place(model, null, new Vector2Int(column, 0));
+            return model;
+        }
+
         private void GiveExtras(params ItemSettings[] extras)
         {
             _current
@@ -537,6 +649,13 @@ namespace BalloonParty.Tests.Item
         {
             var settings = new ItemSettings();
             SetField(settings, "_type", type);
+            return settings;
+        }
+
+        private static ItemSettings CreateBigItem(ItemType type)
+        {
+            var settings = CreateItemSettings(type);
+            SetField(settings, "_bigEffect", true);
             return settings;
         }
 

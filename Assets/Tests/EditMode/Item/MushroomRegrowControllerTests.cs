@@ -469,6 +469,11 @@ namespace BalloonParty.Tests.Item
                 Reads++;
                 return Count;
             }
+
+            public int OffCycles(float share)
+            {
+                return Count;
+            }
         }
     }
 }

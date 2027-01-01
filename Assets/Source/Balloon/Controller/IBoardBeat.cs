@@ -16,5 +16,12 @@ namespace BalloonParty.Balloon.Controller
         ///     one between two reads a frame apart, and falls only when a run starts over, back to 0.
         /// </summary>
         int OffBeats(float share);
+
+        /// <summary>
+        ///     How many off-cycles have passed in this run, counted as the off-beats are but over the cycles
+        ///     (<see cref="IUnbreakableFormationSettings.BeatsPerCycle" /> beats each): one falls
+        ///     <paramref name="share" /> of a cycle after the run starts and after each cycle.
+        /// </summary>
+        int OffCycles(float share);
     }
 }

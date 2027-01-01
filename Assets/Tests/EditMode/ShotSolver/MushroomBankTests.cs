@@ -423,6 +423,11 @@ namespace BalloonParty.Tests.ShotSolver
             {
                 return Count;
             }
+
+            public int OffCycles(float share)
+            {
+                return Count;
+            }
         }
     }
 }

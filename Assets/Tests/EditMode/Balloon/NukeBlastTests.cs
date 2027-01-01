@@ -468,6 +468,11 @@ namespace BalloonParty.Tests.Balloon
             {
                 return Count;
             }
+
+            public int OffCycles(float share)
+            {
+                return Count;
+            }
         }
 
         private BalloonModel PlaceBalloon(Vector2Int slot)

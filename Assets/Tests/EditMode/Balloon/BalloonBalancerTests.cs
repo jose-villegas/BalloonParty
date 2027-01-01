@@ -573,6 +573,39 @@ namespace BalloonParty.Tests.Balloon
             Assert.AreEqual(offBeats, BalloonBalancer.OffBeatsAt(beats, phase, share));
         }
 
+        [TestCase(0, 0f, 2, 0)]
+        [TestCase(0, 0.99f, 2, 0)]
+        [TestCase(1, 0f, 2, 1)]
+        [TestCase(2, 0.5f, 2, 1)]
+        [TestCase(3, 0f, 2, 2)]
+        [TestCase(1, 0.4f, 3, 0)]
+        [TestCase(1, 0.5f, 3, 1)]
+        [TestCase(0, 0.5f, 1, 1)]
+        public void OffCyclesAt_CountsOneHalfACycleAfterTheStartAndAfterEachCycle(
+            int beats, float phase, int beatsPerCycle, int offCycles)
+        {
+            Assert.AreEqual(offCycles, BalloonBalancer.OffCyclesAt(beats, phase, beatsPerCycle, 0.5f));
+        }
+
+        // Beats of 1 s, two a cycle: half a cycle falls on the beat between two cycles.
+        [Test]
+        public void TheOffCycle_FallsOnTheBeatBetweenTwoCycles()
+        {
+            var balancer = BalancerWithABeat(out var formations);
+            IBoardBeat beat = balancer;
+            var counts = new List<int>();
+
+            for (var step = 1; step <= 10; step++)
+            {
+                balancer.TickFlightRebalance(0.5f);
+                counts.Add(beat.OffCycles(0.5f));
+            }
+
+            // Seconds of play:             .5 1  1.5 2  2.5 3  3.5 4  4.5 5
+            CollectionAssert.AreEqual(new[] { 0, 1, 1, 1, 1, 2, 2, 2, 2, 3 }, counts);
+            formations.Dispose();
+        }
+
         // A beat of 1 s with two snake steps in it, stepped an eighth of a second at a time, on a board with no
         // unbreakable, no tough and no snake (its one cycle, at 2 s, is all that falls due): the off-beat falls a quarter beat into the run and a quarter beat after
         // each beat, and the count never falls or jumps.

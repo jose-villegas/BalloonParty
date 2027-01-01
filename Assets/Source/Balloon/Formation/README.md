@@ -84,6 +84,10 @@ With the flight pulse switched off (`FlightRebalanceInterval` 0) the balancer mo
 included, but still counts the beat for its readers. So `BeatSeconds` and `SnakeStepsPerBeat` now pace the
 bubbles' merging as well as the unbreakables.
 
+`OffCycles(share)` is the same count over whole cycles. The items with big effects land on theirs, half a
+cycle in (`Item/README.md`, `BigItemPacer`), so they arrive between two changes of shape. `BeatsPerCycle`
+therefore paces those items too.
+
 ## How a formation runs
 
 1. **Cycle.** On each cycle the balancer calls `ArrangeOnCycle`. Most cycles do nothing to the formations: only

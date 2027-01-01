@@ -6,6 +6,7 @@ namespace BalloonParty.Configuration.Items
     public interface IItemConfiguration
     {
         IReadOnlyList<ItemSettings> Items { get; }
+        IBigItemPacingSettings BigItemPacing { get; }
         ItemSettings this[ItemType type] { get; }
     }
 }

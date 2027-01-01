@@ -38,6 +38,7 @@ namespace BalloonParty.Item
         private readonly ThrowerOriginProvider _origin;
         private readonly IDeflectorField _deflectorField;
         private readonly IPlayerNeed _need;
+        private readonly BigItemPacer _pacer;
         private readonly PityRoll _itemPity;
 
         private readonly List<IHasWriteableItemSlot> _eligibleBuffer = new();
@@ -69,7 +70,8 @@ namespace BalloonParty.Item
             IDeflectorField deflectorField,
             ISubscriber<ItemCheckMessage> checkSubscriber,
             IPlayerNeed need,
-            IAssistSettings assist)
+            IAssistSettings assist,
+            BigItemPacer pacer)
         {
             _levelParams = levelParams;
             _grid = grid;
@@ -82,6 +84,7 @@ namespace BalloonParty.Item
             _deflectorField = deflectorField;
             _checkSubscriber = checkSubscriber;
             _need = need;
+            _pacer = pacer;
             _itemPity = new PityRoll(assist.ItemPity);
         }
 
@@ -102,6 +105,12 @@ namespace BalloonParty.Item
 
         private void OnItemCheck(ItemCheckMessage msg)
         {
+            if (msg.IsInitialSpawn)
+            {
+                // A fresh board: what the last one was still owed goes with it.
+                _pacer.Clear();
+            }
+
             if (msg.NewBalloons == null || msg.NewBalloons.Count == 0)
             {
                 return;
@@ -176,7 +185,7 @@ namespace BalloonParty.Item
             _activeCountsBuffer.Clear();
             foreach (var c in candidates)
             {
-                _activeCountsBuffer[c.Type.ToString()] = CountBalloonsWithItem(c.Type);
+                _activeCountsBuffer[c.Type.ToString()] = CountBalloonsWithItem(c.Type) + _pacer.CountWaiting(c.Type);
             }
 
             if (isInitial)
@@ -184,8 +193,8 @@ namespace BalloonParty.Item
                 count = Mathf.Max(0, count - PlaceGuaranteedItems());
             }
 
-            PlaceWeightedItems(Mathf.Min(count, _eligibleBuffer.Count));
-            PlaceExtraItems();
+            PlaceWeightedItems(Mathf.Min(count, _eligibleBuffer.Count), isInitial);
+            PlaceExtraItems(isInitial);
         }
 
         // Deterministic, not weighted — but they still take hosts from the same pool, so they go
@@ -210,7 +219,7 @@ namespace BalloonParty.Item
 
         // Lucky Find cards, plus the level's own (an extra-colour level's): each item rolls its own share of the
         // chance, so a strong item gains less than a weak one.
-        private void PlaceExtraItems()
+        private void PlaceExtraItems(bool isInitial)
         {
             _fillBuffer.Clear();
             var level = _levelParams.Current;
@@ -231,11 +240,11 @@ namespace BalloonParty.Item
                     break;
                 }
 
-                ConsumeHost(indexOf, item.Type);
+                GiveOrHold(indexOf, item, isInitial);
             }
         }
 
-        private void PlaceWeightedItems(int grants)
+        private void PlaceWeightedItems(int grants, bool isInitial)
         {
             for (var n = 0; n < grants; n++)
             {
@@ -251,11 +260,32 @@ namespace BalloonParty.Item
                     break;
                 }
 
-                ConsumeHost(indexOf, picked.Type);
-
-                var key = picked.Type.ToString();
-                _activeCountsBuffer[key] = _activeCountsBuffer[key] + 1;
+                if (GiveOrHold(indexOf, picked, isInitial))
+                {
+                    var key = picked.Type.ToString();
+                    _activeCountsBuffer[key] = _activeCountsBuffer[key] + 1;
+                }
             }
+        }
+
+        // A big item a wave rolls waits for the board's off-cycle (BigItemPacer), its host set aside for it. With
+        // enough waiting it is lost, and its grant with it: picking again would only turn the surplus into shields.
+        // A fresh board's items are there from the start, so they never wait.
+        private bool GiveOrHold(int indexOf, ItemSettings item, bool isInitial)
+        {
+            if (isInitial || !_pacer.Paces(item))
+            {
+                ConsumeHost(indexOf, item.Type);
+                return true;
+            }
+
+            if (!_pacer.TryHold(item.Type, _eligibleBuffer[indexOf]))
+            {
+                return false;
+            }
+
+            RemoveHost(indexOf);
+            return true;
         }
 
         // Shields follow the planned chain when there is one; everything else takes the weighted draw.
@@ -275,6 +305,11 @@ namespace BalloonParty.Item
         private void ConsumeHost(int indexOf, ItemType type)
         {
             _eligibleBuffer[indexOf].Item.Value = type;
+            RemoveHost(indexOf);
+        }
+
+        private void RemoveHost(int indexOf)
+        {
             _eligibleBuffer.RemoveAt(indexOf);
             DropChainHostsAfterRemoval(indexOf);
         }

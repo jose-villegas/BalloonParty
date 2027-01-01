@@ -9,8 +9,10 @@ namespace BalloonParty.Configuration.Items
     public class ItemConfiguration : ScriptableObject, IItemConfiguration
     {
         [SerializeField] private List<ItemSettings> _items;
+        [SerializeField] private BigItemPacingSettings _bigItemPacing = new();
 
         public IReadOnlyList<ItemSettings> Items => _items;
+        public IBigItemPacingSettings BigItemPacing => _bigItemPacing;
 
         // Plain loop over the handful of entries — First() allocates a closure and an enumerator
         // per lookup, and every item activation resolves its settings through here.

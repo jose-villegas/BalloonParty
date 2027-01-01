@@ -158,6 +158,11 @@ namespace BalloonParty.Balloon.Controller
             return _formations == null ? 0 : OffBeatsAt(_beats, BeatPhase(), share);
         }
 
+        public int OffCycles(float share)
+        {
+            return _formations == null ? 0 : OffCyclesAt(_beats, BeatPhase(), _formations.BeatsPerCycle, share);
+        }
+
         /// <summary>
         ///     The off-beats passed once <paramref name="beats" /> beats have fallen and the clock stands
         ///     <paramref name="phase" /> (0 to 1) of the way to the next: one <paramref name="share" /> of a beat
@@ -166,6 +171,13 @@ namespace BalloonParty.Balloon.Controller
         internal static int OffBeatsAt(int beats, float phase, float share)
         {
             return beats + (phase >= Mathf.Clamp01(share) ? 1 : 0);
+        }
+
+        /// <summary>The same count over cycles of <paramref name="beatsPerCycle" /> beats.</summary>
+        internal static int OffCyclesAt(int beats, float phase, int beatsPerCycle, float share)
+        {
+            var cyclePhase = ((beats % beatsPerCycle) + phase) / beatsPerCycle;
+            return OffBeatsAt(beats / beatsPerCycle, cyclePhase, share);
         }
 
         private void AnimatePaths(Dictionary<IWriteableDynamicSlotActor, List<Vector3>> paths)

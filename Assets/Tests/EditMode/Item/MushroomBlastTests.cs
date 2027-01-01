@@ -534,6 +534,11 @@ namespace BalloonParty.Tests.Item
             {
                 return Count;
             }
+
+            public int OffCycles(float share)
+            {
+                return Count;
+            }
         }
     }
 }
