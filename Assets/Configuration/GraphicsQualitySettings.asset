@@ -108,5 +108,6 @@ MonoBehaviour:
   _windowSeconds: 10
   _slowTimeShare: 0.25
   _slowWindowsToStep: 3
+  _minStepGain: 0.1
   _hitchSeconds: 0.25
   _settleSeconds: 3

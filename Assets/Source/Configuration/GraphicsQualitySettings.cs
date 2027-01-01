@@ -70,6 +70,11 @@ namespace BalloonParty.Configuration
         [Min(1)]
         [SerializeField] private int _slowWindowsToStep = 3;
 
+        [Tooltip("How much shorter frames must get under the lower quality for the step to be kept, judged over as " +
+                 "many windows as it took. A smaller gain means quality isn't what was slow, so it is taken back.")]
+        [Range(0f, 0.5f)]
+        [SerializeField] private float _minStepGain = 0.1f;
+
         [Tooltip("A frame longer than this is a load or a return from the background, and is left out.")]
         [Min(0.05f)]
         [SerializeField] private float _hitchSeconds = 0.25f;
@@ -88,6 +93,7 @@ namespace BalloonParty.Configuration
         public float WindowSeconds => _windowSeconds;
         public float SlowTimeShare => _slowTimeShare;
         public int SlowWindowsToStep => _slowWindowsToStep;
+        public float MinStepGain => _minStepGain;
         public float HitchSeconds => _hitchSeconds;
         public float SettleSeconds => _settleSeconds;
 

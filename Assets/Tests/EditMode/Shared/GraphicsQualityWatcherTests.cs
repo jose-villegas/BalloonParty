@@ -9,7 +9,8 @@ namespace BalloonParty.Tests.Shared
     /// <summary>
     ///     When Auto gives up a quality in play, on the settings class's defaults: a quarter of three ten-second windows in
     ///     a row spent in frames slower than 45 fps, after three seconds' settling. A spike, a hitch, a pause or a
-    ///     quality the player picked never does it.
+    ///     quality the player picked never does it. The step is kept only when the three windows after it are a tenth
+    ///     faster.
     /// </summary>
     [TestFixture]
     public class GraphicsQualityWatcherTests
@@ -55,12 +56,74 @@ namespace BalloonParty.Tests.Shared
         }
 
         [Test]
-        public void AfterAStep_ItTakesAWholeStreakAgain()
+        public void AStep_IsOnTrial_UntilAsMuchPlayHasPassedAgain()
         {
             Play(34f, Slow);
 
             Play(31f, Slow);
 
+            Assert.That(_quality.StepDowns, Is.EqualTo(1));
+            Assert.That(_quality.Kept, Is.EqualTo(0));
+            Assert.That(_quality.Undone, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void AStepThatMakesPlayFast_IsKept()
+        {
+            Play(34f, Slow);
+
+            Play(60f, Fast);
+
+            Assert.That(_quality.Kept, Is.EqualTo(1));
+            Assert.That(_quality.StepDowns, Is.EqualTo(1));
+        }
+
+        // What a game held at 15 fps by its frame pacing did: no quality is any faster.
+        [Test]
+        public void AStepThatDoesNotHelp_IsUndone_AndNoOtherIsTried()
+        {
+            Play(34f, 1f / 15f);
+
+            Play(200f, 1f / 15f);
+
+            Assert.That(_quality.Undone, Is.EqualTo(1));
+            Assert.That(_quality.Kept, Is.EqualTo(0));
+            Assert.That(_quality.StepDowns, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AStepThatHelps_ButLeavesPlaySlow_IsKept_AndTheNextIsTried()
+        {
+            Play(34f, 1f / 20f);
+
+            Play(34f, 1f / 30f);
+
+            Assert.That(_quality.Kept, Is.EqualTo(1));
+            Assert.That(_quality.StepDowns, Is.EqualTo(2));
+        }
+
+        [TestCase(0.95f, 0, 1)]
+        [TestCase(0.85f, 1, 0)]
+        public void AStep_IsKept_OnlyForATenthOfTheFrame(float frameShare, int kept, int undone)
+        {
+            Play(34f, Slow);
+
+            Play(34f, Slow * frameShare);
+
+            Assert.That(_quality.Kept, Is.EqualTo(kept));
+            Assert.That(_quality.Undone, Is.EqualTo(undone));
+        }
+
+        [Test]
+        public void PickingAQualityDuringTheTrial_UndoesTheStep()
+        {
+            Play(34f, Slow);
+            _quality.Choice = GraphicsQualityChoice.Medium;
+
+            Play(60f, Slow);
+
+            Assert.That(_quality.Undone, Is.EqualTo(1));
+            Assert.That(_quality.Kept, Is.EqualTo(0));
             Assert.That(_quality.StepDowns, Is.EqualTo(1));
         }
 
@@ -168,6 +231,8 @@ namespace BalloonParty.Tests.Shared
             public GraphicsQuality Detected => _current.Value;
             public GraphicsQualityChoice Choice { get; set; } = GraphicsQualityChoice.Auto;
             internal int StepDowns { get; private set; }
+            internal int Kept { get; private set; }
+            internal int Undone { get; private set; }
 
             public void Choose(GraphicsQualityChoice choice)
             {
@@ -182,6 +247,16 @@ namespace BalloonParty.Tests.Shared
             {
                 StepDowns++;
                 return true;
+            }
+
+            public void KeepAutoStep()
+            {
+                Kept++;
+            }
+
+            public void UndoAutoStep()
+            {
+                Undone++;
             }
         }
     }

@@ -21,6 +21,12 @@ namespace BalloonParty.Configuration
         /// <summary>Slow windows in a row that step Auto down a quality.</summary>
         int SlowWindowsToStep { get; }
 
+        /// <summary>
+        ///     How much shorter the mean frame has to get under a lower quality, as a share, for the step to be kept. A
+        ///     smaller gain means quality isn't what was slow.
+        /// </summary>
+        float MinStepGain { get; }
+
         /// <summary>A frame longer than this is a load or a return from the background, and is left out.</summary>
         float HitchSeconds { get; }
 

@@ -113,6 +113,14 @@ namespace BalloonParty.Tests.Game
         {
             return false;
         }
+
+        public void KeepAutoStep()
+        {
+        }
+
+        public void UndoAutoStep()
+        {
+        }
     }
 
     /// <summary>English, Spanish and Simplified Chinese, the device's Chinese; Auto to start with.</summary>

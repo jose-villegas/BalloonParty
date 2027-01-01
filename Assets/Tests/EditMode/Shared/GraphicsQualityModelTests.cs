@@ -127,7 +127,7 @@ namespace BalloonParty.Tests.Shared
         }
 
         [Test]
-        public void SteppingAutoDown_LowersItAtOnce_AndKeepsItForTheNextLaunch()
+        public void SteppingAutoDown_LowersItAtOnce_AndKeepsItForTheNextLaunchOnceItHelped()
         {
             using (var model = new GraphicsQualityModel(_settings, _store, MidPhone))
             {
@@ -135,12 +135,55 @@ namespace BalloonParty.Tests.Shared
 
                 Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Low));
                 Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Low));
+                Assert.That(_store.Ceiling, Is.Null, "on trial: a launch now would forget it");
+
+                model.KeepAutoStep();
+
                 Assert.That(_store.Ceiling, Is.EqualTo(GraphicsQuality.Low));
                 Assert.That(_store.Flushes, Is.EqualTo(1), "kept now, not when the menu next closes");
             }
 
             using var next = new GraphicsQualityModel(_settings, _store, MidPhone);
             Assert.That(next.Current.Value, Is.EqualTo(GraphicsQuality.Low));
+        }
+
+        [Test]
+        public void UndoingAStep_GivesTheQualityBack_AndSavesNothing()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+            model.StepDownAuto();
+
+            model.UndoAutoStep();
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.Medium));
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium));
+            Assert.That(_store.Ceiling, Is.Null);
+            Assert.That(_store.Flushes, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void UndoingAStep_AfterThePlayerPicked_LeavesTheirPick()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+            model.StepDownAuto();
+            model.Choose(GraphicsQualityChoice.High);
+
+            model.UndoAutoStep();
+
+            Assert.That(model.Current.Value, Is.EqualTo(GraphicsQuality.High));
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium));
+        }
+
+        [Test]
+        public void KeepingOrUndoing_WithNoStepOnTrial_ChangesNothing()
+        {
+            using var model = new GraphicsQualityModel(_settings, _store, MidPhone);
+
+            model.UndoAutoStep();
+            model.KeepAutoStep();
+
+            Assert.That(model.Detected, Is.EqualTo(GraphicsQuality.Medium));
+            Assert.That(_store.Ceiling, Is.Null);
         }
 
         [Test]

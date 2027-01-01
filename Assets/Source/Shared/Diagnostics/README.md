@@ -50,10 +50,19 @@ for refresh rate and keeps the current surface size via `Screen.SetResolution`.
 Diagnose refresh-rate issues from the `[FrameRateSettings]` log lines it prints at
 startup (current resolution + refresh, the full `Screen.resolutions` list, the
 requested mode, and the granted mode a few frames later) — read them with `adb logcat`
-on a real device; this is the whole diagnosis loop. Related device-level settings:
-Swappy / Optimized Frame Pacing is enabled (`androidUseSwappy` in Player Settings), and
-the Android manifest declares `android:appCategory="game"` — both feed into how the
-platform paces and schedules this app's frames.
+on a real device; this is the whole diagnosis loop.
+
+**Optimized Frame Pacing (Swappy) is off** (`androidUseSwappy` in Player Settings), and must stay off while the
+game asks for less than the panel's rate. Once the thermal governor or a quality's cap asks for 60 on a 120 Hz
+adaptive panel, Android gives the app 60 ticks a second while the display still reads 120. Swappy works out its
+wait in 120 Hz steps but counts it in the app's ticks, so every wait lasts twice as long as it means to, and it
+settles there. Measured on a Pixel 9 Pro on 2027-01-01: with it on, 15 fps, each frame asleep for about 50 ms
+around 15 ms of CPU and 20 ms of GPU work; with it off and the same code, 62 fps, all but 1 of 2,154 frames
+within 34 ms. The mix-up itself is read from Swappy's public source and those timings, not from a trace of its
+counters. Frame gaps come from `dumpsys SurfaceFlinger --timestats`, which needs no development build.
+
+A related device-level setting: the Android manifest declares `android:appCategory="game"` — it feeds into how the
+platform schedules this app's frames.
 
 ## `ApplyGovernedRate` — the thermal governor seam
 
